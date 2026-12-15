@@ -1,0 +1,11 @@
+---
+title: "Ownership and handoff"
+description: "One export from design to catalog."
+sidebar_position: 1
+---
+
+AO owns the design, board revisions, population choices, source BOM and dated sourcing evidence. Central owns the [module registry](/docs/project/), canonical part identities and import review. Changes flow from a pinned AO revision into a reviewed central snapshot.
+
+[Version 1 schema](/usage-v1.json) · [Offline importer and examples](https://github.com/Takazudo/tzdm-central/tree/main/catalog) · [Assembly policy](/docs/architecture/overview/)
+
+Match manufacturer, complete orderable MPN and package option together. Check aliases against the catalog before assigning an ID. A supplier stock code can change. Keep an unknown in the unresolved list with its source and reason until reviewed. See [current usage](/docs/project/catalog/).

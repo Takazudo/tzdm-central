@@ -1,0 +1,325 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1.0.0"
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "variant": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "board": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "population": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "bom": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^ /]+/[^ ]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "url",
+        "sha256"
+      ]
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "manufacturer": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "mpn": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "package": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "normalizedValue": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "ratings": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "tolerance": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "datasheet": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://[^ /]+/[^ ]+$"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+              }
+            },
+            "required": [
+              "url",
+              "revision",
+              "date"
+            ]
+          },
+          "symbol": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "name",
+              "sha256"
+            ]
+          },
+          "footprint": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "name",
+              "sha256"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https://[^ /]+/[^ ]+$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "manufacturer",
+          "mpn",
+          "package",
+          "aliases",
+          "normalizedValue",
+          "ratings",
+          "tolerance",
+          "datasheet",
+          "symbol",
+          "footprint",
+          "evidence"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https://[^ /]+/[^ ]+$"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "reason"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "refdes": {
+            "type": "string",
+            "pattern": "^[A-Z]+[0-9]+[A-Z]?$"
+          },
+          "part": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "role": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "quantity": {
+            "const": 1
+          },
+          "dnp": {
+            "type": "boolean"
+          },
+          "side": {
+            "enum": [
+              "top",
+              "bottom"
+            ]
+          },
+          "assembly": {
+            "enum": [
+              "hand",
+              "machine",
+              "mixed"
+            ]
+          },
+          "supplier": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "orderCode": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sourcingDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "unavailable",
+              "unverified"
+            ]
+          },
+          "substitution": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "alternates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "uniqueItems": true
+          },
+          "assembled": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https://[^ /]+/[^ ]+$"
+            },
+            "uniqueItems": true
+          },
+          "bench": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https://[^ /]+/[^ ]+$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "refdes",
+          "part",
+          "role",
+          "quantity",
+          "dnp",
+          "side",
+          "assembly",
+          "supplier",
+          "orderCode",
+          "sourcingDate",
+          "status",
+          "substitution",
+          "alternates",
+          "assembled",
+          "bench"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "required": [
+    "version",
+    "repository",
+    "variant",
+    "board",
+    "revision",
+    "population",
+    "commit",
+    "bom",
+    "parts",
+    "unresolved",
+    "placements"
+  ]
+}
