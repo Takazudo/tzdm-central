@@ -1,0 +1,9 @@
+# Static Worker handoff
+
+Moya owns the live account and [deployment record](https://github.com/Takazudo/tzdm-central/issues/4). Confirm the zone, existing DNS, ownership and absence of conflicting services first. Bootstrap the dedicated assets-only tzdm-central Worker with a reviewed initial deployment and bind tzdm.zudolab.dev as its custom domain once. Disable workers.dev and preview URLs. No domain or provisioning step runs in CI.
+
+Protect main, require Central site validation and review, restrict the production environment to main with a required approver. Store CLOUDFLARE_API_TOKEN (Workers Scripts Edit for only the intended account, no DNS or zone writes) and CLOUDFLARE_ACCOUNT_ID there. Enable repository variable TZDM_DEPLOY_ENABLED=true only after bootstrap. No token belongs in PR validation. Pushes to main deploy the validated artifact serially after checking the existing deployment and current main SHA. Reject stale runs. With missing access, keep deployment disabled, preserve the confirmed live version, and request the correct account and environment scope from Moya.
+
+The pinned Bus example uses cf, auto slash handling and a conditional force path. Central pins Wrangler in the lockfile, uses force-trailing-slash for document canonical URLs and never forces a deployment. Run pnpm exec wrangler deploy --dry-run locally. The only asset root is doc/dist.
+
+Record the approved SHA, artifact digest, deployment ID and previous version. Check HTTPS, canonical URLs, slash redirects and reloads for /, /docs/project/, /docs/components/, /docs/research/ and /docs/project/catalog/. Verify /usage-v1.json and all R01 hashes with redirects followed. Check /missing and /docs/claude/ return 404. Confirm no unrelated bindings changed. If smoke fails, disable future deploys and cancel pending approvals. Moya restores the recorded previous version in Workers deployment history, repeats smoke and records the rollback before fixing main by reviewed PR.

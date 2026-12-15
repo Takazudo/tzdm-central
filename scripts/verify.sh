@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+sha256sum --quiet -c circuit/r01.sha256
+node catalog/test.mjs
+pnpm circuit:doctor
+pnpm circuit:check
+pnpm circuit:generate
+pnpm check
+pnpm build
+pnpm check:site
+node scripts/publication.mjs
+git diff --exit-code
+pnpm exec wrangler deploy --dry-run
+pnpm exec wrangler dev --local --port 8831 > /tmp/tzdm-worker-$$.log 2>&1 &
+worker=$!
+trap 'kill "$worker" 2>/dev/null || true' EXIT
+curl --retry 25 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8831/ -o /dev/null
+node scripts/browser.mjs
+node scripts/viewer.mjs

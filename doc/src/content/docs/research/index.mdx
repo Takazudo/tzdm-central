@@ -1,0 +1,123 @@
+---
+title: "Hole Field R01"
+description: "A same-scale archive of eleven panel studies."
+sidebar_position: 1
+---
+
+## 2026-12-16 · Historical study
+
+[Open the offline 3D viewer](/r01/hole-field-3d.html) · [Full-size lineup](/r01/hole-field-lineup.png) · [Current modules](/docs/project/)
+
+![Eleven paired panels at one scale. The horizontal OSC exceeds the 40HP rack while VCF fills it.](/r01/hole-field-lineup.png)
+
+The original branding, sample parts, exploded board stack, widths, MULT-first sequence and patches belong to this study. Only AO has entered redesign. All panels below are concepts. The models produce no sound. Without WebGL, use the lineup and the viewer’s stills.
+
+## OSC · Oscillator
+
+O1, O2, O3, O4, O5 · [1U 48HP](/r01/OSC-1U.glb) · [3U 14HP](/r01/OSC-3U.glb)
+
+One oscillator, four simultaneous waves. Switch between VCO and LFO ranges, select one of six octaves, or choose soft, off or hard sync.
+
+**Before reuse** Recreate the shared octave reference locally. Check AS3340D and selector sourcing, then measure tracking and warm-up drift.
+
+## VCF · Filter + dry VCA
+
+F1, F2, F3 · [1U 40HP](/r01/VCF-1U.glb) · [3U 12HP](/r01/VCF-3U.glb)
+
+Low-pass, band-pass and high-pass run together. GAIN and its CV affect only the dry OUT. Patch LP into MIX4 for a voltage-controlled filtered voice.
+
+**Before reuse** Compare all three filtered levels while sweeping dry gain. Check resonance stability, clipping and dry bleed.
+
+## FOLD · Wavefolder
+
+W2, W1 · [1U 24HP](/r01/FOLD-1U.glb) · [3U 8HP](/r01/FOLD-3U.glb)
+
+Drive a triangle through four reflection stages. Change fold depth and asymmetry separately. FOLD ± sets CV depth, while BIAS CV has fixed depth.
+
+**Before reuse** Listen through a full bias sweep and measure headroom at each fold. Check the output level with an external oscillator first.
+
+## AR · Looping envelope
+
+E1, E2, E3, E4, E5, E6 · [1U 38HP](/r01/AR-1U.glb) · [3U 12HP](/r01/AR-3U.glb)
+
+Switch between ASR, AR and loop. Shape the rise and fall, then patch the envelope, bipolar signal, end pulse or selected stage gate independently.
+
+**Before reuse** Verify the three-position switch route. Retrigger from the current level and check the end pulse and stage gates against real timing.
+
+## SH · Sample & hold + slew
+
+H1, H2 · [1U 16HP](/r01/SH-1U.glb) · [3U 6HP](/r01/SH-3U.glb)
+
+Patch an external signal and trigger, or press SAMPLE. A separate slew stage glides to the captured level. Noise and clock require patch cables.
+
+**Before reuse** Compare the captured value with the final output. Measure droop and settling separately and check the hold IC sourcing route.
+
+## NOISE · Four-colour noise
+
+N1 · [1U 12HP](/r01/NOISE-1U.glb) · [3U 6HP](/r01/NOISE-3U.glb)
+
+One NOISE2 source provides the basis for white and pink. Blue comes from pink and brown from white. All four jacks have separate buffers.
+
+**Before reuse** Confirm a factory route for the programmed NOISE2 first. Check supply isolation, output levels and all four spectra.
+
+## MIX5 · Five-input mixer
+
+M5A, M5B · [1U 34HP](/r01/MIX5-1U.glb) · [3U 10HP](/r01/MIX5-3U.glb)
+
+Invert or scale five inputs independently, sum to mono, then set the output with LEVEL. Watch the internal clip indicator even with LEVEL low.
+
+**Before reuse** Check summing headroom with several hot inputs. Confirm that lowering LEVEL never hides internal clipping.
+
+## MIX4 · Four-input mixer + VCA
+
+M4A, M4B · [1U 34HP](/r01/MIX4-1U.glb) · [3U 12HP](/r01/MIX4-3U.glb)
+
+Mix four bipolar channels, then control the summed VCA with GAIN and CV depth. ATTEN is a CV input. Use it for the final envelope of a voice.
+
+**Before reuse** Measure residual signal with zero audio input across the CV sweep. Verify gain law, calibration and clip detection before the VCA.
+
+## AO · Attenuverter + offset
+
+A01, A02, A03, A04, A05, A06 · [1U 16HP](/r01/AO-1U.glb) · [3U 6HP](/r01/AO-3U.glb)
+
+Scale or invert IN, then add the manual offset and OFFSET CV. Use it to centre a modulation signal or reverse the sweep of a filter.
+
+**Before reuse** Provide local positive and negative references. Check centre zero, offset range and clipping under load. Confirm the DC pot is orderable.
+
+## MULT · Buffered multiple
+
+B1, B2 · [1U 12HP](/r01/MULT-1U.glb) · [3U 4HP](/r01/MULT-3U.glb)
+
+Send a single pitch or modulation signal to three separately buffered outputs. The input indicator gives a quick signal check.
+
+**Before reuse** Measure output error with all three jacks loaded and check stability with patch cables. Verify the jack nut and bushing against the panel.
+
+## SWITCH · Manual A/B switch
+
+X1, X2 · [1U 12HP](/r01/SWITCH-1U.glb) · [3U 4HP](/r01/SWITCH-3U.glb)
+
+Choose between two buffered inputs with a maintained toggle. The switch selects a source directly, so a click may be audible.
+
+**Before reuse** Verify the physical contact map, test transitions with two live sources and confirm the selected toggle can arrive fitted.
+
+## 7U × 40HP rack
+
+[Unpatched rack](/r01/7U-40HP.glb) with one 1U row and two 3U rows.
+
+**[P1 · Folded voice](/r01/7U-40HP-P1.glb)**
+
+- OSC TRI → FOLD IN
+- FOLD OUT → VCF IN
+- VCF LP → MIX4 1
+- AR ENV → MIX4 ATTEN
+
+**[P2 · Stepped cutoff](/r01/7U-40HP-P2.glb)**
+
+- NOISE WHITE → SH IN
+- AR EOC → SH TRIGGER
+- SH OUT → VCF FREQ CV
+- OSC SAW → VCF IN
+
+## Design history
+
+[Restart guide](https://github.com/Takazudo/zudo-osc-hole-field/blob/f0d2a768dd39ee04a81b7d758b6b84bf25c6390f/doc/src/content/docs/project/restart.mdx) · [Frozen R21 contracts](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/project/osc-hole-field/block-contracts.json) · [LED Block](https://github.com/Takazudo/zudo-led-block/tree/6f989cf03c6bc634b13d82b2be4fa63b25078e94) · [Bus](https://github.com/Takazudo/zudo-bus/tree/1a2f5bec916b09914d71c53187d65b8e57bf6ac1) · [Models and licenses](https://github.com/Takazudo/tzdm-central/tree/main/project/reference/hole-field/r01/models)
