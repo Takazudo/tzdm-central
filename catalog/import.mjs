@@ -2,7 +2,6 @@ import Ajv from 'ajv'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {isDeepStrictEqual} from 'node:util'
-import {pathToFileURL} from 'node:url'
 import schema from './usage-v1.json' with {type:'json'}
 import modules from './modules.json' with {type:'json'}
 import master from './parts.json' with {type:'json'}
@@ -54,7 +53,7 @@ export function validate(data,bom,known=master){
   for(const id of local) check(used.has(id),'orphan '+id)
   return {variant,board,revision,population,count:refs.size,dnp:placements.filter(p=>p.dnp).length,blocked:[...unknown],newParts:parts.filter(p=>!known.some(k=>k.id===p.id)).map(p=>p.id)}
 }
-if(import.meta.url===pathToFileURL(process.argv[1]).href){
+if(import.meta.main){
   const [file,bom,digest,out]=process.argv.slice(2)
   const bytes=readFileSync(file)
   check(hash(bytes)===digest,'export hash drift')

@@ -24,6 +24,16 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: echo TZDM_CANARY_7b400 > .claude/private-test.md
       - run: bash scripts/verify.sh
+      - run: node scripts/synthetic.mjs
+        env:
+          SYNTHETIC_CAPTURES: ${{ runner.temp }}/synthetic
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-catalog
+          path: ${{ runner.temp }}/synthetic/*.png
+          if-no-files-found: error
+          retention-days: 7
       - if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:

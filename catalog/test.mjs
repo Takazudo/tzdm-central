@@ -17,3 +17,12 @@ for(const [pattern,mutate] of [
   mutate(data)
   assert.throws(()=>validate(data,bom),e=>{console.log(e.message);return pattern.test(e.message)})
 }
+import {project} from './project.mjs'
+const snapshot={data:demo,bom}
+const panel={data:{...demo,board:'panel'},bom}
+const result=project([snapshot,panel],demo.parts)
+assert.equal(result.match(/U2 · DNP/g).length,4)
+assert.equal(result.match(/^## demo-dual$/gm).length,1)
+assert.throws(()=>project([snapshot,{data:{...demo,revision:'r2'},bom}],demo.parts),/overlapping/)
+assert.throws(()=>project([snapshot],[]),/unreviewed/)
+assert.throws(()=>project([{data:demo,bom:bom+' '}],demo.parts),/hash drift/)
