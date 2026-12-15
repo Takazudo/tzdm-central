@@ -1,0 +1,764 @@
+[
+  {
+    "id": "OSC",
+    "code": "OSC",
+    "title": "Oscillator",
+    "h3": 14,
+    "h1": 48,
+    "ref": "O1",
+    "source": "oscillator",
+    "doc": "block-osc",
+    "about": "One oscillator, four simultaneous waves. Switch between VCO and LFO ranges, select one of six octaves, or choose soft, off or hard sync.",
+    "why": "The six-position selector and four wave outputs want elbow room. The 1U version takes more than a 40HP row.",
+    "check": "Recreate the shared octave reference locally. Check AS3340D and selector sourcing, then measure tracking and warm-up drift.",
+    "instances": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5"
+    ],
+    "index": 1,
+    "ports": [
+      {
+        "label": "1V/OCT",
+        "dir": "in",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "FM",
+        "dir": "in",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "PWM",
+        "dir": "in",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "SYNC CV",
+        "dir": "in",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "SIN",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "TRI",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "SAW",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "PUL",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      }
+    ],
+    "controls": [
+      {
+        "label": "OCT",
+        "kind": "octave"
+      },
+      {
+        "label": "RANGE",
+        "kind": "switch"
+      },
+      {
+        "label": "SYNC",
+        "kind": "switch"
+      },
+      {
+        "label": "TUNE",
+        "kind": "pot"
+      },
+      {
+        "label": "FINE",
+        "kind": "pot"
+      },
+      {
+        "label": "FM ±",
+        "kind": "pot"
+      },
+      {
+        "label": "PW",
+        "kind": "pot"
+      },
+      {
+        "label": "PWM ±",
+        "kind": "pot"
+      }
+    ],
+    "leds": 0
+  },
+  {
+    "id": "VCF",
+    "code": "VCF",
+    "title": "Filter + dry VCA",
+    "h3": 12,
+    "h1": 40,
+    "ref": "F1",
+    "source": "filter",
+    "doc": "block-vcf",
+    "about": "Low-pass, band-pass and high-pass run together. GAIN and its CV affect only the dry OUT. Patch LP into MIX4 for a voltage-controlled filtered voice.",
+    "why": "Three pairs put each manual control above its CV depth in 3U. The horizontal version fills a 40HP row.",
+    "check": "Compare all three filtered levels while sweeping dry gain. Check resonance stability, clipping and dry bleed.",
+    "instances": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "index": 2,
+    "ports": [
+      {
+        "label": "IN",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "FREQ CV",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "RES CV",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "GAIN CV",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "LP",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "BP",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "HP",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "OUT",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      }
+    ],
+    "controls": [
+      {
+        "label": "FREQ",
+        "kind": "pot"
+      },
+      {
+        "label": "RES",
+        "kind": "pot"
+      },
+      {
+        "label": "FREQ±",
+        "kind": "pot"
+      },
+      {
+        "label": "RES±",
+        "kind": "pot"
+      },
+      {
+        "label": "GAIN",
+        "kind": "pot"
+      },
+      {
+        "label": "GAIN±",
+        "kind": "pot"
+      }
+    ],
+    "leds": 4
+  },
+  {
+    "id": "FOLD",
+    "code": "FOLD",
+    "title": "Wavefolder",
+    "h3": 8,
+    "h1": 24,
+    "ref": "W1",
+    "source": "wavefolder",
+    "doc": "block-fold",
+    "about": "Drive a triangle through four reflection stages. Change fold depth and asymmetry separately. FOLD ± sets CV depth, while BIAS CV has fixed depth.",
+    "why": "An early sound prototype. Four knobs give the 3U version a compact two-by-two layout. 1U keeps them in a single sweep.",
+    "check": "Listen through a full bias sweep and measure headroom at each fold. Check the output level with an external oscillator first.",
+    "instances": [
+      "W2",
+      "W1"
+    ],
+    "index": 3,
+    "ports": [
+      {
+        "label": "IN",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "FOLD CV",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "BIAS CV",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "OUT",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      }
+    ],
+    "controls": [
+      {
+        "label": "FOLD",
+        "kind": "pot"
+      },
+      {
+        "label": "FOLD ±",
+        "kind": "pot"
+      },
+      {
+        "label": "BIAS",
+        "kind": "pot"
+      },
+      {
+        "label": "LEVEL",
+        "kind": "pot"
+      }
+    ],
+    "leds": 3
+  },
+  {
+    "id": "AR",
+    "code": "ENV",
+    "title": "Looping envelope",
+    "h3": 12,
+    "h1": 38,
+    "ref": "E1",
+    "source": "envelope",
+    "doc": "block-ar",
+    "about": "Switch between ASR, AR and loop. Shape the rise and fall, then patch the envelope, bipolar signal, end pulse or selected stage gate independently.",
+    "why": "Leave space around the manual trigger. Two stage lights sit by the rise and fall knobs. The 1U strip works as a hands-on modulation row.",
+    "check": "Verify the three-position switch route. Retrigger from the current level and check the end pulse and stage gates against real timing.",
+    "instances": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "index": 4,
+    "ports": [
+      {
+        "label": "SIG",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "RISE",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "FALL",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "ENV",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "BIP",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "EOC",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "STG",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      }
+    ],
+    "controls": [
+      {
+        "label": "MODE",
+        "kind": "switch"
+      },
+      {
+        "label": "SHAPE",
+        "kind": "switch"
+      },
+      {
+        "label": "STAGE",
+        "kind": "switch"
+      },
+      {
+        "label": "TRIG",
+        "kind": "button"
+      },
+      {
+        "label": "RISE",
+        "kind": "pot"
+      },
+      {
+        "label": "FALL",
+        "kind": "pot"
+      }
+    ],
+    "leds": 5
+  },
+  {
+    "id": "SH",
+    "code": "S&H",
+    "title": "Sample & hold + slew",
+    "h3": 6,
+    "h1": 16,
+    "ref": "H1",
+    "source": "sample_hold",
+    "doc": "sample-hold-slew",
+    "about": "Patch an external signal and trigger, or press SAMPLE. A separate slew stage glides to the captured level. Noise and clock require patch cables.",
+    "why": "One button and one knob suit a 1U utility row. 3U leaves a little more hand clearance for the button.",
+    "check": "Compare the captured value with the final output. Measure droop and settling separately and check the hold IC sourcing route.",
+    "instances": [
+      "H1",
+      "H2"
+    ],
+    "index": 5,
+    "ports": [
+      {
+        "label": "TRIGGER",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "IN",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "OUT",
+        "dir": "out",
+        "led": true,
+        "clip": false
+      }
+    ],
+    "controls": [
+      {
+        "label": "SAMPLE",
+        "kind": "button"
+      },
+      {
+        "label": "SLEW",
+        "kind": "pot"
+      }
+    ],
+    "leds": 3
+  },
+  {
+    "id": "NOISE",
+    "code": "NOISE",
+    "title": "Four-colour noise",
+    "h3": 6,
+    "h1": 12,
+    "ref": "N1",
+    "source": "noise",
+    "doc": "block-noise",
+    "about": "One NOISE2 source provides the basis for white and pink. Blue comes from pink and brown from white. All four jacks have separate buffers.",
+    "why": "Four parallel outputs make a small 1U source. In 3U, the spectrum marks can sit beside the jacks.",
+    "check": "Confirm a factory route for the programmed NOISE2 first. Check supply isolation, output levels and all four spectra.",
+    "instances": [
+      "N1"
+    ],
+    "index": 6,
+    "ports": [
+      {
+        "label": "WHITE",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "PINK",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "BLUE",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "BROWN",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      }
+    ],
+    "controls": [],
+    "leds": 0
+  },
+  {
+    "id": "MIX5",
+    "code": "MIX 5",
+    "title": "Five-input mixer",
+    "h3": 10,
+    "h1": 34,
+    "ref": "M5A",
+    "source": "mix5",
+    "doc": "block-mix5",
+    "about": "Invert or scale five inputs independently, sum to mono, then set the output with LEVEL. Watch the internal clip indicator even with LEVEL low.",
+    "why": "A matching three-by-two jack and knob grid makes the channel mapping visible. The long 1U version separates cables from knobs.",
+    "check": "Check summing headroom with several hot inputs. Confirm that lowering LEVEL never hides internal clipping.",
+    "instances": [
+      "M5A",
+      "M5B"
+    ],
+    "index": 7,
+    "ports": [
+      {
+        "label": "1",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "2",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "3",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "4",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "5",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "SUM",
+        "dir": "out",
+        "led": true,
+        "clip": true
+      }
+    ],
+    "controls": [
+      {
+        "label": "1 ±",
+        "kind": "pot"
+      },
+      {
+        "label": "2 ±",
+        "kind": "pot"
+      },
+      {
+        "label": "3 ±",
+        "kind": "pot"
+      },
+      {
+        "label": "4 ±",
+        "kind": "pot"
+      },
+      {
+        "label": "5 ±",
+        "kind": "pot"
+      },
+      {
+        "label": "LEVEL",
+        "kind": "pot"
+      }
+    ],
+    "leds": 7
+  },
+  {
+    "id": "MIX4",
+    "code": "MIX 4",
+    "title": "Four-input mixer + VCA",
+    "h3": 12,
+    "h1": 34,
+    "ref": "M4A",
+    "source": "mix4_vca",
+    "doc": "block-mix4",
+    "about": "Mix four bipolar channels, then control the summed VCA with GAIN and CV depth. ATTEN is a CV input. Use it for the final envelope of a voice.",
+    "why": "The wider 3U panel makes the CV and gain pair easier to find. The 1U version has the same knob count as MIX5.",
+    "check": "Measure residual signal with zero audio input across the CV sweep. Verify gain law, calibration and clip detection before the VCA.",
+    "instances": [
+      "M4A",
+      "M4B"
+    ],
+    "index": 8,
+    "ports": [
+      {
+        "label": "1",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "2",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "3",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "4",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "ATTEN",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "SUM",
+        "dir": "out",
+        "led": true,
+        "clip": true
+      }
+    ],
+    "controls": [
+      {
+        "label": "1 ±",
+        "kind": "pot"
+      },
+      {
+        "label": "2 ±",
+        "kind": "pot"
+      },
+      {
+        "label": "3 ±",
+        "kind": "pot"
+      },
+      {
+        "label": "4 ±",
+        "kind": "pot"
+      },
+      {
+        "label": "CV ±",
+        "kind": "pot"
+      },
+      {
+        "label": "SUM GAIN",
+        "kind": "pot"
+      }
+    ],
+    "leds": 7
+  },
+  {
+    "id": "AO",
+    "code": "AO",
+    "title": "Attenuverter + offset",
+    "h3": 6,
+    "h1": 16,
+    "ref": "A01",
+    "source": "offset",
+    "doc": "block-ao",
+    "about": "Scale or invert IN, then add the manual offset and OFFSET CV. Use it to centre a modulation signal or reverse the sweep of a filter.",
+    "why": "Two knobs, three jacks and a clip light exercise most of the proposed panel hardware in one small board. A useful first build.",
+    "check": "Provide local positive and negative references. Check centre zero, offset range and clipping under load. Confirm the DC pot is orderable.",
+    "instances": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06"
+    ],
+    "index": 9,
+    "ports": [
+      {
+        "label": "IN",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "OFFSET",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "OUT",
+        "dir": "out",
+        "led": true,
+        "clip": true
+      }
+    ],
+    "controls": [
+      {
+        "label": "ATTEN ±",
+        "kind": "pot"
+      },
+      {
+        "label": "OFFSET",
+        "kind": "pot"
+      }
+    ],
+    "leds": 4
+  },
+  {
+    "id": "MULT",
+    "code": "MULT",
+    "title": "Buffered multiple",
+    "h3": 4,
+    "h1": 12,
+    "ref": "B1",
+    "source": "mult",
+    "doc": "block-mult",
+    "about": "Send a single pitch or modulation signal to three separately buffered outputs. The input indicator gives a quick signal check.",
+    "why": "A good first board for testing jack spacing, the power lead and low-profile assembly. The 3U strip is just 4HP.",
+    "check": "Measure output error with all three jacks loaded and check stability with patch cables. Verify the jack nut and bushing against the panel.",
+    "instances": [
+      "B1",
+      "B2"
+    ],
+    "index": 10,
+    "ports": [
+      {
+        "label": "IN",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "1",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "2",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      },
+      {
+        "label": "3",
+        "dir": "out",
+        "led": false,
+        "clip": false
+      }
+    ],
+    "controls": [],
+    "leds": 1
+  },
+  {
+    "id": "SWITCH",
+    "code": "A / B",
+    "title": "Manual A/B switch",
+    "h3": 4,
+    "h1": 12,
+    "ref": "X1",
+    "source": "manual_ab",
+    "doc": "block-switch",
+    "about": "Choose between two buffered inputs with a maintained toggle. The switch selects a source directly, so a click may be audible.",
+    "why": "In 1U an isolated lever keeps the switching hand away from the cables. In 3U a slim column can sit beside a voice.",
+    "check": "Verify the physical contact map, test transitions with two live sources and confirm the selected toggle can arrive fitted.",
+    "instances": [
+      "X1",
+      "X2"
+    ],
+    "index": 11,
+    "ports": [
+      {
+        "label": "IN-A",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "IN-B",
+        "dir": "in",
+        "led": true,
+        "clip": false
+      },
+      {
+        "label": "OUT",
+        "dir": "out",
+        "led": true,
+        "clip": false
+      }
+    ],
+    "controls": [
+      {
+        "label": "A / B",
+        "kind": "switch"
+      }
+    ],
+    "leds": 3
+  }
+]
