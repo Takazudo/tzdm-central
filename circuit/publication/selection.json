@@ -1,13 +1,82 @@
 {
   "schema_version": 1,
-  "recordIds": [],
-  "sourceIds": [],
-  "linkableSourceIds": [],
-  "documentSelections": [],
+  "recordIds": [
+    "rec-pz254v-12-10p",
+    "rec-bh254vs-10p",
+    "rec-boomele-2-54-2x5p",
+    "rec-boomele-2-54-2x8p",
+    "rec-idc2-54-01-05pzs"
+  ],
+  "sourceIds": [
+    "src-pz254v-12-10p-drawing",
+    "src-pz254v-12-10p-primary-unavailable",
+    "src-pz254v-12-10p-lcsc",
+    "src-pz254v-12-10p-doepfer-bus",
+    "src-bh254vs-10p-drawing",
+    "src-bh254vs-10p-primary-unavailable",
+    "src-bh254vs-10p-lcsc",
+    "src-bh254vs-10p-doepfer-bus",
+    "src-boomele-2-54-2x5p-drawing",
+    "src-boomele-2-54-2x5p-primary-unavailable",
+    "src-boomele-2-54-2x5p-lcsc",
+    "src-boomele-2-54-2x5p-doepfer-bus",
+    "src-boomele-2-54-2x8p-drawing",
+    "src-boomele-2-54-2x8p-primary-unavailable",
+    "src-boomele-2-54-2x8p-lcsc",
+    "src-boomele-2-54-2x8p-doepfer-bus",
+    "src-idc2-54-01-05pzs-drawing",
+    "src-idc2-54-01-05pzs-primary-unavailable",
+    "src-idc2-54-01-05pzs-lcsc",
+    "src-idc2-54-01-05pzs-doepfer-bus"
+  ],
+  "linkableSourceIds": [
+    "src-pz254v-12-10p-drawing",
+    "src-pz254v-12-10p-lcsc",
+    "src-pz254v-12-10p-doepfer-bus",
+    "src-bh254vs-10p-drawing",
+    "src-bh254vs-10p-lcsc",
+    "src-bh254vs-10p-doepfer-bus",
+    "src-boomele-2-54-2x5p-drawing",
+    "src-boomele-2-54-2x5p-lcsc",
+    "src-boomele-2-54-2x5p-doepfer-bus",
+    "src-boomele-2-54-2x8p-drawing",
+    "src-boomele-2-54-2x8p-lcsc",
+    "src-boomele-2-54-2x8p-doepfer-bus",
+    "src-idc2-54-01-05pzs-drawing",
+    "src-idc2-54-01-05pzs-lcsc",
+    "src-idc2-54-01-05pzs-doepfer-bus"
+  ],
+  "documentSelections": [
+    {
+      "recordId": "rec-pz254v-12-10p",
+      "sourceId": "src-pz254v-12-10p-drawing",
+      "documentKind": "drawing"
+    },
+    {
+      "recordId": "rec-bh254vs-10p",
+      "sourceId": "src-bh254vs-10p-drawing",
+      "documentKind": "drawing"
+    },
+    {
+      "recordId": "rec-boomele-2-54-2x8p",
+      "sourceId": "src-boomele-2-54-2x8p-drawing",
+      "documentKind": "drawing"
+    }
+  ],
   "expect": {
-    "records": 0,
-    "sources": 0,
+    "records": 5,
+    "sources": 20,
     "integrationRules": 0,
     "packages": 0
-  }
+  },
+  "documentExceptions": [
+    {
+      "recordId": "rec-boomele-2-54-2x5p",
+      "reason": "The only drawing found is the one LCSC serves for this part (src-boomele-2-54-2x5p-drawing); it is a family drawing whose title and part list do not name 2.54-2*5P, so it is listed under Sources but not published as this part's drawing. No manufacturer-hosted document was found."
+    },
+    {
+      "recordId": "rec-idc2-54-01-05pzs",
+      "reason": "The only drawing found is the one LCSC serves for this part (src-idc2-54-01-05pzs-drawing); it is a family drawing whose title and part list do not name IDC2.54-01-05PZS, so it is listed under Sources but not published as this part's drawing. No manufacturer-hosted document was found."
+    }
+  ]
 }
