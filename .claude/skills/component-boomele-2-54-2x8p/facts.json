@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-boomele-2-54-2x8p-manufacturer",
+      "record_id": "rec-boomele-2-54-2x8p",
+      "source_id": "src-boomele-2-54-2x8p-drawing",
+      "class": "PROJECT_STATE",
+      "value": "BOOMELE(Boom Precision Elec)",
+      "unit": "NONE",
+      "conditions": "Mirror copy only",
+      "locator": "src-boomele-2-54-2x8p-drawing title block, physical PDF index 0, printed none printed",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-boomele-2-54-2x8p-exact-identity",
+      "record_id": "rec-boomele-2-54-2x8p",
+      "source_id": "src-boomele-2-54-2x8p-primary-unavailable",
+      "class": "PROJECT_STATE",
+      "value": "2.54-2*8P: 16-position 2.54 mm shrouded THT 16-pin header",
+      "unit": "NONE",
+      "conditions": "Exact orderable variant needs a manufacturer-hosted document",
+      "locator": "Requested table: manufacturer-hosted drawing for 2.54-2*8P",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-boomele-2-54-2x8p-lcsc-identity",
+      "record_id": "rec-boomele-2-54-2x8p",
+      "source_id": "src-boomele-2-54-2x8p-lcsc",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C3406",
+        "manufacturer": "BOOMELE(Boom Precision Elec)",
+        "mpn": "2.54-2*8P",
+        "variant": "LCSC product page C3406: brand BOOMELE(Boom Precision Elec), model 2.54-2*8P, 2x8 2.54 mm shrouded box header, through hole, vertical; stock observed 2026-12-18 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Identity section: src-boomele-2-54-2x8p-lcsc ld+json name/sku/mpn/brand row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-boomele-2-54-2x8p-ratings",
+      "record_id": "rec-boomele-2-54-2x8p",
+      "source_id": "src-boomele-2-54-2x8p-drawing",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "current_A": 1,
+        "temp_C": "-55..+105",
+        "withstand_VAC_1min": 600,
+        "insulation_Mohm_min": 5000,
+        "contact_mohm_max": 30,
+        "solder": "220 C 10 s max"
+      },
+      "unit": "A / V / C / mOhm / MOhm",
+      "conditions": "Technical data list of the parametric drawing; agrees with the LCSC listing's 1A.",
+      "locator": "Specification list rows, physical PDF index 0, printed none printed",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-boomele-2-54-2x8p-body",
+      "record_id": "rec-boomele-2-54-2x8p",
+      "source_id": "src-boomele-2-54-2x8p-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "length_mm": 27.92,
+        "inner_length_mm": 25.62,
+        "pin_span_mm": 17.78,
+        "width_mm": 9.0,
+        "height_mm": 8.8,
+        "key_slot_mm": 4.5,
+        "tail_below_mm": 3.3,
+        "contact_square_mm": 0.64,
+        "shroud": "box, keyed",
+        "key": "slot on one long side"
+      },
+      "unit": "mm",
+      "conditions": "Parametric dimensions evaluated at n = 8; body length tolerance +/-0.5.",
+      "locator": "Top, front and end view figures and dimension table, physical PDF index 0, printed none printed",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-boomele-2-54-2x8p-land",
+      "record_id": "rec-boomele-2-54-2x8p",
+      "source_id": "src-boomele-2-54-2x8p-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "pitch_mm": 2.54,
+        "row_pitch_mm": 2.54,
+        "hole_mm": 1.0,
+        "mounting": "through hole"
+      },
+      "unit": "mm",
+      "conditions": "Drawn P.C.B Layout (2xn Ø1.0); matches the KiCad stock IDC-Header_2x08_P2.54mm_Vertical pattern, not checked on a board here.",
+      "locator": "P.C.B layout figure, physical PDF index 0, printed none printed",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-boomele-2-54-2x8p-pinout",
+      "record_id": "rec-boomele-2-54-2x8p",
+      "source_id": "src-boomele-2-54-2x8p-doepfer-bus",
+      "class": "PROJECT_STATE",
+      "value": "Doepfer 16-pin module bus rows bottom to top -12V, GND, GND, GND, +12V, +5V, CV, Gate; with the ribbon stripe on pin 1 this is pins 1-2 -12V, 3-8 GND, 9-10 +12V, 11-12 +5V, 13-14 CV, 15-16 Gate. The box key admits a keyed ribbon socket one way only, but which side the key faces relative to pin 1 and the -12V stripe is not standardised; a cable crimped the other way still reverses the supply.",
+      "unit": "NONE",
+      "conditions": "Stripe-to-pin-1 convention, pin-1 marking and key orientation need a mated check with a real Eurorack cable.",
+      "locator": "Figure bus connectors of A-100 modules, 16 pin version",
+      "provenance": "REFERENCE-DESIGN",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-boomele-2-54-2x8p-cable",
+      "record_id": "rec-boomele-2-54-2x8p",
+      "source_id": "src-boomele-2-54-2x8p-doepfer-bus",
+      "class": "PROJECT_STATE",
+      "value": "Mates a standard 2x8 IDC ribbon socket (Eurorack 16-to-16 power cable); the cable is external and not part of a board BOM.",
+      "unit": "NONE",
+      "conditions": "Cable socket identity and mated height are not recorded in this repository.",
+      "locator": "Section Power Supply and System Bus (a100t_e.htm), female sockets paragraph",
+      "provenance": "REFERENCE-DESIGN",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-boomele-2-54-2x8p-procurement",
+      "record_id": "rec-boomele-2-54-2x8p",
+      "source_id": "src-boomele-2-54-2x8p-lcsc",
+      "class": "PROJECT_STATE",
+      "value": "LCSC C3406 listing observed 2026-12-18; see the source extract for stock and price. No allocation or order exists.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation, consignment acceptance or order.",
+      "locator": "Identity section: src-boomele-2-54-2x8p-lcsc offers row inventoryLevel",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

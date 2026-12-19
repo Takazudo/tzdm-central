@@ -1,0 +1,13 @@
+diff --git a/lib/scan/artifacts.js b/lib/scan/artifacts.js
+index a62a222132402b6f814f21e3e235ebe465fd6050..034c494422f2a0d78287eea2c0612b71ab2f7efe 100644
+--- a/lib/scan/artifacts.js
++++ b/lib/scan/artifacts.js
+@@ -521,7 +521,7 @@ function assertSearchIndex(targets, model, policy) {
+     }
+     const entries = JSON.parse(target.text);
+     const componentEntries = entries.filter((entry) => entry.url.includes(GENERATED_ROUTE_PREFIX));
+-    const missing = model.records.filter((record) => !componentEntries.some((entry) => entry.url.endsWith(`/records/${record.identity.slug}`)));
++    const missing = model.records.filter((record) => !componentEntries.some((entry) => entry.url.replace(/\/$/, "").endsWith(`/records/${record.identity.slug}`)));
+     if (missing.length > 0) {
+         fail("PUBLICATION_POLICY", `${missing.length} record(s) are not searchable`, {
+             missing: missing.map((record) => record.identity.slug).slice(0, REPORTED_LIMIT),
