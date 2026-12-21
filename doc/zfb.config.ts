@@ -9,6 +9,19 @@ const site = zudoDoc({
   siteName: "tzdm",
   siteUrl: "https://tzdm.zudolab.dev",
   trailingSlash: true,
+  favicon: {
+    svg: "/favicon.svg",
+    ico: "/favicon.ico",
+    png32: "/favicon-32x32.png",
+    png16: "/favicon-16x16.png",
+  },
+  metaTags: {
+    description: true,
+    keywords: false,
+    ogImage: "/img/social-card.png",
+    ogSiteName: true,
+    twitterCard: "summary_large_image",
+  },
   home: { image: { src: "/panel.svg", width: 320, height: 126, alt: "Two knobs for attenuation and offset" }, introMarkdown: "Takazudo Modular develops compact synthesizer modules. Start with [tzdm-ao](/docs/project/), our first attenuverter and offset design. Compare [eleven panel studies](/docs/research/) or trace [component usage](/docs/project/catalog/).", sitemapHeading: "Explore tzdm" },
   // Required by the v1 asset URLs (FOOTPRINT_ASSET_BASE / MODEL_ASSET_BASE
   // in the package are root-absolute) — this already is the default, kept
