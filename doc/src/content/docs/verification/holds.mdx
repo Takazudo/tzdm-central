@@ -1,0 +1,61 @@
+---
+title: "Holds of all modules"
+description: "Everything that must be measured or decided before a prototype order, combined for the twelve modules."
+sidebar_position: 2
+---
+
+Every module is on physical hold. This page combines the holds of all twelve, so that one set of parts settles as many as possible. Each module's Next actions page keeps the full text.
+
+## Five small purchases settle most of it
+
+| Buy | Measure | Settles |
+| --- | --- | --- |
+| One lot of WQP518MA jacks, with nuts and washers | Terminals on the [fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit), body size, nut and washer | The pad drills of **all twelve** modules |
+| One shrouded and one open header, one power cable | Side of the key slot against pin 1, height with the cable plugged | The header of eleven modules |
+| One toggle of each type | Which contact closes with the lever up | ab, osc, ar |
+| One NOISE2, on a breadboard | Current, size, restart after a short supply dip, pink output | noise |
+| One AS3340A in DIP, on a breadboard | Start, frequency, tracking, sync | osc |
+
+The fit coupon itself is only a set of files so far. It must be made too.
+
+## Holds shared by several modules
+
+| Hold | Modules | Settled by |
+| --- | --- | --- |
+| **Jack pad drills:** the drawing does not prove the terminal sizes | all | Jacks on the fit coupon |
+| WQP518MA has no order code | all | Choose a supplier and an exact name |
+| Sizes of nuts, washers, knobs, plugs and screw heads are trial values | all | Measure the supplied parts |
+| Panel material and thickness | all | Choose with the panel artwork |
+| Side of the key slot against pin 1 is assumed | osc, ab 1U, noise 3U, mix5, sh, fold, mix4, ar, vcf | One header and one cable |
+| Height of the plugged cable is estimated | all except p-mult | Measure it |
+| An open header allows a cable shifted by one row, which the diodes do not stop | ao, b-mult, ab 3U, noise 1U | Check the cable every time |
+| Only the jack nuts hold the board | all with a cable; most critical in ao 1U, ab 3U, noise 3U, mix4, ar, vcf | Plug the cable and push the knobs on a real board |
+| Clearances below 0.1 mm after tolerances | almost all boards; for example mix4 has 0.00 mm left at the board edge and vcf 0.02 mm | Fit one board |
+| Lever direction of the toggles | ab, osc, ar | One toggle and a meter |
+| Pin numbers of the BAV199 are not printed in its data sheet | ao, b-mult, osc, ab, sh | One part and a meter |
+| Data sheets read from distributor copies: fuse, BAV99, BAV70, BAT54A, BCM857BS, toggles, button, lamp, −5 V regulator, slew capacitor | all except ao and p-mult | Read the makers' originals |
+| Rotations in the placement files are KiCad's | all except p-mult | Compare with the preview of the assembly house |
+
+## Holds of single modules
+
+| Module | Hold | Settled by |
+| --- | --- | --- |
+| [ao](https://tzdm-ao.zudolab.dev/docs/project/next-actions/) | Plugging the cable again within 100 ms exceeds the inrush limit | Known limit; owner's decision |
+| ao | Load on the soft-start transistors is read from curves for more copper than the board has | Bench |
+| ao | Pots with a centre click: the position of the click | Measure loose samples, then the owner decides |
+| ao | White lamp at 0.53 mA may be too dim | Look at one lamp |
+| ao | Housing depth of the pots differs between two sources | Measure one pot |
+| [p-mult](https://tzdm-p-mult.zudolab.dev/docs/project/next-actions/) | 3U: centred holes need sliding nuts | Look at the rails of the case |
+| [osc](https://github.com/Takazudo/tzdm-osc/blob/main/doc/src/content/docs/project/next-actions.mdx) | The octave switch needs a shim of 1.5 mm and a slot for its key | Try one switch in a panel |
+| osc | Height of the plugged board connectors, 11 mm spacers | Measure one pair |
+| [ab](https://github.com/Takazudo/tzdm-ab/blob/main/doc/src/content/docs/project/next-actions.mdx) | Silver contacts at microamps | Test weak signals, or use the gold version 2MS1T1B1M2RES |
+| ab | 1U: the header shroud can reach 0.07 mm into the space of the next module | Fit one board |
+| [noise](https://github.com/Takazudo/tzdm-noise/blob/main/doc/src/content/docs/project/next-actions.mdx) | NOISE2: current, size and restart are not published | One chip on a breadboard |
+| noise | Gap under the chip socket | Measure one socket |
+| [sh](https://github.com/Takazudo/tzdm-sh/blob/main/doc/src/content/docs/project/next-actions.mdx) | Leakage of the real board sets the droop | Drift of a cleaned board |
+| sh | Pulse length: the data sheet does not name its curves | Measure on a real chip |
+| sh, [ar](https://github.com/Takazudo/tzdm-ar/blob/main/doc/src/content/docs/project/next-actions.mdx) | Feel and bounce of the button | Try one button |
+| [fold](https://github.com/Takazudo/tzdm-fold/blob/main/doc/src/content/docs/project/next-actions.mdx) | FOLD pot may not reach zero: 500 Ω allowed, silent below 190 Ω | Measure the pots. 560 kΩ for R19 covers it |
+| [mix4](https://github.com/Takazudo/tzdm-mix4/blob/main/doc/src/content/docs/project/next-actions.mdx) | The control pins of the SSI2164 reach 5.9 V, and the maker shows curves only to 3.3 V | Bench |
+
+b-mult, mix5 and vcf have no further holds of their own before an order. Open questions about sound and accuracy are on the [bench page](/docs/verification/bench/).

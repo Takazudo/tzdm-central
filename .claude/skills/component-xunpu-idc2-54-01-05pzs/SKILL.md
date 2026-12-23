@@ -1,23 +1,20 @@
 ---
 name: component-xunpu-idc2-54-01-05pzs
-description: Resolve exact XUNPU IDC2.54-01-05PZS (LCSC C7501626) Eurorack 10-pin shrouded THT alternate power header evidence - identity, bus pinout, body, land, limits and open checks. Use whenever IDC2.54-01-05PZS, C7501626, a Eurorack power header choice or a power-connector substitution is relevant.
+description: "Central record of the shared part XUNPU IDC2.54-01-05PZS: identity, order code, pins, limits and open checks. Use whenever IDC2.54-01-05PZS, its footprint or a substitution is relevant in any tzdm module."
 ---
 
-# Exact component evidence owner
+# XUNPU IDC2.54-01-05PZS: central evidence owner
 
-Run `pnpm circuit:check`, read every local JSON record, and cite fact/source IDs with conditions and exact locators. Keep the record aligned with its inventory line and direct-routing case. Preserve `SOURCE UNAVAILABLE`, `UNSOURCED` and `NEEDS BENCH`; never replace exact-orderable evidence with memory, family data or same-name vendor data. A drawing does not qualify procurement, physical fit or a circuit.
+Run `pnpm circuit:check`, read every local JSON record, and cite fact and source IDs with their conditions and locators. Keep `SOURCE UNAVAILABLE`, `UNSOURCED` and `NEEDS BENCH` as they are; never replace evidence for the exact order code with memory, family data or a same-name part of another maker.
 
-This is a central library record: its inventory line is not fitted (`dnp: true`, no placements) because central has no board. A design repository that fits it owns its own placement, nets and fit evidence.
+This is the master record for all tzdm modules. Its inventory line is not fitted (`dnp: true`, no placements), because central has no board. Each module keeps its own copy with its placements, nets and calculations, and pins this record in `circuit/central-parts.json`. After a change here, follow `catalog/README.md`.
 
 ## Human component reference
 
-- [rec-idc2-54-01-05pzs](/docs/components/records/idc2-54-01-05pzs/): XUNPU IDC2.54-01-05PZS (Eurorack 10-pin power header, shrouded (keyed box header, THT, XUNPU second source))
+- [rec-idc2-54-01-05pzs](/docs/components/records/idc2-54-01-05pzs/): XUNPU IDC2.54-01-05PZS (2x5 shrouded header, 2.54 mm (THT))
 
-See the [component catalog](/docs/components/catalog/) and [cross-component rules](/docs/components/integration/). The generated pages project only records selected in `circuit/publication/selection.json`; these JSON files remain the evidence source.
+See the [component catalog](/docs/components/catalog/) and [cross-component rules](/docs/components/integration/). The generated pages show only records selected in `circuit/publication/selection.json`; these JSON files remain the evidence source.
 
 ## Open review points
 
-- Only the LCSC-hosted drawing was inspected (MANUFACTURER_MIRROR); no manufacturer-hosted copy is retained, so every dimensional and rating fact is NEEDS BENCH.
-- Pinout follows the Doepfer A-100 bus figure: pins 1-2 -12V (red stripe), then GND, then +12V.
-- MPN mismatch: the LCSC model IDC2.54-01-05PZS is not in the XunPu table, which names IDC2.54-01-10PZS for 10 pins (N counts total pins). Confirm with XunPu or LCSC before ordering under either code.
-- LCSC stock was only 210 on 2026-12-18; treat it as a second source to C5665, not the primary choice.
+- IDC2.54-01-05PZS: 7 facts are not confirmed by a manufacturer document or need a bench check. See its OPEN coverage entries.

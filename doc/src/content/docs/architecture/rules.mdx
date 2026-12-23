@@ -1,0 +1,68 @@
+---
+title: "Common rules"
+description: "Rules that apply to every tzdm module, and the steps to add a module or change a shared part."
+sidebar_position: 4
+---
+
+A module may break a rule only with a reason on its Decisions page.
+
+## Honest status words
+
+- **Digital design complete** means that drawings, simulation and checks pass. It does not mean that the module works.
+- **Physical hold** means that nothing may be ordered before the [holds](/docs/verification/holds/) are settled and the owner decides.
+- A check that did not run is reported as NOT RUN with its reason. No board is called validated, qualified or released.
+- Every page says whether a number is measured, simulated, calculated or read from a data sheet.
+
+## Signals
+
+| Subject | Rule |
+| --- | --- |
+| Supply | ±12 V from the 10-pin header. The 5 V a module needs is made on its own board |
+| Empty input | 0 V, through the switch contact of the jack |
+| Depth knobs | −1 to the left, 0 in the middle, +1 to the right |
+| Clockwise | More, louder or longer |
+| Outputs | Survive a short to ground |
+| Trigger level | About 1.7 to 1.8 V, with a lower level to switch off |
+| Pitch | 1 V per octave |
+
+## Hardware
+
+- **Look at the [shared parts](/docs/project/catalog/) before choosing a new part.** A second type of jack, pot or op amp needs a reason.
+- Use the shrouded power header wherever the board has room.
+- Jacks to the left, knobs to the right.
+- The jack pad drills are the same in every module and wait for one measurement. Do not change them in one module alone.
+- Panels stay without artwork until the panel design for all modules is made.
+- Panel and board sizes: [dimensions](/docs/architecture/dimensions/).
+
+## Files and checks
+
+- The circuit is code: `hardware/shared/gen/spec.py`. Schematic, netlist, board, parts list and 3D model are generated from it and never edited by hand.
+- Every module runs its checks in GitHub: one job for the evidence and the site, one with a pinned KiCad for the boards. A rebuild must give identical files.
+- Part evidence follows `circuit/WORKFLOW.md`. Nobody invents an order code or fills a gap from memory.
+- Documentation, labels and commit messages are in English.
+- Never commit SPICE models or programs whose licence forbids it, such as the models of Texas Instruments and the program of NOISE2.
+
+## Names
+
+| Thing | Form | Example |
+| --- | --- | --- |
+| Repository | `tzdm-` and a short function | `tzdm-mix4` |
+| Board | Repository name and format | `tzdm-mix4-3u` |
+| Documentation site | Repository name and `.zudolab.dev` | `tzdm-mix4.zudolab.dev` |
+
+## Change a shared part in central first
+
+1. Change the record in central, run `pnpm circuit:check` and `pnpm circuit:generate`, and merge it.
+2. In each module that uses the part, copy the changed facts.
+3. Run `node circuit/checks/central-parts.mjs --update` with the path of a central checkout. It writes the new commit and hashes to the lock file.
+4. Run the module's checks and merge.
+
+Until step 3 a module stays on the older version of central, and its check still passes: the lock names one exact commit.
+
+## Add a module
+
+1. Read this section, the [shared circuits](/docs/architecture/shared-circuits/) and the [dimensions](/docs/architecture/dimensions/).
+2. Start from the finished module that is closest, and copy its structure, checks and part records.
+3. Plan circuit, width and parts first. Then build the circuit with its simulation, the board with its fit check, and the documentation.
+4. When it is merged, add it to `catalog/hub.json` and `catalog/modules.json` here, run `node catalog/where-used.mjs --update`, and write its section in the [module index](/docs/project/).
+5. A part that a second module starts to use moves into central's records.

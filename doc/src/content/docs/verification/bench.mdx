@@ -1,0 +1,55 @@
+---
+title: "Bench tests"
+description: "Recommended tests for the first board of every module: the common sequence, then what is special in each module."
+sidebar_position: 3
+---
+
+**Status: NOT RUN.** No board exists. These tests are for the first board of each module, outside the case.
+
+## Every module starts with the same steps
+
+Use a bench supply with a current limit. **Stop at the first step that fails.**
+
+| Step | Do | Expect |
+| --- | --- | --- |
+| 1. Shorts, no power | Measure header pins 1 and 9 and each supply to ground | No short |
+| 2. Rails | Switch on ±12 V with the limit below. Measure `VCC` and `VEE` | At least 11.3 V each way |
+| 3. Current | Read both rails with nothing patched | At most the value below |
+| 4. References | Measure `+5V` and `-5V` where they exist | 4.75 to 5.25 V, closer with a REF5050 |
+| 5. DC | Measure each output with open inputs | See the module |
+| 6. Function | Work through the module's own table | |
+| 7. Short | Connect each output to ground for ten seconds | It recovers at once |
+| 8. Stability | Look at each output with a long cable and an oscilloscope | No oscillation |
+
+Write every value down, with the board revision. These are the first measurements of each design.
+
+## Limits and special tests of each module
+
+| Module and its table | Current limit | Expected +12 V / −12 V | The most important question |
+| --- | --- | --- | --- |
+| [ao](https://tzdm-ao.zudolab.dev/docs/verification/bench-procedures/) | see its page | up to 40 / 40 mA | Error of the summing stage, lamps at 0.53 mA, soft start |
+| p-mult | no power | – | All jacks of a group connected, no contact between groups |
+| [b-mult](https://tzdm-b-mult.zudolab.dev/docs/project/how-to-use/#test-a-new-board-outside-the-case-first) | 50 mA | 6 / 6, 3U 12 / 12 mA | Input and outputs equal within 0.5 mV |
+| [osc](https://github.com/Takazudo/tzdm-osc/blob/main/doc/src/content/docs/verification/bench.mdx) | 60 mA | up to 45 / 45 mA | Start, tracking over five octaves, drift, sync |
+| [ab](https://github.com/Takazudo/tzdm-ab/blob/main/doc/src/content/docs/project/how-to-use.mdx#test-a-new-board-outside-the-case-first) | 50 mA | 3 / 3 mA | Lever direction, 10 mV signals through the contacts |
+| [noise](https://github.com/Takazudo/tzdm-noise/blob/main/doc/src/content/docs/project/how-to-use.mdx#test-a-new-board-outside-the-case-first) | 50 mA | 22 / 6 mA | Restart after a short dip, slope of each colour |
+| [mix5](https://github.com/Takazudo/tzdm-mix5/blob/main/doc/src/content/docs/project/how-to-use.mdx#test-a-new-board-outside-the-case-first) | 50 mA | 8 / 8 mA | Silence in the middle, hum, scratching knobs |
+| [sh](https://github.com/Takazudo/tzdm-sh/blob/main/doc/src/content/docs/project/how-to-use.mdx#test-a-new-board-outside-the-case-first) | 50 mA | 15 / 6 mA | Drift over 60 seconds, pulse length |
+| [fold](https://github.com/Takazudo/tzdm-fold/blob/main/doc/src/content/docs/project/how-to-use.mdx#test-a-new-board-outside-the-case-first) | 60 mA | 25 / 17 mA | Number and symmetry of the folds, jump when the CV steps |
+| [mix4](https://github.com/Takazudo/tzdm-mix4/blob/main/doc/src/content/docs/project/how-to-use.mdx#test-a-new-board-outside-the-case-first) | 100 mA | 55 / 51 mA | DC with all channels closed, crosstalk |
+| [ar](https://github.com/Takazudo/tzdm-ar/blob/main/doc/src/content/docs/project/how-to-use.mdx#test-a-new-board-outside-the-case-first) | 60 mA | 25 / 15 mA | Real times, and that the longest one completes |
+| [vcf](https://github.com/Takazudo/tzdm-vcf/blob/main/doc/src/content/docs/project/how-to-use.mdx#test-a-new-board-outside-the-case-first) | 100 mA | 40 / 38 mA | Tracking, warm-up drift, DC at low cutoffs |
+
+osc and noise have a stage **before** step 2: their special chip stays out until the supplies are measured. osc, fold, ar and vcf have trimmers, which are set after the common steps.
+
+## Tests that need two modules or the case
+
+- **Pitch:** tune two oscillators from one CV over five octaves, once directly and once through b-mult and ab. There should be no audible difference.
+- **Triggers:** drive sh and ar from the gates and clocks you really use, also short and slow ones.
+- **Hum and noise by ear:** in the case, with the other modules running. No limit exists yet.
+- **Power on and off:** listen to mix4 and vcf when the case is switched.
+- **Mechanics:** plug and unplug the power cable, and push the knobs furthest from the jacks. By calculation the boards of mix4 and vcf bend back 0.4 mm at 10 N.
+
+## Record a run
+
+Copy `circuit/templates/project-docs/verification/bring-up.mdx` in the module's repository. Results go into the module, and anything that changes a shared part goes into [central's record](/docs/architecture/rules/#change-a-shared-part-in-central-first).

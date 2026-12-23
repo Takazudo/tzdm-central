@@ -1,8 +1,30 @@
 ---
 title: "Decision log"
-description: "Why AO comes first."
+description: "Decisions that concern all modules or central itself."
 sidebar_position: 1
 ---
+
+Decisions about one module are in that module's own repository.
+
+## 2026-12-23 · Central is the first place to look
+
+**Owner's decision.** tzdm-central is the hub for all tzdm modules. Parts used by several modules are collected here, and every module repository points here first.
+
+How it is done was chosen during the work:
+
+- **Checked copies instead of links.** Each module keeps its own copy of a shared part record and compares it with one pinned commit of central. A module so builds without a network and without a second repository.
+- **Master records for shared parts only.** A part that a single module uses stays in that module. The [parts list](/docs/project/catalog/) still shows it.
+- **Two separate tracks.** The parts list describes the current designs. The import of [release data](/docs/architecture/#release-data-has-its-own-contract) stays as it was.
+
+## 2026-12-23 · Rules for all modules
+
+| Decision | By |
+| --- | --- |
+| A shrouded power header wherever the board has room | Owner |
+| Panel artwork waits until several modules exist | Owner |
+| Documentation sites are named after the repository, under `zudolab.dev` | Owner |
+| One jack, WQP518MA, with the same held pad drills everywhere | Development |
+| Two-layer boards where they route completely, four layers otherwise | Development |
 
 ## 2026-12-16 · First implementation
 

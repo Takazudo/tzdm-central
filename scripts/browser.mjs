@@ -2,11 +2,12 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {readFileSync,mkdirSync} from 'node:fs'
 import {hash} from '../catalog/import.mjs'
+const {modules}=JSON.parse(readFileSync('catalog/hub.json','utf8'))
 const url='http://127.0.0.1:8831'
 const browser=await chromium.launch({executablePath:process.env.CHROME, args:['--enable-unsafe-swiftshader']})
 const out=process.env.CAPTURES
 if(out)mkdirSync(out,{recursive:true})
-const routes=['/','/docs/project/','/docs/components/','/docs/research/','/docs/architecture/','/docs/verification/','/docs/decisions/','/docs/project/catalog/','/docs/project/next-actions/','/docs/architecture/overview/']
+const routes=['/','/docs/project/','/docs/components/','/docs/research/','/docs/architecture/','/docs/verification/','/docs/decisions/','/docs/project/catalog/','/docs/project/next-actions/','/docs/architecture/overview/','/docs/project/hand-parts/','/docs/architecture/shared-circuits/','/docs/architecture/dimensions/','/docs/architecture/rules/','/docs/verification/holds/','/docs/verification/bench/']
 try{
  for(const colorScheme of ['light','dark'])for(const width of [390,1440]){
   const height=width===390?844:900
@@ -18,8 +19,8 @@ try{
     await page.evaluate(()=>document.fonts.ready)
     if(port===8831){
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://tzdm.zudolab.dev'+path)
-      if(path==='/docs/project/')await page.locator('#tzdm-ao-1u').waitFor({timeout:4000})
-      if(path==='/docs/components/'){const text=await page.locator('body').innerText();assert.doesNotMatch(text,/No component record/);for(const mpn of ['PZ254V-12-10P','BH254VS-10P','2.54-2*5P','IDC2.54-01-05PZS','2.54-2*8P'])assert(text.includes(mpn),mpn)}
+      if(path==='/docs/project/')for(const {id} of modules)await page.locator('#'+id).waitFor({timeout:4000})
+      if(path==='/docs/components/'){const text=await page.locator('body').innerText();assert.doesNotMatch(text,/No component record/);for(const mpn of ['PZ254V-12-10P','BH254VS-10P','2.54-2*5P','IDC2.54-01-05PZS','2.54-2*8P','WQP518MA','OPA4197IPWR'])assert(text.includes(mpn),mpn)}
     }
     const metric=await page.evaluate(()=>{
       const h=document.querySelector('h1')||document.body, css=getComputedStyle(h),box=h.getBoundingClientRect()

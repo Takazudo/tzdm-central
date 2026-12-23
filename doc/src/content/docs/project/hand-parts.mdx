@@ -1,0 +1,63 @@
+---
+title: "Hand-soldered and separately bought parts"
+description: "Parts that JLCPCB does not fit or does not have, and lines with little stock, for all twelve modules."
+sidebar_position: 3
+---
+
+The small parts on the rear of each board can be placed by the assembly house. **The parts here need you**: you buy them elsewhere, solder them yourself, or buy them early because few are left. The stock numbers are readings of JLCPCB's public pages from 23 December 2026. Read them again before any order. Nothing is ordered or reserved. **A full set** means one of every version of every module: seventeen modules.
+
+## These parts come from another shop
+
+| Part | Where | Needed for a full set | Note |
+| --- | --- | --- | --- |
+| Jack WQP518MA | No order code adopted | 93 | Choose a supplier, then measure one lot before any board is ordered |
+| Quad amplifier SSI2164S-TU | Thonk, £3.80 | mix4 3, vcf 2 | The V2164D (C7558095) fits too, but had no stock |
+| Oscillator chip AS3340AD | Thonk | osc 1 | Solder it last, after the −5 V check |
+| Noise chip NOISE2 | [Electric Druid](https://electricdruid.net/product/noise2-white-pink-generator/), €3.75 before tax | noise 1U 1, 3U 1 | Pushed into a socket, after the 5 V check |
+| Three-position toggle 2MS3T1B1M2QES | No order code | osc 1, ar 1 | |
+| 11 mm spacers between the two boards | No order code | osc 4 | Measure one mated pair of board connectors first |
+| Audio pot 500 kΩ PTV09A-4020F-A504 | DigiKey, 988 in stock. JLCPCB (C5830003) had none | sh 1 | |
+| Array ACASA1003U1003P1AT, fusible resistor FRC32C2B2R2JTP | JLCPCB pre-order, no stock | ao 1U and 3U | No stocked replacement was found |
+| Knobs, jack nuts, washers, screws, power cables | Open | all with those parts | The checks use trial sizes. Measure the real ones |
+
+## These lines are short at JLCPCB
+
+| Part | Order code | Stock | Needed for a full set |
+| --- | --- | --- | --- |
+| Trimmer 20 kΩ TC33X-2-203E | C720648 | **7** | osc 1. A 50 kΩ trimmer with 33 kΩ in parallel is the way out |
+| Pot 100 kΩ PTV09A-4025F-B104 | C5830005 | **59** | 21: mix4 10, mix5 6, vcf 4, fold 1 |
+| Pot 10 kΩ PTV09A-4025F-B103 | C7262626 | 117 | 16: ao 2 + 2, osc 5, fold 3, ar 2, vcf 2 |
+| Octave switch SRBV160803 | C470374 | 157 | osc 1 |
+| Dual op amp OPA2197IDR | C139363 | 167 | 4: ab 1 + 1, mix4 1, vcf 1 |
+| 5 V reference REF5050AIDGKR | C194571 | 170 | 4: ao 1 + 1, osc 1, vcf 1 |
+| Shrouded header IDC2.54-01-05PZS | C7501626 | 212 | 9 |
+| Button PTS645SM13SMTR92 LFS | C285488 | 264 | sh 1, ar 1 |
+| Toggle 2MS1T1B1M2QES-5 | C908280 | 310 | 6: osc 1, ab 1 + 2, ar 2 |
+| Quad op amp OPA4197IPWR | C2057327 | 335 | 26, in ten modules |
+| Nickel resistor TFPT0603L1001FV | C143724 | 528 | vcf 1 |
+| PNP pair BCM857BS,115 | C105887 | 662 | ar 1 |
+
+**Buy the 100 kΩ pots first.** A full set takes 21 of 59, and mix4 alone takes ten.
+
+## All panel parts are soldered by hand
+
+Jacks, pots, toggles and lamps are through-hole parts on the front of the board. The button of tzdm-sh and tzdm-ar also stands on the front, but it is a surface-mount part. The panel sets the height of the others, so the order matters:
+
+1. Fit and solder every surface-mount part on the rear. Solder hand-bought chips now too.
+2. Fit the power header on the rear and solder it from the front. Compare its key slot with pin 1 first.
+3. **Clean the board now.** The button must not be washed, and the hold parts of tzdm-sh must be free of flux.
+4. sh and ar: solder the button on the front. Its pads are under the panel later.
+5. Put the other panel parts into the front of the board without solder.
+6. Fit the panel and tighten the nuts of the jacks and toggles.
+7. Press the pots flat on the board, then solder these parts from the rear.
+
+If a module's own board page differs, follow that page.
+
+tzdm-osc has its own order because of its two boards: see its [build guide](https://github.com/Takazudo/tzdm-osc/blob/main/doc/src/content/docs/project/build.mdx).
+
+## Chips that go in last
+
+| Module | Check first | Then fit |
+| --- | --- | --- |
+| tzdm-noise | 4.75 to 5.25 V at pin 1 of the empty socket | NOISE2 |
+| tzdm-osc | −5 V at the pads of the empty place | AS3340AD |
