@@ -113,14 +113,14 @@ def measure(module: str) -> list[dict]:
     from patches import check
     result = []
     for name, jack in jacks(module).items():
-        if jack['direction'] == 'link':
+        if jack['direction'] == 'link' and 'ohm' not in jack:
             continue
         try:
             value = ohms(module, name, jack)
         except KeyError as error:
             raise RuntimeError(f'{module}: the table has a jack that the circuit lacks: {error}') from error
         limit = jack['ohm']
-        if jack['direction'] == 'in':
+        if jack['direction'] != 'out':
             result.append(check(f'{name}: load', value, limit * 0.97, limit * 1.15, 'ohm', 'the table holds the heaviest load over the knob positions'))
         else:
             result.append(check(f'{name}: output resistance', value, None, limit * 1.03, 'ohm', 'the table holds the highest one'))

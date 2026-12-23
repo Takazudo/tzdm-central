@@ -57,7 +57,7 @@ export function render(usage,hub,lines){
   const shared=usage.parts.filter(p=>Object.keys(p.modules).length>1)
   const single=usage.parts.filter(p=>Object.keys(p.modules).length===1)
   const group=p=>GROUPS.find(([,re])=>re.test(line.get(p.manufacturer+' '+p.mpn)?.function??p.function))?.[0]
-  const out=[`${usage.parts.length} different parts are fitted in the twelve modules, ${shared.length} of them in more than one.`]
+  const out=[`${usage.parts.length} different parts are fitted in the thirteen modules, ${shared.length} of them in more than one.`]
   for(const [title] of GROUPS){
     const rows=shared.filter(p=>group(p)===title)
     if(!rows.length)continue

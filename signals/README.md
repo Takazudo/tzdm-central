@@ -41,7 +41,8 @@ Needs Python 3.12, numpy and ngspice 42 (`apt-get install ngspice python3-numpy`
 | --- | --- |
 | `direction` | `in`, `out`, or `link` for a passive multiple |
 | `kinds` | Uses that make sense: `audio`, `cv`, `pitch`, `gate` |
-| `ohm` | Input: the heaviest load over all knob positions. Output: the highest resistance |
+| `with` | Link: the jack it is joined to by copper |
+| `ohm` | Input, or a link with something connected to it: the heaviest load over all knob positions. Output: the highest resistance |
 | `safe_v` | Input: voltages that do no harm |
 | `volts` | Output: lowest and highest voltage |
 | `high_v`, `low_v` | Gate: an output gives at least `high_v` and at most `low_v`; an input is sure to switch at them |

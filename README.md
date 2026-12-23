@@ -1,6 +1,6 @@
 # tzdm · Takazudo Modular
 
-**The first place to look for every tzdm module.** This repository holds what the twelve modules share. Each module's own repository holds its circuit, board and instructions.
+**The first place to look for every tzdm module.** This repository holds what the thirteen modules share. Each module's own repository holds its circuit, board and instructions.
 
 | Question | Page | On the site |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | Do the modules work together? | [Signals between modules](doc/src/content/docs/verification/signals.mdx) | [Open](https://tzdm.zudolab.dev/docs/verification/signals/) |
 | What must be measured before an order? | [Holds](doc/src/content/docs/verification/holds.mdx), [bench tests](doc/src/content/docs/verification/bench.mdx) | [Open](https://tzdm.zudolab.dev/docs/verification/holds/) |
 
-All twelve designs are complete as digital designs. No hardware has been ordered, built or measured. See the [next actions](doc/src/content/docs/project/next-actions.mdx), the [guide to the parts list](catalog/README.md), the [history](doc/src/content/docs/research/index.mdx) and the [deployment runbook](DEPLOY.md).
+All thirteen designs are complete as digital designs. No hardware has been ordered, built or measured. See the [next actions](doc/src/content/docs/project/next-actions.mdx), the [guide to the parts list](catalog/README.md), the [history](doc/src/content/docs/research/index.mdx) and the [deployment runbook](DEPLOY.md).
 
 A circuit-development project documented with [zudo-circuit-doc](https://github.com/Takazudo/zudo-circuit-doc) on top of [zudo-doc](https://github.com/zudolab/zudo-doc).
 

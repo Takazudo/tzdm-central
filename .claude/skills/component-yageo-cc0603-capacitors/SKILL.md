@@ -1,6 +1,6 @@
 ---
 name: component-yageo-cc0603-capacitors
-description: "Central record of the shared YAGEO CC0603 capacitors: CC0603JRNPO9BN100, CC0603JRNPO9BN101, CC0603JRNPO9BN220, CC0603JRNPO9BN470, CC0603JRNPO9BN561, CC0603KRX7R9BB104. Use whenever a YAGEO CC0603 capacitor, its pins, limits, footprint, order code or a substitution is relevant in any tzdm module."
+description: "Central record of the shared YAGEO CC0603 capacitors: CC0603CRNPO9BN4R7, CC0603JRNPO9BN100, CC0603JRNPO9BN101, CC0603JRNPO9BN220, CC0603JRNPO9BN470, CC0603JRNPO9BN561, CC0603KRX7R9BB104. Use whenever a YAGEO CC0603 capacitor, its pins, limits, footprint, order code or a substitution is relevant in any tzdm module."
 ---
 
 # YAGEO CC0603 capacitors: central evidence owner
@@ -11,6 +11,7 @@ This is the master record for all tzdm modules. Its inventory line is not fitted
 
 ## Human component reference
 
+- [rec-cc0603crnpo9bn4r7](/docs/components/records/cc0603crnpo9bn4r7/): YAGEO CC0603CRNPO9BN4R7 (0603)
 - [rec-cc0603jrnpo9bn100](/docs/components/records/cc0603jrnpo9bn100/): YAGEO CC0603JRNPO9BN100 (0603)
 - [rec-cc0603jrnpo9bn101](/docs/components/records/cc0603jrnpo9bn101/): YAGEO CC0603JRNPO9BN101 (0603)
 - [rec-cc0603jrnpo9bn220](/docs/components/records/cc0603jrnpo9bn220/): YAGEO CC0603JRNPO9BN220 (0603)

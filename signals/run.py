@@ -66,7 +66,7 @@ def offline() -> bool:
 def simulate(only: list[str], jobs: int) -> tuple[bool, dict]:
     from patches import PATCHES
     work = [('patches', name, row['run'], ()) for name, row in PATCHES.items() if not only or set(only) & set(row['modules'])]
-    work += [('modules', module, jacks.measure, (module,)) for module in only or engine.HUB if any(j['direction'] != 'link' for j in engine.jacks(module).values())]
+    work += [('modules', module, jacks.measure, (module,)) for module in only or engine.HUB if any('ohm' in j for j in engine.jacks(module).values())]
 
     def one(job):
         start = time.time()

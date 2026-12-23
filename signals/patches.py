@@ -103,7 +103,7 @@ def env_full_depth() -> list[dict]:
     ]
 
 
-@patch('pitch', 'One pitch CV to an oscillator: directly, through b-mult and ab, and split with the passive multiple', 'b-mult', 'ab', 'p-mult', 'osc')
+@patch('pitch', 'One pitch CV to an oscillator: directly, through b-mult and ab, split with the passive multiple, and watched by a scope', 'b-mult', 'ab', 'p-mult', 'osc', 'scopes')
 def pitch() -> list[dict]:
     def cents(rig: Rig, name: str) -> np.ndarray:
         """Error of the summing current against 1 V per octave, relative to 0 V."""
@@ -118,11 +118,15 @@ def pitch() -> list[dict]:
     exact = cents(osc().source('osc.1V/OCT', 'DC 0', 1e-3), 'pitch-exact')
     through = cents(osc().add('mult', 'tzdm-b-mult').add('ab', 'tzdm-ab').source('mult.IN', 'DC 0', 1e-3).cable('mult.OUT 1', 'ab.IN A').cable('ab.OUT', 'osc.1V/OCT'), 'pitch-through')
     split = cents(osc().add('other', 'tzdm-osc', 'pitch').add('mult', 'tzdm-p-mult').source('mult.1', 'DC 0', 1000).cable('mult.2', 'osc.1V/OCT').cable('mult.3', 'other.1V/OCT'), 'pitch-split')
+    plain = cents(osc().source('osc.1V/OCT', 'DC 0', 1000), 'pitch-plain')
+    watched = cents(osc().add('scopes', 'tzdm-scopes').source('scopes.IN 1', 'DC 0', 1000).cable('scopes.OUT 1', 'osc.1V/OCT'), 'pitch-watched')
     # The absolute scale is set by a trimmer of tzdm-osc. What a patch adds is the difference to a perfect source.
     return [
         check('error over five octaves that b-mult and ab add', np.abs(through - exact).max(), None, 1, 'cents', 'about the smallest difference that anyone hears is 3 to 5 cents'),
         check('error per octave of a 1 kohm source that feeds two oscillators through the passive multiple', np.abs(split - exact).max() / 5, 15, 30, 'cents',
               'documented limit of a passive multiple: 1 kohm into 50 kohm loses 2 %. Use b-mult for pitch'),
+        check('error per octave that a row of scopes adds between a 1 kohm source and the oscillator', np.abs(watched - plain).max() / 5, 0.6, 1.5, 'cents',
+              'documented load of the scope: 1 kohm into 1 Mohm loses 0.1 %'),
     ]
 
 
