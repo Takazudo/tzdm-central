@@ -9,6 +9,7 @@ and current limited) everywhere, because TI's licence does not allow its model t
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import importlib.util
 import json
@@ -169,7 +170,10 @@ def rails(sim, nets):
 
 def model(sim, source) -> Path:
     """The module downloads its transistor model once and compares it with the hash in its own code."""
-    sim.fetch(source)
+    sim.CACHE.mkdir(parents=True, exist_ok=True)
+    with open(sim.CACHE / 'lock', 'w') as lock:     # adapters run side by side: nobody may read a half-written file
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        sim.fetch(source)
     return sim.CACHE / source['sha256'][:16]
 
 
