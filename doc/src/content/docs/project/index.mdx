@@ -1,21 +1,126 @@
 ---
-title: "Module registry"
-description: "Takazudo Modular starts with a single channel in two formats."
+title: "Modules"
+description: "The twelve tzdm modules: what each one does, its size, its state and where its design lives."
 sidebar_position: 1
 ---
 
-tzdm (Takazudo Modular) turns the Hole Field panel studies into independently testable modules. We start with **tzdm-ao**. Patch a signal into IN, adjust ATTEN ± to scale or invert it and add manual offset or OFFSET CV. The target is a buffered DC output. This describes intent. Neither variant has bench evidence here.
+tzdm (Takazudo Modular) is a set of small synthesizer modules for Eurorack 3U and Intellijel 1U. **This site is the first place to look.** It holds what the modules share. Each module's own repository holds its circuit, board, panel, checks and instructions.
 
-## tzdm-ao-1u
+**All twelve designs are complete as digital designs. Nothing is ordered, built or measured.** Every board is on physical hold.
 
-The horizontal utility keeps the controls accessible in a 1U row. [Design repository](https://github.com/Takazudo/tzdm-ao) · [Planned 1U documentation](https://tzdm-ao.zudolab.dev/docs/project/tzdm-ao-1u/) · [Usage](/docs/project/catalog/)
+| Module | Function | 1U | 3U | Current, +12 V / −12 V |
+| --- | --- | --- | --- | --- |
+| [tzdm-ao](#tzdm-ao) | Attenuverter and offset | 14HP | 4HP | 40 / 40 mA, limit |
+| [tzdm-p-mult](#tzdm-p-mult) | Passive multiple | 5HP | 2HP | none |
+| [tzdm-b-mult](#tzdm-b-mult) | Buffered multiple | 6HP | 3HP | 6 / 6 mA, 3U 12 / 12 mA |
+| [tzdm-osc](#tzdm-osc) | Oscillator | – | 8HP | 45 / 45 mA, limit |
+| [tzdm-ab](#tzdm-ab) | A/B switch | 6HP | 3HP | 3 / 3 mA |
+| [tzdm-noise](#tzdm-noise) | Four noise colours | 8HP | 3HP | 22 / 6 mA |
+| [tzdm-mix5](#tzdm-mix5) | Five-input mixer | – | 6HP | 8 / 8 mA |
+| [tzdm-sh](#tzdm-sh) | Sample and hold with slew | – | 3HP | 15 / 6 mA |
+| [tzdm-fold](#tzdm-fold) | Wavefolder | – | 6HP | 25 / 17 mA |
+| [tzdm-mix4](#tzdm-mix4) | Four-input mixer with CV | – | 10HP | 55 / 51 mA |
+| [tzdm-ar](#tzdm-ar) | Attack-release envelope | – | 6HP | 25 / 15 mA |
+| [tzdm-vcf](#tzdm-vcf) | Filter and VCA | – | 8HP | 40 / 38 mA |
 
-## tzdm-ao-3u
+The currents are calculated, with nothing patched. Together the 3U versions need about 290 mA from +12 V and 240 mA from −12 V, and 62HP of width.
 
-The vertical design targets a 3U row with the same electrical behavior. [Design repository](https://github.com/Takazudo/tzdm-ao) · [Planned 3U documentation](https://tzdm-ao.zudolab.dev/docs/project/tzdm-ao-3u/) · [Usage](/docs/project/catalog/)
+## Look here for
 
-Both are in development. Follow the [AO tracker](https://github.com/Takazudo/tzdm-ao/issues/1) for design evidence. The [other families](/docs/research/) remain concepts.
+| Question | Page |
+| --- | --- |
+| Which part to use, and who uses it already? | [Shared parts](/docs/project/catalog/) |
+| Which parts are scarce or soldered by hand? | [Hand-soldered and separately bought parts](/docs/project/hand-parts/) |
+| How do the other modules solve this circuit problem? | [Shared circuits](/docs/architecture/shared-circuits/) |
+| How large may a board be, and where do jacks go? | [Panel and board dimensions](/docs/architecture/dimensions/) |
+| Which rules apply to every module? | [Common rules](/docs/architecture/rules/) |
+| What must be measured before an order? | [Holds of all modules](/docs/verification/holds/) |
+| How is the first board tested? | [Bench tests](/docs/verification/bench/) |
 
-## Start here
+## tzdm-ao
 
-[Next action](/docs/project/next-actions/) · [Ownership and data contract](/docs/architecture/) · [Decision log](/docs/decisions/) · [Release gates](/docs/verification/) · [Exact evidence](/docs/components/)
+One channel of attenuverter and offset: scale or invert IN, add a manual offset or OFFSET CV.
+
+- 1U 14HP and 3U 4HP, 103 parts each, four-layer boards 0.8 mm thick
+- [Site](https://tzdm-ao.zudolab.dev/) · [1U](https://tzdm-ao.zudolab.dev/docs/project/tzdm-ao-1u/) · [3U](https://tzdm-ao.zudolab.dev/docs/project/tzdm-ao-3u/) · [Next actions](https://tzdm-ao.zudolab.dev/docs/project/next-actions/) · [Repository](https://github.com/Takazudo/tzdm-ao)
+
+## tzdm-p-mult
+
+Jacks wired tip to tip, one group of four in 1U and two in 3U. No power, only 12.5 mm deep.
+
+- 1U 5HP with 4 jacks, 3U 2HP with 8 jacks
+- [Site](https://tzdm-p-mult.zudolab.dev/) · [How to use](https://tzdm-p-mult.zudolab.dev/docs/project/how-to-use/) · [1U](https://tzdm-p-mult.zudolab.dev/docs/project/tzdm-p-mult-1u/) · [3U](https://tzdm-p-mult.zudolab.dev/docs/project/tzdm-p-mult-3u/) · [Next actions](https://tzdm-p-mult.zudolab.dev/docs/project/next-actions/) · [Repository](https://github.com/Takazudo/tzdm-p-mult)
+
+## tzdm-b-mult
+
+One input to three outputs, each with its own amplifier, exact enough for pitch CV. The 3U has two groups, and B copies A while its input is empty.
+
+- 1U 6HP with 26 parts, 3U 3HP with 45 parts
+- [Site](https://tzdm-b-mult.zudolab.dev/) · [How to use](https://tzdm-b-mult.zudolab.dev/docs/project/how-to-use/) · [1U](https://tzdm-b-mult.zudolab.dev/docs/project/tzdm-b-mult-1u/) · [3U](https://tzdm-b-mult.zudolab.dev/docs/project/tzdm-b-mult-3u/) · [Next actions](https://tzdm-b-mult.zudolab.dev/docs/project/next-actions/) · [Repository](https://github.com/Takazudo/tzdm-b-mult)
+
+## tzdm-osc
+
+Oscillator around the AS3340AD: octave switch, FM, pulse width, soft and hard sync, and four outputs.
+
+- 3U 8HP, two boards with 23 and 143 parts, seven trimmers
+- [Overview](https://github.com/Takazudo/tzdm-osc/blob/main/doc/src/content/docs/project/index.mdx) · [How to use](https://github.com/Takazudo/tzdm-osc/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [Control board](https://github.com/Takazudo/tzdm-osc/blob/main/doc/src/content/docs/project/control/index.mdx) · [Core board](https://github.com/Takazudo/tzdm-osc/blob/main/doc/src/content/docs/project/core/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-osc/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-osc)
+
+## tzdm-ab
+
+A toggle selects IN A or IN B, and an amplifier drives OUT. The 3U holds two independent switches.
+
+- 1U 6HP with 24 parts, 3U 3HP with 38 parts
+- [Overview](https://github.com/Takazudo/tzdm-ab/blob/main/doc/src/content/docs/project/index.mdx) · [How to use](https://github.com/Takazudo/tzdm-ab/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [1U](https://github.com/Takazudo/tzdm-ab/blob/main/doc/src/content/docs/project/tzdm-ab-1u/index.mdx) · [3U](https://github.com/Takazudo/tzdm-ab/blob/main/doc/src/content/docs/project/tzdm-ab-3u/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-ab/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-ab)
+
+## tzdm-noise
+
+White, pink, blue and brown noise at the same time from one NOISE2 chip. Nothing to set.
+
+- 1U 8HP and 3U 3HP, 44 parts and a chip socket each
+- [Overview](https://github.com/Takazudo/tzdm-noise/blob/main/doc/src/content/docs/project/index.mdx) · [How to use](https://github.com/Takazudo/tzdm-noise/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [1U](https://github.com/Takazudo/tzdm-noise/blob/main/doc/src/content/docs/project/tzdm-noise-1u/index.mdx) · [3U](https://github.com/Takazudo/tzdm-noise/blob/main/doc/src/content/docs/project/tzdm-noise-3u/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-noise/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-noise)
+
+## tzdm-mix5
+
+Five inputs, each with a knob from inverted through silent to full, one LEVEL knob and a clip lamp.
+
+- 3U 6HP, 49 parts
+- [Overview](https://github.com/Takazudo/tzdm-mix5/blob/main/doc/src/content/docs/project/index.mdx) · [How to use](https://github.com/Takazudo/tzdm-mix5/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [Board](https://github.com/Takazudo/tzdm-mix5/blob/main/doc/src/content/docs/project/tzdm-mix5-3u/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-mix5/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-mix5)
+
+## tzdm-sh
+
+A trigger or a button takes one sample of IN and holds it. SLEW makes OUT glide to the new value.
+
+- 3U 3HP, 58 parts
+- [Overview](https://github.com/Takazudo/tzdm-sh/blob/main/doc/src/content/docs/project/index.mdx) · [How to use](https://github.com/Takazudo/tzdm-sh/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [Board](https://github.com/Takazudo/tzdm-sh/blob/main/doc/src/content/docs/project/tzdm-sh/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-sh/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-sh)
+
+## tzdm-fold
+
+Folds the peaks of a wave back over themselves, up to four times on each side, by knob and by voltage.
+
+- 3U 6HP, 82 parts, two trimmers
+- [Overview](https://github.com/Takazudo/tzdm-fold/blob/main/doc/src/content/docs/project/index.mdx) · [How to use](https://github.com/Takazudo/tzdm-fold/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [Board](https://github.com/Takazudo/tzdm-fold/blob/main/doc/src/content/docs/project/tzdm-fold-3u/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-fold/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-fold)
+
+## tzdm-mix4
+
+Four inputs and a master, each with a level knob, a CV input and a CV depth knob. Clip lamp, no trimmers.
+
+- 3U 10HP, 157 parts
+- [Overview](https://github.com/Takazudo/tzdm-mix4/blob/main/doc/src/content/docs/project/index.mdx) · [How to use](https://github.com/Takazudo/tzdm-mix4/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [Board](https://github.com/Takazudo/tzdm-mix4/blob/main/doc/src/content/docs/project/tzdm-mix4-3u/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-mix4/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-mix4)
+
+## tzdm-ar
+
+Envelope with RISE and FALL by knob and voltage, three modes, linear or curved, with end and stage pulses.
+
+- 3U 6HP, 145 parts, a four-layer board, one optional trimmer
+- [Overview](https://github.com/Takazudo/tzdm-ar/blob/main/doc/src/content/docs/project/index.mdx) · [How to use](https://github.com/Takazudo/tzdm-ar/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [Board](https://github.com/Takazudo/tzdm-ar/blob/main/doc/src/content/docs/project/tzdm-ar-3u/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-ar/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-ar)
+
+## tzdm-vcf
+
+Filter with low-pass, band-pass and high-pass outputs, and an amplifier for the unfiltered signal.
+
+- 3U 8HP, 134 parts, one trimmer
+- [Overview](https://github.com/Takazudo/tzdm-vcf/blob/main/doc/src/content/docs/project/index.mdx) · [How to use](https://github.com/Takazudo/tzdm-vcf/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [Board](https://github.com/Takazudo/tzdm-vcf/blob/main/doc/src/content/docs/project/tzdm-vcf-3u/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-vcf/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-vcf)
+
+## Where the modules come from
+
+The first ideas are the [eleven panel studies](/docs/research/). Most circuits after tzdm-ao replace a block of the paused [zudo-osc-hole-field](https://github.com/Takazudo/zudo-osc-hole-field) instrument, which was never built. That repository is for reference only.

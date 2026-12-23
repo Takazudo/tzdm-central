@@ -1,11 +1,40 @@
 ---
-title: "Ownership and handoff"
-description: "One export from design to catalog."
+title: "Central and the modules"
+description: "What central holds, what each module holds, and how a module notices that its copy of a shared part is out of date."
 sidebar_position: 1
 ---
 
-AO owns the design, board revisions, population choices, source BOM and dated sourcing evidence. Central owns the [module registry](/docs/project/), canonical part identities and import review. Changes flow from a pinned AO revision into a reviewed central snapshot.
+## Central holds what is shared, a module holds what it builds
 
-[Version 1 schema](/usage-v1.json) · [Offline importer and examples](https://github.com/Takazudo/tzdm-central/tree/main/catalog) · [Assembly policy](/docs/architecture/overview/)
+| Subject | Master |
+| --- | --- |
+| List of modules, common rules, dimensions, shared circuits | Central, this site |
+| What the maker says about a part used by several modules | [Central's part record](/docs/components/) |
+| Which module uses which part | [Shared parts](/docs/project/catalog/), built from the modules' own parts lists |
+| Circuit, board, panel, simulation, parts list, instructions | The module's repository |
+| Where a part sits in a module, and what that means there | The module's own copy of the record |
+| Why a module is the way it is | The module's Decisions page |
 
-Match manufacturer, complete orderable MPN and package option together. Check aliases against the catalog before assigning an ID. A supplier stock code can change. Keep an unknown in the unresolved list with its source and reason until reviewed. See [current usage](/docs/project/catalog/).
+If a page here and a module disagree about that module, the module is right and the page here needs a correction.
+
+## A module keeps a checked copy of each shared part
+
+```mermaid
+flowchart LR
+  C["Central: master record"] -- "pinned commit and hashes" --> L["Module: circuit/central-parts.json"]
+  L --> K["Check in the module"]
+  M["Module: own record with placements"] --> K
+  M -- "parts list" --> U["Central: where-used list"]
+```
+
+A module must build without a network and without a second repository, so it cannot simply point at central. It keeps its own copy instead, and `circuit/checks/central-parts.mjs` compares the two:
+
+- The lock file `circuit/central-parts.json` names one commit of central and holds a hash of every shared fact.
+- The check fails when the maker's facts in the module differ from those of central. **A wanted difference needs a written reason** in the lock file.
+- Facts about the module itself, such as nets, placements and calculated loads, are not compared.
+
+[Common rules](/docs/architecture/rules/#change-a-shared-part-in-central-first) has the steps for a change. The [catalog guide](https://github.com/Takazudo/tzdm-central/tree/main/catalog) has the commands.
+
+## Release data has its own contract
+
+A released board later sends one fixed export of its parts list to central, which a person reviews before it counts. This track has the [version 1 schema](/usage-v1.json) and the [assembly policy](/docs/architecture/overview/). No export is accepted yet. The shared parts list describes the current designs and is no release.
