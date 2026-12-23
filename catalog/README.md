@@ -7,7 +7,7 @@ Two separate things live in this folder:
 
 | File | Purpose |
 | --- | --- |
-| `hub.json` | The twelve modules, their repositories and the commit that the list was built from |
+| `hub.json` | The thirteen modules, their repositories and the commit that the list was built from |
 | `where-used.mjs` | Builds `usage.json` and the tables in `project/catalog.mdx` from the modules' inventories |
 | `usage.json` | The generated list. Do not edit it |
 | `central-parts.mjs` | Master copy of the check that runs in every module as `circuit/checks/central-parts.mjs` |

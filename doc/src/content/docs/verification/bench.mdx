@@ -39,8 +39,9 @@ Write every value down, with the board revision. These are the first measurement
 | [mix4](https://tzdm-mix4.zudolab.dev/docs/project/how-to-use/#test-a-new-board-outside-the-case-first) | 100 mA | 55 / 51 mA | DC with all channels closed, crosstalk |
 | [ar](https://tzdm-ar.zudolab.dev/docs/project/how-to-use/#test-a-new-board-outside-the-case-first) | 60 mA | 25 / 15 mA | Real times, and that the longest one completes |
 | [vcf](https://tzdm-vcf.zudolab.dev/docs/project/how-to-use/#test-a-new-board-outside-the-case-first) | 100 mA | 40 / 38 mA | Tracking, warm-up drift, DC at low cutoffs |
+| [scopes](https://tzdm-scopes.zudolab.dev/docs/project/first-start/) | 150 mA | 80, at most 111 mA / none | Screens and firmware, start of the converter, noise at ±1 V |
 
-osc and noise have a stage **before** step 2: their special chip stays out until the supplies are measured. osc, fold, ar and vcf have trimmers, which are set after the common steps.
+osc and noise have a stage **before** step 2: their special chip stays out until the supplies are measured. **scopes starts from USB, not from the bench supply:** firmware and one screen first. It has no −12 V supply to measure. osc, fold, ar and vcf have trimmers, which are set after the common steps.
 
 ## Tests that need two modules or the case
 
@@ -48,7 +49,7 @@ osc and noise have a stage **before** step 2: their special chip stays out until
 - **Triggers:** drive sh and ar from the gates and clocks you really use, also short and slow ones.
 - **Hum and noise by ear:** in the case, with the other modules running. No limit exists yet.
 - **Power on and off:** listen to mix4 and vcf when the case is switched.
-- **Mechanics:** plug and unplug the power cable, and push the knobs furthest from the jacks. By calculation the boards of mix4 and vcf bend back 0.4 mm at 10 N.
+- **Mechanics:** plug and unplug the power cable, and push the knobs furthest from the jacks. By calculation the boards of mix4 and vcf bend back 0.4 mm at 10 N, and the board of scopes 1.0 mm.
 
 ## Record a run
 

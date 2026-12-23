@@ -20,6 +20,7 @@ sidebar_position: 2
 | [Exponential control](#exponential-control) | tzdm-vcf, tzdm-ar | – |
 | [Hold cell with a guard ring](#hold-cell-with-a-guard-ring) | tzdm-sh | – |
 | [Two boards behind one panel](#two-boards-behind-one-panel) | tzdm-osc | – |
+| [Processor, USB and screens](#processor-usb-and-screens) | tzdm-scopes | – |
 
 ## Power entry
 
@@ -106,3 +107,14 @@ tzdm-sh holds a voltage on 20 nF behind a TMUX6112 switch, and loses about 0.5 m
 ## Two boards behind one panel
 
 When the panel parts fill the board, tzdm-osc shows how to add a second one: 11 mm spacers, two pin connectors, and a rule that nothing which sets the frequency crosses them. [Assembly](https://tzdm-osc.zudolab.dev/docs/project/assembly/)
+
+## Processor, USB and screens
+
+tzdm-scopes is the only module with a processor. Take these blocks from it, with their checks:
+
+- RP2354B with crystal, core supply, BOOT and RUN buttons
+- USB-C for firmware. USB and the rack cannot feed each other
+- A converter from +12 V to 4.5 V with a coil in front, so that its ripple stays out of the rack supply
+- An input that turns ±12 V into the range of the processor and loads the signal with 1 MΩ
+
+[How it works](https://tzdm-scopes.zudolab.dev/docs/architecture/)

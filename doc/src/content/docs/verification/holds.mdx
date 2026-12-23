@@ -1,18 +1,19 @@
 ---
 title: "Holds of all modules"
-description: "Everything that must be measured or decided before a prototype order, combined for the twelve modules."
+description: "Everything that must be measured or decided before a prototype order, combined for the thirteen modules."
 sidebar_position: 2
 ---
 
-Every module is on physical hold. This page combines the holds of all twelve, so that one set of parts settles as many as possible. Each module's Next actions page keeps the full text.
+Every module is on physical hold. This page combines the holds of all thirteen, so that one set of parts settles as many as possible. Each module's Next actions page keeps the full text.
 
-## Five small purchases settle most of it
+## Six small purchases settle most of it
 
 | Buy | Measure | Settles |
 | --- | --- | --- |
-| One lot of WQP518MA jacks, with nuts and washers | Terminals on the [fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit), body size, nut and washer | The pad drills of **all twelve** modules |
-| One shrouded and one open header, one power cable | Side of the key slot against pin 1, height with the cable plugged | The header of eleven modules |
+| One lot of WQP518MA jacks, with nuts and washers | Terminals on the [fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit), body size, nut and washer | The pad drills of **all thirteen** modules |
+| One shrouded and one open header, one power cable | Side of the key slot against pin 1, height with the cable plugged | The header of twelve modules |
 | One toggle of each type | Which contact closes with the lever up | ab, osc, ar |
+| One screen ER-TFT1.47-2, and one [printed holder](https://github.com/Takazudo/tzdm-scopes/tree/main/hardware/tzdm-scopes-3u/cad/holder) with soft foam | Contact side and pin order of its flat cable, fold, fit | scopes |
 | One NOISE2, on a breadboard | Current, size, restart after a short supply dip, pink output | noise |
 | One AS3340A in DIP, on a breadboard | Start, frequency, tracking, sync | osc |
 
@@ -26,10 +27,10 @@ The fit coupon itself is only a set of files so far. It must be made too.
 | WQP518MA has no order code | all | Choose a supplier and an exact name |
 | Sizes of nuts, washers, knobs, plugs and screw heads are trial values | all | Measure the supplied parts |
 | Panels: 0.65 mm of metal beside each screw slot, print process, tolerances | all | [Ask a panel maker](/docs/architecture/panels/#open-before-a-panel-is-ordered) |
-| Side of the key slot against pin 1 is assumed | osc, ab 1U, noise 3U, mix5, sh, fold, mix4, ar, vcf | One header and one cable |
+| Side of the key slot against pin 1 is assumed | osc, ab 1U, noise 3U, mix5, sh, fold, mix4, ar, vcf, scopes | One header and one cable |
 | Height of the plugged cable is estimated | all except p-mult | Measure it |
 | An open header allows a cable shifted by one row, which the diodes do not stop | ao, b-mult, ab 3U, noise 1U | Check the cable every time |
-| Only the jack nuts hold the board | all with a cable; most critical in ao 1U, ab 3U, noise 3U, mix4, ar, vcf | Plug the cable and push the knobs on a real board |
+| Only the jack nuts hold the board | all with a cable; most critical in ao 1U, ab 3U, noise 3U, mix4, ar, vcf, scopes | Plug the cable and push the knobs on a real board |
 | Clearances below 0.1 mm after tolerances | almost all boards; for example mix4 has 0.00 mm left at the board edge and vcf 0.02 mm | Fit one board |
 | Lever direction of the toggles | ab, osc, ar | One toggle and a meter |
 | Pin numbers of the BAV199 are not printed in its data sheet | ao, b-mult, osc, ab, sh | One part and a meter |
@@ -55,6 +56,10 @@ The fit coupon itself is only a set of files so far. It must be made too.
 | sh | Pulse length: the data sheet does not name its curves | Measure on a real chip |
 | sh, [ar](https://tzdm-ar.zudolab.dev/docs/project/next-actions/) | Feel and bounce of the button | Try one button |
 | [fold](https://tzdm-fold.zudolab.dev/docs/project/next-actions/) | FOLD pot may not reach zero: 500 Ω allowed, silent below 190 Ω | Measure the pots. 560 kΩ for R19 covers it |
+| [scopes](https://tzdm-scopes.zudolab.dev/docs/project/next-actions/) | **Contact side and pin order of the screen are read from a drawing.** A mistake can destroy the screen | Compare one real screen with the connector |
+| scopes | Holder, foam and the fold of the flat cable are calculated only | Print one holder, fit one screen |
+| scopes | A push of 10 N on a knob moves its shaft up to the edge of its hole | Push the knobs on a real board |
+| scopes | The firmware has never run on a board | First board, from USB |
 | [mix4](https://tzdm-mix4.zudolab.dev/docs/project/next-actions/) | The control pins of the SSI2164 reach 5.9 V, and the maker shows curves only to 3.3 V | Bench |
 
 p-mult, b-mult, mix5 and vcf have no further holds of their own before an order. Open questions about sound and accuracy are on the [bench page](/docs/verification/bench/).

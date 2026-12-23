@@ -139,6 +139,12 @@ def p_mult(_, __, settings):
     return '* no parts\n', {f'{n + 1}': re.sub(r'\W', '_', nets[ref, 'T']) for n, ref in enumerate(groups['A'])}, None, {}
 
 
+def scopes(sim, _, settings):
+    # IN and OUT of a row are one net. Every row has a source behind a resistor of 1 mohm; the cable goes to the source side of it.
+    text = '* title\n' + sim.inputs_deck(source_ohm=1e-3, **settings) + '\n' + sim.params()
+    return text, {f'{jack} {n}': f's{n}' for n in sim.spec.ROWS for jack in ('IN', 'OUT')}, None, {}
+
+
 def ao(sim, _, settings):
     """The signal bench of tzdm-ao without its lamps, on ideal supplies and references. Parts come from gen/spec.py instead of a KiCad export."""
     folder = Path(sim.__file__).parent
@@ -161,7 +167,7 @@ def ao_parts(spec):
 
 
 ADAPTERS = {'tzdm-ao': ao, 'tzdm-p-mult': p_mult, 'tzdm-b-mult': b_mult, 'tzdm-osc': osc, 'tzdm-ab': ab, 'tzdm-noise': noise, 'tzdm-mix5': mix5, 'tzdm-sh': sh, 'tzdm-fold': fold,
-            'tzdm-mix4': plain, 'tzdm-ar': ar, 'tzdm-vcf': plain}
+            'tzdm-mix4': plain, 'tzdm-ar': ar, 'tzdm-vcf': plain, 'tzdm-scopes': scopes}
 
 
 def rails(sim, nets):

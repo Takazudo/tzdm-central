@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "digest": "fbf2fda0e2b27700fa8af5d800f040deb6ddb99ae54f30e6df3905ff30959f69",
+ "digest": "b6307a4b89766ee694fdc46d4fab2151e9df67d916cb6d91795519f77b826576",
  "ngspice": "42",
  "patches": {
   "voice": [
@@ -150,6 +150,15 @@
     "high": 30,
     "unit": "cents",
     "why": "documented limit of a passive multiple: 1 kohm into 50 kohm loses 2 %. Use b-mult for pitch",
+    "status": "PASS"
+   },
+   {
+    "check": "error per octave that a row of scopes adds between a 1 kohm source and the oscillator",
+    "value": 1.169,
+    "low": 0.6,
+    "high": 1.5,
+    "unit": "cents",
+    "why": "documented load of the scope: 1 kohm into 1 Mohm loses 0.1 %",
     "status": "PASS"
    }
   ],
@@ -882,6 +891,80 @@
     "high": 7.21,
     "unit": "ohm",
     "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-scopes": [
+   {
+    "check": "IN 1: load",
+    "value": 999000.0,
+    "low": 970000.0,
+    "high": 1150000.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT 1: load",
+    "value": 999000.0,
+    "low": 970000.0,
+    "high": 1150000.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN 2: load",
+    "value": 999000.0,
+    "low": 970000.0,
+    "high": 1150000.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT 2: load",
+    "value": 999000.0,
+    "low": 970000.0,
+    "high": 1150000.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN 3: load",
+    "value": 999000.0,
+    "low": 970000.0,
+    "high": 1150000.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT 3: load",
+    "value": 999000.0,
+    "low": 970000.0,
+    "high": 1150000.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN 4: load",
+    "value": 999000.0,
+    "low": 970000.0,
+    "high": 1150000.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT 4: load",
+    "value": 999000.0,
+    "low": 970000.0,
+    "high": 1150000.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
     "status": "PASS"
    }
   ]
