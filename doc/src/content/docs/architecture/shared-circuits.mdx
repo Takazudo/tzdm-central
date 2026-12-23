@@ -56,7 +56,7 @@ Use a 1206 resistor. A short at full voltage puts 0.14 W into it, and up to 0.55
 
 ## Mixer with knobs that invert
 
-tzdm-mix5 serves [five such knobs with two amplifiers](https://github.com/Takazudo/tzdm-mix5/blob/main/doc/src/content/docs/architecture/index.mdx#two-summing-nodes-serve-all-five-knobs). It saves one amplifier per channel, but gives **no separate voltage per channel**. Where each CV needs its own voltage, use the attenuverter above.
+tzdm-mix5 serves [five such knobs with two amplifiers](https://tzdm-mix5.zudolab.dev/docs/architecture/#two-summing-nodes-serve-all-five-knobs). It saves one amplifier per channel, but gives **no separate voltage per channel**. Where each CV needs its own voltage, use the attenuverter above.
 
 ## References
 
@@ -69,19 +69,19 @@ tzdm-mix5 serves [five such knobs with two amplifiers](https://github.com/Takazu
 
 ## Trigger, button and pulse
 
-The sheet `control` of tzdm-sh turns a slow or noisy trigger into one clean pulse: comparator with thresholds of 1.83 V and 1.33 V, a debounced button, and a CD74HC221 with one half for each. **The true outputs of the CD74HC221 are pins 13 and 5.** The old draft had pins 4 and 12, which are inverted. [Details](https://github.com/Takazudo/tzdm-sh/blob/main/doc/src/content/docs/architecture/index.mdx#the-trigger-and-the-button-each-make-their-own-pulse)
+The sheet `control` of tzdm-sh turns a slow or noisy trigger into one clean pulse: comparator with thresholds of 1.83 V and 1.33 V, a debounced button, and a CD74HC221 with one half for each. **The true outputs of the CD74HC221 are pins 13 and 5.** The old draft had pins 4 and 12, which are inverted. [Details](https://tzdm-sh.zudolab.dev/docs/architecture/#the-trigger-and-the-button-each-make-their-own-pulse)
 
-tzdm-ar has gate logic for held gates: an attack-release [state machine](https://github.com/Takazudo/tzdm-ar/blob/main/doc/src/content/docs/architecture/index.mdx#state-logic).
+tzdm-ar has gate logic for held gates: an attack-release [state machine](https://tzdm-ar.zudolab.dev/docs/architecture/#state-logic).
 
 ## Clip lamp
 
-An LM393 compares half of the sum with 0.45 of each rail. The lamp lights at about 90 % of the real supply, and its current flows from rail to rail, never through the signal ground. [Details](https://github.com/Takazudo/tzdm-mix5/blob/main/doc/src/content/docs/architecture/index.mdx#the-clip-lamp-follows-the-real-supply)
+An LM393 compares half of the sum with 0.45 of each rail. The lamp lights at about 90 % of the real supply, and its current flows from rail to rail, never through the signal ground. [Details](https://tzdm-mix5.zudolab.dev/docs/architecture/#the-clip-lamp-follows-the-real-supply)
 
 ## Voltage controlled amplifier
 
 | | Linear 2164 amplifier | LM13700 cell |
 | --- | --- | --- |
-| Page | [tzdm-mix4](https://github.com/Takazudo/tzdm-mix4/blob/main/doc/src/content/docs/architecture/linear-amplifier.mdx) | [tzdm-fold](https://github.com/Takazudo/tzdm-fold/blob/main/doc/src/content/docs/architecture/amplifier-cell.mdx) |
+| Page | [tzdm-mix4](https://tzdm-mix4.zudolab.dev/docs/architecture/linear-amplifier/) | [tzdm-fold](https://tzdm-fold.zudolab.dev/docs/architecture/amplifier-cell/) |
 | Jump at the output when a CV steps | A few mV | 0.3 V typical |
 | Trimmers | None | Two |
 | Upper limit | Exactly gain 1 | Follows the supply |
@@ -93,16 +93,16 @@ An LM393 compares half of the sum with 0.45 of each rail. The lamp lights at abo
 
 | Need | Copy from |
 | --- | --- |
-| Cutoff of a 2164 filter, with temperature compensation | [tzdm-vcf, FREQ control](https://github.com/Takazudo/tzdm-vcf/blob/main/doc/src/content/docs/architecture/frequency-control.mdx) |
-| A current that doubles per volt, for times and rates | [tzdm-ar, exponential converter](https://github.com/Takazudo/tzdm-ar/blob/main/doc/src/content/docs/architecture/exponential-converter.mdx) |
+| Cutoff of a 2164 filter, with temperature compensation | [tzdm-vcf, FREQ control](https://tzdm-vcf.zudolab.dev/docs/architecture/frequency-control/) |
+| A current that doubles per volt, for times and rates | [tzdm-ar, exponential converter](https://tzdm-ar.zudolab.dev/docs/architecture/exponential-converter/) |
 | Pitch of an oscillator | tzdm-osc: the AS3340AD does it inside the chip |
 
 The converter of tzdm-ar has no temperature compensation. Its page lists what is missing for 1 V per octave.
 
 ## Hold cell with a guard ring
 
-tzdm-sh holds a voltage on 20 nF behind a TMUX6112 switch, and loses about 0.5 mV per second. A [ring of copper at the same voltage](https://github.com/Takazudo/tzdm-sh/blob/main/doc/src/content/docs/project/tzdm-sh/index.mdx#the-guard-ring-keeps-leakage-away-from-the-hold-node) keeps leakage away. It only works on a clean board.
+tzdm-sh holds a voltage on 20 nF behind a TMUX6112 switch, and loses about 0.5 mV per second. A [ring of copper at the same voltage](https://tzdm-sh.zudolab.dev/docs/project/tzdm-sh/#the-guard-ring-keeps-leakage-away-from-the-hold-node) keeps leakage away. It only works on a clean board.
 
 ## Two boards behind one panel
 
-When the panel parts fill the board, tzdm-osc shows how to add a second one: 11 mm spacers, two pin connectors, and a rule that nothing which sets the frequency crosses them. [Assembly](https://github.com/Takazudo/tzdm-osc/blob/main/doc/src/content/docs/project/assembly/index.mdx)
+When the panel parts fill the board, tzdm-osc shows how to add a second one: 11 mm spacers, two pin connectors, and a rule that nothing which sets the frequency crosses them. [Assembly](https://tzdm-osc.zudolab.dev/docs/project/assembly/)
