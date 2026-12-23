@@ -43,12 +43,13 @@ JACKS = ('in', 'out', 'link')
 SIZE = {'lamp': 1.9, 'toggle': 2.0}         # type size of a name in mm, 2.4 otherwise; capitals are 0.7 of it
 NAME_Y = {'knob': 7.9, 'toggle': -7.4}      # name below or above its part, -6.55 otherwise
 SCREW_HEAD = 6.0
+WINDOW_WEB = 1.0                            # metal between a window and the next one or the panel edge
 
 
 @dataclass
 class Part:
     ref: str
-    kind: str                               # in, out, link (jacks), knob, octave, toggle, button, lamp, post
+    kind: str                               # in, out, link (jacks), knob, octave, toggle, button, lamp, post, window
     x: float
     y: float
     name: str = ''
@@ -60,6 +61,7 @@ class Part:
     dx: float = 0.0
     dy: float | None = None
     size: float | None = None
+    window: tuple = ()                      # opening of a window: width, height, corner radius; x and y are its middle
 
 
 @dataclass
@@ -231,6 +233,13 @@ def labels(panel):
     return [(p, min(max(x, half(t, s)), panel.w - half(t, s)), y, t, s) for p, x, y, t, s in out]
 
 
+def _to_window(X, Y, p):
+    """Distance from points to the edge of a window, negative inside."""
+    w, h, r = p.window
+    a, b = np.abs(X - p.x) - w / 2 + r, np.abs(Y - p.y) - h / 2 + r
+    return np.hypot(np.maximum(a, 0), np.maximum(b, 0)) + np.minimum(np.maximum(a, b), 0) - r
+
+
 def name_print(panel):
     """(bare fields, print) of all names."""
     fields, ink = [], []
@@ -280,7 +289,7 @@ def contour_lines(panel, fields):
     X, Y = np.meshgrid(np.arange(0, panel.w + STEP, STEP), np.arange(0, panel.h + STEP, STEP))
     d = np.full_like(X, 99.0)
     for p in panel.parts:
-        d = np.minimum(d, np.hypot(X - p.x, Y - p.y) - BARE.get(p.kind, 4.2))
+        d = np.minimum(d, _to_window(X, Y, p) if p.window else np.hypot(X - p.x, Y - p.y) - BARE.get(p.kind, 4.2))
     for line in panel.signal:
         P = panel.points(line)
         for a, b in zip(P, P[1:]):
@@ -342,9 +351,14 @@ def draw(panel: Panel) -> MultiPolygon:
     return _draw(key)
 
 
+def _opening(p):
+    w, h, r = p.window
+    return box(p.x - w / 2 + r, p.y - h / 2 + r, p.x + w / 2 - r, p.y + h / 2 - r).buffer(r, 16)
+
+
 def cut(panel: Panel):
     """The metal: the outline without its holes."""
-    holes = [Point(p.x, p.y).buffer(p.bore / 2, 16) for p in panel.parts]
+    holes = [_opening(p) if p.window else Point(p.x, p.y).buffer(p.bore / 2, 16) for p in panel.parts]
     for x, y, length, width in [(*q, SLOT_L, SLOT_W) for q in slots(panel.w, panel.h)] + panel.holes:
         k = (length - width) / 2
         holes.append(LineString([(x - k, y), (x + k, y)]).buffer(width / 2, 16))
@@ -411,6 +425,27 @@ def slot_on(board, ref: str, x: float, y: float, length: float = SLOT_L, width: 
     board.Add(fp)
 
 
+def window_on(board, part: Part, origin=(100.0, 100.0)) -> None:
+    """Add the outline of a window to Edge.Cuts of a pcbnew board."""
+    import pcbnew
+    point = lambda x, y: pcbnew.VECTOR2I(pcbnew.FromMM(round(origin[0] + part.x + x, 3)), pcbnew.FromMM(round(origin[1] + part.y + y, 3)))
+    w, h, r = part.window
+    a, b, k = w / 2, h / 2, r * (1 - math.sqrt(0.5))
+    sides = [((r - a, -b), (a - r, -b)), ((a, r - b), (a, b - r)), ((a - r, b), (r - a, b)), ((-a, b - r), (-a, r - b))]
+    corners = [((a - r, -b), (a - k, k - b), (a, r - b)), ((a, b - r), (a - k, b - k), (a - r, b)),
+               ((r - a, b), (k - a, b - k), (-a, b - r)), ((-a, r - b), (k - a, k - b), (r - a, -b))]
+    for points in sides + corners:
+        shape = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT if len(points) == 2 else pcbnew.SHAPE_T_ARC)
+        if len(points) == 2:
+            shape.SetStart(point(*points[0]))
+            shape.SetEnd(point(*points[1]))
+        else:
+            shape.SetArcGeometry(*(point(*q) for q in points))
+        shape.SetLayer(pcbnew.Edge_Cuts)
+        shape.SetWidth(pcbnew.FromMM(0.05))
+        board.Add(shape)
+
+
 def meshes(panel: Panel, lift: float, thickness: float = THICKNESS, origin=(100.0, 100.0)) -> list:
     """Metal and print as trimesh meshes in the frame of KiCad's GLB: metres, X right, Y out of the panel front, Z = KiCad Y.
 
@@ -467,8 +502,11 @@ def check(panel: Panel) -> list[str]:
     # A screw stands anywhere along its slot; on threaded rails it is the hole 2.42 mm from the side
     heads = [(x + dx, y) for (x, y), side in zip(slots(panel.w, panel.h), (1, -1)) for dx in (0, side * (SLOT_X - 2.42))]
     gap = lambda b, q, r: math.hypot(max(b[0] - q[0], 0, q[0] - b[2]), max(b[1] - q[1], 0, q[1] - b[3])) - r
+    windows, round_parts = ([p for p in panel.parts if bool(p.window) == k] for k in (True, False))
+    openings = {p.ref: _opening(p) for p in windows}
     for n, b in boxes:
-        for p in panel.parts:
+        out += [f'{n}: {box(*b).distance(o):.2f} mm to {ref}' for ref, o in openings.items() if box(*b).distance(o) < 0.3]
+        for p in round_parts:
             if gap(b, (p.x, p.y), size(p)) < 0.15:
                 out.append(f'{n}: {gap(b, (p.x, p.y), size(p)):.2f} mm to {p.ref}')
         if any(gap(b, q, SCREW_HEAD / 2) < 0.1 for q in heads):
@@ -479,7 +517,13 @@ def check(panel: Panel) -> list[str]:
         if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
             out.append(f'{n} on {k}')
     for q in heads:
-        out += [f'screw head at {p.ref}' for p in panel.parts if math.dist(q, (p.x, p.y)) < SCREW_HEAD / 2 + size(p)]
+        out += [f'screw head at {p.ref}' for p in round_parts if math.dist(q, (p.x, p.y)) < SCREW_HEAD / 2 + size(p)]
+    covers = [('a screw head', q, SCREW_HEAD / 2) for q in heads] + [(p.ref, (p.x, p.y), size(p)) for p in round_parts]
+    for ref, o in openings.items():
+        out += [f'{ref}: under {n}' for n, q, r in covers if o.distance(Point(q)) < r]
+        out += [f'{ref}: meets {k}' for k, other in openings.items() if k < ref and o.distance(other) < WINDOW_WEB]
+        if o.difference(box(WINDOW_WEB, WINDOW_WEB, panel.w - WINDOW_WEB, panel.h - WINDOW_WEB)).area > 1e-9:
+            out.append(f'{ref}: at the edge')
     art, metal = draw(panel), cut(panel)
     if lost := art.difference(metal.buffer(-0.2)).area:
         out.append(f'{lost:.2f} mm2 of print within 0.2 mm of a hole or edge')

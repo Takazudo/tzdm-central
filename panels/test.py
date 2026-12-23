@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import panel_art as A  # noqa: E402
 
 GUIDE = Path(__file__).resolve().parents[1] / 'doc/src/content/docs/architecture/panels.mdx'
-WIDTHS = {2: 9.8, 3: 14.9, 4: 20.0, 5: 25.0, 6: 30.0, 8: 40.3, 10: 50.5, 14: 70.8}
+WIDTHS = {2: 9.8, 3: 14.9, 4: 20.0, 5: 25.0, 6: 30.0, 8: 40.3, 10: 50.5, 12: 60.6, 14: 70.8}
 
 
 def sample(hp: int, h: float) -> A.Panel:
@@ -21,6 +21,8 @@ def sample(hp: int, h: float) -> A.Panel:
     if h == A.H_3U and hp > 3:
         parts.append(A.Part('RV1', 'knob', w / 2, 90.0, 'LEVEL', 6.8, bipolar=True))
         line.append(['J2', 'RV1'])
+    if h == A.H_3U and hp >= 10:
+        parts.append(A.Part('W1', 'window', w / 2, 22.0, window=(33.4, 18.2, 1.5)))
     return A.Panel('mix5', w, h, parts, line)
 
 
@@ -43,12 +45,16 @@ def main() -> None:
     close = sample(4, A.H_3U)
     close.parts[1].y = close.parts[0].y + 10.0
     assert A.check(close), 'a name over a nut is not found'
+    for fault, move in {'under J1': dict(y=30.0), 'at the edge': dict(x=17.0), 'mm to W1': dict(window=(33.4, 24.0, 1.5))}.items():
+        shifted = sample(12, A.H_3U)
+        vars(shifted['W1']).update(move)
+        assert any(fault in found for found in A.check(shifted)), f'a window is not rejected: {fault}'
 
     guide = GUIDE.read_text()
     for quote in (f'{A.THICKNESS:.1f} mm', f'{A.SLOT_L} × {A.SLOT_W} mm', f'{A.SLOT_X} mm', f'{A.MARGIN} mm', f'{A.FIRST} mm', f'{A.PITCH} mm',
                   f'{A.LINE_TOP} mm', f'{A.LINE_FOOT} mm', A.BLACK, A.WHITE):
         assert re.search(re.escape(quote), guide), f'the style guide does not say {quote}'
-    print(f'PASS panel generator: {len(panels)} sample panels, one faulty panel rejected, style guide agrees')
+    print(f'PASS panel generator: {len(panels)} sample panels, four faulty panels rejected, style guide agrees')
 
 
 if __name__ == '__main__':
