@@ -22,6 +22,14 @@ export function digest(fact){
   const value=fact.provenance==='DISTRIBUTOR-IDENTITY'?{lcsc:fact.value.lcsc,manufacturer:fact.value.manufacturer,mpn:fact.value.mpn}:fact.value
   return createHash('sha256').update(JSON.stringify(normalise([value,fact.unit,fact.class,fact.provenance,fact.verdict]))).digest('hex').slice(0,16)
 }
+// A module may add its own remarks after the central conditions, but it may not change them.
+const conditions=fact=>fact.provenance==='DISTRIBUTOR-IDENTITY'?'':normalise(typeof fact.conditions==='string'?fact.conditions:JSON.stringify(fact.conditions??''))
+const entry=fact=>({digest:digest(fact),conditions:conditions(fact)})
+const text=value=>createHash('sha256').update(value).digest('hex').slice(0,16)
+function difference(master,own){
+  if(own.digest!==master.digest)return {local:own.digest,central:master.digest}
+  if(!own.conditions.startsWith(master.conditions))return {local:text(own.conditions),central:text(master.conditions)}
+}
 function shorten(ids,recordId){
   const own='fact-'+recordId.replace(/^rec-/,'')+'-'
   if(ids.every(id=>id.startsWith(own)))return id=>id.slice(own.length)
@@ -39,7 +47,7 @@ export function readRecords(root){
     for(const record of JSON.parse(readFileSync(file,'utf8')).records??[]){
       const own=facts.filter(f=>f.record_id===record.record_id)
       const short=shorten(own.map(f=>f.fact_id),record.record_id)
-      out.set(partKey(record),{record:record.record_id,manufacturer:record.manufacturer,mpn:record.mpn,facts:Object.fromEntries(own.map(f=>[short(f.fact_id),digest(f)]))})
+      out.set(partKey(record),{record:record.record_id,manufacturer:record.manufacturer,mpn:record.mpn,facts:Object.fromEntries(own.map(f=>[short(f.fact_id),entry(f)]))})
     }
   }
   return out
@@ -49,16 +57,24 @@ const shared=facts=>Object.fromEntries(Object.entries(facts).filter(([name])=>!M
 export function compare(lock,local){
   const errors=[],allowed=new Map(lock.deviations.map(d=>[d.part+' '+d.fact,d])),used=new Set()
   let same=0,absent=0
+  if(!lock.parts.length)errors.push('The lock file pins no part')
   for(const d of lock.deviations)if(!d.reason?.trim())errors.push(`${d.part} ${d.fact}: the deviation has no reason`)
   for(const part of lock.parts){
     const key=partKey(part),own=local.get(key)
     if(!own){errors.push(`${key}: pinned, but this repository has no record of it`);continue}
-    for(const [name,expected] of Object.entries(part.facts)){
+    const notCopied=new Set(part.not_copied)
+    for(const [name,master] of Object.entries(part.facts)){
       const actual=own.facts[name],id=key+' '+name
-      if(actual===undefined){absent++;continue}
-      if(actual===expected){same++;continue}
+      if(!actual){
+        if(notCopied.has(name))absent++
+        else errors.push(`${id}: missing here, but the lock file says that it was copied`)
+        continue
+      }
+      if(notCopied.has(name)){errors.push(`${id}: listed as not copied, but it exists here`);continue}
+      const found=difference(master,actual)
+      if(!found){same++;continue}
       const d=allowed.get(id)
-      if(d&&d.local===actual&&d.central===expected){used.add(id);continue}
+      if(d&&d.local===found.local&&d.central===found.central){used.add(id);continue}
       errors.push(`${id}: differs from the central record ${part.record}`)
     }
   }
@@ -71,30 +87,48 @@ export function pin(central,commit,local,previous){
     const master=central.get(key)
     if(!master)continue
     const facts=shared(master.facts)
-    parts.push({manufacturer:own.manufacturer,mpn:own.mpn,record:master.record,facts})
+    const missing=Object.keys(facts).filter(name=>!own.facts[name])
+    parts.push({manufacturer:own.manufacturer,mpn:own.mpn,record:master.record,facts,not_copied:missing})
     for(const [fact,expected] of Object.entries(facts)){
-      const actual=own.facts[fact]
-      if(actual===undefined||actual===expected)continue
-      const old=previous?.deviations.find(d=>d.part===key&&d.fact===fact&&d.local===actual&&d.central===expected)
-      deviations.push({part:key,fact,local:actual,central:expected,reason:old?.reason??''})
+      const found=own.facts[fact]&&difference(expected,own.facts[fact])
+      if(!found)continue
+      const old=previous?.deviations.find(d=>d.part===key&&d.fact===fact&&d.local===found.local&&d.central===found.central)
+      deviations.push({part:key,fact,...found,reason:old?.reason??''})
     }
   }
   return {schema_version:1,central:'https://github.com/Takazudo/tzdm-central',commit,parts,deviations}
 }
+export function assertCentral(source,root){
+  if(!source)throw Error('Usage: central-parts.mjs --update <tzdm-central checkout>')
+  if(resolve(source)===resolve(root)||!existsSync(join(source,'catalog/hub.json')))throw Error(`${source} is not a tzdm-central checkout`)
+}
 function selfTest(){
-  const fact={fact_id:'f',value:{V:40,project_land:'a'},unit:'V',class:'c',provenance:'p',verdict:'v'}
+  const fact={fact_id:'f',value:{V:40,project_land:'a'},unit:'V',class:'c',provenance:'p',verdict:'v',conditions:'at 25 C.'}
   const record=facts=>new Map([['Maker X1',{record:'rec-x1',manufacturer:'Maker',mpn:'X1',facts}]])
-  const good=digest(fact),bad=digest({...fact,value:{V:36}})
-  const lock=pin(record({limits:good,procurement:'x'}),'c',record({limits:good}))
+  const good=entry(fact),bad=entry({...fact,value:{V:36}})
+  const lock=pin(record({limits:good,procurement:good}),'c',record({limits:good}))
+  const errors=(facts,from=lock)=>compare(from,record(facts)).errors.length
+  const differs=pin(record({limits:good}),'c',record({limits:bad}))
+  const accepted={...differs,deviations:differs.deviations.map(d=>({...d,reason:'r'}))}
+  const partial=pin(record({limits:good,size:good}),'c',record({limits:good}))
+  const refuses=(...a)=>{try{assertCentral(...a);return false}catch{return true}}
   const cases=[
-    ['equal records pass',compare(lock,record({limits:good})).errors.length===0],
-    ['a changed value is found',compare(lock,record({limits:bad})).errors.length===1],
+    ['equal records pass',errors({limits:good})===0],
+    ['a changed value is found',errors({limits:bad})===1],
+    ['a changed condition is found',errors({limits:entry({...fact,conditions:'at 85 C.'})})===1],
+    ['an added remark passes',errors({limits:entry({...fact,conditions:'at 25 C. This module stays below.'})})===0],
     ['a missing record is found',compare(lock,new Map()).errors.length===1],
-    ['a module footprint name is ignored',digest({...fact,value:{V:40,project_land:'b'}})===good],
-    ['a deviation needs a reason',compare(pin(record({limits:good}),'c',record({limits:bad})),record({limits:bad})).errors.length===1],
-    ['a deviation with a reason passes',compare({...lock,deviations:[{part:'Maker X1',fact:'limits',local:bad,central:good,reason:'r'}]},record({limits:bad})).errors.length===0],
-    ['a stale deviation is found',compare({...lock,deviations:[{part:'Maker X1',fact:'limits',local:bad,central:good,reason:'r'}]},record({limits:good})).errors.length===1],
-    ['purchase facts are not pinned',!('procurement' in lock.parts[0].facts)]
+    ['a missing fact is found',errors({ratings:good})===1],
+    ['a fact that was never copied passes',errors({limits:good},partial)===0],
+    ['a fact copied later needs a new lock',errors({limits:good,size:good},partial)===1],
+    ['a module footprint name is ignored',entry({...fact,value:{V:40,project_land:'b'}}).digest===good.digest],
+    ['a deviation needs a reason',errors({limits:bad},differs)===1],
+    ['a deviation with a reason passes',errors({limits:bad},accepted)===0],
+    ['a stale deviation is found',errors({limits:good},accepted)===1],
+    ['purchase facts are not pinned',!('procurement' in lock.parts[0].facts)],
+    ['an empty lock fails',compare({parts:[],deviations:[]},new Map()).errors.length===1],
+    ['an update without a path is refused',refuses(undefined,'/a')],
+    ['a module is refused as the source',refuses('/a','/a')]
   ]
   const failed=cases.filter(([,ok])=>!ok)
   for(const [name] of failed)console.error('SELF-TEST FAILED: '+name)
@@ -104,7 +138,8 @@ function selfTest(){
 if(import.meta.main){
   const tests=selfTest(),root=process.cwd(),args=process.argv.slice(2)
   if(args[0]==='--update'){
-    const source=resolve(args[1]??'')
+    assertCentral(args[1],root)
+    const source=resolve(args[1])
     const git=(...a)=>execFileSync('git',['-C',source,...a],{encoding:'utf8'}).trim()
     if(git('status','--porcelain','--',SKILLS))throw Error('The central checkout has uncommitted evidence changes')
     const lock=pin(readRecords(source),git('rev-parse','HEAD'),readRecords(root),existsSync(join(root,LOCK))?json(root,LOCK):undefined)

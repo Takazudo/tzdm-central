@@ -31,6 +31,7 @@ A module must build without a network and without a second repository, so it can
 
 - The lock file `circuit/central-parts.json` names one commit of central and holds a hash of every shared fact.
 - The check fails when the maker's facts in the module differ from those of central. **A wanted difference needs a written reason** in the lock file.
+- A module may add remarks after the conditions of a fact, but it may not change them. A central fact that a module does not copy is listed in the lock file.
 - Facts about the module itself, such as nets, placements and calculated loads, are not compared.
 
 [Common rules](/docs/architecture/rules/#change-a-shared-part-in-central-first) has the steps for a change. The [catalog guide](https://github.com/Takazudo/tzdm-central/tree/main/catalog) has the commands.
