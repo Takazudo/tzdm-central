@@ -1,0 +1,107 @@
+---
+title: "Panel style guide"
+description: "Material, screw slots, print, names, colours and grounding of every tzdm panel, and how to redraw one after a part has moved."
+sidebar_position: 4
+---
+
+**All tzdm panels are black anodised aluminium with one white print, in 1U and in 3U.** This is the owner's decision of 24 December 2026. It replaces the earlier plan with circuit boards as panels.
+
+![Front panels of the twelve tzdm modules at one scale: the 3U panels in the upper row, the 1U panels below](/img/panels.png)
+
+The panels are drawn and checked, but **none has been made**. The [open points](#open-before-a-panel-is-ordered) must be settled with a panel maker first.
+
+## Who decided what
+
+| Subject | Value | By |
+| --- | --- | --- |
+| Material | Black alumite (anodised aluminium), white print only | Owner |
+| Look | Outlines of the parts and the signal path, design 142 "Wide spacing" | Owner |
+| Logo | The white panel logo, unchanged | Owner |
+| Screw places | Top right and bottom left, near the side | Owner |
+| Jack nuts | Black at inputs, red at outputs | Owner |
+| Thickness | 2.0 mm | Development |
+| Slot size | 5.7 × 3.2 mm | Development |
+| Type sizes, distances, line widths | Below | Development |
+
+## Metal
+
+- **2.0 mm aluminium**, the thickness that [Doepfer](https://doepfer.de/a100_man/a100m_e.htm) names for its own panels. Every module has been checked with it.
+- Widths and heights are on the [dimensions page](/docs/architecture/dimensions/).
+- No print and no text on the rear.
+- **Every panel is at ground.** The coating insulates, but nuts scratch through it, so a panel may touch anything it is screwed to. The sleeve contact of every jack is therefore on ground, in all twelve modules.
+- **No joint, pin or bare metal of another net may reach the panel.** A circuit board forgave that, metal does not.
+
+## Two screw slots
+
+| | |
+| --- | --- |
+| Number and place | Two on every width: top right and bottom left |
+| Size | 5.7 × 3.2 mm for M3, long side across the panel |
+| Centre | 3.505 mm from the side, 3.0 mm from the upper or lower edge |
+
+The place is that of the [2HP zudo-blank](https://github.com/Takazudo/zudo-blanks). It frees two corners for the logo and the name. The blank's own slot is 5.2 mm long. That is 0.2 mm too short for threaded strips on some widths, so ours is 0.5 mm longer.
+
+What follows from it:
+
+- **Beside the slot only 0.65 mm of metal is left.** The panel maker must confirm that.
+- With a longer slot the panel can shift sideways. **Line it up by hand before tightening.**
+- On threaded strips the head of a 6 mm wide screw stands up to 0.1 mm over the edge of the next panel. Heads up to 5.5 mm stay inside. Sliding nuts have no such limit.
+
+## Print
+
+The lines show what the panel does. They run round the parts and along the signal, and repeat outwards.
+
+| Element | Rule |
+| --- | --- |
+| Colours | Metal `#1b1c1f` and print `#eeeeea` in pictures. One white, no grey, no second colour |
+| First line | 0.95 mm from the bare ring round a part, or from the signal path |
+| Next lines | Every 3.1 mm |
+| Line width | 0.25 mm at the top of the panel, growing to 0.95 mm at the foot |
+| Signal path | From inputs to outputs, in the order of the circuit |
+| Free edge | No print within 0.6 mm of the panel edge |
+| Black | **More black than white.** Lines stop before names, logo, screws and hardware |
+
+## Names
+
+**A name always stands on bare black, never on a line.** The owner's feedback on the first drafts was that names must be easy to read.
+
+| Text | Type size | Example |
+| --- | --- | --- |
+| Name of a jack or knob | 2.4 mm | `OUT` |
+| Name in a tight place | 2.1 mm, at least 1.9 mm | `CV DEPTH` |
+| Lamps | 1.9 mm | `CLIP` |
+| Name of a switch | 2.0 mm | `MODE` |
+| Position of a switch | 1.65 mm, the middle one 1.4 mm | `LOOP` |
+| Module name | up to 3.1 mm, less on narrow panels | `tzdm-mix5` |
+
+- Capitals are 0.7 of the type size. The typeface is Jost Bold, a free relative of Futura.
+- English, capitals, as short as possible. The names equal those in the module's instructions.
+- Jack names stand above the jack, knob names below the knob.
+- A knob with its zero in the middle has a mark at the top, and − and + at the ends.
+- **Logo at the top left, module name at the bottom right.** On 3HP the logo is split between the two free corners. On 2HP logo and name stand between the screws.
+
+## Jack nuts
+
+Black dress nuts for inputs and for linked jacks, red ones for outputs. The 3D previews show them. The owner named the 3.5 mm dress nuts of [ears-modular](https://ears-modular.com/); their thread has not been compared with the jack yet.
+
+## Redraw a panel after a change
+
+No panel is drawn by hand. The generator lives in [`panels/`](https://github.com/Takazudo/tzdm-central/tree/main/panels) of this repository, and every module keeps a checked copy of it.
+
+1. Move the part in the module's layout, or change its name in the module's `panel.py`.
+2. Run the module's `build.py`. Lines, gaps, names, board file, drawing and 3D model follow.
+3. Look at `drawings/panel-front.svg` and at the 3D preview.
+
+The build stops when a name touches a nut, knob, screw or another name, or when the print meets a hole. A change of the look itself starts here in central: [steps](https://github.com/Takazudo/tzdm-central/tree/main/panels#the-look-changes-for-all-modules).
+
+## Open before a panel is ordered
+
+| Open point | Why it matters |
+| --- | --- |
+| Panel maker | Decides the next three rows |
+| 0.65 mm of metal beside the slot, holes and outline with their tolerances | May need a shorter slot or another place |
+| Print process and thinnest line | The thinnest line is 0.25 mm, and the logo has finer details. Screen print, UV print and laser differ |
+| File format | The modules hold KiCad files, Gerber files and an SVG at real size |
+| Black of the coating against the black nuts | Look at a sample |
+| Thread of the dress nuts on the WQP518MA jack | Try one |
+| Nuts, knobs and screw heads | Their sizes are trial values: [holds](/docs/verification/holds/) |

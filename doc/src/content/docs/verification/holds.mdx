@@ -25,7 +25,7 @@ The fit coupon itself is only a set of files so far. It must be made too.
 | **Jack pad drills:** the drawing does not prove the terminal sizes | all | Jacks on the fit coupon |
 | WQP518MA has no order code | all | Choose a supplier and an exact name |
 | Sizes of nuts, washers, knobs, plugs and screw heads are trial values | all | Measure the supplied parts |
-| Panel material and thickness | all | Choose with the panel artwork |
+| Panels: 0.65 mm of metal beside each screw slot, print process, tolerances | all | [Ask a panel maker](/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Side of the key slot against pin 1 is assumed | osc, ab 1U, noise 3U, mix5, sh, fold, mix4, ar, vcf | One header and one cable |
 | Height of the plugged cable is estimated | all except p-mult | Measure it |
 | An open header allows a cable shifted by one row, which the diodes do not stop | ao, b-mult, ab 3U, noise 1U | Check the cable every time |
@@ -45,7 +45,6 @@ The fit coupon itself is only a set of files so far. It must be made too.
 | ao | Pots with a centre click: the position of the click | Measure loose samples, then the owner decides |
 | ao | White lamp at 0.53 mA may be too dim | Look at one lamp |
 | ao | Housing depth of the pots differs between two sources | Measure one pot |
-| [p-mult](https://tzdm-p-mult.zudolab.dev/docs/project/next-actions/) | 3U: centred holes need sliding nuts | Look at the rails of the case |
 | [osc](https://tzdm-osc.zudolab.dev/docs/project/next-actions/) | The octave switch needs a shim of 1.5 mm and a slot for its key | Try one switch in a panel |
 | osc | Height of the plugged board connectors, 11 mm spacers | Measure one pair |
 | [ab](https://tzdm-ab.zudolab.dev/docs/project/next-actions/) | Silver contacts at microamps | Test weak signals, or use the gold version 2MS1T1B1M2RES |
@@ -58,4 +57,4 @@ The fit coupon itself is only a set of files so far. It must be made too.
 | [fold](https://tzdm-fold.zudolab.dev/docs/project/next-actions/) | FOLD pot may not reach zero: 500 Ω allowed, silent below 190 Ω | Measure the pots. 560 kΩ for R19 covers it |
 | [mix4](https://tzdm-mix4.zudolab.dev/docs/project/next-actions/) | The control pins of the SSI2164 reach 5.9 V, and the maker shows curves only to 3.3 V | Bench |
 
-b-mult, mix5 and vcf have no further holds of their own before an order. Open questions about sound and accuracy are on the [bench page](/docs/verification/bench/).
+p-mult, b-mult, mix5 and vcf have no further holds of their own before an order. Open questions about sound and accuracy are on the [bench page](/docs/verification/bench/).
