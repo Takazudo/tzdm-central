@@ -10,6 +10,7 @@
 | How do other modules solve this circuit problem? | [Shared circuits](doc/src/content/docs/architecture/shared-circuits.mdx) | [Open](https://tzdm.zudolab.dev/docs/architecture/shared-circuits/) |
 | How large may a board be? | [Dimensions](doc/src/content/docs/architecture/dimensions.mdx) | [Open](https://tzdm.zudolab.dev/docs/architecture/dimensions/) |
 | Which rules apply to every module? | [Common rules](doc/src/content/docs/architecture/rules.mdx) | [Open](https://tzdm.zudolab.dev/docs/architecture/rules/) |
+| Do the modules work together? | [Signals between modules](doc/src/content/docs/verification/signals.mdx) | [Open](https://tzdm.zudolab.dev/docs/verification/signals/) |
 | What must be measured before an order? | [Holds](doc/src/content/docs/verification/holds.mdx), [bench tests](doc/src/content/docs/verification/bench.mdx) | [Open](https://tzdm.zudolab.dev/docs/verification/holds/) |
 
 All twelve designs are complete as digital designs. No hardware has been ordered, built or measured. See the [next actions](doc/src/content/docs/project/next-actions.mdx), the [guide to the parts list](catalog/README.md), the [history](doc/src/content/docs/research/index.mdx) and the [deployment runbook](DEPLOY.md).

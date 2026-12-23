@@ -18,6 +18,7 @@ Two separate things live in this folder:
 2. Set the new commits in `hub.json`.
 3. Run `node catalog/where-used.mjs --update <folder>`. It reads each module at the commit in `hub.json`, not its working copy.
 4. Run `node catalog/where-used.mjs --check` and review the difference.
+5. Run the patches and commit their results: [signals/README.md](../signals/README.md#after-a-module-changes).
 
 ## Change a shared part
 

@@ -1,0 +1,37 @@
+name: Signals between modules
+on:
+  pull_request:
+    branches: [main]
+    paths: ['signals/**', 'catalog/hub.json', '.github/workflows/signals.yml']
+  workflow_call:
+    inputs:
+      module:
+        description: The calling module, for example tzdm-vcf. Its commit is simulated with the others at the commits in catalog/hub.json
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  simulate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - if: inputs.module == ''
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - if: inputs.module != ''
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Takazudo/tzdm-central
+          ref: main
+          persist-credentials: false
+      - if: inputs.module != ''
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: module
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ngspice python3-numpy
+      - env:
+          MODULE: ${{ inputs.module }}
+        run: python3 signals/run.py ${MODULE:+--with "$MODULE=module"}
