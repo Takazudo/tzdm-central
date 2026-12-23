@@ -1,0 +1,889 @@
+{
+ "schema_version": 1,
+ "digest": "a6c9ee227fcac1ee9148bf02ee97773a9aefd75178adb4bad41ff5ad200c4bc9",
+ "ngspice": "42",
+ "patches": {
+  "voice": [
+   {
+    "check": "ENV at its top",
+    "value": 8.007,
+    "low": 7.6,
+    "high": 8.45,
+    "unit": "V",
+    "why": "1.6 times the 5 V supply of tzdm-ar",
+    "status": "PASS"
+   },
+   {
+    "check": "largest error of the b-mult copies",
+    "value": 0.04517,
+    "low": null,
+    "high": 1,
+    "unit": "mV",
+    "why": "half a millivolt at rest, doubled for the moving envelope",
+    "status": "PASS"
+   },
+   {
+    "check": "level behind the wavefolder",
+    "value": 3.281,
+    "low": 2.5,
+    "high": 5,
+    "unit": "V peak",
+    "why": "tzdm-fold: about 3 to 4 V",
+    "status": "PASS"
+   },
+   {
+    "check": "the filter opens: LP at the top against LP at rest",
+    "value": 6.714,
+    "low": 3,
+    "high": null,
+    "unit": "times",
+    "why": "an envelope must be clearly audible in the filter",
+    "status": "PASS"
+   },
+   {
+    "check": "silence before the gate, at mix4 OUT",
+    "value": 0.005684,
+    "low": null,
+    "high": 1,
+    "unit": "mV peak",
+    "why": "74 dB below 5 V",
+    "status": "PASS"
+   },
+   {
+    "check": "gain of the mix4 channel at the top",
+    "value": 1.03,
+    "low": 0.97,
+    "high": 1.06,
+    "unit": "times",
+    "why": "tzdm-mix4: gain 1 within 6 %",
+    "status": "PASS"
+   },
+   {
+    "check": "ENV voltage at which mix4 is fully open, depth at 81 %",
+    "value": 7.883,
+    "low": 7.3,
+    "high": 8.1,
+    "unit": "V",
+    "why": "the whole envelope must be heard",
+    "status": "PASS"
+   },
+   {
+    "check": "silence after the release, at mix4 OUT",
+    "value": 0.005691,
+    "low": null,
+    "high": 1,
+    "unit": "mV peak",
+    "why": "74 dB below 5 V",
+    "status": "PASS"
+   }
+  ],
+  "env-full-depth": [
+   {
+    "check": "gain of mix4 when it is fully open",
+    "value": 1.031,
+    "low": 0.97,
+    "high": 1.06,
+    "unit": "times",
+    "why": "tzdm-mix4: gain 1 within 6 %",
+    "status": "PASS"
+   },
+   {
+    "check": "gain of vcf from IN to OUT when it is fully open",
+    "value": 1.016,
+    "low": 0.9,
+    "high": 1.1,
+    "unit": "times",
+    "why": "gain 1 at the top of the GAIN knob",
+    "status": "PASS"
+   },
+   {
+    "check": "ENV voltage at which mix4 is fully open, depth fully right",
+    "value": 4.688,
+    "low": 4.5,
+    "high": 5.5,
+    "unit": "V",
+    "why": "documented: 5 V at full depth covers the whole range, so the top of an 8 V envelope is cut flat",
+    "status": "PASS"
+   },
+   {
+    "check": "ENV voltage at which the GAIN of vcf is fully open, depth fully right",
+    "value": 4.688,
+    "low": 4.5,
+    "high": 5.5,
+    "unit": "V",
+    "why": "documented: 5 V at full depth covers the whole range, so the top of an 8 V envelope is cut flat",
+    "status": "PASS"
+   },
+   {
+    "check": "top of the envelope behind tzdm-ao, ATTEN at +0.625",
+    "value": 4.812,
+    "low": 4.75,
+    "high": 5.25,
+    "unit": "V",
+    "why": "0.625 times 8 V",
+    "status": "PASS"
+   },
+   {
+    "check": "ENV voltage at which mix4 is fully open behind tzdm-ao",
+    "value": 7.478,
+    "low": 7.3,
+    "high": 8.1,
+    "unit": "V",
+    "why": "the whole envelope must be heard",
+    "status": "PASS"
+   }
+  ],
+  "pitch": [
+   {
+    "check": "error over five octaves that b-mult and ab add",
+    "value": 0.2986,
+    "low": null,
+    "high": 1,
+    "unit": "cents",
+    "why": "about the smallest difference that anyone hears is 3 to 5 cents",
+    "status": "PASS"
+   },
+   {
+    "check": "error per octave of a 1 kohm source that feeds two oscillators through the passive multiple",
+    "value": 23.41,
+    "low": 15,
+    "high": 30,
+    "unit": "cents",
+    "why": "documented limit of a passive multiple: 1 kohm into 50 kohm loses 2 %. Use b-mult for pitch",
+    "status": "PASS"
+   }
+  ],
+  "random-melody": [
+   {
+    "check": "samples for each EOC pulse",
+    "value": 1.0,
+    "low": 1,
+    "high": 1,
+    "unit": "samples",
+    "why": "one pulse, one sample",
+    "status": "PASS"
+   },
+   {
+    "check": "held notes that were measured",
+    "value": 5.0,
+    "low": 3,
+    "high": null,
+    "unit": "notes",
+    "why": "enough to judge",
+    "status": "PASS"
+   },
+   {
+    "check": "the held voltage is the voltage at IN this long before the switch opened",
+    "value": 17.8,
+    "low": null,
+    "high": 20,
+    "unit": "us",
+    "why": "tzdm-sh charges its capacitor with a time constant of 20 us or less. Within 1 mV",
+    "status": "PASS"
+   },
+   {
+    "check": "movement of OUT while it holds",
+    "value": 0.1673,
+    "low": null,
+    "high": 1,
+    "unit": "mV",
+    "why": "about one cent, while the output drives the 100 kohm of 1V/OCT",
+    "status": "PASS"
+   },
+   {
+    "check": "movement of IN in the same time",
+    "value": 3.974,
+    "low": 0.5,
+    "high": null,
+    "unit": "V",
+    "why": "shows that the hold was tested",
+    "status": "PASS"
+   }
+  ],
+  "gates": [
+   {
+    "check": "EOC pulses for three gates",
+    "value": 3.0,
+    "low": 3,
+    "high": 3,
+    "unit": "pulses",
+    "why": "one at the end of each envelope",
+    "status": "PASS"
+   },
+   {
+    "check": "second envelopes for three EOC pulses",
+    "value": 3.0,
+    "low": 3,
+    "high": 3,
+    "unit": "envelopes",
+    "why": "each EOC starts one",
+    "status": "PASS"
+   },
+   {
+    "check": "height of the second envelope",
+    "value": 7.775,
+    "low": 7.6,
+    "high": 8.45,
+    "unit": "V",
+    "why": "a short trigger gives the full height in AR",
+    "status": "PASS"
+   },
+   {
+    "check": "SYNC pulses for three STG pulses",
+    "value": 3.0,
+    "low": 3,
+    "high": 3,
+    "unit": "pulses",
+    "why": "the comparator of tzdm-osc switches cleanly",
+    "status": "PASS"
+   },
+   {
+    "check": "samples for a pulse wave of 100 Hz and 5 V",
+    "value": 1.0,
+    "low": 0.9,
+    "high": 1.1,
+    "unit": "per period",
+    "why": "also with a wave that goes below 0 V",
+    "status": "PASS"
+   }
+  ],
+  "mixdown": [
+   {
+    "check": "the ab output follows the chosen input",
+    "value": 0.6871,
+    "low": null,
+    "high": 5,
+    "unit": "mV",
+    "why": "exact at the jack; a few millivolts while the wave moves",
+    "status": "PASS"
+   },
+   {
+    "check": "noise that leaks from the other input of ab",
+    "value": -100.5,
+    "low": null,
+    "high": -60,
+    "unit": "dB",
+    "why": "not audible beside the chosen signal",
+    "status": "PASS"
+   },
+   {
+    "check": "mix5 against the sum that its knobs ask for",
+    "value": 1.066,
+    "low": null,
+    "high": 3,
+    "unit": "%",
+    "why": "100 kohm sources and pots at their nominal values; the edge of the saw is left out",
+    "status": "PASS"
+   },
+   {
+    "check": "highest peak at mix5 OUT",
+    "value": 3.655,
+    "low": 2,
+    "high": 10,
+    "unit": "V",
+    "why": "three 5 V signals at half gain stay below clipping",
+    "status": "PASS"
+   },
+   {
+    "check": "gain of ao with ATTEN at -0.5",
+    "value": -0.4996,
+    "low": -0.51,
+    "high": -0.49,
+    "unit": "times",
+    "why": "inverted and halved",
+    "status": "PASS"
+   }
+  ]
+ },
+ "modules": {
+  "tzdm-ao": [
+   {
+    "check": "IN: load",
+    "value": 100900.0,
+    "low": 97000.0,
+    "high": 114999.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OFFSET CV: load",
+    "value": 100900.0,
+    "low": 97000.0,
+    "high": 114999.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT: output resistance",
+    "value": 0.1352,
+    "low": null,
+    "high": 1.03,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-b-mult": [
+   {
+    "check": "IN: load",
+    "value": 998900.0,
+    "low": 960300.0,
+    "high": 1138500.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT 1: output resistance",
+    "value": 6.287,
+    "low": null,
+    "high": 7.21,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT 2: output resistance",
+    "value": 6.287,
+    "low": null,
+    "high": 7.21,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT 3: output resistance",
+    "value": 6.287,
+    "low": null,
+    "high": 7.21,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-osc": [
+   {
+    "check": "1V/OCT: load",
+    "value": 99900.0,
+    "low": 96030.0,
+    "high": 113849.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "FM: load",
+    "value": 99900.0,
+    "low": 96030.0,
+    "high": 113849.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "PWM: load",
+    "value": 99900.0,
+    "low": 96030.0,
+    "high": 113849.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "SYNC: load",
+    "value": 91610.0,
+    "low": 87300.0,
+    "high": 103499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "SYNC: pulses counted between 0.5 and 2 V",
+    "value": 3.0,
+    "low": 3,
+    "high": 3,
+    "unit": "pulses",
+    "why": "three were sent",
+    "status": "PASS"
+   },
+   {
+    "check": "SIN: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "TRI: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "SAW: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "PUL: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-ab": [
+   {
+    "check": "IN A: load",
+    "value": 907300.0,
+    "low": 873000.0,
+    "high": 1034999.9999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN B: load",
+    "value": 998000.0,
+    "low": 873000.0,
+    "high": 1034999.9999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT: output resistance",
+    "value": 6.287,
+    "low": null,
+    "high": 7.21,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-noise": [
+   {
+    "check": "WHITE: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "PINK: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "BLUE: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "BROWN: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-mix5": [
+   {
+    "check": "IN 1: load",
+    "value": 99900.0,
+    "low": 96030.0,
+    "high": 113849.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN 2: load",
+    "value": 99900.0,
+    "low": 96030.0,
+    "high": 113849.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN 3: load",
+    "value": 99900.0,
+    "low": 96030.0,
+    "high": 113849.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN 4: load",
+    "value": 99900.0,
+    "low": 96030.0,
+    "high": 113849.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN 5: load",
+    "value": 99900.0,
+    "low": 96030.0,
+    "high": 113849.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT: output resistance",
+    "value": 6.287,
+    "low": null,
+    "high": 7.21,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-sh": [
+   {
+    "check": "IN: load",
+    "value": 998900.0,
+    "low": 960300.0,
+    "high": 1138500.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "TRIG: load",
+    "value": 82960.0,
+    "low": 79540.0,
+    "high": 94299.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "TRIG: pulses counted between 1.2 and 2 V",
+    "value": 3.0,
+    "low": 3,
+    "high": 3,
+    "unit": "pulses",
+    "why": "three were sent",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT: output resistance",
+    "value": 6.287,
+    "low": null,
+    "high": 7.21,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-fold": [
+   {
+    "check": "IN: load",
+    "value": 100400.0,
+    "low": 96030.0,
+    "high": 113849.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "FOLD CV: load",
+    "value": 50450.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "BIAS CV: load",
+    "value": 219800.0,
+    "low": 212430.0,
+    "high": 251849.99999999997,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-mix4": [
+   {
+    "check": "IN 1: load",
+    "value": 50950.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN 2: load",
+    "value": 50950.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN 3: load",
+    "value": 50950.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "IN 4: load",
+    "value": 50950.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "CV 1: load",
+    "value": 50450.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "CV 2: load",
+    "value": 50450.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "CV 3: load",
+    "value": 50450.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "CV 4: load",
+    "value": 50450.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "MASTER CV: load",
+    "value": 50450.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT: output resistance",
+    "value": 1.486,
+    "low": null,
+    "high": 2.06,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-ar": [
+   {
+    "check": "SIG: load",
+    "value": 71060.0,
+    "low": 67900.0,
+    "high": 80500.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "SIG: pulses counted between 1.2 and 2 V",
+    "value": 3.0,
+    "low": 3,
+    "high": 3,
+    "unit": "pulses",
+    "why": "three were sent",
+    "status": "PASS"
+   },
+   {
+    "check": "RISE CV: load",
+    "value": 356600.0,
+    "low": 339500.0,
+    "high": 402499.99999999994,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "FALL CV: load",
+    "value": 356600.0,
+    "low": 339500.0,
+    "high": 402499.99999999994,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "ENV: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "BIP: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "EOC: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "STG: output resistance",
+    "value": 999.0,
+    "low": null,
+    "high": 1030.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-vcf": [
+   {
+    "check": "IN: load",
+    "value": 99900.0,
+    "low": 96030.0,
+    "high": 113849.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "FREQ CV: load",
+    "value": 50200.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "RES CV: load",
+    "value": 50200.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "GAIN CV: load",
+    "value": 50200.0,
+    "low": 48500.0,
+    "high": 57499.99999999999,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "LP: output resistance",
+    "value": 1499.0,
+    "low": null,
+    "high": 1545.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "BP: output resistance",
+    "value": 1499.0,
+    "low": null,
+    "high": 1545.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "HP: output resistance",
+    "value": 1499.0,
+    "low": null,
+    "high": 1545.0,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "OUT: output resistance",
+    "value": 2.228,
+    "low": null,
+    "high": 7.21,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ]
+ }
+}
