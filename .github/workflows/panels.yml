@@ -1,0 +1,17 @@
+name: Panel generator
+on:
+  pull_request:
+    branches: [main]
+    paths: ['panels/**', 'doc/src/content/docs/architecture/panels.mdx', '.github/workflows/panels.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --break-system-packages numpy==2.5.3 contourpy==1.4.0 shapely==2.2.0 fonttools==4.69.1 trimesh==5.2.6
+      - run: python3 panels/test.py
