@@ -57,6 +57,8 @@ Decision of the owner, 24 December 2026. **A board comes from JLCPCB with every 
 
 - Choose parts that JLCPCB has in stock for assembly. The second choice is its [Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service), the third is to [send it our own parts](https://jlcpcb.com/help/article/how-to-consign-parts-to-jlcpcb).
 - This holds for the parts on the front too: jacks, pots, sliders, switches, buttons and lamps.
+- **The placement file lists every soldered part**, front and rear, also a part that we send to JLCPCB. A part that is plugged in is not listed, its socket is. JLCPCB asks for the [centroid](https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly), so a through-hole part gets the middle of its pads. tzdm-ao still gives the footprint origin for its jacks, pots and power header. Shift those in JLCPCB's preview.
+- A surface-mount part on the front, such as a button or lamp, needs the front paste layer in the Gerbers.
 - What is left for us: printed rings and lamp rods, panel, washers, nuts, knobs, and parts that are plugged in.
 - A part that cannot follow the rule is listed with its reason: [parts that do not fit the rule yet](/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
 
