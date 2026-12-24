@@ -41,8 +41,8 @@ LINE_TOP, LINE_FOOT = 0.25, 0.95            # line width at the top and at the f
 FIRST, PITCH = 0.95, 3.1                    # first line from the bare metal round a part, then from line to line
 
 STEP = 0.08                                 # sampling grid of the distance field
-BARE = {'knob': 5.5, 'octave': 7.5, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2}     # radius without print; jacks and trimmers 4.2
-HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 7.0, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}     # radius of what covers the panel; nuts 4.0, the washer of the octave switch 7.0
+BARE = {'knob': 5.5, 'octave': 8.0, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2}     # radius without print; jacks and trimmers 4.2
+HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 7.5, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}     # radius of what covers the panel; nuts 4.0, the octave switch has the 15 mm knob
 JACKS = ('in', 'out', 'link')
 SIZE = {'lamp': 1.9, 'toggle': 2.0}         # type size of a name in mm, 2.4 otherwise; capitals are 0.7 of it
 NAME_Y = {'knob': 7.9, 'trimmer': 6.55, 'toggle': -7.4}      # name below or above its part, -6.55 otherwise
@@ -248,7 +248,7 @@ def labels(panel):
             out += [(p, p.x + dx, p.y + 3.9, t, 2.0) for t, dx in (('\u2212', -4.7), ('+', 4.7))]
         if p.kind == 'octave':
             # Alps drawing 7: the flat faces down at the first position, so a D knob starts at the top and turns 30 degrees per step
-            out += [(p, *polar(p, 9.3, 30 * i), t, 1.8) for i, t in enumerate(('\u22122', '\u22121', '0', '+1', '+2', '+3'))]
+            out += [(p, *polar(p, 10.0, 30 * i), t, 1.8) for i, t in enumerate(('\u22122', '\u22121', '0', '+1', '+2', '+3'))]
     # A name near the side moves inwards until it fits
     half = lambda t, s: text_width(t, s) / 2 + 0.7
     return [(p, min(max(x, half(t, s)), panel.w - half(t, s)), y, t, s) for p, x, y, t, s in out]
