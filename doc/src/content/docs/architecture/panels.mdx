@@ -126,7 +126,7 @@ JLCPCB is to solder the jacks before a panel is there, so they stand a little un
 
 ## Jack nuts
 
-Black dress nuts for inputs, red ones for outputs. A jack named `OUT` is red also when it is only joined to its input, as on tzdm-scopes. The jacks of tzdm-p-mult have no direction, so theirs are black. The 3D previews show them. The owner named the 3.5 mm dress nuts of [ears-modular](https://ears-modular.com/); their thread has not been compared with the jack yet.
+Black dress nuts for inputs, red ones for outputs. A jack named `OUT` is red also when it is only joined to its input, as on tzdm-scopes. The jacks of tzdm-p-mult have no direction, so theirs are black. The 3D previews show them. The owner named the 3.5 mm dress nuts of [ears-modular](https://ears-modular.com/); the shop names the WQP518MA as fitting and gives an M6 superfine thread. Their thickness is not given: measure it, 2.0 mm is the limit.
 
 ## Redraw a panel after a change
 
@@ -142,10 +142,10 @@ The build stops when a name touches a nut, knob, screw or another name, or when 
 
 | Open point | Why it matters |
 | --- | --- |
-| Panel maker | Decides the next three rows |
-| 0.7 to 0.9 mm of metal beside the screw holes, holes and outline with their tolerances | May need another place |
-| Print process and thinnest line | The thinnest line is 0.25 mm, and the logo has finer details. Screen print, UV print and laser differ |
-| File format | The modules hold KiCad files, Gerber files and an SVG at real size |
+| Panel maker | Decides the next three rows. Proposed: [JLCCNC sheet metal](https://jlccnc.com/capabilities/sheet-metal-fabrication), which offers 5052 aluminium of 1.5 mm, black anodising, and silkscreen or laser marking. No panel has been quoted yet |
+| 0.7 to 0.9 mm of metal beside the screw holes, holes and outline with their tolerances | May need another place. JLCCNC gives ±0.1 mm for cut holes and ±0.2 mm in general, asks for 1 mm between two holes, and names no limit for hole to edge ([guidelines](https://jlccnc.com/help/article/sheet-metal-fabrication-guidelines), read on 24 December 2026) |
+| Print process and thinnest line | The thinnest line is 0.25 mm. **The logo is finer: at its 1U height of 5.3 mm the fish and the feather tips are thinner than 0.1 mm**, so a silkscreen will probably lose the fish and round off the bird. The letters `tzdm` stay. A laser is finer, but its mark is light grey rather than white. Compare samples |
+| File format | JLCCNC needs a STEP file, and a DXF file for the print. [`order/make.py`](https://github.com/Takazudo/tzdm-central/tree/main/order) writes both |
 | Black of the coating against the black nuts | Look at a sample |
-| Thread of the dress nuts on the WQP518MA jack | Try one |
+| Thickness of the dress nuts | Measure one. 2.0 mm at most |
 | Nuts, knobs and screw heads | Their sizes are trial values: [holds](/docs/verification/holds/) |
