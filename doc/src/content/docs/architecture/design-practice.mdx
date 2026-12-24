@@ -51,6 +51,14 @@ Lamps in mix4 and mix5 draw their current from rail to rail. The logic supply is
 
 A copied fault reaches every module. The mounting slots of the Bourns pot were 10.6 mm apart from centre to centre, but the drawing means their outer edges. Eight modules had the fault, and no check found it, because all agreed with each other. For each dimension, ask **from where to where** it goes.
 
+### Read every page before you write "the data sheet does not say"
+
+The slider of five modules has a lamp. The hole drawing on page 2 names its pins L, E and B without a polarity. The circuit on page 4 says it plainly: B is plus, E is minus, L is a dummy. That page was missed, L was taken as plus, and 13 lamps on five boards would have stayed dark. Every check passed, because the checks used the same wrong reading.
+
+- **Search the text of the whole document** for each pin name, and for "+", "polarity", "circuit" and "dummy", before a pin is recorded as unknown.
+- **Read the polarity from a circuit or a pin table,** not from a hole drawing. Write its page into the part record.
+- **A guess about a pin is a reason to look again,** not only a line in the list of holds.
+
 ### Use the complete order code
 
 `LM13700MX/NOPB` and `LM13700M/NOPB` are different orders. Shops shorten names: the ending of the small Alpha pots, which says whether they click, is missing at the shop. Write the maker's complete name and the shop's own name side by side.
