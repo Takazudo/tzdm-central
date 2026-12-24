@@ -57,7 +57,7 @@ const KIND_LABEL: Record<string, string> = {
   post: "board screw",
 };
 
-// Picture sizes in mm: 10 and 15 mm knobs, 6 mm small pot shaft, 8 mm nuts, 6 mm screw heads, 2.05 mm slider lever.
+// Picture sizes in mm: 6 mm small pot shaft, 8 mm nuts, 6 mm screw heads, 2.05 mm slider lever.
 function Jack({ out }: { out: boolean }) {
   return (
     <>
@@ -71,14 +71,47 @@ function Jack({ out }: { out: boolean }) {
   );
 }
 
-function Knob({ radius, angle }: { radius: number; angle: number }) {
+// Jtung LS10125ZW (10 mm) and QL15125ZW (15 mm), drawn after the seller's photos: grooved side, turned top, white line from the centre to the edge.
+const KNOBS = {
+  small: { radius: 5, teeth: 36, line: 0.7 },
+  large: { radius: 7.5, teeth: 48, line: 0.85 },
+};
+
+// Light on a turned face makes two bright fans. They stay where they are when the knob turns.
+const FANS = [44, 38, 32, 26, 20, 14, 8];
+
+function fan(radius: number, half: number): string {
+  const angle = (half * Math.PI) / 180;
+  const x = (radius * Math.sin(angle)).toFixed(2);
+  const y = (radius * Math.cos(angle)).toFixed(2);
+  return `M0 0L-${x} -${y}A${radius} ${radius} 0 0 1 ${x} -${y}zM0 0L${x} ${y}A${radius} ${radius} 0 0 1 -${x} ${y}z`;
+}
+
+function Knob({ size, angle }: { size: keyof typeof KNOBS; angle: number }) {
+  const { radius, teeth, line } = KNOBS[size];
+  const pitch = (2 * Math.PI * (radius - 0.2)) / teeth;
+  const top = radius - 0.55;
+  const rings = Array.from({ length: Math.floor(top / 0.4) }, (_, i) => (i + 1) * 0.4);
   return (
     <>
-      <circle cx="0.5" cy="0.8" r={radius + 0.1} opacity="0.4" />
+      <circle cx="0.6" cy="0.95" r={radius + 0.1} opacity="0.45" />
       <g transform={`rotate(${angle})`}>
-        <circle r={radius - 0.12} fill="#303136" stroke="#6b6d75" stroke-width="0.24" />
-        <circle r={radius * 0.82} fill="#1b1c1f" />
-        <path d={`M0 ${-radius * 0.3}V${-radius * 0.95}`} stroke="#f5f5f1" stroke-width="0.6" />
+        <circle r={radius - 0.25} fill="#060607" />
+        <circle r={radius - 0.2} fill="none" stroke="#4a4b51" stroke-width="0.4" stroke-dasharray={`${pitch * 0.6} ${pitch * 0.4}`} />
+      </g>
+      <circle r={top} fill="#19191c" stroke="#45464c" stroke-width="0.12" />
+      <g transform="rotate(-20)" fill="#fff" fill-opacity="0.04">
+        {FANS.map((half) => (
+          <path d={fan(top, half)} />
+        ))}
+      </g>
+      <g fill="none" stroke="#000" stroke-width="0.1" opacity="0.35">
+        {rings.map((r) => (
+          <circle r={r.toFixed(1)} />
+        ))}
+      </g>
+      <g transform={`rotate(${angle})`}>
+        <path d={`M${-line / 2} ${-radius + 0.12}V0a${line / 2} ${line / 2} 0 0 0 ${line} 0V${-radius + 0.12}z`} fill="#f4f4f1" />
       </g>
     </>
   );
@@ -161,9 +194,9 @@ function picture(part: Part): Child {
     case "out":
       return <Jack out={part.kind === "out"} />;
     case "knob":
-      return <Knob radius={5} angle={part.centred ? 0 : -50} />;
+      return <Knob size="small" angle={part.centred ? 0 : -50} />;
     case "octave":
-      return <Knob radius={7.5} angle={60} />;
+      return <Knob size="large" angle={60} />;
     case "trimmer":
       return <SmallPot angle={part.centred ? 0 : -50} />;
     case "slider":
