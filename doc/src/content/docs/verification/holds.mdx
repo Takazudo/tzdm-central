@@ -33,7 +33,7 @@ The fit coupon itself is only a set of files so far. It must be made too.
 | An open header allows a cable shifted by one row, which the diodes do not stop | ao, b-mult, ab 3U, noise 1U | Check the cable every time |
 | Only the jack nuts hold the board | all with a cable; most critical in ao 1U, ab 3U, noise 3U, mix4, ar, vcf, scopes | Plug the cable and push the knobs on a real board |
 | Clearances below 0.1 mm after tolerances | almost all boards; for example mix4 has 0.00 mm left at the board edge and vcf 0.02 mm | Fit one board |
-| **Sliders:** the data sheet prints no polarity for the lamp. L is taken as the anode. If that is wrong, the lamps stay dark and the boards must change | modules with sliders, tzdm-ar first | One slider and a meter |
+| **Sliders:** the data sheet prints no polarity for the lamp. L is taken as the anode. If that is wrong, the lamps stay dark and the boards must change | ar, fold, vcf, mix4, sh | One slider and a meter |
 | How far the centre click of a pot is from zero | ao, osc, mix5, fold, mix4, vcf | Measure a few loose pots of each type at the click |
 | Small Alpha pots have not been tried in the holes, and their data sheets are copies from the shop | scopes, osc, fold, mix4, vcf | Try one pot before boards are ordered |
 | Lever direction of the toggles | ab, osc, ar | One toggle and a meter |
@@ -58,8 +58,9 @@ The fit coupon itself is only a set of files so far. It must be made too.
 | noise | Gap under the chip socket | Measure one socket |
 | [sh](https://tzdm-sh.zudolab.dev/docs/project/next-actions/) | Leakage of the real board sets the droop | Drift of a cleaned board |
 | sh | Pulse length: the data sheet does not name its curves | Measure on a real chip |
+| sh | The power header is held by ten surface joints, and its data sheet gives no strength for them | Pull a power cable on a real board |
+| sh | The LM13700 of the slew must reach ±10 V from ±12 V. Its data sheet gives the range at ±15 V only | Bench |
 | sh, [ar](https://tzdm-ar.zudolab.dev/docs/project/next-actions/) | Feel and bounce of the button | Try one button |
-| [fold](https://tzdm-fold.zudolab.dev/docs/project/next-actions/) | FOLD pot may not reach zero: 500 Ω allowed, silent below 190 Ω | Measure the pots. 560 kΩ for R19 covers it |
 | [scopes](https://tzdm-scopes.zudolab.dev/docs/project/next-actions/) | **Contact side and pin order of the screen are read from a drawing.** A mistake can destroy the screen | Compare one real screen with the connector |
 | scopes | Holder, foam and the fold of the flat cable are calculated only | Print one holder, fit one screen |
 | scopes | A push of 10 N on a pot moves its shaft up to the edge of its hole | Push the pots of a real board |
@@ -67,4 +68,4 @@ The fit coupon itself is only a set of files so far. It must be made too.
 | scopes | The firmware has never run on a board | First board, from USB |
 | [mix4](https://tzdm-mix4.zudolab.dev/docs/project/next-actions/) | The control pins of the SSI2164 reach 5.9 V, and the maker shows curves only to 3.3 V | Bench |
 
-p-mult, b-mult, mix5 and vcf have no further holds of their own before an order. Open questions about sound and accuracy are on the [bench page](/docs/verification/bench/).
+p-mult, b-mult, mix5, vcf and [fold](https://tzdm-fold.zudolab.dev/docs/project/next-actions/) have no further holds of their own before an order. Open questions about sound and accuracy are on the [bench page](/docs/verification/bench/).

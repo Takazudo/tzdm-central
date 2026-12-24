@@ -25,7 +25,7 @@ These numbers come from drawings and from the checks of the finished designs. **
 
 - **Height:** at most 110 mm for 3U; the modules use 109.8 mm. For 1U they use 21.6 mm.
 - **Width:** the panel width minus 0.2 to 0.8 mm.
-- **Usual board:** two layers, 1.6 mm, all small parts on the rear. ar, scopes and osc (core board) have four layers, and ao has four layers at 0.8 mm.
+- **Usual board:** two layers, 1.6 mm, all small parts on the rear. ar, sh, scopes and osc (core board) have four layers, and ao has four layers at 0.8 mm.
 - The front of the board is **9.0 mm** behind the panel. The jacks set this distance.
 
 ## Panel parts
@@ -35,17 +35,24 @@ These numbers come from drawings and from the checks of the finished designs. **
 | Jack WQP518MA | 9.5 × 13.68 mm | Ø6.6 mm | 13.68 mm is the smallest pitch in a column. **The pad drills are on hold** |
 | Pot PTV09A, with a knob | 11.7 × 13.35 mm | Ø7.0 mm | No nut: only the jacks hold the board. Mounting slots with their centres **4.4 mm** from the shaft |
 | Small pot RV09AF-40, without a knob | 11.9 × 13.55 mm | Ø7.0 mm | For controls that are set now and then. Same holes as the PTV09A. Terminals down, or its white line points the wrong way |
-| Slider PTL30 with a lamp, 30 mm travel | 9.5 × 45.5 mm | Slot 3.0 × 38.0 mm with round ends | For controls that run from nothing to full. Body 7.0 mm deep, so its 10 mm lever stands **6 mm** out of the panel. No nut: only the jacks hold the board. Four holes down, or the slider works upside down |
+| Slider PTL30 with a lamp, 30 mm travel | 9.5 × 45.5 mm | Slot 3.0 × 38.0 mm with round ends | For controls that run from nothing to full. Body 7.0 mm deep, so its 10 mm lever stands **6 mm** out of the panel. No nut: only the jacks hold the board. The end with four holes is the lower end. [Several side by side](#panel-parts-sliders-side-by-side) |
 | Toggle 2MS | 6.5 × 8.64 mm | Ø5.4 mm | Thread 10-48 UNS-2A. Nut 7.00 mm across flats, 8.00 mm across corners, 1.19 mm thick. Washer Ø7.87 × 0.46 mm. Axis at least 4.0 mm from the panel edge |
 
 The drawings of both pots give 10.6 mm across the two mounting slots. That is over their outer edges, not from centre to centre. Until December 2026 the PTV09A footprint of the modules had the slots 10.6 mm centre to centre, and the pot would not have fitted.
 
 Leave room for a 10 mm plug beside a 12 mm knob. Jacks go to the left and knobs to the right, so that hanging cables stay off the knobs.
 
+### Sliders side by side
+
+- **9.6 mm is the smallest pitch in use** (mix4). The bodies then have 0.6 mm between them, and 0 mm by their largest tolerances.
+- **Turn every second slider upside down on the board**, and swap its two track ends in the circuit. The row of four pins then never meets that of the neighbour, and tracks pass between them. In use there is no difference.
+- The pin rows are 40 mm apart, and the slot is 38 mm long. **A through-hole header does not fit behind a slider.** Put it beside the slider, or use the surface-mount one as in tzdm-sh.
+- A plug up to Ø9 mm fits into jacks at this pitch.
+
 ## Power header and depth
 
 - **Use the shrouded header wherever the board has room.** This is the owner's rule. The unshrouded one is only for boards where it does not fit.
-- A header stands on the rear, and its joints need a free strip beside the jacks. In the jack layout of the multiples the shrouded one needs 4HP in 3U. noise and sh place it below the jacks and fit it into 3HP.
+- A header stands on the rear, and its joints need a free strip beside the jacks. In the jack layout of the multiples the shrouded one needs 4HP in 3U. noise places it below the jacks and fits it into 3HP. sh has a surface-mount one, BH254VS-10P, behind its slider. No joint comes through, but only ten surface joints hold it.
 - In 1U the shrouded header fits 6HP in tzdm-ab, but would need 9HP in tzdm-noise.
 - **Red stripe:** −12 V, pins 1 and 2, marked on the rear of every board. Its direction differs between modules:
 
@@ -55,7 +62,7 @@ Leave room for a 10 mm plug beside a 12 mm knob. Jacks go to the left and knobs 
 | At the left | mix5, fold, mix4, ar, vcf, scopes |
 | See the [header page](https://tzdm-ao.zudolab.dev/docs/verification/j4-power-connector/) | ao |
 
-**Depth behind the panel:** 28.7 mm to the top of the plugged cable socket, about 39 mm with the bend of the cable. osc is deeper with its two boards: about 41 mm. p-mult has no cable and needs 12.5 mm.
+**Depth behind the panel:** 28.7 mm to the top of the plugged cable socket, about 39 mm with the bend of the cable. sh has 29.9 mm. osc is deeper with its two boards: about 41 mm. p-mult has no cable and needs 12.5 mm.
 
 ## All boards
 
@@ -73,11 +80,11 @@ Leave room for a 10 mm plug beside a 12 mm knob. Jacks go to the left and knobs 
 | noise 1U, 8HP | 40.30 × 39.65 | 40.0 × 21.6 | 2 | 44 and socket | open |
 | noise 3U, 3HP | 14.90 × 128.50 | 14.5 × 109.8 | 2 | 44 and socket | shrouded |
 | mix5 3U, 6HP | 30.00 × 128.50 | 29.7 × 109.8 | 2 | 49 | shrouded |
-| sh 3U, 3HP | 14.90 × 128.50 | 14.5 × 109.8 | 2 | 58 | shrouded |
-| fold 3U, 6HP | 30.00 × 128.50 | 29.7 × 109.8 | 2 | 82 | shrouded |
-| mix4 3U, 10HP | 50.50 × 128.50 | 50.2 × 109.8 | 2 | 157 | shrouded |
-| ar 3U, 6HP | 30.00 × 128.50 | 29.7 × 109.8 | 4 | 145 | shrouded |
-| vcf 3U, 8HP | 40.30 × 128.50 | 40.0 × 109.8 | 2 | 134 | shrouded |
+| sh 3U, 3HP | 14.90 × 128.50 | 14.5 × 109.8 | 4 | 69 | shrouded, surface-mount |
+| fold 3U, 6HP | 30.00 × 128.50 | 29.7 × 109.8 | 2 | 91 | shrouded |
+| mix4 3U, 10HP | 50.50 × 128.50 | 50.2 × 109.8 | 2 | 178 | shrouded |
+| ar 3U, 6HP | 30.00 × 128.50 | 29.7 × 109.8 | 4 | 143 | shrouded |
+| vcf 3U, 8HP | 40.30 × 128.50 | 40.0 × 109.8 | 2 | 149 | shrouded |
 | scopes 3U, 12HP | 60.60 × 128.50 | 60.3 × 109.8 | 4 | 142 and four screens | shrouded |
 
 All sizes are in millimetres.

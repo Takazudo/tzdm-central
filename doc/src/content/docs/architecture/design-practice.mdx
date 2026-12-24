@@ -18,10 +18,15 @@ The paused zudo-osc-hole-field drafts were never built. The oscillator had [five
 
 | Trap | What to do | Learned in |
 | --- | --- | --- |
-| A 10 kΩ pot may keep 500 Ω at its end | Give the circuit a small dead zone, or use 100 kΩ, where the limit is 1 % | vcf, mix4 |
+| A 10 kΩ pot may keep 500 Ω at its end, a 10 kΩ slider only 20 Ω | Give the circuit a small dead zone, or use 100 kΩ, where the limit is 1 % | vcf, mix4 |
+| A dead zone also takes away from the other end | Check that full CV still closes a channel whose slider is up. mix4 needed 1.5 MΩ in place of 3.32 MΩ | mix4 |
 | A trimmer has a tolerance of its own, 25 % here | Its range must cover the spread of the chip **and** of the trimmer | fold, ar |
 | A figure has several curves without names | Choose a value that works on every curve | sh |
 | The middle of a pot is not exactly zero | Do not build on it. Allow for the error in the DC budget | mix5, ao |
+
+### A part that exists only as linear needs a circuit, not a compromise
+
+The slider with a lamp exists only as 10 kΩ linear. As a plain resistor for a slew it would put nearly the whole range into one corner. tzdm-sh lets it steer a current instead: [slew at a constant speed](/docs/architecture/shared-circuits/#slew-at-a-constant-speed). Ask what the control should feel like first, then choose the circuit.
 
 ### Check every op amp with a cable on its output
 
@@ -79,14 +84,24 @@ Place jacks, pots and power header before the circuit is finished. The header is
 
 Route on two layers and measure the ground copper on the rear. vcf keeps 55 % and stays on two layers. ar had 40 % in many pieces, against a limit of 50 %, and went to four.
 
+In sh two layers connected all 69 parts, but the ground fell into two halves and the sample pulse had no ground beside it. **"0 unconnected" does not mean that the ground is good.** With four layers, keep one inner layer free of tracks, and let a test reject any track on it.
+
 ### Route the sensitive tracks before the router runs
 
 1. Draw supplies, hold nodes, summing nodes and guard rings by hand.
-2. Let the program route the rest. Its results differ from run to run, so start several and compare.
+2. Let the program route the rest. Its results differ from run to run, so start several and compare. If it leaves the same net open each time, draw that net by hand and start again.
 3. Check for connections that were lost on import, for ground islands and for loose track ends.
 4. Add the stitching vias last, then run KiCad's rules.
 
 A guard ring needs room on all sides. In ar the next pin of the chip is −12 V, so the ring could not close; distance and a clean board replace it.
+
+### Turn neighbouring long parts by 180 degrees
+
+Two sliders side by side put their rows of four pins beside each other, and no track gets through. With every second one upside down the rows alternate. Swap the track ends in the circuit, and let a check compare the direction of each slider with its label.
+
+### Look at the other side of the board under every long part
+
+A slider covers 45 mm of the front, so nothing on the rear there may come through. Plan the power header first: a surface-mount one keeps the module narrow, but its joints then carry the force of the cable.
 
 ### Plan the labels as parts
 
@@ -96,10 +111,17 @@ On a dense board there is no room left for names and test points afterwards. Giv
 
 The panel is metal and lies at ground: [panel style guide](/docs/architecture/panels/#metal). Joints of parts on the rear come out on the front, below the panel.
 
+## Checks and scripts
+
+- **A pipe hides a failure.** `build | tail` ends with success even if the build failed. Use `set -o pipefail`, or write to a file and print the exit code.
+- **Record the simulation last.** Its record holds a hash of all parts, so even another power header makes it out of date.
+- **A new kind of panel part breaks old spacing.** The trial boards of the tool tests put the parts 18 mm apart, which was too close for a slider.
+
 ## Assembly
 
 - **Clean before the parts that must stay dry.** Buttons and sliders go in after washing.
 - **Rare chips go in last,** after their supply is measured.
+- **Say which pads need a fine tip.** Around the slider of tzdm-sh small parts stand 0.5 mm away, so that slider is not for a machine.
 - **Only the jacks hold the board.** Pots and sliders have no nut. Look at the distance from the last jack to the header and to the furthest knob.
 - **Leave room for the iron.** Keep small parts on the rear away from through-hole joints. For wave soldering, JLCPCB advises 2.5 mm.
 - The complete order is on the page of the [hand-soldered parts](/docs/project/hand-parts/#all-panel-parts-are-soldered-by-hand).

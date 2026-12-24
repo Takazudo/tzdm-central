@@ -31,7 +31,7 @@ export function collect(hub,checkouts){
     const stock=new Map()
     if(files.includes(STOCK)){
       const page=git('show',m.commit+':'+STOCK)
-      if(!page.includes('23 December 2026'))throw Error(m.id+': the date of the stock page changed. Update where-used.mjs')
+      if(!/23 (and 24 )?December 2026/.test(page))throw Error(m.id+': the date of the stock page changed. Update where-used.mjs')
       for(const row of page.split('\n').filter(r=>r.startsWith('|'))){
         const cells=row.split('|').map(c=>c.trim()),code=cells.find(c=>/^C\d+$/.test(c)),count=cells.at(-2)
         if(code&&/^[\d,]+$/.test(count))stock.set(code,Number(count.replaceAll(',','')))
