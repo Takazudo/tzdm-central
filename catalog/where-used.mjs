@@ -11,6 +11,8 @@ const HUB=join(root,'catalog/hub.json'),USAGE=join(root,'catalog/usage.json'),PA
 const INVENTORY='.claude/skills/component-spec-audit/references/inventory.json'
 const STOCK='doc/src/content/docs/project/parts-stock.mdx'
 const START='{/* where-used:start */}',END='{/* where-used:end */}'
+// The shop leaves out the maker's ending 0085 of the plain pots, and so do modules that pin an older central commit.
+const FULL_NAMES={'RV09AF-40-25K-B10K':'RV09AF-40-25K-B10K-0085','RV09AF-40-25K-B100K':'RV09AF-40-25K-B100K-0085'}
 const read=file=>JSON.parse(readFileSync(file,'utf8'))
 const byText=(a,b)=>a<b?-1:a>b?1:0
 const GROUPS=[
@@ -39,8 +41,8 @@ export function collect(hub,checkouts){
       const boards={}
       for(const p of line.placements)if(!p.dnp)boards[p.board]=(boards[p.board]??0)+1
       if(!Object.keys(boards).length)continue
-      const key=line.manufacturer+' '+line.mpn
-      const part=parts.get(key)??{manufacturer:line.manufacturer,mpn:line.mpn,lcsc:line.lcsc||null,function:line.function,package:line.package,stock:null,modules:{}}
+      const mpn=FULL_NAMES[line.mpn]??line.mpn,key=line.manufacturer+' '+mpn
+      const part=parts.get(key)??{manufacturer:line.manufacturer,mpn,lcsc:line.lcsc||null,function:line.function,package:line.package,stock:null,modules:{}}
       part.lcsc??=line.lcsc||null
       part.stock=stock.get(line.lcsc)??part.stock
       part.modules[m.id]=boards
