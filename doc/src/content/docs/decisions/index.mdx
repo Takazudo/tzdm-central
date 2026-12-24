@@ -23,6 +23,17 @@ Decisions about one module are in that module's own repository.
 
 Where to buy them: [hand-soldered parts](/docs/project/hand-parts/).
 
+## 2026-12-24 · JLCPCB solders the jacks and pots, panels are 1.5 mm
+
+**Owner's decisions.**
+
+- [JLCPCB assembles everything](/docs/architecture/rules/#jlcpcb-assembles-everything), with hand soldering only where there is no other way. This was a basic idea of the earlier osc project already.
+- So jacks and pots are soldered in the JLCPCB order too. Their height can then no longer be set by the panel. [Order of the work](/docs/project/hand-parts/#order-of-the-work)
+- The jack holes grow from Ø6.6 to 7.0 mm, and washers hide them. [Sizes](/docs/architecture/panels/#jack-holes-and-washers)
+- Panels are **1.5 mm** thick instead of 2.0 mm.
+
+The reason for the third point was found during the work: the jack holds the panel [10.0 mm from the board](/docs/architecture/dimensions/#panel-parts-the-jack-sets-the-distance-to-the-panel), not 9.0 mm.
+
 ## 2026-12-24 · Screw holes as on the zudo-blanks
 
 **Owner's decision.** Panels from 6HP get the wide slot of the 4HP blank, narrower ones the short slot of the 2HP blank. Where print or parts leave no room for it, a panel gets the round hole of the 1HP blank. Shapes and places come from the blanks' board files. This replaces the slot of 5.7 × 3.2 mm. Drawings: [screw holes](/docs/architecture/panels/#screw-holes).
@@ -38,7 +49,7 @@ Chosen during the work, and open to change:
 
 Chosen during the work, and open to change:
 
-- **2.0 mm thick**, the usual size for Eurorack panels.
+- **2.0 mm thick**, the usual size for Eurorack panels. Replaced by 1.5 mm later the same day, see above.
 - **Panels are generated** from the part positions of each module, because parts will still change.
 
 The [style guide](/docs/architecture/panels/) has the rules, and the points that a panel maker must confirm.
