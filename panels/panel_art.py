@@ -41,8 +41,8 @@ LINE_TOP, LINE_FOOT = 0.25, 0.95            # line width at the top and at the f
 FIRST, PITCH = 0.95, 3.1                    # first line from the bare metal round a part, then from line to line
 
 STEP = 0.08                                 # sampling grid of the distance field
-BARE = {'knob': 5.5, 'octave': 8.0, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2}     # radius without print; jacks and trimmers 4.2
-HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 7.5, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}     # radius of what covers the panel; nuts 4.0, the octave switch has the 15 mm knob
+BARE = {'knob': 5.5, 'octave': 8.0, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2, 'in': 4.7, 'out': 4.7, 'link': 4.7}     # radius without print; jacks 4.7, trimmers 4.2
+HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 7.5, 'toggle': 4.0, 'button': 2.15, 'post': 2.75, 'in': 4.5, 'out': 4.5, 'link': 4.5}     # radius of what covers the panel; 4.5 is the 9 mm washer under a jack nut, the octave switch has the 15 mm knob
 JACKS = ('in', 'out', 'link')
 SIZE = {'lamp': 1.9, 'toggle': 2.0}         # type size of a name in mm, 2.4 otherwise; capitals are 0.7 of it
 NAME_Y = {'knob': 7.9, 'trimmer': 6.55, 'toggle': -7.4}      # name below or above its part, -6.55 otherwise
@@ -57,7 +57,7 @@ class Part:
     x: float
     y: float
     name: str = ''
-    bore: float = 6.6
+    bore: float = 7.0
     bipolar: bool = False                   # knob or trimmer with its zero in the middle: a mark at the top, - and + at the ends
     ends: tuple = ()                        # names of the switch positions: up, down
     middle: tuple = ()                      # third position of a switch: (name, dx, dy)

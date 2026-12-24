@@ -26,21 +26,38 @@ These numbers come from drawings and from the checks of the finished designs. **
 - **Height:** at most 110 mm for 3U; the modules use 109.8 mm. For 1U they use 21.6 mm.
 - **Width:** the panel width minus 0.2 to 0.8 mm.
 - **Usual board:** two layers, 1.6 mm, all small parts on the rear. ar, sh, scopes and osc (core board) have four layers, and ao has four layers at 0.8 mm.
-- The front of the board is **9.0 mm** behind the panel. The jacks set this distance.
+- The front of the board is **10.0 mm** behind the panel. The jacks set this distance: [why 10.0 and not 9.0](#the-jack-holds-the-panel-100-mm-from-the-board).
 
 ## Panel parts
 
 | Part | Space on the board | Panel hole | Note |
 | --- | --- | --- | --- |
-| Jack WQP518MA | 9.5 × 13.68 mm | Ø6.6 mm | 13.68 mm is the smallest pitch in a column. **The pad drills are on hold** |
+| Jack WQP518MA | 9.5 × 13.68 mm | Ø7.0 mm, under a [washer](/docs/architecture/panels/#jack-holes-and-washers) of Ø9 mm | 13.68 mm is the smallest pitch in a column. **The pad drills are on hold** |
 | Pot PTV09A, with a knob | 11.7 × 13.35 mm | Ø7.0 mm | No nut: only the jacks hold the board. Mounting slots with their centres **4.4 mm** from the shaft |
 | Small pot RV09AF-40, without a knob | 11.9 × 13.55 mm | Ø7.0 mm | For controls that are set now and then. Same holes as the PTV09A. Terminals down, or its white line points the wrong way |
-| Slider PTL30 with a lamp, 30 mm travel | 9.5 × 45.5 mm | Slot 3.0 × 38.0 mm with round ends | For controls that run from nothing to full. Body 7.0 mm deep, so its 10 mm lever stands **6 mm** out of the panel. No nut: only the jacks hold the board. The end with four holes is the lower end. [Several side by side](#panel-parts-sliders-side-by-side) |
+| Slider PTL30 with a lamp, 30 mm travel | 9.5 × 45.5 mm | Slot 3.0 × 38.0 mm with round ends | For controls that run from nothing to full. Body 7.0 mm deep, so its 10 mm lever stands **5 mm** out of a 2.0 mm panel. No nut: only the jacks hold the board. The end with four holes is the lower end. [Several side by side](#panel-parts-sliders-side-by-side) |
 | Toggle 2MS | 6.5 × 8.64 mm | Ø5.4 mm | Thread 10-48 UNS-2A. Nut 7.00 mm across flats, 8.00 mm across corners, 1.19 mm thick. Washer Ø7.87 × 0.46 mm. Axis at least 4.0 mm from the panel edge |
 
 The drawings of both pots give 10.6 mm across the two mounting slots. That is over their outer edges, not from centre to centre. Until December 2026 the PTV09A footprint of the modules had the slots 10.6 mm centre to centre, and the pot would not have fitted.
 
 Leave room for a 10 mm plug beside a 12 mm knob. Jacks go to the left and knobs to the right, so that hanging cables stay off the knobs.
+
+### The jack holds the panel 10.0 mm from the board
+
+The body of the WQP518MA is 9.0 mm deep. In front of it stands a step of 8 × 6 mm, 1.0 mm high, and only then the thread of 4.5 mm. The step is wider than the hole, so **the panel rests on the step**.
+
+- Sources: the [drawing at Thonk](https://www.thonk.co.uk/wp-content/uploads/2014/02/Thonkiconn_Jack_Datasheet.pdf) (9 deep, 5.5 in front of it, 4.5 of that thread, ±0.15), and a [measurement of 10.0 mm](https://www.firstpr.com.au/rwi/parts/3.5mm-sockets/) on the sister part WQP-PJ3010BM. **Not measured on a WQP518MA yet.**
+- Until 24 December 2026 all modules were drawn with 9.0 mm, with the step as a round collar inside the panel hole. Each module is corrected in its own repository.
+
+What the 10.0 mm mean for the other front parts, by their drawings:
+
+| Part | Depth of the body | Left to the panel |
+| --- | --- | --- |
+| Pots | 8.0 mm Bourns, 8.2 mm Alpha | About 2 mm. No nut, so nothing pulls |
+| Slider PTL30 | 7.0 mm | 3.0 mm. No nut |
+| Toggle 2MS | 8.64 mm | **1.4 mm.** Fill it with a ring, or with the second nut that comes with the switch. Otherwise the nut in front pulls on the solder joints |
+| Octave switch SRBV160803 | 7.5 mm | **2.5 mm.** Fill it with a ring |
+| Lamp of 3 mm | 5.2 mm with its head | It needs a spacer of about 9 mm to reach the hole |
 
 ### Sliders side by side
 

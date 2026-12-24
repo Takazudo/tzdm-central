@@ -21,6 +21,7 @@ The panels are drawn and checked, but **none has been made**. The [open points](
 | Logo | The white panel logo, unchanged | Owner |
 | Screw holes | Top right and bottom left. Wide slot from 6HP, short slot below, round hole if neither fits | Owner |
 | Jack nuts | Black at inputs, red at outputs | Owner |
+| Larger jack holes, hidden by washers | [Jack holes](#jack-holes-and-washers) | Owner |
 | Thickness | 2.0 mm | Development |
 | Same rule for 1U, and the 4HP blank's distance from the side on wider panels | [Screw holes](#screw-holes) | Development |
 | Type sizes, distances, line widths | Below | Development |
@@ -107,6 +108,20 @@ The lines show what the panel does. They run round the parts and along the signa
 - A knob or small pot with its zero in the middle has a [centre click](/docs/architecture/rules/#centre-click), a mark at the top, and − and + at the ends. Any other pot has none of the three. On a small pot they stand closer to the shaft.
 - The octave switch of tzdm-osc takes the 15 mm knob of the same style as the 10 mm pot knob. By the switch drawing, a D shaft knob points straight up at the first position and turns 30° per step, so the numbers run from −2 at the top to +3 at the lower right, 10 mm from the shaft. Not tried on real parts yet.
 - **Logo at the top left, module name at the bottom right.** On 3HP the logo is split between the two free corners. On 2HP logo and name stand between the screws.
+
+## Jack holes and washers
+
+JLCPCB is to solder the jacks before a panel is there, so they stand a little unevenly. The hole gives them room, the washer hides it, and the nut takes up the difference.
+
+| Part | Size |
+| --- | --- |
+| Hole | Ø7.0 mm for the Ø6.0 mm thread: 0.5 mm of room on every side |
+| Washer | Outside 8.8 to **9.0 mm**, inside 6.1 to 6.4 mm, 0.3 to 0.5 mm thick, black or silver |
+| Nut | M6 × 0.5. 1.5 mm thick fits every washer. A nut of 2.0 mm needs the 0.3 mm washer |
+
+- **No washer over 9.0 mm.** At 10 mm they overlap on tzdm-mix4, pass the panel edge on the 3U multiples and tzdm-ab, and cover names on the 1U panels.
+- The generator keeps names and lines clear of a 9 mm washer.
+- The washers of the pot shops are often for M7 pot threads. Look at the inside size.
 
 ## Jack nuts
 
