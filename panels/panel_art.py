@@ -28,7 +28,7 @@ ASSETS = Path(__file__).resolve().parent / 'assets'
 BLACK, WHITE = '#1b1c1f', '#eeeeea'
 H_3U, H_1U = 128.5, 39.65
 
-THICKNESS = 2.0                             # aluminium
+THICKNESS = 1.5                             # aluminium
 # M3 screw holes: length across the panel, height, centre from the side. The owner tuned them on the aluminium zudo-blanks:
 # panels/alumi-blanks-v1-3U-4hp, -2hp and -1hp of https://github.com/Takazudo/zudo-blanks
 SCREW_HOLES = {'wide': (10.28, 3.2, 6.045), 'slot': (5.2, 3.2, 3.505), 'fit': (3.2, 3.2, 2.5)}
