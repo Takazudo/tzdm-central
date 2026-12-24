@@ -45,6 +45,12 @@ def main() -> None:
         assert metal.is_watertight and metal.is_winding_consistent, name
         want = A.cut(p).area * A.THICKNESS
         assert abs(metal.volume * 1e9 - want) < 0.01 * want, (name, metal.volume * 1e9, want)
+    dial = sample(8, A.H_3U)
+    dial.parts[2].kind = 'trimmer'
+    dial.parts.append(A.Part('SW1', 'octave', 14.0, 22.0, 'OCT', 9.4, dy=11.2))
+    assert not (faults := A.check(dial)), ('octave switch and small pot', faults)
+    numbers = {t: (round(x - 14.0, 1), round(y - 22.0, 1)) for p, x, y, t, _ in A.labels(dial) if p.ref == 'SW1'}
+    assert numbers['\u22122'] == (0.0, -10.0) and numbers['+1'] == (10.0, 0.0), 'the octave dial does not start at the top'
     round_1hp = A.screws(A.Panel('', 5.0, A.H_3U, [], screw='fit'))
     assert round_1hp == [(2.5, 3.0, 3.2, 3.2), (2.5, 125.5, 3.2, 3.2)], 'the round hole is not that of the 1HP blank'
     low = sample(6, A.H_3U)
