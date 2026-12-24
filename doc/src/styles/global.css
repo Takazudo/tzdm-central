@@ -16,3 +16,192 @@
 :root {
   /* e.g. --color-accent: oklch(0.6 0.2 250); */
 }
+
+/* Panel viewer (src/components/panel-viewer.tsx) */
+.pv {
+  --pv-line: color-mix(in oklab, var(--zd-muted) 35%, transparent);
+  --pv-control: color-mix(in oklab, var(--zd-muted) 80%, transparent);
+  border: 1px solid var(--pv-line);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.pv [hidden] {
+  display: none;
+}
+
+.pv-tools {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--pv-line);
+}
+
+.pv-row,
+.pv-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pv-row {
+  gap: 0.75rem 2rem;
+}
+
+.pv-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pv-group legend {
+  float: left;
+  padding: 0;
+}
+
+.pv-group legend,
+.pv-field > span {
+  color: var(--zd-muted);
+}
+
+.pv-group legend {
+  min-width: 3.75rem;
+}
+
+.pv-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pv-field input {
+  width: 11rem;
+  accent-color: var(--zd-accent);
+}
+
+.pv-choice {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.pv-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pv-choice span {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--pv-control);
+  border-radius: 0.25rem;
+  color: var(--zd-muted);
+}
+
+.pv-choice input:checked + span {
+  border-color: var(--zd-fg);
+  background: var(--zd-fg);
+  color: var(--zd-bg);
+}
+
+.pv-choice input:focus-visible + span,
+.pv-panel button:focus-visible {
+  outline: 2px solid var(--zd-accent);
+  outline-offset: 2px;
+}
+
+.pv-action {
+  padding: 0.3rem 0.4rem;
+  color: var(--zd-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* The panels are black, so the ground behind them stays light in both colour schemes. */
+.pv-stage {
+  padding: 1.5rem;
+  overflow-x: auto;
+  border-radius: 0 0 0.5rem 0.5rem;
+  background: #c9c8c4;
+  color: #1b1c1f;
+}
+
+.pv-panels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem 0.875rem;
+}
+
+.pv-panels:has(.pv-panel:not([hidden])) + .pv-panels:has(.pv-panel:not([hidden])) {
+  margin-top: 1.5rem;
+}
+
+.pv-panel {
+  flex: none;
+  margin: 0;
+}
+
+.pv-panel button {
+  position: relative;
+  display: block;
+  width: calc(var(--pv-w) * var(--pv-mm));
+  height: calc(var(--pv-h) * var(--pv-mm));
+  padding: 0;
+  cursor: pointer;
+}
+
+.pv-panel button > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+}
+
+.pv-hardware {
+  overflow: visible;
+}
+
+.pv-panel figcaption {
+  margin: 0.5rem 0 0;
+  color: inherit;
+  font-size: 0.75rem;
+  text-align: start;
+}
+
+.pv-panel strong,
+.pv-links {
+  display: block;
+}
+
+.pv-links a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.pv-empty {
+  margin: 0;
+}
+
+.pv-stage[data-off~="jack"] [data-layer="jack"],
+.pv-stage[data-off~="knob"] [data-layer="knob"],
+.pv-stage[data-off~="pot"] [data-layer="pot"],
+.pv-stage[data-off~="slider"] [data-layer="slider"],
+.pv-stage[data-off~="switch"] [data-layer="switch"],
+.pv-stage[data-off~="button"] [data-layer="button"],
+.pv-stage[data-off~="lamp"] [data-layer="lamp"],
+.pv-stage[data-off~="screen"] [data-layer="screen"],
+.pv-stage[data-off~="screw"] [data-layer="screw"] {
+  display: none;
+}

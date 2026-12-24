@@ -4,6 +4,7 @@ sha256sum --quiet -c circuit/r01.sha256
 node catalog/test.mjs
 node catalog/central-parts.mjs --self-test
 node catalog/where-used.mjs --check
+python3 panels/export.py --check
 python3 signals/test.py
 python3 signals/run.py --check
 pnpm circuit:doctor
