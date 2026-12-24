@@ -1,6 +1,6 @@
 ---
 title: "Panel style guide"
-description: "Material, screw slots, print, names, colours and grounding of every tzdm panel, and how to redraw one after a part has moved."
+description: "Material, screw holes, print, names, colours and grounding of every tzdm panel, and how to redraw one after a part has moved."
 sidebar_position: 4
 ---
 
@@ -17,10 +17,10 @@ The panels are drawn and checked, but **none has been made**. The [open points](
 | Material | Black alumite (anodised aluminium), white print only | Owner |
 | Look | Outlines of the parts and the signal path, design 142 "Wide spacing" | Owner |
 | Logo | The white panel logo, unchanged | Owner |
-| Screw places | Top right and bottom left, near the side | Owner |
+| Screw holes | Top right and bottom left. Wide slot from 6HP, short slot below, round hole if neither fits | Owner |
 | Jack nuts | Black at inputs, red at outputs | Owner |
 | Thickness | 2.0 mm | Development |
-| Slot size | 5.7 × 3.2 mm | Development |
+| Same rule for 1U, and the 4HP blank's distance from the side on wider panels | [Screw holes](#screw-holes) | Development |
 | Type sizes, distances, line widths | Below | Development |
 
 ## Metal
@@ -31,21 +31,43 @@ The panels are drawn and checked, but **none has been made**. The [open points](
 - **Every panel is at ground.** The coating insulates, but nuts scratch through it, so a panel may touch anything it is screwed to. The sleeve contact of every jack is therefore on ground, in all thirteen modules.
 - **No joint, pin or bare metal of another net may reach the panel.** A circuit board forgave that, metal does not.
 
-## Two screw slots
+## Screw holes
 
-| | |
-| --- | --- |
-| Number and place | Two on every width: top right and bottom left |
-| Size | 5.7 × 3.2 mm for M3, long side across the panel |
-| Centre | 3.505 mm from the side, 3.0 mm from the upper or lower edge |
+**Two holes on every panel, 1U and 3U: top right and bottom left.** The other two corners belong to the logo and the name. There are three shapes, and the width decides which one a panel gets.
 
-The place is that of the [2HP zudo-blank](https://github.com/Takazudo/zudo-blanks). It frees two corners for the logo and the name. The blank's own slot is 5.2 mm long. That is 0.2 mm too short for threaded strips on some widths, so ours is 0.5 mm longer.
+<img src="/img/panel-screw-width.svg" alt="Black panels from 2HP to 12HP: a short slot at the top right and bottom left below 6HP, a wide slot from 6HP" width="999" height="490" style={{ "max-width": "100%", height: "auto" }} />
 
-What follows from it:
+1. **Wide slot** from 6HP.
+2. **Short slot** below 6HP.
+3. **Round hole** on any width, but only where the logo, the print or a part leaves no room for the slot. Both holes of the panel are then round.
 
-- **Beside the slot only 0.65 mm of metal is left.** The panel maker must confirm that.
-- With a longer slot the panel can shift sideways. **Line it up by hand before tightening.**
-- On threaded strips the head of a 6 mm wide screw stands up to 0.1 mm over the edge of the next panel. Heads up to 5.5 mm stay inside. Sliding nuts have no such limit.
+<img src="/img/panel-screw-shapes.svg" alt="The three holes at the lower left corner of a panel, with their size and their distance from the side and the lower edge" width="1022" height="476" style={{ "max-width": "100%", height: "auto" }} />
+
+All sizes in mm, for M3 screws, long side across the panel:
+
+| Hole | Size | Centre from the side | Centre from the upper or lower edge | Taken from |
+| --- | --- | --- | --- | --- |
+| Wide slot | 10.28 × 3.2 | 6.045 | 3.0 | 4HP zudo-blank |
+| Short slot | 5.2 × 3.2 | 3.505 | 3.0 | 2HP zudo-blank |
+| Round hole | Ø3.2 | 2.5 at 1HP, 2.3 to 2.4 on wider panels | 3.0 | 1HP zudo-blank |
+
+The owner tuned these places on the aluminium [zudo-blanks](https://github.com/Takazudo/zudo-blanks/tree/main/panels). **Do not change a number here without changing it there.** A round hole has no play, so on wider panels both stand on the 5.08 mm grid of the rails. On 1HP that gives the 2.5 mm of the blank.
+
+### Room for the logo and the name
+
+A screw can stand anywhere in its slot. Logo, names, nuts and knobs stay clear of the whole way of a 6 mm screw head.
+
+<img src="/img/panel-screw-room.svg" alt="A 6HP panel with wide slots: the logo ends before the dashed way of the screw head at the top right, the module name starts after the one at the bottom left" width="748" height="517" style={{ "max-width": "100%", height: "auto" }} />
+
+6HP is the narrowest width on which the whole logo fits beside a wide slot. The build stops when something is in the way, and then the panel gets round holes: `screw='fit'` in the module's `panel.py`. **No module needs that today.**
+
+### On the rail
+
+- **Sliding nuts:** every hole fits on every width.
+- **Threaded strips, wide slot:** use the thread about 7.5 mm from the side. The screw head then stays on its own panel.
+- **Threaded strips, short slot:** tight. By calculation a full 3.0 mm screw lacks 0.05 to 0.13 mm. Real M3 threads are a little thinner. Try one panel on a strip first.
+- A slot lets the panel shift sideways. **Line it up by hand before tightening.**
+- **Beside a slot 0.9 mm of metal is left**, beside a round hole 0.7 mm. The panel maker must confirm that.
 
 ## Print
 
@@ -84,7 +106,7 @@ The lines show what the panel does. They run round the parts and along the signa
 
 ## Jack nuts
 
-Black dress nuts for inputs and for linked jacks, red ones for outputs. The 3D previews show them. The owner named the 3.5 mm dress nuts of [ears-modular](https://ears-modular.com/); their thread has not been compared with the jack yet.
+Black dress nuts for inputs, red ones for outputs. A jack named `OUT` is red also when it is only joined to its input, as on tzdm-scopes. The jacks of tzdm-p-mult have no direction, so theirs are black. The 3D previews show them. The owner named the 3.5 mm dress nuts of [ears-modular](https://ears-modular.com/); their thread has not been compared with the jack yet.
 
 ## Redraw a panel after a change
 
@@ -101,7 +123,7 @@ The build stops when a name touches a nut, knob, screw or another name, or when 
 | Open point | Why it matters |
 | --- | --- |
 | Panel maker | Decides the next three rows |
-| 0.65 mm of metal beside the slot, holes and outline with their tolerances | May need a shorter slot or another place |
+| 0.7 to 0.9 mm of metal beside the screw holes, holes and outline with their tolerances | May need another place |
 | Print process and thinnest line | The thinnest line is 0.25 mm, and the logo has finer details. Screen print, UV print and laser differ |
 | File format | The modules hold KiCad files, Gerber files and an SVG at real size |
 | Black of the coating against the black nuts | Look at a sample |

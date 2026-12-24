@@ -1,6 +1,6 @@
 # Panel generator
 
-Draws the front panel of every tzdm module: print, screw slots and 3D mesh. The look, the material and the open points are in the [panel style guide](https://tzdm.zudolab.dev/docs/architecture/panels/) ([source](../doc/src/content/docs/architecture/panels.mdx)).
+Draws the front panel of every tzdm module: print, screw holes and 3D mesh. The look, the material and the open points are in the [panel style guide](https://tzdm.zudolab.dev/docs/architecture/panels/) ([source](../doc/src/content/docs/architecture/panels.mdx)).
 
 | File | Purpose |
 | --- | --- |
@@ -8,6 +8,7 @@ Draws the front panel of every tzdm module: print, screw slots and 3D mesh. The 
 | `assets/` | Logo, and the typeface Jost under the SIL Open Font License |
 | `sync.py` | Copies the generator into a module and checks the copy there |
 | `test.py` | Checks the generator on sample panels of every width, and the numbers in the style guide |
+| `holes.py` | Draws the pictures of the screw hole rule in the style guide from the numbers in `panel_art.py` |
 | `overview.mjs` | Makes the picture of all panels in the style guide |
 
 This folder is the master. Every module keeps an unchanged copy in `hardware/shared/panel/`, because a module must build without a second repository. Its own `panel.py` says which part has which name, and takes every position from the module's layout.
@@ -15,6 +16,10 @@ This folder is the master. Every module keeps an unchanged copy in `hardware/sha
 ## A part moves or a name changes
 
 Edit the layout or `panel.py` in the module and run its `build.py`. The lines, gaps and names follow. The build stops when a name touches a hole, a nut, a knob or another name.
+
+## Which screw hole a panel gets
+
+`screws(panel)` decides by the width: the wide slot from 6HP, the short slot below. When the build says that something is in the way of a screw head, set `screw='fit'` in the module's `panel.py` for the round hole. `screws_on(board, panel)` puts the holes on the board file. [The rule](https://tzdm.zudolab.dev/docs/architecture/panels/#screw-holes)
 
 ## The look changes for all modules
 
