@@ -6,6 +6,8 @@ sidebar_position: 5
 
 A module may break a rule only with a reason on its Decisions page.
 
+**Keep this site up to date while you work.** Knowledge that a second module can use is written here in the same piece of work that found it: [where it goes](/docs/project/develop-a-module/#put-new-knowledge-where-the-next-person-looks). This is the owner's rule.
+
 ## Honest status words
 
 - **Digital design complete** means that drawings, simulation and checks pass. It does not mean that the module works.
@@ -85,7 +87,7 @@ Until step 3 a module stays on the older version of central, and its check still
 
 ## Add a module
 
-1. Read this section, the [shared circuits](/docs/architecture/shared-circuits/) and the [dimensions](/docs/architecture/dimensions/).
+1. Read this section, the [design practice](/docs/architecture/design-practice/), the [shared circuits](/docs/architecture/shared-circuits/) and the [dimensions](/docs/architecture/dimensions/). [Develop a module](/docs/project/develop-a-module/) explains the way of working.
 2. Start from the finished module that is closest, and copy its structure, checks and part records.
 3. Plan circuit, width and parts first. Then build the circuit with its simulation, the board with its fit check, and the documentation.
 4. When it is merged, add it to `catalog/hub.json` and `catalog/modules.json` here, run `node catalog/where-used.mjs --update`, and write its section in the [module index](/docs/project/).

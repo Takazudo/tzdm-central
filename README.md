@@ -11,6 +11,8 @@
 | How large may a board be? | [Dimensions](doc/src/content/docs/architecture/dimensions.mdx) | [Open](https://tzdm.zudolab.dev/docs/architecture/dimensions/) |
 | How does a panel look, and what is it made of? | [Panel style guide](doc/src/content/docs/architecture/panels.mdx), [generator](panels/README.md) | [Open](https://tzdm.zudolab.dev/docs/architecture/panels/) |
 | Which rules apply to every module? | [Common rules](doc/src/content/docs/architecture/rules.mdx) | [Open](https://tzdm.zudolab.dev/docs/architecture/rules/) |
+| Which mistakes were made already? | [Design practice](doc/src/content/docs/architecture/design-practice.mdx) | [Open](https://tzdm.zudolab.dev/docs/architecture/design-practice/) |
+| How is a module made or changed? | [Develop a module](doc/src/content/docs/project/develop-a-module.mdx) | [Open](https://tzdm.zudolab.dev/docs/project/develop-a-module/) |
 | Do the modules work together? | [Signals between modules](doc/src/content/docs/verification/signals.mdx) | [Open](https://tzdm.zudolab.dev/docs/verification/signals/) |
 | What must be measured before an order? | [Holds](doc/src/content/docs/verification/holds.mdx), [bench tests](doc/src/content/docs/verification/bench.mdx) | [Open](https://tzdm.zudolab.dev/docs/verification/holds/) |
 

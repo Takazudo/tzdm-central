@@ -1,0 +1,79 @@
+---
+title: "Develop a module"
+description: "The steps from an idea to a merged module, what to update after each kind of change, known traps of the checks, and where new knowledge goes."
+sidebar_position: 6
+---
+
+This is the way the thirteen modules were made. It is written for the people and AI agents who make or change the next one. Read the [design practice](/docs/architecture/design-practice/) too.
+
+## A module is made in five steps
+
+| Step | Result |
+| --- | --- |
+| 1. Plan | Function, panel parts, width and the blocks to copy. The owner's decisions are kept apart from choices made during the work |
+| 2. Foundation | Repository copied from the closest finished module. Circuit as code, netlist rules, simulation, part records, `circuit/jacks.json` |
+| 3. Board and panel | Trial placement, layout, panel, fit check, 3D model. Two versions, such as 1U and 3U, can be made side by side now |
+| 4. Documentation | How to use, build steps, bench tests, stock, holds, decisions with reasons |
+| 5. Central | Module index, dimensions, holds, bench tests, parts list and signals |
+
+- **Work in small issues and pull requests.** Each issue says what must be true at the end.
+- **Finish step 2 before two board versions start.** Both then share one circuit, and only one place can be wrong.
+- **Record what the work changed in the plan,** with the first value, the new value and the reason. The Decisions page of each module has such a table.
+
+The exact steps to add a module here are in the [common rules](/docs/architecture/rules/#add-a-module).
+
+## Update these after a change
+
+| You changed | Then update |
+| --- | --- |
+| A value or a part in the circuit | Simulation results, part records, board, parts list. `circuit/jacks.json` if a jack behaves differently |
+| The position of a panel part | Run the module's `build.py`, then `pnpm viewer:pin`. Look at the panel drawing and the 3D view |
+| The name of a control | The module's `panel.py` and its how-to-use page |
+| A fact about a shared part | [Central first](/docs/architecture/rules/#change-a-shared-part-in-central-first), then each module |
+| The look of all panels | The generator in central, then its copies: [steps](https://github.com/Takazudo/tzdm-central/blob/main/panels/README.md) |
+| Anything that is merged in a module | Its commit in central's `catalog/hub.json`, the [parts list](https://github.com/Takazudo/tzdm-central/blob/main/catalog/README.md#refresh-the-list-after-a-module-changes), the [signals](https://github.com/Takazudo/tzdm-central/blob/main/signals/README.md#after-a-module-changes). Also sizes, currents, holds and part counts on these pages |
+
+A change of text alone needs no new commit in `hub.json`.
+
+**If you find a fault in a block that other modules copied,** name those modules in an issue, and correct [shared circuits](/docs/architecture/shared-circuits/) or the part record here.
+
+## Known traps of the checks
+
+| What you see | Reason | What to do |
+| --- | --- | --- |
+| `kicad` job stops after 20 minutes | The download of KiCad was slow | Run the job again once |
+| A board check fails because a file has vanished | KiCad's lock files disappear while the folder is copied | Leave out `*.lck` when copying, as [tzdm-p-mult](https://github.com/Takazudo/tzdm-p-mult/blob/main/hardware/shared/gen/verify.py) does |
+| An offline check fails only in GitHub's `docs` job | That job has no numpy | A `--check` mode may use only the standard library |
+| The rebuilt board differs from the committed one | Another version of KiCad or of a Python package | Use the pinned versions. Never commit a file built with others |
+| A part record is refused | Its id starts with a digit | Begin with a letter: `diodes-1n4148w-7-f` |
+| The module's 3D view is out of date after a new board | The page pins the hash of the model | `pnpm viewer:pin` |
+
+A check that fails twice for the same reason is not bad luck. Find the reason, and add it to this table.
+
+## Put new knowledge where the next person looks
+
+**Owner's rule, 24 December 2026: this site is kept up to date all the time, not at the end of a project.** Add what you learned in the same piece of work that taught it.
+
+| What you learned | Where it goes |
+| --- | --- |
+| A mistake that another module could repeat, or a better way to work | [Design practice](/docs/architecture/design-practice/), or the table of traps above |
+| A circuit block that a second module can use | [Shared circuits](/docs/architecture/shared-circuits/) |
+| A fact about a part that two modules use | [Its record](/docs/project/catalog/) |
+| A size, distance or limit of a panel part | [Dimensions](/docs/architecture/dimensions/) |
+| Something only a real part can show | [Holds](/docs/verification/holds/) or [bench tests](/docs/verification/bench/) |
+| A decision for all modules | [Decision log](/docs/decisions/), and the rule itself in the [common rules](/docs/architecture/rules/) |
+| Something about one module only | That module's own site |
+
+Write the lesson, the reason and the module it came from, in a few lines. Correct the old text instead of adding a second version beside it.
+
+## Report faults in the owner's packages at their source
+
+These sites are built with the owner's own packages. **When one of them has a bug, open an issue in its repository,** even if a workaround exists here:
+
+| Package | Repository |
+| --- | --- |
+| `@takazudo/zfb` and its runtime | [zudo-front-builder](https://github.com/Takazudo/zudo-front-builder/issues) |
+| `@takazudo/zudo-doc` | [zudo-doc](https://github.com/zudolab/zudo-doc/issues) |
+| `@takazudo/zudo-circuit-doc` | [zudo-circuit-doc](https://github.com/Takazudo/zudo-circuit-doc/issues) |
+
+Search for an existing issue first. Give the version, the smallest example, what you expected and what happened. If a repository carries a patch in `patches/`, link the issue in the commit, and remove the patch when a fixed version is out. The patch for the search check, carried by every tzdm repository, is [reported here](https://github.com/Takazudo/zudo-circuit-doc/issues/193).

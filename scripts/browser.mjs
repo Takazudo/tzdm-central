@@ -7,7 +7,7 @@ const url='http://127.0.0.1:8831'
 const browser=await chromium.launch({executablePath:process.env.CHROME, args:['--enable-unsafe-swiftshader']})
 const out=process.env.CAPTURES
 if(out)mkdirSync(out,{recursive:true})
-const routes=['/','/docs/project/','/docs/components/','/docs/research/','/docs/architecture/','/docs/verification/','/docs/decisions/','/docs/project/catalog/','/docs/project/next-actions/','/docs/architecture/overview/','/docs/project/hand-parts/','/docs/architecture/shared-circuits/','/docs/architecture/dimensions/','/docs/architecture/rules/','/docs/architecture/panels/','/docs/verification/holds/','/docs/verification/bench/']
+const routes=['/','/docs/project/','/docs/components/','/docs/research/','/docs/architecture/','/docs/verification/','/docs/decisions/','/docs/project/catalog/','/docs/project/next-actions/','/docs/architecture/overview/','/docs/project/hand-parts/','/docs/architecture/shared-circuits/','/docs/architecture/dimensions/','/docs/architecture/rules/','/docs/architecture/design-practice/','/docs/project/develop-a-module/','/docs/architecture/panels/','/docs/verification/holds/','/docs/verification/bench/']
 try{
  for(const colorScheme of ['light','dark'])for(const width of [390,1440]){
   const height=width===390?844:900

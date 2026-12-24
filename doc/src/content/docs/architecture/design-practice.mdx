@@ -1,0 +1,105 @@
+---
+title: "Design practice"
+description: "What the thirteen designs taught about circuits, data sheets, simulation, boards and assembly, with the module where each lesson was learned."
+sidebar_position: 6
+---
+
+**Read this before you design or change a module.** Each point cost at least one module a correction. The [common rules](/docs/architecture/rules/) say what must be so; this page says how to get there without the same mistakes.
+
+All lessons come from drawings, data sheets and simulation. No board exists yet, so nothing here is measured. When the first boards are tested, their results belong here too.
+
+## Circuits
+
+### Compare an old circuit with the data sheets before you reuse it
+
+The paused zudo-osc-hole-field drafts were never built. The oscillator had [five wiring faults](https://tzdm-osc.zudolab.dev/docs/architecture/circuit-review/#five-faults-of-the-original-draft-are-not-copied), and the sample and hold used the inverted outputs of its pulse chip. Turn each fault you find into a netlist rule with a failing test, so that it cannot come back.
+
+### Design for the limit in the data sheet, not for the typical value
+
+| Trap | What to do | Learned in |
+| --- | --- | --- |
+| A 10 kΩ pot may keep 500 Ω at its end | Give the circuit a small dead zone, or use 100 kΩ, where the limit is 1 % | vcf, mix4 |
+| A trimmer has a tolerance of its own, 25 % here | Its range must cover the spread of the chip **and** of the trimmer | fold, ar |
+| A figure has several curves without names | Choose a value that works on every curve | sh |
+| The middle of a pot is not exactly zero | Do not build on it. Allow for the error in the DC budget | mix5, ao |
+
+### Check every op amp with a cable on its output
+
+Small capacitors decide whether an amplifier is stable. Several first versions had 13 to 42 degrees of phase margin and needed 4.7 to 100 pF in the feedback: noise, ar and vcf. Simulate the margin for each amplifier, also with a long cable (10 nF) at the jack.
+
+### Simulate a short at every jack
+
+- One shorted output must not move the others. In b-mult that changed the input resistor from 10 to 4.7 kΩ.
+- A jack can also meet a 12 V rail. Calculate the power in its output resistor for that case: [outputs](/docs/architecture/shared-circuits/#outputs).
+
+### Set the limit before you choose the circuit
+
+For mix4 the question was how far a CV step may move the output. The LM13700 of the original draft gives 0.3 V, a 2164 a few millivolts, so the mixer uses the 2164. Write such a limit down first, with its reason, and never widen it to make a circuit pass.
+
+### Keep lamp and logic current out of the signal ground
+
+Lamps in mix4 and mix5 draw their current from rail to rail. The logic supply is made on the board from +12 V, with a filter in front.
+
+## Parts and data sheets
+
+### Compare a footprint with the drawing, not with another module
+
+A copied fault reaches every module. The mounting slots of the Bourns pot were 10.6 mm apart from centre to centre, but the drawing means their outer edges. Eight modules had the fault, and no check found it, because all agreed with each other. For each dimension, ask **from where to where** it goes.
+
+### Use the complete order code
+
+`LM13700MX/NOPB` and `LM13700M/NOPB` are different orders. Shops shorten names: the ending of the small Alpha pots, which says whether they click, is missing at the shop. Write the maker's complete name and the shop's own name side by side.
+
+### Read stock from the right record, and again before an order
+
+JLCPCB's part pages contain data of related products. The number of the part itself is `overseasStockCount` in its own record; `stockCount` can belong to something else. Always write the date beside a stock number.
+
+### Say so when a source is only a copy
+
+A data sheet from a distributor can be used, but it stays a [hold](/docs/verification/holds/) until somebody reads the maker's original. If two copies disagree, record both values.
+
+### Check the licence of models and programs
+
+Some vendor models may not be stored in a repository. Fit a simple model to the data sheet instead, and say that it is one.
+
+## Simulation
+
+- **Simulate again with the real tracks.** In mix5 the stray capacitance of the tracks decides how silent a centred knob is, so its layout and its simulation belong together.
+- **Compare two models if the result depends on one.** For the long times of ar, a second transistor model gave less than half. Such a result is a bench question, not a number for the panel.
+- **A model that does not exist is NOT RUN.** AS3340 and NOISE2 have none. Plan a breadboard test for such a chip before a board is ordered.
+- **Test the module together with the others.** A module can be right alone and still cut off the envelope of another one: [signals between modules](/docs/verification/signals/).
+
+## Boards
+
+### Prove the width with a trial placement first
+
+Place jacks, pots and power header before the circuit is finished. The header is the part that most often decides the width, because its joints need a free strip on the front. Include nuts, plugs and fingers, not only the part bodies.
+
+### Two layers first, four when the ground breaks up
+
+Route on two layers and measure the ground copper on the rear. vcf keeps 55 % and stays on two layers. ar had 40 % in many pieces, against a limit of 50 %, and went to four.
+
+### Route the sensitive tracks before the router runs
+
+1. Draw supplies, hold nodes, summing nodes and guard rings by hand.
+2. Let the program route the rest. Its results differ from run to run, so start several and compare.
+3. Check for connections that were lost on import, for ground islands and for loose track ends.
+4. Add the stitching vias last, then run KiCad's rules.
+
+A guard ring needs room on all sides. In ar the next pin of the chip is −12 V, so the ring could not close; distance and a clean board replace it.
+
+### Plan the labels as parts
+
+On a dense board there is no room left for names and test points afterwards. Give each label a place while the parts are placed.
+
+### Keep every net except ground away from the panel
+
+The panel is metal and lies at ground: [panel style guide](/docs/architecture/panels/#metal). Joints of parts on the rear come out on the front, below the panel.
+
+## Assembly
+
+- **Clean before the parts that must stay dry.** Buttons and sliders go in after washing.
+- **Rare chips go in last,** after their supply is measured.
+- **Only the jacks hold the board.** Pots and sliders have no nut. Look at the distance from the last jack to the header and to the furthest knob.
+- **Leave room for the iron.** Keep small parts on the rear away from through-hole joints. For wave soldering, JLCPCB advises 2.5 mm.
+- The complete order is on the page of the [hand-soldered parts](/docs/project/hand-parts/#all-panel-parts-are-soldered-by-hand).
