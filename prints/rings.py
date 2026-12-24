@@ -32,7 +32,12 @@ def ring(inside: float, outside: float, height: float) -> bytes:
                            (at(r, i, height), at(R, i, height), at(R, j, height), at(r, j, height)),
                            (at(R, i, 0), at(r, i, 0), at(r, j, 0), at(R, j, 0))):
             faces += [(a, b, c), (a, c, d)]
-    out = [b'tzdm ring'.ljust(80), struct.pack('<I', len(faces))]
+    return pack(faces, 'tzdm ring')
+
+
+def pack(faces: list, title: str) -> bytes:
+    """Triangles, corners counter-clockwise from outside, as binary STL."""
+    out = [title.encode().ljust(80), struct.pack('<I', len(faces))]
     for a, b, c in faces:
         u, v = ([q - p for p, q in zip(a, k)] for k in (b, c))
         n = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
