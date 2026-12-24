@@ -11,7 +11,7 @@ from rings import GAP, HERE, STEPS, pack, volume
 
 PANEL_T, HOLE_D = 1.5, 3.4
 HEIGHTS = (9.6, 9.8, 10.0)      # board to the rear of the panel; three to choose from, because the gap differs a little
-FOOT_D, TIP_D = 4.4, 3.0        # behind the panel, in and in front of the panel
+FOOT_D, TIP_D = 4.5, 3.0        # behind the panel, in and in front of the panel
 TIP_OUT, CHAMFER = 1.0, 0.4     # beyond the front of the panel
 POCKET_D, POCKET_H = 2.8, 0.8   # room over the LED
 LED_L, LED_W, LED_H = 1.0, 0.5, 0.2         # APG1005SEC/E-T

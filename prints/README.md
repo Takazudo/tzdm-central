@@ -26,7 +26,7 @@ With the ring, the locating key of the octave switch (2.4 mm high) no longer rea
 
 `lamp-rod-*.stl`, one for tzdm-mix4 and one for tzdm-mix5. JLCPCB places a small red LED on the board, and the rod carries its light to the front of the panel.
 
-- **It holds without glue.** The rod stands on the board over the LED. Its foot of 4.4 mm is wider than the panel hole of 3.4 mm, so the panel keeps it in place. The tip of 3.0 mm stands 1.0 mm out of the panel.
+- **It holds without glue.** The rod stands on the board over the LED. Its foot of 4.5 mm is wider than the panel hole of 3.4 mm, so the panel keeps it in place. The tip of 3.0 mm stands about 1 mm out of the panel.
 - **Print it in clear PETG, standing on its wide end, solid.** No support: the pocket over the LED is 2.8 mm wide, so its ceiling is a short bridge. Thicker layers and slow printing usually give clearer PETG.
 - **Start with 9.8 mm.** Take the longest one with which the panel still lies flat on the jacks. 10.0 mm is the nominal distance, 9.6 mm is for parts that sit a little low.
 - Put it on the board before the panel, with the pocket down.
