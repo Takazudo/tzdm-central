@@ -20,12 +20,34 @@ A module may break a rule only with a reason on its Decisions page.
 | Supply | ±12 V from the 10-pin header. The 5 V a module needs is made on its own board |
 | Empty input | 0 V, through the switch contact of the jack |
 | Depth knobs | −1 to the left, 0 in the middle, +1 to the right |
+| Centre click | Only on a control with its zero in the middle: [rule](#centre-click) |
 | Clockwise | More, louder or longer |
 | Outputs | Survive a short to ground |
 | Trigger level | About 1.7 to 1.8 V, with a lower level to switch off |
 | Pitch | 1 V per octave |
 
 Write the jacks of a module into `circuit/jacks.json` early. Its checks then compare them with all other modules: [signals between modules](/docs/verification/signals/).
+
+## Centre click
+
+Decision of the owner, 24 December 2026, for every control in every module:
+
+| Is the zero in the middle, with plus and minus on the two sides? | Part | − and + on the panel |
+| --- | --- | --- |
+| **Yes**, for example `CV DEPTH`, `TUNE`, `OFFSET` | A knob or small pot **with** a centre click. Never a slider | Yes |
+| **No**, for example `LEVEL`, `FREQ`, `RISE` | **No** centre click. A slider is possible | No |
+
+| Pot | Without a click | With a centre click |
+| --- | --- | --- |
+| Bourns, 10 kΩ | PTV09A-4025F-B103 | [PTV09A-4225F-B103](/docs/components/records/ptv09a-4225f-b103/) |
+| Bourns, 100 kΩ | PTV09A-4025F-B104 | PTV09A-4225F-B104 |
+| Small Alpha, 10 kΩ | RV09AF-40-25K-B10K-0085 | RV09AF-40-25K-B10K-0C99 |
+| Small Alpha, 100 kΩ | RV09AF-40-25K-B100K-0085 | [RV09AF-40-25K-B100K-0C85](/docs/components/records/rv09af-40-25k-b100k-0c85/) |
+
+- Both versions have the same body, pins and shaft, so the board does not change. [Where to buy them](/docs/project/hand-parts/).
+- The click marks the middle of the turn, not an exact zero. No data sheet promises that the voltage there is zero, so its distance from zero stays a [bench check](/docs/verification/holds/).
+- Turn an Alpha pot to its click before you solder it, and solder it only once.
+- The maker's names of the Alpha pots end in 0085 without a click. The shop leaves that ending out.
 
 ## Hardware
 
