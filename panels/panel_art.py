@@ -41,8 +41,8 @@ LINE_TOP, LINE_FOOT = 0.25, 0.95            # line width at the top and at the f
 FIRST, PITCH = 0.95, 3.1                    # first line from the bare metal round a part, then from line to line
 
 STEP = 0.08                                 # sampling grid of the distance field
-BARE = {'knob': 5.5, 'octave': 8.3, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2}     # radius without print; jacks and trimmers 4.2
-HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 8.0, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}     # radius of what covers the panel; nuts 4.0
+BARE = {'knob': 5.5, 'octave': 7.5, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2}     # radius without print; jacks and trimmers 4.2
+HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 7.0, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}     # radius of what covers the panel; nuts 4.0, the washer of the octave switch 7.0
 JACKS = ('in', 'out', 'link')
 SIZE = {'lamp': 1.9, 'toggle': 2.0}         # type size of a name in mm, 2.4 otherwise; capitals are 0.7 of it
 NAME_Y = {'knob': 7.9, 'trimmer': 6.55, 'toggle': -7.4}      # name below or above its part, -6.55 otherwise
@@ -58,7 +58,7 @@ class Part:
     y: float
     name: str = ''
     bore: float = 6.6
-    bipolar: bool = False                   # knob with its zero in the middle: a mark at the top, - and + at the ends
+    bipolar: bool = False                   # knob or trimmer with its zero in the middle: a mark at the top, - and + at the ends
     ends: tuple = ()                        # names of the switch positions: up, down
     middle: tuple = ()                      # third position of a switch: (name, dx, dy)
     red: bool = False                       # colour of a lamp in pictures
@@ -244,8 +244,11 @@ def labels(panel):
             out.append((p, p.x + p.middle[1], p.y + p.middle[2], p.middle[0], 1.4))
         if p.kind == 'knob' and p.bipolar:
             out += [(p, p.x + dx, p.y + 5.65, t, 2.0) for t, dx in (('\u2212', -5.2), ('+', 5.2))]
+        if p.kind == 'trimmer' and p.bipolar:
+            out += [(p, p.x + dx, p.y + 3.9, t, 2.0) for t, dx in (('\u2212', -4.7), ('+', 4.7))]
         if p.kind == 'octave':
-            out += [(p, *polar(p, 11.0, -90 + 30 * i), t, 1.8) for i, t in enumerate(('\u22122', '\u22121', '0', '+1', '+2', '+3'))]
+            # Alps drawing 7: the flat faces down at the first position, so a D knob starts at the top and turns 30 degrees per step
+            out += [(p, *polar(p, 9.3, 30 * i), t, 1.8) for i, t in enumerate(('\u22122', '\u22121', '0', '+1', '+2', '+3'))]
     # A name near the side moves inwards until it fits
     half = lambda t, s: text_width(t, s) / 2 + 0.7
     return [(p, min(max(x, half(t, s)), panel.w - half(t, s)), y, t, s) for p, x, y, t, s in out]
@@ -317,11 +320,11 @@ def contour_lines(panel, fields):
     width = LINE_TOP + (LINE_FOOT - LINE_TOP) * t ** 1.3
     k = np.maximum(np.round((d - FIRST) / PITCH), 0)
     ink = width / 2 - np.abs(d - FIRST - k * PITCH)
-    # Bare metal behind names and logo and round the screw holes
+    # Bare metal behind names and logo and round the screw holes and slots
     for f in fields:
         x0, y0, x1, y1 = f.bounds
         ink = np.minimum(ink, np.maximum(np.maximum(x0 - X, X - x1), np.maximum(y0 - Y, Y - y1)))
-    for x, y, length, height in screws(panel):
+    for x, y, length, height in screws(panel) + panel.holes:
         ink = np.minimum(ink, np.hypot(np.maximum(np.abs(X - x) - (length - height) / 2, 0), Y - y) - height / 2 - 0.45)
     # Rounded, so that the last bit of a processor's arithmetic cannot change a file
     ink = np.pad(np.round(ink, 6), 1, constant_values=-1.0)
@@ -351,7 +354,8 @@ def _draw(key):
     name_fields, names = name_print(panel)
     title_fields, titles = title(panel)
     art = contour_lines(panel, name_fields + title_fields)
-    marks = [box(p.x - 0.4, p.y - 7.6, p.x + 0.4, p.y - 5.35) for p in panel.parts if p.kind == 'knob' and p.bipolar]
+    marks = [box(p.x - 0.4, p.y - top, p.x + 0.4, p.y - foot) for p in panel.parts if p.bipolar
+             for top, foot in [{'knob': (7.6, 5.35), 'trimmer': (5.9, 4.1)}[p.kind]]]
     art = unary_union([art, *marks]).difference(unary_union(name_fields))
     art = unary_union([art, *names]).difference(unary_union(title_fields))
     art = unary_union([art, *titles]).intersection(box(MARGIN, MARGIN, panel.w - MARGIN, panel.h - MARGIN))
