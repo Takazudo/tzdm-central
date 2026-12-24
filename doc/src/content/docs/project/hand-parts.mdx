@@ -34,6 +34,7 @@ The small parts on the rear of each board can be placed by the assembly house. *
 | Part | Order code | Stock | Needed for a full set |
 | --- | --- | --- | --- |
 | Trimmer 20 kΩ TC33X-2-203E | C720648 | **7** | osc 1. A 50 kΩ trimmer with 33 kΩ in parallel is the way out |
+| Slider 10 kΩ with a red lamp PTL30-10R0-103B2 | C17590043 | **17**, on 24 December 2026. JLCPCB can order more from DigiKey, which had 700 | 13: mix4 5, vcf 3, ar 2, fold 2, sh 1. Only ar has them so far |
 | Pot 100 kΩ PTV09A-4025F-B104 | C5830005 | **59** | 21: mix4 10, mix5 6, vcf 4, fold 1 |
 | Pot 10 kΩ PTV09A-4025F-B103 | C7262626 | 117 | 16: ao 2 + 2, osc 5, fold 3, ar 2, vcf 2 |
 | Octave switch SRBV160803 | C470374 | 157 | osc 1 |
@@ -46,11 +47,19 @@ The small parts on the rear of each board can be placed by the assembly house. *
 | Nickel resistor TFPT0603L1001FV | C143724 | 528 | vcf 1 |
 | PNP pair BCM857BS,115 | C105887 | 662 | ar 1 |
 
+**JLCPCB may be able to solder the sliders.** It lists them for wave soldering, and its Global Sourcing service offered the 700 pieces of DigiKey at ¥419 each for 15 and ¥368 each for 60, in 8 to 18 business days. The sliders lie flat on the board, so they do not need the panel to set their height. Three points are open:
+
+- The sliders are on the front and the small parts on the rear. That takes the double-sided *Standard* service, which needs a board or panel of at least 70 × 70 mm with edge rails ([JLCPCB's table](https://jlcpcb.com/capabilities/pcb-assembly-capabilities)). One module board is only 30 to 50 mm wide.
+- JLCPCB [advises 2.5 mm](https://jlcpcb.com/blog/mixed-technology-pcb-assembly-combining-smt-and-tht) between a through-hole part and the nearest small part. On tzdm-ar it is 0.7 mm at the closest pad. Its [questions page](https://jlcpcb.com/help/article/pcb-assembly-faqs) says that parts marked for wave soldering are assembled manually, so ask before an order.
+- The data sheet advises against washing the slider. Ask how the board is cleaned.
+
+If JLCPCB says no, solder them yourself with the other panel parts.
+
 **Buy the 100 kΩ pots first.** A full set takes 21 of 59, and mix4 alone takes ten.
 
 ## All panel parts are soldered by hand
 
-Jacks, pots, toggles and lamps are through-hole parts on the front of the board. The button of tzdm-sh and tzdm-ar also stands on the front, but it is a surface-mount part. The panel sets the height of the others, so the order matters:
+Jacks, pots, sliders, toggles and lamps are through-hole parts on the front of the board. The button of tzdm-sh and tzdm-ar also stands on the front, but it is a surface-mount part. The panel sets the height of the others, so the order matters:
 
 1. Fit and solder every surface-mount part on the rear. Solder hand-bought chips now too.
 2. Fit the power header on the rear and solder it from the front. Compare its key slot with pin 1 first.
@@ -58,7 +67,7 @@ Jacks, pots, toggles and lamps are through-hole parts on the front of the board.
 4. sh and ar: solder the button on the front. Its pads are under the panel later.
 5. Put the other panel parts into the front of the board without solder.
 6. Fit the panel and tighten the nuts of the jacks and toggles.
-7. Press the pots flat on the board, then solder these parts from the rear.
+7. Press the pots and sliders flat on the board, then solder these parts from the rear.
 
 If a module's own board page differs, follow that page.
 
