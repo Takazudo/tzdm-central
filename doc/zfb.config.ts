@@ -22,7 +22,7 @@ const site = zudoDoc({
     ogSiteName: true,
     twitterCard: "summary_large_image",
   },
-  home: { image: { src: "/panel.svg", width: 320, height: 126, alt: "Two knobs for attenuation and offset" }, introMarkdown: "Takazudo Modular is a set of twelve small synthesizer modules. Start with the [module index](/docs/project/). Find [shared parts](/docs/project/catalog/), [shared circuits](/docs/architecture/shared-circuits/), [dimensions](/docs/architecture/dimensions/) and the [open holds](/docs/verification/holds/) of all modules.", sitemapHeading: "Explore tzdm" },
+  home: { image: { src: "/panel.svg", width: 320, height: 126, alt: "Two knobs for attenuation and offset" }, introMarkdown: "Takazudo Modular is a set of thirteen small synthesizer modules. Start with the [module index](/docs/project/), or look at all front panels in the [panel viewer](/docs/panels/). Find [shared parts](/docs/project/catalog/), [shared circuits](/docs/architecture/shared-circuits/), [dimensions](/docs/architecture/dimensions/) and the [open holds](/docs/verification/holds/) of all modules.", sitemapHeading: "Explore tzdm" },
   // Required by the v1 asset URLs (FOOTPRINT_ASSET_BASE / MODEL_ASSET_BASE
   // in the package are root-absolute) — this already is the default, kept
   // explicit so it is never accidentally changed.
@@ -47,7 +47,15 @@ const site = zudoDoc({
   ],
   chromeBindingsModule: "./src/chrome-bindings.tsx",
   headerNav: [
-    { label: "Project", path: "/docs/project", categoryMatch: "project" },
+    {
+      label: "Project",
+      path: "/docs/project",
+      categoryMatch: "project",
+      children: [
+        { label: "Module index", path: "/docs/project", categoryMatch: "project" },
+        { label: "Panel viewer", path: "/docs/panels", categoryMatch: "panels" },
+      ],
+    },
     { label: "Architecture", path: "/docs/architecture", categoryMatch: "architecture" },
     { label: "Research", path: "/docs/research", categoryMatch: "research" },
     { label: "Decisions", path: "/docs/decisions", categoryMatch: "decisions" },
