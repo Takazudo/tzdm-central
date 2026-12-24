@@ -4,7 +4,7 @@ description: "Parts that JLCPCB does not fit or does not have, and lines with li
 sidebar_position: 3
 ---
 
-The small parts on the rear of each board can be placed by the assembly house. **The parts here need you**: you buy them elsewhere, solder them yourself, or buy them early because few are left. The stock numbers are readings of JLCPCB's public pages from 23 December 2026. Read them again before any order. Nothing is ordered or reserved. **A full set** means one of every version of every module: eighteen modules.
+The goal is that [JLCPCB assembles everything](/docs/architecture/rules/#jlcpcb-assembles-everything). **The parts here still need you**: you buy them elsewhere, solder them yourself, or buy them early because few are left. The stock numbers are readings of JLCPCB's public pages from 23 December 2026. Read them again before any order. Nothing is ordered or reserved. **A full set** means one of every version of every module: eighteen modules.
 
 ## These parts come from another shop
 
@@ -51,33 +51,46 @@ The small parts on the rear of each board can be placed by the assembly house. *
 - JLCPCB [advises 2.5 mm](https://jlcpcb.com/blog/mixed-technology-pcb-assembly-combining-smt-and-tht) between a through-hole part and the nearest small part. fold, vcf and mix4 keep that distance round their sliders. On tzdm-ar it is 0.7 mm at the closest pad, and on tzdm-sh 0.5 mm. Its [questions page](https://jlcpcb.com/help/article/pcb-assembly-faqs) says that parts marked for wave soldering are assembled manually, so ask before an order.
 - The data sheet advises against washing the slider. Ask how the board is cleaned.
 
-If JLCPCB says no, solder them yourself with the parts of step 6 below.
+If JLCPCB says no, solder them yourself in step 2 below.
 
 **Buy the sliders first.** A full set takes 13 of the 17 at JLCPCB.
 
-## JLCPCB solders the jacks and pots
+## Parts that do not fit the rule yet
 
-Decision of the owner, 24 December 2026: jacks and pots are soldered in the JLCPCB order, not by hand. They are then fixed before the panel is there, so the panel can no longer set their height.
+[JLCPCB assembles everything](/docs/architecture/rules/#jlcpcb-assembles-everything) is the owner's rule. Stock at JLCPCB was read on 24 December 2026.
+
+| Part | Modules | At JLCPCB | What it needs |
+| --- | --- | --- | --- |
+| Jack WQP518MA | all | C53058333, none | Send our own jacks. **This one part decides about every board** |
+| Small Alpha pots | scopes, osc, fold, mix4, vcf | B10K-0085 is listed as C9900166605, none. The two with a click are not listed | Buy at Thonk and send them in |
+| Bourns pots with a click, PTV09A-4225F | ao, osc, fold, mix5 | B103 none, B104 3 | Global Sourcing. DigiKey and Mouser had them |
+| Slider PTL30-10R0-103B2 | mix4, ar, fold, vcf, sh | C17590043, 17 | Global Sourcing for more. On ar and sh small parts stand 0.7 and 0.5 mm from its pads, so ask, or move those parts |
+| Three-position toggle 2MS3T1B1M2QES | osc, ar | Not stocked | 2MS3T1B1M1QES-5, C908281, had 948. Compare its drawing first |
+| Button PTS645SM13SMTR92 | sh, ar | C285488, 264 | A surface-mount part on the front, the others are on the rear. That takes assembly on two sides |
+| Lamp of 3 mm on its 9 mm post | mix4, mix5 | Lamp C99772, 96,444. Post [C94095](https://jlcpcb.com/partdetail/C94095), 7,583 | Say in the order that the post goes under the lamp. Not decided yet |
+| Quad amplifier SSI2164S-TU | mix4, vcf | None, and no V2164D | Buy at Thonk and send it in |
+| Oscillator chip AS3340AD | osc | C9900110722, none | Send it in. It is then soldered before the −5 V check, or stays the one chip that we solder |
+| ACASA1003U1003P1AT, FRC32C2B2R2JTP | ao | C1731054 and C4148360, none | Pre-order or Global Sourcing |
+
+These follow the rule already: two-position toggle (C908280, 1,810 in stock), octave switch (C470374, 147), the Bourns pots without a click (C7262626, 117 and C5830005, 59), all power headers and the board connectors of osc. NOISE2 and the screens of scopes are plugged in, not soldered.
+
+## JLCPCB solders the front parts
+
+The parts are fixed before the panel is there, so the panel can no longer set their height.
 
 - **Every one must lie flat on the board.** No special wish to JLCPCB is planned. If one stands badly, the owner solders it again.
 - Small differences go into the [larger jack holes with washers](/docs/architecture/panels/#jack-holes-and-washers).
-- A pot has no nut, so its height does not matter to the panel.
-- JLCPCB must be able to get the parts. The jack, the Alpha pots and the Bourns pots with a centre click had no usable stock there.
-- **Open:** who solders the toggles, the octave switch, the lamps and the sliders.
+- A pot or slider has no nut, so nothing pulls on it.
+- Toggles and the octave switch need a [printed ring](https://github.com/Takazudo/tzdm-central/tree/main/prints) behind the panel.
 
 ## Order of the work
 
-The parts that you solder yourself need the panel only if they have a nut or reach into a hole:
-
-1. Take the board with its jacks and pots, and solder the small parts and chips that JLCPCB did not fit.
-2. Fit the power header on the rear and solder it from the front. Compare its key slot with pin 1 first. The header of sh is a surface-mount part of step 1.
-3. **Clean the board now.** The button and the sliders must not be washed, and the hold parts of tzdm-sh must be free of flux.
-4. sh and ar: solder the button on the front. Its pads are under the panel later.
-5. Look along the board: every jack and pot lies flat on it. Correct one that does not.
-6. Press the sliders flat on the board and solder them.
-7. Put the toggles into the board without solder, each with its ring or second nut behind the panel, and the lamps on their spacers.
-8. Fit the panel. Put the washers on, and tighten the nuts of the jacks first, then those of the toggles.
-9. Solder the toggles and lamps from the rear. Nothing then pulls on their joints.
+1. Look along the board: every jack, pot and switch lies flat on it. Correct one that does not.
+2. Solder what JLCPCB could not fit. Clean before a button or slider goes on, they must not be washed. The hold parts of tzdm-sh must be free of flux.
+3. Put a printed ring over the thread of every toggle and of the octave switch.
+4. Fit the panel. It must lie flat on the steps of the jacks. If it does not, take a thinner ring.
+5. Put the washers on. Tighten the nuts of the jacks first, then those of the switches. Hold the body of the octave switch while you do that: with a ring under it, its locating key no longer reaches the slot in the panel.
+6. Push on the knobs.
 
 The board pages of the modules may still say that the panel goes on before the jacks are soldered. That is the old order.
 
