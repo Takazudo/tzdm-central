@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Order files of one tzdm board and its aluminium panel, from a committed module checkout.
 
-    /usr/bin/python3 order/make.py ../tzdm-p-mult/hardware/tzdm-p-mult-1u --code WQP518MA=C53058333 --out <folder>
+    /usr/bin/python3 order/make.py ../tzdm-p-mult/hardware/tzdm-p-mult-1u --code WQP518MA=C53058333 --marking silkscreen=1 --out <folder>
 
 Needs KiCad 10.0.9, ezdxf, matplotlib and what panels/README.md lists. It orders nothing. See order/README.md.
 """
@@ -18,6 +18,11 @@ import zipfile
 
 sys.dont_write_bytecode = True
 STAMP = (2026, 1, 1, 0, 0, 0)       # fixed file times, so that two runs give the same bytes
+# How the artwork gets on the metal: file name, layer of the DXF file, order text, colour in the picture
+MARKINGS = {
+    'silkscreen': ('silkscreen-white', 'PRINT_WHITE', 'WHITE SILKSCREEN', 'white silkscreen print', None),
+    'laser': ('laser', 'LASER_MARK', 'LASER MARKING', 'laser marking, as light as possible, no ink', '#b4b4b4'),
+}
 POINT = re.compile(r"CARTESIAN_POINT\('',\(([^(),]*,[^(),]*,[^(),]*)\)\)")
 
 
@@ -63,7 +68,7 @@ def board(cad: Path, name: str, out: Path, codes: dict[str, str]) -> None:
 def step(pcb: Path, out: Path, face, thickness: float, panel_art) -> None:
     """Metal without print. Origin at the lower left corner of the front view, Z up to the front."""
     run('kicad-cli', 'pcb', 'export', 'step', '--board-only', '--force', f'--user-origin=100x{100 + face.h}mm', '-o', out, pcb)
-    text = re.sub(r"FILE_NAME\('[^']*','[^']*'", f"FILE_NAME('{out.name}','2026-01-01T00:00:00'", out.read_text())
+    text = re.sub(r"FILE_NAME\('[^']*',\s*'[^']*'", f"FILE_NAME('{out.name}','2026-01-01T00:00:00'", out.read_text())
     # KiCad leaves copper and mask out of the body, so a 1.5 mm panel comes out thinner. Its two faces are the only heights in the file.
     heights = sorted({float(m.split(',')[2]) for m in POINT.findall(text)} - {0.0})
     if len(heights) != 2:
@@ -83,13 +88,13 @@ def step(pcb: Path, out: Path, face, thickness: float, panel_art) -> None:
         stop(f'{out.name} has holes with the radii {have}, the panel has {want}')
 
 
-def dxf(out: Path, face, panel_art) -> None:
-    """Front view in mm, Y up: metal on OUTLINE and HOLES, borders of the white areas on PRINT_WHITE."""
+def dxf(out: Path, face, mark: str, panel_art) -> None:
+    """Front view in mm, Y up: metal on OUTLINE and HOLES, borders of the marked areas on the layer `mark`."""
     import ezdxf
     from shapely.geometry import Polygon
     ezdxf.options.write_fixed_meta_data_for_testing = True      # no time stamps in the file
     doc = ezdxf.new('R2000', units=4)
-    for layer, colour in (('OUTLINE', 7), ('HOLES', 1), ('PRINT_WHITE', 5)):
+    for layer, colour in (('OUTLINE', 7), ('HOLES', 1), (mark, 5)):
         doc.layers.add(layer, color=colour)
     space, h = doc.modelspace(), face.h
 
@@ -111,30 +116,31 @@ def dxf(out: Path, face, panel_art) -> None:
     art = panel_art.draw(face)
     for p in panel_art.polygons(art):
         for r in (p.exterior, *p.interiors):
-            ring(list(r.coords)[:-1], 'PRINT_WHITE')
+            ring(list(r.coords)[:-1], mark)
     doc.saveas(out)
-    # Read it back: the white area must be the one that was drawn
+    # Read it back: the marked area must be the one that was drawn
     area = Polygon()
-    for e in ezdxf.readfile(out).modelspace().query('LWPOLYLINE[layer=="PRINT_WHITE"]'):
+    for e in ezdxf.readfile(out).modelspace().query(f'LWPOLYLINE[layer=="{mark}"]'):
         area = area.symmetric_difference(Polygon(e.get_points('xy')).buffer(0))
     if abs(area.area - art.area) > 0.02:
         stop(f'{out.name} prints {area.area:.3f} mm2, the panel {art.area:.3f} mm2')
 
 
-def sheet(out: Path, face, name: str, thickness: float, panel_art) -> None:
+def sheet(out: Path, face, name: str, thickness: float, marking: str, quantity: str, panel_art) -> None:
     """One A4 page for the panel maker: the look, the main sizes and the order text."""
     import matplotlib
     matplotlib.use('pdf')
     import matplotlib.pyplot as plt
     from matplotlib.patches import PathPatch
     from matplotlib.path import Path as Curve
+    _, layer, title, text, colour_of_mark = MARKINGS[marking]
     fig = plt.figure(figsize=(210 / 25.4, 297 / 25.4))
 
     def view(left, bottom, scale):
         ax = fig.add_axes([left / 210, bottom / 297, face.w * scale / 210, face.h * scale / 297])
         ax.set(xlim=(0, face.w), ylim=(face.h, 0))
         ax.axis('off')
-        for shape, colour in ((panel_art.cut(face), panel_art.BLACK), (panel_art.draw(face), panel_art.WHITE)):
+        for shape, colour in ((panel_art.cut(face), panel_art.BLACK), (panel_art.draw(face), colour_of_mark or panel_art.WHITE)):
             for p in panel_art.polygons(shape):
                 points, codes = [], []
                 for r in (p.exterior, *p.interiors):
@@ -146,21 +152,23 @@ def sheet(out: Path, face, name: str, thickness: float, panel_art) -> None:
     def write(x, y, value, **style):
         fig.text(x / 210, y / 297, value, va='top', **{'fontsize': 9, **style})
 
-    scale = min(3.0, 160 / face.h, 110 / face.w)
+    scale = min(3.0, 155 / face.h, 110 / face.w)
     big, slots = view(20, 112, scale), panel_art.screws(face) + face.holes
     for p in face.parts:
         if not p.window:
             big.text(p.x, p.y, f'\u00d8{p.bore:g}', fontsize=7, ha='center', va='center')
     for x, y, length, width in slots:
         big.text(x, y, f'{length:g} x {width:g}', fontsize=6, ha='center', va='center')
-    write(20, 285, f'{name} front panel', fontsize=15, weight='bold')
+    write(20, 288, f'{name} front panel', fontsize=15, weight='bold')
+    write(20, 279, title + (f'   -   QUANTITY {quantity}' if quantity else ''), fontsize=13, weight='bold', color='white', bbox={'facecolor': 'black', 'pad': 4})
     write(20, 109, f'Front view, {scale:.3g}:1.  Outline {face.w:g} x {face.h:g} x {thickness:g} mm')
     view(150, 112, 1)
     write(150, 109, '1:1')
     write(20, 99, '\n'.join([
         f'Material: aluminium 5052, {thickness:g} mm, flat, laser cut, edges deburred. No bending, no thread.',
         'Finish: black anodising on all sides.',
-        'Marking: white, front only, after anodising. The white areas are the closed curves of layer PRINT_WHITE in the DXF file.',
+        f'Marking: {text}. Front only, after anodising.',
+        f'The marked areas are the closed curves of layer {layer} in the DXF file.',
         'The front is the side shown here. Do not mirror it. Nothing on the rear.',
         'The narrow metal beside the two screw slots is intended.',
         'The STEP file decides the metal, the DXF file decides the marking, this page shows the look.']))
@@ -173,7 +181,7 @@ def sheet(out: Path, face, name: str, thickness: float, panel_art) -> None:
     fig.savefig(out, metadata={'CreationDate': None, 'ModDate': None, 'Title': f'{name} front panel'})
 
 
-def panel(cad: Path, name: str, out: Path) -> None:
+def panel(cad: Path, name: str, out: Path, markings: dict[str, str]) -> None:
     root = next(p for p in cad.parents if (p / '.git').exists())
     sys.path[:0] = [str(cad), str(root / 'hardware/shared/panel')]
     import layout
@@ -181,26 +189,33 @@ def panel(cad: Path, name: str, out: Path) -> None:
     from panel import PANEL as face
     if faults := panel_art.check(face):
         stop('; '.join(faults))
-    out.mkdir(parents=True)
-    step(cad / f'{name}-panel.kicad_pcb', out / f'{name}-panel.step', face, layout.PANEL_T, panel_art)
-    dxf(out / f'{name}-panel.dxf', face, panel_art)
-    sheet(out / f'{name}-panel.pdf', face, name, layout.PANEL_T, panel_art)
-    pack(out / f'{name}-panel.zip', list(out.iterdir()))
+    for marking, quantity in markings.items():
+        file = f'{name}-panel-{MARKINGS[marking][0]}' + (f'-qty{quantity}' if quantity else '')
+        folder = out / file         # one folder and one zip for each marking, so that two orders cannot be mixed up
+        folder.mkdir(parents=True)
+        step(cad / f'{name}-panel.kicad_pcb', folder / f'{file}.step', face, layout.PANEL_T, panel_art)
+        dxf(folder / f'{file}.dxf', face, MARKINGS[marking][1], panel_art)
+        sheet(folder / f'{file}.pdf', face, name, layout.PANEL_T, marking, quantity, panel_art)
+        pack(out / f'{file}.zip', list(folder.iterdir()))
 
 
 def main() -> None:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('variant', type=Path, help='folder of the board in the module, the one that holds cad/')
     a.add_argument('--code', action='append', default=[], metavar='MPN=CODE', help='JLCPCB code of a part whose code is not adopted in the module')
+    a.add_argument('--marking', action='append', default=[], metavar='HOW[=QUANTITY]', help='silkscreen (default) or laser; give it twice for one set of files each')
     a.add_argument('--out', type=Path, required=True)
     a = a.parse_args()
     variant = a.variant.resolve()
     if dirty := run('git', '-C', variant, 'status', '--porcelain', '--', '.'):
         stop('commit the module first:\n' + dirty)
+    markings = {m.partition('=')[0]: m.partition('=')[2] for m in a.marking or ['silkscreen']}
+    if not markings.keys() <= MARKINGS.keys() or not all(q == '' or re.fullmatch('[1-9][0-9]*', q) for q in markings.values()):
+        stop(f'--marking takes {" or ".join(MARKINGS)}, with =QUANTITY or without')
     if a.out.exists():
         stop(f'{a.out} exists already')
     board(variant / 'cad', variant.name, a.out / 'pcb', dict(c.split('=', 1) for c in a.code))
-    panel(variant / 'cad', variant.name, a.out / 'panel')
+    panel(variant / 'cad', variant.name, a.out / 'panel', markings)
     files = sorted(f for f in a.out.rglob('*') if f.is_file())
     lines = [f'{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(a.out).as_posix()}' for f in files]
     commit = run('git', '-C', variant, 'rev-parse', 'HEAD').strip()
