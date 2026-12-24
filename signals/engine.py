@@ -91,7 +91,7 @@ class Rig:
         self.loads.append((jack, ohm))
         return self
 
-    def netlist(self, control: str, options: str = '') -> tuple[str, dict]:
+    def netlist(self, control: str, options: str = '', shunt: str = '1e-15') -> tuple[str, dict]:
         wired = {alias: set() for alias in self.modules}
         for jack in [j for pair in self.cables for j in pair] + [s[0] for s in (*self.lines, *self.loads)]:
             alias, name = jack.split('.', 1)
@@ -113,15 +113,25 @@ class Rig:
             text += [f'VGEN{n} gen{n} 0 {source}', f'RGEN{n} gen{n} {nodes[jack]} {ohm:g}']
         head = ['* tzdm modules joined by signals/engine.py', *libraries.values(), 'VCASEP bus_p 0 DC 12', 'VCASEN bus_n 0 DC -12', 'RCASEP bus_p 0 1Meg', 'RCASEN bus_n 0 1Meg',
                 # Gear: trapezoidal integration rings on the op amp models. cshunt and rshunt keep the LM13700 model from stalling.
-                f'.options method=gear cshunt=1e-15 rshunt=1e12 abstol=1e-10 temp=25 {options}']
+                f'.options method=gear cshunt={shunt} rshunt=1e12 abstol=1e-10 temp=25 {options}']
         text += [f'RCABLELOAD{n} {nodes[jack]} 0 {ohm:g}' for n, (jack, ohm) in enumerate(self.loads)]
         resolve = lambda name: nodes.get(name, name)
         control = re.sub(r'<([^<>]+)>', lambda g: resolve(g[1]), control)
         return '\n'.join([*head, *text, '.control', 'set numdgt=10', control, '.endc', '.end']) + '\n', extra
 
     def spice(self, control: str, options: str = '', name: str = 'rig'):
+        """The output files of ngspice. A joined circuit can stall at one instant ("Timestep too small"), and which one does changes with
+        every small edit of a module. Then 10 fF instead of 1 fF at each node, still far below any real wiring, gets it over that instant."""
+        for shunt in ('1e-15', '1e-14'):
+            log, files = self._ngspice(self.netlist(control, options, shunt)[0], name)
+            if 'Timestep too small' not in log:
+                break
+        if not files or re.search(r'(?m)^Error|Timestep too small|aborted', log):
+            raise RuntimeError(f'{name}: ngspice failed:\n{log[-2000:]}')
+        return files
+
+    def _ngspice(self, text: str, name: str) -> tuple[str, list]:
         import numpy as np
-        text, _ = self.netlist(control, options)
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)
             # optran: the last resort of the operating point search. Its default of 10 us ends before the op amps have settled.
@@ -131,10 +141,7 @@ class Rig:
                 shutil.copy(folder / 'deck.cir', Path(os.environ['SIGNALS_KEEP']) / f'{name}.cir')
             r = subprocess.run(['ngspice', '-b', 'deck.cir'], cwd=d, capture_output=True, text=True, errors='replace', timeout=SECONDS, stdin=subprocess.DEVNULL, env=dict(os.environ, HOME=d))
             log = r.stdout + r.stderr
-            files = sorted(folder.glob('out*'))
-            if not files or re.search(r'(?m)^Error|Timestep too small|aborted', log):
-                raise RuntimeError(f'{name}: ngspice failed:\n{log[-2000:]}')
-            return [np.loadtxt(f, ndmin=2) for f in files]
+            return log, [np.loadtxt(f, ndmin=2) for f in sorted(folder.glob('out*')) if f.stat().st_size]
 
     def tran(self, stop: float, step: float, *signals: str, start: float = 0.0, name: str = 'rig') -> tuple:
         """(time, {signal: volts}). A signal is a jack or a node of the netlist."""
