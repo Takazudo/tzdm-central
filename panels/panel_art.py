@@ -282,8 +282,8 @@ def title(panel):
                 [logo('all', 1.2, 1.2, 5.3), text(w - 1.4, y, name, s, 600, 0.06, 'end')])
     if w < 12:                              # 2HP: nothing is free beside a screw, so both stand inside the screws
         lh, short = 3.75, panel.name
-        return ([box(0, 6.2, w, 6.2 + lh + 0.9), box(0, h - 11.7, w, h - 5.9)],
-                [logo('all', (w - logo_width('all', lh)) / 2, 6.6, lh), text(w / 2, h - 10.25, 'tzdm-', 2.35, 700, 0.04), text(w / 2, h - 7.8, short, 2.35, 700, 0.04)])
+        return ([box(0, 6.2, w, 6.2 + lh + 0.9), box(0, h - 11.4, w, h - 5.9)],
+                [logo('all', (w - logo_width('all', lh)) / 2, 6.6, lh), text(w / 2, h - 9.95, 'tzdm-', 2.35, 700, 0.04), text(w / 2, h - 7.5, short, 2.35, 700, 0.04)])
     if w < 18:                              # 3HP: one half of the logo in each free corner, the name above the lower screw
         lh = 5.7
         s = min(2.35, 1.75 * (w - 1.8) / text_width(name, 1.75, 600))
