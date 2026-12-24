@@ -26,7 +26,9 @@ The goal is that [JLCPCB assembles everything](/docs/architecture/rules/#jlcpcb-
 | Array ACASA1003U1003P1AT, fusible resistor FRC32C2B2R2JTP | JLCPCB pre-order, no stock | ao 1U and 3U | No stocked replacement was found |
 | Knob for the pots: Bastl style, black with a white line, for a 6 mm D shaft, Ø10 × 12.5 mm | [Thonk](https://www.thonk.co.uk/shop/black-lined-d-shaft-bastl-knob/), £2.15 without VAT | every Bourns pot | Choice of the owner, 24 December 2026. The line must point away from the flat ("regular D") |
 | Knob for the octave switch: the larger one of the same style, Ø15 × 12.5 mm | [Thonk](https://www.thonk.co.uk/shop/bastl-lrg-black-with-line-d-shaft/), £2.90 without VAT | osc 1 | Choice of the owner, 24 December 2026. Try it on the switch: it stands about 3.5 mm above the panel |
-| Jack nuts, washers, screws, power cables | Open | all with those parts | The checks use trial sizes. Measure the real ones |
+| **Jack washer**, silver, stainless steel SUS304, 6 × 9 × 0.5 mm | [AliExpress 32918722399](https://ja.aliexpress.com/item/32918722399.html), seller Jason Hardware World, option `6x9x0.5 / 50pcs`. ¥1,014 for 100, ¥5,070 for 500, read on 24 December 2026 | 101, one under every jack nut | Choice of the owner, 24 December 2026. The seller's table: inside 6.03 to 6.15, outside 8.91 to 8.96, 0.45 to 0.5 mm thick. [Why this size](/docs/architecture/panels/#jack-holes-and-washers) |
+| Lamp rod, clear PETG | Your own printer: [STL files](https://github.com/Takazudo/tzdm-central/tree/main/prints) | mix4 1, mix5 1 | Stands between the board and the panel, over the CLIP lamp. No glue |
+| Jack nuts, screws, power cables | Open | all with those parts | The checks use trial sizes. Measure the real ones. Toggles and the octave switch come with their own washers and nuts |
 
 ## These lines are short at JLCPCB
 
@@ -67,12 +69,11 @@ If JLCPCB says no, solder them yourself in step 2 below.
 | Slider PTL30-10R0-103B2 | mix4, ar, fold, vcf, sh | C17590043, 17 | Global Sourcing for more. On ar and sh small parts stand 0.7 and 0.5 mm from its pads, so ask, or move those parts |
 | Three-position toggle 2MS3T1B1M2QES | osc, ar | Not stocked | 2MS3T1B1M1QES-5, C908281, had 948. Compare its drawing first |
 | Button PTS645SM13SMTR92 | sh, ar | C285488, 264 | A surface-mount part on the front, the others are on the rear. That takes assembly on two sides |
-| Lamp of 3 mm on its 9 mm post | mix4, mix5 | Lamp C99772, 96,444. Post [C94095](https://jlcpcb.com/partdetail/C94095), 7,583 | Say in the order that the post goes under the lamp. Not decided yet |
 | Quad amplifier SSI2164S-TU | mix4, vcf | None, and no V2164D | Buy at Thonk and send it in |
 | Oscillator chip AS3340AD | osc | C9900110722, none | Send it in. It is then soldered before the −5 V check, or stays the one chip that we solder |
 | ACASA1003U1003P1AT, FRC32C2B2R2JTP | ao | C1731054 and C4148360, none | Pre-order or Global Sourcing |
 
-These follow the rule already: two-position toggle (C908280, 1,810 in stock), octave switch (C470374, 147), the Bourns pots without a click (C7262626, 117 and C5830005, 59), all power headers and the board connectors of osc. NOISE2 and the screens of scopes are plugged in, not soldered.
+These follow the rule already: the CLIP lamp of mix4 and mix5 (red 0402 LED APG1005SEC/E-T, C5360599, 4,123 in stock), two-position toggle (C908280, 1,810 in stock), octave switch (C470374, 147), the Bourns pots without a click (C7262626, 117 and C5830005, 59), all power headers and the board connectors of osc. NOISE2 and the screens of scopes are plugged in, not soldered.
 
 ## JLCPCB solders the front parts
 
@@ -88,9 +89,10 @@ The parts are fixed before the panel is there, so the panel can no longer set th
 1. Look along the board: every jack, pot and switch lies flat on it. Correct one that does not.
 2. Solder what JLCPCB could not fit. Clean before a button or slider goes on, they must not be washed. The hold parts of tzdm-sh must be free of flux.
 3. Put a printed ring over the thread of every toggle and of the octave switch.
-4. Fit the panel. It must lie flat on the steps of the jacks. If it does not, take a thinner ring.
-5. Put the washers on. Tighten the nuts of the jacks first, then those of the switches. Hold the body of the octave switch while you do that: with a ring under it, its locating key no longer reaches the slot in the panel.
-6. Push on the knobs.
+4. On mix4 and mix5, stand the [lamp rod](https://github.com/Takazudo/tzdm-central/tree/main/prints) over the CLIP lamp, with the pocket down.
+5. Fit the panel. The tip of the lamp rod goes through its hole. The panel must lie flat on the steps of the jacks. If it does not, take a thinner ring or a shorter rod.
+6. Put the washers on. Tighten the nuts of the jacks first, then those of the switches. Hold the body of the octave switch while you do that: with a ring under it, its locating key no longer reaches the slot in the panel.
+7. Push on the knobs.
 
 The board pages of the modules may still say that the panel goes on before the jacks are soldered. That is the old order.
 

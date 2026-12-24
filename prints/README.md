@@ -1,6 +1,10 @@
-# Printed rings
+# Printed parts
 
-Rings that fill the gap between a switch body and the rear of the panel. Without one, the nut in front pulls the switch towards the panel and strains its solder joints. Print them at home.
+Rings for the switches and a clear rod for the CLIP lamp. Print them at home. **None has been printed or tried yet.**
+
+## Rings for toggles and the octave switch
+
+Rings that fill the gap between a switch body and the rear of the panel. Without one, the nut in front pulls the switch towards the panel and strains its solder joints.
 
 | File | For | Goes over | Outside | Start with |
 | --- | --- | --- | --- | --- |
@@ -12,8 +16,20 @@ Rings that fill the gap between a switch body and the rear of the panel. Without
 - The switch may already be soldered. The ring goes over its thread from the front, before the panel.
 - Leave out the 14 mm washer of the octave switch, so that its nut gets enough thread.
 
-Sizes come from the drawings of the makers. **No ring has been printed or tried yet.**
+Sizes come from the drawings of the makers.
 
 `python3 prints/rings.py` writes the files again after a change of a size, `--check` compares them.
 
 With the ring, the locating key of the octave switch (2.4 mm high) no longer reaches the slot in the panel. Hold the body of the switch while you tighten its nut.
+
+## Clear rod for the CLIP lamp
+
+`lamp-rod-*.stl`, one for tzdm-mix4 and one for tzdm-mix5. JLCPCB places a small red LED on the board, and the rod carries its light to the front of the panel.
+
+- **It holds without glue.** The rod stands on the board over the LED. Its foot of 4.4 mm is wider than the panel hole of 3.4 mm, so the panel keeps it in place. The tip of 3.0 mm stands 1.0 mm out of the panel.
+- **Print it in clear PETG, standing on its wide end, solid.** No support: the pocket over the LED is 2.8 mm wide, so its ceiling is a short bridge. Thicker layers and slow printing usually give clearer PETG.
+- **Start with 9.8 mm.** Take the longest one with which the panel still lies flat on the jacks. 10.0 mm is the nominal distance, 9.6 mm is for parts that sit a little low.
+- Put it on the board before the panel, with the pocket down.
+- Light also leaves through the side of the rod. If other parts glow, paint the side black, not the two ends.
+
+`python3 prints/lamp_rod.py` writes the files again after a change of a size, `--check` compares them.
