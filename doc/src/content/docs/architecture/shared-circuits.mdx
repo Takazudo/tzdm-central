@@ -18,6 +18,8 @@ sidebar_position: 2
 | [Clip lamp](#clip-lamp) | tzdm-mix4 | mix5 |
 | [Voltage controlled amplifier](#voltage-controlled-amplifier) | tzdm-mix4 | vcf, fold |
 | [Exponential control](#exponential-control) | tzdm-vcf, tzdm-ar | – |
+| [Lamp in a slider](#lamp-in-a-slider) | tzdm-fold | mix4, vcf, ar, sh |
+| [Slew at a constant speed](#slew-at-a-constant-speed) | tzdm-sh | – |
 | [Hold cell with a guard ring](#hold-cell-with-a-guard-ring) | tzdm-sh | – |
 | [Two boards behind one panel](#two-boards-behind-one-panel) | tzdm-osc | – |
 | [Processor, USB and screens](#processor-usb-and-screens) | tzdm-scopes | – |
@@ -99,6 +101,21 @@ An LM393 compares half of the sum with 0.45 of each rail. The lamp lights at abo
 | Pitch of an oscillator | tzdm-osc: the AS3340AD does it inside the chip |
 
 The converter of tzdm-ar has no temperature compensation. Its page lists what is missing for 1 V per octave.
+
+## Lamp in a slider
+
+The Bourns slider has a red lamp in its lever. Use it as a meter of what the slider really does: the slider **and** its CV together, or the level at the output.
+
+- **Usual driver:** an op amp follows the voltage, the lamp sits in its feedback, and 2.2 kΩ to ground sets the current, about 1.1 mA at 2.5 V. The current does not depend on the voltage of the lamp. A lamp on a plain resistor would stay dark over the lower part of the range. [How it works](https://tzdm-fold.zudolab.dev/docs/architecture/#the-levers-of-the-sliders-carry-a-lamp-each)
+- **A BAV99 across the lamp** takes the other half of the wave.
+- **Half an LM13700 also works.** tzdm-sh had one spare and no op amp.
+- **The lamp pins are on [hold](/docs/verification/holds/):** the data sheet prints no polarity.
+
+## Slew at a constant speed
+
+The SLEW of tzdm-sh turns a 10 kΩ linear slider into a range of 1 to 1100. A matched PNP pair makes a current that falls by the same factor for every step of the slider, and an LM13700 sends it into 100 nF until an op amp finds input and output equal. The end voltage is exact. [How it works](https://tzdm-sh.zudolab.dev/docs/architecture/#slew-sets-a-speed-not-a-time)
+
+Take it where a control needs a very wide range and the part exists only as a linear one.
 
 ## Hold cell with a guard ring
 

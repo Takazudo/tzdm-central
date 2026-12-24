@@ -2,18 +2,18 @@
  "schema_version": 1,
  "modules": {
   "tzdm-ao": "5bcc57263b564bb23229f32d3c741901164c2397",
-  "tzdm-p-mult": "fbf4f8139becc6d5e4fa145ef113661df036e1ca",
-  "tzdm-b-mult": "a151980139779912578b44c31d1cef1e87f06366",
+  "tzdm-p-mult": "f99e9a00afdcce6ab05e48f13ec995481d61551e",
+  "tzdm-b-mult": "b1965b3db930e8e9f0e01337ce76ba21b71ab430",
   "tzdm-osc": "40d1711b9ee7a3a966621e3d0097f63166bd09f4",
-  "tzdm-ab": "9c8038417b7ea9a64a3554891ebc99b385c323f8",
-  "tzdm-noise": "a0d3e52f38636349733aaa6eb18a6348b7f46b61",
+  "tzdm-ab": "76a76ee637f1a1c22ce2b6cfeb9bb90f11c852ff",
+  "tzdm-noise": "e3026f5b8aaa9b5b488d7a72f376e25765489dbc",
   "tzdm-mix5": "377bb969234f977e18c20b04228678440514be43",
-  "tzdm-sh": "27a9513474428d5756f73d7e9ae50ce0ba588adb",
-  "tzdm-fold": "12bd3f527574fc028056642b8c22deeebd1b95a3",
-  "tzdm-mix4": "75f25b2e15cd64101545c3788a7a6b9b561da6c0",
+  "tzdm-sh": "da28e59d13fa07acfecc782f6bc369c1d349f4f5",
+  "tzdm-fold": "02cf27f460a49e0f0f934b142dc9784971832e57",
+  "tzdm-mix4": "6bbaf6643db4bf012a978b3fb416c7a75726c414",
   "tzdm-ar": "97358e107aa8164d04c2de6faa7d92f36cef7ff5",
-  "tzdm-vcf": "f1061ae5868e5bebc828eb86be51cee39b470d79",
-  "tzdm-scopes": "726d8d6a9d676d1aa53a7fc83476d1d98c22b80e"
+  "tzdm-vcf": "b87dee88297493246ed119fe7809c6fc4c6071f3",
+  "tzdm-scopes": "38803339d6f7617ef0f5a3f787a9fea4c481a9c8"
  },
  "parts": [
   {
@@ -88,6 +88,25 @@
   },
   {
    "manufacturer": "Alpha",
+   "mpn": "RV09AF-40-25K-B100K-0C85",
+   "lcsc": null,
+   "function": "small 100 k linear panel potentiometer with a centre click without a knob",
+   "package": "9 mm potentiometer, rear mount, 25 mm knurled shaft with a white line, centre click (THT)",
+   "stock": null,
+   "modules": {
+    "tzdm-fold": {
+     "tzdm-fold-3u": 1
+    },
+    "tzdm-mix4": {
+     "tzdm-mix4-3u": 5
+    },
+    "tzdm-vcf": {
+     "tzdm-vcf-3u": 3
+    }
+   }
+  },
+  {
+   "manufacturer": "Alpha",
    "mpn": "RV09AF-40-25K-B10K-0085",
    "lcsc": null,
    "function": "small 10 k linear panel potentiometer without a knob",
@@ -134,39 +153,22 @@
    "lcsc": "C17590043",
    "function": "10 k linear 30 mm slide potentiometer with a red lamp in the lever",
    "package": "30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT)",
-   "stock": null,
-   "modules": {
-    "tzdm-ar": {
-     "tzdm-ar-3u": 2
-    }
-   }
-  },
-  {
-   "manufacturer": "Bourns",
-   "mpn": "PTV09A-4020F-A504",
-   "lcsc": "C5830003",
-   "function": "500 k audio taper panel potentiometer",
-   "package": "9 mm potentiometer, rear mount, 20 mm flat shaft (THT)",
-   "stock": 0,
+   "stock": 17,
    "modules": {
     "tzdm-sh": {
      "tzdm-sh": 1
-    }
-   }
-  },
-  {
-   "manufacturer": "Bourns",
-   "mpn": "PTV09A-4025F-B103",
-   "lcsc": "C7262626",
-   "function": "10 k linear panel potentiometer",
-   "package": "9 mm potentiometer, rear mount, 25 mm flat shaft (THT)",
-   "stock": 117,
-   "modules": {
+    },
     "tzdm-fold": {
-     "tzdm-fold-3u": 3
+     "tzdm-fold-3u": 2
+    },
+    "tzdm-mix4": {
+     "tzdm-mix4-3u": 5
+    },
+    "tzdm-ar": {
+     "tzdm-ar-3u": 2
     },
     "tzdm-vcf": {
-     "tzdm-vcf-3u": 2
+     "tzdm-vcf-3u": 3
     }
    }
   },
@@ -180,15 +182,6 @@
    "modules": {
     "tzdm-mix5": {
      "tzdm-mix5-3u": 1
-    },
-    "tzdm-fold": {
-     "tzdm-fold-3u": 1
-    },
-    "tzdm-mix4": {
-     "tzdm-mix4-3u": 10
-    },
-    "tzdm-vcf": {
-     "tzdm-vcf-3u": 4
     }
    }
   },
@@ -206,6 +199,9 @@
     },
     "tzdm-osc": {
      "tzdm-osc-control": 1
+    },
+    "tzdm-fold": {
+     "tzdm-fold-3u": 1
     }
    }
   },
@@ -677,18 +673,21 @@
    "manufacturer": "Nexperia",
    "mpn": "BAV99,215",
    "lcsc": "C2500",
-   "function": "folding diode pair",
+   "function": "series diode pair",
    "package": "SOT23",
    "stock": 1053315,
    "modules": {
+    "tzdm-sh": {
+     "tzdm-sh": 1
+    },
     "tzdm-fold": {
-     "tzdm-fold-3u": 6
+     "tzdm-fold-3u": 8
     },
     "tzdm-mix4": {
-     "tzdm-mix4-3u": 5
+     "tzdm-mix4-3u": 10
     },
     "tzdm-vcf": {
-     "tzdm-vcf-3u": 3
+     "tzdm-vcf-3u": 6
     }
    }
   },
@@ -713,6 +712,9 @@
    "package": "SOT-363 (SC-88)",
    "stock": 662,
    "modules": {
+    "tzdm-sh": {
+     "tzdm-sh": 1
+    },
     "tzdm-ar": {
      "tzdm-ar-3u": 1
     }
@@ -1020,7 +1022,7 @@
      "tzdm-osc-core": 1
     },
     "tzdm-sh": {
-     "tzdm-sh": 5
+     "tzdm-sh": 1
     },
     "tzdm-fold": {
      "tzdm-fold-3u": 1
@@ -1054,6 +1056,9 @@
    "package": "SOIC-16 (D)",
    "stock": 4988,
    "modules": {
+    "tzdm-sh": {
+     "tzdm-sh": 1
+    },
     "tzdm-fold": {
      "tzdm-fold-3u": 1
     },
@@ -1154,16 +1159,16 @@
      "tzdm-sh": 1
     },
     "tzdm-fold": {
-     "tzdm-fold-3u": 2
+     "tzdm-fold-3u": 3
     },
     "tzdm-mix4": {
-     "tzdm-mix4-3u": 3
+     "tzdm-mix4-3u": 4
     },
     "tzdm-ar": {
      "tzdm-ar-3u": 2
     },
     "tzdm-vcf": {
-     "tzdm-vcf-3u": 3
+     "tzdm-vcf-3u": 4
     }
    }
   },
@@ -1391,6 +1396,19 @@
   },
   {
    "manufacturer": "XFCN",
+   "mpn": "BH254VS-10P",
+   "lcsc": "C492446",
+   "function": "Eurorack 10-pin power header, shrouded (keyed box header, SMD)",
+   "package": "2x5 2.54 mm shrouded box header, surface mount, vertical",
+   "stock": null,
+   "modules": {
+    "tzdm-sh": {
+     "tzdm-sh": 1
+    }
+   }
+  },
+  {
+   "manufacturer": "XFCN",
    "mpn": "PM254V-12-16-H85",
    "lcsc": "C46595985",
    "function": "board-to-board socket 16 position",
@@ -1524,9 +1542,6 @@
     },
     "tzdm-mix5": {
      "tzdm-mix5-3u": 1
-    },
-    "tzdm-sh": {
-     "tzdm-sh": 1
     },
     "tzdm-fold": {
      "tzdm-fold-3u": 1
@@ -1775,19 +1790,19 @@
      "tzdm-mix5-3u": 4
     },
     "tzdm-sh": {
-     "tzdm-sh": 8
+     "tzdm-sh": 10
     },
     "tzdm-fold": {
-     "tzdm-fold-3u": 6
+     "tzdm-fold-3u": 8
     },
     "tzdm-mix4": {
-     "tzdm-mix4-3u": 16
+     "tzdm-mix4-3u": 18
     },
     "tzdm-ar": {
      "tzdm-ar-3u": 17
     },
     "tzdm-vcf": {
-     "tzdm-vcf-3u": 12
+     "tzdm-vcf-3u": 14
     },
     "tzdm-scopes": {
      "tzdm-scopes-3u": 3
@@ -1866,19 +1881,19 @@
      "tzdm-mix5-3u": 7
     },
     "tzdm-sh": {
-     "tzdm-sh": 3
+     "tzdm-sh": 4
     },
     "tzdm-fold": {
-     "tzdm-fold-3u": 3
+     "tzdm-fold-3u": 5
     },
     "tzdm-mix4": {
-     "tzdm-mix4-3u": 12
+     "tzdm-mix4-3u": 20
     },
     "tzdm-ar": {
      "tzdm-ar-3u": 12
     },
     "tzdm-vcf": {
-     "tzdm-vcf-3u": 8
+     "tzdm-vcf-3u": 12
     },
     "tzdm-scopes": {
      "tzdm-scopes-3u": 2
@@ -1965,7 +1980,7 @@
      "tzdm-mix5-3u": 3
     },
     "tzdm-sh": {
-     "tzdm-sh": 3
+     "tzdm-sh": 4
     },
     "tzdm-fold": {
      "tzdm-fold-3u": 14
@@ -1977,7 +1992,7 @@
      "tzdm-ar-3u": 10
     },
     "tzdm-vcf": {
-     "tzdm-vcf-3u": 5
+     "tzdm-vcf-3u": 6
     },
     "tzdm-scopes": {
      "tzdm-scopes-3u": 2
@@ -2052,6 +2067,9 @@
     "tzdm-mix5": {
      "tzdm-mix5-3u": 2
     },
+    "tzdm-sh": {
+     "tzdm-sh": 1
+    },
     "tzdm-fold": {
      "tzdm-fold-3u": 2
     },
@@ -2068,6 +2086,9 @@
    "package": "0603",
    "stock": 97940,
    "modules": {
+    "tzdm-sh": {
+     "tzdm-sh": 1
+    },
     "tzdm-fold": {
      "tzdm-fold-3u": 2
     },
@@ -2118,7 +2139,7 @@
      "tzdm-noise-3u": 1
     },
     "tzdm-vcf": {
-     "tzdm-vcf-3u": 2
+     "tzdm-vcf-3u": 3
     }
    }
   },
@@ -2151,7 +2172,7 @@
      "tzdm-osc-core": 3
     },
     "tzdm-sh": {
-     "tzdm-sh": 2
+     "tzdm-sh": 3
     },
     "tzdm-fold": {
      "tzdm-fold-3u": 3
@@ -2184,6 +2205,12 @@
    "modules": {
     "tzdm-fold": {
      "tzdm-fold-3u": 1
+    },
+    "tzdm-mix4": {
+     "tzdm-mix4-3u": 5
+    },
+    "tzdm-vcf": {
+     "tzdm-vcf-3u": 1
     }
    }
   },
@@ -2273,7 +2300,7 @@
      "tzdm-osc-core": 2
     },
     "tzdm-sh": {
-     "tzdm-sh": 1
+     "tzdm-sh": 2
     },
     "tzdm-fold": {
      "tzdm-fold-3u": 1
@@ -2361,8 +2388,17 @@
    "package": "0603",
    "stock": 3659181,
    "modules": {
+    "tzdm-fold": {
+     "tzdm-fold-3u": 2
+    },
+    "tzdm-mix4": {
+     "tzdm-mix4-3u": 5
+    },
     "tzdm-ar": {
      "tzdm-ar-3u": 2
+    },
+    "tzdm-vcf": {
+     "tzdm-vcf-3u": 3
     },
     "tzdm-scopes": {
      "tzdm-scopes-3u": 1
@@ -2492,22 +2528,6 @@
   },
   {
    "manufacturer": "YAGEO",
-   "mpn": "RC0603FR-073M32L",
-   "lcsc": "C327396",
-   "function": "3.32 M 1 % resistor",
-   "package": "0603",
-   "stock": 4690,
-   "modules": {
-    "tzdm-mix4": {
-     "tzdm-mix4-3u": 5
-    },
-    "tzdm-vcf": {
-     "tzdm-vcf-3u": 1
-    }
-   }
-  },
-  {
-   "manufacturer": "YAGEO",
    "mpn": "RC0603FR-07402KL",
    "lcsc": "C874662",
    "function": "402 k 1 % resistor",
@@ -2575,6 +2595,9 @@
     "tzdm-ab": {
      "tzdm-ab-1u": 2,
      "tzdm-ab-3u": 4
+    },
+    "tzdm-sh": {
+     "tzdm-sh": 2
     },
     "tzdm-vcf": {
      "tzdm-vcf-3u": 1
@@ -2727,6 +2750,9 @@
      "tzdm-noise-1u": 2,
      "tzdm-noise-3u": 2
     },
+    "tzdm-sh": {
+     "tzdm-sh": 1
+    },
     "tzdm-ar": {
      "tzdm-ar-3u": 2
     },
@@ -2809,7 +2835,7 @@
    "stock": 271796,
    "modules": {
     "tzdm-sh": {
-     "tzdm-sh": 1
+     "tzdm-sh": 2
     }
    }
   },
