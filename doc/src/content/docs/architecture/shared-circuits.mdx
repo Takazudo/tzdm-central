@@ -109,7 +109,7 @@ The Bourns slider has a red lamp in its lever. Use it as a meter of what the sli
 - **Usual driver:** an op amp follows the voltage, the lamp sits in its feedback, and 2.2 kΩ to ground sets the current, about 1.1 mA at 2.5 V. The current does not depend on the voltage of the lamp. A lamp on a plain resistor would stay dark over the lower part of the range. [How it works](https://tzdm-fold.zudolab.dev/docs/architecture/#the-levers-of-the-sliders-carry-a-lamp-each)
 - **A BAV99 across the lamp** takes the other half of the wave.
 - **Half an LM13700 also works.** tzdm-sh had one spare and no op amp.
-- **The lamp pins are on [hold](/docs/verification/holds/):** the data sheet prints no polarity.
+- **The lamp stands between B (plus) and E (minus).** L is a dummy terminal and stays free. B is at the other end of the slider, 40 mm from E: plan a track along the body.
 
 ## Slew at a constant speed
 
