@@ -3,7 +3,7 @@
 `make.py` turns a committed module board into the files that a maker asks for. **It orders nothing**, and it does not say that a design is ready: read the [holds](https://tzdm.zudolab.dev/docs/verification/holds/) first.
 
 ```sh
-/usr/bin/python3 order/make.py ../tzdm-p-mult/hardware/tzdm-p-mult-1u --code WQP518MA=C53058333 --marking silkscreen=1 --marking laser=1 --out <new folder>
+/usr/bin/python3 order/make.py ../tzdm-p-mult/hardware/tzdm-p-mult-1u --marking silkscreen=1 --marking laser=1 --out <new folder>
 ```
 
 | Output | For |
