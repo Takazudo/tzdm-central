@@ -61,6 +61,7 @@ class Part:
     bipolar: bool = False                   # knob or trimmer with its zero in the middle: a mark at the top, - and + at the ends
     ends: tuple = ()                        # names of the switch positions: up, down
     middle: tuple = ()                      # third position of a switch: (name, dx, dy)
+    sideways: tuple = ()                    # names of the positions of a lever that moves left and right: left, centre, right
     red: bool = False                       # colour of a lamp in pictures
     dx: float = 0.0
     dy: float | None = None
@@ -241,6 +242,8 @@ def labels(panel):
         if p.ends:
             for t, dy in zip(p.ends, (-5.35, 5.4)):
                 out.append((p, p.x, p.y + dy, t, 2.0 if len(t) == 1 else 1.65))
+        if p.sideways:
+            out += [(p, p.x + dx, p.y + dy, t, 2.0) for t, (dx, dy) in zip(p.sideways, ((-5.0, -3.9), (0.0, -5.35), (5.0, -3.9)), strict=True)]
         if p.middle:
             out.append((p, p.x + p.middle[1], p.y + p.middle[2], p.middle[0], 1.4))
         if p.kind == 'knob' and p.bipolar:

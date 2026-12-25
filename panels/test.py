@@ -64,6 +64,14 @@ def main() -> None:
     assert not (faults := A.check(dial)), ('octave switch and small pot', faults)
     numbers = {t: (round(x - 14.0, 1), round(y - 22.0, 1)) for p, x, y, t, _ in A.labels(dial) if p.ref == 'SW1'}
     assert numbers['\u22122'] == (0.0, -10.0) and numbers['+1'] == (10.0, 0.0), 'the octave dial does not start at the top'
+    lever = sample(8, A.H_3U)
+    lever.parts.append(A.Part('SW1', 'toggle', 20.15, 75.0, bore=5.8, sideways=('1', '2', '3')))
+    assert not (faults := A.check(lever)), ('a lever that moves left and right', faults)
+    places = {t: (x, y) for p, x, y, t, _ in A.labels(lever) if p.ref == 'SW1'}
+    assert sorted(places) == ['1', '2', '3'] and places['1'][0] < places['2'][0] == 20.15 < places['3'][0], 'the positions of the lever are not left, centre, right'
+    assert max(y for _, y in places.values()) < 75.0, 'the positions of the lever are not above it'
+    lever['SW1'].sideways = ('1000', '2', '3')
+    assert A.check(lever), 'a long position name over the nut is not found'
     round_1hp = A.screws(A.Panel('', 5.0, A.H_3U, [], screw='fit'))
     assert round_1hp == [(2.5, 3.0, 3.2, 3.2), (2.5, 125.5, 3.2, 3.2)], 'the round hole is not that of the 1HP blank'
     low = sample(6, A.H_3U)
@@ -85,7 +93,7 @@ def main() -> None:
         assert re.search(re.escape(quote), guide), f'the style guide does not say {quote}'
     for file, make in holes.DRAWINGS.items():
         assert (holes.IMG / file).read_text() == make(), f'{file} is old: python3 panels/holes.py'
-    print(f'PASS panel generator: {len(panels)} sample panels, five faulty panels rejected, style guide agrees')
+    print(f'PASS panel generator: {len(panels)} sample panels, six faulty panels rejected, style guide agrees')
 
 
 if __name__ == '__main__':
