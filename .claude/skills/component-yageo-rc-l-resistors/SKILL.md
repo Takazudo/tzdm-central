@@ -1,6 +1,6 @@
 ---
 name: component-yageo-rc-l-resistors
-description: "Central record of the shared YAGEO RC_L thick film resistors: RC0603FR-07100KL, RC0603FR-07100RL, RC0603FR-0710KL, RC0603FR-0710ML, RC0603FR-0712K1L, RC0603FR-07130KL, RC0603FR-0715KL, RC0603FR-071KL, RC0603FR-071ML, RC0603FR-071R2L, RC0603FR-0720KL, RC0603FR-07220KL, RC0603FR-072K2L, RC0603FR-072M49L, RC0603FR-073M32L, RC0603FR-071M5L, RC0603FR-0746K4L, RC0603FR-07470RL, RC0603FR-0747KL, RC0603FR-07499KL, RC0603FR-07499RL, RC0603FR-074K7L, RC0603FR-075K6L, RC0603FR-078K2L, RC1206FR-071KL. Use whenever a YAGEO RC_L resistor, its pins, limits, footprint, order code or a substitution is relevant in any tzdm module."
+description: "Central record of the shared YAGEO RC_L thick film resistors: RC0603FR-07100KL, RC0603FR-07100RL, RC0603FR-0710KL, RC0603FR-0710ML, RC0603FR-0712K1L, RC0603FR-07130KL, RC0603FR-0715KL, RC0603FR-071KL, RC0603FR-071ML, RC0603FR-071R2L, RC0603FR-0720KL, RC0603FR-07220KL, RC0603FR-072K2L, RC0603FR-072M49L, RC0603FR-073M32L, RC0603FR-071M5L, RC0603FR-0746K4L, RC0603FR-07470RL, RC0603FR-0747KL, RC0603FR-07499KL, RC0603FR-07499RL, RC0603FR-074K7L, RC0603FR-075K6L, RC0603FR-078K2L, RC1206FR-071KL, RC1206FR-7W1K5L. Use whenever a YAGEO RC_L resistor, its pins, limits, footprint, order code or a substitution is relevant in any tzdm module."
 ---
 
 # YAGEO RC_L thick film resistors: central evidence owner
@@ -36,6 +36,7 @@ This is the master record for all tzdm modules. Its inventory line is not fitted
 - [rec-rc0603fr-075k6l](/docs/components/records/rc0603fr-075k6l/): YAGEO RC0603FR-075K6L (0603)
 - [rec-rc0603fr-078k2l](/docs/components/records/rc0603fr-078k2l/): YAGEO RC0603FR-078K2L (0603)
 - [rec-rc1206fr-071kl](/docs/components/records/rc1206fr-071kl/): YAGEO RC1206FR-071KL (1206)
+- [rec-rc1206fr-7w1k5l](/docs/components/records/rc1206fr-7w1k5l/): YAGEO RC1206FR-7W1K5L (1206), 0.5 W
 
 See the [component catalog](/docs/components/catalog/) and [cross-component rules](/docs/components/integration/). The generated pages show only records selected in `circuit/publication/selection.json`; these JSON files remain the evidence source.
 
