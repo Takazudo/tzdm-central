@@ -10,16 +10,16 @@ sidebar_position: 2
 | --- | --- | --- |
 | [Power entry](#power-entry) | tzdm-vcf | all powered modules except ao |
 | [Input protection](#inputs) | tzdm-sh | ao, b-mult, osc, ab |
-| [Output that is exact at the jack](#outputs) | tzdm-b-mult | ab, mix5, sh |
-| [Select one of three with a plain toggle](#select-one-of-three-with-a-plain-toggle) | – (an idea so far) | – |
-| [Attenuverter for a CV](#attenuverter-for-a-cv) | tzdm-vcf | mix4, osc |
+| [Output that is exact at the jack](#outputs) | tzdm-b-mult | ab, mix5, sh, sel-v |
+| [Select one of three with a plain toggle](#select-one-of-three-with-a-plain-toggle) | tzdm-sel-v | – |
+| [Attenuverter](#attenuverter-for-a-cv) | tzdm-vcf for a CV, tzdm-sel-v for audio | mix4, osc |
 | [Mixer with knobs that invert](#mixer-with-knobs-that-invert) | tzdm-mix5 | – |
-| [5 V and −5 V supplies](#references) | tzdm-vcf, tzdm-sh | noise, fold, mix4, ar, osc |
+| [5 V and −5 V supplies](#references) | tzdm-vcf, tzdm-sh | noise, fold, mix4, ar, osc, sel-v |
 | [Trigger, button and pulse](#trigger-button-and-pulse) | tzdm-sh | ar |
 | [Clip lamp](#clip-lamp) | tzdm-mix4 | mix5 |
 | [Voltage controlled amplifier](#voltage-controlled-amplifier) | tzdm-mix4 | vcf, fold |
 | [Exponential control](#exponential-control) | tzdm-vcf, tzdm-ar | – |
-| [Lamp in a slider](#lamp-in-a-slider) | tzdm-fold | mix4, vcf, ar, sh |
+| [Lamp in a slider](#lamp-in-a-slider) | tzdm-fold | mix4, vcf, ar, sh, sel-v |
 | [Slew at a constant speed](#slew-at-a-constant-speed) | tzdm-sh | – |
 | [Hold cell with a guard ring](#hold-cell-with-a-guard-ring) | tzdm-sh | – |
 | [Two boards behind one panel](#two-boards-behind-one-panel) | tzdm-osc | b-mult 3U |
@@ -50,9 +50,10 @@ The BAV199 data sheets do not print pin numbers. That is an open [hold](/docs/ve
 | Kind | Parts | Use |
 | --- | --- | --- |
 | Exact at the jack | 1 kΩ inside the feedback loop, 10 kΩ back from the jack, 1 nF C0G directly | Pitch CV and everything DC coupled |
+| Exact for slow voltages, calm with much cable | 1.5 kΩ, 100 kΩ back from the jack, 1 nF C0G directly: `exact_output()` in tzdm-sel-v | CV and audio. 8 % overshoot with 10 nF of cable. About 95 Ω at 100 Hz; audio sees the 1.5 kΩ |
 | Simple | 1 kΩ after the amplifier | Audio, gates, lamps. 1 % loss into 100 kΩ |
 
-Use a 1206 resistor. A short at full voltage puts 0.14 W into it, and up to 0.55 W if the jack meets a 12 V rail. ar uses a 0.5 W type for that reason, and vcf a 0.5 W type with 1.5 kΩ. [How the exact version works](https://tzdm-b-mult.zudolab.dev/docs/architecture/)
+Use a 1206 resistor. A short at full voltage puts 0.14 W into it, and up to 0.55 W if the jack meets a 12 V rail. ar uses a 0.5 W type for that reason, and vcf and sel-v a 0.5 W type with 1.5 kΩ. [How the exact version works](https://tzdm-b-mult.zudolab.dev/docs/architecture/)
 
 ## Select one of three with a plain toggle
 
@@ -60,13 +61,14 @@ An on-off-on toggle connects nothing in its middle position. Feed the second sig
 
 - **Take the signals before the output resistors.** The outer sources must be op amp outputs, or the 4.7 kΩ shifts them.
 - **Going from the first to the third passes the second.**
-- Simulated only, with 1 pF across each open contact: −71 dB of the first signal is left at 10 kHz in the middle position. A larger resistor leaks more. Drawn for the idea of a selectable voltage module, not used in a module yet.
+- **Capacitance across the open contacts lets the other signals through.** Simulated in tzdm-sel-v with 1 pF for each contact: −71 dB at 10 kHz in the middle position, and −67 dB with the tracks of its board. 3 pF is the limit for −60 dB, so put the resistor and the buffer beside the switch. A larger resistor leaks more.
+- `selector()` in tzdm-sel-v has the parts and the checks: [how it behaves](https://github.com/Takazudo/tzdm-sel-v/blob/main/doc/src/content/docs/architecture/blocks.mdx#selector-three-signals-with-a-two-way-switch). The click and the contact at microamps are bench questions.
 
 ## Attenuverter for a CV
 
 `cv_depth()` in tzdm-vcf and tzdm-mix4: one op amp, a 100 kΩ pot, two 100 kΩ resistors and 22 pF. The gain is −1 with the knob left, 0 in the middle and +1 to the right. An op amp drives the next stage, so the knob position does not change the scale.
 
-**For audio, add a second 22 pF across the input resistor.** The 22 pF in the feedback slows only the inverting half, so a knob in the middle does not cancel fast signals: in simulation −43 dB is left at 1 kHz and −24 dB at 10 kHz. With equal capacitors at both resistors the two halves match again, and what is left depends on the tolerance of the parts and on where the knob really has its middle. Found with a simple op amp model in the selectable voltage idea; no module has the second capacitor yet.
+**For audio, add a second 22 pF across the input resistor.** The 22 pF in the feedback slows only the inverting half, so a knob in the middle does not cancel fast signals: in simulation −43 dB is left at 1 kHz and −23 dB at 10 kHz. With equal capacitors at both resistors it is −64 and −44 dB, and −58 and −38 dB when they are 5 % off. `attenuverter()` in tzdm-sel-v has the second capacitor. **What a real knob leaves at its click depends on the pot:** the maker allows the wiper between 40 and 60 % there.
 
 ## Mixer with knobs that invert
 

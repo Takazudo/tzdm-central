@@ -14,6 +14,7 @@ interface Part {
   centred: boolean;
   red: boolean;
   window: number[];
+  sideways?: boolean;
 }
 
 interface Panel {
@@ -143,15 +144,17 @@ function Slider({ height }: { height: number }) {
   );
 }
 
-function Toggle() {
+function Toggle({ sideways }: { sideways: boolean }) {
   return (
     <>
       <circle cx="0.25" cy="0.4" r="4" opacity="0.4" />
       <path d="M4 0 2 3.46H-2L-4 0-2-3.46H2z" fill="#aeb1b7" />
       <circle r="2.7" fill="#d5d7db" />
       <circle r="2.2" fill="#85888f" />
-      <path d="M0 0V-3.2" stroke="#000" stroke-width="2.2" stroke-linecap="round" opacity="0.6" />
-      <path d="M0 0V-3.2" stroke="#f2f3f4" stroke-width="1.8" stroke-linecap="round" />
+      <g transform={sideways ? "rotate(-90)" : undefined}>
+        <path d="M0 0V-3.2" stroke="#000" stroke-width="2.2" stroke-linecap="round" opacity="0.6" />
+        <path d="M0 0V-3.2" stroke="#f2f3f4" stroke-width="1.8" stroke-linecap="round" />
+      </g>
     </>
   );
 }
@@ -202,7 +205,7 @@ function picture(part: Part): Child {
     case "slider":
       return <Slider height={part.window[1] ?? 0} />;
     case "toggle":
-      return <Toggle />;
+      return <Toggle sideways={part.sideways ?? false} />;
     case "button":
       return (
         <>

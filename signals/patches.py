@@ -237,3 +237,29 @@ def mixdown() -> list[dict]:
         check('highest peak at mix5 OUT', np.abs(y['mix.OUT']).max(), 2, 10, 'V', 'three 5 V signals at half gain stay below clipping'),
         check('gain of ao with ATTEN at -0.5', slope, -0.51, -0.49, 'times', 'inverted and halved'),
     ]
+
+
+@patch('selected-offset', 'Three voltages and an offset LFO of tzdm-sel-v, chosen by its lever, open the filter', 'sel-v', 'osc', 'vcf')
+def selected_offset() -> list[dict]:
+    hertz, slow, stop, start = 500, 10, 0.2, 0.1
+    knobs = {'V 1': 0.5, 'V 2': 0.2, 'V 3': 0.8, 'ATTEN 1': 0.75}
+    volts = {}
+    for position, volt in ((1, 'v1'), (2, 'v2'), (3, 'v3')):
+        rig = Rig().add('sel', 'tzdm-sel-v', knobs=knobs, position=position).add('vcf', 'tzdm-vcf', knobs={'FREQ CV depth': 0.0, 'RES CV depth': 0.0}).cable('sel.MAIN', 'vcf.FREQ CV').cable('sel.OUT 3', 'vcf.RES CV')
+        volts[position] = rig.point('v(<sel.MAIN>)', f'v(sel_{volt})', 'v(<sel.OUT 3>)', name=f'selected-{position}')
+    rig = (Rig().add('sel', 'tzdm-sel-v', knobs=knobs, position=1).add('osc', 'tzdm-osc', 'shape', hertz=hertz)
+           .add('vcf', 'tzdm-vcf', knobs={'FREQ': 0.25, 'RES': 0.0, 'FREQ CV depth': 1.0})
+           .source('sel.IN 1', f'SIN(0 5 {slow})').cable('sel.MAIN', 'vcf.FREQ CV').cable('osc.TRI', 'vcf.IN'))
+    t, y = rig.tran(stop, 2e-5, 'sel.MAIN', 'osc.TRI', 'vcf.LP', name='selected-lfo')
+    late = t > start
+    main = y['sel.MAIN'][late]
+    middle, low = cycles(t, y['vcf.LP'], hertz, start, stop)
+    _, wave = cycles(t, y['osc.TRI'], hertz, start, stop)
+    return [
+        check('MAIN against the chosen channel, worst of the three positions', max(abs(a - b) for a, b, _ in volts.values()) * 1e3, None, 1, 'mV', 'MAIN corrects its own output resistor, also with the 50 kohm of a CV input'),
+        check('step of MAIN from one position to the next, the smaller one', min(volts[1][0] - volts[2][0], volts[3][0] - volts[1][0]), 1.3, 1.7, 'V', 'sliders at 20, 50 and 80 %: 1.5 V apart'),
+        check('OUT 3 into the same 50 kohm, below its channel', (1 - volts[3][2] / volts[3][1]) * 100, 2.5, 3.3, '%', 'documented: OUT has 1.5 kohm. Use MAIN for 1 V per octave'),
+        check('lowest voltage of the LFO at MAIN', main.min(), -0.15, 0.15, 'V', 'an LFO of 5 V peak at half depth, plus the slider in the middle: 0 to 5 V'),
+        check('highest voltage of the LFO at MAIN', main.max(), 4.7, 5.05, 'V', 'the same'),
+        check('the filter follows: LP at the top of the LFO against LP at its bottom', (low / wave).max() / (low / wave).min(), 5, None, 'times', 'five octaves of cutoff must be clearly audible'),
+    ]

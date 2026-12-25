@@ -1,12 +1,12 @@
 ---
 title: "Modules"
-description: "The thirteen tzdm modules: what each one does, its size, its state and where its design lives."
+description: "The fourteen tzdm modules: what each one does, its size, its state and where its design lives."
 sidebar_position: 1
 ---
 
 tzdm (Takazudo Modular) is a set of small synthesizer modules for Eurorack 3U and Intellijel 1U. **This site is the first place to look.** It holds what the modules share. Each module's own repository holds its circuit, board, panel, checks and instructions.
 
-**All thirteen designs are complete as digital designs. Nothing is ordered, built or measured.** Every board is on physical hold.
+**All fourteen designs are complete as digital designs. Nothing is ordered, built or measured.** Every board is on physical hold.
 
 | Module | Function | 1U | 3U | Current, +12 V / −12 V |
 | --- | --- | --- | --- | --- |
@@ -22,9 +22,10 @@ tzdm (Takazudo Modular) is a set of small synthesizer modules for Eurorack 3U an
 | [tzdm-mix4](#tzdm-mix4) | Four-input mixer with CV | – | 10HP | 69 / 57 mA |
 | [tzdm-ar](#tzdm-ar) | Attack-release envelope | – | 6HP | 25 / 15 mA |
 | [tzdm-vcf](#tzdm-vcf) | Filter and VCA | – | 8HP | 50 / 45 mA |
+| [tzdm-sel-v](#tzdm-sel-v) | Three voltages and a signal switch | – | 8HP | 34 / 23 mA |
 | [tzdm-scopes](#tzdm-scopes) | Four small oscilloscopes | – | 12HP | 80 mA / none, limit 111 mA |
 
-The currents are calculated, with nothing patched. Together the 3U versions need about 410 mA from +12 V and 270 mA from −12 V, and 74HP of width.
+The currents are calculated, with nothing patched. Together the 3U versions need about 440 mA from +12 V and 290 mA from −12 V, and 81HP of width.
 
 ## Look here for
 
@@ -124,6 +125,13 @@ Filter with low-pass, band-pass and high-pass outputs, and an amplifier for the 
 
 - 3U 8HP, 149 parts, one trimmer
 - [Overview](https://tzdm-vcf.zudolab.dev/docs/project/) · [How to use](https://tzdm-vcf.zudolab.dev/docs/project/how-to-use/) · [Board](https://tzdm-vcf.zudolab.dev/docs/project/tzdm-vcf-3u/) · [Next actions](https://tzdm-vcf.zudolab.dev/docs/project/next-actions/) · [Repository](https://github.com/Takazudo/tzdm-vcf)
+
+## tzdm-sel-v
+
+Three voltages with a slider each, and a left, centre, right switch that sends one of them to MAIN. Every channel has its own input with an attenuverter, so it is also an offset for an LFO and a switch for audio. OFFSET moves MAIN only.
+
+- 3U 8HP, 92 parts, no trimmers
+- Its [documentation](https://github.com/Takazudo/tzdm-sel-v/blob/main/doc/src/content/docs/project/index.mdx) is in the repository; its site is not live yet · [How to use](https://github.com/Takazudo/tzdm-sel-v/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [Board](https://github.com/Takazudo/tzdm-sel-v/blob/main/doc/src/content/docs/project/tzdm-sel-v-3u/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-sel-v/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-sel-v)
 
 ## tzdm-scopes
 
