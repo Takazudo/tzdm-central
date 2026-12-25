@@ -21,7 +21,7 @@ sidebar_position: 2
 | [Lamp in a slider](#lamp-in-a-slider) | tzdm-fold | mix4, vcf, ar, sh |
 | [Slew at a constant speed](#slew-at-a-constant-speed) | tzdm-sh | – |
 | [Hold cell with a guard ring](#hold-cell-with-a-guard-ring) | tzdm-sh | – |
-| [Two boards behind one panel](#two-boards-behind-one-panel) | tzdm-osc | – |
+| [Two boards behind one panel](#two-boards-behind-one-panel) | tzdm-osc | b-mult 3U |
 | [Processor, USB and screens](#processor-usb-and-screens) | tzdm-scopes | – |
 
 ## Power entry
@@ -124,6 +124,16 @@ tzdm-sh holds a voltage on 20 nF behind a TMUX6112 switch, and loses about 0.5 m
 ## Two boards behind one panel
 
 When the panel parts fill the board, tzdm-osc shows how to add a second one: 11 mm spacers, two pin connectors, and a rule that nothing which sets the frequency crosses them. [Assembly](https://tzdm-osc.zudolab.dev/docs/project/assembly/)
+
+tzdm-b-mult 3U does it on boards of only 9.4 mm width, and with parts that JLCPCB has in stock and solders:
+
+| Part | Order code | Note |
+| --- | --- | --- |
+| Surface-mount plug, 3 pins, HX PZ2.54-1x3P TP-YQ | C41417360 | Its insulator stands 0.7 mm above the board: 3.2 mm in all |
+| Socket 8.5 mm, 3 pins, PM254V-11-03-H85 | C541850 | Its joints come out on the rear of the second board |
+| M3 spacer 12 mm, soldered, SMTSO30120CTJ-B | C5138292 | Closed at the board, so it can stand behind a jack. It takes an M3 × 6 screw |
+
+Nothing of these parts comes through the front board, so they can stand behind the jacks. The set has not been built: see the [holds](/docs/verification/holds/). [How the stack works](https://tzdm-b-mult.zudolab.dev/docs/project/tzdm-b-mult-3u/#two-boards-one-behind-the-other)
 
 ## Processor, USB and screens
 
