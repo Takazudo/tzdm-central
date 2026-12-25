@@ -66,6 +66,8 @@ An on-off-on toggle connects nothing in its middle position. Feed the second sig
 
 `cv_depth()` in tzdm-vcf and tzdm-mix4: one op amp, a 100 kΩ pot, two 100 kΩ resistors and 22 pF. The gain is −1 with the knob left, 0 in the middle and +1 to the right. An op amp drives the next stage, so the knob position does not change the scale.
 
+**For audio, add a second 22 pF across the input resistor.** The 22 pF in the feedback slows only the inverting half, so a knob in the middle does not cancel fast signals: in simulation −43 dB is left at 1 kHz and −24 dB at 10 kHz. With equal capacitors at both resistors the two halves match again, and what is left depends on the tolerance of the parts and on where the knob really has its middle. Found with a simple op amp model in the selectable voltage idea; no module has the second capacitor yet.
+
 ## Mixer with knobs that invert
 
 tzdm-mix5 serves [five such knobs with two amplifiers](https://tzdm-mix5.zudolab.dev/docs/architecture/#two-summing-nodes-serve-all-five-knobs). It saves one amplifier per channel, but gives **no separate voltage per channel**. Where each CV needs its own voltage, use the attenuverter above.
