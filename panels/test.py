@@ -58,6 +58,23 @@ def main() -> None:
     (x0, y0, x1, y1), art = between(lined), A.draw(lined)
     assert art.intersects(A.box(x0, y0, x1, y1)), 'the line at the foot does not come back'
     assert not art.intersects(A.box(x0, y0, x0 + 1.8, y1)) and not art.intersects(A.box(x1 - 1.0, y0, x1, y1)), 'the line at the foot touches the hole or the name'
+    # Jacks with the name below them, as low as on tzdm-minmax: only the one-line name leaves room for the last one
+    under = A.Panel('minmax', WIDTHS[2], A.H_3U, [A.Part(f'J{i}', 'out', 4.9, 15.4 + 13.68 * i, 'MIN', dy=5.5, size=2.0) for i in range(8)], one_line_name=True)
+    assert not (faults := A.check(under)), ('one-line name', faults)
+    (foot, *more) = A.title(under)[1][1:]
+    assert not more and foot.bounds[3] - foot.bounds[1] < 2.0 and foot.bounds[2] - foot.bounds[0] > 8.0, 'the name is not one line across the panel'
+    strip = A.box(0, foot.bounds[3] + 0.1, under.w, under.h)
+    assert not A.draw(under).intersects(strip), 'print between the one-line name and the lower edge'
+    under.one_line_name = False
+    assert any('title' in f for f in A.check(under)), 'a name under the last jack that meets the two-line name is not found'
+    for wrong in (dict(w=WIDTHS[3]), dict(h=A.H_1U)):
+        other = A.Panel('minmax', WIDTHS[2], A.H_3U, [], one_line_name=True)
+        vars(other).update(wrong)
+        try:
+            A.title(other)
+        except ValueError:
+            continue
+        raise AssertionError(f'the one-line name is accepted on another panel: {wrong}')
     dial = sample(8, A.H_3U)
     dial.parts[2].kind = 'trimmer'
     dial.parts.append(A.Part('SW1', 'octave', 14.0, 22.0, 'OCT', 9.4, dy=11.2))
