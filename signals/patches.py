@@ -211,6 +211,43 @@ def gates() -> list[dict]:
     ]
 
 
+@patch('highest', 'Two envelopes and two gates through minmax: the higher envelope opens mixer and filter, either gate starts one envelope, both gates another', 'ar', 'minmax', 'mix4', 'vcf')
+def highest() -> list[dict]:
+    stop, later = 0.18, 0.06
+    t0, env = envelope(stop, 1.23e6, 0.02, 0.05, 'highest-envelope')      # recorded once and played twice
+    rig = (Rig().add('m', 'tzdm-minmax', plugs=['A1', 'A2']).add('mix', 'tzdm-mix4', knobs=CLOSED | {'CV depth 1': ENV_DEPTH})
+           .add('vcf', 'tzdm-vcf', knobs={'GAIN': 0.0, 'GAIN CV depth': ENV_DEPTH})
+           .source('m.A1', pwl(t0, env), 1e-3).source('m.A2', pwl(t0, np.interp(t0 - later, t0, env)), 1e-3)
+           .source('mix.IN 1', 'DC 1', 1e-3).source('vcf.IN', 'DC 1', 1e-3).cable('m.A MAX', 'mix.CV 1').cable('m.A MAX', 'vcf.GAIN CV'))
+    t, y = rig.tran(stop, 1e-4, 'm.A1', 'm.A2', 'm.A MAX', 'm.A MIN', 'mix.OUT', 'vcf.OUT', name='highest')
+    first, second = y['m.A1'], y['m.A2']
+    apart = np.abs(first - second) > 0.05
+    dip = np.maximum(first, second) - y['m.A MAX']
+    # The gates overlap by 10 ms. The logic of tzdm-ar is slow in a joint simulation, so it gets the recorded outputs.
+    gate = Rig().add('m', 'tzdm-minmax', plugs=['B1', 'B2']).source('m.B1', GATE % (0.02, 0.05)).source('m.B2', GATE % (0.06, 0.05)).load('m.B MAX', 71e3).load('m.B MIN', 71e3)
+    tg, g = gate.tran(stop, 2e-6, 'm.B MAX', 'm.B MIN', name='highest-gates')
+    either, both = (tg > 0.0201) & (tg < 0.1099), (tg > 0.0601) & (tg < 0.0699)
+    rows = []
+    for jack, name in (('m.B MAX', 'either'), ('m.B MIN', 'both')):
+        moving = np.flatnonzero(np.abs(np.diff(g[jack])) > 1e-3)
+        keep = np.unique(np.r_[moving, moving + 1, np.arange(0, len(tg), 500), len(tg) - 1])
+        ar = Rig().add('ar', 'tzdm-ar', mode='AR', knobs={'RISE': 0.05, 'FALL': 0.2}).source('ar.SIG', pwl(tg[keep], g[jack][keep]), 1e-3).load('ar.ENV', 100e3)
+        ta, a = ar.tran(stop, 2e-5, 'ar.ENV', name=f'highest-{name}')
+        wave = a['ar.ENV']
+        rows.append(int(((wave[:-1] < 6) & (wave[1:] >= 6)).sum()))
+    return [
+        check('MAX against the higher envelope, while they are more than 50 mV apart', np.abs(dip[apart]).max() * 1e3, None, 5, 'mV', 'tzdm-minmax: a copy within 5 mV. The offsets of its op amps are not in this run and add up to 1.7 mV'),
+        check('MIN against the lower envelope, in the same time', np.abs(y['m.A MIN'] - np.minimum(first, second))[apart].max() * 1e3, None, 5, 'mV', 'the same'),
+        check('dip of MAX where the envelopes cross', dip[~apart].max() * 1e3, 1, 30, 'mV', 'the next cell must first move its output by 1.2 V through 22 kohm and 47 pF: sqrt(2 x 1.2 V x 1.03 us x 0.35 V/ms) = 30 mV'),
+        check('gain of mix4 at the top', y['mix.OUT'].max(), 0.97, 1.06, 'times', 'tzdm-mix4: gain 1 within 6 %. Two overlapping envelopes must not add up'),
+        check('gain of vcf at the top', y['vcf.OUT'].max(), 0.9, 1.1, 'times', 'gain 1 at the top of the GAIN knob'),
+        check('lowest voltage of MAX while either gate is high', g['m.B MAX'][either].min(), 3, None, 'V', 'tzdm-minmax: never below 3 V when one gate ends under the other'),
+        check('envelopes for the two gates at MAX', rows[0], 1, 1, 'envelopes', 'the gates overlap, so OR gives one long gate'),
+        check('voltage of MIN while both gates are high', g['m.B MIN'][both].min(), 4.9, 5.1, 'V', 'AND of two 5 V gates'),
+        check('envelopes for the two gates at MIN', rows[1], 1, 1, 'envelopes', 'one, from the time in which both are high'),
+    ]
+
+
 @patch('mixdown', 'Oscillator, noise and wavefolder chosen with ab and mixed with mix5, then turned over and halved by ao', 'osc', 'noise', 'ab', 'fold', 'mix5', 'ao')
 def mixdown() -> list[dict]:
     hertz, stop, start = 200, 0.16, 0.12           # the coupling capacitor of tzdm-fold needs 0.1 s to settle

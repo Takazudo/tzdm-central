@@ -17,7 +17,7 @@ const read=file=>JSON.parse(readFileSync(file,'utf8'))
 const byText=(a,b)=>a<b?-1:a>b?1:0
 const GROUPS=[
   ['Panel parts',/jack|potentiometer|toggle|push button|\blamp/],
-  ['Connectors',/header|socket|plug|cable/],
+  ['Connectors',/header|socket|plug|cable|spacer/],
   ['Chips',/op amp|amplifier|comparator|reference|regulator|switch|one-shot|gate|flip-flop|noise|oscillator/],
   ['Diodes, transistors and fuses',/diode|schottky|fuse|transistor|mosfet|pair|led/i],
   ['Capacitors',/capacitor/],
@@ -31,7 +31,7 @@ export function collect(hub,checkouts){
     const stock=new Map()
     if(files.includes(STOCK)){
       const page=git('show',m.commit+':'+STOCK)
-      if(!/23 (and 24 )?December 2026/.test(page))throw Error(m.id+': the date of the stock page changed. Update where-used.mjs')
+      if(!/2[345] (and 24 )?December 2026/.test(page))throw Error(m.id+': the date of the stock page changed. Update where-used.mjs')
       for(const row of page.split('\n').filter(r=>r.startsWith('|'))){
         const cells=row.split('|').map(c=>c.trim()),code=cells.find(c=>/^C\d+$/.test(c)),count=cells.at(-2)
         if(code&&/^[\d,]+$/.test(count))stock.set(code,Number(count.replaceAll(',','')))
@@ -59,7 +59,7 @@ export function render(usage,hub,lines){
   const shared=usage.parts.filter(p=>Object.keys(p.modules).length>1)
   const single=usage.parts.filter(p=>Object.keys(p.modules).length===1)
   const group=p=>GROUPS.find(([,re])=>re.test(line.get(p.manufacturer+' '+p.mpn)?.function??p.function))?.[0]
-  const out=[`${usage.parts.length} different parts are fitted in the thirteen modules, ${shared.length} of them in more than one.`]
+  const out=[`${usage.parts.length} different parts are fitted in the fourteen modules, ${shared.length} of them in more than one.`]
   for(const [title] of GROUPS){
     const rows=shared.filter(p=>group(p)===title)
     if(!rows.length)continue

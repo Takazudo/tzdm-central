@@ -1,6 +1,6 @@
 ---
 title: "Design practice"
-description: "What the thirteen designs taught about circuits, data sheets, simulation, boards and assembly, with the module where each lesson was learned."
+description: "What the fourteen designs taught about circuits, data sheets, simulation, boards and assembly, with the module where each lesson was learned."
 sidebar_position: 6
 ---
 
@@ -36,6 +36,14 @@ Small capacitors decide whether an amplifier is stable. Several first versions h
 
 - One shorted output must not move the others. In b-mult that changed the input resistor from 10 to 4.7 kΩ.
 - A jack can also meet a 12 V rail. Calculate the power in its output resistor for that case: [outputs](/docs/architecture/shared-circuits/#outputs).
+
+### Ask what an amplifier does while it is not in use
+
+An op amp without feedback runs to its supply rail and needs up to a microsecond to come back. In minmax that made a hole in the output each time one input took over from the other. Give the idle amplifier a feedback path of its own: [the standby diode](/docs/architecture/shared-circuits/#higher-or-lower-of-two-voltages).
+
+### An empty input is not always 0 V
+
+The rule is 0 V, but in a circuit that compares its inputs a 0 V input wins or loses against the signal. In minmax an empty input repeats its neighbour. Ask for each input what the user hears while nothing is plugged in, and write an exception down.
 
 ### Set the limit before you choose the circuit
 
@@ -78,6 +86,8 @@ Some vendor models may not be stored in a repository. Fit a simple model to the 
 ## Simulation
 
 - **Simulate again with the real tracks.** In mix5 the stray capacitance of the tracks decides how silent a centred knob is, so its layout and its simulation belong together.
+- **A few picofarads at a feedback node count.** In minmax the tracks add 5 to 9 pF to each bus. The overshoot rose from 35 to 43 %, so the capacitor in the feedback went from 22 to 47 pF. The [script](https://github.com/Takazudo/tzdm-minmax/blob/main/hardware/shared/sim/strays.py) calculates them from the tracks.
+- **Test slow signals too.** The limits of minmax were met with steps and sines. Only the patch with two envelopes showed the dip where they cross.
 - **Compare two models if the result depends on one.** For the long times of ar, a second transistor model gave less than half. Such a result is a bench question, not a number for the panel.
 - **A model that does not exist is NOT RUN.** AS3340 and NOISE2 have none. Plan a breadboard test for such a chip before a board is ordered.
 - **Test the module together with the others.** A module can be right alone and still cut off the envelope of another one: [signals between modules](/docs/verification/signals/).
@@ -111,6 +121,15 @@ In sh two layers connected all 69 parts, but the ground fell into two halves and
 
 A guard ring needs room on all sides. In ar the next pin of the chip is −12 V, so the ring could not close; distance and a clean board replace it.
 
+### Judge a trial placement with the tracks and the rules together
+
+In minmax 67 small parts share a board of 9.4 × 109.8 mm with a header and four sockets. They fit only on both sides, and four things became visible only after routing:
+
+- **Two vias of one net may not touch either.** A router that ignores its own net puts their holes too close for the drill.
+- **Leave room around ground pins,** or the ground plane reaches them by one thin bridge only.
+- **Set a limit for the way from each supply pin to its capacitor,** and test it. The first routed version had 100 nF 8.8 mm away; the limit is now 4 mm.
+- **Parts on both sides need JLCPCB's Standard assembly,** with a panel of at least 70 × 70 mm. One side is enough for the cheaper one.
+
 ### Swap a panel part without a new layout
 
 When a replacement part has almost the same holes, the finished routing can stay. The jack change of December 2026 did this on boards whose tracks come from a saved autorouter session:
@@ -143,6 +162,7 @@ The panel is metal and lies at ground: [panel style guide](/docs/architecture/pa
 ## Checks and scripts
 
 - **A pipe hides a failure.** `build | tail` ends with success even if the build failed. Use `set -o pipefail`, or write to a file and print the exit code.
+- **Regenerate everything once more before the first commit.** In minmax the schematics had been written before a last change of their generator. The boards passed every test, and only the check from a clean start found the difference.
 - **Record the simulation last.** Its record holds a hash of all parts, so even another power header makes it out of date.
 - **Look at a picture of every 3D model.** In b-mult two screws were drawn 10 cm beside the module. Every number was right, because the fit check used other coordinates than the model.
 - **A check must not depend on the order of parts in a board file.** In vcf three jacks were equally near to a pot, so the bending check took the first one in the file. A rebuilt board changed the answer. Pick by position until only one part is left.
