@@ -8,7 +8,7 @@ Rings that fill the gap between a switch body and the rear of the panel. Without
 
 | File | For | Goes over | Outside | Start with |
 | --- | --- | --- | --- | --- |
-| `toggle-ring-*.stl` | Dailywell 2MS toggles in tzdm-ab, tzdm-ar and tzdm-osc, one each | Thread of 4.83 mm | 8.0 mm | 1.4 mm |
+| `toggle-ring-*.stl` | Dailywell 2MS toggles in tzdm-ab, tzdm-ar, tzdm-osc and tzdm-sel-v, one each | Thread of 4.83 mm | 8.0 mm | 1.4 mm |
 | `octave-ring-*.stl` | Octave switch SRBV160803 in tzdm-osc, one | Thread of 9.0 mm | 13.6 mm | 2.5 mm |
 
 - **Use the thickest ring with which the panel still lies flat on the jacks.** The parts differ a little: by their drawings the gap at a toggle is 0.96 to 1.76 mm.

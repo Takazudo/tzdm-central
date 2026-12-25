@@ -52,7 +52,7 @@ def load(folder: Path, name='run'):
 # Each function returns (deck text, {jack: node}, (positive bus node, negative bus node) or None, extra values).
 
 def with_jacks(sim, settings, libraries):
-    """tzdm-fold, tzdm-mix4, tzdm-ar and tzdm-vcf: deck(control, knobs=, sources=) with JACKS as {reference: (name, net)}."""
+    """tzdm-fold, tzdm-mix4, tzdm-ar, tzdm-vcf and tzdm-sel-v: deck(control, knobs=, sources=) with JACKS as {reference: (name, net)}."""
     for name, value in (('LIBRARIES', libraries), ('LIBRARY', [NOWHERE])):
         if hasattr(sim, name):
             getattr(sim, name)[:] = value
@@ -176,7 +176,7 @@ def ao_parts(spec):
 
 
 ADAPTERS = {'tzdm-ao': ao, 'tzdm-p-mult': p_mult, 'tzdm-b-mult': b_mult, 'tzdm-osc': osc, 'tzdm-ab': ab, 'tzdm-noise': noise, 'tzdm-mix5': mix5, 'tzdm-sh': sh, 'tzdm-fold': fold,
-            'tzdm-mix4': plain, 'tzdm-ar': ar, 'tzdm-vcf': plain, 'tzdm-scopes': scopes, 'tzdm-minmax': minmax}
+            'tzdm-mix4': plain, 'tzdm-ar': ar, 'tzdm-vcf': plain, 'tzdm-scopes': scopes, 'tzdm-sel-v': plain, 'tzdm-minmax': minmax}
 
 
 def rails(sim, nets):

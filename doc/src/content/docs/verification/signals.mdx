@@ -1,10 +1,10 @@
 ---
 title: "Signals between modules"
-description: "Do the modules work together? A comparison of all jacks and seven simulated patches."
+description: "Do the modules work together? A comparison of all jacks and eight simulated patches."
 sidebar_position: 4
 ---
 
-**All jacks fit together, and seven patches work in simulation.** No board exists, so nothing here is measured.
+**All jacks fit together, and eight patches work in simulation.** No board exists, so nothing here is measured.
 
 ## The check has two steps
 
@@ -15,7 +15,7 @@ sidebar_position: 4
 
 Each module is taken at one merged version, listed in [`catalog/hub.json`](https://github.com/Takazudo/tzdm-central/blob/main/catalog/hub.json). A module under development is tested with the others at those versions, so an unfinished change elsewhere cannot make it fail.
 
-## Seven patches cover all fourteen modules
+## Eight patches cover all fifteen modules
 
 | Patch | Modules | What must be true |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ Each module is taken at one merged version, listed in [`catalog/hub.json`](https
 | Pitch | b-mult, ab, p-mult, osc, scopes | b-mult and ab add less than 1 cent over five octaves. A scope on the way adds about 1 cent per octave to a source of 1 kΩ |
 | Random melody | noise, ar, sh, osc | One sample for each envelope, and the held note does not move |
 | Gates | ar, osc, sh | EOC starts a second envelope, STG drives SYNC, a pulse wave clocks sh |
+| Chosen voltage and offset LFO | sel-v, osc, vcf | The lever sends exact voltages to the filter. An LFO with an offset stays between 0 and 5 V and moves the cutoff |
 | Highest | ar, minmax, mix4, vcf | The higher of two envelopes opens mixer and filter, and they never add up. Two overlapping gates start one envelope through MAX, and one through MIN |
 | Mixdown | osc, noise, ab, fold, mix5, ao | The mix is the sum that the knobs ask for, without clipping |
 
@@ -34,6 +35,7 @@ The [limits and their reasons](https://github.com/Takazudo/tzdm-central/blob/mai
 - **ENV of ar into a volume: set CV depth to about 80 % of its travel.** ENV reaches 8 V, and 5 V is already full volume in mix4 and vcf. With the depth fully right the top of the envelope is cut flat. ao can scale the envelope instead.
 - **Use b-mult, not p-mult, for pitch.** A source with 1 kΩ that feeds two oscillators through p-mult is flat by about 23 cents per octave.
 - **Look at a pitch before b-mult, or beside the patch.** Each row of scopes loads the signal with 1 MΩ. Four rows in a chain make a source of 1 kΩ flat by about 5 cents per octave.
+- **MAIN of sel-v is exact, its OUT 1 to 3 are not.** They lose up to 3 % into a CV input. For 1 V per octave, use MAIN.
 - **Two envelopes for one volume: join them with MAX of minmax, not with a mixer.** The volume then never gets higher than with one of them. Where they cross, MAX dips by about 18 mV for less than 0.1 ms.
 - **A loud mix can overdrive vcf and fold.** They stay clean up to about 5 V at their input; mix4 and mix5 can give 11 V.
 

@@ -1,6 +1,6 @@
 ---
 title: "Design practice"
-description: "What the fourteen designs taught about circuits, data sheets, simulation, boards and assembly, with the module where each lesson was learned."
+description: "What the fifteen designs taught about circuits, data sheets, simulation, boards and assembly, with the module where each lesson was learned."
 sidebar_position: 6
 ---
 
@@ -31,6 +31,10 @@ The slider with a lamp exists only as 10 kΩ linear. As a plain resistor for a s
 ### Check every op amp with a cable on its output
 
 Small capacitors decide whether an amplifier is stable. Several first versions had 13 to 42 degrees of phase margin and needed 4.7 to 100 pF in the feedback: noise, ar and vcf. Simulate the margin for each amplifier, also with a long cable (10 nF) at the jack.
+
+### Give a slow feedback from the jack enough time
+
+The exact output of tzdm-b-mult takes its slow feedback from the jack. The first MAIN of tzdm-sel-v used the same idea with 10 kΩ and 220 pF, and a step had 39 % overshoot with 10 nF of cable. More capacitance alone cost treble. With 100 kΩ and 1 nF it is 8 %: **the time of the feedback must be several times that of the output resistor with the cable.**
 
 ### Simulate a short at every jack
 
@@ -67,6 +71,10 @@ The slider of five modules has a lamp. The hole drawing on page 2 names its pins
 - **Read the polarity from a circuit or a pin table,** not from a hole drawing. Write its page into the part record.
 - **A guess about a pin is a reason to look again,** not only a line in the list of holds.
 
+### Look at the other packages of the same chip
+
+Ten modules use the quad op amp OPA4197IPWR, with a few hundred in stock. The same chip in the larger SOIC-14, OPA4197IDR, had 3,702 at about a third of the price. tzdm-sel-v had the room for it. Compare the packages before the board is laid out.
+
 ### Use the complete order code
 
 `LM13700MX/NOPB` and `LM13700M/NOPB` are different orders. Shops shorten names: the ending of the small Alpha pots, which says whether they click, is missing at the shop. Write the maker's complete name and the shop's own name side by side.
@@ -86,6 +94,7 @@ Some vendor models may not be stored in a repository. Fit a simple model to the 
 ## Simulation
 
 - **Simulate again with the real tracks.** In mix5 the stray capacitance of the tracks decides how silent a centred knob is, so its layout and its simulation belong together.
+- **Give a maker's model only the strays of its own pins.** With the capacitance of all tracks at once, the op amp model of Texas Instruments found no operating point in tzdm-sel-v. The strays at the pins of the tested amplifier are those that change its margin.
 - **A few picofarads at a feedback node count.** In minmax the tracks add 5 to 9 pF to each bus. The overshoot rose from 35 to 43 %, so the capacitor in the feedback went from 22 to 47 pF. The [script](https://github.com/Takazudo/tzdm-minmax/blob/main/hardware/shared/sim/strays.py) calculates them from the tracks.
 - **Test slow signals too.** The limits of minmax were met with steps and sines. Only the patch with two envelopes showed the dip where they cross.
 - **Compare two models if the result depends on one.** For the long times of ar, a second transistor model gave less than half. Such a result is a bench question, not a number for the panel.
@@ -105,6 +114,10 @@ One board of the b-mult 3U needed 3HP, and 4HP with a shrouded header, only beca
 ### Add up the height of a stack from the board, not from the plastic
 
 A surface-mount plug has an insulator of 2.5 mm, but its feet hold it 0.7 mm above the board. With a socket of 8.5 mm that makes 11.7 mm, so spacers of 11 mm would have kept the boards apart. Read the height in the side view of the drawing, add the tolerances, and let a test reject the next shorter spacer.
+
+### Ask how much of the smallest gap is left
+
+A trial drawing says that nothing collides, but it uses nominal sizes. In tzdm-sel-v the sliders and the pots below them had 0.5 mm of air, and with the largest tolerances of both bodies and positions they overlapped by 0.1 mm. Two rows moved by 0.2 mm. **List the closest pairs with their tolerances before you route.** Look at the bodies, not only at the free zones around them: a gap between two free zones says nothing about the parts.
 
 ### Two layers first, four when the ground breaks up
 

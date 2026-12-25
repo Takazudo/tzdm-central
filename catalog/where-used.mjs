@@ -14,6 +14,7 @@ const START='{/* where-used:start */}',END='{/* where-used:end */}'
 // The shop leaves out the maker's ending 0085 of the plain pots, and so do modules that pin an older central commit.
 const FULL_NAMES={'RV09AF-40-25K-B10K':'RV09AF-40-25K-B10K-0085','RV09AF-40-25K-B100K':'RV09AF-40-25K-B100K-0085'}
 const read=file=>JSON.parse(readFileSync(file,'utf8'))
+const inWords=n=>['ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'][n-10]??String(n)
 const byText=(a,b)=>a<b?-1:a>b?1:0
 const GROUPS=[
   ['Panel parts',/jack|potentiometer|toggle|push button|\blamp/],
@@ -59,7 +60,7 @@ export function render(usage,hub,lines){
   const shared=usage.parts.filter(p=>Object.keys(p.modules).length>1)
   const single=usage.parts.filter(p=>Object.keys(p.modules).length===1)
   const group=p=>GROUPS.find(([,re])=>re.test(line.get(p.manufacturer+' '+p.mpn)?.function??p.function))?.[0]
-  const out=[`${usage.parts.length} different parts are fitted in the fourteen modules, ${shared.length} of them in more than one.`]
+  const out=[`${usage.parts.length} different parts are fitted in the ${inWords(hub.modules.length)} modules, ${shared.length} of them in more than one.`]
   for(const [title] of GROUPS){
     const rows=shared.filter(p=>group(p)===title)
     if(!rows.length)continue

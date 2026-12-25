@@ -32,7 +32,7 @@ def kind(p):
     return 'slider' if p.ref.startswith('RV') else 'screen'
 
 print(json.dumps(dict(module=P.full, w=P.w, h=P.h, screws=[s[:2] for s in A.screws(P)], parts=[
-    dict(ref=p.ref, kind=kind(p), name=p.name, x=round(p.x, 3), y=round(p.y, 3), bore=p.bore, centred=p.bipolar, red=p.red, window=p.window)
+    dict(ref=p.ref, kind=kind(p), name=p.name, x=round(p.x, 3), y=round(p.y, 3), bore=p.bore, centred=p.bipolar, red=p.red, window=p.window, **({'sideways': True} if getattr(p, 'sideways', ()) else {}))
     for p in P.parts])))
 '''
 
