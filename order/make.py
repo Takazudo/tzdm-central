@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Order files of one tzdm board and its aluminium panel, from a committed module checkout.
 
-    /usr/bin/python3 order/make.py ../tzdm-p-mult/hardware/tzdm-p-mult-1u --code WQP518MA=C53058333 --marking silkscreen=1 --out <folder>
+    /usr/bin/python3 order/make.py ../tzdm-p-mult/hardware/tzdm-p-mult-1u --marking silkscreen=1 --out <folder>
 
 Needs KiCad 10.0.9, ezdxf, matplotlib and what panels/README.md lists. It orders nothing. See order/README.md.
 """

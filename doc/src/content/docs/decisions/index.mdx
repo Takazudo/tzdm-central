@@ -6,6 +6,10 @@ sidebar_position: 1
 
 Decisions about one module are in that module's own repository.
 
+## 2026-12-25 · Another jack, HOAUC PJ-301CM
+
+**Owner's decision.** The jack of all modules is HOAUC HYCW-PJ301CM-146B, C56407603, instead of the Qingpu WQP518MA. JLCPCB had cancelled the pre-order of the Qingpu, and the new one is in its stock, so it can be soldered with the board. Body, thread, gap to the panel and contacts are the same by the drawings. The terminals are 0.1 to 0.4 mm elsewhere, so every board got [new holes](/docs/architecture/dimensions/#panel-parts-the-holes-of-the-jack). [Stock, and the jacks that did not fit](/docs/project/hand-parts/#these-parts-come-from-another-shop-the-jack-is-a-stock-part-of-jlcpcb)
+
 ## 2026-12-25 · The b-mult 3U becomes 2HP with two boards
 
 **Owner's decision.** The buffered multiple shrinks from 3HP to 2HP and keeps all eight jacks. Its circuit and a shrouded power header move to a second board behind the jacks. The other choices were one board with seven jacks and an open header, or one with six jacks. The price is about 13 mm more depth. [How the stack works](https://tzdm-b-mult.zudolab.dev/docs/project/tzdm-b-mult-3u/#two-boards-one-behind-the-other)
@@ -89,7 +93,7 @@ How it is done was chosen during the work:
 | A shrouded power header wherever the board has room | Owner |
 | Panel artwork waits until several modules exist. Done on 2026-12-24, see above | Owner |
 | Documentation sites are named after the repository, under `zudolab.dev` | Owner |
-| One jack, WQP518MA, with the same held pad drills everywhere | Development |
+| One jack with the same holes everywhere. The type [changed on 25 December](#2026-12-25-·-another-jack-hoauc-pj-301cm) | Development |
 | Two-layer boards where they route completely, four layers otherwise | Development |
 
 ## 2026-12-16 · First implementation

@@ -20,7 +20,7 @@ try{
     if(port===8831){
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://tzdm.zudolab.dev'+path)
       if(path==='/docs/project/')for(const {id} of modules)await page.locator('#'+id).waitFor({timeout:4000})
-      if(path==='/docs/components/'){const text=await page.locator('body').innerText();assert.doesNotMatch(text,/No component record/);for(const mpn of ['PZ254V-12-10P','BH254VS-10P','2.54-2*5P','IDC2.54-01-05PZS','2.54-2*8P','WQP518MA','OPA4197IPWR'])assert(text.includes(mpn),mpn)}
+      if(path==='/docs/components/'){const text=await page.locator('body').innerText();assert.doesNotMatch(text,/No component record/);for(const mpn of ['PZ254V-12-10P','BH254VS-10P','2.54-2*5P','IDC2.54-01-05PZS','2.54-2*8P','HYCW-PJ301CM-146B','OPA4197IPWR'])assert(text.includes(mpn),mpn)}
     }
     const metric=await page.evaluate(()=>{
       const h=document.querySelector('h1')||document.body, css=getComputedStyle(h),box=h.getBoundingClientRect()

@@ -32,7 +32,7 @@ These numbers come from drawings and from the checks of the finished designs. **
 
 | Part | Space on the board | Panel hole | Note |
 | --- | --- | --- | --- |
-| Jack WQP518MA | 9.5 × 13.68 mm | Ø7.0 mm, under a [washer](/docs/architecture/panels/#jack-holes-and-washers) of Ø9 mm | 13.68 mm is the smallest pitch in a column. **The pad drills are on hold** |
+| [Jack PJ-301CM](/docs/components/records/hycw-pj301cm-146b/) | 9.5 × 13.68 mm | Ø7.0 mm, under a [washer](/docs/architecture/panels/#jack-holes-and-washers) of Ø9 mm | 13.68 mm is the smallest pitch in a column. Holes and pads: [below](#panel-parts-the-holes-of-the-jack) |
 | Pot PTV09A, with a knob | 11.7 × 13.35 mm | Ø7.0 mm | No nut: only the jacks hold the board. Mounting slots with their centres **4.4 mm** from the shaft |
 | Small pot RV09AF-40, without a knob | 11.9 × 13.55 mm | Ø7.0 mm | For controls that are set now and then. Same holes as the PTV09A. Terminals down, or its white line points the wrong way |
 | Slider PTL30 with a lamp, 30 mm travel | 9.5 × 45.5 mm | Slot 3.0 × 38.0 mm with round ends | For controls that run from nothing to full. Body 7.0 mm deep, so its 10 mm lever stands **5.5 mm** out of the panel. No nut: only the jacks hold the board. The end with four holes is the lower end. [Several side by side](#panel-parts-sliders-side-by-side) |
@@ -44,9 +44,9 @@ Leave room for a 10 mm plug beside a 12 mm knob. Jacks go to the left and knobs 
 
 ### The jack sets the distance to the panel
 
-The body of the WQP518MA is 9.0 mm deep. In front of it stands a step of 8 × 6 mm, 1.0 mm high, and only then the thread of 4.5 mm. The step is wider than the hole, so **the panel rests on the step**.
+The body of the jack is 9.0 mm deep. In front of it stands a step of 7.9 × 6.2 mm, 1.0 mm high, and only then the neck and the thread, 4.6 mm together. The step is wider than the hole, so **the panel rests on the step**.
 
-- Sources: the [drawing at Thonk](https://www.thonk.co.uk/wp-content/uploads/2014/02/Thonkiconn_Jack_Datasheet.pdf) (9 deep, 5.5 in front of it, 4.5 of that thread, ±0.15), and a [measurement of 10.0 mm](https://www.firstpr.com.au/rwi/parts/3.5mm-sockets/) on the sister part WQP-PJ3010BM. **Not measured on a WQP518MA yet.**
+- Source: the maker's drawing HYC-2610161150, served by [LCSC](https://datasheet.lcsc.com/datasheet/pdf/87212fd51f06827f30b6071624af04f9.pdf?productCode=C56407603). It gives 9.00 for the body and **10.00 ± 0.15 with the step**. **Not measured on a real jack yet.**
 - Until 24 December 2026 all modules were drawn with 9.0 mm, with the step as a round collar inside the panel hole. Each module is corrected in its own repository.
 
 What the 10.0 mm mean for the other front parts, by their drawings:
@@ -58,6 +58,20 @@ What the 10.0 mm mean for the other front parts, by their drawings:
 | Toggle 2MS | 8.64 mm | **1.4 mm.** Fill it with a [printed ring](https://github.com/Takazudo/tzdm-central/tree/main/prints). Otherwise the nut in front pulls on the solder joints |
 | Octave switch SRBV160803 | 7.5 mm | **2.5 mm.** Fill it with a [printed ring](https://github.com/Takazudo/tzdm-central/tree/main/prints). Its hole is Ø10.0 mm. Leave its own washer of 14 mm out, so that the nut gets enough thread; the nut and the 15 mm knob cover the hole |
 | Red LED 0402, for a lamp in the panel | 0.2 mm | 9.8 mm. A [printed clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints) carries the light: Ø4.5 mm behind the panel, Ø3.0 mm in a hole of Ø3.4 mm. Keep a circle of Ø5 mm on the board free of other parts |
+
+### The holes of the jack
+
+All modules take the same [footprint](https://github.com/Takazudo/tzdm-central/blob/main/catalog/footprints/Jack_3.5mm_HOAUC_PJ301CM.kicad_mod) and [symbol](https://github.com/Takazudo/tzdm-central/blob/main/catalog/symbols/PJ301CM.kicad_sym) from central. Distances are from the barrel axis.
+
+| Terminal | Distance | Terminal | Hole | Pad |
+| --- | --- | --- | --- | --- |
+| Tip, pin 3 | 4.50 mm | 1.00 × 0.20 mm | Ø1.4 mm | Ø2.0 mm |
+| Switch, pin 2 | 3.50 mm, other side | 1.00 × 0.30 mm | Ø1.4 mm | Ø2.0 mm |
+| Sleeve, pin 1 | 6.25 mm, other side | 0.80 × 0.30 mm | Ø1.2 mm | 1.9 × 1.7 mm |
+
+- The drawing asks for openings of 1.4 × 0.7 mm and 1.2 × 0.7 mm. **We drill round holes as wide as their long side**, so no slot is needed.
+- Calculated: with a terminal 0.2 mm off its place, it still goes in when it is 1.21 mm wide (tip, switch) or 0.97 mm (sleeve).
+- **The Qingpu WQP518MA does not fit these holes**, and this jack does not fit the old ones. The terminals differ by 0.1 to 0.4 mm.
 
 ### Sliders side by side
 

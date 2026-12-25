@@ -10,7 +10,7 @@ Two separate things live in this folder:
 | `hub.json` | The thirteen modules, their repositories and the commit that the list was built from |
 | `where-used.mjs` | Builds `usage.json` and the tables in `project/catalog.mdx` from the modules' inventories |
 | `usage.json` | The generated list. Do not edit it |
-| `footprints/` | Master footprints of shared parts that need one. The modules' `library.py` copies them from here at a fixed commit |
+| `footprints/`, `symbols/` | Master footprints and symbols of shared parts that need one. The modules' `library.py` copies them from here at a fixed commit |
 | `central-parts.mjs` | Master copy of the check that runs in every module as `circuit/checks/central-parts.mjs` |
 
 ## Refresh the list after a module changes

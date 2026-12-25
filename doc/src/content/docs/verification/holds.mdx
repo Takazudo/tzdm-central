@@ -10,7 +10,7 @@ Every module is on physical hold. This page combines the holds of all thirteen, 
 
 | Buy | Measure | Settles |
 | --- | --- | --- |
-| One lot of WQP518MA jacks, with nuts and washers | Terminals on the [fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit), body size, [10.0 mm from the board to its step](/docs/architecture/dimensions/#panel-parts-the-jack-sets-the-distance-to-the-panel), nut and washer | The pad drills of **all thirteen** modules |
+| One or a few jacks [C56407603](/docs/project/hand-parts/#these-parts-come-from-another-shop-the-jack-is-a-stock-part-of-jlcpcb), with nut and washer | The three terminals, body size, [10.0 mm from the board to its step](/docs/architecture/dimensions/#panel-parts-the-jack-sets-the-distance-to-the-panel), pitch of the thread, nut and washer | The jack holes of **all thirteen** modules |
 | One shrouded and one open header, one power cable | Side of the key slot against pin 1, height with the cable plugged | The header of twelve modules |
 | One toggle of each type | Which contact closes with the lever up | ab, osc, ar |
 | One screen ER-TFT1.47-2, and one [printed holder](https://github.com/Takazudo/tzdm-scopes/tree/main/hardware/tzdm-scopes-3u/cad/holder) with soft foam | Contact side and pin order of its flat cable, fold, fit | scopes |
@@ -18,14 +18,14 @@ Every module is on physical hold. This page combines the holds of all thirteen, 
 | One NOISE2, on a breadboard | Current, size, restart after a short supply dip, pink output | noise |
 | One AS3340A in DIP, on a breadboard | Start, frequency, tracking, sync | osc |
 
-The fit coupon itself is only a set of files so far. It must be made too.
+The first assembled p-mult 1U settles the jack holes as well: it carries four jacks and nothing else.
 
 ## Holds shared by several modules
 
 | Hold | Modules | Settled by |
 | --- | --- | --- |
-| **Jack pad drills:** the drawing does not prove the terminal sizes. KiCad's own footprint for the sister jack WQP-PJ398SM, [CircularHoles](https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Connector_Audio.pretty/Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles.kicad_mod), has the same drills, pads and distances as ours, and shops call the two jacks interchangeable. That makes a fault unlikely, but it is not a measurement | all | Jacks on the fit coupon, or the largest diagonal of the three terminals: at most 1.04 (S), 1.24 (TN) and 1.25 mm (T) |
-| WQP518MA has no adopted order code | all | JLCPCB cancelled the pre-order of C53058333 on 25 December 2026. The owner decides between [a jack like it that is in stock](/docs/project/hand-parts/#these-parts-come-from-another-shop-a-jack-like-ours-is-in-stock-at-jlcpcb) and sending our own |
+| **Jack holes:** drawn from the maker's drawing of the PJ-301CM, which a distributor hosts. No jack has been tried in them. A terminal fits up to 1.21 mm wide (T, TN) and 0.97 mm (S), also when it stands 0.2 mm off | all | One jack in the holes, or its terminals measured |
+| The listing calls the jack HYCW-PJ301CM-146B, its drawing PJ-301CM. No document of the maker joins the two names | all | Compare one real jack with the drawing |
 | Sizes of nuts, knobs, plugs and screw heads are trial values. The washer has the seller's sizes | all | Measure the supplied parts |
 | Knobs LS10125ZW and QL15125ZW: direction of the line, depth of the hole, and the D hole of the small one | ao, mix5, osc, fold | [Write them into the order](/docs/project/hand-parts/#these-parts-come-from-another-shop-ask-jtung-before-the-knobs-are-ordered), then try one of each |
 | No [lamp rod or ring](https://github.com/Takazudo/tzdm-central/tree/main/prints) has been printed. How bright the CLIP lamp looks through a printed rod is not known | mix4, mix5; rings: osc, ab, ar | Print one, hold it over a red LED at 2.5 mA |
