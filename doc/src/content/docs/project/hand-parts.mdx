@@ -10,7 +10,7 @@ The goal is that [JLCPCB assembles everything](/docs/architecture/rules/#jlcpcb-
 
 | Part | Where | Needed for a full set | Note |
 | --- | --- | --- | --- |
-| Jack WQP518MA | JLCPCB pre-order, [C53058333](https://jlcpcb.com/partdetail/QingPu-WQPWQP518MA/C53058333): at least 17, about $0.56 each, $0.22 from 200. Read on 24 December 2026, delivery time not shown. **The owner pre-ordered 100 on 25 December 2026** | 101 | No stock, but the page offers a pre-order into our own parts library, for wave soldering in Economic and Standard assembly. Such parts cannot be shipped to us. For a first measurement: [10 with nuts](https://ears-modular.com/collections/%E9%9B%BB%E5%AD%90%E9%83%A8%E5%93%81) at ears-modular, ¥660, in stock |
+| Jack WQP518MA | JLCPCB pre-order, [C53058333](https://jlcpcb.com/partdetail/QingPu-WQPWQP518MA/C53058333): at least 17, about $0.56 each, $0.22 from 200. Read on 24 December 2026, delivery time not shown. **JLCPCB cancelled the owner's pre-order of 100 on 25 December 2026 and refunded it**. See [the jack in stock at JLCPCB](#these-parts-come-from-another-shop-a-jack-like-ours-is-in-stock-at-jlcpcb) | 101 | No stock, but the page offers a pre-order into our own parts library, for wave soldering in Economic and Standard assembly. Such parts cannot be shipped to us. For a first measurement: [10 with nuts](https://ears-modular.com/collections/%E9%9B%BB%E5%AD%90%E9%83%A8%E5%93%81) at ears-modular, ¥660, in stock |
 | Quad amplifier SSI2164S-TU | Thonk, £3.80 | mix4 3, vcf 2 | The V2164D (C7558095) fits too, but had no stock |
 | Screen ER-TFT1.47-2 | [buydisplay.com](https://www.buydisplay.com/low-cost-1-47-inch-ips-tft-lcd-display-172x320-st7789-connector-type-fpc), $2.49 | scopes 4 | Plugged in last. Compare its contacts with the connector first |
 | Small pot Alpha RV09AF-40-25K-B10K, no click | [Thonk](https://www.thonk.co.uk/shop/alpha-tall-trimmers/), £0.90 without VAT, in stock on 24 December 2026 | scopes 8, osc 1 | Used without a knob. Try one in the board's holes first |
@@ -31,6 +31,28 @@ The goal is that [JLCPCB assembles everything](/docs/architecture/rules/#jlcpcb-
 | Lamp rod, clear PETG | Your own printer: [STL files](https://github.com/Takazudo/tzdm-central/tree/main/prints) | mix4 1, mix5 1 | Stands between the board and the panel, over the CLIP lamp. No glue |
 | Jack nut, black or red aluminium, M6 fine | [ears-modular](https://ears-modular.com/collections/%E9%9B%BB%E5%AD%90%E9%83%A8%E5%93%81), "電美ナット 3.5㎜ジャック用", 25 for ¥1,400, in stock on 24 December 2026 | 101 | Made for this jack by the shop's text. Its thickness is not given: 2.0 mm at most |
 | Screws, power cables | Open | all with those parts | The checks use trial sizes. Measure the real ones. Toggles and the octave switch come with their own washers and nuts |
+
+### A jack like ours is in stock at JLCPCB
+
+**The best match is HOAUC HYCW-PJ301CM-146B, [C56407603](https://jlcpcb.com/partdetail/HOAUC-HYCW_PJ301CM146B/C56407603)**: 150 in stock on 25 December 2026, $0.27 each from 50. A full set needs 101. No jack has been chosen, ordered or measured. The numbers come from the maker's drawing HYC-2610161150, "PJ-301CM".
+
+| Point | WQP518MA | PJ-301CM |
+| --- | --- | --- |
+| Contacts | mono with a switch | the same |
+| Body, and the step on it | 9 × 10.5 × 9.0 mm, step 1.0 mm | the same |
+| Gap between board and panel | 10.0 mm | the same |
+| Thread | Ø6 mm | Ø6 mm. The 7.0 mm hole and the washer stay |
+| Nut | bought separately | Ø8, 1.9 mm thick, on the drawing and the photo. Ask whether JLCPCB sends it with the board |
+| Barrel axis to pin T / TN / S | 4.92 / 3.38 / 6.48 mm | 4.50 / 3.50 / 6.25 mm |
+| Barrel axis to the body's sleeve side / tip side | 4.5 / 6.0 mm | 4.8 / 5.7 mm |
+
+The present holes are not good enough for it: by calculation the pins go in only if the jack sits within a window of 0.07 mm, before any tolerance. **Every board needs a new footprint for this jack.**
+
+These did not fit, so nobody has to search again:
+
+- **XKB PJ-301M-2-B (C381126)** and **HOAUC HYCW-PJ301M-197B (C56407602)** look the same, but their sleeve terminal is a lug on the side. It does not reach the board.
+- **PJ-392 type**: PJ-3920-3A (C707258, 2,182 in stock), PJ-392W-B (C1121883), PJ-392-AG (C49274303), PJ-392M (C2939197). M6 thread and a round 8 mm body, from several makers. They have **no switch**, and the gap would be about 11.6 mm. Only a board without normalled inputs, such as p-mult, can take them easily.
+- The other 3.5 mm jacks in stock lie flat, have no thread, or have an M8 thread.
 
 ### Ask Jtung before the knobs are ordered
 
@@ -98,7 +120,7 @@ If JLCPCB says no, solder them yourself in step 2 below.
 
 | Part | Modules | At JLCPCB | What it needs |
 | --- | --- | --- | --- |
-| Jack WQP518MA | all | C53058333, none in stock, but it can be pre-ordered | Pre-order it before the board. If JLCPCB cancels that, send our own jacks. **This one part decides about every board** |
+| Jack WQP518MA | all | C53058333, none in stock. The pre-order was cancelled | Change to [a jack like it that is in stock](#these-parts-come-from-another-shop-a-jack-like-ours-is-in-stock-at-jlcpcb), or send our own jacks. The owner decides. **This one part decides about every board** |
 | Small Alpha pots | scopes, osc, fold, mix4, vcf | B10K-0085 is listed as C9900166605, none. The two with a click are not listed | Buy at Thonk and send them in |
 | Bourns pots with a click, PTV09A-4225F | ao, osc, fold, mix5 | B103 none, B104 3 | Global Sourcing. DigiKey and Mouser had them |
 | Slider PTL30-10R0-103B2 | mix4, ar, fold, vcf, sh | C17590043, 17 | Global Sourcing for more. On ar and sh small parts stand 0.7 and 0.5 mm from its pads, so ask, or move those parts |
