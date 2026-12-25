@@ -132,6 +132,7 @@ The panel is metal and lies at ground: [panel style guide](/docs/architecture/pa
 - **A pipe hides a failure.** `build | tail` ends with success even if the build failed. Use `set -o pipefail`, or write to a file and print the exit code.
 - **Record the simulation last.** Its record holds a hash of all parts, so even another power header makes it out of date.
 - **Look at a picture of every 3D model.** In b-mult two screws were drawn 10 cm beside the module. Every number was right, because the fit check used other coordinates than the model.
+- **A check must not depend on the order of parts in a board file.** In vcf three jacks were equally near to a pot, so the bending check took the first one in the file. A rebuilt board changed the answer. Pick by position until only one part is left.
 - **A new kind of panel part breaks old spacing.** The trial boards of the tool tests put the parts 18 mm apart, which was too close for a slider.
 
 ## Assembly

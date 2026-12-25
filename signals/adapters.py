@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import time
 
 sys.dont_write_bytecode = True
 
@@ -179,7 +180,14 @@ def model(sim, source) -> Path:
     sim.CACHE.mkdir(parents=True, exist_ok=True)
     with open(sim.CACHE / 'lock', 'w') as lock:     # adapters run side by side: nobody may read a half-written file
         fcntl.flock(lock, fcntl.LOCK_EX)
-        sim.fetch(source)
+        for wait in (5, 20, 60, None):              # the vendors' servers answer 503 now and then
+            try:
+                sim.fetch(source)
+                break
+            except OSError:
+                if wait is None:
+                    raise
+                time.sleep(wait)
     return sim.CACHE / source['sha256'][:16]
 
 
