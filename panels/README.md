@@ -26,6 +26,8 @@ Edit the layout or `panel.py` in the module and run its `build.py`. The lines, g
 
 It stays bare. `foot_line=True` in the module's `panel.py` brings one line back where that looks empty. [The rule](https://tzdm.zudolab.dev/docs/architecture/panels/#module-name)
 
+On 2HP the name has two lines. `one_line_name=True` prints only the short name, for a panel whose jack names stand below the jacks. [Where it is used](https://tzdm.zudolab.dev/docs/architecture/panels/#module-name)
+
 ## The look changes for all modules
 
 1. Change `panel_art.py` here, run `/usr/bin/python3 panels/test.py`, commit and merge.

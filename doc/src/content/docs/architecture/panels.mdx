@@ -103,12 +103,12 @@ The lines show what the panel does. They run round the parts and along the signa
 
 - Capitals are 0.7 of the type size. The typeface is Jost Bold, a free relative of Futura.
 - English, capitals, as short as possible. The names equal those in the module's instructions.
-- Jack names stand above the jack, knob names below the knob.
+- Jack names stand above the jack, knob names below the knob. Exception: tzdm-minmax, a 2HP module with eight jacks, has its jack names below the jacks. The owner asked for this on 25 December 2026. They are 2.0 mm type, 5.5 mm below the middle of the jack.
 - A small pot without a knob, such as `CV DEPTH`, has its name below it at 2.4 mm. Its white line is part of the shaft, so the pot must stand upright on the board: terminals down.
 - A slider has its name below the slot. The slot is 3.0 × 38.0 mm with round ends, for a lever of 2.05 mm.
 - A knob or small pot with its zero in the middle has a [centre click](/docs/architecture/rules/#centre-click), a mark at the top, and − and + at the ends. Any other pot has none of the three. On a small pot they stand closer to the shaft.
 - The octave switch of tzdm-osc takes the 15 mm knob of the same style as the 10 mm pot knob. By the switch drawing, a D shaft knob points straight up at the first position and turns 30° per step, so the numbers run from −2 at the top to +3 at the lower right, 10 mm from the shaft. Not tried on real parts yet.
-- **Logo at the top left, module name at the bottom right.** On 3HP the logo is split between the two free corners. On 2HP logo and name stand between the screws.
+- **Logo at the top left, module name at the bottom right.** On 3HP the logo is split between the two free corners. On 2HP logo and name stand between the screws. The name has two lines there, `tzdm-` and the short name.
 
 ## Module name
 
@@ -117,6 +117,7 @@ The lines show what the panel does. They run round the parts and along the signa
 - The strip at the height of the hole is bare from the left edge to the name. Lines above it stay whole, and short leftovers are removed.
 - On 2HP and 3HP the name stands above the hole. There everything below the name is bare, except the logo.
 - **A large bare strip looks empty.** Where that happens, one of the panel's own lines comes back with round ends, 2 mm from the hole and 1.6 mm from the name: `foot_line=True` in the module's `panel.py`. The owner chose it for tzdm-scopes 3U, tzdm-noise 1U and tzdm-ao 1U.
+- **One line on tzdm-minmax.** The name below its last jack takes the room of the first line, so only `minmax` is printed: `one_line_name=True` in the module's `panel.py`. The type is 2.35 mm at most, less for a long name, and its middle is 7.35 mm from the lower edge.
 
 A new panel starts without the line. Show it to the owner when the strip looks empty.
 
