@@ -11,6 +11,7 @@ sidebar_position: 2
 | [Power entry](#power-entry) | tzdm-vcf | all powered modules except ao |
 | [Input protection](#inputs) | tzdm-sh | ao, b-mult, osc, ab |
 | [Output that is exact at the jack](#outputs) | tzdm-b-mult | ab, mix5, sh |
+| [Select one of three with a plain toggle](#select-one-of-three-with-a-plain-toggle) | – (an idea so far) | – |
 | [Attenuverter for a CV](#attenuverter-for-a-cv) | tzdm-vcf | mix4, osc |
 | [Mixer with knobs that invert](#mixer-with-knobs-that-invert) | tzdm-mix5 | – |
 | [5 V and −5 V supplies](#references) | tzdm-vcf, tzdm-sh | noise, fold, mix4, ar, osc |
@@ -52,6 +53,14 @@ The BAV199 data sheets do not print pin numbers. That is an open [hold](/docs/ve
 | Simple | 1 kΩ after the amplifier | Audio, gates, lamps. 1 % loss into 100 kΩ |
 
 Use a 1206 resistor. A short at full voltage puts 0.14 W into it, and up to 0.55 W if the jack meets a 12 V rail. ar uses a 0.5 W type for that reason, and vcf a 0.5 W type with 1.5 kΩ. [How the exact version works](https://tzdm-b-mult.zudolab.dev/docs/architecture/)
+
+## Select one of three with a plain toggle
+
+An on-off-on toggle connects nothing in its middle position. Feed the second signal to the common contact through 4.7 kΩ, and the first and third directly from their op amps to the outer contacts. The middle position then gives the second signal, and the outer ones override it. A buffer reads the common contact.
+
+- **Take the signals before the output resistors.** The outer sources must be op amp outputs, or the 4.7 kΩ shifts them.
+- **Going from the first to the third passes the second.**
+- Simulated only, with 1 pF across each open contact: −71 dB of the first signal is left at 10 kHz in the middle position. A larger resistor leaks more. Drawn for the idea of a selectable voltage module, not used in a module yet.
 
 ## Attenuverter for a CV
 
