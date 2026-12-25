@@ -9,8 +9,8 @@ sidebar_position: 2
 | Block | Copy from | Also in |
 | --- | --- | --- |
 | [Power entry](#power-entry) | tzdm-vcf | all powered modules except ao |
-| [Input protection](#inputs) | tzdm-sh | ao, b-mult, osc, ab |
-| [Output that is exact at the jack](#outputs) | tzdm-b-mult | ab, mix5, sh, sel-v |
+| [Input protection](#inputs) | tzdm-sh | ao, b-mult, osc, ab, minmax |
+| [Output that is exact at the jack](#outputs) | tzdm-b-mult | ab, mix5, sh, sel-v, minmax |
 | [Select one of three with a plain toggle](#select-one-of-three-with-a-plain-toggle) | tzdm-sel-v | – |
 | [Attenuverter](#attenuverter-for-a-cv) | tzdm-vcf for a CV, tzdm-sel-v for audio | mix4, osc |
 | [Mixer with knobs that invert](#mixer-with-knobs-that-invert) | tzdm-mix5 | – |
@@ -20,9 +20,10 @@ sidebar_position: 2
 | [Voltage controlled amplifier](#voltage-controlled-amplifier) | tzdm-mix4 | vcf, fold |
 | [Exponential control](#exponential-control) | tzdm-vcf, tzdm-ar | – |
 | [Lamp in a slider](#lamp-in-a-slider) | tzdm-fold | mix4, vcf, ar, sh, sel-v |
+| [Higher or lower of two voltages](#higher-or-lower-of-two-voltages) | tzdm-minmax | – |
 | [Slew at a constant speed](#slew-at-a-constant-speed) | tzdm-sh | – |
 | [Hold cell with a guard ring](#hold-cell-with-a-guard-ring) | tzdm-sh | – |
-| [Two boards behind one panel](#two-boards-behind-one-panel) | tzdm-osc | b-mult 3U |
+| [Two boards behind one panel](#two-boards-behind-one-panel) | tzdm-osc | b-mult 3U, minmax |
 | [Processor, USB and screens](#processor-usb-and-screens) | tzdm-scopes | – |
 
 ## Power entry
@@ -124,6 +125,25 @@ The Bourns slider has a red lamp in its lever. Use it as a meter of what the sli
 - **Half an LM13700 also works.** tzdm-sh had one spare and no op amp.
 - **The lamp stands between B (plus) and E (minus).** L is a dummy terminal and stays free. B is at the other end of the slider, 40 mm from E: plan a track along the body.
 
+## Higher or lower of two voltages
+
+tzdm-minmax gives the higher (MAX) or the lower (MIN) of two voltages without the loss of a plain diode. Each input has one op amp with a diode to a common bus, and the feedback comes from the bus. The highest amplifier wins.
+
+| Part of a cell | Value | Why |
+| --- | --- | --- |
+| Conducting diode, op amp to bus | Half a BAV99 | Its drop lies inside the feedback loop |
+| **Standby diode**, inverting input to op amp output | The other half | The op amp that loses waits one diode drop below its input, not at the supply rail |
+| Bus to inverting input | 22 kΩ | Lets the standby diode work without loading the bus |
+| Op amp output to inverting input | 47 pF | Keeps the loop calm, also with the capacitance of the tracks |
+| Bus to the opposite rail | 22 kΩ, one for each bus | Pulls the bus away from the winner |
+
+- **Do not leave out the standby diode.** Without it, MAX fell to about −0.4 V when one 5 V gate ended while the other one was high. With it, it stays above 4.15 V.
+- **A capacitor at the bus is no replacement.** From 220 pF the loop oscillated.
+- **Where two slow voltages cross, the output dips for a moment:** about 18 mV between two envelopes. A larger capacitor makes the dip larger.
+- Take an op amp whose inputs stand a large difference, and whose output does not turn round. An OPA4991 costs up to 1.8 mV of error, too much for pitch.
+
+All values are simulated. [How it works](https://github.com/Takazudo/tzdm-minmax/blob/main/doc/src/content/docs/architecture/index.mdx)
+
 ## Slew at a constant speed
 
 The SLEW of tzdm-sh turns a 10 kΩ linear slider into a range of 1 to 1100. A matched PNP pair makes a current that falls by the same factor for every step of the slider, and an LM13700 sends it into 100 nF until an op amp finds input and output equal. The end voltage is exact. [How it works](https://tzdm-sh.zudolab.dev/docs/architecture/#slew-sets-a-speed-not-a-time)
@@ -138,7 +158,7 @@ tzdm-sh holds a voltage on 20 nF behind a TMUX6112 switch, and loses about 0.5 m
 
 When the panel parts fill the board, tzdm-osc shows how to add a second one: 11 mm spacers, two pin connectors, and a rule that nothing which sets the frequency crosses them. [Assembly](https://tzdm-osc.zudolab.dev/docs/project/assembly/)
 
-tzdm-b-mult 3U does it on boards of only 9.4 mm width, and with parts that JLCPCB has in stock and solders:
+tzdm-b-mult 3U and tzdm-minmax do it on boards of only 9.4 mm width, and with parts that JLCPCB has in stock and solders:
 
 | Part | Order code | Note |
 | --- | --- | --- |

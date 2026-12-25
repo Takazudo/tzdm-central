@@ -79,6 +79,14 @@ def b_mult(sim, _, settings):
     return sim.deck(NOWHERE, '', **settings), {k: sim.node(nets[r, 'T']) for k, r in jacks.items()}, rails(sim, nets), {}
 
 
+def minmax(sim, _, settings):
+    """plugs: the inputs with a cable. An empty input is joined to the other input of its set by its switch contact."""
+    names = {name: f'{s}_{port}' for s in sim.spec.SETS for name, port in ((f'{s}1', 'IN1'), (f'{s}2', 'IN2'), (f'{s} MAX', 'MAX'), (f'{s} MIN', 'MIN'))}
+    inputs = {names[jack]: 'DC 0' for jack in settings.pop('plugs', [])}
+    nets = sim.spec.nets(sim.spec.CORE)
+    return sim.deck('', inputs, **settings), {jack: sim.node('/' + net) for jack, net in names.items()}, tuple(sim.node(nets['P5', pin]) for pin in '91'), {}
+
+
 def ab(sim, _, settings):
     # The two inputs have a source behind a resistor of 1 mohm; the cable goes to the source side of it.
     nets = sim.spec.nets(sim.VARIANT)
@@ -168,7 +176,7 @@ def ao_parts(spec):
 
 
 ADAPTERS = {'tzdm-ao': ao, 'tzdm-p-mult': p_mult, 'tzdm-b-mult': b_mult, 'tzdm-osc': osc, 'tzdm-ab': ab, 'tzdm-noise': noise, 'tzdm-mix5': mix5, 'tzdm-sh': sh, 'tzdm-fold': fold,
-            'tzdm-mix4': plain, 'tzdm-ar': ar, 'tzdm-vcf': plain, 'tzdm-scopes': scopes, 'tzdm-sel-v': plain}
+            'tzdm-mix4': plain, 'tzdm-ar': ar, 'tzdm-vcf': plain, 'tzdm-scopes': scopes, 'tzdm-sel-v': plain, 'tzdm-minmax': minmax}
 
 
 def rails(sim, nets):

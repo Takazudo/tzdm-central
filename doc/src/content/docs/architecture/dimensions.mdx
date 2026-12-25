@@ -84,17 +84,17 @@ All modules take the same [footprint](https://github.com/Takazudo/tzdm-central/b
 ## Power header and depth
 
 - **Use the shrouded header wherever the board has room.** This is the owner's rule. The unshrouded one is only for boards where it does not fit.
-- A header stands on the rear, and its joints need a free strip beside the jacks. In the jack layout of the multiples the shrouded one needs 4HP in 3U on one board. The b-mult 3U puts it on a [second board](/docs/architecture/shared-circuits/#two-boards-behind-one-panel) and fits 2HP. noise places it below the jacks and fits it into 3HP. sh has a surface-mount one, BH254VS-10P, behind its slider. No joint comes through, but only ten surface joints hold it.
+- A header stands on the rear, and its joints need a free strip beside the jacks. In the jack layout of the multiples the shrouded one needs 4HP in 3U on one board. The b-mult 3U and minmax put it on a [second board](/docs/architecture/shared-circuits/#two-boards-behind-one-panel) and fit 2HP. noise places it below the jacks and fits it into 3HP. sh has a surface-mount one, BH254VS-10P, behind its slider. No joint comes through, but only ten surface joints hold it.
 - In 1U the shrouded header fits 6HP in tzdm-ab, but would need 9HP in tzdm-noise.
 - **Red stripe:** −12 V, pins 1 and 2, marked on the rear of every board. Its direction differs between modules:
 
 | Red stripe, seen from the front | Modules |
 | --- | --- |
-| At the bottom | b-mult, osc, ab, noise, sh |
+| At the bottom | b-mult, osc, ab, noise, sh, minmax |
 | At the left | mix5, fold, mix4, ar, vcf, sel-v, scopes |
 | See the [header page](https://tzdm-ao.zudolab.dev/docs/verification/j4-power-connector/) | ao |
 
-**Depth behind the panel:** 29.7 mm to the top of the plugged cable socket, about 40 mm with the bend of the cable. sh has 30.9 mm. osc is deeper with its two boards: about 42 mm. The b-mult 3U is the deepest: 43.3 mm to the top of the cable socket, about 53 mm with the bend. p-mult has no cable and needs 13.5 mm.
+**Depth behind the panel:** 29.7 mm to the top of the plugged cable socket, about 40 mm with the bend of the cable. sh has 30.9 mm. osc is deeper with its two boards: about 42 mm. The b-mult 3U and minmax are the deepest: 43.3 mm to the top of the cable socket, about 53 mm with the bend. p-mult has no cable and needs 13.5 mm.
 
 ## All boards
 
@@ -119,5 +119,6 @@ All modules take the same [footprint](https://github.com/Takazudo/tzdm-central/b
 | vcf 3U, 8HP | 40.30 × 128.50 | 40.0 × 109.8 | 2 | 149 | shrouded |
 | sel-v 3U, 8HP | 40.30 × 128.50 | 40.0 × 109.8 | 2 | 92 | shrouded |
 | scopes 3U, 12HP | 60.60 × 128.50 | 60.3 × 109.8 | 4 | 142 and four screens | shrouded |
+| minmax 3U, 2HP | 9.80 × 128.50 | 2 × 9.4 × 109.8 | 2 and 4 | 14 and 72 | shrouded |
 
 All sizes are in millimetres.

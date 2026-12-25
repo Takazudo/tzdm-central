@@ -18,7 +18,7 @@ const inWords=n=>['ten','eleven','twelve','thirteen','fourteen','fifteen','sixte
 const byText=(a,b)=>a<b?-1:a>b?1:0
 const GROUPS=[
   ['Panel parts',/jack|potentiometer|toggle|push button|\blamp/],
-  ['Connectors',/header|socket|plug|cable/],
+  ['Connectors',/header|socket|plug|cable|spacer/],
   ['Chips',/op amp|amplifier|comparator|reference|regulator|switch|one-shot|gate|flip-flop|noise|oscillator/],
   ['Diodes, transistors and fuses',/diode|schottky|fuse|transistor|mosfet|pair|led/i],
   ['Capacitors',/capacitor/],
@@ -32,7 +32,7 @@ export function collect(hub,checkouts){
     const stock=new Map()
     if(files.includes(STOCK)){
       const page=git('show',m.commit+':'+STOCK)
-      if(!/(23 (and 24 )?|25 )December 2026/.test(page))throw Error(m.id+': the date of the stock page changed. Update where-used.mjs')
+      if(!/2[345] (and 24 )?December 2026/.test(page))throw Error(m.id+': the date of the stock page changed. Update where-used.mjs')
       for(const row of page.split('\n').filter(r=>r.startsWith('|'))){
         const cells=row.split('|').map(c=>c.trim()),code=cells.find(c=>/^C\d+$/.test(c)),count=cells.at(-2)
         if(code&&/^[\d,]+$/.test(count))stock.set(code,Number(count.replaceAll(',','')))

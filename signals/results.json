@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "digest": "2cfeba4e809ffeeb777b72a8748f81b772a59b420a7c67be2d371300e0c7975a",
+ "digest": "63d6742e8f8adc41d2734d51fff9829942fedac011cefc7c9c8639ec9e69d8f7",
  "ngspice": "42",
  "patches": {
   "voice": [
@@ -253,6 +253,89 @@
     "high": 1.1,
     "unit": "per period",
     "why": "also with a wave that goes below 0 V",
+    "status": "PASS"
+   }
+  ],
+  "highest": [
+   {
+    "check": "MAX against the higher envelope, while they are more than 50 mV apart",
+    "value": 0.1122,
+    "low": null,
+    "high": 5,
+    "unit": "mV",
+    "why": "tzdm-minmax: a copy within 5 mV. The offsets of its op amps are not in this run and add up to 1.7 mV",
+    "status": "PASS"
+   },
+   {
+    "check": "MIN against the lower envelope, in the same time",
+    "value": 0.08111,
+    "low": null,
+    "high": 5,
+    "unit": "mV",
+    "why": "the same",
+    "status": "PASS"
+   },
+   {
+    "check": "dip of MAX where the envelopes cross",
+    "value": 17.5,
+    "low": 1,
+    "high": 30,
+    "unit": "mV",
+    "why": "the next cell must first move its output by 1.2 V through 22 kohm and 47 pF: sqrt(2 x 1.2 V x 1.03 us x 0.35 V/ms) = 30 mV",
+    "status": "PASS"
+   },
+   {
+    "check": "gain of mix4 at the top",
+    "value": 1.031,
+    "low": 0.97,
+    "high": 1.06,
+    "unit": "times",
+    "why": "tzdm-mix4: gain 1 within 6 %. Two overlapping envelopes must not add up",
+    "status": "PASS"
+   },
+   {
+    "check": "gain of vcf at the top",
+    "value": 1.015,
+    "low": 0.9,
+    "high": 1.1,
+    "unit": "times",
+    "why": "gain 1 at the top of the GAIN knob",
+    "status": "PASS"
+   },
+   {
+    "check": "lowest voltage of MAX while either gate is high",
+    "value": 4.352,
+    "low": 3,
+    "high": null,
+    "unit": "V",
+    "why": "tzdm-minmax: never below 3 V when one gate ends under the other",
+    "status": "PASS"
+   },
+   {
+    "check": "envelopes for the two gates at MAX",
+    "value": 1.0,
+    "low": 1,
+    "high": 1,
+    "unit": "envelopes",
+    "why": "the gates overlap, so OR gives one long gate",
+    "status": "PASS"
+   },
+   {
+    "check": "voltage of MIN while both gates are high",
+    "value": 4.998,
+    "low": 4.9,
+    "high": 5.1,
+    "unit": "V",
+    "why": "AND of two 5 V gates",
+    "status": "PASS"
+   },
+   {
+    "check": "envelopes for the two gates at MIN",
+    "value": 1.0,
+    "low": 1,
+    "high": 1,
+    "unit": "envelopes",
+    "why": "one, from the time in which both are high",
     "status": "PASS"
    }
   ],
@@ -1093,6 +1176,80 @@
     "value": 93.98,
     "low": null,
     "high": 97.85000000000001,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   }
+  ],
+  "tzdm-minmax": [
+   {
+    "check": "A1: load",
+    "value": 1243000.0,
+    "low": 1193100.0,
+    "high": 1414500.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "A2: load",
+    "value": 1243000.0,
+    "low": 1193100.0,
+    "high": 1414500.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "A MAX: output resistance",
+    "value": 1.695,
+    "low": null,
+    "high": 7.21,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "A MIN: output resistance",
+    "value": 1.695,
+    "low": null,
+    "high": 7.21,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "B1: load",
+    "value": 1243000.0,
+    "low": 1193100.0,
+    "high": 1414500.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "B2: load",
+    "value": 1243000.0,
+    "low": 1193100.0,
+    "high": 1414500.0,
+    "unit": "ohm",
+    "why": "the table holds the heaviest load over the knob positions",
+    "status": "PASS"
+   },
+   {
+    "check": "B MAX: output resistance",
+    "value": 1.695,
+    "low": null,
+    "high": 7.21,
+    "unit": "ohm",
+    "why": "the table holds the highest one",
+    "status": "PASS"
+   },
+   {
+    "check": "B MIN: output resistance",
+    "value": 1.695,
+    "low": null,
+    "high": 7.21,
     "unit": "ohm",
     "why": "the table holds the highest one",
     "status": "PASS"

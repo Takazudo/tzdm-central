@@ -1,12 +1,12 @@
 ---
 title: "Modules"
-description: "The fourteen tzdm modules: what each one does, its size, its state and where its design lives."
+description: "The fifteen tzdm modules: what each one does, its size, its state and where its design lives."
 sidebar_position: 1
 ---
 
 tzdm (Takazudo Modular) is a set of small synthesizer modules for Eurorack 3U and Intellijel 1U. **This site is the first place to look.** It holds what the modules share. Each module's own repository holds its circuit, board, panel, checks and instructions.
 
-**All fourteen designs are complete as digital designs. Nothing is ordered, built or measured.** Every board is on physical hold.
+**All fifteen designs are complete as digital designs. Nothing is ordered, built or measured.** Every board is on physical hold.
 
 | Module | Function | 1U | 3U | Current, +12 V / −12 V |
 | --- | --- | --- | --- | --- |
@@ -24,8 +24,9 @@ tzdm (Takazudo Modular) is a set of small synthesizer modules for Eurorack 3U an
 | [tzdm-vcf](#tzdm-vcf) | Filter and VCA | – | 8HP | 50 / 45 mA |
 | [tzdm-sel-v](#tzdm-sel-v) | Three voltages and a signal switch | – | 8HP | 34 / 23 mA |
 | [tzdm-scopes](#tzdm-scopes) | Four small oscilloscopes | – | 12HP | 80 mA / none, limit 111 mA |
+| [tzdm-minmax](#tzdm-minmax) | Higher and lower of two voltages | – | 2HP | 9 / 9 mA |
 
-The currents are calculated, with nothing patched. Together the 3U versions need about 440 mA from +12 V and 290 mA from −12 V, and 81HP of width.
+The currents are calculated, with nothing patched. Together the 3U versions need about 450 mA from +12 V and 300 mA from −12 V, and 83HP of width.
 
 ## Look here for
 
@@ -139,6 +140,13 @@ Four independent oscilloscopes, each with its own screen, a small pot for volts 
 
 - 3U 12HP, 142 parts, a four-layer board, four bought screens in printed holders
 - [Overview with a demo in the browser](https://tzdm-scopes.zudolab.dev/docs/project/) · [How to use](https://tzdm-scopes.zudolab.dev/docs/project/use/) · [Board](https://tzdm-scopes.zudolab.dev/docs/project/tzdm-scopes-3u/) · [Next actions](https://tzdm-scopes.zudolab.dev/docs/project/next-actions/) · [Repository](https://github.com/Takazudo/tzdm-scopes)
+
+## tzdm-minmax
+
+Two sets, each with two inputs. MAX gives the higher voltage at every moment, MIN the lower one: OR and AND for gates, the higher of two envelopes, a rectifier. With one cable in a set, both outputs copy it. Not exact enough for pitch.
+
+- 3U 2HP, two boards with 14 and 72 parts, the core board with four layers and parts on both sides
+- **Its site is not live yet.** Until then, read the pages in the repository: [Overview](https://github.com/Takazudo/tzdm-minmax/blob/main/doc/src/content/docs/project/index.mdx) · [How to use](https://github.com/Takazudo/tzdm-minmax/blob/main/doc/src/content/docs/project/how-to-use.mdx) · [Module](https://github.com/Takazudo/tzdm-minmax/blob/main/doc/src/content/docs/project/tzdm-minmax-3u/index.mdx) · [Next actions](https://github.com/Takazudo/tzdm-minmax/blob/main/doc/src/content/docs/project/next-actions.mdx) · [Repository](https://github.com/Takazudo/tzdm-minmax)
 
 ## Where the modules come from
 
