@@ -22,6 +22,10 @@ Edit the layout or `panel.py` in the module and run its `build.py`. The lines, g
 
 `screws(panel)` decides by the width: the wide slot from 6HP, the short slot below. When the build says that something is in the way of a screw head, set `screw='fit'` in the module's `panel.py` for the round hole. `screws_on(board, panel)` puts the holes on the board file. [The rule](https://tzdm.zudolab.dev/docs/architecture/panels/#screw-holes)
 
+## The strip beside the module name
+
+It stays bare. `foot_line=True` in the module's `panel.py` brings one line back where that looks empty. [The rule](https://tzdm.zudolab.dev/docs/architecture/panels/#module-name)
+
 ## The look changes for all modules
 
 1. Change `panel_art.py` here, run `/usr/bin/python3 panels/test.py`, commit and merge.

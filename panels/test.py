@@ -27,6 +27,12 @@ def sample(hp: int, h: float, screw: str = '') -> A.Panel:
     return A.Panel('mix5', w, h, parts, line, screw=screw)
 
 
+def between(p: A.Panel):
+    """The strip between the lower screw hole and a module name beside it. A line above may dip 0.6 mm past the hole's upper edge."""
+    x, y, length, height = A.screws(p)[1]
+    return (x + length / 2 + 0.1, y - 1.0, A.title(p)[0][-1].bounds[0], p.h) if p.w >= 18 else None
+
+
 def main() -> None:
     panels = [sample(hp, A.H_3U) for hp in WIDTHS] + [sample(hp, A.H_1U) for hp in WIDTHS if hp >= 5]
     panels += [sample(hp, A.H_3U, 'fit') for hp in (6, 12)]
@@ -39,12 +45,19 @@ def main() -> None:
         assert A.svg(p) == A.svg(p) and A.svg(p).startswith('<svg'), name
         # The short slot is the owner's. A full 3.0 mm screw would need up to 0.13 mm more on a threaded strip
         assert A.strip_play(p) >= (-0.066 if A.screw_kind(p.w) == 'slot' else 0), f'{name}: a screw hole misses the screws of a threaded strip'
+        foot = between(p)
+        assert not foot or not art.intersects(A.box(*foot)), f'{name}: print between the lower screw hole and the name'
         assert sorted(A.nut_colours(p)) == ['J1', 'J2'], name
         metal = A.meshes(p, 0.0)[0]
         metal.merge_vertices(merge_tex=True, merge_norm=True)      # edges are stored twice to look sharp
         assert metal.is_watertight and metal.is_winding_consistent, name
         want = A.cut(p).area * A.THICKNESS
         assert abs(metal.volume * 1e9 - want) < 0.01 * want, (name, metal.volume * 1e9, want)
+    lined = sample(12, A.H_3U)
+    lined.foot_line = True
+    (x0, y0, x1, y1), art = between(lined), A.draw(lined)
+    assert art.intersects(A.box(x0, y0, x1, y1)), 'the line at the foot does not come back'
+    assert not art.intersects(A.box(x0, y0, x0 + 1.8, y1)) and not art.intersects(A.box(x1 - 1.0, y0, x1, y1)), 'the line at the foot touches the hole or the name'
     dial = sample(8, A.H_3U)
     dial.parts[2].kind = 'trimmer'
     dial.parts.append(A.Part('SW1', 'octave', 14.0, 22.0, 'OCT', 9.4, dy=11.2))
