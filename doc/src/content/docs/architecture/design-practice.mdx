@@ -88,6 +88,14 @@ Some vendor models may not be stored in a repository. Fit a simple model to the 
 
 Place jacks, pots and power header before the circuit is finished. The header is the part that most often decides the width, because its joints need a free strip on the front. Include nuts, plugs and fingers, not only the part bodies.
 
+### A second board can make a module narrower
+
+One board of the b-mult 3U needed 3HP, and 4HP with a shrouded header, only because the joints of the header need room among the jacks. With the circuit and the header on a second board it fits 2HP. The price is depth, about 13 mm. The [parts of the stack](/docs/architecture/shared-circuits/#two-boards-behind-one-panel) are ready to copy.
+
+### Add up the height of a stack from the board, not from the plastic
+
+A surface-mount plug has an insulator of 2.5 mm, but its feet hold it 0.7 mm above the board. With a socket of 8.5 mm that makes 11.7 mm, so spacers of 11 mm would have kept the boards apart. Read the height in the side view of the drawing, add the tolerances, and let a test reject the next shorter spacer.
+
 ### Two layers first, four when the ground breaks up
 
 Route on two layers and measure the ground copper on the rear. vcf keeps 55 % and stays on two layers. ar had 40 % in many pieces, against a limit of 50 %, and went to four.
@@ -123,6 +131,7 @@ The panel is metal and lies at ground: [panel style guide](/docs/architecture/pa
 
 - **A pipe hides a failure.** `build | tail` ends with success even if the build failed. Use `set -o pipefail`, or write to a file and print the exit code.
 - **Record the simulation last.** Its record holds a hash of all parts, so even another power header makes it out of date.
+- **Look at a picture of every 3D model.** In b-mult two screws were drawn 10 cm beside the module. Every number was right, because the fit check used other coordinates than the model.
 - **A new kind of panel part breaks old spacing.** The trial boards of the tool tests put the parts 18 mm apart, which was too close for a slider.
 
 ## Assembly
