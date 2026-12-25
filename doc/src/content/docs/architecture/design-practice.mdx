@@ -111,6 +111,19 @@ In sh two layers connected all 69 parts, but the ground fell into two halves and
 
 A guard ring needs room on all sides. In ar the next pin of the chip is −12 V, so the ring could not close; distance and a clean board replace it.
 
+### Swap a panel part without a new layout
+
+When a replacement part has almost the same holes, the finished routing can stay. The jack change of December 2026 did this on boards whose tracks come from a saved autorouter session:
+
+1. Place the board with the pads and outline of the old part, so that no part moves and the session still fits.
+2. Replay the session, then change the pads to those of the new part.
+3. Remove only the tracks and vias that are now too close, and join those nets again, by hand or with a small search.
+4. Run the design rule check and compare the netlist. Commit the repaired tracks as data, so that a rebuild gives the same board.
+
+[tzdm-ao](https://github.com/Takazudo/tzdm-ao) has the code: `hardware/shared/gen/jack_pads.py`.
+
+A recorded simulation stays valid if nothing that reaches the simulator has changed. Prove it: put the old part name back into the netlist and compare its hash with the recorded one.
+
 ### Turn neighbouring long parts by 180 degrees
 
 Two sliders side by side put their rows of four pins beside each other, and no track gets through. With every second one upside down the rows alternate. Swap the track ends in the circuit, and let a check compare the direction of each slider with its label.
