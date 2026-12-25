@@ -23,6 +23,7 @@ The panels are drawn and checked, but **none has been seen yet**. The first two 
 | Jack nuts | Black at inputs, red at outputs | Owner |
 | Larger jack holes, hidden by washers | [Jack holes](#jack-holes-and-washers) | Owner |
 | Thickness | 1.5 mm | Owner |
+| Bare metal between the lower screw hole and the module name | [Module name](#module-name) | Owner |
 | Same rule for 1U, and the 4HP blank's distance from the side on wider panels | [Screw holes](#screw-holes) | Development |
 | Type sizes, distances, line widths | Below | Development |
 
@@ -108,6 +109,16 @@ The lines show what the panel does. They run round the parts and along the signa
 - A knob or small pot with its zero in the middle has a [centre click](/docs/architecture/rules/#centre-click), a mark at the top, and − and + at the ends. Any other pot has none of the three. On a small pot they stand closer to the shaft.
 - The octave switch of tzdm-osc takes the 15 mm knob of the same style as the 10 mm pot knob. By the switch drawing, a D shaft knob points straight up at the first position and turns 30° per step, so the numbers run from −2 at the top to +3 at the lower right, 10 mm from the shaft. Not tried on real parts yet.
 - **Logo at the top left, module name at the bottom right.** On 3HP the logo is split between the two free corners. On 2HP logo and name stand between the screws.
+
+## Module name
+
+**No line touches the lower screw hole or the module name.** The owner chose this from pictures on 25 December 2026, so that the name stands there naturally.
+
+- The strip at the height of the hole is bare from the left edge to the name. Lines above it stay whole, and short leftovers are removed.
+- On 2HP and 3HP the name stands above the hole. There everything below the name is bare, except the logo.
+- **A large bare strip looks empty.** Where that happens, one of the panel's own lines comes back with round ends, 2 mm from the hole and 1.6 mm from the name: `foot_line=True` in the module's `panel.py`. The owner chose it for tzdm-scopes 3U, tzdm-noise 1U and tzdm-ao 1U.
+
+A new panel starts without the line. Show it to the owner when the strip looks empty.
 
 ## Jack holes and washers
 
