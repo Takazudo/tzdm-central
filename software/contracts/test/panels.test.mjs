@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { variants } from '../variants.mjs'
 import { registry } from '../registry-v2.mjs'
-import { descriptor, saveRack } from '../rack-v3.mjs'
+import { descriptor, saveRack } from '@tzdm/contracts/rack-v3'
 import { manifest, project, sources, fingerprints } from '../../panels/manifest.mjs'
 import { build } from '../../engine/build.mjs'
 import { compileRack } from '../../engine/compile-v2.mjs'
@@ -78,9 +78,15 @@ test('each exported part has a unique front SVG cutout within 0.01 mm', () => {
   }
 })
 
-test('contract internals remain outside the package API', async () => {
-  await assert.rejects(import('@tzdm/contracts/v3/document'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
-  await assert.rejects(import('@tzdm/contracts/v3/document.mjs'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
+test('package resolves the public rack-v3 entry and keeps v3 internals private', async () => {
+  for (const entry of ['lesson', 'voice-lesson', 'models', 'variants', 'patch', 'rack-v2', 'registry-v2', 'rack-v3']) {
+    assert.equal(await import('@tzdm/contracts/' + entry), await import('../' + entry + '.mjs'))
+  }
+  for (const name of ['commands', 'document', 'layout', 'legacy', 'wire']) {
+    for (const suffix of ['', '.mjs']) {
+      await assert.rejects(import('@tzdm/contracts/v3/' + name + suffix), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
+    }
+  }
 })
 
 test('refuse drift including disabled parts and coordinated but unreviewed source changes', () => {
