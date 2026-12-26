@@ -53,6 +53,17 @@ def main() -> None:
         assert metal.is_watertight and metal.is_winding_consistent, name
         want = A.cut(p).area * A.THICKNESS
         assert abs(metal.volume * 1e9 - want) < 0.01 * want, (name, metal.volume * 1e9, want)
+    for h in A.LOGO_SIZES:
+        mark = A.logo('all', 0, 0, h)
+        assert not A.thin(mark) and not A.thin(A.box(*mark.bounds).buffer(1).difference(mark)), f'a line or gap of the {h} mm logo is thinner than {A.THINNEST} mm'
+        assert abs(mark.bounds[2] - A.logo_width('all', h)) < 0.01 and -0.03 < mark.bounds[1] and mark.bounds[3] < h + 0.001, f'the {h} mm logo is not in its box'
+    assert A.thin(A.box(0, 0, 3, 0.14)) and not A.thin(A.box(0, 0, 3, 0.15)), 'a line below the printable width is not found'
+    try:
+        A.logo('all', 0, 0, 3.5)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('a logo smaller than its smallest drawing is accepted')
     lined = sample(12, A.H_3U)
     lined.foot_line = True
     (x0, y0, x1, y1), art = between(lined), A.draw(lined)
@@ -106,7 +117,8 @@ def main() -> None:
 
     guide = GUIDE.read_text()
     for quote in (f'{A.THICKNESS:.1f} mm', '{} × {} | {}'.format(*A.SCREW_HOLES['wide']), '{} × {} | {}'.format(*A.SCREW_HOLES['slot']), f'Ø{A.SCREW_HOLES["fit"][0]}', f'from {A.WIDE_FROM}HP', f'{A.MARGIN} mm', f'{A.FIRST} mm', f'{A.PITCH} mm',
-                  f'{A.LINE_TOP} mm', f'{A.LINE_FOOT} mm', A.BLACK, A.WHITE):
+                  f'{A.LINE_TOP} mm', f'{A.LINE_FOOT} mm', A.BLACK, A.WHITE,
+                  f'at least {A.THINNEST} mm', '{}, {}, {}, {} and {} mm'.format(*A.LOGO_SIZES)):
         assert re.search(re.escape(quote), guide), f'the style guide does not say {quote}'
     for file, make in holes.DRAWINGS.items():
         assert (holes.IMG / file).read_text() == make(), f'{file} is old: python3 panels/holes.py'
