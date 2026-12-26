@@ -9,6 +9,8 @@ const cwd = fileURLToPath(new URL('.', import.meta.url))
 const flags = ['-std=c++17', '-O2', '-ffp-contract=off', '-fno-exceptions', '-fno-rtti',
   '-Wall', '-Wextra', '-Werror', '-pedantic', 'engine.cpp']
 const api = ['create', 'destroy', 'plan_bytes', 'plan_buffer', 'connect', 'validate', 'stage', 'generation',
+  'preview', 'cancel_preview', 'select_probes', 'probe_buffer', 'probe_results',
+  'validate_physical', 'connect_physical', 'stage_physical_remap', 'stage_physical_reset',
   'stage_reset', 'stage_remap', 'note_on', 'note_off', 'cc1', 'set', 'release', 'panic', 'resume', 'render', 'volts', 'monitor'].map(name => 'tzdm_' + name)
 
 export function build(target, output, extra = [], exports = api) {

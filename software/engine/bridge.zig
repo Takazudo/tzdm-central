@@ -36,3 +36,8 @@ export fn voice_step(state: *State, model: u32, rate: f64, p: *const [4]f64, fla
         else => unreachable,
     }
 }
+
+// Read the receiver's own Schmitt state, including the hysteresis band.
+export fn voice_high(state: *const State) u32 {
+    return @intFromBool(state.ar.high);
+}

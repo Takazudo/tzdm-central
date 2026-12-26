@@ -48,6 +48,37 @@ int tzdm_stage_remap(tzdm_engine *engine, const tzdm_plan *plan);
 int tzdm_stage_reset(tzdm_engine *engine, const tzdm_plan *plan);
 uint32_t tzdm_generation(const tzdm_engine *engine);
 
+// Physical v3 uses the ABI 2 image with one consumer per source, including
+// the four test outputs. A monitor is a tap. Use a separate legacy playback
+// handle for old branched documents. No connection or stage mutates on error.
+int tzdm_validate_physical(const tzdm_plan *plan, uint32_t bytes);
+int tzdm_connect_physical(tzdm_plan *plan, uint32_t bytes, uint32_t address,
+                          uint32_t destination, uint32_t input);
+int tzdm_stage_physical_remap(tzdm_engine *engine, const tzdm_plan *plan, uint32_t bytes);
+int tzdm_stage_physical_reset(tzdm_engine *engine, const tzdm_plan *plan, uint32_t bytes);
+
+// One live audition per physical handle. Uses the ordinary offset-zero
+// control queue. Check the return code, then render a nonempty block before
+// acknowledging, cancelling, submitting another value or staging a commit.
+int tzdm_preview(tzdm_engine *engine, uint32_t generation, uint32_t node,
+                 uint32_t parameter, double value);
+int tzdm_cancel_preview(tzdm_engine *engine, uint32_t generation);
+
+// Select up to eight distinct ABI 2 addresses. Use OUT addresses as in plans,
+// or INPUT_BASE + 3 * node + input slot. Test OUTs are 257..260. Scratch and
+// results are engine-owned. Re-select by ID after every generation change.
+enum { TZDM_PROBES = 8, TZDM_INPUT_BASE = TZDM_CC1 + 1 };
+enum { TZDM_CONNECTED = 1, TZDM_NORMAL_ZERO = 2, TZDM_NORMAL_A = 4,
+       TZDM_THRESHOLD = 8, TZDM_HIGH = 16 };
+typedef struct {
+    uint64_t frame; // first frame in the most recent nonempty render
+    double minimum, maximum, last;
+    uint32_t flags, frames;
+} tzdm_reading;
+uint32_t *tzdm_probe_buffer(tzdm_engine *engine);
+int tzdm_select_probes(tzdm_engine *engine, uint32_t generation, const uint32_t *addresses, uint32_t count);
+const tzdm_reading *tzdm_probe_results(const tzdm_engine *engine);
+
 // Offsets from the next sample, before processing it. Target the staged
 // generation if present. Release/panic silence the monitor until explicit resume.
 // Release and resume reject generation zero (TZDM_INVALID). Even while muted,

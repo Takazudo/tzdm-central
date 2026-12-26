@@ -1,0 +1,79 @@
+// Included after Bank. Select once per generation, then read only gathered
+// inputs and published outputs. No second DSP step or extra graph connection.
+static_assert(sizeof(tzdm_reading) == 40);
+
+struct ProbeSet {
+    struct Tap {
+        Index address, node, slot, flags;
+    };
+    Index scratch[TZDM_PROBES]{};
+    Tap taps[TZDM_PROBES]{};
+    tzdm_reading data[TZDM_PROBES]{};
+    Index count = 0;
+
+    int select(const tzdm_plan& plan, const Index* addresses, Index size) {
+        if (size > TZDM_PROBES) return TZDM_CAPACITY;
+        if (size && !addresses) return TZDM_INVALID;
+        Tap next[TZDM_PROBES]{};
+        for (Index i = 0; i < size; ++i) {
+            const Index a = addresses[i];
+            for (Index j = 0; j < i; ++j)
+                if (a == next[j].address) return TZDM_INVALID;
+            auto& tap = next[i];
+            tap.address = a;
+            if (a >= TZDM_INPUT_BASE) {
+                tap.node = (a - TZDM_INPUT_BASE) / 3;
+                tap.slot = (a - TZDM_INPUT_BASE) % 3;
+                if (tap.node >= plan.count) return TZDM_INVALID;
+                const auto& n = plan.nodes[tap.node];
+                if (!inputSlot(n.model, tap.slot)) return TZDM_INVALID;
+                if (n.input[tap.slot]) tap.flags |= TZDM_CONNECTED;
+                else if (n.model == TZDM_MULT && tap.slot == 1) tap.flags |= TZDM_NORMAL_A;
+                else tap.flags |= TZDM_NORMAL_ZERO;
+                if (n.model == TZDM_ASR) tap.flags |= TZDM_THRESHOLD;
+            } else {
+                if (!a || (a < TZDM_PITCH && !output(plan, a))) return TZDM_INVALID;
+                for (Index n = 0; n < plan.count; ++n)
+                    for (Index cable : plan.nodes[n].input)
+                        if (cable == a) tap.flags |= TZDM_CONNECTED;
+            }
+        }
+        for (Index i = 0; i < size; ++i) taps[i] = next[i];
+        count = size;
+        clear();
+        return TZDM_OK;
+    }
+
+    void clear() {
+        for (auto& reading : data) reading = {};
+    }
+
+    void sample(const Bank& bank, const Adapter& adapter, uint64_t first, Index offset) {
+        for (Index i = 0; i < count; ++i) {
+            const auto& t = taps[i];
+            auto& r = data[i];
+            r.flags = t.flags;
+            double v;
+            if (t.address < TZDM_PITCH) v = bank.read(t.address);
+            else if (t.address <= TZDM_CC1) v = adapter.previous[t.address - TZDM_PITCH];
+            else {
+                // IN is the delayed driver before receiver limiting. For an open
+                // B jack use the actual normal after the multiple's A limit.
+                v = t.flags & TZDM_NORMAL_A ? bank.state[t.node].previous[3]
+                                             : bank.in[t.node][t.slot].volts;
+#ifdef TZDM_VOICE
+                if ((t.flags & TZDM_THRESHOLD) && voice_high(bank.state[t.node].voice))
+                    r.flags |= TZDM_HIGH;
+#endif
+            }
+            if (!offset) {
+                r.frame = first;
+                r.minimum = r.maximum = v;
+            }
+            if (v < r.minimum) r.minimum = v;
+            if (v > r.maximum) r.maximum = v;
+            r.last = v;
+            r.frames = offset + 1;
+        }
+    }
+};

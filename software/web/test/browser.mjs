@@ -9,12 +9,16 @@ import { compareWindows } from './voice.mjs'
 import { voiceLesson } from '../../contracts/voice-lesson.mjs'
 import { lesson } from '../../contracts/lesson.mjs'
 import { migrateStudy } from '../../contracts/patch.mjs'
+import { compilePhysicalRack } from '../../engine/compile-v3.mjs'
+import { openPatch } from '../../contracts/rack-v3.mjs'
 import { compileRack } from '../../engine/compile.mjs'
 
 export async function testBrowser(directory, module) {
   // Only the two built assets and the host's reviewed imports are served.
   const files = new Map()
   for (const name of ['web/rack', 'contracts/models', 'contracts/variants', 'contracts/patch',
+    'contracts/rack-v3', 'contracts/v3/document', 'contracts/v3/layout', 'contracts/v3/wire',
+    'contracts/v3/commands', 'contracts/v3/legacy', 'engine/compile-v3',
     'contracts/rack-v2', 'contracts/registry-v2', 'engine/compile', 'engine/compile-v2'])
     files.set('/' + name + '.mjs', readFileSync(new URL('../../' + name + '.mjs', import.meta.url)))
   for (const asset of ['worklet.js', 'engine.wasm'])
@@ -134,6 +138,7 @@ export async function testBrowser(directory, module) {
     if (process.env.ZIG) {
       await testVoice(page, module, requests)
       await testBrowserPressure(page, module)
+      await testPhysicalBrowser(page, module)
     }
     assert.deepEqual(await page.evaluate(() => violations), [])
     assert.deepEqual(errors, [])
@@ -301,4 +306,96 @@ async function testVoice(page, module, requests) {
   }
   console.log('Chromium R02 AudioWorklet', rate, 'Hz,', packets.length, 'windows,', count,
     'raw/monitor pairs exact, edit at panic', race, 'raw peaks V', JSON.stringify(peaks))
+}
+
+// Explicit Start on the same local CSP page. Replay the actual receipts in
+// a separate, unprobed Wasm instance. No display, storage or pointer editor.
+async function testPhysicalBrowser(page, module) {
+  const rack = structuredClone(openPatch(JSON.stringify(voiceLesson.patch)).rack)
+  rack.sound.monitor = 'tone.out'
+  await page.evaluate(async rack => {
+    const { mountRack } = await import('/web/rack.mjs')
+    const { physicalRuntime } = await import('/engine/compile-v3.mjs')
+    window.audio = mountRack(rack, { physical: physicalRuntime, sampleRate: 48000 })
+    window.scopes = []
+    window.probes = []
+    audio.onScope(({ frame, raw, samples }) => scopes.push({ frame, raw: [...raw], samples: [...samples] }))
+    audio.onProbes(data => probes.push(data))
+    document.querySelector('button').onclick = () => audio.start()
+  }, rack)
+  await page.click('button')
+  await page.waitForFunction(() => audio.state.phase === 'running')
+  const { windows, probes, receipts, edit, rate } = await page.evaluate(async () => {
+    const { active, undo, sampleRate: rate } = audio.state
+    const receipts = []
+    const until = async frame => {
+      const end = performance.now() + 10000
+      while (!scopes.length || scopes.at(-1).frame < frame) {
+        if (performance.now() > end) throw new Error('Missing live scope')
+        await new Promise(resolve => setTimeout(resolve, 10))
+      }
+    }
+    await audio.selectProbes(['source.tri', 'tone.in', 'tone.out', 'split.b-in', 'motion.sig'])
+    for (const [instance, key, values] of [['source', 'hz', [110, 330]], ['tone', 'fold', [0.1, 0.8]]]) {
+      const gesture = audio.beginAudition(instance, key)
+      for (const value of values) {
+        const receipt = await gesture.preview(value)
+        receipts.push(receipt)
+        await until(receipt.frame + rate / 2)
+        if (audio.state.active !== active || audio.state.undo !== undo) throw new Error('Early adoption')
+      }
+      if (key === 'hz') receipts.push(await gesture.cancel())
+      else await gesture.commit(0.6)
+    }
+    if (audio.state.undo.length !== 1 || audio.state.active.sound.modules[3].params.fold !== 0.6)
+      throw new Error('Missing final edit')
+    const edit = audio.state.appliedFrame
+    await until(edit + 2048)
+    audio.dispose()
+    return { windows: scopes, probes, receipts, edit, rate }
+  })
+  assert.equal(rate, 48000)
+  assert(probes.length >= 4)
+  assert(probes.every(p => p.generation === 1 && p.frames === 2000 && p.frame + p.frames <= edit))
+  const api = new WebAssembly.Instance(module).exports, e = api.tzdm_create(rate)
+  const ptr = api.tzdm_plan_buffer(e)
+  function stage(generation) {
+    new Uint8Array(api.memory.buffer, ptr, 3088).set(compilePhysicalRack(rack, generation))
+    assert.equal(api.tzdm_stage_physical_remap(e, ptr, 3088), 0)
+  }
+  stage(1)
+  assert.equal(api.tzdm_render(e, 1), 0)
+  for (const [i, { frame, value }] of receipts.entries()) {
+    assert(frame > 0 && frame < edit)
+    assert.equal(api.tzdm_set(e, 1, frame - 1, i < 3 ? 0 : 3, 0, value ?? 220), 0)
+  }
+  const raw = new Float64Array(windows.at(-1).frame + 2000)
+  const monitor = new Float32Array(raw.length)
+  function copy(frame, n) {
+    raw.set(new Float64Array(api.memory.buffer, api.tzdm_volts(e), n), frame)
+    monitor.set(new Float32Array(api.memory.buffer, api.tzdm_monitor(e), n), frame)
+  }
+  copy(0, 1)
+  for (let frame = 1; frame < raw.length;) {
+    if (frame === edit) {
+      rack.sound.modules[3].params.fold = 0.6
+      stage(2)
+    }
+    const n = Math.min(2048, (frame < edit ? edit : raw.length) - frame)
+    assert.equal(api.tzdm_render(e, n), 0)
+    copy(frame, n)
+    frame += n
+  }
+  api.tzdm_destroy(e)
+  for (const w of windows) {
+    assert.deepEqual(w.raw, [...raw.subarray(w.frame, w.frame + 2000)])
+    assert.deepEqual(w.samples, [...monitor.subarray(w.frame, w.frame + 2000)])
+  }
+  for (const p of probes) {
+    const volts = raw.subarray(p.frame, p.frame + p.frames)
+    const tone = p.readings[2]
+    assert.deepEqual([tone.min, tone.max, tone.last], [Math.min(...volts), Math.max(...volts), volts.at(-1)])
+  }
+  console.log('PASS Chromium physical at', rate, 'Hz, TUNE/FOLD receipt frames', receipts.map(r => r.frame),
+    'commit', edit, 'exact raw/monitor pairs', windows.length * 2000, 'probe windows', probes.length)
 }
