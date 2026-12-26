@@ -6,6 +6,7 @@ node catalog/central-parts.mjs --self-test
 node catalog/where-used.mjs --check
 python3 panels/export.py --check
 node software/adapters/rack/art.mjs
+node software/adapters/metamodule/art.mjs
 pnpm test:contracts
 pnpm test:dsp
 pnpm test:engine
