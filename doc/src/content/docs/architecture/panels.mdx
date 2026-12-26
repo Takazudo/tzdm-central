@@ -24,6 +24,7 @@ The panels are drawn and checked, but **none has been seen yet**. The first two 
 | Larger jack holes, hidden by washers | [Jack holes](#jack-holes-and-washers) | Owner |
 | Thickness | 1.5 mm | Owner |
 | Bare metal between the lower screw hole and the module name | [Module name](#module-name) | Owner |
+| Every printed line at least 0.15 mm wide | [Thinnest printed line](#thinnest-printed-line) | JLCCNC |
 | Same rule for 1U, and the 4HP blank's distance from the side on wider panels | [Screw holes](#screw-holes) | Development |
 | Type sizes, distances, line widths | Below | Development |
 
@@ -87,6 +88,15 @@ The lines show what the panel does. They run round the parts and along the signa
 | Window for a screen | Lines run round it as round a part. At least 1.0 mm of metal to the next opening and to the edge |
 | Free edge | No print within 0.6 mm of the panel edge |
 | Black | **More black than white.** Lines stop before names, logo, screws and hardware |
+
+## Thinnest printed line
+
+**Print on a JLCCNC panel needs lines of at least 0.15 mm.** This holds for silkscreen and laser marking.
+
+- **Source:** JLCCNC's review of the first two test panels, tzdm-p-mult 1U, by mail on 26 December 2026. Lines below 0.1 mm were too thin for them, and they asked for 0.15 mm or more.
+- **For those two panels** the owner let the maker thicken the lines to more than 0.15 mm. No new file was sent, so the print will differ a little from the drawing.
+- **Gaps:** the maker named no smallest gap between two lines. Thicker lines can close a narrow one.
+- **Not followed yet:** the logo, at every size from 3.75 to 6.2 mm. The fish, the feather tips and the white bars between the letters are thinner. All other lines and names follow the rule. The owner looks at pictures before the logo changes.
 
 ## Names
 
@@ -158,7 +168,7 @@ The build stops when a name touches a nut, knob, screw or another name, or when 
 | --- | --- |
 | Panel maker | Decides the next three rows. Proposed: [JLCCNC sheet metal](https://jlccnc.com/capabilities/sheet-metal-fabrication), which offers 5052 aluminium of 1.5 mm, black anodising, and silkscreen or laser marking. The owner ordered the first two test panels on 25 December 2026 |
 | 0.7 to 0.9 mm of metal beside the screw holes, holes and outline with their tolerances | May need another place. JLCCNC gives ±0.1 mm for cut holes and ±0.2 mm in general, asks for 1 mm between two holes, and names no limit for hole to edge ([guidelines](https://jlccnc.com/help/article/sheet-metal-fabrication-guidelines), read on 24 December 2026) |
-| Print process and thinnest line | The thinnest line is 0.25 mm. **The logo is finer: at its 1U height of 5.3 mm the fish and the feather tips are thinner than 0.1 mm**, so a silkscreen will probably lose the fish and round off the bird. The letters `tzdm` stay. A laser is finer, but its mark is light grey rather than white. The owner ordered one test panel of each, tzdm-p-mult 1U (25 December 2026). **Silkscreen cost about twice as much as laser.** Laser is the likely choice for all modules if its test panel looks fine; this is not decided |
+| Print process and thinnest line | JLCCNC wants [0.15 mm or more](#thinnest-printed-line). The thinnest line of the generator is 0.25 mm, but **the logo is finer** and must change before the next order. Laser marks finer than silkscreen, but light grey rather than white. The owner ordered one test panel of each, tzdm-p-mult 1U (25 December 2026). **Silkscreen cost about twice as much as laser.** Laser is the likely choice for all modules if its test panel looks fine; this is not decided |
 | File format | JLCCNC needs a STEP file, and a DXF file for the print. [`order/make.py`](https://github.com/Takazudo/tzdm-central/tree/main/order) writes both. Two panels of one shape with different marking are two parts for the maker: one zip each, with the marking and the quantity in the file name and at the top of the PDF |
 | Black of the coating against the black nuts | Look at a sample |
 | Thickness of the dress nuts | Measure one. 2.0 mm at most |
