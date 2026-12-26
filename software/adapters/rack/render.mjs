@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
-import { artwork, model, panel, slots, source } from './art.mjs'
+import { artwork, bindings, margin, model, slots, source } from './art.mjs'
 
 const dir = process.argv[2]
 const read = file => readFileSync(join(dir, file), 'utf8')
@@ -41,15 +41,19 @@ for (const line of read('widgets.tsv').trim().split('\n')) {
   }
   const [x, y, w, h] = fields.splice(0, 4).map(Number)
   const id = kind === 'control' ? slots.params[i] : [...slots.inputs.slice(0, 3), slots.outputs[0]][i]
-  const binding = panel.bindings[id]
+  const binding = bindings[id]
   const cx = x + w / 2, cy = y + h / 2
-  near(cx / px, binding.x + 0.24)
+  near(cx / px, binding.x + margin)
   near(cy / px, binding.y)
   assert.equal(fields.shift(), binding.name)
   assert(x >= 0.24 * px && x + w <= 30.24 * px && y >= 0 && y + h <= 128.5 * px)
   for (const b of boxes) {
     assert(x + w <= b.x || y + h <= b.y || b.x + b.w <= x || b.y + b.h <= y, `${id} vs ${b.id}`)
   }
+  // Rack uses a larger track and depth dial than the generic hit area.
+  const [bw, bh] = binding.motion.hit
+  near(w / px, bw + (binding.kind === 'slider' ? 0.4 : id === 'depth' ? 1 : 0))
+  near(h / px, bh + (binding.kind === 'slider' ? 3.2 : id === 'depth' ? 1 : 0))
   const box = { id, x, y, w, h, cx, cy, poses: [] }
   boxes.push(box)
   if (kind === 'control') {
@@ -98,32 +102,36 @@ function svg(data, [x, y, w, h]) {
   return data.replace(/width="[^"]+" height="[^"]+"/,
     `x="${x}" y="${y}" width="${w}" height="${h}"`)
 }
+function anchor(id, markup) {
+  return `<g data-part="${id}">${markup}</g>`
+}
 function widget({ id, x, y, w, h, poses }, index) {
   const [value, ...motion] = poses[index]
   near(value, model.params[id][['default', 'min', 'max'][index]])
   const translate = `translate(${x} ${y})`
-  if (panel.bindings[id].kind === 'slider') {
+  if (bindings[id].kind === 'slider') {
     const [left, top, width, height] = motion
     near(w, 8 * px)
     near(h, 38 * px)
     near(left + width / 2, w / 2)
     near(top + height / 2, h / 2 + 15 * px * (1 - 2 * value))
     assert(left >= 0 && top >= 0 && left + width <= w && top + height <= h)
-    return `<g transform="${translate}">${svg(assets.track, [0, 0, w, h])}${svg(assets.cap, motion)}</g>`
+    return `<g transform="${translate}">${svg(assets.track, [0, 0, w, h])}${anchor(id, svg(assets.cap, motion))}</g>`
   }
   const [a, b, c, d, e, f] = motion
   near(w, (id === 'bias' ? 10 : 8) * px)
   near(h, w)
-  near(Math.atan2(b, a), value * 0.75 * Math.PI)
+  const [low, high] = bindings[id].motion.degrees
+  near(Math.atan2(b, a), value * (high - low - 10) * Math.PI / 360)
   near(a * d - b * c, 1)
   near((a * w + c * h) / 2 + e, w / 2)
   near((b * w + d * h) / 2 + f, h / 2)
-  return `<g transform="${translate} matrix(${motion.join(' ')})">${svg(assets[id], [0, 0, w, h])}</g>`
+  return `<g transform="${translate} matrix(${motion.join(' ')})">${anchor(id, svg(assets[id], [0, 0, w, h]))}</g>`
 }
 function port({ id, x, y, w, h }) {
   near(w, 9 * px)
   near(h, w)
-  return svg(assets[model.ports[id].direction], [x, y, w, h])
+  return anchor(id, svg(assets[model.ports[id].direction], [x, y, w, h]))
 }
 function cable({ id, cx, cy }, index) {
   const colour = ['#e6ae42', '#4cc6af', '#7aabff', '#f07372'][index]
@@ -131,7 +139,7 @@ function cable({ id, cx, cy }, index) {
   return `<g transform="translate(0 ${cy})">
     <path d="M${cx} 0 Q${end} 0 ${end} 22" fill="none" stroke="${colour}" stroke-width="6"/>
     <circle cx="${cx}" r="10" fill="${colour}" stroke="#0c0d12" stroke-width="1"/>
-    <circle cx="${cx}" r="5" fill="#15171b"/></g>`
+    <circle data-plug="${id}" cx="${cx}" r="5" fill="#15171b"/></g>`
 }
 const original = svg(source, [0.24 * px, 0, 30 * px, face[3]])
 const candidate = svg(assets.fold, face)
@@ -142,11 +150,44 @@ for (const patched of [false, true]) {
       + (patched ? jacks.map(cable).join('') : ''))
   }
 }
+// Measure painted controls and plug tips relative to each projected grid.
+async function checkAnchors(main, zoom) {
+  const centres = await main.evaluate(node => [...node.children].slice(2).map(column => {
+    const grid = column.querySelector('svg > rect').getBoundingClientRect()
+    return [...column.querySelectorAll('[data-part], [data-plug]')].map(item => {
+      const b = item.getBoundingClientRect()
+      return [item.dataset.part ?? item.dataset.plug,
+        b.left + b.width / 2 - grid.left, b.top + b.height / 2 - grid.top]
+    })
+  }))
+  let error = 0
+  for (const [i, pose] of centres.entries()) {
+    assert.equal(pose.length, i < 3 ? 8 : 12)
+    for (const [id, x, y] of pose) {
+      const part = bindings[id]
+      let expectedY = part.y
+      if (part.motion.axis === 'y') {
+        const { min, max } = part.motion
+        const value = model.params[id][['default', 'min', 'max'][i % 3]]
+        expectedY = min[1] + value * (max[1] - min[1])
+      }
+      error = Math.max(error, Math.abs(x - (part.x + margin) * px * zoom),
+        Math.abs(y - expectedY * px * zoom))
+      assert(error <= 1, id + ' error in CSS px: ' + error)
+    }
+  }
+  return error
+}
+
 const browser = await chromium.launch()
 try {
   const page = await browser.newPage({ viewport: { width: 4096, height: 2000 } })
   const labels = ['Export', 'Rack face', 'Default', 'Min', 'Max', 'Patched', 'Min', 'Max']
-  for (const zoom of [0.75, 1, 2, 4]) {
+  let worst = 0
+  const fitHeight = 626
+  const fit = (fitHeight - 56) / 380 // reserve label and sheet padding
+  for (const zoom of [0.75, 1, fit, 2, 4]) {
+    await page.setViewportSize({ width: 4096, height: zoom === fit ? fitHeight : 2000 })
     const html = pictures.map((body, i) => `<div>${labels[i]}
       <svg width="${118 * zoom}" height="${380 * zoom}" viewBox="-14 0 118 380">
         <rect width="90" height="380" fill="#090a0d"/>${body}
@@ -176,9 +217,20 @@ try {
       const expected = [left, top, right, bottom]
       edges.forEach((v, i) => assert(Math.abs(v / zoom - expected[i]) < 0.001, name))
     }
+    worst = Math.max(worst, await checkAnchors(main, zoom))
     await main.screenshot({ path: join(dir, `panel-${zoom}x.png`) })
+    await page.setViewportSize({ width: 360, height: 260 })
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await main.evaluate(node => {
+      node.style.transform = 'translate(27.25px, 14.5px)'
+      window.scrollTo(document.body.scrollWidth, document.body.scrollHeight)
+    })
+    assert(await page.evaluate(() => scrollX > 0 && scrollY > 0))
+    worst = Math.max(worst, await checkAnchors(main, zoom))
+    await page.emulateMedia({ colorScheme: 'light' })
   }
-  console.log('Verified 8 SDK hit boxes, labels, control transforms, layer and scale at 75%, 100%, 200%, 400%')
+  console.log('Maximum projected anchor error (CSS px)', worst)
+  console.log('Verified 8 SDK hit boxes, labels, control transforms, layer and scale at 75%, 100%, fit (150%), 200%, 400%')
 } finally {
   await browser.close()
 }
