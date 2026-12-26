@@ -30,7 +30,7 @@ struct Trace {
         assert(module->params.size() == 4 && module->inputs.size() == 3 && module->outputs.size() == 1);
     }
 
-    void block(float hz, int scenario) {
+    void block(float hz, int scenario, bool testZero = false) {
         if (rate != hz) {
             rate = hz;
             module->onSampleRateChange({rate, 1 / rate});
@@ -57,9 +57,10 @@ struct Trace {
                 const bool connected = ((scenario + n / 128) & (1 << i)) != 0;
                 // Emulate Rack's cable state. Leave a stale voltage when unplugged.
                 module->inputs[i].channels = connected ? 2 : 0;
-                module->inputs[i].setVoltage(volts[i]);
+                const float voltage = testZero && n % 127 == 0 ? 0.f : volts[i];
+                module->inputs[i].setVoltage(voltage);
                 module->inputs[i].setVoltage(-8.f, 1);
-                inputs[i] = {connected, volts[i]};
+                inputs[i] = {connected, voltage};
             }
             auto& out = module->outputs[0];
             out.channels = 2;
@@ -88,6 +89,40 @@ void trace(plugin::Model* model) {
     }
     a.block(44100, 35);
     std::cout << frames + a.frame << " frames exactly equal at float output precision\n";
+}
+
+// Exercise the SDK's parameter codec separately from a full patch load.
+void stateAndBypass(plugin::Model* model) {
+    Trace a(model);
+    a.block(48000, 7, true);
+    const float values[] = {0.125f, -0.25f, 0.375f, 0.875f};
+    for (int i = 0; i < 4; ++i) a.module->params[i].setValue(values[i]);
+    auto* params = a.module->paramsToJson();
+    assert(json_array_size(params) == 4 && !a.module->dataToJson());
+    std::unique_ptr<Module> restored(model->createModule());
+    restored->paramsFromJson(params);
+    json_decref(params);
+    for (int i = 0; i < 4; ++i) assert(restored->params[i].getValue() == values[i]);
+    for (auto& input : restored->inputs) assert(!input.isConnected());
+
+    auto* m = a.module.get();
+    auto& out = m->outputs[0];
+    assert(m->bypassRoutes.empty());
+    APP->engine->addModule(m);
+    m->inputs[0].channels = 1;
+    m->inputs[0].setVoltage(4.f);
+    out.channels = 1;
+    out.setVoltage(3.f);
+    APP->engine->bypassModule(m, true);
+    assert(m->isBypassed());
+    m->processBypass({48000, 1.f / 48000, a.frame});
+    assert(out.getVoltage() == 0.f);
+    APP->engine->bypassModule(m, false);
+    assert(!m->isBypassed());
+    APP->engine->removeModule(m);
+    a.rate = 0; // Reissue rate after SDK insertion. Reference history stayed frozen.
+    a.block(48000, 3, true);
+    std::cout << "Parameter restore and silent bypass with exact resume verified\n";
 }
 
 // Record the real widget tree after Rack applies each control change. Confirm
@@ -176,6 +211,7 @@ int main(int argc, char** argv) {
     assert(p.models.size() == 1 && model && model->getFullName() == "tzdm FOLD" && p.slug == "tzdm");
     std::cout << "SDK libRack " << APP_VERSION << " registered " << model->getFullName() << '\n';
     trace(model);
+    stateAndBypass(model);
     std::ofstream log(argv[2]);
     inspect(model, log);
     log.close();
