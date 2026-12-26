@@ -5,6 +5,7 @@ node catalog/test.mjs
 node catalog/central-parts.mjs --self-test
 node catalog/where-used.mjs --check
 python3 panels/export.py --check
+pnpm test:contracts
 python3 prints/rings.py --check
 python3 prints/lamp_rod.py --check
 python3 signals/test.py

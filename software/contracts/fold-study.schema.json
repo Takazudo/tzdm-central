@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tzdm.patch — fold-study.1 (experimental)",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "tzdm.patch"
+    },
+    "version": {
+      "const": 1
+    },
+    "profile": {
+      "const": "fold-study.1"
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "source"
+              },
+              "model": {
+                "const": "tzdm-osc"
+              },
+              "revision": {
+                "const": 1
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "hz": {
+                    "type": "number",
+                    "minimum": 55,
+                    "maximum": 440,
+                    "default": 110,
+                    "description": "TUNE / Hz"
+                  }
+                },
+                "required": [
+                  "hz"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "model",
+              "revision",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "motion"
+              },
+              "model": {
+                "const": "tzdm-ar"
+              },
+              "revision": {
+                "const": 1
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "rise": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 3,
+                    "default": 0.18,
+                    "description": "RISE / s"
+                  },
+                  "fall": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 3,
+                    "default": 0.76,
+                    "description": "FALL / s"
+                  }
+                },
+                "required": [
+                  "rise",
+                  "fall"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "model",
+              "revision",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tone"
+              },
+              "model": {
+                "const": "tzdm-fold"
+              },
+              "revision": {
+                "const": 1
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "fold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "default": 0.28,
+                    "description": "FOLD / travel"
+                  },
+                  "depth": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1,
+                    "default": 0.38,
+                    "description": "CV DEPTH / bipolar"
+                  },
+                  "bias": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1,
+                    "default": 0,
+                    "description": "BIAS / bipolar"
+                  },
+                  "level": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "default": 0.68,
+                    "description": "LEVEL / travel"
+                  }
+                },
+                "required": [
+                  "fold",
+                  "depth",
+                  "bias",
+                  "level"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "model",
+              "revision",
+              "params"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "source"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "motion"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tone"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        }
+      ]
+    },
+    "cables": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "from": {
+                "enum": [
+                  "source.tri",
+                  "source.sin",
+                  "source.saw",
+                  "source.pul"
+                ]
+              },
+              "to": {
+                "const": "tone.in"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "from": {
+                "const": "motion.env"
+              },
+              "to": {
+                "enum": [
+                  "tone.fold-cv",
+                  "tone.bias-cv"
+                ]
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "contains": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "enum": [
+              "source.tri",
+              "source.sin",
+              "source.saw",
+              "source.pul"
+            ]
+          },
+          "to": {
+            "const": "tone.in"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "monitor": {
+      "const": "tone.out"
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "profile",
+    "modules",
+    "cables",
+    "monitor"
+  ],
+  "additionalProperties": false
+}
