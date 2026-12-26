@@ -86,3 +86,7 @@ try {
 } finally {
   rmSync(scratch, { recursive: true, force: true })
 }
+
+// Keep the existing Clang-only R01 gate usable on runners without Zig.
+if (process.env.ZIG) await import('./voice-test.mjs')
+else console.log('SKIP R02 Zig kernels: set ZIG to Zig 0.14.1 or run node software/dsp/voice-test.mjs')
