@@ -11,7 +11,11 @@ import {project} from '../catalog/project.mjs'
 const scratch=mkdtempSync(tmpdir()+'/tzdm-catalog-')
 const docs=scratch+'/doc'
 cpSync('doc',docs,{recursive:true,filter:path=>!['doc/node_modules','doc/dist','doc/.zfb','doc/.zfb-build'].includes(path)})
-for(const path of ['node_modules','doc/node_modules','software'])symlinkSync(resolve(path),scratch+'/'+path,'dir')
+for(const path of ['node_modules','doc/node_modules'])symlinkSync(resolve(path),scratch+'/'+path,'dir')
+// Retain the same first-party workspace boundary for the Playground island.
+cpSync('pnpm-workspace.yaml',scratch+'/pnpm-workspace.yaml')
+for(const dir of ['software/contracts','software/engine','software/web'])
+  cpSync(dir,scratch+'/'+dir,{recursive:true,filter:path=>path===dir||path.endsWith('.mjs')})
 const source=docs+'/src/content/docs/project/catalog.mdx'
 const intro=readFileSync(source,'utf8').split('**No reviewed')[0]
 const snapshots=[{data:demo,bom},{data:{...demo,board:'panel'},bom}]
