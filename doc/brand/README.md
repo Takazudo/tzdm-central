@@ -10,6 +10,7 @@ tzdm mark. Source files live here; published files live under `doc/public/`.
 | `source/social-card.svg` | Approved 1200 × 630 path-only OGP source (`01-hub-constellation`) |
 | `source/render-social-card.cjs` | Rasterizes the SVG to the committed opaque PNG |
 | `../public/img/social-card.png` | 1200 × 630 opaque PNG for `og:image` and `twitter:image` |
+| `../public/tzdm-logo.svg` | Home page logo: the Takazudo Modular bird and fish with the tzdm letter panel, white on black, path-only |
 | `../public/favicon.svg` | `#111111`, or `#ffffff` under `prefers-color-scheme: dark` |
 | `../public/favicon.ico` | Black mark on white backing, frames 16/32/48 |
 | `../public/favicon-16x16.png`, `favicon-32x32.png` | Black mark on white backing, exact sizes |
