@@ -1,0 +1,987 @@
+{
+  "format": "tzdm.rack",
+  "version": 3,
+  "limits": {
+    "bytes": 131072,
+    "jsonDepth": 32,
+    "modules": 32,
+    "cables": 64,
+    "bindings": 32,
+    "undo": 32,
+    "idLength": 48,
+    "coordinate": 16384,
+    "minZoom": 0.125,
+    "maxZoom": 8,
+    "legacyBytes": 32768,
+    "rows": 32,
+    "hp": 512,
+    "macros": 8
+  },
+  "outputStride": 8,
+  "sources": {
+    "@test.pitch": {
+      "address": 257,
+      "kinds": [
+        "pitch",
+        "cv"
+      ],
+      "nominalV": [
+        -5,
+        5.583333333333333
+      ],
+      "direction": "out",
+      "fanOut": false
+    },
+    "@test.gate": {
+      "address": 258,
+      "kinds": [
+        "gate"
+      ],
+      "nominalV": [
+        0,
+        5
+      ],
+      "direction": "out",
+      "fanOut": false
+    },
+    "@test.velocity": {
+      "address": 259,
+      "kinds": [
+        "cv"
+      ],
+      "nominalV": [
+        0,
+        5
+      ],
+      "direction": "out",
+      "fanOut": false
+    },
+    "@test.cc1": {
+      "address": 260,
+      "kinds": [
+        "cv"
+      ],
+      "nominalV": [
+        0,
+        5
+      ],
+      "direction": "out",
+      "fanOut": false
+    }
+  },
+  "testId": "@test",
+  "monitorId": "@monitor",
+  "registry": [
+    {
+      "code": 1,
+      "slots": {
+        "params": [
+          "hz",
+          null
+        ],
+        "inputs": [
+          null
+        ],
+        "outputs": [
+          "sin",
+          "tri",
+          "saw",
+          "pul",
+          null
+        ]
+      },
+      "variant": {
+        "id": "tzdm-osc-3u",
+        "revision": 1,
+        "model": "tzdm-osc",
+        "modelRevision": 1,
+        "units": 3,
+        "hp": 8
+      },
+      "model": {
+        "revision": 1,
+        "dspRevision": 1,
+        "params": {
+          "hz": {
+            "label": "TUNE",
+            "unit": "Hz",
+            "min": 55,
+            "max": 440,
+            "default": 110,
+            "taper": "log",
+            "centreClick": true,
+            "type": "continuous"
+          }
+        },
+        "fixed": {
+          "pulseDuty": 0.5
+        },
+        "ports": {
+          "sin": {
+            "label": "SIN",
+            "direction": "out",
+            "kinds": [
+              "audio"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -5,
+              5
+            ],
+            "fanOut": false
+          },
+          "tri": {
+            "label": "TRI",
+            "direction": "out",
+            "kinds": [
+              "audio"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -5,
+              5
+            ],
+            "fanOut": false
+          },
+          "saw": {
+            "label": "SAW",
+            "direction": "out",
+            "kinds": [
+              "audio"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -5,
+              5
+            ],
+            "fanOut": false
+          },
+          "pul": {
+            "label": "PUL",
+            "direction": "out",
+            "kinds": [
+              "audio",
+              "gate"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -5,
+              5
+            ],
+            "fanOut": false
+          }
+        },
+        "aliases": {
+          "sine": "sin",
+          "triangle": "tri",
+          "pulse": "pul"
+        }
+      }
+    },
+    {
+      "code": 2,
+      "slots": {
+        "params": [
+          "rise",
+          "fall",
+          null
+        ],
+        "inputs": [
+          null
+        ],
+        "outputs": [
+          "env",
+          null
+        ]
+      },
+      "variant": {
+        "id": "tzdm-ar-3u",
+        "revision": 1,
+        "model": "tzdm-ar",
+        "modelRevision": 1,
+        "units": 3,
+        "hp": 6
+      },
+      "model": {
+        "revision": 1,
+        "dspRevision": 1,
+        "params": {
+          "rise": {
+            "label": "RISE",
+            "unit": "s",
+            "min": 0.01,
+            "max": 3,
+            "default": 0.18,
+            "taper": "log",
+            "centreClick": false,
+            "type": "continuous"
+          },
+          "fall": {
+            "label": "FALL",
+            "unit": "s",
+            "min": 0.01,
+            "max": 3,
+            "default": 0.76,
+            "taper": "log",
+            "centreClick": false,
+            "type": "continuous"
+          }
+        },
+        "fixed": {
+          "mode": "loop",
+          "shape": "linear"
+        },
+        "ports": {
+          "env": {
+            "label": "ENV",
+            "direction": "out",
+            "kinds": [
+              "cv"
+            ],
+            "unit": "V",
+            "nominalV": [
+              0,
+              8
+            ],
+            "fanOut": false
+          }
+        },
+        "aliases": {
+          "envelope": "env"
+        }
+      }
+    },
+    {
+      "code": 3,
+      "slots": {
+        "params": [
+          "fold",
+          "depth",
+          "bias",
+          "level",
+          null
+        ],
+        "inputs": [
+          "in",
+          "fold-cv",
+          "bias-cv",
+          null
+        ],
+        "outputs": [
+          "out",
+          null
+        ]
+      },
+      "variant": {
+        "id": "tzdm-fold-3u",
+        "revision": 1,
+        "model": "tzdm-fold",
+        "modelRevision": 1,
+        "units": 3,
+        "hp": 6
+      },
+      "model": {
+        "revision": 1,
+        "dspRevision": 1,
+        "params": {
+          "fold": {
+            "label": "FOLD",
+            "unit": "travel",
+            "min": 0,
+            "max": 1,
+            "default": 0.28,
+            "taper": "linear",
+            "centreClick": false,
+            "type": "continuous"
+          },
+          "depth": {
+            "label": "CV DEPTH",
+            "unit": "bipolar",
+            "min": -1,
+            "max": 1,
+            "default": 0.38,
+            "taper": "linear",
+            "centreClick": true,
+            "type": "continuous"
+          },
+          "bias": {
+            "label": "BIAS",
+            "unit": "bipolar",
+            "min": -1,
+            "max": 1,
+            "default": 0,
+            "taper": "linear",
+            "centreClick": true,
+            "type": "continuous"
+          },
+          "level": {
+            "label": "LEVEL",
+            "unit": "travel",
+            "min": 0,
+            "max": 1,
+            "default": 0.68,
+            "taper": "linear",
+            "centreClick": false,
+            "type": "continuous"
+          }
+        },
+        "fixed": {},
+        "ports": {
+          "in": {
+            "label": "IN",
+            "direction": "in",
+            "kinds": [
+              "audio"
+            ],
+            "unit": "V",
+            "normalV": 0,
+            "writers": 1,
+            "response": {
+              "signal": "bipolar"
+            }
+          },
+          "fold-cv": {
+            "label": "FOLD CV",
+            "direction": "in",
+            "kinds": [
+              "cv"
+            ],
+            "unit": "V",
+            "normalV": 0,
+            "writers": 1,
+            "response": {
+              "addTo": "fold",
+              "voltsPerUnit": 5,
+              "scaleBy": "depth"
+            }
+          },
+          "bias-cv": {
+            "label": "BIAS CV",
+            "direction": "in",
+            "kinds": [
+              "cv"
+            ],
+            "unit": "V",
+            "normalV": 0,
+            "writers": 1,
+            "response": {
+              "addTo": "bias",
+              "voltsPerUnit": 5,
+              "provisional": true
+            }
+          },
+          "out": {
+            "label": "OUT",
+            "direction": "out",
+            "kinds": [
+              "audio"
+            ],
+            "unit": "V",
+            "nominalV": null,
+            "fanOut": false
+          }
+        },
+        "aliases": {
+          "cv-depth": "depth"
+        }
+      }
+    },
+    {
+      "code": 4,
+      "slots": {
+        "params": [
+          "hz",
+          null
+        ],
+        "inputs": [
+          null,
+          "pitch"
+        ],
+        "outputs": [
+          "sin",
+          "tri",
+          "saw",
+          "pul",
+          null
+        ]
+      },
+      "variant": {
+        "id": "tzdm-osc-3u",
+        "revision": 2,
+        "model": "tzdm-osc",
+        "modelRevision": 2,
+        "units": 3,
+        "hp": 8
+      },
+      "model": {
+        "revision": 2,
+        "dspRevision": 2,
+        "params": {
+          "hz": {
+            "label": "TUNE",
+            "unit": "Hz",
+            "min": 55,
+            "max": 440,
+            "default": 110,
+            "taper": "log",
+            "centreClick": true,
+            "type": "continuous"
+          }
+        },
+        "fixed": {
+          "pulseDuty": 0.5
+        },
+        "ports": {
+          "sin": {
+            "label": "SIN",
+            "direction": "out",
+            "kinds": [
+              "audio"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -5,
+              5
+            ],
+            "fanOut": false
+          },
+          "tri": {
+            "label": "TRI",
+            "direction": "out",
+            "kinds": [
+              "audio"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -5,
+              5
+            ],
+            "fanOut": false
+          },
+          "saw": {
+            "label": "SAW",
+            "direction": "out",
+            "kinds": [
+              "audio"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -5,
+              5
+            ],
+            "fanOut": false
+          },
+          "pul": {
+            "label": "PUL",
+            "direction": "out",
+            "kinds": [
+              "audio",
+              "gate"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -5,
+              5
+            ],
+            "fanOut": false
+          },
+          "pitch": {
+            "label": "1V/OCT",
+            "direction": "in",
+            "kinds": [
+              "pitch",
+              "cv"
+            ],
+            "unit": "V",
+            "normalV": 0,
+            "writers": 1,
+            "response": {
+              "voltsPerOctave": 1
+            }
+          }
+        },
+        "aliases": {
+          "sine": "sin",
+          "triangle": "tri",
+          "pulse": "pul"
+        }
+      }
+    },
+    {
+      "code": 5,
+      "slots": {
+        "params": [
+          "rise",
+          "fall",
+          null
+        ],
+        "inputs": [
+          null,
+          "sig"
+        ],
+        "outputs": [
+          "env",
+          null
+        ]
+      },
+      "variant": {
+        "id": "tzdm-ar-3u",
+        "revision": 2,
+        "model": "tzdm-ar",
+        "modelRevision": 2,
+        "units": 3,
+        "hp": 6
+      },
+      "model": {
+        "revision": 2,
+        "dspRevision": 2,
+        "params": {
+          "rise": {
+            "label": "RISE",
+            "unit": "s",
+            "min": 0.01,
+            "max": 3,
+            "default": 0.18,
+            "taper": "log",
+            "centreClick": false,
+            "type": "continuous"
+          },
+          "fall": {
+            "label": "FALL",
+            "unit": "s",
+            "min": 0.01,
+            "max": 3,
+            "default": 0.76,
+            "taper": "log",
+            "centreClick": false,
+            "type": "continuous"
+          }
+        },
+        "fixed": {
+          "mode": "asr",
+          "shape": "linear"
+        },
+        "ports": {
+          "env": {
+            "label": "ENV",
+            "direction": "out",
+            "kinds": [
+              "cv"
+            ],
+            "unit": "V",
+            "nominalV": [
+              0,
+              8
+            ],
+            "fanOut": false
+          },
+          "sig": {
+            "label": "SIG",
+            "direction": "in",
+            "kinds": [
+              "gate"
+            ],
+            "unit": "V",
+            "normalV": 0,
+            "writers": 1,
+            "response": {
+              "highV": 2,
+              "lowV": 1.2
+            }
+          }
+        },
+        "aliases": {
+          "envelope": "env"
+        }
+      }
+    },
+    {
+      "code": 6,
+      "slots": {
+        "params": [],
+        "inputs": [
+          "a-in",
+          "b-in"
+        ],
+        "outputs": [
+          "a-out-1",
+          "a-out-2",
+          "a-out-3",
+          "b-out-1",
+          "b-out-2",
+          "b-out-3"
+        ]
+      },
+      "variant": {
+        "id": "tzdm-b-mult-3u",
+        "revision": 2,
+        "model": "tzdm-b-mult",
+        "modelRevision": 1,
+        "units": 3,
+        "hp": 2
+      },
+      "model": {
+        "revision": 1,
+        "dspRevision": 1,
+        "params": {},
+        "fixed": {},
+        "ports": {
+          "a-in": {
+            "label": "IN A",
+            "direction": "in",
+            "signal": "IN",
+            "kinds": [
+              "audio",
+              "cv",
+              "pitch",
+              "gate"
+            ],
+            "unit": "V",
+            "writers": 1,
+            "response": {
+              "limitV": 10
+            },
+            "normalV": 0
+          },
+          "a-out-1": {
+            "label": "OUT",
+            "direction": "out",
+            "kinds": [
+              "audio",
+              "cv",
+              "pitch",
+              "gate"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -10,
+              10
+            ],
+            "fanOut": false,
+            "signal": "OUT 1",
+            "follows": "a-in"
+          },
+          "a-out-2": {
+            "label": "OUT",
+            "direction": "out",
+            "kinds": [
+              "audio",
+              "cv",
+              "pitch",
+              "gate"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -10,
+              10
+            ],
+            "fanOut": false,
+            "signal": "OUT 2",
+            "follows": "a-in"
+          },
+          "a-out-3": {
+            "label": "OUT",
+            "direction": "out",
+            "kinds": [
+              "audio",
+              "cv",
+              "pitch",
+              "gate"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -10,
+              10
+            ],
+            "fanOut": false,
+            "signal": "OUT 3",
+            "follows": "a-in"
+          },
+          "b-in": {
+            "label": "IN B",
+            "direction": "in",
+            "signal": "IN",
+            "kinds": [
+              "audio",
+              "cv",
+              "pitch",
+              "gate"
+            ],
+            "unit": "V",
+            "writers": 1,
+            "response": {
+              "limitV": 10
+            },
+            "normalFrom": "a-in"
+          },
+          "b-out-1": {
+            "label": "OUT",
+            "direction": "out",
+            "kinds": [
+              "audio",
+              "cv",
+              "pitch",
+              "gate"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -10,
+              10
+            ],
+            "fanOut": false,
+            "signal": "OUT 1",
+            "follows": "b-in"
+          },
+          "b-out-2": {
+            "label": "OUT",
+            "direction": "out",
+            "kinds": [
+              "audio",
+              "cv",
+              "pitch",
+              "gate"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -10,
+              10
+            ],
+            "fanOut": false,
+            "signal": "OUT 2",
+            "follows": "b-in"
+          },
+          "b-out-3": {
+            "label": "OUT",
+            "direction": "out",
+            "kinds": [
+              "audio",
+              "cv",
+              "pitch",
+              "gate"
+            ],
+            "unit": "V",
+            "nominalV": [
+              -10,
+              10
+            ],
+            "fanOut": false,
+            "signal": "OUT 3",
+            "follows": "b-in"
+          }
+        },
+        "aliases": {}
+      }
+    },
+    {
+      "code": 7,
+      "slots": {
+        "params": [
+          "freq",
+          "res",
+          "depth"
+        ],
+        "inputs": [
+          "in",
+          "freq-cv"
+        ],
+        "outputs": [
+          "lp"
+        ]
+      },
+      "variant": {
+        "id": "tzdm-vcf-3u",
+        "revision": 1,
+        "model": "tzdm-vcf",
+        "modelRevision": 1,
+        "units": 3,
+        "hp": 8
+      },
+      "model": {
+        "revision": 1,
+        "dspRevision": 1,
+        "fixed": {},
+        "aliases": {},
+        "params": {
+          "freq": {
+            "label": "FREQ",
+            "unit": "travel",
+            "min": 0,
+            "max": 1,
+            "default": 0.35,
+            "taper": "linear",
+            "centreClick": false,
+            "type": "continuous"
+          },
+          "res": {
+            "label": "RES",
+            "unit": "travel",
+            "min": 0,
+            "max": 1,
+            "default": 0.3,
+            "taper": "linear",
+            "centreClick": false,
+            "type": "continuous"
+          },
+          "depth": {
+            "label": "CV DEPTH",
+            "unit": "bipolar",
+            "min": -1,
+            "max": 1,
+            "default": 0.3,
+            "taper": "linear",
+            "centreClick": true,
+            "type": "continuous"
+          }
+        },
+        "ports": {
+          "in": {
+            "label": "IN",
+            "direction": "in",
+            "kinds": [
+              "audio"
+            ],
+            "unit": "V",
+            "normalV": 0,
+            "writers": 1,
+            "response": {
+              "signal": "bipolar"
+            }
+          },
+          "freq-cv": {
+            "label": "FREQ CV",
+            "direction": "in",
+            "kinds": [
+              "cv",
+              "audio"
+            ],
+            "unit": "V",
+            "normalV": 0,
+            "writers": 1,
+            "response": {
+              "addTo": "freq",
+              "scaleBy": "depth",
+              "provisional": true
+            }
+          },
+          "lp": {
+            "label": "LP",
+            "direction": "out",
+            "kinds": [
+              "audio"
+            ],
+            "unit": "V",
+            "nominalV": null,
+            "fanOut": false
+          }
+        }
+      }
+    },
+    {
+      "code": 8,
+      "slots": {
+        "params": [
+          "level1",
+          "depth",
+          "master"
+        ],
+        "inputs": [
+          "in1",
+          "cv1"
+        ],
+        "outputs": [
+          "out"
+        ]
+      },
+      "variant": {
+        "id": "tzdm-mix4-3u",
+        "revision": 1,
+        "model": "tzdm-mix4",
+        "modelRevision": 1,
+        "units": 3,
+        "hp": 10
+      },
+      "model": {
+        "revision": 1,
+        "dspRevision": 1,
+        "fixed": {},
+        "aliases": {},
+        "params": {
+          "level1": {
+            "label": "LEVEL 1",
+            "unit": "travel",
+            "min": 0,
+            "max": 1,
+            "default": 0,
+            "taper": "linear",
+            "centreClick": false,
+            "type": "continuous"
+          },
+          "depth": {
+            "label": "DEPTH",
+            "unit": "bipolar",
+            "min": -1,
+            "max": 1,
+            "default": 0.625,
+            "taper": "linear",
+            "centreClick": true,
+            "type": "continuous"
+          },
+          "master": {
+            "label": "MASTER",
+            "unit": "travel",
+            "min": 0,
+            "max": 1,
+            "default": 1,
+            "taper": "linear",
+            "centreClick": false,
+            "type": "continuous"
+          }
+        },
+        "ports": {
+          "in1": {
+            "label": "IN 1",
+            "direction": "in",
+            "kinds": [
+              "audio",
+              "cv"
+            ],
+            "unit": "V",
+            "normalV": 0,
+            "writers": 1,
+            "response": {
+              "signal": "bipolar"
+            }
+          },
+          "cv1": {
+            "label": "CV 1",
+            "direction": "in",
+            "kinds": [
+              "audio",
+              "cv"
+            ],
+            "unit": "V",
+            "normalV": 0,
+            "writers": 1,
+            "response": {
+              "addTo": "level1",
+              "scaleBy": "depth",
+              "voltsPerUnit": 5,
+              "provisional": true
+            }
+          },
+          "out": {
+            "label": "OUT",
+            "direction": "out",
+            "kinds": [
+              "audio",
+              "cv"
+            ],
+            "unit": "V",
+            "nominalV": null,
+            "fanOut": false
+          }
+        }
+      }
+    }
+  ]
+}

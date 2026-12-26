@@ -1,0 +1,125 @@
+[
+  {
+    "id": "study",
+    "text": "{\"format\":\"tzdm.patch\",\"version\":1,\"profile\":\"fold-study.1\",\"modules\":[{\"id\":\"source\",\"model\":\"tzdm-osc\",\"revision\":1,\"params\":{\"hz\":110}},{\"id\":\"motion\",\"model\":\"tzdm-ar\",\"revision\":1,\"params\":{\"rise\":0.18,\"fall\":0.76}},{\"id\":\"tone\",\"model\":\"tzdm-fold\",\"revision\":1,\"params\":{\"fold\":0.28,\"level\":0.68,\"depth\":0.38,\"bias\":0}}],\"cables\":[{\"from\":\"source.tri\",\"to\":\"tone.in\"},{\"from\":\"motion.env\",\"to\":\"tone.fold-cv\"}],\"monitor\":\"tone.out\"}",
+    "file": "r01.json"
+  },
+  {
+    "id": "rack-v1",
+    "text": "{\"format\":\"tzdm.rack\",\"version\":1,\"sound\":{\"modules\":[{\"id\":\"source\",\"model\":\"tzdm-osc\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-osc-3u\",\"variantRevision\":1,\"fixed\":{\"pulseDuty\":0.5},\"params\":{\"hz\":110}},{\"id\":\"motion\",\"model\":\"tzdm-ar\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-ar-3u\",\"variantRevision\":1,\"fixed\":{\"mode\":\"loop\",\"shape\":\"linear\"},\"params\":{\"rise\":0.18,\"fall\":0.76}},{\"id\":\"tone\",\"model\":\"tzdm-fold\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1,\"fixed\":{},\"params\":{\"fold\":0.28,\"depth\":0.38,\"bias\":0,\"level\":0.68}}],\"cables\":[{\"from\":\"source.tri\",\"to\":\"tone.in\"},{\"from\":\"motion.env\",\"to\":\"tone.fold-cv\"}],\"monitor\":\"tone.out\"}}",
+    "file": "r01.json"
+  },
+  {
+    "id": "rack-v2",
+    "text": "{\"format\":\"tzdm.rack\",\"version\":2,\"sound\":{\"modules\":[{\"id\":\"source\",\"model\":\"tzdm-osc\",\"revision\":2,\"dspRevision\":2,\"variant\":\"tzdm-osc-3u\",\"variantRevision\":2,\"fixed\":{\"pulseDuty\":0.5},\"params\":{\"hz\":220}},{\"id\":\"motion\",\"model\":\"tzdm-ar\",\"revision\":2,\"dspRevision\":2,\"variant\":\"tzdm-ar-3u\",\"variantRevision\":2,\"fixed\":{\"mode\":\"asr\",\"shape\":\"linear\"},\"params\":{\"rise\":0.04,\"fall\":0.1}},{\"id\":\"split\",\"model\":\"tzdm-b-mult\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-b-mult-3u\",\"variantRevision\":2,\"fixed\":{},\"params\":{}},{\"id\":\"tone\",\"model\":\"tzdm-fold\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1,\"fixed\":{},\"params\":{\"fold\":0.45,\"depth\":0.38,\"bias\":0,\"level\":0.68}},{\"id\":\"filter\",\"model\":\"tzdm-vcf\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-vcf-3u\",\"variantRevision\":1,\"fixed\":{},\"params\":{\"freq\":0.35,\"res\":0.3,\"depth\":0.3}},{\"id\":\"mix\",\"model\":\"tzdm-mix4\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-mix4-3u\",\"variantRevision\":1,\"fixed\":{},\"params\":{\"level1\":0,\"depth\":0.625,\"master\":1}}],\"cables\":[{\"from\":\"@test.pitch\",\"to\":\"source.pitch\"},{\"from\":\"@test.gate\",\"to\":\"motion.sig\"},{\"from\":\"motion.env\",\"to\":\"split.a-in\"},{\"from\":\"split.a-out-1\",\"to\":\"filter.freq-cv\"},{\"from\":\"split.a-out-2\",\"to\":\"mix.cv1\"},{\"from\":\"source.tri\",\"to\":\"tone.in\"},{\"from\":\"tone.out\",\"to\":\"filter.in\"},{\"from\":\"filter.lp\",\"to\":\"mix.in1\"}],\"monitor\":\"mix.out\"}}",
+    "file": "r02.json"
+  },
+  {
+    "id": "feedback-normalization",
+    "text": "{\"bindings\":{\"legacy\":[],\"macros\":[]},\"format\":\"tzdm.rack\",\"layout\":{\"cameras\":{\"diagram\":{\"panX\":0,\"panY\":0,\"zoom\":1},\"rack\":{\"panX\":0,\"panY\":0,\"zoom\":1}},\"diagram\":{\"positions\":[{\"id\":\"a\",\"x\":0,\"y\":0}]},\"rack\":{\"placements\":[{\"id\":\"a\",\"left\":0E+0,\"locked\":false,\"row\":\"row-1\"}],\"rows\":[{\"hp\":84,\"id\":\"row-1\",\"u\":3}]}},\"sound\":{\"cables\":[{\"from\":\"a.out\",\"id\":\"cable-1\",\"to\":\"a.in\"}],\"modules\":[{\"dspRevision\":1,\"fixed\":{},\"id\":\"a\",\"model\":\"tzdm-fold\",\"params\":{\"b\\u0069as\":-0.0,\"depth\":0.38,\"fold\":0.28,\"level\":0.12345678901234568},\"revision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1}],\"monitor\":\"a.out\"},\"version\":3}",
+    "file": "feedback.json"
+  },
+  {
+    "id": "legacy-playback",
+    "text": "{\"format\":\"tzdm.rack\",\"version\":2,\"sound\":{\"modules\":[{\"id\":\"source\",\"model\":\"tzdm-osc\",\"revision\":2,\"dspRevision\":2,\"variant\":\"tzdm-osc-3u\",\"variantRevision\":2,\"fixed\":{\"pulseDuty\":0.5},\"params\":{\"hz\":220}},{\"id\":\"motion\",\"model\":\"tzdm-ar\",\"revision\":2,\"dspRevision\":2,\"variant\":\"tzdm-ar-3u\",\"variantRevision\":2,\"fixed\":{\"mode\":\"asr\",\"shape\":\"linear\"},\"params\":{\"rise\":0.04,\"fall\":0.1}},{\"id\":\"split\",\"model\":\"tzdm-b-mult\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-b-mult-3u\",\"variantRevision\":2,\"fixed\":{},\"params\":{}},{\"id\":\"tone\",\"model\":\"tzdm-fold\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1,\"fixed\":{},\"params\":{\"fold\":0.45,\"depth\":0.38,\"bias\":0,\"level\":0.68}},{\"id\":\"filter\",\"model\":\"tzdm-vcf\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-vcf-3u\",\"variantRevision\":1,\"fixed\":{},\"params\":{\"freq\":0.35,\"res\":0.3,\"depth\":0.3}},{\"id\":\"mix\",\"model\":\"tzdm-mix4\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-mix4-3u\",\"variantRevision\":1,\"fixed\":{},\"params\":{\"level1\":0,\"depth\":0.625,\"master\":1}}],\"cables\":[{\"from\":\"@test.pitch\",\"to\":\"source.pitch\"},{\"from\":\"@test.gate\",\"to\":\"motion.sig\"},{\"from\":\"motion.env\",\"to\":\"split.a-in\"},{\"from\":\"split.a-out-1\",\"to\":\"filter.freq-cv\"},{\"from\":\"split.a-out-2\",\"to\":\"mix.cv1\"},{\"from\":\"source.tri\",\"to\":\"tone.in\"},{\"from\":\"tone.out\",\"to\":\"filter.in\"},{\"from\":\"filter.lp\",\"to\":\"mix.in1\"},{\"from\":\"@test.gate\",\"to\":\"tone.bias-cv\"}],\"monitor\":\"mix.out\"}}",
+    "conflicts": [
+      {
+        "from": "@test.gate",
+        "destinations": [
+          {
+            "id": "cable-2",
+            "to": "motion.sig"
+          },
+          {
+            "id": "cable-9",
+            "to": "tone.bias-cv"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "invalid-utf8",
+    "hex": "7b22c328227d",
+    "code": "UTF8",
+    "path": ""
+  },
+  {
+    "id": "truncated",
+    "text": "{\"format\":",
+    "code": "JSON",
+    "path": ""
+  },
+  {
+    "id": "escaped-member",
+    "text": "{\"version\":2,\"vers\\u0069on\":3}",
+    "code": "MEMBER",
+    "path": ""
+  },
+  {
+    "id": "escaped-legacy-key",
+    "text": "{\"format\":\"tzdm.rack\",\"version\":1,\"sound\":{\"modules\":[{\"id\":\"source\",\"model\":\"tzdm-osc\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-osc-3u\",\"variantRevision\":1,\"fixed\":{\"pulseDuty\":0.5},\"params\":{\"hz\":110,\"\\u0068z\":211}},{\"id\":\"motion\",\"model\":\"tzdm-ar\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-ar-3u\",\"variantRevision\":1,\"fixed\":{\"mode\":\"loop\",\"shape\":\"linear\"},\"params\":{\"rise\":0.18,\"fall\":0.76}},{\"id\":\"tone\",\"model\":\"tzdm-fold\",\"revision\":1,\"dspRevision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1,\"fixed\":{},\"params\":{\"fold\":0.28,\"depth\":0.38,\"bias\":0,\"level\":0.68}}],\"cables\":[{\"from\":\"source.tri\",\"to\":\"tone.in\"},{\"from\":\"motion.env\",\"to\":\"tone.fold-cv\"}],\"monitor\":\"tone.out\"}}",
+    "code": "MEMBER",
+    "path": ""
+  },
+  {
+    "id": "excess-depth",
+    "text": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+    "code": "DEPTH",
+    "path": ""
+  },
+  {
+    "id": "unsupported-version",
+    "text": "{\"format\":\"tzdm.rack\",\"version\":4}",
+    "code": "VERSION",
+    "path": ""
+  },
+  {
+    "id": "inactive-legacy",
+    "text": "{\"format\":\"tzdm.patch\",\"version\":1,\"profile\":\"fold-study.1\",\"modules\":[{\"id\":\"source\",\"model\":\"tzdm-osc\",\"revision\":1,\"params\":{\"hz\":110}},{\"id\":\"motion\",\"model\":\"tzdm-ar\",\"revision\":1,\"params\":{\"rise\":0.18,\"fall\":0.76}},{\"id\":\"tone\",\"model\":\"tzdm-fold\",\"revision\":1,\"params\":{\"fold\":0.28,\"level\":0.68,\"depth\":0.38,\"bias\":0}}],\"cables\":[{\"from\":\"source.sync\",\"to\":\"tone.in\"},{\"from\":\"motion.env\",\"to\":\"tone.fold-cv\"}],\"monitor\":\"tone.out\"}",
+    "code": "LEGACY",
+    "path": ""
+  },
+  {
+    "id": "nonfinite",
+    "text": "{\"bindings\":{\"legacy\":[],\"macros\":[]},\"format\":\"tzdm.rack\",\"layout\":{\"cameras\":{\"diagram\":{\"panX\":0,\"panY\":0,\"zoom\":1},\"rack\":{\"panX\":0,\"panY\":0,\"zoom\":1}},\"diagram\":{\"positions\":[{\"id\":\"a\",\"x\":0,\"y\":0}]},\"rack\":{\"placements\":[{\"id\":\"a\",\"left\":0,\"locked\":false,\"row\":\"row-1\"}],\"rows\":[{\"hp\":84,\"id\":\"row-1\",\"u\":3}]}},\"sound\":{\"cables\":[{\"from\":\"a.out\",\"id\":\"cable-1\",\"to\":\"a.in\"}],\"modules\":[{\"dspRevision\":1,\"fixed\":{},\"id\":\"a\",\"model\":\"tzdm-fold\",\"params\":{\"bias\":1e999,\"depth\":0.38,\"fold\":0.28,\"level\":0.12345678901234568},\"revision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1}],\"monitor\":\"a.out\"},\"version\":3}\n",
+    "code": "RANGE",
+    "path": "/sound/modules/0/params/bias"
+  },
+  {
+    "id": "missing-hp",
+    "text": "{\"bindings\":{\"legacy\":[],\"macros\":[]},\"format\":\"tzdm.rack\",\"layout\":{\"cameras\":{\"diagram\":{\"panX\":0,\"panY\":0,\"zoom\":1},\"rack\":{\"panX\":0,\"panY\":0,\"zoom\":1}},\"diagram\":{\"positions\":[{\"id\":\"a\",\"x\":0,\"y\":0}]},\"rack\":{\"placements\":[{\"id\":\"a\",\"left\":0,\"locked\":false,\"row\":\"row-1\"}],\"rows\":[{\"id\":\"row-1\",\"u\":3}]}},\"sound\":{\"cables\":[{\"from\":\"a.out\",\"id\":\"cable-1\",\"to\":\"a.in\"}],\"modules\":[{\"dspRevision\":1,\"fixed\":{},\"id\":\"a\",\"model\":\"tzdm-fold\",\"params\":{\"bias\":0,\"depth\":0.38,\"fold\":0.28,\"level\":0.12345678901234568},\"revision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1}],\"monitor\":\"a.out\"},\"version\":3}\n",
+    "code": "SHAPE",
+    "path": "/layout/rack/rows/0"
+  },
+  {
+    "id": "bad-variant",
+    "text": "{\"bindings\":{\"legacy\":[],\"macros\":[]},\"format\":\"tzdm.rack\",\"layout\":{\"cameras\":{\"diagram\":{\"panX\":0,\"panY\":0,\"zoom\":1},\"rack\":{\"panX\":0,\"panY\":0,\"zoom\":1}},\"diagram\":{\"positions\":[{\"id\":\"a\",\"x\":0,\"y\":0}]},\"rack\":{\"placements\":[{\"id\":\"a\",\"left\":0,\"locked\":false,\"row\":\"row-1\"}],\"rows\":[{\"hp\":84,\"id\":\"row-1\",\"u\":3}]}},\"sound\":{\"cables\":[{\"from\":\"a.out\",\"id\":\"cable-1\",\"to\":\"a.in\"}],\"modules\":[{\"dspRevision\":1,\"fixed\":{},\"id\":\"a\",\"model\":\"tzdm-fold\",\"params\":{\"bias\":0,\"depth\":0.38,\"fold\":0.28,\"level\":0.12345678901234568},\"revision\":1,\"variant\":\"tzdm-fold-1u\",\"variantRevision\":1}],\"monitor\":\"a.out\"},\"version\":3}\n",
+    "code": "TUPLE",
+    "path": "/sound/modules/0"
+  },
+  {
+    "id": "occupied-output",
+    "text": "{\"bindings\":{\"legacy\":[],\"macros\":[]},\"format\":\"tzdm.rack\",\"layout\":{\"cameras\":{\"diagram\":{\"panX\":0,\"panY\":0,\"zoom\":1},\"rack\":{\"panX\":0,\"panY\":0,\"zoom\":1}},\"diagram\":{\"positions\":[{\"id\":\"a\",\"x\":0,\"y\":0}]},\"rack\":{\"placements\":[{\"id\":\"a\",\"left\":0,\"locked\":false,\"row\":\"row-1\"}],\"rows\":[{\"hp\":84,\"id\":\"row-1\",\"u\":3}]}},\"sound\":{\"cables\":[{\"id\":\"extra\",\"from\":\"a.out\",\"to\":\"a.fold-cv\"},{\"from\":\"a.out\",\"id\":\"cable-1\",\"to\":\"a.in\"}],\"modules\":[{\"dspRevision\":1,\"fixed\":{},\"id\":\"a\",\"model\":\"tzdm-fold\",\"params\":{\"bias\":0,\"depth\":0.38,\"fold\":0.28,\"level\":0.12345678901234568},\"revision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1}],\"monitor\":\"a.out\"},\"version\":3}\n",
+    "code": "OCCUPIED_OUT",
+    "path": "/sound/cables/1/from"
+  },
+  {
+    "id": "occupied-input",
+    "text": "{\"bindings\":{\"legacy\":[],\"macros\":[]},\"format\":\"tzdm.rack\",\"layout\":{\"cameras\":{\"diagram\":{\"panX\":0,\"panY\":0,\"zoom\":1},\"rack\":{\"panX\":0,\"panY\":0,\"zoom\":1}},\"diagram\":{\"positions\":[{\"id\":\"a\",\"x\":0,\"y\":0}]},\"rack\":{\"placements\":[{\"id\":\"a\",\"left\":0,\"locked\":false,\"row\":\"row-1\"}],\"rows\":[{\"hp\":84,\"id\":\"row-1\",\"u\":3}]}},\"sound\":{\"cables\":[{\"id\":\"extra\",\"from\":\"@test.cc1\",\"to\":\"a.in\"},{\"from\":\"a.out\",\"id\":\"cable-1\",\"to\":\"a.in\"}],\"modules\":[{\"dspRevision\":1,\"fixed\":{},\"id\":\"a\",\"model\":\"tzdm-fold\",\"params\":{\"bias\":0,\"depth\":0.38,\"fold\":0.28,\"level\":0.12345678901234568},\"revision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1}],\"monitor\":\"a.out\"},\"version\":3}\n",
+    "code": "OCCUPIED_IN",
+    "path": "/sound/cables/1/to"
+  },
+  {
+    "id": "reversed",
+    "text": "{\"bindings\":{\"legacy\":[],\"macros\":[]},\"format\":\"tzdm.rack\",\"layout\":{\"cameras\":{\"diagram\":{\"panX\":0,\"panY\":0,\"zoom\":1},\"rack\":{\"panX\":0,\"panY\":0,\"zoom\":1}},\"diagram\":{\"positions\":[{\"id\":\"a\",\"x\":0,\"y\":0}]},\"rack\":{\"placements\":[{\"id\":\"a\",\"left\":0,\"locked\":false,\"row\":\"row-1\"}],\"rows\":[{\"hp\":84,\"id\":\"row-1\",\"u\":3}]}},\"sound\":{\"cables\":[{\"from\":\"a.bias-cv\",\"id\":\"cable-1\",\"to\":\"a.in\"}],\"modules\":[{\"dspRevision\":1,\"fixed\":{},\"id\":\"a\",\"model\":\"tzdm-fold\",\"params\":{\"bias\":0,\"depth\":0.38,\"fold\":0.28,\"level\":0.12345678901234568},\"revision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1}],\"monitor\":\"a.out\"},\"version\":3}\n",
+    "code": "DIRECTION",
+    "path": "/sound/cables/0/from"
+  },
+  {
+    "id": "unknown",
+    "text": "{\"bindings\":{\"legacy\":[],\"macros\":[]},\"format\":\"tzdm.rack\",\"layout\":{\"cameras\":{\"diagram\":{\"panX\":0,\"panY\":0,\"zoom\":1},\"rack\":{\"panX\":0,\"panY\":0,\"zoom\":1}},\"diagram\":{\"positions\":[{\"id\":\"a\",\"x\":0,\"y\":0}]},\"rack\":{\"placements\":[{\"id\":\"a\",\"left\":0,\"locked\":false,\"row\":\"row-1\"}],\"rows\":[{\"hp\":84,\"id\":\"row-1\",\"u\":3}]}},\"sound\":{\"cables\":[{\"from\":\"a.hp\",\"id\":\"cable-1\",\"to\":\"a.in\"}],\"modules\":[{\"dspRevision\":1,\"fixed\":{},\"id\":\"a\",\"model\":\"tzdm-fold\",\"params\":{\"bias\":0,\"depth\":0.38,\"fold\":0.28,\"level\":0.12345678901234568},\"revision\":1,\"variant\":\"tzdm-fold-3u\",\"variantRevision\":1}],\"monitor\":\"a.out\"},\"version\":3}\n",
+    "code": "PORT",
+    "path": "/sound/cables/0/from"
+  }
+]
