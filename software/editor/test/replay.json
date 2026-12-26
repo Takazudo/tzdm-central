@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "traces": [
+    {
+      "source": "study",
+      "steps": [
+        {
+          "command": {"type": "select", "id": "cable-2"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 0, "undoDepth": 0, "redoDepth": 0, "plans": 0, "writes": 0, "error": null, "sha256": "fd7db9647a2298221cc1ea250b49ba8cbe650041c6e8def39a4bb3187a46b5d9"}
+        },
+        {
+          "command": {"type": "movePlug", "id": "cable-2", "oldEnd": "tone.fold-cv", "end": "tone.bias-cv"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 1, "undoDepth": 1, "redoDepth": 0, "plans": 1, "writes": 1, "error": null, "sha256": "748dcbba2f5c866a5542078195a3ad3a2faa23d6215606108d0ed1b5e2565a68"}
+        },
+        {
+          "command": {"type": "switch"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 1, "undoDepth": 1, "redoDepth": 0, "plans": 1, "writes": 1, "error": null, "sha256": "748dcbba2f5c866a5542078195a3ad3a2faa23d6215606108d0ed1b5e2565a68"}
+        },
+        {
+          "command": {"type": "undo"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 2, "undoDepth": 0, "redoDepth": 1, "plans": 2, "writes": 2, "error": null, "sha256": "fd7db9647a2298221cc1ea250b49ba8cbe650041c6e8def39a4bb3187a46b5d9"}
+        },
+        {
+          "command": {"type": "redo"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 3, "undoDepth": 1, "redoDepth": 0, "plans": 3, "writes": 3, "error": null, "sha256": "748dcbba2f5c866a5542078195a3ad3a2faa23d6215606108d0ed1b5e2565a68"}
+        },
+        {
+          "command": {"type": "connect", "start": "tone.fold-cv", "end": "motion.env"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 3, "undoDepth": 1, "redoDepth": 0, "plans": 3, "writes": 3, "error": "OCCUPIED_OUT", "sha256": "748dcbba2f5c866a5542078195a3ad3a2faa23d6215606108d0ed1b5e2565a68"}
+        },
+        {
+          "command": {"type": "movePlug", "id": "cable-1", "oldEnd": "source.tri", "end": "source.saw"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 4, "undoDepth": 2, "redoDepth": 0, "plans": 4, "writes": 4, "error": null, "sha256": "e355a24d65006db4acd8813e1d87700005619852547d36ffc9a1027bbcdb83b6"}
+        },
+        {
+          "command": {"type": "unplug", "id": "cable-1", "oldEnd": "source.saw"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 5, "undoDepth": 3, "redoDepth": 0, "plans": 5, "writes": 5, "error": null, "sha256": "4b1e0b4604d37cce9fc0088814179fb93125f9f00d2f3cdf6b84fe3b59b6517c"}
+        },
+        {
+          "command": {"type": "connect", "start": "tone.in", "end": "source.tri"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 6, "undoDepth": 4, "redoDepth": 0, "plans": 6, "writes": 6, "error": null, "sha256": "f972e0c2fe0d25378b4c11621845ca22502e14dc4c7c60ff9d74103cbefd6bc4"}
+        },
+        {
+          "command": {"type": "set", "id": "tone", "key": "fold", "value": 0.6},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 7, "undoDepth": 5, "redoDepth": 0, "plans": 7, "writes": 7, "error": null, "sha256": "ed1458f06853218f0e7ec302f58c2221de496b801830c793a13239f7417e54b1"}
+        },
+        {
+          "command": {"type": "set", "id": "tone", "key": "fold", "value": 2},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 7, "undoDepth": 5, "redoDepth": 0, "plans": 7, "writes": 7, "error": "RANGE", "sha256": "ed1458f06853218f0e7ec302f58c2221de496b801830c793a13239f7417e54b1"}
+        },
+        {
+          "command": {"type": "switch"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 7, "undoDepth": 5, "redoDepth": 0, "plans": 7, "writes": 7, "error": null, "sha256": "ed1458f06853218f0e7ec302f58c2221de496b801830c793a13239f7417e54b1"}
+        },
+        {
+          "command": {"type": "undo"},
+          "expected": {"mode": "physical", "selection": "cable-2", "revision": 8, "undoDepth": 4, "redoDepth": 1, "plans": 8, "writes": 8, "error": null, "sha256": "f972e0c2fe0d25378b4c11621845ca22502e14dc4c7c60ff9d74103cbefd6bc4"}
+        }
+      ]
+    },
+    {
+      "source": "rack-v2",
+      "steps": [
+        {
+          "command": {"type": "duplicate", "id": "tone", "row": "row-1", "left": 40, "x": 25, "y": 60},
+          "expected": {"mode": "physical", "selection": null, "revision": 1, "undoDepth": 1, "redoDepth": 0, "plans": 1, "writes": 1, "error": null, "sha256": "51f7deaca272a381ddf1e5c00aaf4b10f2c8b5033943f9abee2abe0ba9b821b3"}
+        },
+        {
+          "command": {"type": "set", "id": "module-1", "key": "fold", "value": 0.75},
+          "expected": {"mode": "physical", "selection": null, "revision": 2, "undoDepth": 2, "redoDepth": 0, "plans": 2, "writes": 2, "error": null, "sha256": "821b9d4f53a8663235ac114158d241f0b72deff1ad7d05c48d130e157a6fa1b2"}
+        },
+        {
+          "command": {"type": "macro", "slot": 8, "target": "module-1.bias"},
+          "expected": {"mode": "physical", "selection": null, "revision": 3, "undoDepth": 3, "redoDepth": 0, "plans": 2, "writes": 3, "error": null, "sha256": "ae7fe5118cc6454a22ee22f8fc67fa24d769761ae16842808445576e4b31950d"}
+        },
+        {
+          "command": {"type": "move", "id": "module-1", "row": "row-1", "left": 0.5},
+          "expected": {"mode": "physical", "selection": null, "revision": 4, "undoDepth": 4, "redoDepth": 0, "plans": 2, "writes": 4, "error": null, "sha256": "d1a9b29827ce285a0323bf3871971bc4dddfc2cd43470decb56029f52f1c3084"}
+        },
+        {
+          "command": {"type": "lock", "id": "source", "locked": true},
+          "expected": {"mode": "physical", "selection": null, "revision": 5, "undoDepth": 5, "redoDepth": 0, "plans": 2, "writes": 5, "error": null, "sha256": "4a598996bbb9bd929fec639d59573e5a5ab79a8e43a109d8f00f865aee5eb6ee"}
+        },
+        {
+          "command": {"type": "move", "id": "tone", "row": "row-1", "left": 6},
+          "expected": {"mode": "physical", "selection": null, "revision": 5, "undoDepth": 5, "redoDepth": 0, "plans": 2, "writes": 5, "error": "LOCKED", "sha256": "4a598996bbb9bd929fec639d59573e5a5ab79a8e43a109d8f00f865aee5eb6ee"}
+        },
+        {
+          "command": {"type": "switch"},
+          "expected": {"mode": "physical", "selection": null, "revision": 5, "undoDepth": 5, "redoDepth": 0, "plans": 2, "writes": 5, "error": null, "sha256": "4a598996bbb9bd929fec639d59573e5a5ab79a8e43a109d8f00f865aee5eb6ee"}
+        },
+        {
+          "command": {"type": "position", "id": "module-1", "x": 50, "y": -15},
+          "expected": {"mode": "physical", "selection": null, "revision": 6, "undoDepth": 6, "redoDepth": 0, "plans": 2, "writes": 6, "error": null, "sha256": "36b6647b6ac1079b5e0831d6c79baf11d44bd47e8dbe192a29f0c155d290b193"}
+        },
+        {
+          "command": {"type": "monitor", "address": "module-1.out"},
+          "expected": {"mode": "physical", "selection": null, "revision": 7, "undoDepth": 7, "redoDepth": 0, "plans": 3, "writes": 7, "error": null, "sha256": "57fd02c1399adc843b042310f55bbda223ae1c53bb6e29a414598f73d5fba0d1"}
+        },
+        {
+          "command": {"type": "remove", "id": "module-1"},
+          "expected": {"mode": "physical", "selection": null, "revision": 8, "undoDepth": 8, "redoDepth": 0, "plans": 4, "writes": 8, "error": null, "sha256": "0bb567af58ebdd2e9448151d4e492f12e2f7b4da7e38b437010351c997044d5e"}
+        },
+        {
+          "command": {"type": "undo"},
+          "expected": {"mode": "physical", "selection": null, "revision": 9, "undoDepth": 7, "redoDepth": 1, "plans": 5, "writes": 9, "error": null, "sha256": "57fd02c1399adc843b042310f55bbda223ae1c53bb6e29a414598f73d5fba0d1"}
+        },
+        {
+          "command": {"type": "redo"},
+          "expected": {"mode": "physical", "selection": null, "revision": 10, "undoDepth": 8, "redoDepth": 0, "plans": 6, "writes": 10, "error": null, "sha256": "0bb567af58ebdd2e9448151d4e492f12e2f7b4da7e38b437010351c997044d5e"}
+        },
+        {
+          "command": {"type": "add", "code": 3, "row": "row-1", "left": 48, "x": 0, "y": 72},
+          "expected": {"mode": "physical", "selection": null, "revision": 11, "undoDepth": 9, "redoDepth": 0, "plans": 7, "writes": 11, "error": null, "sha256": "5ad3c256a5585d70c18e5836b2cb7c29ac5f344ba75ef0812cad21bf034ab36a"}
+        }
+      ]
+    },
+    {
+      "source": "legacy-playback",
+      "steps": [
+        {
+          "command": {"type": "remove", "id": "tone"},
+          "expected": {"mode": "legacy", "selection": null, "revision": 0, "undoDepth": 0, "redoDepth": 0, "plans": 0, "writes": 0, "error": "LEGACY", "sha256": "3d82f9d275f79a7e7c7fd8e955a97618c41250efb1fe8fd03f4830cf3d73b197"}
+        },
+        {
+          "command": {"type": "convert", "choices": {"split": ["@test.gate"], "remove": [], "hp": 40}},
+          "expected": {"mode": "legacy", "selection": null, "revision": 0, "undoDepth": 0, "redoDepth": 0, "plans": 0, "writes": 0, "error": "CAPACITY", "sha256": "3d82f9d275f79a7e7c7fd8e955a97618c41250efb1fe8fd03f4830cf3d73b197"}
+        },
+        {
+          "command": {"type": "convert", "choices": {"split": ["@test.gate"], "remove": [], "hp": 42}},
+          "expected": {"mode": "physical", "selection": null, "revision": 1, "undoDepth": 1, "redoDepth": 0, "plans": 1, "writes": 1, "error": null, "sha256": "88cddc58ae7b16ee9f6cc2308e9a6e677dc7724feeab0332cd1f4024b9fe2db6"}
+        },
+        {
+          "command": {"type": "undo"},
+          "expected": {"mode": "legacy", "selection": null, "revision": 2, "undoDepth": 0, "redoDepth": 1, "plans": 2, "writes": 1, "error": null, "sha256": "3d82f9d275f79a7e7c7fd8e955a97618c41250efb1fe8fd03f4830cf3d73b197"}
+        },
+        {
+          "command": {"type": "switch"},
+          "expected": {"mode": "legacy", "selection": null, "revision": 2, "undoDepth": 0, "redoDepth": 1, "plans": 2, "writes": 1, "error": null, "sha256": "3d82f9d275f79a7e7c7fd8e955a97618c41250efb1fe8fd03f4830cf3d73b197"}
+        },
+        {
+          "command": {"type": "redo"},
+          "expected": {"mode": "physical", "selection": null, "revision": 3, "undoDepth": 1, "redoDepth": 0, "plans": 3, "writes": 2, "error": null, "sha256": "88cddc58ae7b16ee9f6cc2308e9a6e677dc7724feeab0332cd1f4024b9fe2db6"}
+        }
+      ]
+    }
+  ]
+}
