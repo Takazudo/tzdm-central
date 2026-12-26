@@ -2,6 +2,9 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { variants } from '../../contracts/variants.mjs'
+import { registry } from '../../contracts/registry-v2.mjs'
+import { descriptor } from '../../contracts/rack-v3.mjs'
+import { manifest as panels } from '../../panels/manifest.mjs'
 import { models } from '../../contracts/models.mjs'
 import map from '../../contracts/host-map.json' with { type: 'json' }
 import manifest from './plugin.json' with { type: 'json' }
@@ -11,6 +14,51 @@ export const model = models['tzdm-fold']
 export const slots = map.models['tzdm-fold']
 export const sha = data => createHash('sha256').update(data).digest('hex')
 export const source = readFileSync(new URL('../../../doc/public' + panel.asset, import.meta.url), 'utf8')
+
+const face = panels({ variants, registry, descriptor }).faces['tzdm-fold-3u']
+export const margin = (face.hp * 5.08 - face.w) / 2
+
+function rackBindings(candidate) {
+  const capability = candidate.capabilities[3]
+  assert.equal(capability?.code, 3)
+  assert.equal(capability.targets.rack, true)
+  assert.deepEqual(capability.tuple, {
+    model: 'tzdm-fold', revision: 1, dspRevision: 1, variant: 'tzdm-fold-3u', variantRevision: 1,
+  })
+  const { revision, ...groups } = slots
+  assert.equal(revision, capability.tuple.revision)
+  assert.deepEqual(capability.slots, groups)
+  assert.deepEqual([candidate.hp, candidate.w, candidate.h, capability.panelRevision],
+    [hp, panel.width, panel.height, panel.revision])
+  assert.deepEqual(candidate.asset, { path: panel.asset, sha256: sha(source) })
+  const result = {}
+  for (const part of candidate.parts) {
+    const { id, enabled, state, group, slot, spec } = capability.parts[part.ref]
+    assert.deepEqual([enabled, state, groups[group]?.[slot]], [true, 'editable', id])
+    const binding = panel.bindings[id]
+    assert(binding)
+    for (const key of Object.keys(binding)) assert.equal(part[key], binding[key], id + '.' + key)
+    // V3 restricts cable use. Rack owns its own graph and may fan out.
+    const expected = group === 'params' ? model.params[id] : model.ports[id]
+    assert.deepEqual(spec, group === 'outputs' ? { ...expected, fanOut: false } : expected)
+    if (group === 'inputs') assert.equal(spec.normalV, 0)
+    if (group !== 'params') assert.equal(part.jack.direction, spec.direction)
+    const { motion } = part
+    if (part.kind === 'slider') {
+      assert.equal(motion.axis, 'y')
+      assert.deepEqual(motion.min, [part.x, part.y + 15])
+      assert.deepEqual(motion.max, [part.x, part.y - 15])
+    } else if (group === 'params') {
+      assert.equal(motion.axis, 'rotation')
+      assert.deepEqual(motion.degrees, [-140, 140])
+    } else assert.equal(motion.axis, 'none')
+    result[id] = part
+  }
+  assert.deepEqual(Object.keys(result).sort(), Object.keys(panel.bindings).sort())
+  return result
+}
+
+export const bindings = rackBindings(face)
 
 function svg(w, h, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">
@@ -76,10 +124,10 @@ export function artwork() {
   assert.match(paths[1], /id="print" fill="#eeeeea"/)
   paths[1] = rackPrint(paths[1])
   const width = hp * 5.08
-  const margin = ((width - panel.width) / 2).toFixed(2)
+  assert.equal(margin.toFixed(2), '0.24')
   const assets = {
     'fold.svg': svg(width, panel.height, `<rect width="${width}" height="${panel.height}" fill="#090a0d"/>
-<g transform="translate(${margin} 0)">
+<g transform="translate(${margin.toFixed(2)} 0)">
 ${paths.join('\n')}
 </g>`),
     'track.svg': svg(8, 38, '<rect x="2.5" width="3" height="38" rx="1.5" fill="#07080a"/>'),
@@ -97,5 +145,21 @@ ${paths.join('\n')}
 }
 
 if (import.meta.main) {
+  for (const mutate of [
+    f => { f.parts.find(p => p.ref === 'J1').x++ },
+    f => { f.parts.find(p => p.ref === 'RV1').motion.axis = 'x' },
+    f => { f.asset.sha256 = '0'.repeat(64) },
+    (_, c) => { c.parts.J1.id = 'out' },
+    (_, c) => { c.parts.J1.spec.direction = 'out' },
+    (_, c) => { c.parts.J1.spec.normalV = 5 },
+    (_, c) => { c.parts.J2.slot = 2 },
+    (_, c) => { c.targets.rack = false },
+    (_, c) => { c.tuple.variantRevision++ },
+    (_, c) => { c.parts.RV3.enabled = false },
+  ]) {
+    const candidate = structuredClone(face)
+    mutate(candidate, candidate.capabilities[3])
+    assert.throws(() => rackBindings(candidate), assert.AssertionError)
+  }
   console.log('FOLD Rack artwork and host slots verified:', sha(artwork()['fold.svg']))
 }
