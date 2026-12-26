@@ -1,3 +1,4 @@
+import { testPressure } from './pressure.mjs'
 import { testVoiceProcessor } from './voice.mjs'
 import assert from 'node:assert/strict'
 import { lesson } from '../../contracts/lesson.mjs'
@@ -39,12 +40,12 @@ export function testProcessor(module) {
       calls.push(frames)
       return exports.tzdm_render(handle, frames)
     } }
-    function stage(generation, remap = []) {
+    function stage(generation) {
       const plan = compileRack(rack, generation)
       const ptr = api.tzdm_plan_buffer(engine)
       new Uint8Array(api.memory.buffer, ptr, plan.length).set(plan)
       assert.equal(api.tzdm_stage(engine, ptr), 0)
-      send({ type: 'edit', generation, plan, remap })
+      send({ type: 'edit', generation, plan })
       assert.equal(p.generation, api.tzdm_generation(engine))
     }
     function render(length) {
@@ -93,7 +94,7 @@ export function testProcessor(module) {
     const next = Math.floor(before / window) * window
     rack.sound.cables[1].to = 'tone.bias-cv'
     rack.sound.modules.reverse()
-    stage(2, [2, 1, 0])
+    stage(2)
     assert.equal(api.tzdm_set(engine, 2, 5111 - 4099, 2, 0, 221), 0)
     render(window - before % window)
     checkScope(next)
@@ -106,7 +107,7 @@ export function testProcessor(module) {
     // A complete image with an impossible monitor must leave the live graph intact.
     const plan = compileRack(rack, 4)
     plan[12] = 255
-    send({ type: 'edit', generation: 4, plan, remap: [] })
+    send({ type: 'edit', generation: 4, plan })
     assert.deepEqual(p.messages.pop(), { type: 'rejected', generation: 4, code: 1 })
     render(512)
     assert.equal(p.generation, 3)
@@ -123,9 +124,9 @@ export function testProcessor(module) {
       send({ type: 'control', id: ++sequence, generation: 6, node: 2, slot: 0, offset: 10000, value: 200 })
       assert.equal(p.messages.pop().code, id === 128 ? 2 : 0)
     }
-    assert.equal(p.events.length, 128)
     // Corrupt the final chunk. No partial sound or acknowledgement escapes.
-    stage(7, [0, 1, 2])
+    stage(7)
+    assert.equal(p.api.tzdm_set(p.engine, 7, 0, 2, 0, 200), 2) // still full after remap
     let chunks = 0
     p.api.tzdm_render = (handle, frames) => {
       const result = exports.tzdm_render(handle, frames)
@@ -143,4 +144,5 @@ export function testProcessor(module) {
     console.log('Offline processor vs single-frame Wasm:', rate, 'Hz,', trace.length, 'samples exact')
   }
   testVoiceProcessor(module, processor)
+  if (process.env.ZIG) testPressure(module, processor)
 }

@@ -172,7 +172,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
     node.port.onmessageerror = () => finish(s, new Error('Unreadable rack response'))
     node.port.onmessage = event => receive(s, event.data)
     node.connect(context.destination)
-    post(s, { type: 'edit', generation: 1, plan: compileRack(state.active, 1), remap: [] })
+    post(s, { type: 'edit', generation: 1, plan: compileRack(state.active, 1) })
   }
 
   async function start() {
@@ -213,15 +213,12 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
       return history.active
     }
     const s = session
-    const remap = state.active.sound.modules.map(old =>
-      history.active.sound.modules.findIndex(next =>
-        next.id === old.id && next.model === old.model && next.revision === old.revision))
     const pending = s.pending = { ...deferred(), generation, history }
     s.latest = generation // never reuse a rejected or panic-cancelled generation
     deadline(s)
     // Post before notifying subscribers. Even a synchronous key-up or panic
     // from a subscriber will follow this edit on the same ordered port.
-    post(s, { type: 'edit', plan, generation, remap, reset })
+    post(s, { type: 'edit', plan, generation, reset })
     if (session === s) publish({ pending: true, error: null })
     return pending.promise
   }

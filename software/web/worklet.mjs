@@ -20,7 +20,6 @@ class RackProcessor extends AudioWorkletProcessor {
     this.generation = this.latest = this.sequence = this.frame = 0
     this.abi = 0
     this.pending = null
-    this.events = []
     this.failed = false
 
     // One outstanding scope window. Hold the first complete packet until
@@ -62,7 +61,6 @@ class RackProcessor extends AudioWorkletProcessor {
     let code = 1, frame = this.frame
     if (type === 'panic') {
       api.tzdm_panic(engine)
-      this.events.length = 0
       generation = api.tzdm_generation(engine) >>> 0
       if (this.pending && (this.abi === 2 || this.pending.abi === 2)) {
         this.port.postMessage({ type: 'rejected', generation: this.pending.generation, cancelled: true })
@@ -79,7 +77,6 @@ class RackProcessor extends AudioWorkletProcessor {
       if (type === 'control') {
         if (!this.pending && uint(node) && uint(slot) && Number.isFinite(value))
           code = api.tzdm_set(engine, generation, offset, node, slot, value)
-        if (!code) this.events.push({ offset, node, slot, value })
       } else if (type === 'noteOn' && uint(owner) && uint(note) && uint(velocity) && velocity > 0) {
         code = api.tzdm_note_on(engine, generation, offset, owner, note, velocity)
       } else if (release && uint(owner) && uint(note)) {
@@ -94,7 +91,7 @@ class RackProcessor extends AudioWorkletProcessor {
     this.port.postMessage({ type, id, generation, frame, code })
   }
 
-  stage({ generation, plan, remap, reset }) {
+  stage({ generation, plan, reset }) {
     const { api, engine } = this
     // Rejected and cancelled transactions consume their generation too.
     // Ignore duplicates, including a replay of the pending transaction.
@@ -108,24 +105,15 @@ class RackProcessor extends AudioWorkletProcessor {
     if (plan instanceof Uint8Array && plan.length === this.plan.length &&
         new DataView(plan.buffer, plan.byteOffset).getUint32(4, true) === generation) {
       this.plan.set(plan)
-      code = reset ? api.tzdm_stage_reset(engine, this.plan.byteOffset) : api.tzdm_stage(engine, this.plan.byteOffset)
+      // The engine retains accepted events in one transaction. A reserved
+      // release must never compete with a surviving control for re-admission.
+      const stage = reset ? api.tzdm_stage_reset : api.tzdm_stage_remap
+      code = stage(engine, this.plan.byteOffset)
     }
     if (code) {
       this.port.postMessage({ type: 'rejected', generation, code })
       return
     }
-    // Only slot automation needs rebinding. The engine owns the adapter
-    // timeline and decides whether the new graph can retain it.
-    if (reset) this.events.length = 0
-    let keep = 0
-    for (const event of this.events) {
-      event.node = remap[event.node]
-      if (event.node === -1) continue
-      if (!uint(event.node) || api.tzdm_set(engine, generation, event.offset, event.node, event.slot, event.value))
-        return this.fail('Control remap failed')
-      this.events[keep++] = event
-    }
-    this.events.length = keep
     this.previous = this.generation
     this.pending = { type: 'applied', generation, frame: this.frame, abi: this.plan[0] }
   }
@@ -156,13 +144,6 @@ class RackProcessor extends AudioWorkletProcessor {
     }
 
     this.frame += out.length
-    let keep = 0
-    for (let i = 0; i < this.events.length; ++i) {
-      const event = this.events[i]
-      event.offset -= out.length
-      if (event.offset >= 0) this.events[keep++] = event
-    }
-    this.events.length = keep
     if (this.pending) {
       this.generation = this.pending.generation
       this.abi = this.pending.abi

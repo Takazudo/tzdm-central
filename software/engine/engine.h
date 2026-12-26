@@ -41,6 +41,9 @@ int tzdm_connect(tzdm_plan *plan, uint32_t source, uint32_t output,
                  uint32_t destination, uint32_t input);
 int tzdm_validate(const tzdm_plan *plan);
 int tzdm_stage(tzdm_engine *engine, const tzdm_plan *plan);
+// Live edit: also retain queued controls for surviving IDs and model codes.
+// Same validation and swap boundary as tzdm_stage, no new queue admission.
+int tzdm_stage_remap(tzdm_engine *engine, const tzdm_plan *plan);
 // Explicit replacement (import, reset, lesson change) even with identical IDs.
 int tzdm_stage_reset(tzdm_engine *engine, const tzdm_plan *plan);
 uint32_t tzdm_generation(const tzdm_engine *engine);

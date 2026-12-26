@@ -74,7 +74,7 @@ export async function testTransactions(wasm, nodes, legacy) {
   assert.deepEqual(node.sent.slice(-2).map(m => m.type), ['edit', 'noteOff'])
   await assert.rejects(audio.noteOn(0, 72), /busy/)
   flush()
-  assert.deepEqual(p.events, [{ offset: 2049, node: 1, slot: 2, value: -0.5 }])
+  assert.equal(p.pending.generation, 2)
   replies()
   assert.deepEqual(await up, { frame: 128 + 2048 + 127, generation: 2 })
   assert.ok(audio.state.pending)
@@ -103,6 +103,8 @@ export async function testTransactions(wasm, nodes, legacy) {
   // original generation, then inject a late success from the refused edit.
   await run(audio.noteOn(2, 60))
   assert.ok(render(2048) > 0)
+  await run(audio.schedule('filter', 'depth', -0.5, 512))
+  await run(Promise.all(Array.from({ length: 127 }, (_, i) => audio.cc1(i, 512))))
   const refused = assert.rejects(audio.commit(reversed), /Graph refused/)
   node.sent.at(-1).plan[12] = 255
   const release = audio.noteOff(2, 60)
@@ -120,6 +122,9 @@ export async function testTransactions(wasm, nodes, legacy) {
   await run(audio.noteOn(4, 72, 100, 2048))
   await run(audio.schedule('mix', 'level1', 1, 2048))
   assert.ok(render(1024) > 0)
+  // Fill all remaining ordinary and reserved entries before the panic race.
+  await run(Promise.all(Array.from({ length: 126 }, (_, i) => audio.cc1(i, 4097))))
+  await run(Promise.all(Array.from({ length: 16 }, (_, i) => audio.noteOff(i, 60, 4097))))
   const cancelled = assert.rejects(audio.commit(reversed), { name: 'AbortError' })
   const stale = node.sent.at(-1)
   node.reply({ type: 'applied', abi: 2, generation: 4, frame: 0 })
@@ -127,7 +132,7 @@ export async function testTransactions(wasm, nodes, legacy) {
   const panic = audio.panic()
   flush()
   assert.equal(p.pending, null)
-  assert.equal(p.events.length, 0)
+  assert.equal(p.api.tzdm_generation(p.engine), 3)
   replies()
   await cancelled
   assert.equal((await panic).generation, 3)

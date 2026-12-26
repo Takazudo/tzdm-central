@@ -13,12 +13,16 @@ export function compareWindows(module, rate, actions, packets) {
   const plan = new Uint8Array(api.memory.buffer, ptr, api.tzdm_plan_bytes())
   const raw = new Float64Array(api.memory.buffer, api.tzdm_volts(handle), 2048)
   const monitor = new Float32Array(api.memory.buffer, api.tzdm_monitor(handle), 2048)
-  let generation = 0, cursor = 0, index = 0, count = 0
+  let generation = 0, cursor = 0, index = 0, count = 0, filter
   function apply({ type, args, rack, revision }) {
     if (type === 'edit') {
       generation = revision
+      filter = rack.sound.modules.findIndex(m => m.id === 'filter')
       plan.set(compileRack(rack, generation))
       assert.equal(api.tzdm_stage(handle, ptr), 0)
+    } else if (type === 'schedule') {
+      assert.deepEqual(args.slice(0, 2), ['filter', 'depth'])
+      assert.equal(api.tzdm_set(handle, generation, args[3], filter, 2, args[2]), 0)
     } else if (type === 'panic') api.tzdm_panic(handle)
     else if (type === 'resume') assert.equal(api.tzdm_resume(handle, generation), 0)
     else {
@@ -70,9 +74,9 @@ export function testVoiceProcessor(module, processor) {
     const actions = [], packets = []
     let id = 0, frame = 0, generation = 0
     const send = data => p.port.onmessage({ data: structuredClone(data) })
-    function edit(remap = []) {
+    function edit() {
       const plan = compileRack(rack, ++generation)
-      send({ type: 'edit', generation, plan, remap })
+      send({ type: 'edit', generation, plan })
       actions.push({ frame, type: 'edit', revision: generation, rack: structuredClone(rack) })
     }
     function event(type, args, target = generation, expected = 0) {
@@ -116,7 +120,7 @@ export function testVoiceProcessor(module, processor) {
     event('cc1', [120, 1])
     for (const n of [16, 64, 128, 192, 257, 512]) render(n)
     rack.sound.modules.reverse()
-    edit([5, 4, 3, 2, 1, 0])
+    edit()
     render(4099)
     event('noteOn', [0, 60, 111, 1], 1, 3)
     event('noteOn', [16, 60, 100, 1], 2, 1)

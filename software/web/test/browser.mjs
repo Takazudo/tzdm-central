@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
+import { testBrowserPressure } from './pressure.mjs'
 import { compareWindows } from './voice.mjs'
 import { voiceLesson } from '../../contracts/voice-lesson.mjs'
 import { lesson } from '../../contracts/lesson.mjs'
@@ -130,7 +131,10 @@ export async function testBrowser(directory, module) {
       return { phase: audio.state.phase, windows: scopes.length }
     })
     assert.equal(final.phase, 'stopped')
-    if (process.env.ZIG) await testVoice(page, module, requests)
+    if (process.env.ZIG) {
+      await testVoice(page, module, requests)
+      await testBrowserPressure(page, module)
+    }
     assert.deepEqual(await page.evaluate(() => violations), [])
     assert.deepEqual(errors, [])
     console.log('Running Chromium', browser.version(), 'AudioWorklet, requested/actual Hz',
@@ -220,7 +224,13 @@ async function testVoice(page, module, requests) {
 
     await command('noteOn', 0, 60, 100, 0)
     await until(scopes.at(-1).frame + frames(150))
-    await command('noteOn', 4, 72, 127, frames(120))
+    const future = frames(120)
+    await Promise.all([
+      command('noteOn', 4, 72, 127, future),
+      command('schedule', 'filter', 'depth', -0.5, future),
+      ...Array.from({ length: 126 }, (_, i) => command('cc1', i, future)),
+      ...Array.from({ length: 16 }, (_, i) => command('noteOff', i, 60, future)),
+    ])
     // The callback may run between the two messages. Only a rendered edit
     // may enter history. Replay exactly that outcome in the reference.
     const before = audio.state

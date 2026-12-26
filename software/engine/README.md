@@ -34,7 +34,8 @@ Each frame reads all connected inputs from the previous frame before stepping an
 ### Commands and failure handling
 
 - `tzdm_set(e, generation, offset, node, parameter, value)` addresses zero-based slots in the staged generation, or the active one if none is pending. Use actual units and finite, in-range values. The unsigned offset counts samples from the start of the next nonempty block. A value of 0 applies before frame zero. Larger offsets carry across blocks. Validate JS integers before calling Wasm and read generations unsigned with `>>> 0`.
-- The 128-entry queue sorts at insertion. Equal timestamps retain submission order, so the last value for a slot wins. A full queue rejects the incoming command. Successful edits replace the complete parameter set and discard older queued controls. Resubmit any automation wanted on the new graph.
+- The 128-entry queue sorts at insertion. Equal timestamps retain submission order, so the last value for a slot wins. A full queue rejects the incoming command. A successful `tzdm_stage` replaces the complete parameter set and discards older queued controls.
+- For a live edit the worklet uses `tzdm_stage_remap(e, plan)`. It validates the same image, then remaps queued controls in place by surviving ID and model code. Removed or replaced targets lose their controls. Keys and CC follow the same topology rules as `tzdm_stage`. Remaining sample counts and equal-frame order stay intact. No event is resubmitted, even when key-ups have taken the timeline past 128 entries. New commands still use the original admission limits.
 - `tzdm_release(e, generation, offset)` schedules a monitor mute in a separate priority slot, even while already muted. Multiple requests coalesce at the earliest offset. That release survives edits, wins ties and drops remaining control events when it fires.
 - Release and resume reject generation zero with `TZDM_INVALID` and any other mismatch with `TZDM_STALE`, leaving state unchanged. Target the staged generation if present. A release may target the first pending graph. `tzdm_resume(e, generation)` returns `TZDM_BUSY` until the graph is acknowledged and the release frame has rendered. For example, after a release at offset 4, resume stays busy through four frames and can succeed after the fifth.
 - `tzdm_panic(e)` needs no generation. It cancels pending controls and any scheduled release and latches mute immediately for subsequent output. A later release still blocks resume. Samples already returned belong to the host. Raw processing continues. Only an explicit successful resume unmutes.
@@ -88,7 +89,7 @@ Addresses 257–260 are cable origins only and each connection uses one cable.
   including for key-up. An older generation returns `TZDM_STALE`. A host
   must handle refusal, clear stale session messages and never lose a release.
   Reorder, parameter changes and unrelated edits preserve held keys and
-  scheduled adapter events. Slot automation still needs explicit remapping.
+  scheduled adapter events. Use `tzdm_stage_remap` to keep slot automation.
 - Use `tzdm_stage_reset(e, plan)` for import, reset, lesson replacement or
   undo requiring fresh state, even when IDs match. Invalid candidates never
   clear events or state.

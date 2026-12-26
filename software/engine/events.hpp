@@ -25,12 +25,19 @@ struct Timeline {
         return true;
     }
 
-    // Slot automation is superseded by a complete plan. Keys and CC refer to
-    // the adapter, independent of node indices, and survive compatible edits.
-    void retainAdapter() {
+    // Compact in submission order for ties. An accepted control keeps its
+    // place even when later key-ups have filled the release reserve. Passing
+    // no map preserves tzdm_stage's original superseding-control semantics.
+    void retain(bool adapter, const Index* remap) {
         Index keep = 0;
-        for (Index i = 0; i < count; ++i)
-            if (queue[i].kind != Kind::control) queue[keep++] = queue[i];
+        for (Index i = 0; i < count; ++i) {
+            auto event = queue[i];
+            if (event.kind == Kind::control) {
+                if (!remap || remap[event.node] == absent) continue;
+                event.node = remap[event.node];
+            } else if (!adapter) continue;
+            queue[keep++] = event;
+        }
         count = keep;
     }
 

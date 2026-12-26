@@ -316,18 +316,23 @@ int tzdm_validate(const tzdm_plan* plan) {
     return validate(*plan);
 }
 
-static int stage(tzdm_engine* e, const tzdm_plan* plan, bool reset) {
+enum class Stage { replace, reset, remap };
+
+static int stage(tzdm_engine* e, const tzdm_plan* plan, Stage mode) {
     if (!e || !plan || !plan->generation) return TZDM_INVALID;
     if (plan->generation <= e->latest) return TZDM_STALE;
     if (e->pending) return TZDM_BUSY;
     if (const int error = tzdm_validate(plan)) return error;
     const auto& old = e->target();
+    Index remap[TZDM_NODES];
+    for (auto& target : remap) target = absent;
     for (Index i = 0; i < plan->count; ++i) {
         e->survivor[i] = absent;
-        if (reset) continue;
+        if (mode == Stage::reset) continue;
         for (Index j = 0; j < old.count; ++j) {
             if (plan->nodes[i].model == old.nodes[j].model && sameId(plan->nodes[i], old.nodes[j])) {
                 e->survivor[i] = j;
+                remap[j] = i;
                 break;
             }
         }
@@ -335,19 +340,17 @@ static int stage(tzdm_engine* e, const tzdm_plan* plan, bool reset) {
     auto& next = e->banks[e->active ^ 1];
     next.plan = *plan;
     const bool compatible = next.topology.prepare(next.plan, old, e->banks[e->active].topology, e->survivor);
-    if (!reset && compatible) {
-        e->timeline.retainAdapter();
-    } else {
-        e->timeline.count = 0;
-        e->adapter = {};
-    }
+    const bool keepAdapter = mode != Stage::reset && compatible;
+    e->timeline.retain(keepAdapter, mode == Stage::remap ? remap : nullptr);
+    if (!keepAdapter) e->adapter = {};
     e->latest = plan->generation;
     e->pending = true;
     return TZDM_OK;
 }
 
-int tzdm_stage(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, false); }
-int tzdm_stage_reset(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, true); }
+int tzdm_stage(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, Stage::replace); }
+int tzdm_stage_reset(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, Stage::reset); }
+int tzdm_stage_remap(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, Stage::remap); }
 
 static int schedule(tzdm_engine* e, Index generation, Event event) {
     if (!e || !generation) return TZDM_INVALID;

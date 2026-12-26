@@ -384,6 +384,57 @@ int saturation() {
     return 0;
 }
 
+// Observe every control, CC and owner release at its actual frame. The
+// adapter taps include one cable delay. Stage between submission and expiry.
+int fullRemap() {
+    constexpr Index before[] = {1, 9, 12}, after[] = {9, 1, 4};
+    for (Index tap = 0; tap < 3; ++tap) {
+        Handle e;
+        tzdm_plan a{2, 1, 2, before[tap], {
+            {"cv", stimulus, {}, {}}, {"keys", TZDM_MULT, {TZDM_CC1, TZDM_VELOCITY}, {}}
+        }};
+        CHECK(!tzdm_stage(e, &a));
+        for (Index owner = 0; owner < 16; ++owner)
+            CHECK(!tzdm_note_on(e, 1, 0, owner, 60, owner + 1));
+        CHECK(!tzdm_render(e, 2));
+        for (Index i = 64; i; --i) {
+            CHECK(!tzdm_set(e, 1, i + 7, 0, 0, 1 + (i - 1) % 8));
+            CHECK(!tzdm_cc1(e, 1, i + 7, i));
+        }
+        for (Index owner = 0; owner < 16; ++owner)
+            CHECK(!tzdm_note_off(e, 1, 85 - owner, owner, 60));
+        CHECK(!tzdm_render(e, 5));
+        tzdm_plan b{2, 2, 2, TZDM_GATE, {a.nodes[1], a.nodes[0]}};
+        CHECK(tzdm_stage_remap(e, &b) == TZDM_INVALID);
+        b.monitor = after[tap];
+        CHECK(!tzdm_stage_remap(e, &b));
+        CHECK(tzdm_set(e, 1, 0, 0, 0, 1) == TZDM_STALE);
+        CHECK(tzdm_set(e, 2, 0, 1, 0, 1) == TZDM_CAPACITY);
+        CHECK(tzdm_cc1(e, 2, 0, 0) == TZDM_CAPACITY);
+        CHECK(!tzdm_render(e, 0) && tzdm_generation(e) == 1);
+        a.generation = 3;
+        CHECK(tzdm_stage_remap(e, &a) == TZDM_BUSY);
+        for (Index frame = 5; frame < 96; ++frame) {
+            // At 128 remaining entries the reserve is still release-only.
+            if (frame == 16) CHECK(tzdm_cc1(e, 2, 0, 0) == TZDM_CAPACITY);
+            CHECK(!tzdm_render(e, 1));
+            const double control = frame < 8 ? 0 : frame > 71 ? 8 : 1 + (frame - 8) % 8;
+            const double cc = frame < 9 ? 0 : frame > 72 ? 64 : frame - 8;
+            const double velocity = frame < 71 ? 16 : frame > 85 ? 0 : 86 - frame;
+            const double value = tap == 0 ? control : (tap == 1 ? cc : velocity) * 5 / 127;
+            CHECK(e[0] == value && tzdm_generation(e) == 2);
+        }
+        // Reusing the slot, then restoring the ID, cannot revive old automation.
+        CHECK(!tzdm_set(e, 2, 3, 1, 0, 9));
+        a.nodes[0].id[0] = 'x';
+        CHECK(!tzdm_stage_remap(e, &a) && !tzdm_render(e, 1));
+        b.generation = 4;
+        CHECK(!tzdm_stage_remap(e, &b) && !tzdm_render(e, 4));
+        if (tap == 0) CHECK(e[2] == 0);
+    }
+    return 0;
+}
+
 int sparse() {
     Handle e;
     tzdm_plan plan{2, 1, 4, 22, {
@@ -428,6 +479,7 @@ extern "C" int checks() {
 #ifdef TZDM_VOICE
     if (const int line = notes()) return line;
     if (const int line = saturation()) return line;
+    if (const int line = fullRemap()) return line;
     if (const int line = sparse()) return line;
 #endif
     return commands();
