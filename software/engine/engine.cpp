@@ -1,4 +1,10 @@
 #include "engine.h"
+#ifdef TZDM_WIDE
+#include "wide.h"
+#ifndef TZDM_VOICE
+#error "The wide engine requires Zig voice kernels"
+#endif
+#endif
 #include "../dsp/processors.hpp"
 #ifdef __wasm__
 // Placement construction in fixed storage without a C++ runtime.
@@ -29,12 +35,14 @@ bool identifier(const char* id) {
     return true;
 }
 
-bool sameId(const tzdm_node& a, const tzdm_node& b) {
+template<class T>
+bool sameId(const T& a, const T& b) {
     for (Index i = 0; i < TZDM_ID; ++i)
         if (a.id[i] != b.id[i]) return false;
     return true;
 }
 
+#ifndef TZDM_WIDE
 bool supported(Index abi) {
 #ifdef TZDM_VOICE
     if (abi == TZDM_ABI2) return true;
@@ -43,6 +51,8 @@ bool supported(Index abi) {
 }
 
 Index stride(Index abi) { return abi == TZDM_ABI2 ? 8 : 4; }
+
+#endif
 
 bool inputSlot(Index model, Index slot) {
 #ifdef TZDM_TEST
@@ -66,6 +76,7 @@ Index outputs(Index abi, Index model) {
     return model == TZDM_AR || model == TZDM_FOLD ? 1 : 0;
 }
 
+#ifndef TZDM_WIDE
 bool output(const tzdm_plan& plan, Index address) {
     if (!address) return true;
     const Index width = stride(plan.abi);
@@ -73,7 +84,20 @@ bool output(const tzdm_plan& plan, Index address) {
     return node < plan.count && (address - 1) % width < outputs(plan.abi, plan.nodes[node].model);
 }
 
+#endif
+
+#ifdef TZDM_WIDE_FIXTURES
+#ifndef TZDM_WIDE
+#error "Wide fixtures require the private wide engine"
+#endif
+constexpr Index sparse = 0xf001;
+#endif
+
 const detail::Range* parameter(Index model, Index slot) {
+#ifdef TZDM_WIDE_FIXTURES
+    static constexpr detail::Range testVoltage{-12, 12, 0};
+    if (model == sparse && slot == 11) return &testVoltage;
+#endif
     static constexpr detail::Range ar[] = {Ar::rise, Ar::fall};
     static constexpr detail::Range fold[] = {Fold::fold, Fold::depth, Fold::bias, Fold::level};
     static constexpr detail::Range unit{0, 1, 0}, bipolar{-1, 1, 0};
@@ -92,6 +116,14 @@ const detail::Range* parameter(Index model, Index slot) {
 bool valid(const detail::Range* range, double value) {
     return range && value >= range->min && value <= range->max;
 }
+
+#ifdef TZDM_WIDE
+#include "wide-plan.hpp"
+#else
+using Node = tzdm_node;
+using Plan = tzdm_plan;
+using Scratch = tzdm_plan;
+constexpr Index playbackAbi = TZDM_ABI2;
 
 int validate(const tzdm_plan& plan) {
     if (plan.count > TZDM_NODES) return TZDM_CAPACITY;
@@ -124,6 +156,8 @@ int validate(const tzdm_plan& plan) {
     return TZDM_OK;
 }
 
+#endif
+
 #ifdef TZDM_VOICE
 extern "C" Index voice_high(const void*);
 extern "C" void voice_init(void*, Index);
@@ -152,7 +186,7 @@ struct State {
 #endif
     }
 
-    void process(const tzdm_node& node, const Input* in, double* out) {
+    void process(const Node& node, const Input* in, double* out) {
         const auto* p = node.param;
         switch (node.model) {
         case TZDM_OSC: {
@@ -180,6 +214,9 @@ struct State {
 };
 
 #include "events.hpp"
+#ifdef TZDM_WIDE
+#include "wide-bank.hpp"
+#else
 #include "topology.hpp"
 
 struct Bank {
@@ -222,6 +259,7 @@ struct Bank {
     }
 };
 
+#endif
 #include "probes.hpp"
 
 struct Audition {
@@ -229,7 +267,7 @@ struct Audition {
     Index node = 0, slot = 0;
     double original = 0;
 
-    void restore(tzdm_plan& plan) {
+    void restore(Plan& plan) {
         if (active) plan.nodes[node].param[slot] = original;
         *this = {};
     }
@@ -241,7 +279,7 @@ struct tzdm_engine {
     Audition audition{};
     uint64_t frame = 0;
     double rate;
-    tzdm_plan scratch{};
+    Scratch scratch{};
     Bank banks[2];
     Index active = 0;
     bool pending = false;
@@ -256,7 +294,7 @@ struct tzdm_engine {
 
     explicit tzdm_engine(double hz) : rate(hz) {}
 
-    const tzdm_plan& target() const { return banks[active ^ pending].plan; }
+    const Plan& target() const { return banks[active ^ pending].plan; }
 
     void swap() {
         auto& next = banks[active ^ 1];
@@ -279,6 +317,9 @@ struct tzdm_engine {
 
 #ifdef __wasm__
 namespace {
+#ifdef TZDM_WIDE
+static_assert(sizeof(tzdm_engine) <= 112 * 1024, "Wide engine exceeds the handle budget");
+#endif
 struct Slot {
     alignas(tzdm_engine) unsigned char bytes[sizeof(tzdm_engine)];
     bool used;
@@ -315,12 +356,15 @@ void tzdm_destroy(tzdm_engine* e) {
 #endif
 }
 
+#ifndef TZDM_WIDE
 uint32_t tzdm_plan_bytes() { return sizeof(tzdm_plan); }
 tzdm_plan* tzdm_plan_buffer(tzdm_engine* e) { return &e->scratch; }
+#endif
 uint32_t tzdm_generation(const tzdm_engine* e) { return e->banks[e->active].plan.generation; }
 const double* tzdm_volts(const tzdm_engine* e) { return e->volts; }
 const float* tzdm_monitor(const tzdm_engine* e) { return e->monitor; }
 
+#ifndef TZDM_WIDE
 int tzdm_connect(tzdm_plan* plan, Index source, Index port, Index destination, Index input) {
     if (!plan || plan->count > TZDM_NODES || source >= plan->count || destination >= plan->count ||
         !supported(plan->abi) || port >= outputs(plan->abi, plan->nodes[source].model) ||
@@ -367,14 +411,20 @@ int tzdm_connect_physical(tzdm_plan* plan, Index bytes, Index address, Index des
     return TZDM_OK;
 }
 
+#endif
+
 enum class Stage { replace, reset, remap };
 
-static int stage(tzdm_engine* e, const tzdm_plan* plan, Stage mode, bool physical = false) {
+static int stage(tzdm_engine* e, const Plan* plan, Stage mode, bool physical = false) {
     if (!e || !plan || !plan->generation) return TZDM_INVALID;
     if (plan->generation <= e->latest) return TZDM_STALE;
     if (e->pending || e->audition.pending) return TZDM_BUSY;
+#ifdef TZDM_WIDE
+    (void)physical; // Already checked and lowered by submit().
+#else
     const int error = physical ? tzdm_validate_physical(plan, sizeof(*plan)) : tzdm_validate(plan);
     if (error) return error;
+#endif
     const auto& old = e->target();
     Index remap[TZDM_NODES];
     for (auto& target : remap) target = absent;
@@ -391,6 +441,10 @@ static int stage(tzdm_engine* e, const tzdm_plan* plan, Stage mode, bool physica
     }
     auto& next = e->banks[e->active ^ 1];
     next.plan = *plan;
+#ifdef TZDM_WIDE
+    // Gather writes only occupied slots. Never inherit an unplugged value.
+    for (auto& inputs : next.in) for (auto& input : inputs) input = {};
+#endif
     const bool compatible = next.topology.prepare(next.plan, old, e->banks[e->active].topology, e->survivor);
     const bool keepAdapter = mode != Stage::reset && compatible;
     e->timeline.retain(keepAdapter, mode == Stage::remap ? remap : nullptr);
@@ -400,6 +454,9 @@ static int stage(tzdm_engine* e, const tzdm_plan* plan, Stage mode, bool physica
     return TZDM_OK;
 }
 
+#ifdef TZDM_WIDE
+#include "wide-stage.hpp"
+#else
 int tzdm_stage(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, Stage::replace); }
 int tzdm_stage_reset(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, Stage::reset); }
 int tzdm_stage_remap(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, Stage::remap); }
@@ -411,6 +468,8 @@ int tzdm_stage_physical_reset(tzdm_engine* e, const tzdm_plan* plan, Index bytes
     return bytes == sizeof(tzdm_plan) ? stage(e, plan, Stage::reset, true) : TZDM_INVALID;
 }
 
+#endif
+
 static int schedule(tzdm_engine* e, Index generation, Event event) {
     if (!e || !generation) return TZDM_INVALID;
     const auto& plan = e->target();
@@ -418,7 +477,7 @@ static int schedule(tzdm_engine* e, Index generation, Event event) {
     if (event.kind == Kind::control) {
         if (event.node >= plan.count ||
             !valid(parameter(plan.nodes[event.node].model, event.slot), event.value)) return TZDM_INVALID;
-    } else if (plan.abi != TZDM_ABI2) return TZDM_INVALID;
+    } else if (plan.abi != playbackAbi) return TZDM_INVALID;
     if (!event.off() && (e->muted || (e->releasing && event.offset >= e->releaseAt))) return TZDM_MUTED;
     if (e->timeline.add(event)) return TZDM_OK;
     if (event.off()) tzdm_panic(e); // even the dedicated release reserve filled
@@ -433,7 +492,7 @@ static int live(const tzdm_engine* e, Index generation) {
     if (!e || !generation) return TZDM_INVALID;
     if (e->pending) return TZDM_BUSY;
     if (generation != e->target().generation) return TZDM_STALE;
-    return e->target().abi == TZDM_ABI2 ? TZDM_OK : TZDM_INVALID;
+    return e->target().abi == playbackAbi ? TZDM_OK : TZDM_INVALID;
 }
 
 int tzdm_preview(tzdm_engine* e, Index generation, Index node, Index slot, double value) {
@@ -502,7 +561,7 @@ void tzdm_panic(tzdm_engine* e) {
     e->adapter = {};
     auto& active = e->banks[e->active];
     e->audition.restore(active.plan);
-    if (active.plan.abi == TZDM_ABI2 || e->target().abi == TZDM_ABI2) {
+    if (active.plan.abi == playbackAbi || e->target().abi == playbackAbi) {
         e->pending = false; // a cancelled generation cannot be staged again
         for (Index i = 0; i < active.plan.count; ++i)
             active.clear(i, active.topology.driven, e->rate);
