@@ -34,6 +34,13 @@ struct Fold : Module {
         kernel.reset();
     }
 
+#ifdef METAMODULE
+    // The 4ms empty-state loader calls this overload directly, without a ResetEvent.
+    void onReset() override {
+        kernel.reset();
+    }
+#endif
+
     // Rack sends this on insertion as well as on rate changes.
     void onSampleRateChange(const SampleRateChangeEvent& e) override {
         kernel.setSampleRate(e.sampleRate);

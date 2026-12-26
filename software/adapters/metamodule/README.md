@@ -34,7 +34,7 @@ cmake --build "$work/build" -j4
 python3 "$mm/proof.py" "$work/build"
 ```
 
-The SDK validates metadata and checks imports. The inspector reads the actual tar members, compares bytes with inputs and checks ARMv7 hard-float ELF32, init, SDK version export, SDK-2.4 marker, both manifests and exactly seven PNGs. Compare member hashes across builds because tar timestamps can change.
+The SDK validates metadata and checks imports. The inspector reads the actual tar members, compares bytes with inputs and checks ARMv7 hard-float ELF32, init, SDK version export, SDK-2.4 marker, both manifests and exactly seven PNGs. The .mmplugin archive is **not bit-reproducible**. The pinned SDK invokes `cmake -E tar cf` without a fixed timestamp. The timestamp and header checksum fields change across clean builds. Compare the ELF and PNG member hashes. Leave the SDK archive intact.
 
 ## Static graphics review
 
@@ -56,13 +56,20 @@ git clone https://github.com/4ms/metamodule "$work/fw"
   git submodule update --init firmware/lib/{cpputil,CoreModules,patch-serial,mdrivlib,thorvg/thorvg,flatbuffers,lvgl/lvgl} firmware/metamodule-plugin-sdk firmware/src/wifi/comm/flat
   git -C firmware/lib/patch-serial submodule update --init --recursive
   cd simulator
-  cmake --preset headless-min -DLOG_LEVEL=NONE -DEXT_BUILTIN_BRAND_PATHS="$mm" -DEXT_BUILTIN_BRAND_LIBNAMES=fold -DEXT_BUILTIN_BRAND_SLUGS=tzdm
+  cmake --preset headless-min -DTZDM_RESET_TEST=ON -DLOG_LEVEL=NONE -DEXT_BUILTIN_BRAND_PATHS="$mm" -DEXT_BUILTIN_BRAND_LIBNAMES=fold -DEXT_BUILTIN_BRAND_SLUGS=tzdm
   cmake --build build-headless -j4
 )
+"$work/fw/simulator/build-headless/simulator" --tzdm-reset-test
 python3 "$mm/simulate.py" "$work/fw/simulator/build-headless/simulator"
 ```
 
 The native layout checker verifies registration. The element dump reports eight positions and zero image sizes in headless mode. Three 48 kHz traces compare 16,384 float samples each with the direct kernel used by the Rack probe. The simulator has two audio inputs. Test IN alone, then IN with each CV separately. The reference includes the load balancer's 512 measured and 32 initial silent calls before frame zero. No samples are dropped. This does not execute the ARM binary.
+
+### Empty state reset
+
+[Firmware 2.4.3](https://github.com/4ms/metamodule/blob/11a7cd0c118b1e90cb01f8f1a74d779191071489/firmware/vcv_plugin/export/src/engine/Module.cpp#L54-L58) calls the parameterless `onReset()` when loading an empty state. The [SDK declares distinct virtual overloads](https://github.com/4ms/metamodule-plugin-sdk/blob/b40c239b7968a1684d06b90e2675ce509dfa7cb5/rack-interface/include/engine/Module.hpp#L336-L358). Both now clear the processor. The event handler keeps Rack's base call for parameter initialization. The parameterless handler is compiled only for MetaModule.
+
+The opt-in Linux GNU linker test dispatches `--tzdm-reset-test` to [reset.cpp](reset.cpp) and passes all other arguments to the original headless main. It runs a registered instance for 1,024 samples at +1 V, unpatches every input, checks for a residual signal, then calls the real `load_state("")`. Before the fix the next sample was −0.315056 V. Afterward 32 disconnected samples were exactly zero and all 4,064 samples after reconnection equalled a fresh instance with the same controls. This tests native reset behavior only. Installed firmware, patch persistence, ARM execution and device audio remain untested.
 
 ## Later external input trial
 

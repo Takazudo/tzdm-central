@@ -33,3 +33,9 @@ create_plugin(SOURCE_LIB fold PLUGIN_NAME tzdm
   PLUGIN_JSON "${CMAKE_CURRENT_BINARY_DIR}/plugin.json"
   SOURCE_ASSETS "${CMAKE_CURRENT_BINARY_DIR}/assets"
   DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/out")
+
+# Opt-in Linux headless probe. Only the test command intercepts main.
+if(METAMODULE_HEADLESS AND TZDM_RESET_TEST)
+  target_sources(simulator PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/reset.cpp")
+  target_link_options(simulator PRIVATE -Wl,--wrap=main)
+endif()
