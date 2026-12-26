@@ -8,7 +8,7 @@ export default function Playground() {
   const root = { current: null as HTMLElement | null };
   getScope().onActivate(() => activate(root.current!));
   return (
-    <section class="pg" ref={root} aria-label="Playground">
+    <section id="lesson" class="pg" ref={root} aria-label="Playground">
       <div class="pg-layout">
         <div class="pg-transport"></div>
         <div class="pg-stage">
@@ -34,7 +34,7 @@ export default function Playground() {
         </div>
       </div>
       <div class="pg-editor"></div>
-      <div class="pg-sheet"></div>
+      <div id="sheet" class="pg-sheet"></div>
     </section>
   );
 }

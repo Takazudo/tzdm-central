@@ -8,10 +8,44 @@ hide_toc: true
 
 <Playground />
 
+[Patch book](#patch-book) · [Modules](#modules) · [Hardware](#hardware) · [Software](#software)
+
 ## Patch book
 
-The sheet above follows your rack. For a physical patch, substitute a triangle oscillator, a looping linear envelope and a wavefolder with separate drive and offset inputs. Start with the monitor down. Match depth and bias by ear. These software sketches make no prediction about real circuit levels.
+### 01 · Folding a triangle
 
-**02 · One envelope, two jobs** (reading only). Split a gated ASR envelope through a buffered multiple. Use one copy for filter cutoff and the other for the mixer channel that carries the filtered oscillator.
+Start with the monitor low. Listen to one rise and fall. AR ENV drives FOLD CV, pushing more of the triangle past the folding threshold on each rise. Turn CV DEPTH down to hear that sweep shrink.
 
-**03 · Catch a voltage** (reading only). Clock a sample-and-hold with the looping envelope’s end pulse. Sample white noise, attenuate it through AO and send the result to oscillator pitch. Shorter cycles change notes faster.
+Move the green plug to BIAS CV. Now ENV shifts the triangle off centre, so one side folds before the other. CV DEPTH scales only the FOLD CV path. Turning it here leaves the offset sweep alone.
+
+聴き比べてみよう。緑のケーブルを BIAS CV に移すと、波形の片側が先に折り返します。
+
+Use **Print patch** on the current sheet above to keep your settings and cables. **Save JSON** lets you reopen the patch later.
+
+**I already have a source and envelope.** Send your triangle to FOLD IN and a looping linear envelope to FOLD CV. Monitor OUT and match the sweep by ear. Try BIAS CV with the same envelope.
+
+### 02 · One envelope, two jobs
+
+**Reading only.** Set AR to ASR. Patch a gate to SIG and ENV to B-MULT IN A. Take two A outputs to VCF FREQ CV and MIX4 CV 1. One envelope now opens the filter and raises the channel level together.
+
+Patch OSC TRI → FOLD IN, FOLD OUT → VCF IN and VCF LP → MIX4 IN 1. Lower LEVEL 1, raise its DEPTH and bring up MASTER while monitoring MIX4 OUT. VCF GAIN controls the unfiltered OUT. MIX4 silences the low-pass signal between notes.
+
+### 03 · Catch a voltage
+
+**Reading only.** Set AR to LOOP. Patch EOC → SH TRIG and NOISE WHITE → SH IN. Each end pulse catches a new value. Send SH OUT → AO IN and AO OUT → OSC 1V/OCT. Listen to OSC TRI. Start with ATTEN and OFFSET at zero. Increase ATTEN for wider jumps, then raise SLEW to slide between notes.
+
+## Modules
+
+Open a design for its board and engineering notes. Compare the drawings in the [panel viewer](/docs/panels/).
+
+<ModuleIndex />
+
+## Hardware
+
+Follow the [OSC](/docs/project/#tzdm-osc), [AR](/docs/project/#tzdm-ar) and [FOLD](/docs/project/#tzdm-fold) designs in the [engineering index](/docs/project/). The [signal checks](/docs/verification/signals/) simulate circuits. [Component evidence](/docs/components/) records part specifications. Physical designs remain [on hold](/docs/verification/holds/) pending [bench measurements](/docs/verification/bench/).
+
+Visit [Takazudo Modular](https://takazudomodular.com/) for modular synth guides and the [4ms MetaModule introduction](https://takazudomodular.com/products/metamodule-intro/).
+
+## Software
+
+The browser lesson uses software sketches of OSC, AR and FOLD. It makes no prediction about voltages on a built board. Rack and MetaModule work is experimental. For a separate browser instrument, explore [Zudo Web Synth](https://takazudomodular.com/zudo-web-synth/).

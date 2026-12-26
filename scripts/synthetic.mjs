@@ -16,6 +16,12 @@ for(const path of ['node_modules','doc/node_modules'])symlinkSync(resolve(path),
 cpSync('pnpm-workspace.yaml',scratch+'/pnpm-workspace.yaml')
 for(const dir of ['software/contracts','software/engine','software/web'])
   cpSync(dir,scratch+'/'+dir,{recursive:true,filter:path=>path===dir||path.endsWith('.mjs')})
+// Omit one dual-format family in this isolated build to catch hard-coded counts.
+const panelFile=docs+'/src/components/panels.json'
+const panels=JSON.parse(readFileSync(panelFile)).filter(p=>p.module!=='tzdm-ao')
+writeFileSync(panelFile,JSON.stringify(panels))
+const families=new Set(panels.map(p=>p.module)).size
+const alternatives=panels.filter(p=>p.units===1).length
 const source=docs+'/src/content/docs/project/catalog.mdx'
 const intro=readFileSync(source,'utf8').split('**No reviewed')[0]
 const snapshots=[{data:demo,bom},{data:{...demo,board:'panel'},bom}]
@@ -51,7 +57,12 @@ try{
     mkdirSync(process.env.SYNTHETIC_CAPTURES,{recursive:true})
     await p.screenshot({path:process.env.SYNTHETIC_CAPTURES+'/'+width+'-'+colorScheme+'.png',fullPage:true})
   }
-  console.log(width,colorScheme,'synthetic catalog passed')
+  await p.goto('http://fixture.test/docs/playground/')
+  const index=p.locator('.pg-index')
+  assert((await index.innerText()).includes(`${families} families · ${panels.length} panels · ${alternatives} with a 1U alternative`))
+  await index.getByRole('checkbox').check()
+  assert.equal(await index.locator('li:visible').count(),alternatives)
+  console.log(width,colorScheme,'synthetic catalog and reduced panel index passed')
   await p.close()
  }
 }finally{await browser.close()}

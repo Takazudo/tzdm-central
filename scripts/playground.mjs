@@ -3,12 +3,17 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { lesson } from '../software/contracts/lesson.mjs'
 import { migrateStudy } from '../software/contracts/patch.mjs'
-import { variants } from '../software/contracts/variants.mjs'
+import { playable, variants } from '../software/contracts/variants.mjs'
 
+const panels = JSON.parse(await readFile('doc/src/components/panels.json'))
+const families = new Set(panels.map(p => p.module))
+const oneU = panels.filter(p => p.units === 1)
 const browser = await chromium.launch({ executablePath: process.env.CHROME })
 const url = 'http://127.0.0.1:8831/docs/playground/'
 const preset = migrateStudy(lesson.patch)
 try {
+  for (const path of ['/playground-audio/missing.wasm', '/software/web/worklet.mjs', '/docs/playground/missing/'])
+    assert.equal((await fetch(new URL(path, url))).status, 404)
   for (const width of [1440, 390]) for (const colorScheme of ['light', 'dark']) {
     const viewport = { width, height: width === 390 ? 844 : 900 }
     const page = await browser.newPage({ viewport, colorScheme, hasTouch: true, locale: 'en-US' })
@@ -60,9 +65,53 @@ try {
       assert.ok(error <= 2, 'error ' + error)
       return error
     }
+    const audio = []
+    page.on('response', r => {
+      if (r.url().endsWith('/playground-audio/engine.wasm'))
+        audio.push([r.url(), r.headers()['content-type'].split(';')[0]])
+    })
+    await page.addInitScript(() => {
+      window.worklets = []
+      window.violations = []
+      const load = Worklet.prototype.addModule
+      Worklet.prototype.addModule = function (path, ...args) {
+        window.worklets.push(String(path))
+        return load.call(this, path, ...args)
+      }
+      document.addEventListener('securitypolicyviolation', e => window.violations.push(e.violatedDirective))
+    })
     await page.goto(url)
+    const index = page.locator('.pg-index')
+    const search = index.getByRole('searchbox')
+    const one = index.getByRole('checkbox')
+    const rows = index.locator('li:visible')
+    await search.waitFor()
+    assert.equal(await page.locator('[data-nav-category=project][aria-current=page]').count() > 0, true)
+    assert.ok((await index.innerText()).includes(`${families.size} families · ${panels.length} panels · ${oneU.length} with a 1U alternative`))
+    assert.equal(await rows.count(), families.size)
+    for (const p of panels) {
+      const row = rows.filter({ has: page.locator(`a[href="/docs/project/#${p.module}"]`) })
+      const status = playable[p.module] === p.id ? 'Playable here' : 'Reference'
+      assert.ok((await row.innerText()).includes(`${p.units}U · ${p.hp} HP · ${status}`))
+    }
+    await one.check()
+    assert.equal(await rows.count(), oneU.length)
+    await search.fill('  ENVELOPE ')
+    assert.equal(await rows.count(), 0)
+    assert.match(await index.getByRole('status').innerText(), /No matches/)
+    await one.uncheck()
+    assert.equal(await rows.count(), 1)
+    await search.fill('')
+    assert.equal(await rows.count(), families.size)
+    assert.deepEqual(audio, [])
+    assert.deepEqual(await page.evaluate(() => window.worklets), [])
     await click('Start audio')
     await at('canvas[data-frame]').waitFor()
+    assert.deepEqual(audio, [[new URL('/playground-audio/engine.wasm', url).href, 'application/wasm']])
+    const worklet = new URL('/playground-audio/worklet.js', url).href
+    assert.deepEqual(await page.evaluate(() => window.worklets), [worklet])
+    assert.match((await fetch(worklet)).headers.get('content-type'), /^(text|application)\/javascript/)
+    assert.deepEqual(await page.evaluate(() => window.violations), [])
     const cdp = await page.context().newCDPSession(page)
     async function drag(from, target, touch = false, cancel = false) {
       await at('.pg-stage').evaluate(n => n.scrollIntoView({ block: 'center' }))
@@ -100,6 +149,7 @@ try {
     await drag('tone.fold-cv', port('tone.bias-cv'))
     await waitFor('tone.bias-cv')
     assert.equal(await edits(), 2)
+    assert.match(await at('.pg-sheet').innerText(), /tone.bias-cv/)
     await scope()
     await drag('tone.bias-cv', button('Unplug'), true)
     await waitFor(null)
@@ -148,7 +198,7 @@ try {
   const rack = () => p.evaluate(() => JSON.parse(localStorage.getItem('tzdm.playground.v1')))
   const upload = buffer => app.locator('input[type=file]').setInputFiles({ name: 'rack.json', mimeType: 'application/json', buffer })
   await p.goto(new URL('/', url).href)
-  await p.locator('a[href="/docs/playground/"]:visible').first().click()
+  await p.getByRole('link', { name: 'Play a first patch', exact: true }).click()
   await p.waitForURL(url)
   await press('Reset patch')
   assert.deepEqual(await rack(), preset)
@@ -231,6 +281,10 @@ try {
   await unsupported.close()
   const staticPage = await browser.newPage({ javaScriptEnabled: false })
   await staticPage.goto(url)
+  assert.equal(await staticPage.locator('.pg-index li:visible').count(), families.size)
+  assert.equal(await staticPage.locator('.pg-index input:visible').count(), 0)
+  for (const id of ['lesson', 'sheet', 'patch-book', 'modules', 'hardware', 'software'])
+    assert.equal(await staticPage.locator('#' + id).count(), 1)
   assert.match(await staticPage.locator('.pg').innerText(), /110 Hz/)
   assert.equal(await staticPage.locator('.pg-face').count(), 3)
   console.log('Home, controls, duplication, monitor, files, print, recovery, history and static lesson passed')
