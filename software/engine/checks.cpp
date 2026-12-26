@@ -1,0 +1,267 @@
+#include "engine.h"
+#include "../dsp/processors.hpp"
+#ifndef __wasm__
+#include <cstdio>
+#endif
+
+namespace {
+using Index = uint32_t;
+#include "sinks.hpp"
+#define CHECK(condition) do { if (!(condition)) return __LINE__; } while (false)
+constexpr double nanValue = __builtin_nan("");
+
+struct Handle {
+    tzdm_engine* e;
+    explicit Handle(double rate = 48000) : e(tzdm_create(rate)) {}
+    ~Handle() { tzdm_destroy(e); }
+    operator tzdm_engine*() const { return e; }
+    double operator[](Index i) const { return tzdm_volts(e)[i]; }
+};
+
+int delay() {
+    Handle e;
+    tzdm_plan plan{1, 1, 4, 5, {
+        {"a", stimulus, {}, {}}, {"b", through, {}, {}},
+        {"c", through, {}, {}}, {"d", through, {}, {}}
+    }};
+    CHECK(tzdm_connect(&plan, 0, 0, 1, 0) == TZDM_OK);
+    CHECK(tzdm_connect(&plan, 0, 0, 2, 0) == TZDM_OK);
+    CHECK(tzdm_connect(&plan, 2, 0, 3, 0) == TZDM_OK);
+    CHECK(tzdm_connect(&plan, 3, 0, 1, 0) == TZDM_INVALID); // no second driver
+    CHECK(tzdm_connect(&plan, 2, 1, 1, 0) == TZDM_INVALID);
+    CHECK(tzdm_connect(&plan, 1, 0, 0, 0) == TZDM_INVALID);
+    for (Index i = 1; i <= 3; ++i) {
+        plan.monitor = i * 4 + 1;
+        plan.generation = i;
+        CHECK(tzdm_stage(e, &plan) == TZDM_OK);
+        CHECK(tzdm_set(e, i, 2, 0, 0, 0) == TZDM_OK);
+        CHECK(tzdm_set(e, i, 1, 0, 0, 8) == TZDM_OK);
+        CHECK(tzdm_render(e, 2) == TZDM_OK && e[0] == 0 && e[1] == 0);
+        CHECK(tzdm_render(e, 3) == TZDM_OK);
+        CHECK(e[0] == (i == 3 ? 0 : 8) && e[1] == (i == 3 ? 8 : 0) && !e[2]);
+        CHECK(tzdm_monitor(e)[i == 3 ? 1 : 0] == 0.25f);
+    }
+    // Feed the delayed impulse back on itself. Replace the cable at the boundary.
+    plan.generation++;
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK);
+    CHECK(tzdm_set(e, 4, 0, 0, 0, -9) == TZDM_OK);
+    CHECK(tzdm_render(e, 3) == TZDM_OK && e[2] == -9);
+    plan.generation++;
+    plan.nodes[3].input[0] = plan.monitor;
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK);
+    CHECK(tzdm_render(e, 2048) == TZDM_OK);
+    for (Index i = 0; i < 2048; ++i) CHECK(e[i] == -9 && tzdm_monitor(e)[i] == -0.25f);
+    // Delete the source and cable, then reuse the slot with a fresh ID.
+    plan.generation++;
+    plan.nodes[3].input[0] = 0;
+    plan.nodes[0] = {"new", stimulus, {}, {1}};
+    plan.nodes[1].input[0] = plan.nodes[2].input[0] = 0;
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK && tzdm_render(e, 1) == TZDM_OK && !e[0]);
+    return 0;
+}
+
+int gates() {
+    Handle e;
+    tzdm_plan plan{1, 1, 2, 5, {{"a", stimulus, {}, {}}, {"b", gate, {1}, {}}}};
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK);
+    const double volts[] = {-4, 1.99, 2, 2, 1.9, 1.21, 5, 1.2, 2.5, -1, 4};
+    for (Index n = 0; n < 11; ++n) CHECK(tzdm_set(e, 1, n, 0, 0, volts[n]) == TZDM_OK);
+    for (Index n = 0; n < 13; ++n) {
+        CHECK(tzdm_render(e, 1) == TZDM_OK);
+        CHECK(e[0] == ((n == 3 || n == 9 || n == 11) ? 5 : 0));
+    }
+    // One rising edge per period at 100 Hz, including bipolar lows.
+    plan.generation++;
+    plan.nodes[0] = {"pulse", TZDM_OSC, {}, {100}};
+    plan.nodes[1] = {"clock", gate, {4}, {}};
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK);
+    Index count = 0;
+    for (Index block = 0; block < 12; ++block) {
+        CHECK(tzdm_render(e, 480) == TZDM_OK);
+        for (Index i = 0; i < 480; ++i) {
+            if (e[i] == 5) ++count;
+            CHECK(e[i] == (i == 2 ? 5 : 0));
+        }
+    }
+    CHECK(count == 12);
+    return 0;
+}
+
+int edits() {
+    Handle live, reference, other(24000);
+    tzdm_plan plan{1, 1, 3, 9, {
+        {"a", TZDM_OSC, {}, {220}}, {"b", TZDM_AR, {}, {0.01, 0.02}},
+        {"c", TZDM_FOLD, {2, 5, 5}, {0.45, 0.625, 0, 1}}
+    }};
+    CHECK(tzdm_stage(live, &plan) == TZDM_OK && tzdm_generation(live) == 0);
+    CHECK(tzdm_stage(reference, &plan) == TZDM_OK);
+    plan.monitor = 5;
+    CHECK(tzdm_stage(other, &plan) == TZDM_OK);
+    CHECK(tzdm_render(live, 0) == TZDM_OK && !tzdm_generation(live));
+    CHECK(tzdm_render(live, 2049) == TZDM_CAPACITY && !tzdm_generation(live));
+    for (Index k = 0; k < 20; ++k) {
+        CHECK(tzdm_render(live, 257) == TZDM_OK);
+        const double expected[] = {0, 8, 4};
+        CHECK(tzdm_render(other, 240) == TZDM_OK);
+        CHECK(tzdm::dsp::detail::magnitude(other[0] - expected[k % 3]) < 1e-9);
+        CHECK(tzdm_render(reference, 257) == TZDM_OK);
+        for (Index i = 0; i < 257; ++i) CHECK(live[i] == reference[i]);
+        if (k == 0) {
+            // Move all modules and duplicate the OSC under a fresh ID.
+            plan = {1, 2, 4, 1, {
+                {"c", TZDM_FOLD, {10, 13, 13}, {0.45, 0.625, 0, 1}},
+                {"copy", TZDM_OSC, {}, {220}}, {"a", TZDM_OSC, {}, {220}},
+                {"b", TZDM_AR, {}, {0.01, 0.02}}
+            }};
+            CHECK(tzdm_stage(live, &plan) == TZDM_OK && tzdm_generation(live) == 1);
+            CHECK(tzdm_set(live, 1, 0, 0, 0, 110) == TZDM_STALE);
+            plan.generation++;
+            CHECK(tzdm_stage(live, &plan) == TZDM_BUSY);
+        }
+        if (k == 6) {
+            // Delete copy. All state, including FOLD history and delayed values, survives.
+            plan = {1, 3, 3, 9, {
+                {"a", TZDM_OSC, {}, {220}}, {"b", TZDM_AR, {}, {0.01, 0.02}},
+                {"c", TZDM_FOLD, {2, 5, 5}, {0.45, 0.625, 0, 1}}
+            }};
+            CHECK(tzdm_stage(live, &plan) == TZDM_OK);
+        }
+    }
+    CHECK(tzdm_generation(live) == 3);
+    plan.monitor = 2;
+    plan.generation++;
+    plan.nodes[0].id[0] = 'd';
+    CHECK(tzdm_stage(live, &plan) == TZDM_OK && tzdm_render(live, 32) == TZDM_OK && live[0] == -5);
+    plan.generation++;
+    plan.nodes[0] = {"d", TZDM_AR, {}, {0.1, 0.1}};
+    plan.nodes[2].input[0] = 0;
+    plan.monitor = 1;
+    CHECK(tzdm_stage(live, &plan) == TZDM_OK && tzdm_render(live, 2) == TZDM_OK);
+    CHECK(live[0] == 0 && live[1] > 0);
+    plan.generation++;
+    plan.nodes[0] = {"d", TZDM_OSC, {}, {220}};
+    plan.monitor = 2;
+    CHECK(tzdm_stage(live, &plan) == TZDM_OK && tzdm_render(live, 1) == TZDM_OK && live[0] == -5);
+    return 0;
+}
+
+int limits() {
+    CHECK(!tzdm_create(nanValue) && !tzdm_create(7999) && !tzdm_create(384001));
+    Handle e;
+    tzdm_plan plan{1, 1, 1, 1, {{"source", stimulus, {}, {1}}}};
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK && tzdm_render(e, 1) == TZDM_OK);
+    CHECK(tzdm_set(e, 1, 0, 0, 0, 3) == TZDM_OK);
+    CHECK(tzdm_stage(e, &plan) == TZDM_STALE);
+    plan.generation++;
+    plan.count = 33;
+    CHECK(tzdm_stage(e, &plan) == TZDM_CAPACITY);
+    plan.count = 32;
+    for (Index i = 1; i < 32; ++i) {
+        plan.nodes[i] = {"fx", TZDM_FOLD, {1, 1, 0}, {1, -1, -1, 1}};
+        plan.nodes[i].id[2] = char('a' + i / 10);
+        plan.nodes[i].id[3] = char('0' + i % 10);
+    }
+    for (Index i = 1; i <= 3; ++i) plan.nodes[i].input[2] = 1; // 65
+    CHECK(tzdm_stage(e, &plan) == TZDM_CAPACITY);
+    plan.nodes[3].input[2] = 0;
+    plan.monitor = 129;
+    CHECK(tzdm_stage(e, &plan) == TZDM_INVALID);
+    plan.monitor = 6;
+    CHECK(tzdm_stage(e, &plan) == TZDM_INVALID);
+    plan.monitor = 125;
+    plan.nodes[1].input[0] = 2;
+    CHECK(tzdm_stage(e, &plan) == TZDM_INVALID);
+    plan.nodes[1].input[0] = 1;
+    const auto original = plan.nodes[1];
+    for (int i = 0; i < 7; ++i) {
+        switch (i) {
+        case 0: plan.nodes[1] = plan.nodes[2]; break;
+        case 1: plan.nodes[1].param[3] = nanValue; break;
+        case 2: plan.nodes[1].param[0] = 1.001; break;
+        case 3: plan.nodes[1].model = 99; break;
+        case 4: plan.nodes[1].id[0] = '9'; break;
+        case 5: plan.nodes[1].id[2] = 0; break;
+        case 6: plan.abi = 42; break;
+        }
+        CHECK(tzdm_stage(e, &plan) == TZDM_INVALID);
+        plan.nodes[1] = original;
+        plan.abi = 1;
+    }
+    CHECK(tzdm_render(e, 1) == TZDM_OK && e[0] == 3 && tzdm_generation(e) == 1);
+    CHECK(tzdm_validate(&plan) == TZDM_OK);
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK); // 32 modules, 64 cables
+    CHECK(tzdm_render(e, 2048) == TZDM_OK && tzdm_generation(e) == 2 && e[2000] != 0);
+    // Real self-feedback after excitation, with no external writer at IN.
+    plan.generation++;
+    plan.nodes[31].input[0] = plan.monitor;
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK);
+    bool signal = false;
+    for (int k = 0; k < 16; ++k) {
+        CHECK(tzdm_render(e, 2048) == TZDM_OK);
+        for (Index i = 0; i < 2048; ++i) {
+            CHECK(e[i] >= -10 && e[i] <= 10);
+            signal |= e[i] != 0;
+        }
+    }
+    CHECK(signal);
+    plan = {1, 4, 0, 0, {}};
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK && tzdm_render(e, 1) == TZDM_OK);
+    CHECK(!e[0] && !tzdm_monitor(e)[0]);
+    return 0;
+}
+
+int commands() {
+    Handle e;
+    tzdm_plan plan{1, 1, 1, 1, {{"src", stimulus, {}, {1}}}};
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK);
+    CHECK(tzdm_set(e, 1, 0, 0, 1, 0) == TZDM_INVALID);
+    CHECK(tzdm_set(e, 1, 0, 0, 0, nanValue) == TZDM_INVALID);
+    CHECK(tzdm_set(e, 1, 0, 0, 0, 2) == TZDM_OK);
+    CHECK(tzdm_set(e, 1, 0, 0, 0, 3) == TZDM_OK);
+    CHECK(tzdm_set(e, 1, 2, 0, 0, 4) == TZDM_OK);
+    CHECK(tzdm_render(e, 1) == TZDM_OK && e[0] == 3); // FIFO, last value wins
+    plan.generation++;
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK);
+    CHECK(tzdm_release(e, 1, 0) == TZDM_STALE);
+    CHECK(tzdm_render(e, 2) == TZDM_OK && e[0] == 1 && e[1] == 1);
+    for (Index n = 0; n < TZDM_EVENTS; ++n)
+        CHECK(tzdm_set(e, 2, TZDM_EVENTS - n, 0, 0, 3) == TZDM_OK);
+    CHECK(tzdm_set(e, 2, 0, 0, 0, 4) == TZDM_CAPACITY);
+    CHECK(tzdm_release(e, 2, 8) == TZDM_OK && tzdm_release(e, 2, 3) == TZDM_OK);
+    CHECK(tzdm_resume(e, 2) == TZDM_BUSY && tzdm_set(e, 2, 3, 0, 0, 4) == TZDM_MUTED);
+    CHECK(tzdm_render(e, 2) == TZDM_OK && e[0] == 1 && e[1] == 3);
+    plan.generation++;
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK); // accepted release survives edit
+    CHECK(tzdm_render(e, 2) == TZDM_OK && tzdm_monitor(e)[0] > 0 && !tzdm_monitor(e)[1]);
+    CHECK(tzdm_resume(e, 2) == TZDM_STALE && tzdm_resume(e, 3) == TZDM_OK);
+    CHECK(tzdm_set(e, 3, 0, 0, 0, -2) == TZDM_OK);
+    CHECK(tzdm_set(e, 3, 1, 0, 0, 5) == TZDM_OK);
+    CHECK(tzdm_release(e, 3, 1) == TZDM_OK);
+    CHECK(tzdm_render(e, 3) == TZDM_OK && e[0] == -2 && e[2] == -2);
+    CHECK(tzdm_monitor(e)[0] < 0 && !tzdm_monitor(e)[1]);
+    CHECK(tzdm_resume(e, 3) == TZDM_OK);
+    for (Index n = 0; n < TZDM_EVENTS; ++n) CHECK(tzdm_set(e, 3, n, 0, 0, 8) == TZDM_OK);
+    tzdm_panic(e);
+    CHECK(tzdm_render(e, 1) == TZDM_OK && !tzdm_monitor(e)[0] && e[0] == -2);
+    CHECK(tzdm_set(e, 3, 0, 0, 0, 5) == TZDM_MUTED);
+    CHECK(tzdm_resume(e, 3) == TZDM_OK && tzdm_render(e, 1) == TZDM_OK && tzdm_monitor(e)[0] < 0);
+    return 0;
+}
+} // namespace
+
+extern "C" int checks() {
+    if (const int line = delay()) return line;
+    if (const int line = gates()) return line;
+    if (const int line = edits()) return line;
+    if (const int line = limits()) return line;
+    return commands();
+}
+
+#ifndef __wasm__
+int main() {
+    if (const int line = checks()) {
+        std::fprintf(stderr, "Failed at checks.cpp:%d\n", line);
+        return 1;
+    }
+}
+#endif

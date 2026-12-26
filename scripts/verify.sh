@@ -7,6 +7,7 @@ node catalog/where-used.mjs --check
 python3 panels/export.py --check
 pnpm test:contracts
 pnpm test:dsp
+pnpm test:engine
 python3 prints/rings.py --check
 python3 prints/lamp_rod.py --check
 python3 signals/test.py
