@@ -71,7 +71,7 @@ def plugin(root, group, circuits, designs):
     require(result is None, f"{group}: validator must raise on failure and return None on success")
 
 
-def load_group(root, catalog_data, group):
+def load_group(root, catalog_data, group, *, fixtures=False):
     names, identities = catalog_data
     require(group[0:1] in ("C", "D") and group[1:] in GROUPS, f"unknown group {group}")
     circuit_group = "C" + group[1:]
@@ -80,6 +80,8 @@ def load_group(root, catalog_data, group):
     for key, identity in expected.items():
         try:
             check_circuit(circuits[key], identity)
+            require(circuits[key]["scope"] == ("fixture" if fixtures else "proposal"),
+                    "wrong record scope")
             artifacts(root / circuit_group, circuits[key])
         except ValueError as exc:
             raise ValueError(f"{circuit_group}/{key}: {exc}") from exc
@@ -102,10 +104,10 @@ def load_group(root, catalog_data, group):
     return index, rows
 
 
-def load_all(root, catalog_data):
+def load_all(root, catalog_data, *, fixtures=False):
     index, rows = [], []
     for number in GROUPS:
-        entries, summary = load_group(root, catalog_data, "D" + number)
+        entries, summary = load_group(root, catalog_data, "D" + number, fixtures=fixtures)
         index.extend(entries)
         rows.extend(summary)
     require([e["key"] for e in index] == list(catalog_data[1]), "incomplete index")

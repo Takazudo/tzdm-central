@@ -22,7 +22,9 @@ def check_design(row: Design, circuit: Circuit):
     typed(row, Design, circuit["key"])
     require(row["key"] == circuit["key"] and row["family"] == circuit["family"], "design identity")
     require(row["circuit_sha256"] == digest(circuit), "stale circuit")
-    controls = {c["id"] for c in circuit["controls"] + circuit["supplemental"]}
+    require(row["scope"] == circuit["scope"], "mixed record scope")
+    stable = {c["id"] for c in circuit["controls"]}
+    controls = stable | {c["id"] for c in circuit["supplemental"]}
     require(unique((x["id"] for x in row["layouts"]), "layouts") == {"Compact", "Play"},
             "need Compact and Play")
     shapes, widths = [], {}
@@ -41,7 +43,8 @@ def check_design(row: Design, circuit: Circuit):
         unique(((p["x"], p["y"]) for p in points), "coincident controls")
         for p in points:
             require(0 < p["x"] < width and 0 < p["y"] < 128.5, "control outside panel")
-        shapes.append(geometry(points, width))
+        # A moved accessory alone must not make the two functional layouts distinct.
+        shapes.append(geometry([p for p in points if p["control"] in stable], width))
     require(all(a != b for a, b in zip(*shapes)), "cloned layout")
     unique((x["grouping"] for x in row["layouts"]), "grouping")
     selected = widths[row["selected"]]
@@ -56,7 +59,7 @@ def check_design(row: Design, circuit: Circuit):
 def index_entry(name: str, identity: Identity, circuit: Circuit, design: Design) -> IndexEntry:
     key = circuit["key"]
     pop = circuit["population"]
-    entry = dict(version=1, key=key, family=circuit["family"], hold=True, tests="NOT RUN",
+    entry = dict(scope=circuit["scope"], version=1, key=key, family=circuit["family"], hold=True, tests="NOT RUN",
                  name=name, path=f"/docs/prototype/{key[:4].lower()}/",
                  circuit_group=identity["circuit_group"], design_group=identity["design_group"],
                  selected=design["selected"], hp=min(x["hp"] for x in design["layouts"]),
@@ -87,7 +90,7 @@ def coverage(circuit: Circuit, design: Design):
         view["parts"] = [{k: p[k] for k in ("control", "x", "y")} for p in layout["parts"]
                          if p["control"] in controls]
         layouts.append(view)
-    return dict(key=circuit["key"], patch=circuit["patch"], controls=controls, hold=circuit["hold"],
+    return dict(scope=circuit["scope"], key=circuit["key"], patch=circuit["patch"], controls=controls, hold=circuit["hold"],
                 blocks=diagram["blocks"], edges=diagram["edges"], needs=pop["needs"],
                 fitted=pop["fitted"], lines=lines, layouts=layouts, selected=design["selected"],
                 reject_test=design["reject_test"], selection_reason=design["selection_reason"],

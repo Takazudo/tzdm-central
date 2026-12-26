@@ -23,7 +23,7 @@ REMOVALS = {"P021": ("sWINDOW", ["sWINA", "sWINB"]), "P055": ("iPACE", ["iHI", "
 
 def fixture(identity):
     key = identity["key"]
-    header = dict(version=1, hold=True, tests="NOT RUN", key=key, family=identity["family"])
+    header = dict(scope="fixture", version=1, hold=True, tests="NOT RUN", key=key, family=identity["family"])
     controls, needs, lines = [], [], []
 
     def add(instance, block, kind, role, panel):
@@ -116,7 +116,21 @@ def mutations(identity):
         ("expected", lambda c: c.update(hold=1)),
         ("extra", lambda c: c.update(released=True)),
     ]
+    def move_accessory_only(d):
+        compact, play = d["layouts"]
+        play["parts"] = copy.deepcopy(compact["parts"])
+        play["parts"][-1]["x"] += 2
+
+    def rescale(d):
+        compact, play = d["layouts"]
+        play["parts"] = copy.deepcopy(compact["parts"])
+        for point in play["parts"]:
+            point["x"] = point["x"] * 0.9 + 1
+
     bad_designs = [
+        ("mixed record scope", lambda d: d.update(scope="proposal")),
+        ("cloned layout", move_accessory_only),
+        ("cloned layout", rescale),
         ("cloned layout", lambda d: d["layouts"][1].update(parts=d["layouts"][0]["parts"])),
         ("insufficient margin", lambda d: d["layouts"][0]["margins"][0].update(actual_mm=0.59)),
         ("missing margins", lambda d: d["layouts"][1].update(margins=[])),
@@ -181,18 +195,26 @@ def self_test(data):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         populate(root, identities)
-        index, rows = load_all(root, data)
+        reject("wrong record scope", lambda: load_all(root, data))
+        index, rows = load_all(root, data, fixtures=True)
         require(len(index) == 390 and sum(len(r["controls"]) for r in rows) == 4763, "projection")
-        load_group(root, data, "C01")
+        load_group(root, data, "C01", fixtures=True)
         reject("unsafe path", lambda: owned(root, "C01/../D01/records.json"))
         first = root / "C01/records.json"
         rows_c = decode(first.read_text(encoding="utf-8"))
         first.write_text(json.dumps(rows_c[:-1]), encoding="utf-8")
-        reject("exactly its 15", lambda: load_all(root, data))
+        reject("exactly its 15", lambda: load_all(root, data, fixtures=True))
         first.write_text(json.dumps(rows_c), encoding="utf-8")
         (root / "panel-tools/validate.py").write_text("def validate_group(*a): return False\n")
-        reject("must raise", lambda: load_group(root, data, "D01"))
+        reject("must raise", lambda: load_group(root, data, "D01", fixtures=True))
+        (root / "panel-tools/validate.py").unlink()
+        reject("missing or empty", lambda: load_group(root, data, "D01", fixtures=True))
+        csv_path = root / "C01/P001-Core.csv"
+        saved = csv_path.read_bytes()
+        csv_path.write_text("instance,line\n", encoding="utf-8")
+        reject("CSV differs", lambda: load_group(root, data, "C01", fixtures=True))
+        csv_path.write_bytes(saved)
         (root / "C01/diagram.svg").unlink()
-        reject("missing or empty", lambda: load_group(root, data, "C01"))
+        reject("missing or empty", lambda: load_group(root, data, "C01", fixtures=True))
     print("Verified pilot changes, ownership, plugin failure, JSON keys, paths and partial rejection")
     return rows

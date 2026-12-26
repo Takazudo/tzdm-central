@@ -26,6 +26,7 @@ class Identity(TypedDict):
 
 
 class Study(TypedDict):
+    scope: Literal["proposal", "fixture"]
     version: Literal[1]
     key: str
     family: str

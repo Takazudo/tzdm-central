@@ -51,7 +51,7 @@ P021-B divides WINDOW into WINA and WINB. P055-B replaces PACE with HI and LO. P
 
 For study number *n* the two-digit group number is `1 + (n - 1) // 5`. The following paths are relative to `prototype/`. The groups run from C01/D01 for P001–P005 through C26/D26 for P126–P130. Each group owns its own directory and `records.json` array of exactly 15 independent records. Order on disk is free. The join uses study order then Core, A and B. A group contains its own nonempty supporting files. Use relative slash paths with letters, digits, underscores, dots and hyphens, without symlinks or traversal.
 
-[The executable schema](shared/schema.py) defines all required JSON fields and enums. No additional properties, duplicate keys, blank strings, non-finite numbers or boolean quantities. A nullable field must be present with a value or JSON null. Use empty arrays for inapplicable lists. All records carry integer `version: 1`, `hold: true`, `tests: "NOT RUN"`, key and family. New wire fields need a coordinated contract change. Put domain-specific working data in sibling files.
+[The executable schema](shared/schema.py) defines all required JSON fields and enums. No additional properties, duplicate keys, blank strings, non-finite numbers or boolean quantities. A nullable field must be present with a value or JSON null. Use empty arrays for inapplicable lists. Real groups require `scope: "proposal"`. Self-test requires `scope: "fixture"` and preserves it through index and export. All records carry integer `version: 1`, `hold: true`, `tests: "NOT RUN"`, key and family. New wire fields need a coordinated contract change. Put domain-specific working data in sibling files.
 
 ### Circuit group
 
