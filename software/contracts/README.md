@@ -49,7 +49,9 @@ rack.sound.monitor = 'second.out'
 const saved = saveRack(rack)
 ```
 
-Check the file size before reading it. `openPatch(text)` also caps UTF-8 at 32 KiB before parsing. `readStudy` returns all seven settings, the wave ID and an envelope route of 0 (unplugged), 1 (FOLD CV) or 2 (BIAS CV). `migrateStudy` orders source, motion and tone deterministically, with audio first and modulation second. The optional envelope cable may be absent. `toStudy` throws on extra data or unsupported topology. Unknown revisions, fields and inactive ports fail closed. No missing value is silently filled during validation.
+Check the file size before reading it. Pass the original text to `openPatch(text)`. Parsing it first would discard earlier values of repeated keys. Imports allow at most 32 KiB of UTF-8 and 32 levels of nested objects and arrays. Keys must be unique within each object after decoding JSON escapes, even if both values are identical.
+
+`readStudy` returns all seven settings, the wave ID and an envelope route of 0 (unplugged), 1 (FOLD CV) or 2 (BIAS CV). `migrateStudy` orders source, motion and tone deterministically, with audio first and modulation second. The optional envelope cable may be absent. `toStudy` throws on extra data or unsupported topology. Unknown revisions, fields and inactive ports fail closed. No missing value is silently filled during validation.
 
 An editable rack has `format`, `version`, `sound` and optionally `view` and `bindings`. Use `createInstance` for explicit defaults and revision pins. The caller assigns each new instance a fresh, persistent ID of 1–48 lowercase ASCII letters, digits or hyphens, starting with a letter. Never recycle a live ID when moving or duplicating a module.
 

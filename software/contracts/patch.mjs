@@ -2,7 +2,7 @@ import { models, freeze } from './models.mjs'
 import { playable, variants } from './variants.mjs'
 
 export const limits = freeze({
-  bytes: 32 * 1024, modules: 32, cables: 64, bindings: 32, undo: 32,
+  bytes: 32 * 1024, jsonDepth: 32, modules: 32, cables: 64, bindings: 32, undo: 32,
   idLength: 48, coordinate: 16384, minZoom: 0.125, maxZoom: 8,
 })
 
@@ -222,8 +222,37 @@ function checkSize(text) {
     new TextEncoder().encode(text).byteLength <= limits.bytes, 'Expected at most 32 KiB of UTF-8 JSON')
 }
 
+// JSON.parse (including a reviver) only exposes the last value of each key.
+// Check raw member names first. Leave the full JSON grammar to the native parser.
+function checkMemberNames(text) {
+  const stack = []
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (c === '{' || c === '[') {
+      requireValue(stack.length < limits.jsonDepth, 'JSON nesting limit exceeded')
+      stack.push(c === '{' ? new Set() : null)
+    } else if (c === '}' || c === ']') {
+      stack.pop()
+    } else if (c === '"') {
+      const start = i
+      while (++i < text.length && text[i] !== '"') {
+        if (text[i] === '\\') i++ // skip the escaped character, including a quote or backslash
+      }
+      const names = stack.at(-1)
+      if (!names) continue
+      let next = i + 1
+      while (next < text.length && /[ \t\r\n]/.test(text[next])) next++
+      if (text[next] !== ':') continue
+      const name = JSON.parse(text.slice(start, i + 1))
+      requireValue(!names.has(name), 'Duplicate JSON member')
+      names.add(name)
+    }
+  }
+}
+
 export function openPatch(text) {
   checkSize(text)
+  checkMemberNames(text)
   const patch = JSON.parse(text)
   return patch?.format === 'tzdm.patch' ? migrateStudy(patch) : validateRack(patch)
 }

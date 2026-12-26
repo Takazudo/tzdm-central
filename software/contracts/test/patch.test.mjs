@@ -217,3 +217,90 @@ test('unexpected fields, getter values and sparse arrays cannot disappear during
   assert.throws(() => saveRack(other))
   assert.throws(() => openPatch(saveRack(fresh()).replace('{"format"', '{"__proto__":{},"format"')))
 })
+
+function rejectImport(original, text, expected) {
+  const { active, undo } = original
+  const before = structuredClone(original)
+  let state = original
+  assert.throws(() => openPatch(text), expected)
+  assert.throws(() => { state = importState(state, text) }, expected)
+  assert.equal(state, original)
+  assert.equal(state.active, active)
+  assert.equal(state.undo, undo)
+  assert.deepEqual(state, before)
+}
+
+test('duplicate JSON members never replace the lesson or modify populated undo history', () => {
+  const legacy = JSON.stringify(lesson.patch)
+  const rack = saveRack(editable())
+  const initial = importState(null, legacy)
+  const current = importState(initial, rack)
+  const empty = '{"format":"tzdm.rack","version":1,"sound":{"modules":[],"cables":[],"monitor":null}}'
+  // Keep these as raw text. Constructing an object would already lose one value.
+  for (const [source, member, extra] of [
+    [empty, '"version":1', '"version":2'],
+    [legacy, '"version":1', '"version":1'],
+    [legacy, '"hz":110', '"hz":1e999'],
+    [legacy, '"from":"source.tri"', '"from":"source.pul"'],
+    [rack, '"dspRevision":1', '"dspRevision":99'],
+    [rack, '"from":"source.tri"', '"fr\\u006fm":"source.pul"'],
+    [rack, '"depth":0.38', '"\\u0064epth" \n:\t-1e999'],
+    [rack, '"x":12', '"\\u0078":12'],
+    [rack, '"target":"tone.fold"', '"target":"tone.level"'],
+  ]) {
+    assert(source.includes(member))
+    for (const pair of [[extra, member], [member, extra]]) {
+      const text = source.replace(member, pair.join(','))
+      assert.doesNotThrow(() => JSON.parse(text))
+      rejectImport(initial, text, /Duplicate JSON member/)
+      rejectImport(current, text, /Duplicate JSON member/)
+    }
+  }
+  // A nested value between the two keys must not reset the outer object's set.
+  rejectImport(current, empty.slice(0, -1) + ', "vers\\u0069on" : 1}', /Duplicate JSON member/)
+  rejectImport(current, '{"a":[{"b":[{"\\u006b":1,"k":1}]}]}', /Duplicate JSON member/)
+  rejectImport(current, '{"a\\"b":1,"a\\u0022b":1}', /Duplicate JSON member/)
+})
+
+test('raw JSON grammar, depth and numeric bounds fail before adoption', () => {
+  const text = JSON.stringify(lesson.patch)
+  const initial = importState(null, text)
+  for (const token of ['01', '+110', '.1', '1.', '1e', '1e+', '0x6e', 'NaN', '-Infinity', '110 110']) {
+    rejectImport(initial, text.replace('"hz":110', '"hz":' + token), SyntaxError)
+  }
+  for (const token of ['1e999', '-1E999', '4.41e2']) {
+    rejectImport(initial, text.replace('"hz":110', '"hz":' + token), /Out of range: hz/)
+  }
+  for (const malformed of [
+    '', '[]{}', '{"a":}', '{"a":1,}', '{"bad\\u0x01":1}', '{"a":"\\q"}',
+    '{"a":"unterminated\\', '{"a":[1,]}', '{"a":[1}', text + '\u0000',
+  ]) rejectImport(initial, malformed, SyntaxError)
+  const nested = count => '['.repeat(count) + '{"k":1,"k":2}' + ']'.repeat(count)
+  rejectImport(initial, nested(limits.jsonDepth - 1), /Duplicate JSON member/)
+  rejectImport(initial, nested(limits.jsonDepth), /JSON nesting/)
+  rejectImport(initial, '['.repeat(16000) + '0' + ']'.repeat(16000), /JSON nesting/)
+  rejectImport(initial, '{"a":'.repeat(1000) + '0' + '}'.repeat(1000), /JSON nesting/)
+})
+
+test('valid escapes, repeated keys in sibling objects, JSON whitespace and exponents still import', () => {
+  const study = JSON.stringify(lesson.patch)
+    .replace('"version":1', '"\\u0076ersion" \t:\r\n 1.0')
+    .replace('"source.tri"', '"source\\u002etri"')
+    .replace('"hz":110', '"h\\u007a":1.1E+02')
+  const initial = importState(null, study)
+  assert.deepEqual(initial.active, fresh())
+  const rack = editable()
+  const text = JSON.stringify(rack, null, '\t')
+    .replace('"format"', '"f\\u006frmat"')
+    .replace('"tzdm.rack"', '"tzdm.\\u0072ack"')
+    .replace('-0.1', '-1e-1')
+  const next = importState(initial, text)
+  assert.deepEqual(next.active, rack)
+  assert.equal(next.undo.length, 1)
+  assert.equal(next.undo[0], initial.active)
+  assert.equal(initial.undo.length, 0)
+  // Braces, quotes, backslashes and colons inside strings are data. The
+  // unknown format should reach the semantic check without a spurious duplicate.
+  const punctuation = JSON.stringify({ format: '}"format":{\\', version: 1, sound: {} })
+  rejectImport(next, punctuation, /Unsupported rack/)
+})
