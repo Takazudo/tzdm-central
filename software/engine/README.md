@@ -21,6 +21,10 @@ node software/engine/build.mjs wasm "$out/engine.wasm"
 
 The [build script](build.mjs) prints compiler versions, sizes and SHA-256 digests. Link the object using the C++ linker and include [engine.h](engine.h) from C or C++. The Wasm file is freestanding, requires bulk memory, has no imports and exports `memory` plus the C entry points. It reserves 1 MiB with a 128 KiB stack and cannot grow. Rebuild from source for a host. No binary is checked in or published by these commands.
 
+The [private wide plan study](wide.md) uses a separate build and a checked
+ABI 3 entry. It leaves these build commands, shipped images, APIs and host
+capabilities unchanged.
+
 ## Host interface
 
 1. Call `tzdm_create(rate)` outside the callback with the actual sample rate, 8000–384000 Hz. Check for null. A native handle owns one allocation. Each Wasm instance has four fixed slots. Handles own separate state, queues and buffers. Serialize access to each handle and use it only until `tzdm_destroy`. Use a fresh handle for a new rate or session. Discard messages for old sessions before calling the API.

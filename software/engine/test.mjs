@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { compileRack as combined } from './compile-v2.mjs'
+import { testWide } from './wide-test.mjs'
 import { testVoice } from './voice-test.mjs'
 import { build } from './build.mjs'
 import { compileRack, slots } from './compile.mjs'
@@ -40,7 +41,7 @@ async function packageBoundary() {
   assert.deepEqual(compilePhysicalRack(rack, 37), combined(voiceLesson.patch, 37))
   assert.equal(physicalRuntime.probeAddress(rack.sound.modules, 'motion.sig'), 265)
   for (const path of ['compile-v3.mjs', 'physical-test', 'physical-test.mjs', 'voice-test.mjs',
-    'measure.mjs', 'engine.cpp', 'engine.h', 'probes.hpp', 'package.json']) {
+    'wide-build', 'compile-wide', 'wide.h', 'wide-test.mjs', 'measure.mjs', 'engine.cpp', 'engine.h', 'probes.hpp', 'package.json']) {
     await assert.rejects(import('@tzdm/engine/' + path), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
   }
   console.log('PASS engine package exports, physical compiler and runtime, private paths blocked')
@@ -196,6 +197,7 @@ try {
   console.log('PASS native vs production Wasm, no imports, fixed memory,', compared,
     'frames, maximum difference', maxVolts, 'V and', maxMonitor, 'monitor units')
   testVoice(api, temp, rates)
+  testWide(api, temp)
 } finally {
   rmSync(temp, { recursive: true, force: true })
 }

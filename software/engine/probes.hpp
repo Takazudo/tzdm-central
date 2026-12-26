@@ -11,7 +11,7 @@ struct ProbeSet {
     tzdm_reading data[TZDM_PROBES]{};
     Index count = 0;
 
-    int select(const tzdm_plan& plan, const Index* addresses, Index size) {
+    int select(const Plan& plan, const Index* addresses, Index size) {
         if (size > TZDM_PROBES) return TZDM_CAPACITY;
         if (size && !addresses) return TZDM_INVALID;
         Tap next[TZDM_PROBES]{};
@@ -21,22 +21,38 @@ struct ProbeSet {
                 if (a == next[j].address) return TZDM_INVALID;
             auto& tap = next[i];
             tap.address = a;
+#ifdef TZDM_WIDE
+            const auto port = plan.port(a);
+            if (port == Port::invalid) return TZDM_INVALID;
+            if (plan.peer[a]) tap.flags |= TZDM_CONNECTED;
+            if (port == Port::contact) {
+                const Index g = plan.contactGroup(a);
+                if (!plan.nodes[g / 4].input[g % 4]) tap.flags |= TZDM_FLOATING;
+            } else if (port == Port::in) {
+                tap.node = (a - TZDM_INPUT_BASE) / TZDM_WIDE_INPUTS;
+                tap.slot = (a - TZDM_INPUT_BASE) % TZDM_WIDE_INPUTS;
+                const auto& n = plan.nodes[tap.node];
+#else
             if (a >= TZDM_INPUT_BASE) {
                 tap.node = (a - TZDM_INPUT_BASE) / 3;
                 tap.slot = (a - TZDM_INPUT_BASE) % 3;
                 if (tap.node >= plan.count) return TZDM_INVALID;
                 const auto& n = plan.nodes[tap.node];
                 if (!inputSlot(n.model, tap.slot)) return TZDM_INVALID;
+#endif
                 if (n.input[tap.slot]) tap.flags |= TZDM_CONNECTED;
                 else if (n.model == TZDM_MULT && tap.slot == 1) tap.flags |= TZDM_NORMAL_A;
                 else tap.flags |= TZDM_NORMAL_ZERO;
                 if (n.model == TZDM_ASR) tap.flags |= TZDM_THRESHOLD;
-            } else {
+            }
+#ifndef TZDM_WIDE
+            else {
                 if (!a || (a < TZDM_PITCH && !output(plan, a))) return TZDM_INVALID;
                 for (Index n = 0; n < plan.count; ++n)
                     for (Index cable : plan.nodes[n].input)
                         if (cable == a) tap.flags |= TZDM_CONNECTED;
             }
+#endif
         }
         for (Index i = 0; i < size; ++i) taps[i] = next[i];
         count = size;
@@ -54,6 +70,10 @@ struct ProbeSet {
             auto& r = data[i];
             r.flags = t.flags;
             double v;
+#ifdef TZDM_WIDE
+            if (t.address >= TZDM_CONTACT_BASE) v = bank.read(t.address);
+            else
+#endif
             if (t.address < TZDM_PITCH) v = bank.read(t.address);
             else if (t.address <= TZDM_CC1) v = adapter.previous[t.address - TZDM_PITCH];
             else {
