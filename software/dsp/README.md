@@ -93,7 +93,9 @@ binary interface, event source or live capabilities change here.
 
 Run `ZIG=/path/to/zig pnpm test:dsp` with Zig 0.14.1 on Linux, or run
 `node software/dsp/voice-test.mjs` for R02 alone with Zig on PATH.
-The existing Clang-only gate without ZIG reports the R02 skip.
+The [Central site workflow](../../.github/workflows/site.yml) pins Zig 0.14.1
+for verification and the site build. A local Clang-only run without `ZIG`
+reports that it skipped the R02 tests.
 [laws.zig](laws.zig) tests the laws independently. The [runner](voice-test.mjs)
 checks the frozen lesson, builds native and import-free Wasm probes and
 compares samples within 10⁻⁸ V. It tests 24/36/44.1/48/96 kHz and
@@ -147,5 +149,10 @@ to that separate path. External scaling is arithmetic only.
 At 48 kHz the raw lesson MIX4 peak is 1.419 V during 200–245 ms.
 Before 117 ms and from 370 ms onward its absolute and half-peak-to-peak
 floors are zero, including DC. LP still peaks at 0.660 V after 370 ms.
-Engine event handling, production Wasm and browser playback of this
-voice remain downstream work.
+
+The [engine](../engine/README.md) schedules notes for this voice. The
+[Playground](../../doc/src/content/docs/playground/index.mdx) runs lesson 02
+through the [AudioWorklet](../web/worklet.mjs). The [built-route tests](../../scripts/playground.mjs)
+compare Chromium’s raw and monitor samples with production Wasm at the
+actual audio context rate, including the release tail. These digital checks
+leave physical validation and human listening trials open.

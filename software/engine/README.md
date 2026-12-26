@@ -4,7 +4,9 @@ See [the contracts](../contracts/README.md) for patch validation, enabled contro
 
 ## Build and verify
 
-From the repository root use Node 24, pnpm 11.5.2 and the frozen install. Supply a native C++17 compiler (`CXX`, default `c++`) and LLVM Clang with wasm-ld (`WASM_CXX`, default `clang++`). **For R02 set `ZIG` to the absolute path of Zig 0.14.1** on Linux. It supplies Clang 19.1.7 for Wasm and builds the shared kernels for both targets. With `ZIG` unset, the existing Clang-only build supports ABI 1, rejects ABI 2 plans and explicitly skips the R02 matrix. The current site workflow does not set `ZIG`. Both targets compile the same [engine.cpp](engine.cpp) with strict floating point and contraction disabled.
+Use Node 24, pnpm 11.5.2, the frozen install and a native C++17 compiler (`CXX`, default `c++`). On Linux, **set `ZIG` to the absolute path of Zig 0.14.1** for R02. Zig supplies Clang 19.1.7 for Wasm and builds the shared kernels for both targets. Both targets compile the same [engine.cpp](engine.cpp) with strict floating point and contraction disabled.
+
+The [Central site workflow](../../.github/workflows/site.yml) checks the official Linux x86_64 archive against its pinned SHA-256, verifies the Zig version and exports `ZIG` through `GITHUB_ENV` before [verification](../../scripts/verify.sh). The tests and site build use that compiler. Locally, leaving `ZIG` unset selects LLVM Clang (`WASM_CXX`, default `clang++`) with wasm-ld. That build supports only ABI 1, rejects ABI 2 plans and skips the R02 test matrix.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -22,7 +24,7 @@ The [build script](build.mjs) prints compiler versions, sizes and SHA-256 digest
 ## Host interface
 
 1. Call `tzdm_create(rate)` outside the callback with the actual sample rate, 8000–384000 Hz. Check for null. A native handle owns one allocation. Each Wasm instance has four fixed slots. Handles own separate state, queues and buffers. Serialize access to each handle and use it only until `tzdm_destroy`. Use a fresh handle for a new rate or session. Discard messages for old sessions before calling the API.
-2. Compile on the **control thread**. Pass the result of `openPatch` or a complete edited rack to [compileRack(rack, generation)](compile.mjs). It validates against the contract, maps immutable IDs and host slots to direct indices and returns a 3,088-byte little-endian plan. Views and bindings stay with the caller. Use a positive, strictly increasing uint32 generation per edit. Start a new session before wrapping.
+2. Compile on the **control thread**. Pass the result of `openPatch` or a complete edited rack to [compileRack(rack, generation)](compile-v2.mjs). It validates against the contract, maps immutable IDs and host slots to direct indices and returns a 3,088-byte little-endian plan. Views and bindings stay with the caller. Use a positive, strictly increasing uint32 generation per edit. Start a new session before wrapping.
 3. Native callers can build a zero-initialized `tzdm_plan` directly. For ABI 1 set the version, generation, count and the nodes in event index order. Use distinct canonical IDs (1–48 ASCII bytes, zero padded), model codes and explicit parameter values in [slot order](../contracts/host-map.json). Leave unused slots zero. Use `tzdm_connect` for each edge. It rejects unknown source models, invalid ports and second writers without changing the candidate. Discard the candidate on any error. Monitor and input addresses encode `1 + 4 * sourceIndex + outputSlot`, or zero for silence or no cable. Run `tzdm_validate` off-thread. The graph admits 0–32 modules and 0–64 cables. ABI 1 enables 3U OSC, looping linear AR and FOLD revision 1.
 4. Hand over the complete plan between renders. In Wasm check the byte count against `tzdm_plan_bytes()` and copy the full image to `tzdm_plan_buffer(e)`. Call `tzdm_stage(e, planPointer)`. It checks the received image defensively, records matching IDs and models and copies into the single spare bank. No pointers into the caller's plan survive. A rejected edit leaves current sound, pending edit and events untouched. On success the next nonempty render swaps banks before frame zero. Adopt the edit and undo entry only after `tzdm_generation(e)` acknowledges that generation. Zero means no graph yet.
 5. Render once per block with `tzdm_render(e, frames)`. Zero leaves everything untouched. More than 2048 frames fails without advancing time. Split longer requests. Read only the first `frames` values after success from `tzdm_volts(e)` (double) and `tzdm_monitor(e)` (float). In Wasm cache Float64Array and Float32Array views of length 2048 over the exported memory at those byte offsets. Copy out before the next block. Handle errors by silencing host playback.
@@ -47,7 +49,10 @@ Each frame reads all connected inputs from the previous frame before stepping an
 Use the [combined rack reader](../contracts/rack-v2.mjs) and
 [compileRack](compile-v2.mjs) on the control thread. A v1 rack still emits
 ABI 1. A v2 rack emits ABI 2 even when all its modules have old revisions.
-The live R01 host keeps its original compiler entry point.
+The [Playground editor](../web/editor.mjs) enables notes in the [rack host](../web/rack.mjs)
+with `mountRack(initial, { notes: true })`. The host uses the combined compiler,
+which delegates v1 racks to the [original compiler](compile.mjs). Lesson 01
+opens by default in a fresh browser. Selecting lesson 02 loads the v2 voice.
 
 Both images are 3,088 bytes. Check the length **and** validate the ABI.
 For ABI 2, use the exact codes and sparse slots in the
