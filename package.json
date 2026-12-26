@@ -9,17 +9,20 @@
   },
   "scripts": {
     "dev": "pnpm --dir doc dev",
-    "build": "zudo-circuit-doc models && zudo-circuit-doc generate && node scripts/assets.mjs --prepare && pnpm --dir doc build && node scripts/assets.mjs && node software/web/build.mjs doc/dist/playground-audio",
     "check": "zudo-circuit-doc check && pnpm --dir doc check",
     "test:contracts": "node --test software/contracts/test/*.test.mjs",
     "test:dsp": "node software/dsp/test.mjs",
     "test:engine": "node software/engine/test.mjs",
-    "test:web": "node software/web/test.mjs",
+    "test:web": "node software/web/test.mjs && pnpm test:packages",
     "circuit:check": "zudo-circuit-doc validate",
     "circuit:generate": "zudo-circuit-doc generate",
     "circuit:doctor": "zudo-circuit-doc doctor",
     "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken --allowlist=archive-links.txt",
-    "previews:generate": "zudo-circuit-doc footprints generate"
+    "previews:generate": "zudo-circuit-doc footprints generate",
+    "build": "pnpm build:docs",
+    "build:docs": "zudo-circuit-doc models && zudo-circuit-doc generate && node scripts/assets.mjs --prepare && pnpm --dir doc build && node scripts/assets.mjs && node software/web/build.mjs doc/dist/playground-audio",
+    "build:playground": "pnpm --filter @tzdm/playground build",
+    "test:packages": "pnpm --filter @tzdm/playground test"
   },
   "devDependencies": {
     "@takazudo/zudo-circuit-doc": "0.5.0",
