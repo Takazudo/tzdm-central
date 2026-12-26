@@ -1,13 +1,48 @@
 // Use the simulator's real registry, module wrapper and state loader.
 #include "CoreModules/moduleFactory.hh"
 #include "load_internal_plugins.hh"
+#include "patch_play/patch_player.hh"
 #include "plugin/Plugin.hpp"
 #include "ext_plugin_builtin.hh"
+#include <array>
 #include <cstdio>
 #include <list>
 #include <string_view>
 
 extern "C" int __real_main(int, char**);
+
+// Run the host's knob-set mapping independently of the static WAV fixtures.
+static bool mapped_knobs() {
+    using namespace MetaModule;
+    PatchData patch{};
+    patch.patch_name = "FOLD controls";
+    patch.module_slugs = {"4msCompany:HubMedium", "tzdm:tzdm-fold"};
+    auto& knobs = patch.knob_sets.emplace_back().set;
+    for (uint16_t i = 0; i < 4; ++i) {
+        MappedKnob map{};
+        map.module_id = 1;
+        map.panel_knob_id = map.param_id = i;
+        map.max = 1.f;
+        knobs.push_back(map);
+    }
+    PatchPlayer player;
+    const auto loaded = player.load_patch(patch);
+    if (!loaded || !loaded.error_string.empty()) return false;
+    player.set_catchup_mode(CatchupParam::Mode::ResumeOnMotion, false);
+    std::array<float, 4> expected{.28f, .69f, .5f, .68f};
+    for (unsigned i = 0; i < expected.size(); ++i)
+        if (player.get_param(1, i) != expected[i]) return false;
+    for (unsigned i = 0; i < expected.size(); ++i) {
+        for (float value : {0.f, 1.f, (i + 1) / 8.f}) {
+            player.set_panel_param(i, value);
+            expected[i] = value;
+            for (unsigned j = 0; j < expected.size(); ++j)
+                if (player.get_param(1, j) != expected[j]) return false;
+        }
+    }
+    std::puts("Hub A-D: normalized defaults, endpoints and independent changes verified");
+    return true;
+}
 
 extern "C" int __wrap_main(int argc, char** argv) {
     if (argc != 2 || std::string_view(argv[1]) != "--tzdm-reset-test")
@@ -48,5 +83,5 @@ extern "C" int __wrap_main(int argc, char** argv) {
         if (i == 32 && actual == 0.f) return 4;
     }
     std::puts("Empty state: 32 silent and 4064 reconnected samples match a fresh instance");
-    return 0;
+    return mapped_knobs() ? 0 : 5;
 }
