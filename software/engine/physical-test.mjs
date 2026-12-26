@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createInstance } from '../contracts/rack-v2.mjs'
 import { connect, descriptor, openPatch } from '../contracts/rack-v3.mjs'
+import { migrateStudy } from '../contracts/patch.mjs'
+import { lesson } from '../contracts/lesson.mjs'
 import { voiceLesson } from '../contracts/voice-lesson.mjs'
 import { compileRack } from './compile-v2.mjs'
 import { compilePhysicalRack as compile } from './compile-v3.mjs'
@@ -37,6 +39,31 @@ function replay(api, trace, exercise) {
       assert.equal(result, status, op)
       if (op !== 'C' || status) assert.deepEqual(image, bytes)
       return image
+    },
+    select(generation, addresses, status = 0) {
+      const pointer = api.tzdm_probe_buffer(e)
+      const targets = new Uint32Array(api.memory.buffer, pointer, 8)
+      targets.fill(0)
+      targets.set(addresses.slice(0, 8))
+      record('D', status, generation, addresses.length)
+      requests.push(Buffer.from(new Uint8Array(targets.buffer, pointer, 32)))
+      assert.equal(api.tzdm_select_probes(e, generation, pointer, addresses.length), status)
+    },
+    read() {
+      record('O', 0)
+      const data = Buffer.from(new Uint8Array(api.memory.buffer, api.tzdm_probe_results(e), 40 * 8))
+      results.push(data)
+      return Array.from({ length: 8 }, (_, i) => {
+        const pos = i * 40
+        return { frame: Number(data.readBigUInt64LE(pos)), min: data.readDoubleLE(pos + 8),
+          max: data.readDoubleLE(pos + 16), last: data.readDoubleLE(pos + 24),
+          flags: data.readUInt32LE(pos + 32), frames: data.readUInt32LE(pos + 36) }
+      })
+    },
+    event(op, status, ...args) {
+      record(op, status, ...args)
+      const name = { T: 'preview', A: 'cancel_preview', K: 'set', P: 'panic', U: 'resume' }[op]
+      assert.equal(api['tzdm_' + name](e, ...args) ?? 0, status)
     },
     note(generation, offset = 0) {
       record('N', 0, generation, offset, 0, 60, 100)
@@ -99,8 +126,43 @@ function routes({ plan }) {
 
 export function testPhysical(api, trace) {
   replay(api, trace, routes)
+  replay(api, trace, ({ plan, render, select, read }) => {
+    const modules = Array.from({ length: 32 }, (_, i) => createInstance('m' + i, 'tzdm-b-mult', 1))
+    const cables = modules.flatMap(({ id }, i) => [
+      { from: id + '.a-out-1', to: 'm' + ((i + 1) % 32) + '.a-in' },
+      { from: id + '.b-out-3', to: 'm' + ((i + 1) % 32) + '.b-in' },
+    ])
+    const rack = openPatch(JSON.stringify({ format: 'tzdm.rack', version: 2,
+      sound: { modules, cables, monitor: 'm31.b-out-3' } })).rack
+    plan('M', compile(rack, 1))
+    render(1)
+    select(1, [254, 355])
+    render(2048)
+    assert(read().slice(0, 2).every(r => r.flags === 1 && r.last === 0))
+  })
+  replay(api, trace, readings)
+  replay(api, trace, audition)
+  const plain = [], probed = []
+  for (const result of [plain, probed]) replay(api, trace, (driver, e) => {
+    driver.plan('X', compile(voice, 1))
+    driver.render(1)
+    driver.note(1)
+    if (result === probed) driver.select(1, [2, 270, 258, 265, 9, 268, 17, 41])
+    for (const frames of [1, 16, 64, 128, 192, 257, 512, 2048, 2048, 2048, 3]) {
+      result.push(driver.render(frames), new Float32Array(api.memory.buffer, api.tzdm_monitor(e), frames).slice())
+      if (result === probed) driver.read()
+    }
+  })
+  assert.deepEqual(probed, plain)
+  console.log('PASS native/Wasm probes, delayed IN, normal, gate hysteresis, audition and no-probe parity')
   assert.throws(() => compile(voiceLesson.patch, 1), { code: 'SHAPE' })
   assert.throws(() => compileRack(voice, 1))
+  for (const code of ['DUPLICATE', 'OCCUPIED_OUT']) {
+    const duplicate = structuredClone(voice)
+    duplicate.sound.cables.push({ ...voice.sound.cables[0],
+      id: code === 'DUPLICATE' ? voice.sound.cables[0].id : 'new' })
+    assert.throws(() => compile(duplicate, 1), { code })
+  }
   assert.deepEqual(compile(voice, 1), compileRack(voiceLesson.patch, 1))
   const moved = structuredClone(voice)
   moved.layout.diagram.positions[0].x++
@@ -113,6 +175,12 @@ export function testPhysical(api, trace) {
   }
   replay(api, trace, ({ plan, note, render }, e) => {
     const initial = compile(voice, 1)
+    const abi1 = compileRack(migrateStudy(lesson.patch), 1)
+    plan('B', abi1, 1)
+    assert.equal(api.tzdm_validate(api.tzdm_plan_buffer(e)), 0)
+    const bad = initial.slice()
+    bad[0] = 3
+    plan('X', bad, 1)
     for (const length of [0, 3087, 3089]) {
       for (const op of ['B', 'M', 'X']) plan(op, initial, 1, length)
     }
@@ -143,4 +211,108 @@ export function testPhysical(api, trace) {
     plan('X', compile(vector('feedback'), 4))
     render(128)
   })
+}
+
+function readings({ plan, select, read, note, render, event }) {
+  plan('M', compile(voice, 1))
+  select(1, [2], 4)
+  render(1)
+  select(1, [2, 270, 258, 265, 9, 268, 17, 41])
+  for (const invalid of [[0], [5], [261], [263], [357], [0xffffffff], [2, 2]]) select(1, invalid, 1)
+  select(1, Array(9).fill(2), 2)
+  select(2, [], 3)
+  note(1)
+  render(1)
+  const first = read()
+  assert.deepEqual(first[1], { frame: 1, frames: 1, min: -5, max: -5, last: -5, flags: 1 })
+  assert.equal(first[2].last, 5)
+  assert.equal(first[3].last, 0)
+  assert.equal(first[3].flags, 9)
+  assert.equal(first[7].flags, 0) // monitored, no physical consumer
+  render(0)
+  assert.deepEqual(read(), first)
+  render(1)
+  const second = read()
+  assert.equal(second[1].last, first[0].last)
+  assert.equal(second[3].last, 5)
+  assert.equal(second[3].flags, 25)
+  render(2048)
+  const held = read()
+  assert.equal(held[5].flags, 4)
+  assert.equal(held[5].last, held[6].last)
+  assert.equal(held[5].last, 8)
+  assert.equal(held[0].frame, 3)
+  assert.equal(held[0].frames, 2048)
+  assert(held[0].min < -4.9 && held[0].max > 4.9)
+  const withZero = connect(voice, '@test.cc1', 'split.b-in')
+  plan('X', compile(withZero, 2))
+  render(1)
+  assert(read().every(r => !r.frames))
+  select(2, [267, 268, 20, 271])
+  note(2)
+  render(2048)
+  const zero = read()
+  assert.equal(zero[0].last, 8)
+  assert.equal(zero[1].flags, 1)
+  assert.equal(zero[1].last, 0)
+  assert.equal(zero[2].last, 0)
+  assert.equal(zero[3].flags, 2)
+  // A connected rising audio signal drives ASR SIG across both thresholds.
+  const cross = structuredClone(voice)
+  cross.sound.cables[1].from = 'source.sin'
+  cross.sound.cables[0].from = 'source.saw'
+  cross.sound.cables[5].from = '@test.gate'
+  plan('X', compile(cross, 3))
+  render(1)
+  select(3, [1, 265, 3, 262, 258, 270])
+  note(3)
+  let high = false, edges = 0, previous
+  for (let i = 0; i < 1024; i++) {
+    render(1)
+    const snapshot = read()
+    if (previous) for (const index of [0, 2, 4]) assert.equal(snapshot[index + 1].last, previous[index].last)
+    const sig = snapshot[1]
+    const was = high
+    if (sig.last >= 2) high = true
+    if (sig.last <= 1.2) high = false
+    if (was !== high) ++edges
+    assert.equal(!!(sig.flags & 16), high)
+    previous = snapshot
+  }
+  assert(edges > 1)
+  event('P', 0)
+  render(128)
+  assert.equal(read()[4].last, 0)
+}
+
+function audition({ plan, event, render }) {
+  const source = structuredClone(vector('r01'))
+  source.sound.monitor = 'source.tri'
+  const start = compile(source, 1)
+  plan('M', start)
+  render(1)
+  event('T', 3, 2, 0, 0, 330)
+  event('T', 1, 1, 0, 1, 110)
+  event('T', 1, 1, 0, 0, 441)
+  event('T', 0, 1, 0, 0, 330)
+  render(0)
+  event('T', 4, 1, 0, 0, 220)
+  event('A', 4, 1)
+  plan('M', compile(source, 2), 4)
+  const heard = render(2048)
+  event('T', 4, 1, 2, 0, 0.5)
+  event('A', 0, 1)
+  const restored = render(2048)
+  const slope = data => Math.abs(data[2047] - data[2046]) * 48000 / 20
+  assert(Math.abs(slope(heard) - 330) < 1)
+  assert(Math.abs(slope(restored) - 110) < 1)
+  event('A', 1, 1)
+  event('T', 0, 1, 0, 0, 220)
+  render(128)
+  for (let i = 0; i < 128; i++) event('K', 0, 1, 8192, 0, 0, 330)
+  event('T', 2, 1, 0, 0, 330)
+  event('A', 2, 1)
+  event('P', 0)
+  event('U', 0, 1)
+  assert(Math.abs(slope(render(2048)) - 110) < 1)
 }

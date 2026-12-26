@@ -194,3 +194,80 @@ These are software tests. The eight names come from [the committed simulations](
 | `highest` | Deferred | MINMAX crossings, OR and AND need a separate processor. |
 | `mixdown` | SIN → FOLD in the study matrix. Concurrent TRI and SAW are checked by the processor suite. | No noise, AB selector, MIX5 or AO for leakage, summing or inverting gain. |
 | `selected-offset` | Deferred | No SEL-V or LFO range. The scenario's 500 Hz carrier also exceeds the 440 Hz sketch limit. |
+
+## Physical racks and the native host boundary
+
+Use [compilePhysicalRack(rack, generation)](compile-v3.mjs) after explicit
+v3 import or migration. It checks the whole document before packing. The
+[eight tuples](../contracts/test/vectors-v3/descriptor.json) fit ABI 2.
+Even a migrated lesson 01 uses ABI 2 in this mode. The original compilers
+still emit the unchanged legacy images. Keep legacy fan-out on a separate
+playback handle. A v3 file version is never an ABI number.
+
+### C API for N
+
+Use Zig 0.14.1 for these entry points. Check every status before proceeding.
+[The native driver](voice-traces.cpp) and [differential suite](physical-test.mjs)
+use the production object, the same bytes as Wasm and one serial owner per handle.
+
+| Capability | Calls and constraints | Exercised result |
+| --- | --- | --- |
+| Native builder | Fill all nodes, IDs, default controls and generation first. Call `tzdm_connect_physical(plan, bytes, address, destination, input)` once per plug. Use the ABI 2 OUT address and zero-based destination node and slot. | 924 directed pairs, both starts, 48 self-routes. Repeated endpoints and inactive slots leave the image untouched. |
+| Checked admission | `tzdm_validate_physical(plan, bytes)` also runs the legacy structural checks. Require exactly 3,088 bytes. | ABI 1, wrong length, holes and repeated module or test outputs refused. The 32-node, 64-cable image and monitored connected outputs pass. |
+| Live edit and replacement | `tzdm_stage_physical_remap(e, plan, bytes)` or `tzdm_stage_physical_reset(e, plan, bytes)`. After nonempty render check `tzdm_generation(e)`. | Busy and stale rejected. A refused branch preserves the held voice. Remap preserves compatible state and reset clears it. |
+| One temporary control | `tzdm_preview(e, generation, node, slot, value)` enters the ordinary queue at offset zero. Await a nonempty render for each accepted value. Stage the final plan once or use `tzdm_cancel_preview(e, generation)` and render to restore the pre-gesture parameter. | No extra priority. Full queue returns capacity. A second outstanding preview or stage returns busy. Panic restores the target even before a pending swap. Smoothing still belongs to the processor. |
+| Probe selection | `tzdm_select_probes(e, generation, addresses, count)` copies up to eight distinct uint32 addresses. Native callers can supply their own array. Wasm uses `tzdm_probe_buffer(e)`. Pass zero count to disable. | Invalid, duplicate, stale or busy selections preserve prior taps. A successful swap clears the selection. |
+| Voltage read | Read `tzdm_probe_results(e)` after each nonempty render and before the next call. One 40-byte `tzdm_reading` per selected address, in order. | Native and Wasm records match byte for byte. Probe-on and probe-off raw and monitor samples match exactly. |
+
+For OUT use addresses 1–256 with sparse slot checks, or 257–260 for the test
+strip. For IN use `261 + 3 * node + slot`. Preserve the port ID alongside the
+address and resolve it again after a swap. Each reading has a uint64 start
+frame since handle creation, frame count, minimum, maximum, last volts and
+flags for the last sample. OUT is the newly published value. Connected IN
+is the delayed driver before receiver limiting. An open B-MULT B reads the
+effective limited A normal. A connected zero breaks it. Other open inputs
+read zero. CONNECTED counts plugs only. NORMAL_ZERO and NORMAL_A distinguish
+the two defaults. THRESHOLD identifies ASR SIG and HIGH reports its actual
+hysteresis state. Other ports have no threshold indication.
+
+### Browser handoff
+
+Pass `{ physical: physicalRuntime }` to [mountRack](../web/rack.mjs) using
+the opt-in export from [compile-v3.mjs](compile-v3.mjs). The default browser
+entry keeps its own legacy imports. A physical host accepts a v3 object or
+raw text through the v3 reader. Branched imports require separate legacy
+playback or confirmed conversion. Reuse the host's acknowledged state and
+history when integrating the editor.
+
+- `beginAudition(instance, key, expectedActive)` returns `preview(value)`,
+  `cancel()` and `commit(value)`. Keep one gesture at a time. Repeated
+  calls during flight share the next promise and replace its value. End
+  invalidates unsent work with `{ superseded: true }`. Await the final call.
+  The processor acknowledges a successful preview or restoration only after
+  rendering. Receipts carry session, generation, command sequence and first
+  affected frame. A refused edit restores the temporary target. A missing
+  preview receipt or failed restoration closes the session. The next explicit
+  Start uses the last acknowledged document, muted until Resume.
+- Subscribe with `onProbes(listener)` and call `selectProbes(ids, expectedActive)`
+  on the running graph. Pass an empty list to clear. Re-select after a graph
+  edit. Packets carry session, generation, selection sequence, first frame,
+  frames, sample rate, cumulative dropped windows since selection and readings
+  keyed by port ID. The worklet reports at most 24 windows per second with
+  one outstanding packet. A late packet returns credit without updating the
+  new selection. Two reusable accumulators keep probe storage independent
+  of sample rate. The monitor scope has its own credit.
+- The queue remains 128 ordinary events plus 16 reserved releases. The host
+  coalesces preview traffic to one in flight and one pending value. Retain
+  key-up and panic handling across edits. No active gesture, selection or
+  voltage belongs in a saved document.
+
+### Repeating the timing diagnostic
+
+Use `node software/engine/measure.mjs BEFORE.wasm AFTER.wasm` with production
+Zig builds. This times the six-node R02 voice with a held note at 48 kHz
+in Node, after 1,000 warmup blocks. Each run times 10,000 blocks of 128
+frames. The handle stride is the byte distance between adjacent fixed Wasm
+slots. Memory stays at 1 MiB for four slots and a 128 KiB stack. A shared
+runner can miss a 2.667 ms period. This diagnostic includes scheduling
+delays and establishes no real-time guarantee. It excludes host messaging,
+paint and physical listening. See the PR for the observed numbers.

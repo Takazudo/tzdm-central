@@ -44,6 +44,19 @@ static int replay() {
             }
             break;
         }
+        case 'D': {
+            auto* addresses = tzdm_probe_buffer(e);
+            if (std::fread(addresses, sizeof(uint32_t), TZDM_PROBES, stdin) != TZDM_PROBES) return 2;
+            status = tzdm_select_probes(e, cmd[2], addresses, cmd[3]);
+            break;
+        }
+        case 'O':
+            if (std::fwrite(tzdm_probe_results(e), sizeof(tzdm_reading), TZDM_PROBES, stdout) != TZDM_PROBES)
+                return 3;
+            break;
+        case 'T': status = tzdm_preview(e, cmd[2], cmd[3], cmd[4], cmd[5]); break;
+        case 'A': status = tzdm_cancel_preview(e, cmd[2]); break;
+        case 'K': status = tzdm_set(e, cmd[2], cmd[3], cmd[4], cmd[5], cmd[6]); break;
         case 'N': status = tzdm_note_on(e, cmd[2], cmd[3], cmd[4], cmd[5], cmd[6]); break;
         case 'F': status = tzdm_note_off(e, cmd[2], cmd[3], cmd[4], cmd[5]); break;
         case 'P': tzdm_panic(e); break;

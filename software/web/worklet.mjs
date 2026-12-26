@@ -8,6 +8,14 @@ function scope() {
   return { type: 'scope', frame: 0, peak: 0, samples: new Float32Array(size), raw: new Float64Array(size) }
 }
 
+// Two reusable accumulators. A packet can cross render calls, never a
+// generation/selection boundary. The processor holds at most one port credit.
+function probeWindow(session) {
+  return { type: 'probes', session, sampleRate, frames: Math.ceil(sampleRate / 24),
+    frame: 0, generation: 0, selection: 0, serial: 0, dropped: 0,
+    readings: Array.from({ length: 8 }, () => ({ min: 0, max: 0, last: 0, flags: 0 })) }
+}
+
 class RackProcessor extends AudioWorkletProcessor {
   constructor({ processorOptions }) {
     super()
@@ -21,6 +29,19 @@ class RackProcessor extends AudioWorkletProcessor {
     this.abi = 0
     this.pending = null
     this.failed = false
+    this.physical = !!processorOptions.physical
+    this.preview = null
+    this.selected = this.probeCursor = this.serial = this.dropped = 0
+    this.probeCredit = true
+    if (this.physical) {
+      if (processorOptions.muted) api.tzdm_panic(engine)
+      this.targets = new Uint32Array(api.memory.buffer, api.tzdm_probe_buffer(engine), 8)
+      const readings = api.tzdm_probe_results(engine)
+      this.values = new Float64Array(api.memory.buffer, readings, 8 * 5)
+      this.words = new Uint32Array(api.memory.buffer, readings, 8 * 10)
+      this.window = probeWindow(processorOptions.session)
+      this.report = probeWindow(processorOptions.session)
+    }
 
     // One outstanding scope window. Hold the first complete packet until
     // every chunk of this callback is valid. Drop whole windows without credit.
@@ -38,6 +59,7 @@ class RackProcessor extends AudioWorkletProcessor {
     const { api, engine } = this
     if (!engine) return
     if (message.type === 'close') {
+      api.tzdm_panic(engine)
       api.tzdm_destroy(engine)
       this.engine = 0
       this.port.close()
@@ -46,6 +68,10 @@ class RackProcessor extends AudioWorkletProcessor {
     if (this.failed) return
     if (message.type === 'credit') {
       this.credit = true
+      return
+    }
+    if (message.type === 'probeCredit') {
+      if (message.serial === this.serial) this.probeCredit = true
       return
     }
     if (message.type === 'edit') return this.stage(message)
@@ -61,6 +87,11 @@ class RackProcessor extends AudioWorkletProcessor {
     let code = 1, frame = this.frame
     if (type === 'panic') {
       api.tzdm_panic(engine)
+      if (this.preview) {
+        this.preview.code = 5
+        this.port.postMessage(this.preview)
+        this.preview = null
+      }
       generation = api.tzdm_generation(engine) >>> 0
       if (this.pending && (this.abi === 2 || this.pending.abi === 2)) {
         this.port.postMessage({ type: 'rejected', generation: this.pending.generation, cancelled: true })
@@ -72,6 +103,33 @@ class RackProcessor extends AudioWorkletProcessor {
     } else if (generation !== message.generation &&
         !(release && generation === message.nextGeneration && message.generation === this.previous)) {
       code = 3
+    } else if (this.physical && !this.pending && (type === 'preview' || type === 'cancelPreview')) {
+      if (this.preview) code = 4
+      else if (type === 'cancelPreview') code = api.tzdm_cancel_preview(engine, generation)
+      else if (uint(node) && uint(slot) && Number.isFinite(value))
+        code = api.tzdm_preview(engine, generation, node, slot, value)
+      if (!code) {
+        this.preview = { type, id, generation, frame, code }
+        return
+      }
+    } else if (this.physical && !this.pending && type === 'selectProbes') {
+      const { addresses } = message
+      if (addresses instanceof Uint32Array && addresses.length <= this.targets.length) {
+        this.targets.set(addresses)
+        code = api.tzdm_select_probes(engine, generation, this.targets.byteOffset, addresses.length)
+        if (!code) {
+          // Never include readings left over from a wider selection.
+          for (let i = addresses.length; i < this.targets.length; ++i) {
+            for (const packet of [this.window, this.report]) {
+              const r = packet.readings[i]
+              r.min = r.max = r.last = r.flags = 0
+            }
+          }
+          this.selection = id
+          this.selected = addresses.length
+          this.probeCursor = this.dropped = 0
+        }
+      }
     } else if (uint(offset)) {
       frame += offset
       if (type === 'control') {
@@ -107,8 +165,10 @@ class RackProcessor extends AudioWorkletProcessor {
       this.plan.set(plan)
       // The engine retains accepted events in one transaction. A reserved
       // release must never compete with a surviving control for re-admission.
-      const stage = reset ? api.tzdm_stage_reset : api.tzdm_stage_remap
-      code = stage(engine, this.plan.byteOffset)
+      const stage = this.physical
+        ? (reset ? api.tzdm_stage_physical_reset : api.tzdm_stage_physical_remap)
+        : (reset ? api.tzdm_stage_reset : api.tzdm_stage_remap)
+      code = stage(engine, this.plan.byteOffset, this.plan.byteLength)
     }
     if (code) {
       this.port.postMessage({ type: 'rejected', generation, code })
@@ -116,6 +176,7 @@ class RackProcessor extends AudioWorkletProcessor {
     }
     this.previous = this.generation
     this.pending = { type: 'applied', generation, frame: this.frame, abi: this.plan[0] }
+    if (this.physical) this.pending.physical = true
   }
 
   fail(reason) {
@@ -137,7 +198,7 @@ class RackProcessor extends AudioWorkletProcessor {
       out.fill(0)
       return true
     }
-    const hadCredit = this.credit
+    const hadCredit = this.credit, hadProbeCredit = this.probeCredit
     if (!this.render(out)) {
       out.fill(0)
       return this.fail('Invalid engine output or generation')
@@ -147,19 +208,56 @@ class RackProcessor extends AudioWorkletProcessor {
     if (this.pending) {
       this.generation = this.pending.generation
       this.abi = this.pending.abi
+      this.selected = this.probeCursor = 0
       this.port.postMessage(this.pending)
       this.pending = null
     }
+    if (this.preview) {
+      this.port.postMessage(this.preview)
+      this.preview = null
+    }
+    if (hadProbeCredit && !this.probeCredit) this.port.postMessage(this.report)
     if (hadCredit && !this.credit) this.port.postMessage(this.delivery)
     return true
+  }
+
+  observe(frames, start) {
+    const packet = this.window
+    if (!this.probeCursor) packet.frame = start
+    for (let i = 0; i < this.selected; i++) {
+      const r = packet.readings[i]
+      // tzdm_reading has a uint64 frame, three doubles, flags and count.
+      const min = this.values[i * 5 + 1], max = this.values[i * 5 + 2]
+      r.last = this.values[i * 5 + 3]
+      r.flags = this.words[i * 10 + 8]
+      if (!this.probeCursor || min < r.min) r.min = min
+      if (!this.probeCursor || max > r.max) r.max = max
+    }
+    this.probeCursor += frames
+    if (this.probeCursor !== packet.frames) return
+    this.probeCursor = 0
+    if (!this.probeCredit) {
+      ++this.dropped
+      return
+    }
+    this.probeCredit = false
+    packet.generation = this.generation
+    packet.selection = this.selection
+    packet.serial = ++this.serial
+    packet.dropped = this.dropped
+    this.window = this.report
+    this.report = packet
   }
 
   render(out) {
     const { api, engine, monitor, raw } = this
     const expected = this.pending?.generation ?? this.generation
-    for (let base = 0; base < out.length; base += capacity) {
-      const frames = Math.min(capacity, out.length - base)
+    const probing = this.selected && !this.pending
+    for (let base = 0; base < out.length;) {
+      let frames = Math.min(capacity, out.length - base)
+      if (probing) frames = Math.min(frames, this.window.frames - this.probeCursor)
       if (api.tzdm_render(engine, frames) || (api.tzdm_generation(engine) >>> 0) !== expected) return false
+      if (probing) this.observe(frames, this.frame + base)
       for (let i = 0; i < frames; ++i) {
         if (!Number.isFinite(monitor[i]) || !Number.isFinite(raw[i])) return false
         const sample = out[base + i] = Math.max(-0.25, Math.min(0.25, monitor[i]))
@@ -177,6 +275,7 @@ class RackProcessor extends AudioWorkletProcessor {
           this.packet.peak = this.cursor = 0
         }
       }
+      base += frames
     }
     return true
   }

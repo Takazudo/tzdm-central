@@ -1,3 +1,4 @@
+import { testPhysicalHost } from './physical.mjs'
 import { testTransactions } from './transactions.mjs'
 import assert from 'node:assert/strict'
 import { getEventListeners } from 'node:events'
@@ -52,6 +53,7 @@ export async function testHost(wasm) {
       assert.equal(name, 'tzdm-rack')
       assert.deepEqual(options.outputChannelCount, [1])
       assert.ok(options.processorOptions.module instanceof WebAssembly.Module)
+      this.options = options.processorOptions
       this.context = context
       nodes.push(this)
     }
@@ -206,6 +208,7 @@ export async function testHost(wasm) {
   await assert.rejects(a.start())
   b.dispose()
   await testTransactions(wasm, nodes, initial)
+  if (process.env.ZIG) await testPhysicalHost(nodes)
   for (let i = 0; i < 30; ++i) mount().dispose()
   for (const type of ['keydown', 'pagehide', 'popstate', 'blur']) assert.equal(getEventListeners(window, type).length, 0)
   for (const type of ['freeze', 'visibilitychange']) assert.equal(getEventListeners(document, type).length, 0)
