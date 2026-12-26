@@ -1,9 +1,22 @@
 # tzdm · Takazudo Modular
 
-[Central hub](https://tzdm.zudolab.dev/) · [Module registry](doc/src/content/docs/project/index.mdx) · [Catalog contract](catalog/README.md) · [History](doc/src/content/docs/research/index.mdx) · [Decisions](doc/src/content/docs/decisions/index.mdx)
+**The first place to look for every tzdm module.** This repository holds what the fifteen modules share. Each module's own repository holds its circuit, board and instructions.
 
-Start with [tzdm-ao](https://github.com/Takazudo/tzdm-ao) in tzdm-ao-1u and tzdm-ao-3u. AO owns board design and sourcing. Central preserves concepts and reconciles usage. No hardware has been qualified here. Review the [assembly policy](doc/src/content/docs/architecture/overview.mdx), [release criteria](doc/src/content/docs/verification/index.mdx), [next actions](doc/src/content/docs/project/next-actions.mdx) and [deployment runbook](DEPLOY.md).
+| Question | Page | On the site |
+| --- | --- | --- |
+| Which modules exist, and where are they? | [Modules](doc/src/content/docs/project/index.mdx) | [Open](https://tzdm.zudolab.dev/docs/project/) |
+| Which part to use, and who uses it? | [Shared parts](doc/src/content/docs/project/catalog.mdx) | [Open](https://tzdm.zudolab.dev/docs/project/catalog/) |
+| Which parts are scarce or soldered by hand? | [Hand-soldered parts](doc/src/content/docs/project/hand-parts.mdx) | [Open](https://tzdm.zudolab.dev/docs/project/hand-parts/) |
+| How do other modules solve this circuit problem? | [Shared circuits](doc/src/content/docs/architecture/shared-circuits.mdx) | [Open](https://tzdm.zudolab.dev/docs/architecture/shared-circuits/) |
+| How large may a board be? | [Dimensions](doc/src/content/docs/architecture/dimensions.mdx) | [Open](https://tzdm.zudolab.dev/docs/architecture/dimensions/) |
+| How does a panel look, and what is it made of? | [Panel style guide](doc/src/content/docs/architecture/panels.mdx), [generator](panels/README.md) | [Open](https://tzdm.zudolab.dev/docs/architecture/panels/) |
+| Which rules apply to every module? | [Common rules](doc/src/content/docs/architecture/rules.mdx) | [Open](https://tzdm.zudolab.dev/docs/architecture/rules/) |
+| Which mistakes were made already? | [Design practice](doc/src/content/docs/architecture/design-practice.mdx) | [Open](https://tzdm.zudolab.dev/docs/architecture/design-practice/) |
+| How is a module made or changed? | [Develop a module](doc/src/content/docs/project/develop-a-module.mdx) | [Open](https://tzdm.zudolab.dev/docs/project/develop-a-module/) |
+| Do the modules work together? | [Signals between modules](doc/src/content/docs/verification/signals.mdx) | [Open](https://tzdm.zudolab.dev/docs/verification/signals/) |
+| What must be measured before an order? | [Holds](doc/src/content/docs/verification/holds.mdx), [bench tests](doc/src/content/docs/verification/bench.mdx) | [Open](https://tzdm.zudolab.dev/docs/verification/holds/) |
 
+All fifteen designs are complete as digital designs. No hardware has been ordered, built or measured. See the [next actions](doc/src/content/docs/project/next-actions.mdx), the [guide to the parts list](catalog/README.md), the [history](doc/src/content/docs/research/index.mdx) and the [deployment runbook](DEPLOY.md).
 
 A circuit-development project documented with [zudo-circuit-doc](https://github.com/Takazudo/zudo-circuit-doc) on top of [zudo-doc](https://github.com/zudolab/zudo-doc).
 
@@ -11,8 +24,6 @@ It keeps two kinds of knowledge side by side:
 
 - **Authored documentation** under `doc/src/content/docs/`: the project brief, architecture, research, decisions, verification plans and the next-actions handoff.
 - **Exact-component evidence** under `.claude/skills/`: one owner bundle per exact component, with sources, facts, verdicts, coverage and pin maps. The component pages under `/docs/components/` are generated from it and never edited by hand.
-
-The project starts empty on purpose: no component, board, CAD file or firmware is preselected, and nothing is marked verified. The site builds and explains what to do next.
 
 ## Commands
 
@@ -29,12 +40,6 @@ The project starts empty on purpose: no component, board, CAD file or firmware i
 | `pnpm previews:generate` | Render footprint previews (optional; needs Docker) |
 
 Agent-facing commands (new component bundles, online source refresh) are listed in [circuit/WORKFLOW.md](circuit/WORKFLOW.md).
-
-## Your first circuit task
-
-1. Run `pnpm install`, `pnpm circuit:doctor` and `pnpm dev`, and open the site.
-2. Describe the idea to your agent in a sentence or two and ask it to fill the project brief. It follows Workflow A in [circuit/WORKFLOW.md](circuit/WORKFLOW.md): the brief, a first architecture overview and the next actions, with unknowns left as unknowns.
-3. When you know the first exact part, ask for it by manufacturer and full part number, for example "add this part and download its datasheet". More short requests, in English and Japanese, are in [circuit/agent-task-examples.md](circuit/agent-task-examples.md).
 
 ## Tool requirements
 

@@ -1,0 +1,165 @@
+---
+title: "Panel style guide"
+description: "Material, screw holes, print, names, colours and grounding of every tzdm panel, and how to redraw one after a part has moved."
+sidebar_position: 4
+---
+
+**All tzdm panels are black anodised aluminium with one white print, in 1U and in 3U.** This is the owner's decision of 24 December 2026. It replaces the earlier plan with circuit boards as panels.
+
+![Front panels of the fifteen tzdm modules at one scale: the 3U panels in the upper row, the 1U panels below](/img/panels.png)
+
+Look at each of them with and without its parts in the [panel viewer](/docs/panels/).
+
+The panels are drawn and checked, but **none has been seen yet**. The first two test panels are ordered. The [open points](#open-before-a-panel-is-ordered) must be settled with a panel maker first.
+
+## Who decided what
+
+| Subject | Value | By |
+| --- | --- | --- |
+| Material | Black alumite (anodised aluminium), white print only | Owner |
+| Look | Outlines of the parts and the signal path, design 142 "Wide spacing" | Owner |
+| Logo | The white panel logo, unchanged | Owner |
+| Screw holes | Top right and bottom left. Wide slot from 6HP, short slot below, round hole if neither fits | Owner |
+| Jack nuts | Black at inputs, red at outputs | Owner |
+| Larger jack holes, hidden by washers | [Jack holes](#jack-holes-and-washers) | Owner |
+| Thickness | 1.5 mm | Owner |
+| Bare metal between the lower screw hole and the module name | [Module name](#module-name) | Owner |
+| Same rule for 1U, and the 4HP blank's distance from the side on wider panels | [Screw holes](#screw-holes) | Development |
+| Type sizes, distances, line widths | Below | Development |
+
+## Metal
+
+- **1.5 mm aluminium**, decided by the owner on 24 December 2026. The board stands [10.0 mm behind the panel](/docs/architecture/dimensions/#panel-parts-the-jack-sets-the-distance-to-the-panel), 1.0 mm more than first drawn. The thinner panel gives half of that back to the buttons, sliders and the octave switch. [Doepfer](https://doepfer.de/a100_man/a100m_e.htm) uses 2.0 mm, which was the plan before.
+- Widths and heights are on the [dimensions page](/docs/architecture/dimensions/).
+- No print and no text on the rear.
+- **Every panel is at ground.** The coating insulates, but nuts scratch through it, so a panel may touch anything it is screwed to. The sleeve contact of every jack is therefore on ground, in all fifteen modules.
+- **No joint, pin or bare metal of another net may reach the panel.** A circuit board forgave that, metal does not.
+
+## Screw holes
+
+**Two holes on every panel, 1U and 3U: top right and bottom left.** The other two corners belong to the logo and the name. There are three shapes, and the width decides which one a panel gets.
+
+<img src="/img/panel-screw-width.svg" alt="Black panels from 2HP to 12HP: a short slot at the top right and bottom left below 6HP, a wide slot from 6HP" width="999" height="490" style={{ "max-width": "100%", height: "auto" }} />
+
+1. **Wide slot** from 6HP.
+2. **Short slot** below 6HP.
+3. **Round hole** on any width, but only where the logo, the print or a part leaves no room for the slot. Both holes of the panel are then round.
+
+<img src="/img/panel-screw-shapes.svg" alt="The three holes at the lower left corner of a panel, with their size and their distance from the side and the lower edge" width="1022" height="476" style={{ "max-width": "100%", height: "auto" }} />
+
+All sizes in mm, for M3 screws, long side across the panel:
+
+| Hole | Size | Centre from the side | Centre from the upper or lower edge | Taken from |
+| --- | --- | --- | --- | --- |
+| Wide slot | 10.28 × 3.2 | 6.045 | 3.0 | 4HP zudo-blank |
+| Short slot | 5.2 × 3.2 | 3.505 | 3.0 | 2HP zudo-blank |
+| Round hole | Ø3.2 | 2.5 at 1HP, 2.3 to 2.4 on wider panels | 3.0 | 1HP zudo-blank |
+
+The owner tuned these places on the aluminium [zudo-blanks](https://github.com/Takazudo/zudo-blanks/tree/main/panels). **Do not change a number here without changing it there.** A round hole has no play, so on wider panels both stand on the 5.08 mm grid of the rails. On 1HP that gives the 2.5 mm of the blank.
+
+### Room for the logo and the name
+
+A screw can stand anywhere in its slot. Logo, names, nuts and knobs stay clear of the whole way of a 6 mm screw head.
+
+<img src="/img/panel-screw-room.svg" alt="A 6HP panel with wide slots: the logo ends before the dashed way of the screw head at the top right, the module name starts after the one at the bottom left" width="748" height="517" style={{ "max-width": "100%", height: "auto" }} />
+
+6HP is the narrowest width on which the whole logo fits beside a wide slot. The build stops when something is in the way, and then the panel gets round holes: `screw='fit'` in the module's `panel.py`. **No module needs that today.**
+
+### On the rail
+
+- **Sliding nuts:** every hole fits on every width.
+- **Threaded strips, wide slot:** use the thread about 7.5 mm from the side. The screw head then stays on its own panel.
+- **Threaded strips, short slot:** tight. By calculation a full 3.0 mm screw lacks 0.05 to 0.13 mm. Real M3 threads are a little thinner. Try one panel on a strip first.
+- A slot lets the panel shift sideways. **Line it up by hand before tightening.**
+- **Beside a slot 0.9 mm of metal is left**, beside a round hole 0.7 mm. The panel maker must confirm that.
+
+## Print
+
+The lines show what the panel does. They run round the parts and along the signal, and repeat outwards.
+
+| Element | Rule |
+| --- | --- |
+| Colours | Metal `#1b1c1f` and print `#eeeeea` in pictures. One white, no grey, no second colour |
+| First line | 0.95 mm from the bare ring round a part, or from the signal path |
+| Next lines | Every 3.1 mm |
+| Line width | 0.25 mm at the top of the panel, growing to 0.95 mm at the foot |
+| Signal path | From inputs to outputs, in the order of the circuit |
+| Window for a screen | Lines run round it as round a part. At least 1.0 mm of metal to the next opening and to the edge |
+| Free edge | No print within 0.6 mm of the panel edge |
+| Black | **More black than white.** Lines stop before names, logo, screws and hardware |
+
+## Names
+
+**A name always stands on bare black, never on a line.** The owner's feedback on the first drafts was that names must be easy to read.
+
+| Text | Type size | Example |
+| --- | --- | --- |
+| Name of a jack or knob | 2.4 mm | `OUT` |
+| Name in a tight place | 2.1 mm, at least 1.9 mm | `CV DEPTH` |
+| Lamps | 1.9 mm | `CLIP` |
+| Name of a switch | 2.0 mm | `MODE` |
+| Position of a switch | 1.65 mm, the middle one 1.4 mm | `LOOP` |
+| Position of a switch, one character | 2.0 mm | `1` |
+| Module name | up to 3.1 mm, less on narrow panels | `tzdm-mix5` |
+
+- Capitals are 0.7 of the type size. The typeface is Jost Bold, a free relative of Futura.
+- English, capitals, as short as possible. The names equal those in the module's instructions.
+- Jack names stand above the jack, knob names below the knob. Exception: tzdm-minmax, a 2HP module with eight jacks, has its jack names below the jacks. The owner asked for this on 25 December 2026. They are 2.0 mm type, 5.5 mm below the middle of the jack.
+- A small pot without a knob, such as `CV DEPTH`, has its name below it at 2.4 mm. Its white line is part of the shaft, so the pot must stand upright on the board: terminals down.
+- A switch whose lever moves up and down has the names of its positions above and below it. A lever that moves left and right has them round its upper half: left, centre, right. That is `sideways=('1', '2', '3')` in the module's `panel.py`.
+- A slider has its name below the slot. The slot is 3.0 × 38.0 mm with round ends, for a lever of 2.05 mm.
+- A knob or small pot with its zero in the middle has a [centre click](/docs/architecture/rules/#centre-click), a mark at the top, and − and + at the ends. Any other pot has none of the three. On a small pot they stand closer to the shaft.
+- The octave switch of tzdm-osc takes the 15 mm knob of the same style as the 10 mm pot knob. By the switch drawing, a D shaft knob points straight up at the first position and turns 30° per step, so the numbers run from −2 at the top to +3 at the lower right, 10 mm from the shaft. Not tried on real parts yet.
+- **Logo at the top left, module name at the bottom right.** On 3HP the logo is split between the two free corners. On 2HP logo and name stand between the screws. The name has two lines there, `tzdm-` and the short name.
+
+## Module name
+
+**No line touches the lower screw hole or the module name.** The owner chose this from pictures on 25 December 2026, so that the name stands there naturally.
+
+- The strip at the height of the hole is bare from the left edge to the name. Lines above it stay whole, and short leftovers are removed.
+- On 2HP and 3HP the name stands above the hole. There everything below the name is bare, except the logo.
+- **A large bare strip looks empty.** Where that happens, one of the panel's own lines comes back with round ends, 2 mm from the hole and 1.6 mm from the name: `foot_line=True` in the module's `panel.py`. The owner chose it for tzdm-scopes 3U, tzdm-noise 1U and tzdm-ao 1U.
+- **One line on tzdm-minmax.** The name below its last jack takes the room of the first line, so only `minmax` is printed: `one_line_name=True` in the module's `panel.py`. The type is 2.35 mm at most, less for a long name, and its middle is 7.35 mm from the lower edge.
+
+A new panel starts without the line. Show it to the owner when the strip looks empty.
+
+## Jack holes and washers
+
+JLCPCB is to solder the jacks before a panel is there, so they stand a little unevenly. The hole gives them room, the washer hides it, and the nut takes up the difference.
+
+| Part | Size |
+| --- | --- |
+| Hole | Ø7.0 mm for the Ø6.0 mm thread: 0.5 mm of room on every side |
+| Washer | **6 × 9 × 0.5 mm, silver, SUS304**, [chosen by the owner](https://ja.aliexpress.com/item/32918722399.html) on 24 December 2026. By the seller's table 6.03 to 6.15 inside, 8.91 to 8.96 outside, 0.45 to 0.5 thick. Not measured yet |
+| Nut | M6 × 0.5, **2.0 mm thick at most**. The jack reaches 3.1 mm out of the panel. After the washer and its own nut of 1.9 mm, 0.70 mm is left, 0.35 mm at worst. On ao 3U it is 0.05 mm at worst |
+
+- **No washer over 9.0 mm.** At 10 mm they overlap on tzdm-mix4, pass the panel edge on the 3U multiples and tzdm-ab, and cover names on the 1U panels.
+- A hole of 7.0 mm is covered even when the thread stands at its side: the washer then still reaches 0.4 mm past the edge.
+- The generator keeps names and lines clear of a 9 mm washer.
+- The washers of the pot shops are often for M7 pot threads. Look at the inside size.
+
+## Jack nuts
+
+Black dress nuts for inputs, red ones for outputs. A jack named `OUT` is red also when it is only joined to its input, as on tzdm-scopes. The jacks of tzdm-p-mult have no direction, so theirs are black. The 3D previews show them. The owner named the 3.5 mm dress nuts of [ears-modular](https://ears-modular.com/); the shop names the Qingpu WQP518MA as fitting and gives an M6 superfine thread. **The pitch of the PJ-301CM is not on its drawing, so try one nut before buying more.** Their thickness is not given either: 2.0 mm is the limit. The drawing of the PJ-301CM also shows a nut of its own, Ø8 × 1.9 mm, silver.
+
+## Redraw a panel after a change
+
+No panel is drawn by hand. The generator lives in [`panels/`](https://github.com/Takazudo/tzdm-central/tree/main/panels) of this repository, and every module keeps a checked copy of it.
+
+1. Move the part in the module's layout, or change its name in the module's `panel.py`.
+2. Run the module's `build.py`. Lines, gaps, names, board file, drawing and 3D model follow.
+3. Look at `drawings/panel-front.svg` and at the 3D preview.
+
+The build stops when a name touches a nut, knob, screw or another name, or when the print meets a hole. A change of the look itself starts here in central: [steps](https://github.com/Takazudo/tzdm-central/tree/main/panels#the-look-changes-for-all-modules).
+
+## Open before a panel is ordered
+
+| Open point | Why it matters |
+| --- | --- |
+| Panel maker | Decides the next three rows. Proposed: [JLCCNC sheet metal](https://jlccnc.com/capabilities/sheet-metal-fabrication), which offers 5052 aluminium of 1.5 mm, black anodising, and silkscreen or laser marking. The owner ordered the first two test panels on 25 December 2026 |
+| 0.7 to 0.9 mm of metal beside the screw holes, holes and outline with their tolerances | May need another place. JLCCNC gives ±0.1 mm for cut holes and ±0.2 mm in general, asks for 1 mm between two holes, and names no limit for hole to edge ([guidelines](https://jlccnc.com/help/article/sheet-metal-fabrication-guidelines), read on 24 December 2026) |
+| Print process and thinnest line | The thinnest line is 0.25 mm. **The logo is finer: at its 1U height of 5.3 mm the fish and the feather tips are thinner than 0.1 mm**, so a silkscreen will probably lose the fish and round off the bird. The letters `tzdm` stay. A laser is finer, but its mark is light grey rather than white. The owner ordered one test panel of each, tzdm-p-mult 1U (25 December 2026). **Silkscreen cost about twice as much as laser.** Laser is the likely choice for all modules if its test panel looks fine; this is not decided |
+| File format | JLCCNC needs a STEP file, and a DXF file for the print. [`order/make.py`](https://github.com/Takazudo/tzdm-central/tree/main/order) writes both. Two panels of one shape with different marking are two parts for the maker: one zip each, with the marking and the quantity in the file name and at the top of the PDF |
+| Black of the coating against the black nuts | Look at a sample |
+| Thickness of the dress nuts | Measure one. 2.0 mm at most |
+| Nuts, knobs and screw heads | Their sizes are trial values: [holds](/docs/verification/holds/) |

@@ -1,0 +1,82 @@
+---
+title: "Holds of all modules"
+description: "Everything that must be measured or decided before a prototype order, combined for the fifteen modules."
+sidebar_position: 2
+---
+
+Every module is on physical hold. This page combines the holds of all fifteen, so that one set of parts settles as many as possible. Each module's Next actions page keeps the full text.
+
+## Eight small purchases settle most of it
+
+| Buy | Measure | Settles |
+| --- | --- | --- |
+| One or a few jacks [C56407603](/docs/project/hand-parts/#these-parts-come-from-another-shop-the-jack-is-a-stock-part-of-jlcpcb), with nut and washer | The three terminals, body size, [10.0 mm from the board to its step](/docs/architecture/dimensions/#panel-parts-the-jack-sets-the-distance-to-the-panel), pitch of the thread, nut and washer | The jack holes of **all fifteen** modules |
+| One shrouded and one open header, one power cable | Side of the key slot against pin 1, height with the cable plugged | The header of fourteen modules |
+| One toggle of each type | Which contact closes with the lever up. For sel-v, left | ab, osc, ar, sel-v |
+| One screen ER-TFT1.47-2, and one [printed holder](https://github.com/Takazudo/tzdm-scopes/tree/main/hardware/tzdm-scopes-3u/cad/holder) with soft foam | Contact side and pin order of its flat cable, fold, fit | scopes |
+| One small pot with a click, [RV09AF-40-25K-B100K-0C85](/docs/project/hand-parts/#these-parts-come-from-another-shop) | Its lugs in the slots, direction of the white line, resistance at the click | fold, mix4, vcf, sel-v |
+| One slider PTL30-10R0-103B2 | Light the lamp with plus at B and minus at E, the six holes, the lever in its slot, brightness at 1 mA | Every module with sliders |
+| One NOISE2, on a breadboard | Current, size, restart after a short supply dip, pink output | noise |
+| One AS3340A in DIP, on a breadboard | Start, frequency, tracking, sync | osc |
+
+The first assembled p-mult 1U settles the jack holes as well: it carries four jacks and nothing else.
+
+## Holds shared by several modules
+
+| Hold | Modules | Settled by |
+| --- | --- | --- |
+| **Jack holes:** drawn from the maker's drawing of the PJ-301CM, which a distributor hosts. No jack has been tried in them. A terminal fits up to 1.21 mm wide (T, TN) and 0.97 mm (S), also when it stands 0.2 mm off | all | One jack in the holes, or its terminals measured |
+| The listing calls the jack HYCW-PJ301CM-146B, its drawing PJ-301CM. No document of the maker joins the two names | all | Compare one real jack with the drawing |
+| Sizes of nuts, knobs, plugs and screw heads are trial values. The washer has the seller's sizes | all | Measure the supplied parts |
+| Knobs LS10125ZW and QL15125ZW: depth of the hole. The D hole and the direction of the line are confirmed by the seller, not seen on a knob | ao, mix5, osc, fold | [Write all three into the order](/docs/project/hand-parts/#these-parts-come-from-another-shop-write-the-hole-and-the-line-into-the-knob-order), then try one of each |
+| No [lamp rod or ring](https://github.com/Takazudo/tzdm-central/tree/main/prints) has been printed. How bright the CLIP lamp looks through a printed rod is not known | mix4, mix5; rings: osc, ab, ar, sel-v | Print one, hold it over a red LED at 2.5 mA |
+| Panels: 0.9 mm of metal beside each screw slot, print process, tolerances | all | [Ask a panel maker](/docs/architecture/panels/#open-before-a-panel-is-ordered) |
+| Side of the key slot against pin 1 is assumed | b-mult 3U, osc, ab 1U, noise 3U, mix5, sh, fold, mix4, ar, vcf, sel-v, scopes, minmax | One header and one cable |
+| Height of the plugged cable is estimated | all except p-mult | Measure it |
+| An open header allows a cable shifted by one row, which the diodes do not stop | ao, b-mult 1U, ab 3U, noise 1U | Check the cable every time |
+| Only the jack nuts hold the board | all with a cable; most critical in ao 1U, ab 3U, noise 3U, mix4, ar, vcf, sel-v, scopes | Plug the cable and push the knobs on a real board |
+| Clearances below 0.1 mm after tolerances | almost all boards; for example mix4 has 0.00 mm left at the board edge, vcf and sel-v 0.02 mm | Fit one board |
+| **Slider lamps:** no lamp of a real slider was lit yet. The boards feed plus at B since 25 December 2026, as the data sheet says (page 4, figure Circuit); before, they fed the dummy terminal L | ar, fold, vcf, mix4, sh, sel-v | Light the lamp of one slider with plus at B and minus at E |
+| How far the centre click of a pot is from zero | ao, osc, mix5, fold, mix4, vcf, sel-v | Measure a few loose pots of each type at the click |
+| Small Alpha pots have not been tried in the holes, and their data sheets are copies from the shop | scopes, osc, fold, mix4, vcf, sel-v | Try one pot before boards are ordered |
+| Lever direction of the toggles. The maker's pictures show the lever pointing **away** from the contact that it closes ([reading](/docs/components/records/toggle-2ms3t1b1m1qes-5/)). ar assumes that it points at the closed contact, so its panel names may be the wrong way round. sel-v follows the pictures | ab, osc, ar, sel-v | One toggle and a meter |
+| Pin numbers of the BAV199 are not printed in its data sheet | ao, b-mult, osc, ab, sh, minmax | One part and a meter |
+| Data sheets read from distributor copies: fuse, BAV99, BAV70, BAT54A, BCM857BS, toggles, button, lamp, −5 V regulator, slew capacitor | all except ao and p-mult | Read the makers' originals |
+| Rotations in the placement files are KiCad's | all | Compare with the preview of the assembly house |
+
+## Holds of single modules
+
+| Module | Hold | Settled by |
+| --- | --- | --- |
+| [ao](https://tzdm-ao.zudolab.dev/docs/project/next-actions/) | Plugging the cable again within 100 ms exceeds the inrush limit | Known limit; owner's decision |
+| ao | Load on the soft-start transistors is read from curves for more copper than the board has | Bench |
+| ao | White lamp at 0.53 mA may be too dim | Look at one lamp |
+| ao | Housing depth of the pots differs between two sources | Measure one pot |
+| ao 1U | Only 0.2 mm between three rear parts (U2, D2, R23) and the pads of the pot tabs, 0.6 mm elsewhere | Solder the pot tabs of one board by hand |
+| [osc](https://tzdm-osc.zudolab.dev/docs/project/next-actions/) | The octave switch needs a shim of 1.5 mm and a slot for its key | Try one switch in a panel |
+| osc | Height of the plugged board connectors, 11 mm spacers | Measure one pair |
+| [b-mult](https://tzdm-b-mult.zudolab.dev/docs/project/next-actions/) 3U, [minmax](https://github.com/Takazudo/tzdm-minmax/blob/main/doc/src/content/docs/project/next-actions.mdx) | Plug and socket between its boards come from different makers, with 0.30 mm of air planned between them | Push one pair together and measure it |
+| b-mult 3U, minmax | Its soldered spacers have a land of 6.0 mm, the maker asks for 6.2 mm | Tighten and pull the first ones |
+| b-mult 3U | Boards of 9.4 mm width | Ask the assembly house whether they need a panel |
+| minmax | Core board of 9.4 mm width with parts on **both** sides. That needs JLCPCB's Standard assembly, which asks for at least 70 × 70 mm with edge rails | Panel of several boards; ask how the through-hole parts are soldered beside the small parts on the rear |
+| minmax | With TI's own op amp model a small step overshoots by 46 %, with the fitted model by 37 %. The limit is 40 % | Oscilloscope on the first board |
+| [ab](https://tzdm-ab.zudolab.dev/docs/project/next-actions/) | Silver contacts at microamps | Test weak signals, or use the gold version 2MS1T1B1M2RES |
+| ab | 1U: the header shroud can reach 0.07 mm into the space of the next module | Fit one board |
+| [noise](https://tzdm-noise.zudolab.dev/docs/project/next-actions/) | NOISE2: current, size and restart are not published | One chip on a breadboard |
+| noise | Gap under the chip socket | Measure one socket |
+| [sh](https://tzdm-sh.zudolab.dev/docs/project/next-actions/) | Leakage of the real board sets the droop | Drift of a cleaned board |
+| sh | Pulse length: the data sheet does not name its curves | Measure on a real chip |
+| sh | The power header is held by ten surface joints, and its data sheet gives no strength for them | Pull a power cable on a real board |
+| sh | The LM13700 of the slew must reach ±10 V from ±12 V. Its data sheet gives the range at ±15 V only | Bench |
+| sh, [ar](https://tzdm-ar.zudolab.dev/docs/project/next-actions/) | Feel and bounce of the button | Try one button |
+| [scopes](https://tzdm-scopes.zudolab.dev/docs/project/next-actions/) | **Contact side and pin order of the screen are read from a drawing.** A mistake can destroy the screen | Compare one real screen with the connector |
+| scopes | Holder, foam and the fold of the flat cable are calculated only | Print one holder, fit one screen |
+| scopes | A push of 10 N on a pot moves its shaft up to the edge of its hole | Push the pots of a real board |
+| scopes | The small pot is known from its drawing only | Buy one and try it in the holes |
+| scopes | The firmware has never run on a board | First board, from USB |
+| [sel-v](https://github.com/Takazudo/tzdm-sel-v/blob/main/doc/src/content/docs/project/next-actions.mdx) | Room for a finger at the switch: 4.8 mm to a 10 mm plug in OUT 3 | Print [its panel at 1:1](https://github.com/Takazudo/tzdm-sel-v/blob/main/hardware/tzdm-sel-v-3u/cad/drawings/panel-1-to-1.pdf) and try it with plugs |
+| sel-v | 0.1 mm is left between the sliders and the ATTEN pots at the largest tolerances | Lay a real slider and pot on the board |
+| sel-v | The switch has solder lugs, which need slots. Nobody has tried them | One toggle in the slots |
+| [mix4](https://tzdm-mix4.zudolab.dev/docs/project/next-actions/) | The control pins of the SSI2164 reach 5.9 V, and the maker shows curves only to 3.3 V | Bench |
+
+p-mult, b-mult 1U, mix5, vcf and [fold](https://tzdm-fold.zudolab.dev/docs/project/next-actions/) have no further holds of their own before an order. Open questions about sound and accuracy are on the [bench page](/docs/verification/bench/).

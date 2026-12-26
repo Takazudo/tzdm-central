@@ -1,0 +1,107 @@
+---
+title: "Common rules"
+description: "Rules that apply to every tzdm module, and the steps to add a module or change a shared part."
+sidebar_position: 5
+---
+
+A module may break a rule only with a reason on its Decisions page.
+
+**Keep this site up to date while you work.** Knowledge that a second module can use is written here in the same piece of work that found it: [where it goes](/docs/project/develop-a-module/#put-new-knowledge-where-the-next-person-looks). This is the owner's rule.
+
+## Honest status words
+
+- **Digital design complete** means that drawings, simulation and checks pass. It does not mean that the module works.
+- **Physical hold** means that nothing may be ordered before the [holds](/docs/verification/holds/) are settled and the owner decides.
+- A check that did not run is reported as NOT RUN with its reason. No board is called validated, qualified or released.
+- Every page says whether a number is measured, simulated, calculated or read from a data sheet.
+
+## Signals
+
+| Subject | Rule |
+| --- | --- |
+| Supply | ±12 V from the 10-pin header. The 5 V a module needs is made on its own board |
+| Empty input | 0 V, through the switch contact of the jack. Exception: in minmax it repeats the other input of its set, because a 0 V input would cut off half of the signal |
+| Depth knobs | −1 to the left, 0 in the middle, +1 to the right |
+| Centre click | Only on a control with its zero in the middle: [rule](#centre-click) |
+| Clockwise | More, louder or longer |
+| Outputs | Survive a short to ground |
+| Trigger level | About 1.7 to 1.8 V, with a lower level to switch off |
+| Pitch | 1 V per octave |
+
+Write the jacks of a module into `circuit/jacks.json` early. Its checks then compare them with all other modules: [signals between modules](/docs/verification/signals/).
+
+## Centre click
+
+Decision of the owner, 24 December 2026, for every control in every module:
+
+| Is the zero in the middle, with plus and minus on the two sides? | Part | − and + on the panel |
+| --- | --- | --- |
+| **Yes**, for example `CV DEPTH`, `TUNE`, `OFFSET` | A knob or small pot **with** a centre click. Never a slider | Yes |
+| **No**, for example `LEVEL`, `FREQ`, `RISE` | **No** centre click. A slider is possible | No |
+
+| Pot | Without a click | With a centre click |
+| --- | --- | --- |
+| Bourns, 10 kΩ | PTV09A-4025F-B103 | [PTV09A-4225F-B103](/docs/components/records/ptv09a-4225f-b103/) |
+| Bourns, 100 kΩ | PTV09A-4025F-B104 | PTV09A-4225F-B104 |
+| Small Alpha, 10 kΩ | RV09AF-40-25K-B10K-0085 | RV09AF-40-25K-B10K-0C99 |
+| Small Alpha, 100 kΩ | RV09AF-40-25K-B100K-0085 | [RV09AF-40-25K-B100K-0C85](/docs/components/records/rv09af-40-25k-b100k-0c85/) |
+
+- Both versions have the same body, pins and shaft, so the board does not change. [Where to buy them](/docs/project/hand-parts/).
+- The click marks the middle of the turn, not an exact zero. No data sheet promises that the voltage there is zero, so its distance from zero stays a [bench check](/docs/verification/holds/).
+- Turn an Alpha pot to its click before you solder it, and solder it only once.
+- The maker's names of the Alpha pots end in 0085 without a click. The shop leaves that ending out.
+
+## JLCPCB assembles everything
+
+Decision of the owner, 24 December 2026. **A board comes from JLCPCB with every part on it.** Hand soldering is only for parts where there is really no other way.
+
+- Choose parts that JLCPCB has in stock for assembly. The second choice is its [Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service), the third is to [send it our own parts](https://jlcpcb.com/help/article/how-to-consign-parts-to-jlcpcb).
+- This holds for the parts on the front too: jacks, pots, sliders, switches, buttons and lamps.
+- **The placement file lists every soldered part**, front and rear, also a part that we send to JLCPCB. A part that is plugged in is not listed, its socket is. JLCPCB asks for the [centroid](https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly), so a through-hole part gets the middle of its pads. tzdm-ao still gives the footprint origin for its jacks, pots and power header. Shift those in JLCPCB's preview.
+- A surface-mount part on the front, such as a button or lamp, needs the front paste layer in the Gerbers.
+- What is left for us: printed rings and lamp rods, panel, washers, nuts, knobs, and parts that are plugged in.
+- A part that cannot follow the rule is listed with its reason: [parts that do not fit the rule yet](/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
+
+## Hardware
+
+- **Every circuit board has a black solder mask with white print.** Decision of the owner, 24 December 2026, for all modules. The colour is a setting of the order, it is not in the Gerber files. JLCPCB's Economic assembly takes black at 1.0, 1.2 and 1.6 mm ([its table](https://jlcpcb.com/capabilities/pcb-assembly-capabilities), read on 24 December 2026). **The 0.8 mm boards of tzdm-ao are not in that table in black**: they need the Standard service or another thickness.
+- Make the files for an order with [`order/make.py`](https://github.com/Takazudo/tzdm-central/tree/main/order).
+- **Look at the [shared parts](/docs/project/catalog/) before choosing a new part.** A second type of jack, pot or op amp needs a reason.
+- Use the shrouded power header wherever the board has room.
+- Jacks to the left, knobs to the right.
+- **The jack footprint is the same in every module** and comes from `catalog/footprints/` in central. Change it there, never in one module alone.
+- Panels are black anodised aluminium, 1.5 mm, with one white print. Look, names, slots and grounding: [panel style guide](/docs/architecture/panels/).
+- Panel and board sizes: [dimensions](/docs/architecture/dimensions/).
+
+## Files and checks
+
+- The circuit is code: `hardware/shared/gen/spec.py`. Schematic, netlist, board, parts list and 3D model are generated from it and never edited by hand.
+- Every module runs its checks in GitHub: one job for the evidence and the site, one with a pinned KiCad for the boards. A rebuild must give identical files.
+- Part evidence follows `circuit/WORKFLOW.md`. Nobody invents an order code or fills a gap from memory.
+- Documentation, labels and commit messages are in English.
+- Never commit SPICE models or programs whose licence forbids it, such as the models of Texas Instruments and the program of NOISE2.
+
+## Names
+
+| Thing | Form | Example |
+| --- | --- | --- |
+| Repository | `tzdm-` and a short function | `tzdm-mix4` |
+| Board | Repository name and format | `tzdm-mix4-3u` |
+| Documentation site | Repository name and `.zudolab.dev` | `tzdm-mix4.zudolab.dev` |
+
+## Change a shared part in central first
+
+1. Change the record in central, run `pnpm circuit:check` and `pnpm circuit:generate`, and merge it.
+2. In each module that uses the part, copy the changed facts.
+3. Run `node circuit/checks/central-parts.mjs --update` with the path of a central checkout. It writes the new commit and hashes to the lock file.
+4. Run the module's checks and merge.
+
+Until step 3 a module stays on the older version of central, and its check still passes: the lock names one exact commit.
+
+## Add a module
+
+1. Read this section, the [design practice](/docs/architecture/design-practice/), the [shared circuits](/docs/architecture/shared-circuits/) and the [dimensions](/docs/architecture/dimensions/). [Develop a module](/docs/project/develop-a-module/) explains the way of working.
+2. Start from the finished module that is closest, and copy its structure, checks and part records.
+3. Plan circuit, width and parts first. Then build the circuit with its simulation, the board with its fit check, and the documentation.
+4. When it is merged, add it to `catalog/hub.json` and `catalog/modules.json` here, run `node catalog/where-used.mjs --update`, and write its section in the [module index](/docs/project/).
+5. A part that a second module starts to use moves into central's records.

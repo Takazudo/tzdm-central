@@ -1,8 +1,106 @@
 ---
 title: "Decision log"
-description: "Why AO comes first."
+description: "Decisions that concern all modules or central itself."
 sidebar_position: 1
 ---
+
+Decisions about one module are in that module's own repository.
+
+## 2026-12-25 · Bare metal beside the module name
+
+**Owner's decision,** from pictures of all panels. No line touches the lower screw hole or the module name. On scopes 3U, noise 1U and ao 1U the bare strip looked empty, so one of the old lines comes back there, with room at both ends. [The rule](/docs/architecture/panels/#module-name)
+
+The two test panels of tzdm-p-mult 1U were ordered before this and have the earlier print.
+
+## 2026-12-25 · Another jack, HOAUC PJ-301CM
+
+**Owner's decision.** The jack of all modules is HOAUC HYCW-PJ301CM-146B, C56407603, instead of the Qingpu WQP518MA. JLCPCB had cancelled the pre-order of the Qingpu, and the new one is in its stock, so it can be soldered with the board. Body, thread, gap to the panel and contacts are the same by the drawings. The terminals are 0.1 to 0.4 mm elsewhere, so every board got [new holes](/docs/architecture/dimensions/#panel-parts-the-holes-of-the-jack). [Stock, and the jacks that did not fit](/docs/project/hand-parts/#these-parts-come-from-another-shop-the-jack-is-a-stock-part-of-jlcpcb)
+
+## 2026-12-25 · The b-mult 3U becomes 2HP with two boards
+
+**Owner's decision.** The buffered multiple shrinks from 3HP to 2HP and keeps all eight jacks. Its circuit and a shrouded power header move to a second board behind the jacks. The other choices were one board with seven jacks and an open header, or one with six jacks. The price is about 13 mm more depth. [How the stack works](https://tzdm-b-mult.zudolab.dev/docs/project/tzdm-b-mult-3u/#two-boards-one-behind-the-other)
+
+## 2026-12-25 · Knobs from Jtung
+
+**Owner's decision.** Black aluminium knobs with a white line, from Dongguan City Jtung Hardware Electronics. They replace the Bastl knobs from Thonk, which look much the same and have the same nominal sizes.
+
+| Place | Knob |
+| --- | --- |
+| Bourns pots | [LS10125ZW](https://www.alibaba.com/product-detail/10-12-5mm-Black-aluminum-straight_1601447861635.html), 10 × 12.5 mm |
+| Octave switch of osc | [QL15125ZW](https://www.alibaba.com/product-detail/OD-15mm-Solid-Aluminum-Guitar-Knob_1601574732842.html), 15 × 12.5 mm, option `4.5x6mm D shaft with pointer` |
+
+Jtung confirmed on 26 December 2026 that both sizes come with the 4.5 × 6 mm D hole and the line opposite its flat, if the order says so. The depth of the hole is open. [Text for the order](/docs/project/hand-parts/#these-parts-come-from-another-shop-write-the-hole-and-the-line-into-the-knob-order). The [panel viewer](/docs/panels/) shows both knobs.
+
+## 2026-12-24 · Shared knowledge is written here at once
+
+**Owner's decision.** Best practices and knowledge that modules share go into this site at any time during the work. Bugs in the owner's own packages are reported in the repository of the package. [How and where](/docs/project/develop-a-module/#put-new-knowledge-where-the-next-person-looks)
+
+## 2026-12-24 · Knobs, small pots and sliders
+
+**Owner's decisions.**
+
+| Subject | Decision |
+| --- | --- |
+| Centre click | Only on a control with its zero in the middle, and such a control is never a slider: [rule](/docs/architecture/rules/#centre-click) |
+| Knob | Bastl style, black, 10 mm. The octave switch of osc gets the 15 mm version. The maker [changed on 25 December](#2026-12-25-·-knobs-from-jtung) |
+| Small pots without a knob | For controls that are set now and then: all of scopes, FINE, FM, PW and PWM of osc, CV depth of fold, mix4 and vcf |
+| Sliders with a lamp | mix4, ar, fold, vcf and sh, for controls that run from nothing to full. The lamp also works as a meter. ar has them; the other four follow |
+
+Where to buy them: [hand-soldered parts](/docs/project/hand-parts/).
+
+## 2026-12-24 · JLCPCB solders the jacks and pots, panels are 1.5 mm
+
+**Owner's decisions.**
+
+- [JLCPCB assembles everything](/docs/architecture/rules/#jlcpcb-assembles-everything), with hand soldering only where there is no other way. This was a basic idea of the earlier osc project already.
+- So jacks and pots are soldered in the JLCPCB order too. Their height can then no longer be set by the panel. [Order of the work](/docs/project/hand-parts/#order-of-the-work)
+- The jack holes grow from Ø6.6 to 7.0 mm, and washers hide them. [Sizes](/docs/architecture/panels/#jack-holes-and-washers)
+- Panels are **1.5 mm** thick instead of 2.0 mm.
+
+- **Washer:** silver, 6 × 9 × 0.5 mm, from [AliExpress](https://ja.aliexpress.com/item/32918722399.html). [Sizes](/docs/architecture/panels/#jack-holes-and-washers)
+- **CLIP lamp of mix4 and mix5:** a small LED that JLCPCB places, and a [clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints) printed at home in PETG between it and the panel. It replaces the 3 mm lamp, which needed a spacer under it. The LED is the red one that ao uses already.
+
+The reason for the third point was found during the work: the jack holds the panel [10.0 mm from the board](/docs/architecture/dimensions/#panel-parts-the-jack-sets-the-distance-to-the-panel), not 9.0 mm.
+
+## 2026-12-24 · Screw holes as on the zudo-blanks
+
+**Owner's decision.** Panels from 6HP get the wide slot of the 4HP blank, narrower ones the short slot of the 2HP blank. Where print or parts leave no room for it, a panel gets the round hole of the 1HP blank. Shapes and places come from the blanks' board files. This replaces the slot of 5.7 × 3.2 mm. Drawings: [screw holes](/docs/architecture/panels/#screw-holes).
+
+Chosen during the work, and open to change:
+
+- **The same rule for 1U**, by width.
+- **6.045 mm from the side on every width from 6HP**, as on the 4HP blank. The blanks from 6HP themselves have 10.16 mm, which would leave no room for the logo at 6HP.
+
+## 2026-12-24 · All panels are black alumite in one design
+
+**Owner's decision.** Every panel, 1U and 3U, is black anodised aluminium with white print. The look is design 142 "Wide spacing", chosen from 151 drafts. The screws move to the top right and bottom left, near the sides, as on the owner's 2HP blank. This ends the wait for a common panel design, and the plan to use circuit boards as panels.
+
+Chosen during the work, and open to change:
+
+- **2.0 mm thick**, the usual size for Eurorack panels. Replaced by 1.5 mm later the same day, see above.
+- **Panels are generated** from the part positions of each module, because parts will still change.
+
+The [style guide](/docs/architecture/panels/) has the rules, and the points that a panel maker must confirm.
+
+## 2026-12-23 · Central is the first place to look
+
+**Owner's decision.** tzdm-central is the hub for all tzdm modules. Parts used by several modules are collected here, and every module repository points here first.
+
+How it is done was chosen during the work:
+
+- **Checked copies instead of links.** Each module keeps its own copy of a shared part record and compares it with one pinned commit of central. A module so builds without a network and without a second repository.
+- **Master records for shared parts only.** A part that a single module uses stays in that module. The [parts list](/docs/project/catalog/) still shows it.
+- **Two separate tracks.** The parts list describes the current designs. The import of [release data](/docs/architecture/#release-data-has-its-own-contract) stays as it was.
+
+## 2026-12-23 · Rules for all modules
+
+| Decision | By |
+| --- | --- |
+| A shrouded power header wherever the board has room | Owner |
+| Panel artwork waits until several modules exist. Done on 2026-12-24, see above | Owner |
+| Documentation sites are named after the repository, under `zudolab.dev` | Owner |
+| One jack with the same holes everywhere. The type [changed on 25 December](#2026-12-25-·-another-jack-hoauc-pj-301cm) | Development |
+| Two-layer boards where they route completely, four layers otherwise | Development |
 
 ## 2026-12-16 · First implementation
 

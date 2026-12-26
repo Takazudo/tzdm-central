@@ -1,0 +1,124 @@
+---
+title: "Panel and board dimensions"
+description: "Common panel sizes, jack and knob spacing, board limits, headers and depth, with the size of every module."
+sidebar_position: 3
+---
+
+These numbers come from drawings and from the checks of the finished designs. **None of them is measured on real parts yet.**
+
+## Panels
+
+| Width | Panel | | Width | Panel |
+| --- | --- | --- | --- | --- |
+| 2HP | 9.80 mm | | 6HP | 30.00 mm |
+| 3HP | 14.90 mm | | 8HP | 40.30 mm |
+| 4HP | 20.00 mm | | 10HP | 50.50 mm |
+| 5HP | 25.00 mm | | 12HP | 60.60 mm |
+| | | | 14HP | 70.80 mm |
+
+- **Height:** 128.50 mm for 3U, 39.65 mm for Intellijel 1U.
+- **5HP** is a project choice, because Doepfer's width table has no such row.
+- **Material:** black anodised aluminium, 1.5 mm thick, white print: [panel style guide](/docs/architecture/panels/).
+- **Screw holes:** two on every width, top right and bottom left, 3.0 mm from the upper or lower edge. Slots of 10.28 × 3.2 mm from 6HP and of 5.2 × 3.2 mm below. [Rule and drawings](/docs/architecture/panels/#screw-holes).
+
+## Boards
+
+- **Height:** at most 110 mm for 3U; the modules use 109.8 mm. For 1U they use 21.6 mm.
+- **Width:** the panel width minus 0.2 to 0.8 mm.
+- **Usual board:** two layers, 1.6 mm, all small parts on the rear. ar, sh, scopes and osc (core board) have four layers, and ao has four layers at 0.8 mm.
+- The front of the board is **10.0 mm** behind the panel. The jacks set this distance: [why 10.0 and not 9.0](#panel-parts-the-jack-sets-the-distance-to-the-panel).
+
+## Panel parts
+
+| Part | Space on the board | Panel hole | Note |
+| --- | --- | --- | --- |
+| [Jack PJ-301CM](/docs/components/records/hycw-pj301cm-146b/) | 9.5 × 13.68 mm | Ø7.0 mm, under a [washer](/docs/architecture/panels/#jack-holes-and-washers) of Ø9 mm | 13.68 mm is the smallest pitch in a column. Holes and pads: [below](#panel-parts-the-holes-of-the-jack) |
+| Pot PTV09A, with a knob | 11.7 × 13.35 mm | Ø7.0 mm | No nut: only the jacks hold the board. Mounting slots with their centres **4.4 mm** from the shaft |
+| Small pot RV09AF-40, without a knob | 11.9 × 13.55 mm | Ø7.0 mm | For controls that are set now and then. Same holes as the PTV09A. Terminals down, or its white line points the wrong way |
+| Slider PTL30 with a lamp, 30 mm travel | 9.5 × 45.5 mm | Slot 3.0 × 38.0 mm with round ends | For controls that run from nothing to full. Body 7.0 mm deep, so its 10 mm lever stands **5.5 mm** out of the panel. No nut: only the jacks hold the board. The end with four holes is the lower end. [Several side by side](#panel-parts-sliders-side-by-side) |
+| Toggle 2MS | 6.5 × 8.64 mm | Ø5.8 mm, covered by its own washer of Ø7.87 mm | Thread 10-48 UNS-2A. Nut 7.00 mm across flats, 8.00 mm across corners, 1.19 mm thick. Washer Ø7.87 × 0.46 mm. Axis at least 4.0 mm from the panel edge. The type with solder lugs (M1) needs plated slots of 1.90 × 0.90 mm, long side across the row, pitch 2.54 mm |
+
+The drawings of both pots give 10.6 mm across the two mounting slots. That is over their outer edges, not from centre to centre. Until December 2026 the PTV09A footprint of the modules had the slots 10.6 mm centre to centre, and the pot would not have fitted.
+
+Leave room for a 10 mm plug beside a 12 mm knob. Jacks go to the left and knobs to the right, so that hanging cables stay off the knobs.
+
+### The jack sets the distance to the panel
+
+The body of the jack is 9.0 mm deep. In front of it stands a step of 7.9 × 6.2 mm, 1.0 mm high, and only then the neck and the thread, 4.6 mm together. The step is wider than the hole, so **the panel rests on the step**.
+
+- Source: the maker's drawing HYC-2610161150, served by [LCSC](https://datasheet.lcsc.com/datasheet/pdf/87212fd51f06827f30b6071624af04f9.pdf?productCode=C56407603). It gives 9.00 for the body and **10.00 ± 0.15 with the step**. **Not measured on a real jack yet.**
+- Until 24 December 2026 all modules were drawn with 9.0 mm, with the step as a round collar inside the panel hole. Each module is corrected in its own repository.
+
+What the 10.0 mm mean for the other front parts, by their drawings:
+
+| Part | Depth of the body | Left to the panel |
+| --- | --- | --- |
+| Pots | 8.0 mm Bourns, 8.2 mm Alpha | About 2 mm. No nut, so nothing pulls |
+| Slider PTL30 | 7.0 mm | 3.0 mm. No nut |
+| Toggle 2MS | 8.64 mm | **1.4 mm.** Fill it with a [printed ring](https://github.com/Takazudo/tzdm-central/tree/main/prints). Otherwise the nut in front pulls on the solder joints |
+| Octave switch SRBV160803 | 7.5 mm | **2.5 mm.** Fill it with a [printed ring](https://github.com/Takazudo/tzdm-central/tree/main/prints). Its hole is Ø10.0 mm. Leave its own washer of 14 mm out, so that the nut gets enough thread; the nut and the 15 mm knob cover the hole |
+| Red LED 0402, for a lamp in the panel | 0.2 mm | 9.8 mm. A [printed clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints) carries the light: Ø4.5 mm behind the panel, Ø3.0 mm in a hole of Ø3.4 mm. Keep a circle of Ø5 mm on the board free of other parts |
+
+### The holes of the jack
+
+All modules take the same [footprint](https://github.com/Takazudo/tzdm-central/blob/main/catalog/footprints/Jack_3.5mm_HOAUC_PJ301CM.kicad_mod) and [symbol](https://github.com/Takazudo/tzdm-central/blob/main/catalog/symbols/PJ301CM.kicad_sym) from central. Distances are from the barrel axis.
+
+| Terminal | Distance | Terminal | Hole | Pad |
+| --- | --- | --- | --- | --- |
+| Tip, pin 3 | 4.50 mm | 1.00 × 0.20 mm | Ø1.4 mm | Ø2.0 mm |
+| Switch, pin 2 | 3.50 mm, other side | 1.00 × 0.30 mm | Ø1.4 mm | Ø2.0 mm |
+| Sleeve, pin 1 | 6.25 mm, other side | 0.80 × 0.30 mm | Ø1.2 mm | 1.9 × 1.7 mm |
+
+- The drawing asks for openings of 1.4 × 0.7 mm and 1.2 × 0.7 mm. **We drill round holes as wide as their long side**, so no slot is needed.
+- Calculated: with a terminal 0.2 mm off its place, it still goes in when it is 1.21 mm wide (tip, switch) or 0.97 mm (sleeve).
+- **The Qingpu WQP518MA does not fit these holes**, and this jack does not fit the old ones. The terminals differ by 0.1 to 0.4 mm.
+
+### Sliders side by side
+
+- **9.6 mm is the smallest pitch in use** (mix4). The bodies then have 0.6 mm between them, and 0 mm by their largest tolerances.
+- **Turn every second slider upside down on the board**, and swap its two track ends in the circuit. The row of four pins then never meets that of the neighbour, and tracks pass between them. In use there is no difference.
+- The pin rows are 40 mm apart, and the slot is 38 mm long. **A through-hole header does not fit behind a slider.** Put it beside the slider, or use the surface-mount one as in tzdm-sh.
+- A plug up to Ø9 mm fits into jacks at this pitch.
+- **A small pot below a slider: 28.7 mm from the middle of the travel to the shaft** (sel-v). That leaves 0.7 mm between the bodies, and 0.1 mm with the largest tolerances. At 28.5 mm they could touch.
+
+## Power header and depth
+
+- **Use the shrouded header wherever the board has room.** This is the owner's rule. The unshrouded one is only for boards where it does not fit.
+- A header stands on the rear, and its joints need a free strip beside the jacks. In the jack layout of the multiples the shrouded one needs 4HP in 3U on one board. The b-mult 3U and minmax put it on a [second board](/docs/architecture/shared-circuits/#two-boards-behind-one-panel) and fit 2HP. noise places it below the jacks and fits it into 3HP. sh has a surface-mount one, BH254VS-10P, behind its slider. No joint comes through, but only ten surface joints hold it.
+- In 1U the shrouded header fits 6HP in tzdm-ab, but would need 9HP in tzdm-noise.
+- **Red stripe:** −12 V, pins 1 and 2, marked on the rear of every board. Its direction differs between modules:
+
+| Red stripe, seen from the front | Modules |
+| --- | --- |
+| At the bottom | b-mult, osc, ab, noise, sh, minmax |
+| At the left | mix5, fold, mix4, ar, vcf, sel-v, scopes |
+| See the [header page](https://tzdm-ao.zudolab.dev/docs/verification/j4-power-connector/) | ao |
+
+**Depth behind the panel:** 29.7 mm to the top of the plugged cable socket, about 40 mm with the bend of the cable. sh has 30.9 mm. osc is deeper with its two boards: about 42 mm. The b-mult 3U and minmax are the deepest: 43.3 mm to the top of the cable socket, about 53 mm with the bend. p-mult has no cable and needs 13.5 mm.
+
+## All boards
+
+| Module | Panel | Board | Layers | Parts | Header |
+| --- | --- | --- | --- | --- | --- |
+| ao 1U, 14HP | 70.80 × 39.65 | 70.00 × 21.60 | 4 | 103 | open |
+| ao 3U, 4HP | 20.00 × 128.50 | 19.20 × 108.00 | 4 | 103 | open |
+| p-mult 1U, 5HP | 25.00 × 39.65 | 24.8 × 21.6 | 2 | 4 | none |
+| p-mult 3U, 2HP | 9.80 × 128.50 | 9.0 × 109.8 | 2 | 8 | none |
+| b-mult 1U, 6HP | 30.00 × 39.65 | 29.8 × 21.6 | 2 | 26 | open |
+| b-mult 3U, 2HP | 9.80 × 128.50 | 2 × 9.4 × 109.8 | 2 and 2 | 14 and 41 | shrouded |
+| osc 3U, 8HP | 40.30 × 128.50 | 2 × 40.0 × 109.8 | 2 and 4 | 23 and 143 | shrouded |
+| ab 1U, 6HP | 30.00 × 39.65 | 29.8 × 21.6 | 2 | 24 | shrouded |
+| ab 3U, 3HP | 14.90 × 128.50 | 14.5 × 109.8 | 2 | 38 | open |
+| noise 1U, 8HP | 40.30 × 39.65 | 40.0 × 21.6 | 2 | 44 and socket | open |
+| noise 3U, 3HP | 14.90 × 128.50 | 14.5 × 109.8 | 2 | 44 and socket | shrouded |
+| mix5 3U, 6HP | 30.00 × 128.50 | 29.7 × 109.8 | 2 | 49 | shrouded |
+| sh 3U, 3HP | 14.90 × 128.50 | 14.5 × 109.8 | 4 | 69 | shrouded, surface-mount |
+| fold 3U, 6HP | 30.00 × 128.50 | 29.7 × 109.8 | 2 | 91 | shrouded |
+| mix4 3U, 10HP | 50.50 × 128.50 | 50.2 × 109.8 | 2 | 178 | shrouded |
+| ar 3U, 6HP | 30.00 × 128.50 | 29.7 × 109.8 | 4 | 143 | shrouded |
+| vcf 3U, 8HP | 40.30 × 128.50 | 40.0 × 109.8 | 2 | 149 | shrouded |
+| sel-v 3U, 8HP | 40.30 × 128.50 | 40.0 × 109.8 | 2 | 92 | shrouded |
+| scopes 3U, 12HP | 60.60 × 128.50 | 60.3 × 109.8 | 4 | 142 and four screens | shrouded |
+| minmax 3U, 2HP | 9.80 × 128.50 | 2 × 9.4 × 109.8 | 2 and 4 | 14 and 72 | shrouded |
+
+All sizes are in millimetres.

@@ -1,0 +1,196 @@
+---
+title: "Design practice"
+description: "What the fifteen designs taught about circuits, data sheets, simulation, boards and assembly, with the module where each lesson was learned."
+sidebar_position: 6
+---
+
+**Read this before you design or change a module.** Each point cost at least one module a correction. The [common rules](/docs/architecture/rules/) say what must be so; this page says how to get there without the same mistakes.
+
+All lessons come from drawings, data sheets and simulation. No board exists yet, so nothing here is measured. When the first boards are tested, their results belong here too.
+
+## Circuits
+
+### Compare an old circuit with the data sheets before you reuse it
+
+The paused zudo-osc-hole-field drafts were never built. The oscillator had [five wiring faults](https://tzdm-osc.zudolab.dev/docs/architecture/circuit-review/#five-faults-of-the-original-draft-are-not-copied), and the sample and hold used the inverted outputs of its pulse chip. Turn each fault you find into a netlist rule with a failing test, so that it cannot come back.
+
+### Design for the limit in the data sheet, not for the typical value
+
+| Trap | What to do | Learned in |
+| --- | --- | --- |
+| A 10 kΩ pot may keep 500 Ω at its end, a 10 kΩ slider only 20 Ω | Give the circuit a small dead zone, or use 100 kΩ, where the limit is 1 % | vcf, mix4 |
+| A dead zone also takes away from the other end | Check that full CV still closes a channel whose slider is up. mix4 needed 1.5 MΩ in place of 3.32 MΩ | mix4 |
+| A trimmer has a tolerance of its own, 25 % here | Its range must cover the spread of the chip **and** of the trimmer | fold, ar |
+| A figure has several curves without names | Choose a value that works on every curve | sh |
+| The middle of a pot is not exactly zero | Do not build on it. Allow for the error in the DC budget | mix5, ao |
+
+### A part that exists only as linear needs a circuit, not a compromise
+
+The slider with a lamp exists only as 10 kΩ linear. As a plain resistor for a slew it would put nearly the whole range into one corner. tzdm-sh lets it steer a current instead: [slew at a constant speed](/docs/architecture/shared-circuits/#slew-at-a-constant-speed). Ask what the control should feel like first, then choose the circuit.
+
+### Check every op amp with a cable on its output
+
+Small capacitors decide whether an amplifier is stable. Several first versions had 13 to 42 degrees of phase margin and needed 4.7 to 100 pF in the feedback: noise, ar and vcf. Simulate the margin for each amplifier, also with a long cable (10 nF) at the jack.
+
+### Give a slow feedback from the jack enough time
+
+The exact output of tzdm-b-mult takes its slow feedback from the jack. The first MAIN of tzdm-sel-v used the same idea with 10 kΩ and 220 pF, and a step had 39 % overshoot with 10 nF of cable. More capacitance alone cost treble. With 100 kΩ and 1 nF it is 8 %: **the time of the feedback must be several times that of the output resistor with the cable.**
+
+### Simulate a short at every jack
+
+- One shorted output must not move the others. In b-mult that changed the input resistor from 10 to 4.7 kΩ.
+- A jack can also meet a 12 V rail. Calculate the power in its output resistor for that case: [outputs](/docs/architecture/shared-circuits/#outputs).
+
+### Ask what an amplifier does while it is not in use
+
+An op amp without feedback runs to its supply rail and needs up to a microsecond to come back. In minmax that made a hole in the output each time one input took over from the other. Give the idle amplifier a feedback path of its own: [the standby diode](/docs/architecture/shared-circuits/#higher-or-lower-of-two-voltages).
+
+### An empty input is not always 0 V
+
+The rule is 0 V, but in a circuit that compares its inputs a 0 V input wins or loses against the signal. In minmax an empty input repeats its neighbour. Ask for each input what the user hears while nothing is plugged in, and write an exception down.
+
+### Set the limit before you choose the circuit
+
+For mix4 the question was how far a CV step may move the output. The LM13700 of the original draft gives 0.3 V, a 2164 a few millivolts, so the mixer uses the 2164. Write such a limit down first, with its reason, and never widen it to make a circuit pass.
+
+### Keep lamp and logic current out of the signal ground
+
+Lamps in mix4 and mix5 draw their current from rail to rail. The logic supply is made on the board from +12 V, with a filter in front.
+
+## Parts and data sheets
+
+### Compare a footprint with the drawing, not with another module
+
+A copied fault reaches every module. The mounting slots of the Bourns pot were 10.6 mm apart from centre to centre, but the drawing means their outer edges. Eight modules had the fault, and no check found it, because all agreed with each other. For each dimension, ask **from where to where** it goes.
+
+### Read every page before you write "the data sheet does not say"
+
+The slider of five modules has a lamp. The hole drawing on page 2 names its pins L, E and B without a polarity. The circuit on page 4 says it plainly: B is plus, E is minus, L is a dummy. That page was missed, L was taken as plus, and 13 lamps on five boards would have stayed dark. Every check passed, because the checks used the same wrong reading.
+
+- **Search the text of the whole document** for each pin name, and for "+", "polarity", "circuit" and "dummy", before a pin is recorded as unknown.
+- **Read the polarity from a circuit or a pin table,** not from a hole drawing. Write its page into the part record.
+- **A guess about a pin is a reason to look again,** not only a line in the list of holds.
+
+### Look at the other packages of the same chip
+
+Ten modules use the quad op amp OPA4197IPWR, with a few hundred in stock. The same chip in the larger SOIC-14, OPA4197IDR, had 3,702 at about a third of the price. tzdm-sel-v had the room for it. Compare the packages before the board is laid out.
+
+### Use the complete order code
+
+`LM13700MX/NOPB` and `LM13700M/NOPB` are different orders. Shops shorten names: the ending of the small Alpha pots, which says whether they click, is missing at the shop. Write the maker's complete name and the shop's own name side by side.
+
+### Read stock from the right record, and again before an order
+
+JLCPCB's part pages contain data of related products. The number of the part itself is `overseasStockCount` in its own record; `stockCount` can belong to something else. Always write the date beside a stock number.
+
+### Say so when a source is only a copy
+
+A data sheet from a distributor can be used, but it stays a [hold](/docs/verification/holds/) until somebody reads the maker's original. If two copies disagree, record both values.
+
+### Check the licence of models and programs
+
+Some vendor models may not be stored in a repository. Fit a simple model to the data sheet instead, and say that it is one.
+
+## Simulation
+
+- **Simulate again with the real tracks.** In mix5 the stray capacitance of the tracks decides how silent a centred knob is, so its layout and its simulation belong together.
+- **Give a maker's model only the strays of its own pins.** With the capacitance of all tracks at once, the op amp model of Texas Instruments found no operating point in tzdm-sel-v. The strays at the pins of the tested amplifier are those that change its margin.
+- **A few picofarads at a feedback node count.** In minmax the tracks add 5 to 9 pF to each bus. The overshoot rose from 35 to 43 %, so the capacitor in the feedback went from 22 to 47 pF. The [script](https://github.com/Takazudo/tzdm-minmax/blob/main/hardware/shared/sim/strays.py) calculates them from the tracks.
+- **Test slow signals too.** The limits of minmax were met with steps and sines. Only the patch with two envelopes showed the dip where they cross.
+- **Compare two models if the result depends on one.** For the long times of ar, a second transistor model gave less than half. Such a result is a bench question, not a number for the panel.
+- **A model that does not exist is NOT RUN.** AS3340 and NOISE2 have none. Plan a breadboard test for such a chip before a board is ordered.
+- **Test the module together with the others.** A module can be right alone and still cut off the envelope of another one: [signals between modules](/docs/verification/signals/).
+
+## Boards
+
+### Prove the width with a trial placement first
+
+Place jacks, pots and power header before the circuit is finished. The header is the part that most often decides the width, because its joints need a free strip on the front. Include nuts, plugs and fingers, not only the part bodies.
+
+### A second board can make a module narrower
+
+One board of the b-mult 3U needed 3HP, and 4HP with a shrouded header, only because the joints of the header need room among the jacks. With the circuit and the header on a second board it fits 2HP. The price is depth, about 13 mm. The [parts of the stack](/docs/architecture/shared-circuits/#two-boards-behind-one-panel) are ready to copy.
+
+### Add up the height of a stack from the board, not from the plastic
+
+A surface-mount plug has an insulator of 2.5 mm, but its feet hold it 0.7 mm above the board. With a socket of 8.5 mm that makes 11.7 mm, so spacers of 11 mm would have kept the boards apart. Read the height in the side view of the drawing, add the tolerances, and let a test reject the next shorter spacer.
+
+### Ask how much of the smallest gap is left
+
+A trial drawing says that nothing collides, but it uses nominal sizes. In tzdm-sel-v the sliders and the pots below them had 0.5 mm of air, and with the largest tolerances of both bodies and positions they overlapped by 0.1 mm. Two rows moved by 0.2 mm. **List the closest pairs with their tolerances before you route.** Look at the bodies, not only at the free zones around them: a gap between two free zones says nothing about the parts.
+
+### Two layers first, four when the ground breaks up
+
+Route on two layers and measure the ground copper on the rear. vcf keeps 55 % and stays on two layers. ar had 40 % in many pieces, against a limit of 50 %, and went to four.
+
+In sh two layers connected all 69 parts, but the ground fell into two halves and the sample pulse had no ground beside it. **"0 unconnected" does not mean that the ground is good.** With four layers, keep one inner layer free of tracks, and let a test reject any track on it.
+
+### Route the sensitive tracks before the router runs
+
+1. Draw supplies, hold nodes, summing nodes and guard rings by hand.
+2. Let the program route the rest. Its results differ from run to run, so start several and compare. If it leaves the same net open each time, draw that net by hand and start again.
+3. Check for connections that were lost on import, for ground islands and for loose track ends.
+4. Add the stitching vias last, then run KiCad's rules.
+
+A guard ring needs room on all sides. In ar the next pin of the chip is −12 V, so the ring could not close; distance and a clean board replace it.
+
+### Judge a trial placement with the tracks and the rules together
+
+In minmax 67 small parts share a board of 9.4 × 109.8 mm with a header and four sockets. They fit only on both sides, and four things became visible only after routing:
+
+- **Two vias of one net may not touch either.** A router that ignores its own net puts their holes too close for the drill.
+- **Leave room around ground pins,** or the ground plane reaches them by one thin bridge only.
+- **Set a limit for the way from each supply pin to its capacitor,** and test it. The first routed version had 100 nF 8.8 mm away; the limit is now 4 mm.
+- **Parts on both sides need JLCPCB's Standard assembly,** with a panel of at least 70 × 70 mm. One side is enough for the cheaper one.
+
+### Swap a panel part without a new layout
+
+When a replacement part has almost the same holes, the finished routing can stay. The jack change of December 2026 did this on boards whose tracks come from a saved autorouter session:
+
+1. Place the board with the pads and outline of the old part, so that no part moves and the session still fits.
+2. Replay the session, then change the pads to those of the new part.
+3. Remove only the tracks and vias that are now too close, and join those nets again, by hand or with a small search.
+4. Run the design rule check and compare the netlist. Commit the repaired tracks as data, so that a rebuild gives the same board.
+
+[tzdm-ao](https://github.com/Takazudo/tzdm-ao) has the code: `hardware/shared/gen/jack_pads.py`.
+
+A recorded simulation stays valid if nothing that reaches the simulator has changed. Prove it: put the old part name back into the netlist and compare its hash with the recorded one.
+
+### Turn neighbouring long parts by 180 degrees
+
+Two sliders side by side put their rows of four pins beside each other, and no track gets through. With every second one upside down the rows alternate. Swap the track ends in the circuit, and let a check compare the direction of each slider with its label.
+
+### Look at the other side of the board under every long part
+
+A slider covers 45 mm of the front, so nothing on the rear there may come through. Plan the power header first: a surface-mount one keeps the module narrow, but its joints then carry the force of the cable.
+
+### Plan the labels as parts
+
+On a dense board there is no room left for names and test points afterwards. Give each label a place while the parts are placed.
+
+### Keep every net except ground away from the panel
+
+The panel is metal and lies at ground: [panel style guide](/docs/architecture/panels/#metal). Joints of parts on the rear come out on the front, below the panel.
+
+## Checks and scripts
+
+- **A pipe hides a failure.** `build | tail` ends with success even if the build failed. Use `set -o pipefail`, or write to a file and print the exit code.
+- **Regenerate everything once more before the first commit.** In minmax the schematics had been written before a last change of their generator. The boards passed every test, and only the check from a clean start found the difference.
+- **Record the simulation last.** Its record holds a hash of all parts, so even another power header makes it out of date.
+- **Look at a picture of every 3D model.** In b-mult two screws were drawn 10 cm beside the module. Every number was right, because the fit check used other coordinates than the model.
+- **A check must not depend on the order of parts in a board file.** In vcf three jacks were equally near to a pot, so the bending check took the first one in the file. A rebuilt board changed the answer. Pick by position until only one part is left.
+- **A new kind of panel part breaks old spacing.** The trial boards of the tool tests put the parts 18 mm apart, which was too close for a slider.
+
+## Assembly
+
+- **Jacks that look the same do not share a footprint.** The Qingpu WQP518MA and the HOAUC PJ-301CM agree in body, thread and height, but their terminals differ by 0.1 to 0.4 mm. Compare the hole pattern of both drawings before you call a part a replacement.
+- **Look at the stock of the one part that is on every board first.** The jack had no stock and no order code until all boards were drawn, so all of them had to be changed.
+- **Check the height of every front part against the jack.** Parts soldered by a machine cannot be moved to the panel afterwards. List the depth of each body, and fill the gap behind a part with a nut: [printed rings](https://github.com/Takazudo/tzdm-central/tree/main/prints).
+- **For a lamp in the panel, put an LED on the board and stand a clear rod over it.** A machine cannot hold a 3 mm lamp at the height of the panel. The rod needs no glue: its foot is wider than the panel hole. [Files and sizes](https://github.com/Takazudo/tzdm-central/tree/main/prints).
+- **A step in a drawing is not always round.** The 1.0 mm step of the jack was drawn as a round collar inside the hole. In the front view it is almost as wide as the body and holds the panel, so every module was 1.0 mm wrong.
+- **Clean before the parts that must stay dry.** Buttons and sliders go in after washing.
+- **Rare chips go in last,** after their supply is measured.
+- **Say which pads need a fine tip.** Around the slider of tzdm-sh small parts stand 0.5 mm away, so that slider is not for a machine.
+- **Only the jacks hold the board.** Pots and sliders have no nut. Look at the distance from the last jack to the header and to the furthest knob.
+- **Leave room for the iron.** Keep small parts on the rear away from through-hole joints. For wave soldering, JLCPCB advises 2.5 mm.
+- The complete order is on the page of the [hand-soldered parts](/docs/project/hand-parts/#order-of-the-work).

@@ -1,9 +1,308 @@
 ---
-title: "Component usage"
-description: "Find a canonical part or trace a module back to its BOM."
-sidebar_position: 4
+title: "Shared parts"
+description: "Every part of the fifteen modules: which module uses it, how many, its order code and the last stock reading."
+sidebar_position: 2
 ---
 
-**No reviewed snapshots yet.** Neither [tzdm-ao-1u](/docs/project/#tzdm-ao-1u) nor [tzdm-ao-3u](/docs/project/#tzdm-ao-3u) has imported placements. An empty result means unknown usage. Historical model hardware is excluded.
+Look here first when a module needs a part. **A part that is already in the list has a checked footprint and a record with its limits**, so using it again saves work and shortens the order.
 
-Check [published evidence](/docs/components/) or review the [import contract](/docs/architecture/) before adding a part.
+- **The record in central is the master.** It holds what the maker's document says: identity, pins, limits, size. Each module keeps its own copy with its placements and calculations, and a check in the module reports any difference. [How this works](/docs/architecture/)
+- **Numbers after a module name** are the pieces on each of its boards, in the order of the [module index](/docs/project/). For the oscillator these are the control board and the core board. For the others, 1U comes before 3U.
+- **Stock** is the last reading of JLCPCB's public part pages, 23 to 25 December 2026. It changes daily. A dash means that nobody read it or that the part has no code there.
+- **Nothing is ordered or reserved.** [Hand-soldered and separately bought parts](/docs/project/hand-parts/) has the parts that need attention.
+
+## Parts used by several modules
+
+{/* where-used:start */}
+
+195 different parts are fitted in the fifteen modules, 76 of them in more than one.
+
+### Panel parts
+
+| Part | Function | Order code | Used in | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| [RV09AF-40-25K-B100K-0C85](/docs/components/records/rv09af-40-25k-b100k-0c85/), Alpha | small 100 k linear panel potentiometer with a centre click without a knob | none | [fold](/docs/project/#tzdm-fold) 1, [mix4](/docs/project/#tzdm-mix4) 5, [vcf](/docs/project/#tzdm-vcf) 3, [sel-v](/docs/project/#tzdm-sel-v) 4 | — |
+| [RV09AF-40-25K-B10K-0085](/docs/components/records/rv09af-40-25k-b10k/), Alpha | small 10 k linear panel potentiometer without a knob | none | [osc](/docs/project/#tzdm-osc) 1, [scopes](/docs/project/#tzdm-scopes) 8 | — |
+| [PTL30-10R0-103B2](/docs/components/records/ptl30-10r0-103b2/), Bourns | 10 k linear 30 mm slide potentiometer with a red lamp in the lever | C17590043 | [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 2, [mix4](/docs/project/#tzdm-mix4) 5, [ar](/docs/project/#tzdm-ar) 2, [vcf](/docs/project/#tzdm-vcf) 3, [sel-v](/docs/project/#tzdm-sel-v) 3 | 17 |
+| [PTV09A-4225F-B103](/docs/components/records/ptv09a-4225f-b103/), Bourns | 10 k linear panel potentiometer with a centre click | C5440403 | [ao](/docs/project/#tzdm-ao) 2 + 2, [osc](/docs/project/#tzdm-osc) 1, [fold](/docs/project/#tzdm-fold) 1 | — |
+| [PTS645SM13SMTR92 LFS](/docs/components/records/pts645sm13smtr92/), C&K | panel push button | C285488 | [sh](/docs/project/#tzdm-sh) 1, [ar](/docs/project/#tzdm-ar) 1 | 264 |
+| [2MS1T1B1M2QES-5](/docs/components/records/toggle-2ms1t1b1m2qes-5/), Dailywell | two-position panel toggle | C908280 | [osc](/docs/project/#tzdm-osc) 1, [ab](/docs/project/#tzdm-ab) 1 + 2, [ar](/docs/project/#tzdm-ar) 2 | 310 |
+| [2MS3T1B1M2QES](/docs/components/records/toggle-2ms3t1b1m2qes/), Dailywell | three-position panel toggle | none | [osc](/docs/project/#tzdm-osc) 1, [ar](/docs/project/#tzdm-ar) 1 | — |
+| [HYCW-PJ301CM-146B](/docs/components/records/hycw-pj301cm-146b/), HOAUC | 3.5 mm panel jack | C56407603 | [ao](/docs/project/#tzdm-ao) 3 + 3, [p-mult](/docs/project/#tzdm-p-mult) 4 + 8, [b-mult](/docs/project/#tzdm-b-mult) 4 + 8, [osc](/docs/project/#tzdm-osc) 8, [ab](/docs/project/#tzdm-ab) 3 + 6, [noise](/docs/project/#tzdm-noise) 4 + 4, [mix5](/docs/project/#tzdm-mix5) 6, [sh](/docs/project/#tzdm-sh) 3, [fold](/docs/project/#tzdm-fold) 4, [mix4](/docs/project/#tzdm-mix4) 10, [ar](/docs/project/#tzdm-ar) 7, [vcf](/docs/project/#tzdm-vcf) 8, [scopes](/docs/project/#tzdm-scopes) 8, [sel-v](/docs/project/#tzdm-sel-v) 8, [minmax](/docs/project/#tzdm-minmax) 8 | 150 |
+
+### Connectors
+
+| Part | Function | Order code | Used in | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| [SMTSO30120CTJ-B](/docs/components/records/smtso30120ctj-b/), Sinhoo | board-to-board spacer M3, 12 mm | C5138292 | [b-mult](/docs/project/#tzdm-b-mult) 2, [minmax](/docs/project/#tzdm-minmax) 2 | 1,175 |
+| [PM254V-11-03-H85](/docs/components/records/pm254v-11-03-h85/), XFCN | board-to-board socket, 3 positions | C541850 | [b-mult](/docs/project/#tzdm-b-mult) 4, [minmax](/docs/project/#tzdm-minmax) 4 | 46,178 |
+| [PZ254V-12-10P](/docs/components/records/pz254v-12-10p/), XFCN | unshrouded Eurorack 10-pin power header | C492422 | [ao](/docs/project/#tzdm-ao) 1 + 1, [b-mult](/docs/project/#tzdm-b-mult) 1, [ab](/docs/project/#tzdm-ab) 1, [noise](/docs/project/#tzdm-noise) 1 | 135,820 |
+| [IDC2.54-01-05PZS](/docs/components/records/idc2-54-01-05pzs/), XUNPU | shrouded Eurorack 10-pin power header | C7501626 | [b-mult](/docs/project/#tzdm-b-mult) 1, [osc](/docs/project/#tzdm-osc) 1, [ab](/docs/project/#tzdm-ab) 1, [noise](/docs/project/#tzdm-noise) 1, [mix5](/docs/project/#tzdm-mix5) 1, [fold](/docs/project/#tzdm-fold) 1, [mix4](/docs/project/#tzdm-mix4) 1, [ar](/docs/project/#tzdm-ar) 1, [vcf](/docs/project/#tzdm-vcf) 1, [scopes](/docs/project/#tzdm-scopes) 1, [sel-v](/docs/project/#tzdm-sel-v) 1, [minmax](/docs/project/#tzdm-minmax) 1 | 212 |
+| [HX PZ2.54-1x3P TP-YQ](/docs/components/records/hx-pz2-54-1x3p-tp-yq/), hanxia | board-to-board plug, 3 positions | C41417360 | [b-mult](/docs/project/#tzdm-b-mult) 4, [minmax](/docs/project/#tzdm-minmax) 4 | 24,625 |
+
+### Chips
+
+| Part | Function | Order code | Used in | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| [SSI2164S-TU](/docs/components/records/ssi2164s-tu/), Sound Semiconductor | quad voltage controlled amplifier | none | [mix4](/docs/project/#tzdm-mix4) 3, [vcf](/docs/project/#tzdm-vcf) 2 | — |
+| [CD74HC221M96](/docs/components/records/cd74hc221m96/), Texas Instruments | dual one-shot | C133954 | [sh](/docs/project/#tzdm-sh) 1, [ar](/docs/project/#tzdm-ar) 1 | 954 |
+| [LM13700MX/NOPB](/docs/components/records/lm13700mx-nopb/), Texas Instruments | dual transconductance amplifier | C174050 | [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 1, [ar](/docs/project/#tzdm-ar) 1 | 4,988 |
+| [LM393BIPWR](/docs/components/records/lm393bipwr/), Texas Instruments | dual comparator | C2869777 | [ao](/docs/project/#tzdm-ao) 1 + 1, [osc](/docs/project/#tzdm-osc) 1, [mix5](/docs/project/#tzdm-mix5) 1, [sh](/docs/project/#tzdm-sh) 1, [mix4](/docs/project/#tzdm-mix4) 1, [ar](/docs/project/#tzdm-ar) 2 | 2,339 |
+| [OPA2197IDR](/docs/components/records/opa2197idr/), Texas Instruments | dual op amp | C139363 | [ab](/docs/project/#tzdm-ab) 1 + 1, [mix4](/docs/project/#tzdm-mix4) 1, [vcf](/docs/project/#tzdm-vcf) 1, [sel-v](/docs/project/#tzdm-sel-v) 1 | 338 |
+| [OPA4197IPWR](/docs/components/records/opa4197ipwr/), Texas Instruments | quad op amp | C2057327 | [ao](/docs/project/#tzdm-ao) 3 + 3, [b-mult](/docs/project/#tzdm-b-mult) 1 + 2, [osc](/docs/project/#tzdm-osc) 3, [noise](/docs/project/#tzdm-noise) 1 + 1, [mix5](/docs/project/#tzdm-mix5) 1, [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 3, [mix4](/docs/project/#tzdm-mix4) 4, [ar](/docs/project/#tzdm-ar) 2, [vcf](/docs/project/#tzdm-vcf) 4 | 335 |
+| [REF5050AIDGKR](/docs/components/records/ref5050aidgkr/), Texas Instruments | 5 V reference | C194571 | [ao](/docs/project/#tzdm-ao) 1 + 1, [osc](/docs/project/#tzdm-osc) 1, [vcf](/docs/project/#tzdm-vcf) 1 | 170 |
+| [TMUX6112PWR](/docs/components/records/tmux6112pwr/), Texas Instruments | quad analog switch | C2673384 | [osc](/docs/project/#tzdm-osc) 1, [sh](/docs/project/#tzdm-sh) 1, [ar](/docs/project/#tzdm-ar) 1 | 2,177 |
+| [UA78L05ACDR](/docs/components/records/ua78l05acdr/), Texas Instruments | positive 5 V regulator | C87360 | [noise](/docs/project/#tzdm-noise) 1 + 1, [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 1, [mix4](/docs/project/#tzdm-mix4) 1, [ar](/docs/project/#tzdm-ar) 1, [sel-v](/docs/project/#tzdm-sel-v) 1 | 16,706 |
+
+### Diodes, transistors and fuses
+
+| Part | Function | Order code | Used in | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| [AO3401A](/docs/components/records/ao3401a/), Alpha & Omega Semiconductor | P-channel MOSFET | C15127 | [ao](/docs/project/#tzdm-ao) 1 + 1, [scopes](/docs/project/#tzdm-scopes) 1 | 1,618,958 |
+| [1N4148W-7-F](/docs/components/records/diodes-1n4148w-7-f/), Diodes Incorporated | small-signal diode | C83528 | [ao](/docs/project/#tzdm-ao) 12 + 12, [mix4](/docs/project/#tzdm-mix4) 5, [vcf](/docs/project/#tzdm-vcf) 3 | 552,966 |
+| [BAV199-7-F](/docs/components/records/bav199-7-f/), Diodes Incorporated | low-leakage clamp diode pair | C155248 | [ao](/docs/project/#tzdm-ao) 2 + 2, [b-mult](/docs/project/#tzdm-b-mult) 1 + 2, [osc](/docs/project/#tzdm-osc) 3, [ab](/docs/project/#tzdm-ab) 1 + 2, [sh](/docs/project/#tzdm-sh) 1, [minmax](/docs/project/#tzdm-minmax) 4 | 14,507 |
+| [APG1005SEC/E-T](/docs/components/records/apg1005sec-e-t/), Kingbright | red indicator LED | C5360599 | [ao](/docs/project/#tzdm-ao) 1 + 1, [mix5](/docs/project/#tzdm-mix5) 1, [mix4](/docs/project/#tzdm-mix4) 1 | 4,123 |
+| [1206L016WR](/docs/components/records/littelfuse-1206l016wr/), Littelfuse | resettable fuse | C151161 | [b-mult](/docs/project/#tzdm-b-mult) 2 + 2, [osc](/docs/project/#tzdm-osc) 2, [ab](/docs/project/#tzdm-ab) 2 + 2, [noise](/docs/project/#tzdm-noise) 2 + 2, [mix5](/docs/project/#tzdm-mix5) 2, [sh](/docs/project/#tzdm-sh) 2, [fold](/docs/project/#tzdm-fold) 2, [mix4](/docs/project/#tzdm-mix4) 2, [ar](/docs/project/#tzdm-ar) 2, [vcf](/docs/project/#tzdm-vcf) 2, [scopes](/docs/project/#tzdm-scopes) 1, [sel-v](/docs/project/#tzdm-sel-v) 2, [minmax](/docs/project/#tzdm-minmax) 2 | 12,410 |
+| [BAT54S,215](/docs/components/records/bat54s-215/), Nexperia | series Schottky pair | C47546 | [osc](/docs/project/#tzdm-osc) 2, [sh](/docs/project/#tzdm-sh) 1, [ar](/docs/project/#tzdm-ar) 3 | 334,310 |
+| [BAV99,215](/docs/components/records/bav99-215/), Nexperia | series diode pair | C2500 | [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 8, [mix4](/docs/project/#tzdm-mix4) 10, [vcf](/docs/project/#tzdm-vcf) 6, [sel-v](/docs/project/#tzdm-sel-v) 3, [minmax](/docs/project/#tzdm-minmax) 8 | 7,022,756 |
+| [BCM857BS,115](/docs/components/records/bcm857bs-115/), Nexperia | matched PNP pair | C105887 | [sh](/docs/project/#tzdm-sh) 1, [ar](/docs/project/#tzdm-ar) 1 | 662 |
+| [SS14-E3/61T](/docs/components/records/ss14-e3-61t/), Vishay | reverse-polarity Schottky diode | C47460 | [ao](/docs/project/#tzdm-ao) 2 + 2, [b-mult](/docs/project/#tzdm-b-mult) 2 + 2, [osc](/docs/project/#tzdm-osc) 2, [ab](/docs/project/#tzdm-ab) 2 + 2, [noise](/docs/project/#tzdm-noise) 2 + 2, [mix5](/docs/project/#tzdm-mix5) 2, [sh](/docs/project/#tzdm-sh) 2, [fold](/docs/project/#tzdm-fold) 2, [mix4](/docs/project/#tzdm-mix4) 3, [ar](/docs/project/#tzdm-ar) 2, [vcf](/docs/project/#tzdm-vcf) 3, [scopes](/docs/project/#tzdm-scopes) 3, [sel-v](/docs/project/#tzdm-sel-v) 2, [minmax](/docs/project/#tzdm-minmax) 2 | 97,547 |
+
+### Capacitors
+
+| Part | Function | Order code | Used in | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| [GRM1885C1H103JA01D](/docs/components/records/grm1885c1h103ja01d/), Murata | 10 nF C0G capacitor | C85973 | [osc](/docs/project/#tzdm-osc) 2, [noise](/docs/project/#tzdm-noise) 1 + 1, [sh](/docs/project/#tzdm-sh) 4 | 711,979 |
+| [CL10A105KB8NNNC](/docs/components/records/cl10a105kb8nnnc/), Samsung Electro-Mechanics | 1 uF X5R capacitor | C15849 | [ao](/docs/project/#tzdm-ao) 7 + 7, [osc](/docs/project/#tzdm-osc) 3, [noise](/docs/project/#tzdm-noise) 2 + 2, [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 1, [mix4](/docs/project/#tzdm-mix4) 1, [ar](/docs/project/#tzdm-ar) 2, [vcf](/docs/project/#tzdm-vcf) 1, [scopes](/docs/project/#tzdm-scopes) 5, [sel-v](/docs/project/#tzdm-sel-v) 1 | 11,886,813 |
+| [CL10C102JB8NNNC](/docs/components/records/cl10c102jb8nnnc/), Samsung Electro-Mechanics | 1 nF C0G capacitor | C163508 | [ao](/docs/project/#tzdm-ao) 1 + 1, [b-mult](/docs/project/#tzdm-b-mult) 3 + 6, [osc](/docs/project/#tzdm-osc) 3, [ab](/docs/project/#tzdm-ab) 1 + 2, [noise](/docs/project/#tzdm-noise) 2 + 2, [mix5](/docs/project/#tzdm-mix5) 1, [sh](/docs/project/#tzdm-sh) 1, [ar](/docs/project/#tzdm-ar) 3, [sel-v](/docs/project/#tzdm-sel-v) 1 | 233,975 |
+| [CL31A106KBHNNNE](/docs/components/records/cl31a106kbhnnne/), Samsung Electro-Mechanics | 10 uF X5R capacitor | C13585 | [ao](/docs/project/#tzdm-ao) 3 + 3, [b-mult](/docs/project/#tzdm-b-mult) 2 + 2, [osc](/docs/project/#tzdm-osc) 4, [ab](/docs/project/#tzdm-ab) 2 + 2, [noise](/docs/project/#tzdm-noise) 3 + 3, [mix5](/docs/project/#tzdm-mix5) 2, [sh](/docs/project/#tzdm-sh) 3, [fold](/docs/project/#tzdm-fold) 3, [mix4](/docs/project/#tzdm-mix4) 3, [ar](/docs/project/#tzdm-ar) 3, [vcf](/docs/project/#tzdm-vcf) 4, [scopes](/docs/project/#tzdm-scopes) 4, [sel-v](/docs/project/#tzdm-sel-v) 3, [minmax](/docs/project/#tzdm-minmax) 2 | 3,713,598 |
+| [CGA5L2C0G1H104JT0Y0N](/docs/components/records/cga5l2c0g1h104jt0y0n/), TDK | 100 nF C0G capacitor | C338082 | [osc](/docs/project/#tzdm-osc) 1, [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 1, [ar](/docs/project/#tzdm-ar) 2 | 1,539 |
+| [CC0603CRNPO9BN4R7](/docs/components/records/cc0603crnpo9bn4r7/), YAGEO | 4.7 pF C0G capacitor | C282071 | [vcf](/docs/project/#tzdm-vcf) 2, [scopes](/docs/project/#tzdm-scopes) 4 | 113,193 |
+| [CC0603JRNPO9BN100](/docs/components/records/cc0603jrnpo9bn100/), YAGEO | 10 pF C0G capacitor | C106245 | [ao](/docs/project/#tzdm-ao) 3 + 3, [fold](/docs/project/#tzdm-fold) 4 | 1,365,755 |
+| [CC0603JRNPO9BN101](/docs/components/records/cc0603jrnpo9bn101/), YAGEO | 100 pF C0G capacitor | C14665 | [noise](/docs/project/#tzdm-noise) 3 + 3, [fold](/docs/project/#tzdm-fold) 1, [mix4](/docs/project/#tzdm-mix4) 5, [vcf](/docs/project/#tzdm-vcf) 3 | 691,417 |
+| [CC0603JRNPO9BN220](/docs/components/records/cc0603jrnpo9bn220/), YAGEO | 22 pF C0G capacitor | C105620 | [ao](/docs/project/#tzdm-ao) 1 + 1, [osc](/docs/project/#tzdm-osc) 7, [mix5](/docs/project/#tzdm-mix5) 3, [fold](/docs/project/#tzdm-fold) 3, [mix4](/docs/project/#tzdm-mix4) 6, [ar](/docs/project/#tzdm-ar) 5, [vcf](/docs/project/#tzdm-vcf) 8, [sel-v](/docs/project/#tzdm-sel-v) 13 | 4,179,222 |
+| [CC0603JRNPO9BN470](/docs/components/records/cc0603jrnpo9bn470/), YAGEO | 47 pF C0G capacitor | C105622 | [mix4](/docs/project/#tzdm-mix4) 2, [vcf](/docs/project/#tzdm-vcf) 1, [minmax](/docs/project/#tzdm-minmax) 8 | 613,078 |
+| [CC0603JRNPO9BN561](/docs/components/records/cc0603jrnpo9bn561/), YAGEO | 560 pF C0G capacitor | C107054 | [mix4](/docs/project/#tzdm-mix4) 10, [vcf](/docs/project/#tzdm-vcf) 6, [minmax](/docs/project/#tzdm-minmax) 4 | 214,160 |
+| [CC0603KRX7R9BB104](/docs/components/records/cc0603krx7r9bb104/), YAGEO | 100 nF decoupling capacitor | C14663 | [ao](/docs/project/#tzdm-ao) 10 + 10, [b-mult](/docs/project/#tzdm-b-mult) 2 + 4, [osc](/docs/project/#tzdm-osc) 16, [ab](/docs/project/#tzdm-ab) 2 + 2, [noise](/docs/project/#tzdm-noise) 5 + 5, [mix5](/docs/project/#tzdm-mix5) 4, [sh](/docs/project/#tzdm-sh) 10, [fold](/docs/project/#tzdm-fold) 8, [mix4](/docs/project/#tzdm-mix4) 18, [ar](/docs/project/#tzdm-ar) 17, [vcf](/docs/project/#tzdm-vcf) 14, [scopes](/docs/project/#tzdm-scopes) 3, [sel-v](/docs/project/#tzdm-sel-v) 8, [minmax](/docs/project/#tzdm-minmax) 6 | 31,111,727 |
+
+### Resistors and trimmers
+
+| Part | Function | Order code | Used in | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| [TC33X-2-102E](/docs/components/records/tc33x-2-102e/), Bourns | 1 k trimmer | C719174 | [osc](/docs/project/#tzdm-osc) 1, [fold](/docs/project/#tzdm-fold) 1 | 16,074 |
+| [TC33X-2-103E](/docs/components/records/tc33x-2-103e/), Bourns | 10 k trimmer | C719176 | [osc](/docs/project/#tzdm-osc) 3, [fold](/docs/project/#tzdm-fold) 1, [ar](/docs/project/#tzdm-ar) 1, [vcf](/docs/project/#tzdm-vcf) 1 | 17,652 |
+| [RC0603FR-07100KL](/docs/components/records/rc0603fr-07100kl/), YAGEO | 100 k 1 % resistor | C14675 | [ao](/docs/project/#tzdm-ao) 7 + 7, [osc](/docs/project/#tzdm-osc) 10, [mix5](/docs/project/#tzdm-mix5) 7, [sh](/docs/project/#tzdm-sh) 4, [fold](/docs/project/#tzdm-fold) 5, [mix4](/docs/project/#tzdm-mix4) 20, [ar](/docs/project/#tzdm-ar) 12, [vcf](/docs/project/#tzdm-vcf) 12, [scopes](/docs/project/#tzdm-scopes) 2 | 9,865,746 |
+| [RC0603FR-07100RL](/docs/components/records/rc0603fr-07100rl/), YAGEO | 100 ohm 1 % resistor | C105588 | [ao](/docs/project/#tzdm-ao) 1 + 1, [osc](/docs/project/#tzdm-osc) 2, [noise](/docs/project/#tzdm-noise) 1 + 1, [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 1, [mix4](/docs/project/#tzdm-mix4) 1, [ar](/docs/project/#tzdm-ar) 1, [scopes](/docs/project/#tzdm-scopes) 5, [sel-v](/docs/project/#tzdm-sel-v) 1 | 5,591,263 |
+| [RC0603FR-0710KL](/docs/components/records/rc0603fr-0710kl/), YAGEO | 10 k 1 % resistor | C98220 | [ao](/docs/project/#tzdm-ao) 3 + 3, [b-mult](/docs/project/#tzdm-b-mult) 3 + 6, [osc](/docs/project/#tzdm-osc) 9, [ab](/docs/project/#tzdm-ab) 1 + 2, [noise](/docs/project/#tzdm-noise) 2 + 2, [mix5](/docs/project/#tzdm-mix5) 3, [sh](/docs/project/#tzdm-sh) 4, [fold](/docs/project/#tzdm-fold) 14, [mix4](/docs/project/#tzdm-mix4) 7, [ar](/docs/project/#tzdm-ar) 10, [vcf](/docs/project/#tzdm-vcf) 6, [scopes](/docs/project/#tzdm-scopes) 2, [sel-v](/docs/project/#tzdm-sel-v) 4 | 12,209,045 |
+| [RC0603FR-0710ML](/docs/components/records/rc0603fr-0710ml/), YAGEO | 10 M 1 % resistor | C114606 | [ao](/docs/project/#tzdm-ao) 2 + 2, [ab](/docs/project/#tzdm-ab) 1 + 2 | 3,295,353 |
+| [RC0603FR-0712K1L](/docs/components/records/rc0603fr-0712k1l/), YAGEO | 12.1 k 1 % resistor | C123417 | [mix5](/docs/project/#tzdm-mix5) 2, [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 2, [mix4](/docs/project/#tzdm-mix4) 2 | 116,037 |
+| [RC0603FR-07130KL](/docs/components/records/rc0603fr-07130kl/), YAGEO | 130 k 1 % resistor | C163432 | [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 2, [ar](/docs/project/#tzdm-ar) 2 | 97,940 |
+| [RC0603FR-0715KL](/docs/components/records/rc0603fr-0715kl/), YAGEO | 15 k 1 % resistor | C114661 | [osc](/docs/project/#tzdm-osc) 3, [noise](/docs/project/#tzdm-noise) 1 + 1, [vcf](/docs/project/#tzdm-vcf) 3 | 800,577 |
+| [RC0603FR-071KL](/docs/components/records/rc0603fr-071kl/), YAGEO | 1 k 1 % resistor | C22548 | [ao](/docs/project/#tzdm-ao) 5 + 5, [osc](/docs/project/#tzdm-osc) 3, [sh](/docs/project/#tzdm-sh) 3, [fold](/docs/project/#tzdm-fold) 3, [ar](/docs/project/#tzdm-ar) 4 | 9,714,287 |
+| [RC0603FR-071M5L](/docs/components/records/rc0603fr-071m5l/), YAGEO | 1.5 M 1 % resistor | C137773 | [fold](/docs/project/#tzdm-fold) 1, [mix4](/docs/project/#tzdm-mix4) 5, [vcf](/docs/project/#tzdm-vcf) 1 | 191,669 |
+| [RC0603FR-071ML](/docs/components/records/rc0603fr-071ml/), YAGEO | 1 M 1 % resistor | C105578 | [ao](/docs/project/#tzdm-ao) 1 + 1, [b-mult](/docs/project/#tzdm-b-mult) 1 + 2, [osc](/docs/project/#tzdm-osc) 3, [ab](/docs/project/#tzdm-ab) 2 + 4, [noise](/docs/project/#tzdm-noise) 3 + 3, [mix5](/docs/project/#tzdm-mix5) 1, [sh](/docs/project/#tzdm-sh) 2, [fold](/docs/project/#tzdm-fold) 1, [ar](/docs/project/#tzdm-ar) 3 | 3,124,336 |
+| [RC0603FR-071R2L](/docs/components/records/rc0603fr-071r2l/), YAGEO | 1.2 ohm 1 % resistor | C137771 | [ao](/docs/project/#tzdm-ao) 1 + 1, [osc](/docs/project/#tzdm-osc) 1, [vcf](/docs/project/#tzdm-vcf) 1 | 9,955 |
+| [RC0603FR-0720KL](/docs/components/records/rc0603fr-0720kl/), YAGEO | 20 k 1 % resistor | C105575 | [osc](/docs/project/#tzdm-osc) 2, [sh](/docs/project/#tzdm-sh) 2, [fold](/docs/project/#tzdm-fold) 1, [ar](/docs/project/#tzdm-ar) 3 | 4,027,214 |
+| [RC0603FR-07220KL](/docs/components/records/rc0603fr-07220kl/), YAGEO | 220 k 1 % resistor | C123420 | [ao](/docs/project/#tzdm-ao) 4 + 4, [fold](/docs/project/#tzdm-fold) 1 | 660,847 |
+| [RC0603FR-0722KL](/docs/components/records/rc0603fr-0722kl/), YAGEO | 22 k 1 % resistor | C114065 | [scopes](/docs/project/#tzdm-scopes) 1, [minmax](/docs/project/#tzdm-minmax) 12 | 495,469 |
+| [RC0603FR-072K2L](/docs/components/records/rc0603fr-072k2l/), YAGEO | 2.2 k 1 % resistor | C114662 | [fold](/docs/project/#tzdm-fold) 2, [mix4](/docs/project/#tzdm-mix4) 5, [ar](/docs/project/#tzdm-ar) 2, [vcf](/docs/project/#tzdm-vcf) 3, [scopes](/docs/project/#tzdm-scopes) 1, [sel-v](/docs/project/#tzdm-sel-v) 3 | 3,659,181 |
+| [RC0603FR-072M49L](/docs/components/records/rc0603fr-072m49l/), YAGEO | 2.49 M 1 % resistor | C482797 | [osc](/docs/project/#tzdm-osc) 2, [ar](/docs/project/#tzdm-ar) 1, [minmax](/docs/project/#tzdm-minmax) 4 | 3,975 |
+| [RC0603FR-0746K4L](/docs/components/records/rc0603fr-0746k4l/), YAGEO | 46.4 k 1 % resistor | C165747 | [mix4](/docs/project/#tzdm-mix4) 10, [vcf](/docs/project/#tzdm-vcf) 2 | 88,398 |
+| [RC0603FR-07470RL](/docs/components/records/rc0603fr-07470rl/), YAGEO | 470 ohm 1 % resistor | C114669 | [osc](/docs/project/#tzdm-osc) 2, [ab](/docs/project/#tzdm-ab) 2 + 4, [sh](/docs/project/#tzdm-sh) 2, [vcf](/docs/project/#tzdm-vcf) 1 | 692,386 |
+| [RC0603FR-0747KL](/docs/components/records/rc0603fr-0747kl/), YAGEO | 47 k 1 % resistor | C105579 | [noise](/docs/project/#tzdm-noise) 1 + 1, [ar](/docs/project/#tzdm-ar) 1 | 10,127,203 |
+| [RC0603FR-07499KL](/docs/components/records/rc0603fr-07499kl/), YAGEO | 499 k 1 % resistor | C131054 | [osc](/docs/project/#tzdm-osc) 2, [ar](/docs/project/#tzdm-ar) 1, [vcf](/docs/project/#tzdm-vcf) 1 | 223,363 |
+| [RC0603FR-07499RL](/docs/components/records/rc0603fr-07499rl/), YAGEO | 499 ohm 1 % resistor | C137714 | [fold](/docs/project/#tzdm-fold) 1, [mix4](/docs/project/#tzdm-mix4) 10, [vcf](/docs/project/#tzdm-vcf) 6 | 472,147 |
+| [RC0603FR-074K7L](/docs/components/records/rc0603fr-074k7l/), YAGEO | 4.7 k 1 % resistor | C99782 | [ao](/docs/project/#tzdm-ao) 3 + 3, [b-mult](/docs/project/#tzdm-b-mult) 1 + 2, [osc](/docs/project/#tzdm-osc) 5, [ab](/docs/project/#tzdm-ab) 1 + 2, [mix5](/docs/project/#tzdm-mix5) 1, [sh](/docs/project/#tzdm-sh) 2, [mix4](/docs/project/#tzdm-mix4) 5, [ar](/docs/project/#tzdm-ar) 4, [vcf](/docs/project/#tzdm-vcf) 2, [sel-v](/docs/project/#tzdm-sel-v) 1, [minmax](/docs/project/#tzdm-minmax) 8 | 8,177,825 |
+| [RC0603FR-075K6L](/docs/components/records/rc0603fr-075k6l/), YAGEO | 5.6 k 1 % resistor | C114627 | [noise](/docs/project/#tzdm-noise) 2 + 2, [sh](/docs/project/#tzdm-sh) 1, [ar](/docs/project/#tzdm-ar) 2, [vcf](/docs/project/#tzdm-vcf) 1 | 177,189 |
+| [RC0603FR-078K2L](/docs/components/records/rc0603fr-078k2l/), YAGEO | 8.2 k 1 % resistor | C114637 | [mix5](/docs/project/#tzdm-mix5) 1, [mix4](/docs/project/#tzdm-mix4) 1 | 211,238 |
+| [RC1206FR-071KL](/docs/components/records/rc1206fr-071kl/), YAGEO | 1 k 1 % resistor, 1206 | C131398 | [b-mult](/docs/project/#tzdm-b-mult) 3 + 6, [osc](/docs/project/#tzdm-osc) 4, [ab](/docs/project/#tzdm-ab) 1 + 2, [noise](/docs/project/#tzdm-noise) 4 + 4, [mix5](/docs/project/#tzdm-mix5) 1, [sh](/docs/project/#tzdm-sh) 1, [fold](/docs/project/#tzdm-fold) 1, [mix4](/docs/project/#tzdm-mix4) 1, [minmax](/docs/project/#tzdm-minmax) 4 | 2,712,646 |
+| [RC1206FR-7W1K5L](/docs/components/records/rc1206fr-7w1k5l/), YAGEO | 1.5 k 0.5 W output resistor | C4049550 | [vcf](/docs/project/#tzdm-vcf) 4, [sel-v](/docs/project/#tzdm-sel-v) 4 | 3,367 |
+| [RT0603BRD07100KL](/docs/components/records/rt0603brd07100kl/), YAGEO | 100 k 0.1 % resistor | C122538 | [ao](/docs/project/#tzdm-ao) 2 + 2, [osc](/docs/project/#tzdm-osc) 7, [sel-v](/docs/project/#tzdm-sel-v) 18 | 1,063,702 |
+| [RT0603BRD0710KL](/docs/components/records/rt0603brd0710kl/), YAGEO | 10 k 0.1 % resistor | C95204 | [osc](/docs/project/#tzdm-osc) 5, [ar](/docs/project/#tzdm-ar) 4, [scopes](/docs/project/#tzdm-scopes) 1, [sel-v](/docs/project/#tzdm-sel-v) 4 | 1,639,005 |
+| [RT0603BRD071KL](/docs/components/records/rt0603brd071kl/), YAGEO | 1 k 0.1 % resistor | C110776 | [osc](/docs/project/#tzdm-osc) 5, [vcf](/docs/project/#tzdm-vcf) 1, [scopes](/docs/project/#tzdm-scopes) 1 | 620,439 |
+| [RT0603BRD0750KL](/docs/components/records/rt0603brd0750kl/), YAGEO | 50 k 0.1 % resistor | C861451 | [mix4](/docs/project/#tzdm-mix4) 2, [vcf](/docs/project/#tzdm-vcf) 1 | 164,415 |
+| [RT0603BRD0751KL](/docs/components/records/rt0603brd0751kl/), YAGEO | 51 k 0.1 % resistor | C861458 | [mix4](/docs/project/#tzdm-mix4) 12, [vcf](/docs/project/#tzdm-vcf) 6, [sel-v](/docs/project/#tzdm-sel-v) 2 | 166,888 |
+
+## Parts used by one module
+
+Their records are in the module repository.
+
+### Only in tzdm-ao
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| AO3400A, Alpha & Omega Semiconductor | -12 V rail soft-start N-channel pass MOSFET | C20917 | 1 + 1 | — |
+| FRC32C2B2R2JTP, Kamaya Electric | 2.2 Ohm fusible rail series element | C4148360 | 2 + 2 | — |
+| CL10B103KB8NNNC, Samsung Electro-Mechanics | 10 nF 10% 50 V X7R soft-start gate-drain ramp capacitor | C1589 | 2 + 2 | — |
+| CL31B475KBHNNNE, Samsung Electro-Mechanics | 4.7 uF reference input capacitor | C51205 | 1 + 1 | — |
+| TMUX7412FRRPR, Texas Instruments | jack fault protection switch | C2982617 | 1 + 1 | — |
+| ACASA1003U1003P1AT, Vishay Beyschlag | matched 100 kOhm quad for attenuverter, summer and sign restore | C1731054 | 2 + 2 | — |
+| ACASN1002U1002P1AT, Vishay Beyschlag | matched 10 kOhm pair for the REFN5 inverter | C1731904 | 1 + 1 | — |
+| XL-1005UWC, XINGLIGHT | white magnitude indicator LED 0402 | C20613596 | 3 + 3 | — |
+| AC1210FR-07499RL, YAGEO | 499 Ohm 1% 1210 output isolation resistor | C230259 | 2 + 2 | — |
+| CC0603KRX7R9BB474, YAGEO | 470 nF 10% 50 V X7R soft-start gate-source hold capacitor | C513577 | 2 + 2 | — |
+| RC0603FR-0722K1L, YAGEO | 22.1 kOhm 1% CLIP light feed | C137768 | 1 + 1 | — |
+| RT0805BRD07101KL, YAGEO | 101 kOhm 0.1% 25 ppm/K IN and CV termination resistor | C7302896 | 2 + 2 | — |
+
+### Only in tzdm-osc
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| AS3340AD, ALFA RPAR | voltage controlled oscillator chip | C9900110722 | 1 | 0 |
+| RV09AF-40-25K-B10K-0C99, Alpha | small 10 k linear panel potentiometer with a centre click without a knob | none | 3 | — |
+| SRBV160803, Alps Alpine | six position octave rotary switch | C470374 | 1 | 157 |
+| TC33X-2-203E, Bourns | 20 k high-frequency tracking trimmer | C720648 | 1 | 7 |
+| TC33X-2-501E, Bourns | 500 ohm scale trimmer | C720649 | 1 | 7,491 |
+| TC33X-2-503E, Bourns | 50 k sine symmetry trimmer | C913246 | 1 | 10,793 |
+| BCM847BS,115, Nexperia | matched NPN pair for the sine shaper | C396099 | 1 | 8,890 |
+| MC79L05ACDR, Texas Instruments | negative 5 V regulator | C7374 | 1 | 4,159 |
+| PM254V-12-16-H85, XFCN | board-to-board socket 16 position | C46595985 | 1 | 2,141 |
+| PM254V-12-20-H85, XFCN | board-to-board socket 20 position | C46595987 | 1 | 4,330 |
+| PZ254V-12-16P, XFCN | board-to-board plug 16 position | C492425 | 1 | 38,104 |
+| PZ254V-12-20P, XFCN | board-to-board plug 20 position | C492427 | 1 | 51,569 |
+| RC0603FR-07124KL, YAGEO | 124 k 1 % resistor | C137800 | 2 | 6,711 |
+| RC0603FR-071M2L, YAGEO | 1.2 M 1 % reference current resistor | C137774 | 1 | 83,526 |
+| RC0603FR-07200KL, YAGEO | 200 k 1 % resistor | C105574 | 2 | 2,479,356 |
+| RC0603FR-0724KL, YAGEO | 24 k 1 % resistor | C137760 | 2 | 887,290 |
+| RC0603FR-0727KL, YAGEO | 27 k 1 % resistor | C114614 | 2 | 523,039 |
+| RC0603FR-07390RL, YAGEO | 390 ohm octave match resistor | C114620 | 1 | 850,000 |
+| RC0603FR-0761K9L, YAGEO | 61.9 k 1 % level resistor | C137696 | 1 | 10,422 |
+| RC0603FR-078K66L, YAGEO | 8.66 k 1 % gain resistor | C141682 | 1 | 28,058 |
+| RC0603JR-070RL, YAGEO | zero ohm ground joint | C95177 | 1 | 2,498,614 |
+| RC0603JR-0722ML, YAGEO | 22 M 5 % hold resistor | C165216 | 1 | 14,711 |
+| RT0603BRD071K5L, YAGEO | 1.5 k 0.1 % scale resistor | C705741 | 1 | 213,794 |
+| RT0603BRD0723K2L, YAGEO | 23.2 k 0.1 % offset resistor | C861244 | 3 | 690 |
+| RT0603BRD075K76L, YAGEO | 5.76 k 0.1 % scale resistor | C861489 | 1 | 3,409 |
+
+### Only in tzdm-noise
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| DS1001-01-08BT1NSF6X-JKB, CONNFLY | DIP-8 machined-pin socket | C72129 | 1 + 1 | 4,138 |
+| NOISE2, Electric Druid | white and pink noise generator | none | 1 + 1 | — |
+| RC0603FR-0733KL, YAGEO | 33 k 1 % resistor | C126359 | 2 + 2 | 1,163,208 |
+
+### Only in tzdm-mix5
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| PTV09A-4025F-B104, Bourns | 100 k linear panel potentiometer | C5830005 | 1 | 59 |
+| PTV09A-4225F-B104, Bourns | 100 k linear panel potentiometer with a centre click | C5848796 | 5 | 3 |
+| RC0603FR-07107KL, YAGEO | 107 k 1 % resistor | C245894 | 1 | 8,588 |
+| RT0603BRD0740KL, YAGEO | 40 k 0.1 % resistor | C861392 | 2 | 158,308 |
+
+### Only in tzdm-sh
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| BAV70,215, Nexperia | common-cathode diode pair | C2501 | 1 | 603,439 |
+| BH254VS-10P, XFCN | Eurorack 10-pin power header, shrouded (keyed box header, SMD) | C492446 | 1 | — |
+| RC0603FR-0737K4L, YAGEO | 37.4 k 1 % resistor | C163425 | 2 | 9,963 |
+| RC0603FR-07750RL, YAGEO | 750 ohm 1 % resistor | C114635 | 2 | 271,796 |
+
+### Only in tzdm-fold
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| MMBT3906,215, Nexperia | control transistor | C75549 | 1 | 13,105 |
+| RC0603FR-07110KL, YAGEO | 110 k 1 % resistor | C137807 | 1 | 314,972 |
+| RC0603FR-0713K3L, YAGEO | 13.3 k 1 % resistor | C185373 | 1 | 247,600 |
+| RC0603FR-07330KL, YAGEO | 330 k 1 % resistor | C114618 | 1 | 218,085 |
+| RC0603FR-07330RL, YAGEO | 330 ohm 1 % resistor | C105881 | 1 | 7,008,362 |
+| RC0603FR-0739KL, YAGEO | 39 k 1 % resistor | C163424 | 2 | 197,372 |
+
+### Only in tzdm-ar
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| 2N7002,215, Nexperia | lamp shunt transistor | C65189 | 2 | 813,789 |
+| BAT54A,215, Nexperia | common-anode Schottky pair | C130910 | 6 | 144,544 |
+| SN74HC132PWR, Texas Instruments | quad Schmitt NAND gate | C132995 | 3 | 3,715 |
+| SN74HC74PWR, Texas Instruments | dual D-type flip-flop | C6761 | 1 | 5,278 |
+| RC0603FR-0714K7L, YAGEO | 14.7 k 1 % resistor | C245912 | 1 | 14,128 |
+| RC0603FR-0730KL, YAGEO | 30 k 1 % resistor | C100001 | 1 | 263,086 |
+| RC0603FR-07357KL, YAGEO | 357 k 1 % resistor | C273760 | 2 | 4,997 |
+| RC0603FR-07402KL, YAGEO | 402 k 1 % resistor | C874662 | 1 | 58,275 |
+| RC0603FR-0740K2L, YAGEO | 40.2 k 1 % resistor | C137723 | 1 | 370,629 |
+| RC0603FR-0749K9L, YAGEO | 49.9 k 1 % resistor | C114624 | 1 | 1,033,362 |
+| RC0603FR-07620KL, YAGEO | 620 k 1 % resistor | C68737 | 1 | 26,456 |
+| RC0603FR-0762KL, YAGEO | 62 k 1 % resistor | C137694 | 1 | 63,668 |
+| RC0603FR-076K8L, YAGEO | 6.8 k 1 % resistor | C114632 | 1 | 1,179,837 |
+| RC1206FR-7W1KL, YAGEO | 1 k 0.5 W output resistor | C859155 | 4 | 31,375 |
+| RT0603BRD072K8L, YAGEO | 2.8 k 0.1 % resistor | C861306 | 1 | 1,908 |
+| RT0603BRD074K99L, YAGEO | 4.99 k 0.1 % resistor | C723532 | 1 | 42,483 |
+| RT0603BRD076K2L, YAGEO | 6.2 k 0.1 % resistor | C136960 | 1 | 83,192 |
+| RT0603BRD077K15L, YAGEO | 7.15 k 0.1 % resistor | C861562 | 1 | 1,043 |
+
+### Only in tzdm-vcf
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| TFPT0603L1001FV, Vishay | temperature compensation resistor | C143724 | 1 | 528 |
+| CC0603JRNPO9BN150, YAGEO | 15 pF C0G capacitor | C107037 | 1 | 3,743,451 |
+| CC0603JRNPO9BN181, YAGEO | 180 pF C0G capacitor | C107041 | 2 | 143,901 |
+| RC0603FR-071K5L, YAGEO | 1.5 k 1 % resistor | C114668 | 2 | 1,591,782 |
+| RC0603FR-0741K2L, YAGEO | 41.2 k 1 % resistor | C185330 | 2 | 71,984 |
+| RT0603BRD07110KL, YAGEO | 110 k 0.1 % resistor | C326736 | 1 | 25,535 |
+| RT0603BRD07300RL, YAGEO | 300 ohm 0.1 % resistor | C705763 | 1 | 9,489 |
+| RT0603BRD0730K1L, YAGEO | 30.1 k 0.1 % resistor | C705764 | 1 | 9,939 |
+| RT0603BRD0730KL, YAGEO | 30 k 0.1 % resistor | C723585 | 5 | 1,327,597 |
+| RT0603BRD0733KL, YAGEO | 33 k 0.1 % resistor | C705768 | 1 | 74,033 |
+| RT0603BRD0734KL, YAGEO | 34 k 0.1 % resistor | C705770 | 1 | 726 |
+| RT0603BRD0760K4L, YAGEO | 60.4 k 0.1 % resistor | C861495 | 1 | 4,863 |
+| RT0603BRD0763K4L, YAGEO | 63.4 k 0.1 % resistor | C326723 | 1 | 4,189 |
+| RT0603BRD079K09L, YAGEO | 9.09 k 0.1 % resistor | C861611 | 1 | 2,926 |
+
+### Only in tzdm-scopes
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| ABM8-272-T3, Abracon | 12 MHz crystal | C20625731 | 1 | 4,189 |
+| AOTA-B201610S3R3-101-T, Abracon | coil of the 1.1 V core supply | C42411119 | 1 | 6,206 |
+| FNR4030S100MT, Changjiang Microelectronics Tech | coil of the input filter | C167879 | 1 | 176,383 |
+| FNR4030S4R7MT, Changjiang Microelectronics Tech | coil of the 4.5 V converter | C167874 | 1 | 167,170 |
+| AP7365-WG-7, Diodes Incorporated | adjustable 3.2 V linear regulator | C264087 | 1 | 5,427 |
+| BSS138-7-F, Diodes Incorporated | N-channel MOSFET of the backlight switch | C40912 | 1 | 366,909 |
+| TYPE-C-31-M-12, Korean Hroparts Elec | USB-C receptacle | C165948 | 1 | 190,283 |
+| 74HC4051PW,118, Nexperia | knob multiplexer | C5645 | 1 | 97,144 |
+| RP2354B, Raspberry Pi | processor with 2 MB flash | C39843328 | 1 | 4,412 |
+| USBLC6-2SC6, STMicroelectronics | USB data line protection | C7519 | 1 | 38,073 |
+| CL05A475MP5NRNC, Samsung Electro-Mechanics | 4.7 uF 10 V X5R capacitor | C23733 | 4 | 3,862,428 |
+| CL21A226MAQNNNE, Samsung Electro-Mechanics | 22 uF 25 V X5R capacitor | C45783 | 5 | 3,838,265 |
+| TLV9064IDR, Texas Instruments | quad rail-to-rail op amp of the inputs | C388176 | 1 | 108,267 |
+| TPS562208DDCR, Texas Instruments | 4.5 V step-down converter | C91301 | 1 | 51,138 |
+| TS-1187A-B-A-B, XKB Connection | small button for firmware loading | C318884 | 2 | 618,730 |
+| FPC-05FB-8PH20, XUNPU | screen connector, 8 contacts at 0.5 mm | C2856828 | 4 | 8,388 |
+| CC0402JRNPO9BN150, YAGEO | 15 pF 50 V C0G capacitor | C106997 | 2 | 1,005,255 |
+| CC0402KRX7R7BB104, YAGEO | 100 nF 16 V X7R capacitor | C60474 | 20 | 597,961 |
+| CC0603KRX7R9BB103, YAGEO | 10 nF 50 V X7R capacitor | C100042 | 5 | 4,779,134 |
+| RC0402FR-071KL, YAGEO | 1 k 1 % resistor 0402 | C106235 | 4 | 4,806,903 |
+| RC0402FR-0727RL, YAGEO | 27 ohm 1 % resistor 0402 | C138021 | 2 | 2,939 |
+| RC0402FR-0733RL, YAGEO | 33 ohm 1 % resistor 0402 | C138002 | 12 | 3,285,544 |
+| RC0603FR-0710RL, YAGEO | 10 ohm 1 % resistor | C109318 | 1 | 10,151,253 |
+| RC0603FR-0748K7L, YAGEO | 48.7 k 1 % resistor | C165749 | 1 | 8,931 |
+| RC0603FR-075K1L, YAGEO | 5.1 k 1 % resistor | C105580 | 3 | 4,532,493 |
+| RC0603FR-0768RL, YAGEO | 68 ohm 1 % resistor | C126362 | 4 | 331,239 |
+| RT0603BRD07120KL, YAGEO | 120 k 0.1 % resistor | C705720 | 4 | 46,441 |
+| RT0603BRD0712K4L, YAGEO | 12.4 k 0.1 % resistor | C861102 | 1 | 4,703 |
+| RT0603BRD071ML, YAGEO | 1 M 0.1 % resistor | C326730 | 4 | 10,179 |
+| RT0603BRD073K01L, YAGEO | 3.01 k 0.1 % resistor | C705772 | 1 | 2,644 |
+
+### Only in tzdm-sel-v
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| 2MS3T1B1M1QES-5, Dailywell | three-position panel toggle with solder lugs | C908281 | 1 | 948 |
+| OPA4197IDR, Texas Instruments | quad op amp in SOIC-14 | C2058532 | 3 | 3,702 |
+
+### Only in tzdm-minmax
+
+| Part | Function | Order code | Pieces | JLCPCB stock |
+| --- | --- | --- | --- | --- |
+| OPA4991IPWR, Texas Instruments | quad amplifier of the cells and outputs | C2873620 | 3 | 2,658 |
+
+{/* where-used:end */}
+
+## Imported board releases
+
+**No reviewed snapshots yet.** The lists above come from the module repositories and describe drawn boards. A release export with a frozen parts list, as defined in the [import contract](https://github.com/Takazudo/tzdm-central/tree/main/catalog), has not been imported for any module.
