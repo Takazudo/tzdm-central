@@ -26,7 +26,11 @@ Use **Print patch** on the current sheet above to keep your settings and cables.
 
 ### 02 · One envelope, two jobs
 
-**Reading only.** Set AR to ASR. Patch a gate to SIG and ENV to B-MULT IN A. Take two A outputs to VCF FREQ CV and MIX4 CV 1. One envelope now opens the filter and raises the channel level together.
+Choose **02 · One envelope, two jobs** in the rack above. Start with the volume low and select **Start audio**. Hold **Note 60** with a finger, a mouse or the Space key. Try **Note 72** an octave higher. Let go and watch the trace settle. **Panic** cuts the sound immediately.
+
+The software strip sends pitch to OSC 1V/OCT and a gate to AR SIG. In linear ASR mode, ENV rises over 40 ms, holds, then takes up to 100 ms to fall. B-MULT copies ENV from IN A to two outputs. J2 opens VCF FREQ CV for brightness. J3 raises MIX4 CV 1 for volume.
+
+Try switching **Monitor** from **mix.out** to **filter.lp** after release. The filter is still passing the oscillator. Return to **mix.out** and the trace goes flat. To try it with other modules, use a buffered multiple and a mixer with voltage control.
 
 Patch OSC TRI → FOLD IN, FOLD OUT → VCF IN and VCF LP → MIX4 IN 1. Lower LEVEL 1, raise its DEPTH and bring up MASTER while monitoring MIX4 OUT. VCF GAIN controls the unfiltered OUT. MIX4 silences the low-pass signal between notes.
 
@@ -48,4 +52,8 @@ Visit [Takazudo Modular](https://takazudomodular.com/) for modular synth guides 
 
 ## Software
 
-The browser lesson uses software sketches of OSC, AR and FOLD. It makes no prediction about voltages on a built board. Rack and MetaModule work is experimental. For a separate browser instrument, explore [Zudo Web Synth](https://takazudomodular.com/zudo-web-synth/).
+The browser uses software sketches of OSC, AR, FOLD, B-MULT, VCF low-pass and MIX4 channel 1. The MODE text gives the active setting. The switch directions still need a bench check. CV depths run from −1 to +1. MIX4 depth +0.625 maps an 8 V envelope to 5 V in the sketch.
+
+The software strip takes no rack space and needs no MIDI access. Its note buttons send full velocity. CC1 starts at zero. Use the free rack to send 0 or 127. Saved patches remember the cables and settings. Keys and controller values are temporary.
+
+The model makes no prediction about voltages on a built board. Rack and MetaModule work is experimental. For a separate browser instrument, explore [Zudo Web Synth](https://takazudomodular.com/zudo-web-synth/).

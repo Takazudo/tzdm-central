@@ -1,11 +1,22 @@
 import { mountRack } from './rack.mjs'
 import { lesson } from '../contracts/lesson.mjs'
-import { createInstance, limits, migrateStudy, openPatch, saveRack } from '../contracts/patch.mjs'
-import { models } from '../contracts/models.mjs'
-import { variants } from '../contracts/variants.mjs'
+import { voiceLesson } from '../contracts/voice-lesson.mjs'
+import { createInstance, descriptorFor, editRack, limits, migrateStudy, openPatch, registry, saveRack, sources } from '../contracts/rack-v2.mjs'
+import { noteStrip } from './editor.notes.mjs'
 
 const storageKey = 'tzdm.playground.v1'
-const preset = () => migrateStudy(lesson.patch)
+const lessons = [
+  { label: '01 · ' + lesson.title, rack: migrateStudy(lesson.patch) },
+  { label: '02 · ' + voiceLesson.title, rack: voiceLesson.patch },
+]
+function guided({ version, sound }) {
+  return lessons.find(({ rack }) => rack.version === version &&
+    rack.sound.modules.length === sound.modules.length && rack.sound.modules.every((m, i) => {
+      const other = sound.modules[i]
+      return m.id === other.id && m.model === other.model && m.revision === other.revision
+    }))
+}
+const green = id => id.endsWith('.env') || id.startsWith('@test.') || /\.[ab]-out-\d$/.test(id)
 const short = model => model.slice(5).toUpperCase()
 const button = (text, onclick) => element('button', { textContent: text, type: 'button', onclick })
 function element(tag, props = {}, ...children) {
@@ -43,15 +54,16 @@ function cable(layer, a, b, green, destination) {
 export function activate(root) {
   const find = name => root.querySelector('.pg-' + name)
   const row = find('row'), scroll = find('scroll'), editor = find('editor'), sheet = find('sheet')
-  const faces = new Map([...row.children].map(node => [node.dataset.model, node]))
+  const templates = find('faces')
+  const faces = new Map([...row.children, ...templates.children].map(node => [node.dataset.model, node]))
   const status = element('span', { role: 'status' })
   const say = message => { status.textContent = message }
-  let initial = preset()
+  let initial = lessons[0].rack
   try {
     const saved = localStorage.getItem(storageKey)
     if (saved !== null) initial = openPatch(saved)
   } catch { say('Could not restore this browser’s patch. Open a file or use the lesson.') }
-  const audio = mountRack(initial)
+  const audio = mountRack(initial, { notes: true })
   const active = () => audio.state.active
   const events = new AbortController()
   const print = matchMedia('print')
@@ -62,10 +74,8 @@ export function activate(root) {
   let rangeDrag
   let shown, gesture, selected, locked = false, hidden = false, zoom = 0, width
   let free = !guided(initial)
-  function guided({ sound }) {
-    return sound.modules.length === 3 && lesson.patch.modules.every((m, i) =>
-      m.model === sound.modules[i].model && m.id === sound.modules[i].id)
-  }
+  const strip = element('div', { className: 'pg-notes' })
+  const player = noteStrip(audio, strip, button, events.signal, say)
 
   const canvas = element('canvas', { width: 640, height: 90, ariaLabel: 'Monitor waveform' })
   const ctx = canvas.getContext('2d')
@@ -86,19 +96,21 @@ export function activate(root) {
     else audio.start().catch(failure)
   })
   const undo = button('Undo', () => transact(() => audio.undo(), 'Undid last edit.'))
-  const reset = button('Reset patch', () => {
+  function loadLesson(choice) {
     audio.stop()
     free = false
     zoom = 0
     transact(async () => {
       const before = active()
-      await audio.commit(preset())
+      await audio.reset(choice.rack)
       // An equal graph has no host publication, but the view still changed.
       if (active() === before) render()
       scroll.scrollTo(0, 0)
+      root.scrollIntoView({ block: 'start' })
     }, 'Lesson restored. Audio stopped.')
-  })
-  find('transport').append(play, undo, reset, phase, status)
+  }
+  const reset = button('Reset patch', () => loadLesson(lessons[active().version - 1]))
+  find('transport').append(play, undo, reset, strip, phase, status)
   const hide = button('Hide cables', () => {
     cancel()
     hidden = !hidden
@@ -117,13 +129,16 @@ export function activate(root) {
   })
   unplug.className = 'pg-unplug'
   function scale() {
-    const size = zoom || Math.min(4.5, (scroll.clientWidth - 16) / width)
+    const fit = Math.min(4.5, (scroll.clientWidth - 16) / width)
+    // Leave room for fingers. Fit is an explicit overview on small screens.
+    const size = zoom || (active().version === 2 && zoom !== null ? Math.max(3.8, fit) : fit)
     row.style.fontSize = Math.max(.15, size) + 'px'
   }
   const resize = new ResizeObserver(scale)
   const magnify = factor => {
-    zoom = factor ? Math.max(.15, Math.min(9, parseFloat(getComputedStyle(row).fontSize) * factor)) : 0
+    zoom = factor ? Math.max(.15, Math.min(9, parseFloat(getComputedStyle(row).fontSize) * factor)) : null
     scale()
+    if (!factor) scroll.scrollTo(0, 0)
   }
   find('tools').append(hide, lock, unplug, button('Cancel', () => cancel()),
     button('−', () => magnify(.8)), button('+', () => magnify(1.25)), button('Fit', () => magnify(0)))
@@ -144,9 +159,7 @@ export function activate(root) {
     }
   }
   function edit(change, message, before = active()) {
-    const next = structuredClone(before)
-    change(next.sound, next)
-    return transact(() => audio.commit(next, before), message)
+    return transact(() => audio.commit(editRack(before, rack => change(rack.sound, rack)), before), message)
   }
 
   function positionTether() {
@@ -160,13 +173,13 @@ export function activate(root) {
     const layer = svg('g', {})
     const transform = overlay.getScreenCTM().inverse().multiply(matrix)
     layer.transform.baseVal.initialize(overlay.createSVGTransformFromMatrix(transform))
-    cable(layer, ports.get(anchor), tip.matrixTransform(matrix.inverse()), anchor.endsWith('.env'), 'preview')
+    cable(layer, ports.get(anchor), tip.matrixTransform(matrix.inverse()), green(anchor), 'preview')
     overlay.replaceChildren(layer)
   }
   function draw() {
     wires.replaceChildren()
     for (const { from, to } of active().sound.cables) {
-      if (print.matches || (!hidden && to !== gesture?.old)) cable(wires, ports.get(from), ports.get(to), from.endsWith('.env'), to)
+      if (print.matches || (!hidden && to !== gesture?.old)) cable(wires, ports.get(from), ports.get(to), green(from), to)
     }
     positionTether()
     for (const [id, port] of ports) {
@@ -272,9 +285,9 @@ export function activate(root) {
     face.append(node)
     return node
   }
-  function controls(m, face, panel) {
+  function controls(m, face, panel, model) {
     const box = element('div', { className: 'pg-controls' })
-    for (const [key, p] of Object.entries(models[m.model].params)) {
+    for (const [key, p] of Object.entries(model.params)) {
       const addr = m.id + '.' + key
       const part = panel.bindings[key]
       const hit = hotspot(face, part, panel, addr)
@@ -293,10 +306,12 @@ export function activate(root) {
         range.value = t
         range.setAttribute('aria-valuetext', output.textContent)
         if (slider) {
-          const track = shape.querySelector('rect')
-          const offset = (.66 - t) * Number(track.getAttribute('height'))
-          for (const item of shape.children) if (item !== track) item.setAttribute('transform', 'translate(0 ' + offset + ')')
-        } else shape.setAttribute('transform', base + ' rotate(' + (t * 280 - (part.kind === 'trimmer' ? 90 : 140)) + ')')
+          // The 38 mm cutout surrounds a 30 mm PTL30 stroke. Subtract
+          // the lever's illustrated rest position in the shared Hardware art.
+          const offset = (.5 - t) * 30 - Number(shape.querySelector('circle').getAttribute('cy'))
+          for (const item of shape.querySelectorAll('circle, rect + path, rect ~ rect'))
+            item.setAttribute('transform', 'translate(0 ' + offset + ')')
+        } else shape.setAttribute('transform', base + ' rotate(' + (t * 280 - 140) + ')')
       }
       preview(value)
       const apply = v => edit(sound => {
@@ -396,59 +411,106 @@ export function activate(root) {
     ]
   }
 
+  // The same hit handling serves module jacks and software sources. The
+  // latter sit above the row and never change a face's width or origin.
+  function addPort(id, node, out, x, y, list) {
+    const connected = active().sound.cables.some(c => c.to === id || c.from === id)
+    const label = id + (out ? ' output' : ' input') + (connected ? ' connected' : '')
+    node.title = node.ariaLabel = label
+    node.dataset.port = id
+    node.onpointerdown = e => begin(e, pick(id))
+    node.onclick = e => { if (!e.detail) tap(id) }
+    node.onkeydown = e => {
+      if (!locked && e.key === 'Delete' && pick(id).old) connect(pick(id), null)
+    }
+    ports.set(id, { node, x, y, out })
+    const item = button(label, () => tap(id))
+    item.disabled = locked
+    list.append(item)
+  }
+
   function render() {
     const before = active()
     const { sound } = before
     const focus = [...root.querySelectorAll('button,input,select')].indexOf(document.activeElement)
     const previousScroll = scroll.scrollLeft
     shown = before
-    if (!guided(before)) free = true
+    const guide = guided(before)
+    if (!guide) free = true
+    const voice = before.version === 2
+    root.classList.toggle('pg-voice', voice)
     row.replaceChildren()
     ports.clear()
     const side = find('lesson')
     side.replaceChildren(canvas)
     editor.replaceChildren()
-    sheet.replaceChildren(element('strong', {}, 'Patch sheet · 3U'))
+    const total = sound.modules.reduce((sum, m) => sum + descriptorFor(m.model, m.revision).variant.hp, 0)
+    const title = !free && guide ? guide.label : 'Free rack'
+    sheet.replaceChildren(element('strong', {}, 'Patch sheet · 3U · ' + total + ' HP · ' + title))
     width = 0
-    if (!free) side.append(...guidedRoutes(sound))
-    else {
-      side.append(element('strong', {}, 'Free rack'), block(...Object.keys(models).map(model =>
-        button('Add ' + short(model), () => edit(s => {
-          s.modules.push(createInstance(fresh(model), model))
-        }, 'Added ' + short(model))))))
+    if (voice) {
+      const caption = element('div', { className: 'pg-caption' },
+        element('strong', {}, title), ' · ' + total + ' HP · Hold a note with a pointer, Space or Enter.',
+        free ? '' : ' Release and compare mix.out with filter.lp.')
+      side.append(caption)
+      sheet.append(element('div', {}, 'Software strip · Notes 60 / 72 · pitch 0 / +1 V · gate 0 / +5 V · velocity 127 · CC1 starts at 0'))
+    }
+    if (!free && !voice) side.append(...guidedRoutes(sound))
+    if (free) {
+      const add = registry.map(({ variant, model }) => {
+        const name = short(variant.model) + (model.revision === 2 ? (model.fixed.mode ? ' ASR' : ' 1V/OCT') : '')
+        return button('Add ' + name, () => edit(s => {
+          s.modules.push(createInstance(fresh(variant.model), variant.model, model.revision))
+        }, 'Added ' + name))
+      })
+      if (!voice) side.append(element('strong', {}, 'Free rack'))
+      side.append(block(...add))
+      if (voice) {
+        const send = value => audio.cc1(value).then(() => say('Sent CC1 ' + value), e => say(e.message))
+        side.append(block('Send CC1', button('CC1 0', () => send(0)), button('CC1 127', () => send(127))))
+      }
     }
     const monitor = element('select', { ariaLabel: 'Monitor' }, new Option('Silent', ''))
     const list = block()
+    const refs = new Map()
+    if (voice) {
+      const rail = element('div', { className: 'pg-rail' })
+      row.append(rail)
+      Object.keys(sources).forEach((id, i) => {
+        const x = 6 + 26 * i
+        const node = hotspot(rail, { x, y: 7 }, { width: 106, height: 14 }, id)
+        addPort(id, node, true, x, -8, list)
+        const label = element('span', {}, id.slice(6).toUpperCase())
+        label.style.left = x + 6 + 'em'
+        rail.append(label)
+      })
+    }
+    const settingsGrid = element('div', { className: 'pg-settings' })
     sound.modules.forEach((m, i) => {
-      const { panel, hp } = variants[m.variant]
+      const { variant: { panel, hp }, model } = descriptorFor(m.model, m.revision)
       const face = faces.get(m.model).cloneNode(true)
+      face.className = 'pg-face'
+      const image = face.querySelector('img[data-src]')
+      if (image) image.src = image.dataset.src
       face.dataset.instance = m.id
       row.append(face)
       if (free) face.append(element('span', { className: 'pg-id', textContent: m.id, title: m.id }))
       const title = short(m.model) + ' · ' + m.id + ' · ' + hp + ' HP'
-      const knobs = controls(m, face, panel)
+      const knobs = controls(m, face, panel, model)
+      if (m.fixed.mode && (free || voice)) knobs.prepend(element('div', {}, 'MODE · ' + m.fixed.mode.toUpperCase() + ' · Linear'))
+      if (m.model === 'tzdm-b-mult') knobs.append('IN B copies A until you patch B.')
       if (free) editor.append(element('div', { className: 'pg-module' },
         element('strong', {}, title), moduleActions(m, i, sound.modules.length), knobs))
+      else if (voice) settingsGrid.append(element('div', { className: 'pg-module' }, element('strong', {}, title), knobs))
       else side.append(knobs)
       const settings = Object.entries({ ...m.fixed, ...m.params }).map(([k, v]) =>
         k + ' ' + v + (k === 'hz' ? ' Hz' : ['rise', 'fall'].includes(k) ? ' s' : ''))
-      sheet.append(element('div', {}, title + ' · ' + settings.join(' · ')))
-      for (const [key, port] of Object.entries(models[m.model].ports)) {
+      sheet.append(element('div', {}, [title, ...settings].join(' · ')))
+      for (const [key, port] of Object.entries(model.ports)) {
         const id = m.id + '.' + key, part = panel.bindings[key], out = port.direction === 'out'
-        const connected = sound.cables.some(c => c.to === id || c.from === id)
-        const label = id + (out ? ' output' : ' input') + (connected ? ' connected' : '')
-        const node = hotspot(face, part, panel, label)
-        node.dataset.port = id
-        node.onpointerdown = e => begin(e, pick(id))
-        node.onclick = e => { if (!e.detail) tap(id) }
-        node.onkeydown = e => {
-          if (e.key === 'Delete' && pick(id).old) connect(pick(id), null)
-        }
-        ports.set(id, { node, x: width + part.x, y: part.y, out })
+        refs.set(id, short(m.model) + ' ' + part.name + ' ' + part.ref)
+        addPort(id, hotspot(face, part, panel, id), out, width + part.x, part.y, list)
         if (out) monitor.add(new Option(id, id))
-        const item = button(label, () => tap(id))
-        item.disabled = locked
-        list.append(item)
       }
       width += panel.width
     })
@@ -457,7 +519,7 @@ export function activate(root) {
       side.append('Empty rack. Add a module or undo.')
     }
     row.style.width = width + 'em'
-    row.style.setProperty('--print-size', Math.min(3, 590 / width) + 'px')
+    row.style.setProperty('--print-size', Math.min(3, 590 / Math.max(width, 106)) + 'px')
     wires.setAttribute('viewBox', '0 0 ' + width + ' 128.5')
     row.append(wires)
     scale()
@@ -465,17 +527,26 @@ export function activate(root) {
     draw()
     monitor.value = sound.monitor ?? ''
     monitor.onchange = () => edit(s => { s.monitor = monitor.value || null }, 'Monitor changed.')
-    if (!free) side.append(button('Edit in free rack', () => { cancel(); free = true; render() }))
-    side.append(block('Monitor', monitor))
+    const choices = block()
+    if (!free) choices.append(button('Edit in free rack', () => { cancel(); free = true; render() }))
+    for (const choice of lessons) {
+      if (choice !== guide || free) choices.append(button(choice.label, () => loadLesson(choice)))
+    }
+    side.append(choices, block('Monitor', monitor))
+    if (!free && voice) editor.append(settingsGrid)
     const instructions = element('div', {}, 'Drag a ringed jack or choose two jacks in either order. Move a connected input to another input or drop on Unplug. Unmarked parts are fixed. Drag controls vertically or use arrows. Hold Shift for fine steps.')
-    editor.prepend(instructions, list)
+    editor.append(instructions, list)
     for (const { from, to } of sound.cables) {
       const remove = button('Disconnect ' + to, () => connect(pick(to), null))
       remove.disabled = locked
-      sheet.append(block(from + ' → ' + to, remove))
+      const detail = voice ? ' · ' + (refs.get(from) ?? 'Software') + ' → ' + refs.get(to) : ''
+      sheet.append(block(from + ' → ' + to + detail, remove))
     }
-    sheet.append(element('div', {}, 'Monitor · ' + (sound.monitor ?? 'silent')),
-      element('div', {}, 'Substitutions · Use an oscillator, linear looping envelope and wavefolder with drive and offset CV. Match levels by ear.'),
+    const output = sound.monitor
+    sheet.append(element('div', {}, 'Monitor · ' + (output ?? 'silent') + (voice && output ? ' · ' + refs.get(output) : '')),
+      element('div', {}, free ? '' : voice
+        ? 'For lesson 02 use a linear ASR, buffered split, low-pass filter and CV mixer. Keep LEVEL 1 at zero for silence between notes.'
+        : 'Substitutions · Use an oscillator, linear looping envelope and wavefolder with drive and offset CV. Match levels by ear.'),
       block(button('Save JSON', download), button('Open JSON', () => file.click()), file, button('Print patch', () => window.print())))
     if (focus >= 0 && !root.contains(document.activeElement))
       root.querySelectorAll('button,input,select')[focus]?.focus({ preventScroll: true })
@@ -496,10 +567,16 @@ export function activate(root) {
       if (source.size > limits.bytes) throw new Error('File exceeds 32 KiB.')
       const text = new TextDecoder('utf-8', { fatal: true }).decode(await source.arrayBuffer())
       await audio.commit(text, before)
+      player.clear()
+      free = !guided(active())
+      zoom = 0
+      render()
+      scroll.scrollTo(0, 0)
     }, 'Patch opened.')
   }
 
   function update(state) {
+    player.update(state)
     play.textContent = ({ running: 'Stop', starting: 'Stop', error: 'Retry audio', stopped: 'Start audio' })[state.phase]
     phase.textContent = state.phase + (state.sampleRate ? ' · ' + state.sampleRate + ' Hz' : '') +
       (state.error ? ' · ' + state.error : '')

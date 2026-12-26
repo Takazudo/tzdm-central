@@ -4,6 +4,9 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
+import { testBrowserPressure } from './pressure.mjs'
+import { compareWindows } from './voice.mjs'
+import { voiceLesson } from '../../contracts/voice-lesson.mjs'
 import { lesson } from '../../contracts/lesson.mjs'
 import { migrateStudy } from '../../contracts/patch.mjs'
 import { compileRack } from '../../engine/compile.mjs'
@@ -11,12 +14,13 @@ import { compileRack } from '../../engine/compile.mjs'
 export async function testBrowser(directory, module) {
   // Only the two built assets and the host's reviewed imports are served.
   const files = new Map()
-  for (const name of ['web/rack', 'contracts/models', 'contracts/variants', 'contracts/patch', 'engine/compile'])
+  for (const name of ['web/rack', 'contracts/models', 'contracts/variants', 'contracts/patch',
+    'contracts/rack-v2', 'contracts/registry-v2', 'engine/compile', 'engine/compile-v2'])
     files.set('/' + name + '.mjs', readFileSync(new URL('../../' + name + '.mjs', import.meta.url)))
   for (const asset of ['worklet.js', 'engine.wasm'])
     files.set('/playground-audio/' + asset, readFileSync(join(directory, asset)))
   const requests = []
-  let missing = true
+  let fault = 'missing'
   const server = createServer((req, res) => {
     const path = req.url
     requests.push(path)
@@ -27,8 +31,9 @@ export async function testBrowser(directory, module) {
       })
       return res.end('<!doctype html><title>Audio test</title><button>Start</button>')
     }
-    if (!files.has(path) || (missing && path.endsWith('.wasm'))) return res.writeHead(404).end()
-    res.writeHead(200, { 'Content-Type': path.endsWith('.wasm') ? 'application/wasm' : 'text/javascript' })
+    if (!files.has(path) || (fault === 'missing' && path.endsWith('.wasm'))) return res.writeHead(404).end()
+    const mime = path.endsWith('.wasm') ? 'application/wasm' : 'text/javascript'
+    res.writeHead(200, { 'Content-Type': fault && path.endsWith(fault) ? 'text/plain' : mime })
     res.end(files.get(path))
   })
   server.listen(0, '127.0.0.1')
@@ -39,14 +44,19 @@ export async function testBrowser(directory, module) {
     const page = await browser.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    await page.goto('http://127.0.0.1:' + server.address().port)
+    const url = 'http://127.0.0.1:' + server.address().port
+    await page.addInitScript(() => {
+      window.violations = []
+      document.addEventListener('securitypolicyviolation', e => violations.push(e.violatedDirective))
+    })
+    await page.goto(url)
     const initial = migrateStudy(lesson.patch)
     await page.evaluate(async rack => {
       const { mountRack } = await import('/web/rack.mjs')
       window.audio = mountRack(rack, { sampleRate: 48000 })
       window.scopes = []
       audio.onScope(packet => {
-        scopes.push({ ...packet, samples: [...packet.samples], generation: audio.state.generation })
+        scopes.push({ ...packet, samples: [...packet.samples], raw: [...packet.raw], generation: audio.state.generation })
         if (scopes.length > 80) scopes.splice(1, 1)
       })
       document.querySelector('button').onclick = () => audio.start().catch(e => { window.failure = e.message })
@@ -55,7 +65,14 @@ export async function testBrowser(directory, module) {
     await page.click('button')
     await page.waitForFunction(() => window.failure)
     assert.match(await page.evaluate(() => failure), /404/)
-    missing = false
+    for (fault of ['.wasm', '.js']) {
+      await page.evaluate(() => { window.failure = null })
+      await page.click('button')
+      await page.waitForFunction(() => window.failure)
+      assert.equal(await page.evaluate(() => audio.state.phase), 'error')
+      if (fault === '.wasm') assert.match(await page.evaluate(() => failure), /application\/wasm/)
+    }
+    fault = null
     await page.click('button')
     await page.waitForFunction(() => scopes.length || audio.state.phase === 'error')
     const info = await page.evaluate(() => ({
@@ -72,10 +89,12 @@ export async function testBrowser(directory, module) {
     const ptr = api.tzdm_plan_buffer(engine)
     new Uint8Array(api.memory.buffer, ptr, api.tzdm_plan_bytes()).set(compileRack(initial, 1))
     assert.equal(api.tzdm_stage(engine, ptr), 0)
+    const raw = new Float64Array(api.memory.buffer, api.tzdm_volts(engine), 2048)
     const monitor = new Float32Array(api.memory.buffer, api.tzdm_monitor(engine), 2048)
     for (let i = 0; i < info.first.samples.length; i += 2048) {
       const count = Math.min(2048, info.first.samples.length - i)
       assert.equal(api.tzdm_render(engine, count), 0)
+      assert.deepEqual(info.first.raw.slice(i, i + count), [...raw.slice(0, count)])
       assert.deepEqual(info.first.samples.slice(i, i + count), [...monitor.slice(0, count)])
     }
     api.tzdm_destroy(engine)
@@ -112,6 +131,11 @@ export async function testBrowser(directory, module) {
       return { phase: audio.state.phase, windows: scopes.length }
     })
     assert.equal(final.phase, 'stopped')
+    if (process.env.ZIG) {
+      await testVoice(page, module, requests)
+      await testBrowserPressure(page, module)
+    }
+    assert.deepEqual(await page.evaluate(() => violations), [])
     assert.deepEqual(errors, [])
     console.log('Running Chromium', browser.version(), 'AudioWorklet, requested/actual Hz',
       info.requested, info.actual, 'first window exact,', final.windows, 'scope windows, peak', info.first.peak)
@@ -120,4 +144,161 @@ export async function testBrowser(directory, module) {
     server.close()
     server.closeAllConnections()
   }
+}
+
+async function testVoice(page, module, requests) {
+  const assets = () => requests.filter(path => path.startsWith('/playground-audio/')).length
+  const before = assets()
+  await page.evaluate(async rack => {
+    const { mountRack } = await import('/web/rack.mjs')
+    window.audio = mountRack(rack, { notes: true }) // use the context's own rate
+    window.scopes = []
+    window.failure = null
+    audio.onScope(({ frame, raw, samples, peak }) => {
+      scopes.push({ frame, raw: [...raw], samples: [...samples], peak })
+    })
+    window.originalContext = AudioContext
+    window.AudioContext = undefined
+  }, voiceLesson.patch)
+  assert.equal(assets(), before)
+  await page.click('button')
+  await page.waitForFunction(() => window.failure)
+  assert.equal(await page.evaluate(() => audio.state.phase), 'error')
+  assert.equal(assets(), before)
+  await page.evaluate(() => { window.AudioContext = originalContext })
+  await page.click('button')
+  await page.waitForFunction(() => scopes.length >= 2)
+  const { rate, packets, actions, windows, race } = await page.evaluate(async () => {
+    const rate = audio.state.sampleRate
+    const frames = ms => Math.round(rate * ms / 1000)
+    const actions = [], windows = {}
+    const snapshot = () => ({
+      type: 'edit', revision: audio.state.generation, frame: audio.state.appliedFrame, rack: audio.state.active,
+    })
+    actions.push(snapshot())
+    async function until(frame) {
+      const end = performance.now() + 5000
+      while (scopes.at(-1).frame < frame) {
+        if (performance.now() > end) throw new Error('Missing scope at ' + frame)
+        await new Promise(resolve => setTimeout(resolve, 10))
+      }
+    }
+    // Reserve the log entry before awaiting. An edit acknowledgement can
+    // arrive after the key-up that targets its staged generation.
+    async function command(type, ...args) {
+      const action = { type, args }
+      actions.push(action)
+      const { frame } = await audio[type](...args)
+      action.frame = frame - (args.at(-1) ?? 0)
+      return frame
+    }
+    async function edit(change) {
+      const action = {}
+      actions.push(action)
+      const next = structuredClone(audio.state.active)
+      if (change) {
+        change(next.sound)
+        await audio.commit(next)
+      } else await audio.undo()
+      Object.assign(action, snapshot())
+      return action.frame
+    }
+    const [on, off] = await Promise.all([
+      command('noteOn', 0, 60, 127, frames(120)), command('noteOff', 0, 60, frames(250)),
+    ])
+    await until(off + frames(180))
+    windows.before = [0, on]
+    windows.held = [on + frames(60), off]
+    windows.fall = [off + 5, off + frames(65)]
+    windows.after = [off + frames(110), scopes.at(-1).frame]
+
+    const held = await command('noteOn', 1, 72, 90, 0)
+    await until(held + frames(80))
+    const [swap, up] = await Promise.all([
+      edit(sound => sound.modules.reverse()), command('noteOff', 1, 72, 127),
+    ])
+    if (up < swap + 127) throw new Error('Lost release across swap')
+    await until(up + frames(180))
+    windows.reordered = [up, up + frames(65)]
+    windows.released = [up + frames(110), scopes.at(-1).frame]
+
+    await command('noteOn', 0, 60, 100, 0)
+    await until(scopes.at(-1).frame + frames(150))
+    const future = frames(120)
+    await Promise.all([
+      command('noteOn', 4, 72, 127, future),
+      command('schedule', 'filter', 'depth', -0.5, future),
+      ...Array.from({ length: 126 }, (_, i) => command('cc1', i, future)),
+      ...Array.from({ length: 16 }, (_, i) => command('noteOff', i, 60, future)),
+    ])
+    // The callback may run between the two messages. Only a rendered edit
+    // may enter history. Replay exactly that outcome in the reference.
+    const before = audio.state
+    const index = actions.length
+    const [result, muted] = await Promise.allSettled([
+      edit(sound => sound.modules.reverse()), command('panic'),
+    ])
+    if (muted.status !== 'fulfilled' || !audio.state.muted) throw new Error('Panic not acknowledged')
+    const panic = muted.value
+    if (result.status === 'rejected') {
+      if (result.reason.name !== 'AbortError' || audio.state.active !== before.active ||
+          audio.state.undo !== before.undo) throw result.reason
+      actions.splice(index, 1)
+    } else if (result.value >= panic) throw new Error('Adopted an unrendered edit')
+    const resume = await command('resume')
+    await until(resume + frames(210))
+    windows.panic = [panic, scopes.at(-1).frame]
+    const again = await command('noteOn', 3, 72, 127, 0)
+    await until(again + frames(130))
+    const unplug = await edit(sound => { sound.cables = sound.cables.filter(c => c.from !== '@test.gate') })
+    await until(unplug + frames(100))
+    const undo = await edit()
+    await until(undo + frames(100))
+    windows.again = [again + frames(60), unplug]
+    windows.unplug = [unplug, scopes.at(-1).frame]
+    return { rate, packets: scopes, actions, windows, race: result.status }
+  })
+  const count = compareWindows(module, rate, actions, packets)
+  const peaks = {}
+  for (const [name, [start, end]] of Object.entries(windows)) {
+    const raw = packets.flatMap(p => p.raw.slice(Math.max(0, start - p.frame), Math.max(0, end - p.frame)))
+    assert.ok(raw.length, 'missing ' + name)
+    peaks[name] = raw.reduce((peak, v) => Math.max(peak, Math.abs(v)), 0)
+    if (['held', 'fall', 'reordered', 'again'].includes(name)) assert.ok(peaks[name] > 0.05, name)
+    else assert.equal(peaks[name], 0, name)
+  }
+  assert.equal(assets(), before + 2)
+  for (const event of ['stop', 'lost', 'blur', 'popstate', 'Escape', 'dispose']) {
+    if (event === 'Escape') await page.keyboard.press('Escape')
+    else if (event === 'lost') {
+      // Drop a key-up on the sender's side of a real MessagePort. The next
+      // command must fail closed rather than allowing an orphan gate.
+      const errors = await page.evaluate(async () => {
+        const post = MessagePort.prototype.postMessage
+        MessagePort.prototype.postMessage = function (data, ...args) {
+          if (data?.type !== 'noteOff') return post.call(this, data, ...args)
+        }
+        try {
+          const result = await Promise.allSettled([audio.noteOff(0, 60), audio.cc1(127)])
+          return result.map(r => r.reason?.message)
+        } finally {
+          MessagePort.prototype.postMessage = post
+        }
+      })
+      assert.deepEqual(errors, ['Missing rack command', 'Missing rack command'])
+    } else await page.evaluate(type => {
+      if (type === 'dispose' || type === 'stop') audio[type]()
+      else window.dispatchEvent(new Event(type))
+    }, event)
+    assert.equal(await page.evaluate(() => audio.state.phase), event === 'lost' ? 'error' : 'stopped')
+    if (event === 'dispose') break
+    await page.evaluate(() => { scopes.length = 0 })
+    await page.click('button')
+    await page.waitForFunction(() => scopes.length >= 2)
+    assert.ok(await page.evaluate(() => scopes[0].frame === 0 && scopes.every(p => p.raw.every(v => v === 0))))
+    await page.evaluate(() => audio.noteOn(0, 60))
+    await page.waitForFunction(() => scopes.at(-1).peak > 0)
+  }
+  console.log('Chromium R02 AudioWorklet', rate, 'Hz,', packets.length, 'windows,', count,
+    'raw/monitor pairs exact, edit at panic', race, 'raw peaks V', JSON.stringify(peaks))
 }

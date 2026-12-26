@@ -1,3 +1,5 @@
+import { testPressure } from './pressure.mjs'
+import { testVoiceProcessor } from './voice.mjs'
 import assert from 'node:assert/strict'
 import { lesson } from '../../contracts/lesson.mjs'
 import { migrateStudy } from '../../contracts/patch.mjs'
@@ -16,30 +18,35 @@ globalThis.registerProcessor = (name, implementation) => {
 }
 await import('../worklet.mjs')
 
+export function processor(module, rate) {
+  globalThis.sampleRate = rate
+  return new Processor({ processorOptions: { module } })
+}
+
 export function testProcessor(module) {
   for (const rate of [44100, 48000, 96000]) {
-    globalThis.sampleRate = rate
     const rack = migrateStudy(lesson.patch)
-    const p = new Processor({ processorOptions: { module } })
+    const p = processor(module, rate)
+    let sequence = 0
     const send = data => p.port.onmessage({ data })
     const api = new WebAssembly.Instance(module).exports
     const engine = api.tzdm_create(rate)
     const point = new Float32Array(api.memory.buffer, api.tzdm_monitor(engine), 1)
     const trace = []
     const calls = []
-    const buffers = [p.monitor, p.plan, p.packet.samples]
+    const buffers = [p.monitor, p.plan, p.packet.samples, p.delivery.samples]
     const exports = p.api
     p.api = { ...exports, tzdm_render(handle, frames) {
       calls.push(frames)
       return exports.tzdm_render(handle, frames)
     } }
-    function stage(generation, remap = []) {
+    function stage(generation) {
       const plan = compileRack(rack, generation)
       const ptr = api.tzdm_plan_buffer(engine)
       new Uint8Array(api.memory.buffer, ptr, plan.length).set(plan)
       assert.equal(api.tzdm_stage(engine, ptr), 0)
-      send({ type: 'edit', generation, plan, remap })
-      assert.equal(p.generation, generation - 1)
+      send({ type: 'edit', generation, plan })
+      assert.equal(p.generation, api.tzdm_generation(engine))
     }
     function render(length) {
       const out = new Float32Array(length).fill(NaN)
@@ -58,7 +65,7 @@ export function testProcessor(module) {
       return out
     }
     function control(offset, value) {
-      send({ type: 'control', id: offset, generation: 1, node: 0, slot: 0, offset, value })
+      send({ type: 'control', id: ++sequence, generation: 1, node: 0, slot: 0, offset, value })
       assert.equal(p.messages.pop().code, 0)
       assert.equal(api.tzdm_set(engine, 1, offset, 0, 0, value), 0)
     }
@@ -74,7 +81,7 @@ export function testProcessor(module) {
     render(0)
     assert.deepEqual(p.messages, [])
     for (const n of [1, 16, 64, 128, 192, 257, 512, 3]) render(n)
-    assert.deepEqual(p.messages, [{ type: 'applied', generation: 1 }])
+    assert.deepEqual(p.messages, [{ type: 'applied', generation: 1, abi: 1, frame: 0 }])
     assert.ok(trace.some(x => x !== 0))
     for (const offset of [4098, 2048, 0, 2047, 4096, 2048, 5111]) control(offset, 150 + offset % 120)
     render(0)
@@ -87,7 +94,7 @@ export function testProcessor(module) {
     const next = Math.floor(before / window) * window
     rack.sound.cables[1].to = 'tone.bias-cv'
     rack.sound.modules.reverse()
-    stage(2, [2, 1, 0])
+    stage(2)
     assert.equal(api.tzdm_set(engine, 2, 5111 - 4099, 2, 0, 221), 0)
     render(window - before % window)
     checkScope(next)
@@ -100,26 +107,26 @@ export function testProcessor(module) {
     // A complete image with an impossible monitor must leave the live graph intact.
     const plan = compileRack(rack, 4)
     plan[12] = 255
-    send({ type: 'edit', generation: 4, plan, remap: [] })
+    send({ type: 'edit', generation: 4, plan })
     assert.deepEqual(p.messages.pop(), { type: 'rejected', generation: 4, code: 1 })
     render(512)
     assert.equal(p.generation, 3)
     rack.sound.monitor = null
-    stage(4)
+    stage(5)
     assert.ok(render(4099).every(x => x === 0))
     rack.sound.monitor = 'motion.env'
-    stage(5)
+    stage(6)
     assert.ok(render(128).some(x => x > 0))
     assert.equal(p.monitor, buffers[0])
     assert.equal(p.plan, buffers[1])
-    assert.equal(p.packet.samples, buffers[2])
+    assert.deepEqual(new Set([p.packet.samples, p.delivery.samples]), new Set(buffers.slice(2)))
     for (let id = 0; id <= 128; ++id) {
-      send({ type: 'control', id, generation: 5, node: 2, slot: 0, offset: 10000, value: 200 })
+      send({ type: 'control', id: ++sequence, generation: 6, node: 2, slot: 0, offset: 10000, value: 200 })
       assert.equal(p.messages.pop().code, id === 128 ? 2 : 0)
     }
-    assert.equal(p.events.length, 128)
     // Corrupt the final chunk. No partial sound or acknowledgement escapes.
-    stage(6, [0, 1, 2])
+    stage(7)
+    assert.equal(p.api.tzdm_set(p.engine, 7, 0, 2, 0, 200), 2) // still full after remap
     let chunks = 0
     p.api.tzdm_render = (handle, frames) => {
       const result = exports.tzdm_render(handle, frames)
@@ -136,4 +143,6 @@ export function testProcessor(module) {
     api.tzdm_destroy(engine)
     console.log('Offline processor vs single-frame Wasm:', rate, 'Hz,', trace.length, 'samples exact')
   }
+  testVoiceProcessor(module, processor)
+  if (process.env.ZIG) testPressure(module, processor)
 }

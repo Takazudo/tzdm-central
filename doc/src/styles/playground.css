@@ -1,4 +1,5 @@
 .pg {
+  scroll-margin-top: 4.25rem;
   --edge: color-mix(in srgb, var(--zd-muted) 48%, transparent);
   max-width: 66rem;
   margin-inline: auto;
@@ -104,7 +105,7 @@
   min-height: 2.15rem;
 }
 .pg button:disabled { opacity: .55; cursor: default; }
-.pg button[aria-pressed=true], .pg-transport button:first-child {
+.pg button[aria-pressed=true], .pg-transport > button:first-child {
   background: var(--zd-accent);
   color: var(--zd-bg);
   border-color: transparent;
@@ -178,3 +179,59 @@
 }
 .pg-index div:not([hidden]) { margin-block: .75rem; }
 .pg-index a { color: var(--zd-accent); font-weight: 600; text-decoration: underline; justify-self: start; }
+
+/* Lesson 02 puts the whole 40 HP row under the transport. Keep its scale
+   independent of the surrounding article and the four software sources. */
+.pg-voice .pg-layout { display: flex; flex-direction: column; }
+.pg-voice .pg-stage { order: 1; }
+.pg-voice .pg-row { margin-top: 15em; }
+.pg-voice .pg-lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding-top: 0;
+}
+.pg-voice canvas { grid-row: span 2; max-width: 30rem; }
+.pg-voice .pg-caption { grid-row: 1; grid-column: 1 / -1; }
+.pg-notes:not([hidden]) { display: flex; gap: .4rem; }
+.pg .pg-notes button {
+  touch-action: none;
+  user-select: none;
+  min-height: 2.75rem;
+  min-width: 4.6rem;
+}
+.pg-notes button:last-child { border-color: #dc6942; }
+.pg-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: .55rem;
+}
+.pg-rail {
+  position: absolute;
+  top: -15em;
+  left: 0;
+  height: 14em;
+  width: 106em;
+  background: #31383d;
+  color: #fff;
+  border-radius: 1em;
+}
+.pg-rail .pg-hit { background: #171a1c; }
+.pg-rail span { position: absolute; top: 50%; transform: translateY(-50%); }
+.pg-rail span::first-line { font: 600 3em system-ui; }
+@media (max-width: 800px) {
+  .pg-voice .pg-lesson { display: flex; flex-direction: column; align-items: stretch; }
+  .pg-voice .pg-editor button { min-height: 2.75rem; }
+}
+@media print {
+  .pg-voice .pg-layout { display: block; }
+  .pg-voice .pg-lesson,
+  main:has(.pg-voice) > nav,
+  article:has(.pg-voice) > :not(:has(.pg-voice)),
+  body:has(.pg-voice) footer { display: none; }
+  body:has(.pg-voice), .pg-voice { background: white; color: black; }
+  main:has(.pg-voice) { padding: 1rem; }
+  .pg-voice .pg-sheet { border-color: #aaa; line-height: 1.55; }
+  .pg-voice .pg-sheet strong { font-size: 1rem; }
+  .pg-voice .pg-rail .pg-hit { display: block; }
+}

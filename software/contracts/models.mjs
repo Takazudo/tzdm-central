@@ -7,16 +7,16 @@ export function freeze(record) {
   return record
 }
 
-function control(label, unit, min, max, initial, taper, centreClick = false) {
+export function control(label, unit, min, max, initial, taper, centreClick = false) {
   return { label, unit, min, max, default: initial, taper, centreClick, type: 'continuous' }
 }
 
-function output(label, kinds, nominalV) {
+export function output(label, kinds, nominalV) {
   return { label, direction: 'out', kinds, unit: 'V', nominalV, fanOut: true }
 }
 
-function input(label, kind, response) {
-  return { label, direction: 'in', kinds: [kind], unit: 'V', normalV: 0, writers: 1, response }
+export function input(label, kinds, response) {
+  return { label, direction: 'in', kinds: Array.isArray(kinds) ? kinds : [kinds], unit: 'V', normalV: 0, writers: 1, response }
 }
 
 // Digital sketches. Nominal voltages and control tapers are software conventions.

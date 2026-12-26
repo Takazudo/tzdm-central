@@ -1,7 +1,7 @@
 "use client";
 
 import { getScope } from "@takazudo/zfb/zudo-react";
-import { playable } from "../../../software/contracts/variants.mjs";
+import { registry } from "../../../software/contracts/registry-v2.mjs";
 import panels from "./panels.json";
 
 const roles: Record<string, string> = {
@@ -14,7 +14,7 @@ const roles: Record<string, string> = {
 
 const families = [...new Set(panels.map(p => p.module))];
 const totals = `${families.length} families · ${panels.length} panels · ${panels.filter(p => p.units === 1).length} with a 1U alternative`;
-const playableIds = new Set(Object.values(playable));
+const playableIds = new Set(registry.map(({ variant }: { variant: { id: string } }) => variant.id));
 
 export default function ModuleIndex() {
   const root = { current: null as HTMLElement | null };

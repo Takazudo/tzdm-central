@@ -81,31 +81,28 @@ export function readStudy(patch) {
   return settings
 }
 
-function modelFor(name) {
+function legacyDescriptor(name) {
   requireValue(typeof name === 'string' && Object.hasOwn(playable, name), 'Unsupported model')
-  return models[name]
+  return { model: models[name], variant: variants[playable[name]] }
 }
 
-export function createInstance(id, model) {
+function instance(id, { model, variant }) {
   identifier(id)
-  const spec = modelFor(model)
-  const variant = variants[playable[model]]
   return {
-    id, model, revision: spec.revision, dspRevision: spec.dspRevision,
+    id, model: variant.model, revision: model.revision, dspRevision: model.dspRevision,
     variant: variant.id, variantRevision: variant.revision,
-    fixed: { ...spec.fixed },
-    params: Object.fromEntries(Object.entries(spec.params).map(([key, p]) => [key, p.default])),
+    fixed: { ...model.fixed },
+    params: Object.fromEntries(Object.entries(model.params).map(([key, p]) => [key, p.default])),
   }
 }
 
-function instances(modules) {
+function instances(modules, lookup) {
   list(modules, limits.modules)
   const byId = new Map()
   for (const m of modules) {
     fields(m, ['id', 'model', 'revision', 'dspRevision', 'variant', 'variantRevision', 'fixed', 'params'])
     identifier(m.id)
-    const model = modelFor(m.model)
-    const variant = variants[playable[m.model]]
+    const { model, variant } = lookup(m.model, m.revision)
     requireValue(!byId.has(m.id), 'Duplicate instance')
     requireValue(m.revision === model.revision && m.dspRevision === model.dspRevision &&
       m.variant === variant.id && m.variantRevision === variant.revision &&
@@ -166,17 +163,20 @@ function checkBindings(bindings, byId) {
   }
 }
 
-export function validateRack(rack) {
+function checkRack(rack, lookupV2, sources) {
   fields(rack, ['format', 'version', 'sound'], ['view', 'bindings'])
-  requireValue(rack.format === 'tzdm.rack' && rack.version === 1, 'Unsupported rack')
+  const v2 = rack.version === 2 && lookupV2 !== undefined
+  requireValue(rack.format === 'tzdm.rack' && (rack.version === 1 || v2), 'Unsupported rack')
   const sound = rack.sound
   fields(sound, ['modules', 'cables', 'monitor'])
-  const byId = instances(sound.modules)
+  const byId = instances(sound.modules, v2 ? lookupV2 : legacyDescriptor)
   list(sound.cables, limits.cables)
   const driven = new Set()
   for (const cable of sound.cables) {
     fields(cable, ['from', 'to'])
-    endpoint(byId, cable.from, 'out')
+    // External sources are cable origins only. Never coerce a JSON value into a key.
+    if (!(v2 && typeof cable.from === 'string' && Object.hasOwn(sources, cable.from)))
+      endpoint(byId, cable.from, 'out')
     endpoint(byId, cable.to, 'in')
     requireValue(!driven.has(cable.to), 'Multiple writers')
     driven.add(cable.to)
@@ -250,23 +250,38 @@ function checkMemberNames(text) {
   }
 }
 
-export function openPatch(text) {
-  checkSize(text)
-  checkMemberNames(text)
-  const patch = JSON.parse(text)
-  return patch?.format === 'tzdm.patch' ? migrateStudy(patch) : validateRack(patch)
+// The existing web host and ABI 1 compiler import only the unextended API below.
+// Opting into a successor must never change how a v1 file is read or migrated.
+export function rackContract(lookupV2, sources) {
+  function createInstance(id, name, revision) {
+    return instance(id, (lookupV2 ?? legacyDescriptor)(name, revision))
+  }
+
+  function validateRack(rack) {
+    return checkRack(rack, lookupV2, sources)
+  }
+
+  function openPatch(text) {
+    checkSize(text)
+    checkMemberNames(text)
+    const patch = JSON.parse(text)
+    return patch?.format === 'tzdm.patch' ? migrateStudy(patch) : validateRack(patch)
+  }
+
+  function saveRack(rack) {
+    const text = JSON.stringify(validateRack(rack))
+    checkSize(text)
+    return text
+  }
+
+  // Prepare a complete replacement before changing either active data or history.
+  function importState(previous, text) {
+    const active = freeze(openPatch(text))
+    const undo = previous ? [...previous.undo.slice(1 - limits.undo), previous.active] : []
+    return Object.freeze({ active, undo: Object.freeze(undo) })
+  }
+
+  return { createInstance, validateRack, openPatch, saveRack, importState }
 }
 
-export function saveRack(rack) {
-  const text = JSON.stringify(validateRack(rack))
-  checkSize(text)
-  return text
-}
-
-// Prepare a complete replacement before changing either active data or history.
-// The caller can also defer adoption until its engine acknowledges the edit.
-export function importState(previous, text) {
-  const active = freeze(openPatch(text))
-  const undo = previous ? [...previous.undo.slice(1 - limits.undo), previous.active] : []
-  return Object.freeze({ active, undo: Object.freeze(undo) })
-}
+export const { createInstance, validateRack, openPatch, saveRack, importState } = rackContract()

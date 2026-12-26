@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { compileRack as combined } from './compile-v2.mjs'
+import { testVoice } from './voice-test.mjs'
 import { build } from './build.mjs'
 import { compileRack, slots } from './compile.mjs'
 import { createInstance, limits, migrateStudy } from '../contracts/patch.mjs'
@@ -35,6 +38,15 @@ function contracts() {
   const doc = readFileSync(new URL('README.md', import.meta.url), 'utf8')
   const mapped = Array.from(doc.matchAll(/^\| `([a-z-]+)` \|/gm), match => match[1])
   assert.deepEqual(mapped.sort(), Object.keys(signals.patches).sort())
+  // All twelve original ABI 1 images in fixture order, generation 1.
+  const digest = createHash('sha256')
+  for (const { patch } of studies()) {
+    const old = migrateStudy(patch)
+    const image = compileRack(old, 1)
+    assert.deepEqual(combined(old, 1), image)
+    digest.update(image)
+  }
+  assert.equal(digest.digest('hex'), 'bb405a225f0f2c1aacc7979418e03a1706d877215c67f43bc6f967e891d45b71')
   const rack = migrateStudy(studies().next().value.patch)
   for (const generation of [0, -1, 1.2, NaN, 2 ** 32]) assert.throws(() => compileRack(rack, generation))
   rack.sound.cables.push({ from: 'motion.env', to: 'tone.in' })
@@ -163,6 +175,7 @@ try {
   console.log('PASS 12 studies × 3 rates × 8 blocks and events × 5 rates × 8 blocks with tails')
   console.log('PASS native vs production Wasm, no imports, fixed memory,', compared,
     'frames, maximum difference', maxVolts, 'V and', maxMonitor, 'monitor units')
+  testVoice(api, temp, rates)
 } finally {
   rmSync(temp, { recursive: true, force: true })
 }
