@@ -1,10 +1,30 @@
 cmake_minimum_required(VERSION 3.22)
+# The headless simulator supplies its own plugin.cmake to prelink native code.
+if(NOT METAMODULE_HEADLESS)
+  execute_process(COMMAND git -C "${METAMODULE_SDK_DIR}" rev-parse HEAD
+    OUTPUT_VARIABLE revision OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+  if(NOT revision STREQUAL "b40c239b7968a1684d06b90e2675ce509dfa7cb5")
+    message(FATAL_ERROR "Use the firmware-v2.4.3 SDK checkout (api-v2.4.1)")
+  endif()
+  file(SHA256 "${METAMODULE_SDK_DIR}/plugin-libc/lib/libmetamodule-plugin-libc-gcc12.a" libc)
+  if(NOT libc STREQUAL "c8059fad4087a137d10cdc58c4a11e3e467000d21338d12411a6c42ea63b816e")
+    message(FATAL_ERROR "Unexpected plugin-libc archive")
+  endif()
+endif()
 include("${METAMODULE_SDK_DIR}/plugin.cmake")
 project(tzdm VERSION 2.0.0 LANGUAGES C CXX ASM)
+if(NOT METAMODULE_HEADLESS AND NOT CMAKE_CXX_COMPILER_VERSION VERSION_EQUAL "12.3.1")
+  message(FATAL_ERROR "Use Arm GNU 12.3.Rel1")
+endif()
+
 set(rack "${CMAKE_CURRENT_SOURCE_DIR}/../rack")
 configure_file("${rack}/plugin.json" plugin.json COPYONLY)
 add_library(fold STATIC "${rack}/plugin.cpp")
 target_compile_options(fold PRIVATE -fno-fast-math -ffp-contract=off)
+# The Linux simulator prelinks this archive and localizes its C++ symbols.
+if(METAMODULE_HEADLESS AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  target_compile_options(fold PRIVATE -fno-gnu-unique)
+endif()
 add_custom_target(tzdm_graphics ALL
   COMMAND node "${CMAKE_CURRENT_SOURCE_DIR}/art.mjs" "${CMAKE_CURRENT_BINARY_DIR}/assets"
   VERBATIM)

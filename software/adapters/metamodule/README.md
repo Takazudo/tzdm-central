@@ -1,0 +1,71 @@
+# Mono FOLD on MetaModule
+
+Private source and build study. [Rack's plugin.cpp](../rack/plugin.cpp) builds again from source with the [shared processor](../../dsp/processors.hpp). Each call processes channel zero once. The host owns the cables. The site only runs `node software/adapters/metamodule/art.mjs` to check manifests, mappings, drawing inputs and placements. The optional build has no site output or install step.
+
+## Versions and scope
+
+| Part | Tested selection |
+| --- | --- |
+| Firmware target | [firmware-v2.4.3](https://github.com/4ms/metamodule/releases/tag/firmware-v2.4.3), commit `11a7cd0c118b1e90cb01f8f1a74d779191071489` |
+| [SDK](https://github.com/4ms/metamodule-plugin-sdk/tree/api-v2.4.1) | Firmware's gitlink `b40c239b7968a1684d06b90e2675ce509dfa7cb5` (api-v2.4.1), cpputil `8ca2f6d07b826d7ce3bc7dcf66aca9d847b85ad1` |
+| Runtime SDK identity | version.cc and cmake/version.cmake both say 2.4.0. The [loader rule](https://metamodule.4ms.info/docs/versions.html) allows firmware major 2 with minor at least 4. This does not establish a successful load. |
+| Compiler | [Arm GNU 12.3.Rel1 for Linux x86-64](https://gitlab.arm.com/tooling/gnu-toolchains-for-arm/-/tree/releases/12.3.rel1), arm-none-eabi-g++ 12.3.1, SDK GCC 12 plugin-libc (SHA-256 checked by CMake) |
+| Tools | Node 24, Python 3.12, CMake 3.31.6, Ninja 1.13.2, CairoSVG 2.9.1 with Cairo, Pillow 13.0.0, pyelftools 0.33 |
+| Plugin | Rack manifest 2.0.0, tzdm:tzdm-fold, no other plugin required. One fixed theme. |
+
+The development SDK at `71d0140ceeea8f676628dd220ad71561f4a0d3db` shared the same API symbol list, version and GCC 12 archive. Use the release gitlink for the ARM proof. Keep the Rack manifest's NOASSERTION pending review of source, artwork, name, [SDK terms](https://github.com/4ms/metamodule-plugin-sdk/blob/api-v2.4.1/LICENSE.md) and third-party rights. No redistribution, listing or device acceptance is implied.
+
+## Rebuild outside Git
+
+From the repository root with the tools above installed, use a private scratch directory. The digest below is from Arm's .sha256asc file.
+
+```sh
+set -eu
+work=$(mktemp -d)
+mm=$PWD/software/adapters/metamodule
+git clone --branch api-v2.4.1 --recursive https://github.com/4ms/metamodule-plugin-sdk "$work/sdk"
+curl -fLsS 'https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/12.3.rel1/arm-gnu-toolchain-12.3.rel1-x86_64-arm-none-eabi.tar.xz' -o "$work/arm.tar.xz"
+echo "bd13e558ac00b6b2389c72305a0ff9148c598e56de114620030ec0df66efcb5e  $work/arm.tar.xz" | sha256sum -c -
+mkdir "$work/arm"
+tar -xJf "$work/arm.tar.xz" --strip-components=1 -C "$work/arm"
+export PATH="$work/arm/bin:$PATH"
+cmake -G Ninja -S "$mm" -B "$work/build" -DMETAMODULE_SDK_DIR="$work/sdk"
+cmake --build "$work/build" -j4
+python3 "$mm/proof.py" "$work/build"
+```
+
+The SDK validates metadata and checks imports. The inspector reads the actual tar members, compares bytes with inputs and checks ARMv7 hard-float ELF32, init, SDK version export, SDK-2.4 marker, both manifests and exactly seven PNGs. Compare member hashes across builds because tar timestamps can change.
+
+## Static graphics review
+
+The [4ms graphics rules](https://github.com/4ms/metamodule-plugin-sdk/blob/api-v2.4.1/docs/graphics.md) map res/*.svg to packaged PNGs. No dynamic SVG loading, NanoVG children or shadow rendering is assumed. The Rack adapter reports widget positions in 75 dpi units. The firmware uses PNG dimensions, ignores setHandlePosCentered and slides the cap over track height minus cap height. A 65 px track and 9 px cap give 56 px travel. Dial angles span ±135°. Moving parts remain separate from the opaque face.
+
+Read pair-240.png and pair-180.png left to right. Columns show the revision 2 export, Rack art, packaged face, default/min/max, then the same poses with synthetic cables. rgb565-* shows quantized color and zoom-* enlarges it fourfold. The source gains a 0.24 mm margin per side for 6 HP. The 57 × 240 face uses five-pixel English legends with DEPTH abbreviated from CV DEPTH. The mask behind each legend clears decorative lines. Solid ink contrast after quantization measured 14.95 to 1. At 43 × 180 the small text and footer lose definition. Confirm readability in the running GUI.
+
+The projection follows SDK units.hh and firmware module_widget_adaptor.hh, draw_img.hh and redraw.hh. Rounding of eight separate target boxes shifted centres by at most 0.453 px per axis at full scale and 0.465 px reduced. No box overlaps or crosses the face boundary. Pillow resampling, synthetic cables and these bounds cannot confirm LVGL blending, hardware hit testing or actual focus navigation.
+
+## Optional 4ms headless test
+
+Use a separate [firmware checkout](https://github.com/4ms/metamodule) at `695a2118dcb9305364753b77e836f75a2289d694` with GNU C++ 14.2. The simulator links the wrapper natively. GNU unique symbols are disabled on this target so the simulator can localize them during prelink.
+
+```sh
+git clone https://github.com/4ms/metamodule "$work/fw"
+(
+  cd "$work/fw"
+  git checkout --detach 695a2118dcb9305364753b77e836f75a2289d694
+  git submodule update --init firmware/lib/{cpputil,CoreModules,patch-serial,mdrivlib,thorvg/thorvg,flatbuffers,lvgl/lvgl} firmware/metamodule-plugin-sdk firmware/src/wifi/comm/flat
+  git -C firmware/lib/patch-serial submodule update --init --recursive
+  cd simulator
+  cmake --preset headless-min -DLOG_LEVEL=NONE -DEXT_BUILTIN_BRAND_PATHS="$mm" -DEXT_BUILTIN_BRAND_LIBNAMES=fold -DEXT_BUILTIN_BRAND_SLUGS=tzdm
+  cmake --build build-headless -j4
+)
+python3 "$mm/simulate.py" "$work/fw/simulator/build-headless/simulator"
+```
+
+The native layout checker verifies registration. The element dump reports eight positions and zero image sizes in headless mode. Three 48 kHz traces compare 16,384 float samples each with the direct kernel used by the Rack probe. The simulator has two audio inputs. Test IN alone, then IN with each CV separately. The reference includes the load balancer's 512 measured and 32 initial silent calls before frame zero. No samples are dropped. This does not execute the ARM binary.
+
+## Later external input trial
+
+A .mmplugin contains the ARM code and assets. A .vcv is a desktop Rack project. A .yml is a Hub patch that refers to installed modules. Under separate device authorization, map Hub inputs 1, 2, 3 to IN (0), FOLD CV (1), BIAS CV (2), and OUT (0) to Hub output 1. Assign knobs A–D in order to FOLD (0), CV DEPTH (1), BIAS (2) and LEVEL (3). The normalized defaults are 0.28, 0.69, 0.5 and 0.68. Depth and bias map to −1 through +1. Keep trailing reserved slots vacant.
+
+Begin muted with a known external triangle. Raise level, sweep fold, then compare positive and negative depth with one CV at a time. Check unplugging, both CVs together, saved mappings after reload, measured load, clipping and dropouts separately. Device, audio, host UI and publication remain open.
