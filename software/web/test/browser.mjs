@@ -1,3 +1,4 @@
+import { testEditorBrowser } from './session.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
@@ -16,7 +17,8 @@ import { compileRack } from '../../engine/compile.mjs'
 export async function testBrowser(directory, module) {
   // Only the two built assets and the host's reviewed imports are served.
   const files = new Map()
-  for (const name of ['web/rack', 'contracts/models', 'contracts/variants', 'contracts/patch',
+  for (const name of ['editor/session', 'editor/commands', 'web/session', 'contracts/lesson',
+    'web/rack', 'contracts/models', 'contracts/variants', 'contracts/patch',
     'contracts/rack-v3', 'contracts/v3/document', 'contracts/v3/layout', 'contracts/v3/wire',
     'contracts/v3/commands', 'contracts/v3/legacy', 'engine/compile-v3',
     'contracts/rack-v2', 'contracts/registry-v2', 'engine/compile', 'engine/compile-v2'])
@@ -139,6 +141,7 @@ export async function testBrowser(directory, module) {
       await testVoice(page, module, requests)
       await testBrowserPressure(page, module)
       await testPhysicalBrowser(page, module)
+      await testEditorBrowser(page, module, requests)
     }
     assert.deepEqual(await page.evaluate(() => violations), [])
     assert.deepEqual(errors, [])
