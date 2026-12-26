@@ -42,14 +42,15 @@ function physicalState(v3, previous, text) {
 
 // Call on mount in the browser, once per consumer. No audio or asset requests
 // until start() runs synchronously in the user's click/key handler.
-export function mountRack(initial, { base = '/playground-audio/', sampleRate, notes = false, physical = false } = {}) {
+export function mountRack(initial, { base = '/playground-audio/', sampleRate, notes = false, physical = false, history = true } = {}) {
   // Opt in explicitly. The original island still refuses v2 files.
   notes ||= !!physical
   const { importState, saveRack } = physical ? { importState: physicalState.bind(null, physical), saveRack: physical.saveRack }
     : notes ? voice : legacy
   const compile = physical ? physical.compile : compileRack
+  // The editor supplies its own bounded undo/redo. The island keeps the original API.
   const prepare = (previous, candidate) =>
-    importState(previous, typeof candidate === 'string' ? candidate : saveRack(candidate))
+    importState(history ? previous : null, typeof candidate === 'string' ? candidate : saveRack(candidate))
   const replacements = new WeakSet()
   const directory = new URL(base, location.href)
   if (directory.origin !== location.origin || !directory.pathname.endsWith('/'))

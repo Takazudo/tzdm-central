@@ -2,7 +2,13 @@
   "name": "@tzdm/editor",
   "private": true,
   "type": "module",
-  "exports": {},
+  "exports": {
+    "./session": "./session.mjs",
+    "./commands": "./commands.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
   "dependencies": {
     "@tzdm/contracts": "workspace:*",
     "@tzdm/panels": "workspace:*"

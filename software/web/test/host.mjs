@@ -1,3 +1,4 @@
+import { testEditorHost } from './session.mjs'
 import { testPhysicalHost } from './physical.mjs'
 import { testTransactions } from './transactions.mjs'
 import assert from 'node:assert/strict'
@@ -213,7 +214,11 @@ export async function testHost(wasm) {
   await assert.rejects(a.start())
   b.dispose()
   await testTransactions(wasm, nodes, initial)
-  if (process.env.ZIG) await testPhysicalHost(() => new Promise(resolve => { connected = resolve }))
+  if (process.env.ZIG) {
+    const nextConnection = () => new Promise(resolve => { connected = resolve })
+    await testPhysicalHost(nextConnection)
+    await testEditorHost(nextConnection)
+  }
   for (let i = 0; i < 30; ++i) mount().dispose()
   for (const type of ['keydown', 'pagehide', 'popstate', 'blur']) assert.equal(getEventListeners(window, type).length, 0)
   for (const type of ['freeze', 'visibilitychange']) assert.equal(getEventListeners(document, type).length, 0)
