@@ -33,6 +33,7 @@ It keeps two kinds of knowledge side by side:
 | `pnpm dev` | Dev server, regenerating component pages as evidence changes |
 | `pnpm build` | Publish selected models, generate component pages, build the site |
 | `pnpm check` | Validate evidence, check generated output is current, type-check the site |
+| `pnpm test:contracts` | Verify [software panel bindings and saved patches](software/contracts/README.md) against the pinned designs |
 | `pnpm check:site` | Post-build checks: references, publication scope, links |
 | `pnpm circuit:check` | Validate the component evidence (offline) |
 | `pnpm circuit:generate` | Regenerate the component pages and the preflight report |

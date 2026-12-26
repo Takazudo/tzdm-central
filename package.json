@@ -11,6 +11,7 @@
     "dev": "pnpm --dir doc dev",
     "build": "zudo-circuit-doc models && zudo-circuit-doc generate && node scripts/assets.mjs --prepare && pnpm --dir doc build && node scripts/assets.mjs",
     "check": "zudo-circuit-doc check && pnpm --dir doc check",
+    "test:contracts": "node --test software/contracts/test/*.test.mjs",
     "circuit:check": "zudo-circuit-doc validate",
     "circuit:generate": "zudo-circuit-doc generate",
     "circuit:doctor": "zudo-circuit-doc doctor",
