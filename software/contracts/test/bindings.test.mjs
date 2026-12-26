@@ -10,14 +10,14 @@ const read = path => readFileSync(new URL('../../../' + path, import.meta.url))
 const json = path => JSON.parse(read(path))
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 
-// Scoped projections at e73ff767071c5dbdc38c37f517a716f67aa654d4, so a shallow
+// Scoped projections at 4868036690ae9fb675e6678b04e219fc9f9aa3bd, so a shallow
 // checkout works. Review new board inputs before adding a successor baseline.
 const snapshot = {
-  'tzdm-osc': 'bb2d6f221c64fa99ad1468acb3cb26f1bfcb26e3eb8f7a6315547e424684da7d',
-  'tzdm-ar': '578722a184cfc5d09eafe2a5e33cbbe165f979a34937a3d73a83a046ca230d27',
-  'tzdm-fold': 'b79c76584f43cf628f7b9d62129a72754895d09aa165965dfceca100f22dc12b',
-  'tzdm-b-mult': '770419eaaab841a1cf5b3dce86daa7f389fdc1d5f192a08582649b69117a9777',
-  'tzdm-p-mult': '8906fa733d4d5e0a02fe6f123e8018d001a91e1cc89f4c1a14dec9c9d3553d97',
+  'tzdm-osc': '7f632fdafb4222bae3db868e387cb2004438bf883d6ff5160e5057baa6ad2913',
+  'tzdm-ar': '34568c2334a5daa8645d48de37c7e6d2ed80191d2b76c549b5564e2ad492a255',
+  'tzdm-fold': 'fcab39867b11937bf2d9a18ab2d42c03da81ee4a772cd39af07fe12c51591e5e',
+  'tzdm-b-mult': 'e0179a97a4baee2f4bf9a589cf2dd9f7165f3bfdbb82cb50cd61032bd328bc9d',
+  'tzdm-p-mult': '5b51d3e658f071833e12725e83def58537ddbb45563e3c7d82a63f13f9fe2efb',
 }
 
 const hub = json('catalog/hub.json')
