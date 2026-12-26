@@ -57,6 +57,9 @@ export function activate(root) {
   const print = matchMedia('print')
   const ports = new Map()
   const wires = svg('svg', { class: 'pg-wires', 'aria-hidden': true })
+  // Only the moving cable escapes the rack's scrolling viewport.
+  const overlay = svg('svg', { class: 'pg-tether', 'aria-hidden': true })
+  let rangeDrag
   let shown, gesture, selected, locked = false, hidden = false, zoom = 0, width
   let free = !guided(initial)
   function guided({ sound }) {
@@ -87,7 +90,13 @@ export function activate(root) {
     audio.stop()
     free = false
     zoom = 0
-    transact(() => audio.commit(preset()), 'Lesson restored. Audio stopped.')
+    transact(async () => {
+      const before = active()
+      await audio.commit(preset())
+      // An equal graph has no host publication, but the view still changed.
+      if (active() === before) render()
+      scroll.scrollTo(0, 0)
+    }, 'Lesson restored. Audio stopped.')
   })
   find('transport').append(play, undo, reset, phase, status)
   const hide = button('Hide cables', () => {
@@ -140,12 +149,26 @@ export function activate(root) {
     return transact(() => audio.commit(next, before), message)
   }
 
-  function draw(point) {
+  function positionTether() {
+    if (!gesture?.tip) return overlay.remove()
+    // The static wires use panel millimetres. Map the captured pointer back
+    // through the same transform, including rack zoom and page/rack scrolling.
+    const matrix = wires.getScreenCTM()
+    if (!matrix || !matrix.a) return
+    const { anchor, tip } = gesture
+    if (!overlay.isConnected) root.append(overlay)
+    const layer = svg('g', {})
+    const transform = overlay.getScreenCTM().inverse().multiply(matrix)
+    layer.transform.baseVal.initialize(overlay.createSVGTransformFromMatrix(transform))
+    cable(layer, ports.get(anchor), tip.matrixTransform(matrix.inverse()), anchor.endsWith('.env'), 'preview')
+    overlay.replaceChildren(layer)
+  }
+  function draw() {
     wires.replaceChildren()
     for (const { from, to } of active().sound.cables) {
       if (print.matches || (!hidden && to !== gesture?.old)) cable(wires, ports.get(from), ports.get(to), from.endsWith('.env'), to)
     }
-    if (point) cable(wires, ports.get(gesture.anchor), point, gesture.anchor.endsWith('.env'), 'preview')
+    positionTether()
     for (const [id, port] of ports) {
       port.node.classList.toggle('pg-ready', !!selected && compatible(selected, id))
       port.node.classList.toggle('pg-picked', id === selected?.id)
@@ -153,6 +176,8 @@ export function activate(root) {
     }
   }
   function cancel(message = '') {
+    rangeDrag?.restore()
+    rangeDrag = null
     gesture?.restore?.()
     gesture = selected = null
     draw()
@@ -192,9 +217,10 @@ export function activate(root) {
     if (!g.moved && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 4) return
     g.moved = true
     if (g.adjust) return g.adjust(e)
+    g.tip = new DOMPoint(e.clientX, e.clientY)
+    if (selected === g) return positionTether()
     selected = g
-    const rect = wires.getBoundingClientRect()
-    draw({ x: (e.clientX - rect.left) * width / rect.width, y: (e.clientY - rect.top) * 128.5 / rect.height })
+    draw()
   }
   function release(e) {
     const g = gesture
@@ -207,6 +233,16 @@ export function activate(root) {
     connect(g, target?.closest('[data-port]')?.dataset.port ?? '')
   }
   const options = { signal: events.signal }
+  window.addEventListener('scroll', positionTether, { ...options, capture: true })
+  window.addEventListener('resize', positionTether, options)
+  const geometry = new ResizeObserver(positionTether)
+  geometry.observe(row)
+  window.addEventListener('pointerup', e => {
+    if (rangeDrag?.pointer === e.pointerId) rangeDrag = null
+  }, options)
+  window.addEventListener('pointercancel', e => {
+    if (rangeDrag?.pointer === e.pointerId) cancel('Cancelled.')
+  }, options)
   print.addEventListener('change', () => draw(), options)
   // Leave native touch scrolling on the panel background. A mouse can
   // also grab the rail to pan a zoomed rack in either axis.
@@ -273,9 +309,21 @@ export function activate(root) {
           apply(fromFraction(Math.max(0, Math.min(1, fraction(value, p) + step)), p))
         }
       }
-      hit.onkeydown = range.onkeydown = adjust
-      range.oninput = () => preview(fromFraction(range.valueAsNumber, p))
-      range.onchange = () => apply(fromFraction(range.valueAsNumber, p))
+      // Native sliders may keep emitting input and a final change after
+      // Escape. Ignore that drag through release, retaining native focus.
+      let cancelled = false
+      range.onpointerdown = e => {
+        if (!e.isPrimary || e.button) return
+        cancelled = false
+        rangeDrag = { pointer: e.pointerId, restore() { cancelled = true; preview(value) } }
+      }
+      hit.onkeydown = adjust
+      range.onkeydown = e => {
+        if (['Home', 'End', 'PageUp', 'PageDown'].includes(e.key)) cancelled = false
+        adjust(e)
+      }
+      range.oninput = () => preview(cancelled ? value : fromFraction(range.valueAsNumber, p))
+      range.onchange = () => cancelled ? preview(value) : apply(fromFraction(range.valueAsNumber, p))
       hit.onclick = e => { if (!e.detail) range.focus() }
       hit.onpointerdown = e => begin(e, {
         adjust: event => {
@@ -470,6 +518,8 @@ export function activate(root) {
   return () => {
     events.abort()
     resize.disconnect()
+    geometry.disconnect()
+    overlay.remove()
     audio.dispose()
   }
 }

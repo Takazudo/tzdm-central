@@ -54,6 +54,17 @@
   user-select: none;
 }
 .pg-wires { overflow: visible; }
+.pg .pg-tether {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  max-width: none;
+  pointer-events: none;
+  overflow: hidden;
+}
 .pg .pg-hit {
   position: absolute;
   font-size: inherit;
@@ -117,6 +128,7 @@
   .pg-row { font-size: min(4.5px, .8vw); }
 }
 @media print {
+  .pg .pg-tether { display: none; }
   body:has(.pg) header[data-header] { display: none; }
   .pg .pg-scroll { padding-block: .5rem; }
   .pg .pg-sheet { margin-top: .5rem; padding: .5rem; font-size: .8rem; break-inside: avoid; }

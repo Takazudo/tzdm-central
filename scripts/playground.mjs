@@ -113,6 +113,51 @@ try {
     assert.match((await fetch(worklet)).headers.get('content-type'), /^(text|application)\/javascript/)
     assert.deepEqual(await page.evaluate(() => window.violations), [])
     const cdp = await page.context().newCDPSession(page)
+    // Geometry alone passes when an ancestor clips the cable. Sample the
+    // composited screenshot along the actual curve and on the plug sleeve.
+    async function heldUnplug(tip, touch) {
+      const screenshot = await page.screenshot({ scale: 'css',
+        path: process.env.PLAYGROUND_CAPTURES &&
+          `${process.env.PLAYGROUND_CAPTURES}/${width}-${colorScheme}-${touch ? 'touch' : 'mouse'}.png` })
+      const result = await page.evaluate(async ({ png, tip }) => {
+        const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(png), c => c.charCodeAt(0))], { type: 'image/png' }))
+        const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')
+        ctx.drawImage(bitmap, 0, 0)
+        const pixels = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data
+        const green = ({ x, y }) => {
+          for (let i = Math.floor(x) - 2; i <= x + 2; i++) for (let j = Math.floor(y) - 2; j <= y + 2; j++) {
+            const k = (j * bitmap.width + i) * 4
+            if (pixels[k] < 155 && pixels[k + 1] > 180 && pixels[k + 2] > 120) return true
+          }
+          return false
+        }
+        const preview = document.querySelector('[data-to=preview]')
+        const path = preview.querySelector('path')
+        const point = d => path.getPointAtLength(d).matrixTransform(path.getScreenCTM())
+        const centre = node => {
+          const r = node.getBoundingClientRect()
+          return new DOMPoint(r.x + r.width / 2, r.y + r.height / 2)
+        }
+        const jack = centre(document.querySelector('[data-port="motion.env"]'))
+        const end = centre(preview.querySelectorAll('circle')[2])
+        const length = path.getTotalLength()
+        const missing = []
+        for (let d = 3; d < length - 3; d += 1)
+          if (!green(point(d))) missing.push(d)
+        const sleeve = preview.querySelectorAll('circle')[2].getBoundingClientRect().width * .36
+        return {
+          error: Math.max(Math.hypot(end.x - tip.x, end.y - tip.y),
+            Math.hypot(point(0).x - jack.x, point(0).y - jack.y)),
+          hit: document.elementFromPoint(tip.x, tip.y).classList.contains('pg-unplug'),
+          outside: tip.y > document.querySelector('.pg-scroll').getBoundingClientRect().bottom,
+          visible: [-1, 1].every(sign => green({ x: tip.x + sign * sleeve, y: tip.y })),
+          overflow: document.documentElement.scrollWidth - innerWidth, missing,
+        }
+      }, { png: screenshot.toString('base64'), tip })
+      assert.ok(result.error <= 2 && result.hit && result.outside && result.visible && !result.overflow, JSON.stringify(result))
+      assert.deepEqual(result.missing, [])
+      errorsPx.push(result.error)
+    }
     async function drag(from, target, touch = false, cancel = false) {
       await at('.pg-stage').evaluate(n => n.scrollIntoView({ block: 'center' }))
       const a = await centre(port(from)), b = await centre(target)
@@ -127,6 +172,7 @@ try {
         await page.mouse.move(b.x, b.y, { steps: 5 })
       }
       await at('[data-to=preview]').waitFor()
+      if (await target.evaluate(node => node.classList.contains('pg-unplug'))) await heldUnplug(b, touch)
       assert.equal(await edits(), n)
       assert.deepEqual(await saved(), previous)
       if (touch) await send(cancel ? 'touchCancel' : 'touchEnd')
@@ -153,8 +199,15 @@ try {
     await scope()
     await drag('tone.bias-cv', button('Unplug'), true)
     await waitFor(null)
+    assert.equal(await edits(), 3)
     await scope()
     await drag('tone.fold-cv', port('motion.env'), true)
+    await waitFor('tone.fold-cv')
+    const beforeUnplug = await edits()
+    await drag('tone.fold-cv', button('Unplug'))
+    await waitFor(null)
+    assert.equal(await edits(), beforeUnplug + 1)
+    await click('Undo')
     await waitFor('tone.fold-cv')
     await drag('motion.env', port('tone.bias-cv'))
     await page.waitForFunction(() => document.querySelectorAll('.pg-wires g').length === 3)
@@ -202,6 +255,46 @@ try {
   await p.waitForURL(url)
   await press('Reset patch')
   assert.deepEqual(await rack(), preset)
+  const fitWidth = (await app.locator('.pg-row').boundingBox()).width
+  await press('Edit in free rack')
+  await press('+')
+  assert.ok((await app.locator('.pg-row').boundingBox()).width > fitWidth)
+  await press('Reset patch')
+  await app.getByText('Edit in free rack', { exact: true }).waitFor()
+  assert.equal(await app.locator('.pg-module').count(), 0)
+  assert.equal((await app.locator('.pg-row').boundingBox()).width, fitWidth)
+  assert.ok(await app.getByRole('button', { name: 'Undo' }).isDisabled())
+
+  const tune = app.getByRole('slider', { name: 'source.hz' })
+  await p.evaluate(() => {
+    window.writes = 0
+    const save = Storage.prototype.setItem
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'tzdm.playground.v1') window.writes++
+      return save.call(this, key, value)
+    }
+  })
+  await tune.scrollIntoViewIfNeeded()
+  const slider = await tune.boundingBox()
+  const moveTo = t => p.mouse.move(slider.x + t * slider.width, slider.y + slider.height / 2, { steps: 4 })
+  await moveTo(1 / 3)
+  await p.mouse.down()
+  await moveTo(.8)
+  assert.notEqual(await tune.getAttribute('aria-valuetext'), '110 Hz')
+  await p.keyboard.press('Escape')
+  assert.equal(await tune.getAttribute('aria-valuetext'), '110 Hz')
+  await p.keyboard.down('Shift')
+  await moveTo(.7)
+  await p.keyboard.up('Shift')
+  await p.mouse.up()
+  assert.equal(await p.evaluate(() => window.writes), 0)
+  assert.ok(await tune.evaluate(n => n === document.activeElement))
+  assert.equal(await tune.getAttribute('aria-valuetext'), '110 Hz')
+  assert.deepEqual(await rack(), preset)
+  assert.ok(await app.getByRole('button', { name: 'Undo' }).isDisabled())
+  await p.keyboard.press('ArrowRight')
+  assert.ok((await rack()).sound.modules[0].params.hz > 110)
+  await press('Undo')
   for (const wave of ['SIN', 'SAW', 'PUL', 'TRI']) {
     await press(wave)
     assert.equal((await rack()).sound.cables.find(c => c.to === 'tone.in').from, 'source.' + wave.toLowerCase())
