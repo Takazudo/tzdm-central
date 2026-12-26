@@ -4,25 +4,28 @@ import { getScope } from "@takazudo/zfb/zudo-react";
 import { Hardware, PANELS } from "./panel-viewer";
 import { activate } from "../../../software/web/editor.mjs";
 
+function face(model: string, inactive = false) {
+  const panel = PANELS.find(p => p.module === model && p.units === 3)!;
+  return (
+    <div class={inactive ? "pg-template" : "pg-face"} data-model={model} style={`width:${panel.w}em`}>
+      <img src={inactive ? undefined : `/panels/${panel.id}.svg`} data-src={inactive ? `/panels/${panel.id}.svg` : undefined} alt={`${model} · 3U · ${panel.hp} HP`} />
+      <Hardware panel={panel} />
+    </div>
+  );
+}
+
 export default function Playground() {
   const root = { current: null as HTMLElement | null };
   getScope().onActivate(() => activate(root.current!));
   return (
     <section id="lesson" class="pg" ref={root} aria-label="Playground">
+      <div class="pg-faces" hidden>{["tzdm-b-mult", "tzdm-vcf", "tzdm-mix4"].map(model => face(model, true))}</div>
       <div class="pg-layout">
         <div class="pg-transport"></div>
         <div class="pg-stage">
           <div class="pg-scroll" tabindex={0} aria-label="Rack">
             <div class="pg-row">
-              {["tzdm-osc", "tzdm-ar", "tzdm-fold"].map((model) => {
-                const panel = PANELS.find(p => p.module === model && p.units === 3)!;
-                return (
-                  <div class="pg-face" data-model={model} style={`width:${panel.w}em`}>
-                    <img src={`/panels/${panel.id}.svg`} alt={`${model} · 3U · ${panel.hp} HP`} />
-                    <Hardware panel={panel} />
-                  </div>
-                );
-              })}
+              {["tzdm-osc", "tzdm-ar", "tzdm-fold"].map(model => face(model))}
             </div>
           </div>
           <div class="pg-tools"></div>
