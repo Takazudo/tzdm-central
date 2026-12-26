@@ -27,9 +27,9 @@ The [build script](build.mjs) prints compiler versions, sizes and SHA-256 digest
 4. Hand over the complete plan between renders. In Wasm check the byte count against `tzdm_plan_bytes()` and copy the full image to `tzdm_plan_buffer(e)`. Call `tzdm_stage(e, planPointer)`. It checks the received image defensively, records matching IDs and models and copies into the single spare bank. No pointers into the caller's plan survive. A rejected edit leaves current sound, pending edit and events untouched. On success the next nonempty render swaps banks before frame zero. Adopt the edit and undo entry only after `tzdm_generation(e)` acknowledges that generation. Zero means no graph yet.
 5. Render once per block with `tzdm_render(e, frames)`. Zero leaves everything untouched. More than 2048 frames fails without advancing time. Split longer requests. Read only the first `frames` values after success from `tzdm_volts(e)` (double) and `tzdm_monitor(e)` (float). In Wasm cache Float64Array and Float32Array views of length 2048 over the exported memory at those byte offsets. Copy out before the next block. Handle errors by silencing host playback.
 
-A surviving ID and model keep oscillator phase, AR stage, smoothing, FOLD filter history and previous output voltages. A new ID or changed model starts fresh. A duplicate needs a new ID. No connections carry over implicitly. For deletion remove incident cables and update the monitor in the same candidate. Dangling endpoints fail validation.
+Across compatible edits, a surviving ID and model keep oscillator phase, AR stage, smoothing, FOLD filter history and previous output voltages. A new ID or changed model starts fresh. A duplicate needs a new ID. No connections carry over implicitly. For deletion remove incident cables and update the monitor in the same candidate. Dangling endpoints fail validation.
 
-Each frame reads all connected inputs from the previous frame before stepping any processor, including self-patches and fan-out. A new cable sees the surviving source's last sample. New sources start with 0 V history. Feedback has no iterative solver. The monitor taps the current output directly. Only the monitor multiplies by 0.04 per volt, limits to ±0.25 and silences non-finite playback. Patching is instantaneous at the block boundary and can click. Parameter smoothing belongs to each kernel.
+Each frame reads all connected inputs from the previous frame before stepping any processor, including self-patches and fan-out. A new cable sees the surviving source's last sample unless the ABI 2 feedback or note safety rules below clear that history. New sources start with 0 V history. Feedback has no iterative solver. The monitor taps the current output directly. Only the monitor multiplies by 0.04 per volt, limits to ±0.25 and silences non-finite playback. Patching is instantaneous at the block boundary and can click. Parameter smoothing belongs to each kernel.
 
 ### Commands and failure handling
 
@@ -89,12 +89,7 @@ Addresses 257–260 are cable origins only and each connection uses one cable.
   must handle refusal, clear stale session messages and never lose a release.
   Reorder, parameter changes and unrelated edits preserve held keys and
   scheduled adapter events. Slot automation still needs explicit remapping.
-- Staging tracks every module downstream of an adapter cable. Removing or
-  replacing a member, changing an existing input connection to a member or
-  changing adapter destinations clears held keys, adapter history and pending
-  events. A direct or unplugged ASR can decay. Affected multiples and ASRs
-  driven by module outputs restart to avoid feeding old gates into feedback.
-  Use `tzdm_stage_reset(e, plan)` for import, reset, lesson replacement or
+- Use `tzdm_stage_reset(e, plan)` for import, reset, lesson replacement or
   undo requiring fresh state, even when IDs match. Invalid candidates never
   clear events or state.
 - Panic clears the adapter, its downstream processor states and all events.
@@ -103,6 +98,34 @@ Addresses 257–260 are cable origins only and each connection uses one cable.
   reuse its generation. When the first edit was cancelled, stage a higher
   generation and render before resuming. Ordinary ABI 1 swaps keep their
   original panic behavior.
+
+### ABI 2 edits and feedback
+
+[Staging](topology.hpp) follows each adapter signal downstream and also
+checks every upstream contributor to those outputs. For example, even with
+pitch unplugged, the oscillator feeds FOLD and contributes to the gated
+filter and mixer. B-MULT A and B have independent delayed outputs. When
+B is empty it follows the driver of A without another sample of latency.
+Patching B displaces that normal even when the new signal is 0 V.
+
+Reordering, changing controls or monitor, and editing unrelated wiring
+preserve held keys and future releases. A change to an adapter destination,
+the identity or model of a required processor, or the wiring of a required
+input invalidates the shared note source. This includes filling an empty
+input on the required path. The engine cancels queued events, drops held
+keys and clears the old adapter-driven processor states and delayed voltages
+at the swap. This can cut off a tail. Ordinary note-off still renders the
+ASR release. An independent input source such as an unpitched oscillator
+keeps running.
+
+Feedback remains legal with one sample per cable. When a loop is formed or
+its input wiring changes, all members of that loop start with fresh state.
+An unchanged independent loop retains its history, including through panic.
+A live signal can drive a loop again. Panic clears the adapter-driven path
+even through feedback, and resuming cannot replay a previous key. A free
+oscillator or a separate gate source can still produce raw voltage while
+the monitor is muted. Dependency analysis uses at most 64 output groups
+during staging. Rendering applies the precomputed reset flags.
 
 ## Regression evidence
 
@@ -139,6 +162,17 @@ adapter voltages, phase continuity and ASR timing independently. Additional
 checks cover malformed images, non-finite data, feedback, four simultaneous
 handles, disconnected MIX4 CV, key ownership, queue pressure, cancellation,
 held edits and fresh handles at changed rates.
+
+[Topology regressions](topology-test.mjs) replay identical plans and
+commands on the production Wasm and native object. They compare raw and
+monitor buffers byte for byte. At 48 kHz, replacing a held gate with MIX4
+self-feedback or breaking the B-MULT normal with B feedback must yield
+zero on both the feedback output and ASR for 98,304 frames, during panic
+and after resume. Removing the oscillator at frame 2048 must cancel a note
+scheduled for frame 8193, including after undo with pitch unplugged.
+Controls check the original release frame after reorder, an independent
+VCF feedback loop, a newly closed two-processor loop, a pending edit at
+panic, sparse addresses and invalid event values.
 
 ## Signal scenario coverage
 

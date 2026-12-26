@@ -16,7 +16,47 @@ extern "C" const double* trace(unsigned, unsigned, unsigned, double);
     std::fprintf(stderr, "Failed at voice-traces.cpp:%d, frame %u\n", __LINE__, start); return 1; \
 } } while (false)
 
+// Replay the same plan images and commands as the production Wasm topology
+// tests. Each request carries the operation, expected status and five arguments.
+// Return both buffers after every render, including muted and resumed blocks.
+static int replay() {
+    auto* e = tzdm_create(48000);
+    if (!e) return 1;
+    double cmd[7];
+    while (std::fread(cmd, sizeof(cmd), 1, stdin)) {
+        int status = TZDM_OK;
+        switch (int(cmd[0])) {
+        case 'S': case 'V': {
+            tzdm_plan plan;
+            if (!std::fread(&plan, sizeof(plan), 1, stdin)) return 2;
+            status = cmd[0] == 'S' ? tzdm_stage(e, &plan) : tzdm_validate(&plan);
+            break;
+        }
+        case 'N': status = tzdm_note_on(e, cmd[2], cmd[3], cmd[4], cmd[5], cmd[6]); break;
+        case 'F': status = tzdm_note_off(e, cmd[2], cmd[3], cmd[4], cmd[5]); break;
+        case 'P': tzdm_panic(e); break;
+        case 'U': status = tzdm_resume(e, unsigned(cmd[2])); break;
+        case 'R': {
+            const unsigned n = unsigned(cmd[2]);
+            status = tzdm_render(e, n);
+            if (status) break;
+            if (std::fwrite(tzdm_volts(e), sizeof(double), n, stdout) != n ||
+                std::fwrite(tzdm_monitor(e), sizeof(float), n, stdout) != n) return 3;
+            break;
+        }
+        default: return 4;
+        }
+        if (status != cmd[1]) {
+            std::fprintf(stderr, "%c returned %d, expected %g\n", int(cmd[0]), status, cmd[1]);
+            return 5;
+        }
+    }
+    tzdm_destroy(e);
+    return 0;
+}
+
 int main(int argc, char** argv) {
+    if (argc == 1) return replay();
     unsigned start = 0;
     CHECK(argc == 4);
     const unsigned rate = std::atoi(argv[1]), block = std::atoi(argv[2]);

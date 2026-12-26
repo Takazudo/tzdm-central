@@ -179,51 +179,24 @@ struct State {
 };
 
 #include "events.hpp"
+#include "topology.hpp"
 
 struct Bank {
     tzdm_plan plan{};
     State state[TZDM_NODES];
     Input in[TZDM_NODES][3];
-    bool affected[TZDM_NODES]{};
+    Topology topology{};
 
-    // Stage time only. Mark all downstream nodes, including through cycles,
-    // so a removed voice member can never strand a held key on another path.
-    void markVoice() {
-        for (Index i = 0; i < plan.count; ++i) affected[i] = false;
-        if (plan.abi != TZDM_ABI2) return;
-        for (Index pass = 0; pass < plan.count; ++pass) {
-            bool changed = false;
-            for (Index i = 0; i < plan.count; ++i) {
-                if (affected[i]) continue;
-                for (Index a : plan.nodes[i].input) {
-                    if (a >= TZDM_PITCH || (a && affected[(a - 1) / 8])) {
-                        affected[i] = changed = true;
-                        break;
-                    }
-                }
-            }
-            if (!changed) break;
+    void clear(Index i, Mask groups, double rate) {
+        const Index model = plan.nodes[i].model;
+        if (model != TZDM_MULT) {
+            if (groups & bit(group(i))) state[i] = State(rate, model);
+            return;
         }
-    }
-
-    bool compatible(const Bank& old, const Index* survivor) const {
-        if (plan.abi != TZDM_ABI2 || old.plan.abi != TZDM_ABI2) return false;
-        Index retained = 0, required = 0;
-        for (Index i = 0; i < old.plan.count; ++i) required += old.affected[i];
-        for (Index i = 0; i < plan.count; ++i) {
-            const Index j = survivor[i];
-            const bool member = j != absent && old.affected[j];
-            retained += member;
-            for (Index p = 0; p < 3; ++p) {
-                const Index a = plan.nodes[i].input[p];
-                const Index b = member ? old.plan.nodes[j].input[p] : 0;
-                if (a >= TZDM_PITCH || b >= TZDM_PITCH) {
-                    if (a != b) return false; // new, removed or retargeted adapter cable
-                } else if (b && (!a || survivor[(a - 1) / 8] != (b - 1) / 8 ||
-                                 (a - 1) % 8 != (b - 1) % 8)) return false;
-            }
-        }
-        return retained == required;
+        // B-MULT is stateless apart from its six delayed voltages.
+        for (Index bank = 0; bank < 2; ++bank)
+            if (groups & bit(group(i, bank)))
+                for (Index k = 0; k < 3; ++k) state[i].previous[3 * bank + k] = 0;
     }
 
     double sample(Adapter& adapter) {
@@ -272,7 +245,10 @@ struct tzdm_engine {
         auto& next = banks[active ^ 1];
         for (Index i = 0; i < next.plan.count; ++i) {
             if (survivor[i] == absent) next.state[i] = State(rate, next.plan.nodes[i].model);
-            else next.state[i] = banks[active].state[survivor[i]];
+            else {
+                next.state[i] = banks[active].state[survivor[i]];
+                if (next.topology.restart) next.clear(i, next.topology.restart, rate);
+            }
         }
         active ^= 1;
         pending = false;
@@ -358,21 +334,12 @@ static int stage(tzdm_engine* e, const tzdm_plan* plan, bool reset) {
     }
     auto& next = e->banks[e->active ^ 1];
     next.plan = *plan;
-    next.markVoice();
-    if (!reset && next.compatible(e->banks[e->active], e->survivor)) {
+    const bool compatible = next.topology.prepare(next.plan, old, e->banks[e->active].topology, e->survivor);
+    if (!reset && compatible) {
         e->timeline.retainAdapter();
     } else {
         e->timeline.count = 0;
         e->adapter = {};
-        // Never seed a replacement feedback path with a stale gate. A direct
-        // or unplugged SIG can fall normally. Leave unrelated modules alone.
-        for (Index i = 0; i < plan->count; ++i) {
-            const Index j = e->survivor[i];
-            if (j == absent || !e->banks[e->active].affected[j]) continue;
-            const auto& n = plan->nodes[i];
-            if (n.model == TZDM_MULT || (n.model == TZDM_ASR && n.input[1] && n.input[1] < TZDM_PITCH))
-                e->survivor[i] = absent;
-        }
     }
     e->latest = plan->generation;
     e->pending = true;
@@ -441,7 +408,7 @@ void tzdm_panic(tzdm_engine* e) {
     if (active.plan.abi == TZDM_ABI2 || e->target().abi == TZDM_ABI2) {
         e->pending = false; // a cancelled generation cannot be staged again
         for (Index i = 0; i < active.plan.count; ++i)
-            if (active.affected[i]) active.state[i] = State(e->rate, active.plan.nodes[i].model);
+            active.clear(i, active.topology.driven, e->rate);
     }
 }
 
