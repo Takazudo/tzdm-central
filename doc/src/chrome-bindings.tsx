@@ -7,6 +7,7 @@ import { Island } from "@takazudo/zfb";
 import { defineChromeBindings } from "@takazudo/zudo-doc/chrome-bindings";
 import { circuitDocMdxExtras } from "@takazudo/zudo-circuit-doc/mdx-extras";
 import PanelViewer from "./components/panel-viewer";
+import Playground from "./components/playground";
 
 // zfb's island scanner accepts a component-map wrapper only in this
 // Fragment-wrapped fixed-target shape.
@@ -20,6 +21,16 @@ function PanelViewerIsland() {
   );
 }
 
+function PlaygroundIsland() {
+  return (
+    <>
+      <Island when="load">
+        <Playground />
+      </Island>
+    </>
+  );
+}
+
 export const chromeBindings = defineChromeBindings({
-  mdxExtras: { ...circuitDocMdxExtras, PanelViewer: PanelViewerIsland },
+  mdxExtras: { ...circuitDocMdxExtras, PanelViewer: PanelViewerIsland, Playground: PlaygroundIsland },
 });

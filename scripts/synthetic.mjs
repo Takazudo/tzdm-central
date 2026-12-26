@@ -11,7 +11,7 @@ import {project} from '../catalog/project.mjs'
 const scratch=mkdtempSync(tmpdir()+'/tzdm-catalog-')
 const docs=scratch+'/doc'
 cpSync('doc',docs,{recursive:true,filter:path=>!['doc/node_modules','doc/dist','doc/.zfb','doc/.zfb-build'].includes(path)})
-for(const path of ['node_modules','doc/node_modules'])symlinkSync(resolve(path),scratch+'/'+path,'dir')
+for(const path of ['node_modules','doc/node_modules','software'])symlinkSync(resolve(path),scratch+'/'+path,'dir')
 const source=docs+'/src/content/docs/project/catalog.mdx'
 const intro=readFileSync(source,'utf8').split('**No reviewed')[0]
 const snapshots=[{data:demo,bom},{data:{...demo,board:'panel'},bom}]

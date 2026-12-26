@@ -1,6 +1,7 @@
 import {readdirSync,readFileSync,lstatSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const files=readdirSync('doc/dist',{recursive:true})
+assert.deepEqual(readdirSync("doc/dist/playground-audio").sort(), ["engine.wasm", "worklet.js"])
 for(const name of files){
  const path='doc/dist/'+name
  const stat=lstatSync(path)
