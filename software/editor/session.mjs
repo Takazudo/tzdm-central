@@ -299,18 +299,23 @@ export function createSession({ audio, storage, initial, now = Date.now, onError
       : { type: kind, id, x: value.x, y: value.y }
   }
 
-  async function preview(ticket, pointer, value) {
-    const g = current(ticket, pointer)
-    if (g.display.kind !== 'parameter') {
-      const command = dropCommand(g.display, value)
-      return command ? candidate(command) : active
+  // Preserve the host's single replaceable promise for all queued callers.
+  function preview(ticket, pointer, value) {
+    try {
+      const g = current(ticket, pointer)
+      if (g.display.kind !== 'parameter') {
+        const command = dropCommand(g.display, value)
+        return Promise.resolve(command ? candidate(command) : active)
+      }
+      const { min, max } = parameter(active, g.display.id, g.display.key)
+      check(Number.isFinite(value) && value >= min && value <= max, 'RANGE')
+      g.display = { ...g.display, value }
+      const receipt = g.live?.preview(value)
+      publish()
+      return Promise.resolve(receipt)
+    } catch (error) {
+      return Promise.reject(error)
     }
-    const { min, max } = parameter(active, g.display.id, g.display.key)
-    check(Number.isFinite(value) && value >= min && value <= max, 'RANGE')
-    g.display = { ...g.display, value }
-    const receipt = g.live?.preview(value)
-    publish()
-    return receipt
   }
 
   async function restorePreview(live) {

@@ -28,7 +28,12 @@ export function panelParts(index, module) {
       .every(key => capability.tuple[key] === module[key]), 'TUPLE')
   return freeze(face.parts.map(part => {
     const binding = capability.parts[part.ref]
-    return { ...part, ...binding, address: binding?.enabled ? module.id + '.' + binding.id : null }
+    requireValue(binding, 'TUPLE')
+    // Geometry defaults to unavailable. Only the matched capability can
+    // explain a disabled part, including a fixed part with a known value.
+    const resolved = { ...part, ...binding, address: binding.enabled ? module.id + '.' + binding.id : null }
+    if (!binding.reason) delete resolved.reason
+    return resolved
   }))
 }
 
@@ -130,7 +135,10 @@ export function reduce(rack, command, history = []) {
   const { type, id, key } = command
   switch (type) {
     case 'connect': return connect(rack, command.start, command.end, history)
-    case 'movePlug': return movePlug(rack, id, command.oldEnd, command.end)
+    case 'movePlug': {
+      const moved = movePlug(rack, id, command.oldEnd, command.end)
+      return moved === rack ? freeze(structuredClone(moved)) : moved
+    }
     case 'unplug': return unplug(rack, id, command.oldEnd)
     case 'remove': return removeInstance(rack, id)
   }

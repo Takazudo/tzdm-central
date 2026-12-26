@@ -71,9 +71,16 @@ export async function testEditorHost(nextConnection) {
   // Refusal after an audible preview restores the value before the editor
   // becomes idle. Corrupt only this test's staged copy on the mock port.
   const g = begin()
-  const preview = s.preview(g, 4, 330)
+  const preview = s.preview(g, 4, 220)
+  const queued = s.preview(g, 4, 230)
+  for (let i = 0; i < 2000; i++) assert.equal(s.preview(g, 4, 330), queued)
+  assert.equal(node.sent.length, 1)
   render()
   await preview
+  await setImmediate()
+  assert.equal(node.sent.length, 1)
+  render()
+  assert.equal((await queued).value, 330)
   const refused = assert.rejects(s.drop(g, 4, 350), /Graph refused/)
   await setImmediate()
   node.sent.find(m => m.type === 'edit').plan[0] = 0

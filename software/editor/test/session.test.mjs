@@ -229,6 +229,10 @@ test('G4 exact capability, continuous travel, discrete fixture, press/release an
       assert.equal(part.address, 'test.' + slots[part.group][part.slot])
     }
     assert(parts.filter(p => !p.enabled).every(p => p.address === null))
+    for (const p of parts) {
+      if (p.enabled || p.state === 'fixed') assert.equal(p.reason, undefined)
+      else assert(p.reason)
+    }
     assert.throws(() => panelParts(index, { ...m, variantRevision: 999 }), code('TUPLE'))
   }
   const hz = parameter(s.state.active, 'source', 'hz')

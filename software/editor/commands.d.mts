@@ -6,7 +6,7 @@ export type Parameter = Readonly<{
 }>
 export type Part = Readonly<{
   ref: string, x: number, y: number, kind: string, enabled: boolean, state: string, address: string | null
-  id?: string, group?: 'inputs' | 'outputs' | 'params', slot?: number, reason?: string
+  id?: string, group?: 'inputs' | 'outputs' | 'params', slot?: number, reason?: string, value?: string | number
   motion: Readonly<{ axis: string, hit: readonly number[], min?: readonly number[], max?: readonly number[] }>
 }>
 export function reduce(rack: PhysicalRack, command: Edit, history?: PhysicalRack[]): PhysicalRack
