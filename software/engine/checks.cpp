@@ -322,6 +322,96 @@ int commands() {
     CHECK(tzdm_resume(e, 3) == TZDM_OK && tzdm_render(e, 1) == TZDM_OK && tzdm_monitor(e)[0] < 0);
     return 0;
 }
+#ifdef TZDM_VOICE
+int notes() {
+    // Tap each adapter via a real multiple, including its sixth output.
+    constexpr Index taps[] = {1, 6, 9, 14};
+    const double expected[][4] = {
+        {0, 0, 0, 0}, {-1, 5, 64, 0}, {1, 5, 127, 42}, {1, 5, 20, 42},
+        {1, 5, 127, 42}, {-1, 5, 64, 42}, {-1, 0, 0, 42}, {0, 5, 127, 42},
+        {0, 0, 0, 42}, {0, 0, 0, 42}
+    };
+    for (Index col = 0; col < 4; ++col) {
+        Handle e;
+        tzdm_plan plan{2, 1, 2, taps[col], {
+            {"keys", TZDM_MULT, {TZDM_PITCH, TZDM_GATE}, {}},
+            {"cv", TZDM_MULT, {TZDM_VELOCITY, TZDM_CC1}, {}}
+        }};
+        CHECK(!tzdm_stage(e, &plan));
+        CHECK(!tzdm_note_on(e, 1, 0, 0, 48, 64));
+        CHECK(!tzdm_note_on(e, 1, 1, 0, 72, 127));
+        CHECK(!tzdm_note_on(e, 1, 1, 0, 48, 127)); // held, no reordering or velocity change
+        CHECK(!tzdm_cc1(e, 1, 1, 127) && !tzdm_cc1(e, 1, 1, 42));
+        CHECK(!tzdm_note_on(e, 1, 2, 15, 72, 20));
+        CHECK(!tzdm_note_off(e, 1, 3, 15, 72));
+        CHECK(!tzdm_note_off(e, 1, 3, 15, 72)); // unmatched
+        CHECK(!tzdm_note_on(e, 1, 4, 0, 72, 0));
+        CHECK(!tzdm_note_off(e, 1, 5, 0, 48));
+        CHECK(!tzdm_note_off(e, 1, 6, 1, 60) && !tzdm_note_on(e, 1, 6, 1, 60, 127));
+        CHECK(!tzdm_note_on(e, 1, 7, 2, 72, 90) && !tzdm_note_off(e, 1, 7, 2, 72));
+        CHECK(!tzdm_note_off(e, 1, 7, 1, 60));
+        CHECK(!tzdm_render(e, 10));
+        for (Index i = 0; i < 10; ++i)
+            CHECK(e[i] == (col < 2 ? expected[i][col] : expected[i][col] * 5 / 127));
+    }
+    return 0;
+}
+
+int saturation() {
+    Handle e;
+    tzdm_plan plan{2, 1, 1, 1, {{"a", TZDM_MULT, {TZDM_GATE}, {}}}};
+    CHECK(!tzdm_stage(e, &plan) && !tzdm_note_on(e, 1, 0, 0, 60, 1));
+    CHECK(!tzdm_render(e, 2) && e[1] == 5);
+    for (Index i = 0; i < TZDM_EVENTS; ++i) CHECK(!tzdm_cc1(e, 1, 10, 0));
+    CHECK(tzdm_note_on(e, 1, 0, 1, 72, 1) == TZDM_CAPACITY);
+    CHECK(!tzdm_note_on(e, 1, 1, 0, 60, 0)); // reserve, even with full queue
+    CHECK(!tzdm_render(e, 11) && e[1] == 5 && e[2] == 0 && tzdm_monitor(e)[1] > 0);
+    CHECK(!tzdm_note_on(e, 1, 0, 0, 60, 1) && !tzdm_render(e, 2));
+    CHECK(!tzdm_release(e, 1, 0) && !tzdm_render(e, 2));
+    CHECK(e[1] == 5 && !tzdm_monitor(e)[1]); // mute alone does not release the voice
+    CHECK(!tzdm_note_off(e, 1, 0, 0, 60) && !tzdm_render(e, 2) && !e[1]);
+    CHECK(!tzdm_resume(e, 1));
+    CHECK(!tzdm_note_on(e, 1, 0, 0, 60, 1) && !tzdm_render(e, 2));
+    plan.generation = 2;
+    CHECK(!tzdm_stage(e, &plan));
+    for (Index i = 0; i < TZDM_EVENTS + TZDM_OFF_RESERVE; ++i)
+        CHECK(!tzdm_note_off(e, 2, 9, 1, 48));
+    CHECK(tzdm_note_off(e, 2, 0, 0, 60) == TZDM_CAPACITY); // forced panic
+    CHECK(tzdm_note_on(e, 1, 0, 0, 60, 1) == TZDM_MUTED);
+    CHECK(tzdm_generation(e) == 1 && tzdm_stage(e, &plan) == TZDM_STALE);
+    CHECK(!tzdm_render(e, 10) && !e[0] && !e[9] && !tzdm_monitor(e)[0]);
+    CHECK(!tzdm_resume(e, 1) && !tzdm_render(e, 1) && !e[0]);
+    return 0;
+}
+
+int sparse() {
+    Handle e;
+    tzdm_plan plan{2, 1, 4, 22, {
+        {"a", TZDM_OSC2, {}, {220}}, {"b", TZDM_ASR, {}, {0.04, 0.1}},
+        {"c", TZDM_MULT, {TZDM_GATE}, {}}, {"d", TZDM_MULT, {}, {}}
+    }};
+    CHECK(tzdm_connect(&plan, 2, 5, 0, 0) == TZDM_INVALID);
+    CHECK(tzdm_connect(&plan, 2, 5, 1, 0) == TZDM_INVALID);
+    CHECK(tzdm_connect(&plan, 2, 6, 1, 1) == TZDM_INVALID);
+    CHECK(tzdm_connect(&plan, 0, 4, 1, 1) == TZDM_INVALID);
+    CHECK(!tzdm_connect(&plan, 2, 5, 1, 1) && plan.nodes[1].input[1] == 22);
+    CHECK(!tzdm_connect(&plan, 2, 5, 3, 0)); // fan-out
+    CHECK(!tzdm_stage(e, &plan));
+    CHECK(tzdm_set(e, 1, 0, 0, 1, 0) == TZDM_INVALID);
+    CHECK(tzdm_set(e, 1, 0, 1, 2, 0) == TZDM_INVALID);
+    CHECK(tzdm_set(e, 1, 0, 2, 0, 0) == TZDM_INVALID);
+    CHECK(!tzdm_note_on(e, 1, 0, 0, 60, 1) && !tzdm_render(e, 3) && e[2] == 5);
+    plan.generation++;
+    plan.nodes[2].input[1] = TZDM_PITCH; // connected zero breaks J5 normal
+    CHECK(!tzdm_stage(e, &plan) && !tzdm_note_on(e, 2, 0, 0, 60, 1));
+    CHECK(!tzdm_render(e, 3) && !e[2]);
+    plan.generation++;
+    plan.nodes[2].input[1] = 0;
+    CHECK(!tzdm_stage(e, &plan) && !tzdm_note_on(e, 3, 0, 0, 60, 1));
+    CHECK(!tzdm_render(e, 3) && e[2] == 5);
+    return 0;
+}
+#endif
 } // namespace
 
 extern "C" int checks() {
@@ -335,6 +425,11 @@ extern "C" int checks() {
         if (const int line = mutedRelease(panic, false)) return line;
         if (const int line = mutedRelease(panic, true)) return line;
     }
+#ifdef TZDM_VOICE
+    if (const int line = notes()) return line;
+    if (const int line = saturation()) return line;
+    if (const int line = sparse()) return line;
+#endif
     return commands();
 }
 

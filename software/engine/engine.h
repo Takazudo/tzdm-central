@@ -8,13 +8,15 @@ extern "C" {
 
 typedef struct tzdm_engine tzdm_engine;
 
-enum { TZDM_ABI = 1, TZDM_NODES = 32, TZDM_CABLES = 64, TZDM_FRAMES = 2048,
-       TZDM_EVENTS = 128, TZDM_ID = 48 };
-enum { TZDM_OSC = 1, TZDM_AR, TZDM_FOLD };
+enum { TZDM_ABI = 1, TZDM_ABI2 = 2, TZDM_NODES = 32, TZDM_CABLES = 64, TZDM_FRAMES = 2048,
+       TZDM_EVENTS = 128, TZDM_ID = 48, TZDM_OWNERS = 16, TZDM_OFF_RESERVE = 16 };
+enum { TZDM_OSC = 1, TZDM_AR, TZDM_FOLD, TZDM_OSC2, TZDM_ASR, TZDM_MULT, TZDM_VCF, TZDM_MIX4 };
+enum { TZDM_PITCH = 257, TZDM_GATE, TZDM_VELOCITY, TZDM_CC1 };
 enum { TZDM_OK, TZDM_INVALID, TZDM_CAPACITY, TZDM_STALE, TZDM_BUSY, TZDM_MUTED };
 
 // Compiled image. Input/output and parameter slots follow contracts/host-map.json.
-// An output address is 1 + 4 * node index + output slot. Zero means unplugged.
+// Address 1 + stride * node + output slot. Stride 4 for ABI 1, 8 for ABI 2.
+// Zero is unplugged. ABI 2 also accepts 257..260 as input sources only.
 typedef struct {
     char id[TZDM_ID]; // canonical ASCII, zero padded, no terminator at full length
     uint32_t model;
@@ -39,6 +41,8 @@ int tzdm_connect(tzdm_plan *plan, uint32_t source, uint32_t output,
                  uint32_t destination, uint32_t input);
 int tzdm_validate(const tzdm_plan *plan);
 int tzdm_stage(tzdm_engine *engine, const tzdm_plan *plan);
+// Explicit replacement (import, reset, lesson change) even with identical IDs.
+int tzdm_stage_reset(tzdm_engine *engine, const tzdm_plan *plan);
 uint32_t tzdm_generation(const tzdm_engine *engine);
 
 // Offsets from the next sample, before processing it. Target the staged
@@ -47,6 +51,14 @@ uint32_t tzdm_generation(const tzdm_engine *engine);
 // a scheduled release blocks resume (TZDM_BUSY) until it fires. Panic clears it.
 int tzdm_set(tzdm_engine *engine, uint32_t generation, uint32_t offset,
              uint32_t node, uint32_t parameter, double value);
+// ABI 2 test source. Numeric arguments are validated integers, including
+// when called from JS (avoid implicit Wasm i32 coercion). Owner 0..15, note,
+// velocity and CC1 0..127. A zero velocity is a note-off for this pair.
+int tzdm_note_on(tzdm_engine *engine, double generation, double offset,
+                 double owner, double note, double velocity);
+int tzdm_note_off(tzdm_engine *engine, double generation, double offset,
+                  double owner, double note);
+int tzdm_cc1(tzdm_engine *engine, double generation, double offset, double value);
 int tzdm_release(tzdm_engine *engine, uint32_t generation, uint32_t offset);
 void tzdm_panic(tzdm_engine *engine);
 int tzdm_resume(tzdm_engine *engine, uint32_t generation);

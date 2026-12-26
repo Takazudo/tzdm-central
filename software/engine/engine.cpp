@@ -35,82 +35,121 @@ bool sameId(const tzdm_node& a, const tzdm_node& b) {
     return true;
 }
 
-Index inputs(Index model) {
-#ifdef TZDM_TEST
-    if (model == through || model == gate) return 1;
+bool supported(Index abi) {
+#ifdef TZDM_VOICE
+    if (abi == TZDM_ABI2) return true;
 #endif
-    return model == TZDM_FOLD ? 3 : 0;
+    return abi == TZDM_ABI;
 }
 
-Index outputs(Index model) {
+Index stride(Index abi) { return abi == TZDM_ABI2 ? 8 : 4; }
+
+bool inputSlot(Index model, Index slot) {
+#ifdef TZDM_TEST
+    if (model == through || model == gate) return slot == 0;
+#endif
+    if (model == TZDM_OSC2 || model == TZDM_ASR) return slot == 1;
+    if (model == TZDM_MULT || model == TZDM_VCF || model == TZDM_MIX4) return slot < 2;
+    return model == TZDM_FOLD && slot < 3;
+}
+
+Index outputs(Index abi, Index model) {
 #ifdef TZDM_TEST
     if (model == stimulus || model == through || model == gate) return 1;
 #endif
+    if (abi == TZDM_ABI2) {
+        if (model == TZDM_MULT) return 6;
+        if (model == TZDM_OSC2) return 4;
+        if (model == TZDM_ASR || model == TZDM_VCF || model == TZDM_MIX4) return 1;
+    }
     if (model == TZDM_OSC) return 4;
     return model == TZDM_AR || model == TZDM_FOLD ? 1 : 0;
 }
 
 bool output(const tzdm_plan& plan, Index address) {
     if (!address) return true;
-    const Index node = (address - 1) / 4;
-    return node < plan.count && (address - 1) % 4 < outputs(plan.nodes[node].model);
+    const Index width = stride(plan.abi);
+    const Index node = (address - 1) / width;
+    return node < plan.count && (address - 1) % width < outputs(plan.abi, plan.nodes[node].model);
 }
 
-bool parameter(Index model, Index slot, double value) {
-    constexpr detail::Range osc[] = {Osc::hz}, ar[] = {Ar::rise, Ar::fall};
-    constexpr detail::Range fold[] = {Fold::fold, Fold::depth, Fold::bias, Fold::level};
-    const detail::Range* range = nullptr;
-    if (model == TZDM_OSC && slot == 0) range = osc;
-    if (model == TZDM_AR && slot < 2) range = ar + slot;
-    if (model == TZDM_FOLD && slot < 4) range = fold + slot;
+const detail::Range* parameter(Index model, Index slot) {
+    static constexpr detail::Range ar[] = {Ar::rise, Ar::fall};
+    static constexpr detail::Range fold[] = {Fold::fold, Fold::depth, Fold::bias, Fold::level};
+    static constexpr detail::Range unit{0, 1, 0}, bipolar{-1, 1, 0};
+    if ((model == TZDM_OSC || model == TZDM_OSC2) && slot == 0) return &Osc::hz;
+    if ((model == TZDM_AR || model == TZDM_ASR) && slot < 2) return ar + slot;
+    if (model == TZDM_FOLD && slot < 4) return fold + slot;
+    if (model == TZDM_VCF && slot < 3) return slot == 2 ? &bipolar : &unit;
+    if (model == TZDM_MIX4 && slot < 3) return slot == 1 ? &bipolar : &unit;
 #ifdef TZDM_TEST
-    if (model == stimulus && slot == 0) return value >= -12 && value <= 12;
+    static constexpr detail::Range voltage{-12, 12, 0};
+    if (model == stimulus && slot == 0) return &voltage;
 #endif
+    return nullptr;
+}
+
+bool valid(const detail::Range* range, double value) {
     return range && value >= range->min && value <= range->max;
 }
 
 int validate(const tzdm_plan& plan) {
     if (plan.count > TZDM_NODES) return TZDM_CAPACITY;
-    if (plan.abi != TZDM_ABI || !output(plan, plan.monitor)) return TZDM_INVALID;
+    if (!supported(plan.abi) || !output(plan, plan.monitor)) return TZDM_INVALID;
     Index cables = 0;
     for (Index i = 0; i < plan.count; ++i) {
         const auto& n = plan.nodes[i];
-        if (!identifier(n.id)) return TZDM_INVALID;
+        if (!identifier(n.id) || !outputs(plan.abi, n.model)) return TZDM_INVALID;
         for (Index j = 0; j < i; ++j)
             if (sameId(n, plan.nodes[j])) return TZDM_INVALID;
-        Index params;
-        switch (n.model) {
-        case TZDM_OSC: params = 1; break;
-        case TZDM_AR: params = 2; break;
-        case TZDM_FOLD: params = 4; break;
-#ifdef TZDM_TEST
-        case stimulus: params = 1; break;
-        case through: case gate: params = 0; break;
-#endif
-        default: return TZDM_INVALID;
+        for (Index p = 0; p < 4; ++p) {
+            const auto* range = parameter(n.model, p);
+            if (range ? !valid(range, n.param[p]) : n.param[p] != 0) return TZDM_INVALID;
         }
-        for (Index p = 0; p < 4; ++p)
-            if (p < params ? !parameter(n.model, p, n.param[p]) : n.param[p] != 0)
-                return TZDM_INVALID;
         for (Index p = 0; p < 3; ++p) {
-            if (!n.input[p]) continue;
-            if (p >= inputs(n.model) || !output(plan, n.input[p])) return TZDM_INVALID;
+            const Index a = n.input[p];
+            if (!a) continue;
+            const bool external = plan.abi == TZDM_ABI2 && a >= TZDM_PITCH && a <= TZDM_CC1;
+            if (!inputSlot(n.model, p) || (!external && !output(plan, a))) return TZDM_INVALID;
             if (++cables > TZDM_CABLES) return TZDM_CAPACITY;
+        }
+    }
+    if (plan.abi == TZDM_ABI2) {
+        for (Index i = plan.count; i < TZDM_NODES; ++i) {
+            const auto* bytes = reinterpret_cast<const unsigned char*>(&plan.nodes[i]);
+            for (Index j = 0; j < sizeof(tzdm_node); ++j)
+                if (bytes[j]) return TZDM_INVALID;
         }
     }
     return TZDM_OK;
 }
 
+#ifdef TZDM_VOICE
+extern "C" void voice_init(void*, Index);
+extern "C" void voice_step(void*, Index, double, const double*, const Index*, double, double, double*);
+#endif
+
 struct State {
     Osc osc;
     Ar ar;
     Fold fold;
-    double previous[4]{};
+    double previous[8]{};
+#ifdef TZDM_VOICE
+    alignas(8) unsigned char voice[64]{};
+    double sampleRate;
+#endif
 #ifdef TZDM_TEST
     GateSink sink;
 #endif
 
-    explicit State(double rate = 48000) : osc(rate), ar(rate), fold(rate) {}
+    explicit State(double rate = 48000, Index model = 0) : osc(rate), ar(rate), fold(rate) {
+#ifdef TZDM_VOICE
+        sampleRate = rate;
+        if (model >= TZDM_OSC2 && model <= TZDM_MIX4) voice_init(voice, model);
+#else
+        (void)model;
+#endif
+    }
 
     void process(const tzdm_node& node, const Input* in, double* out) {
         const auto* p = node.param;
@@ -125,6 +164,11 @@ struct State {
         }
         case TZDM_AR: out[0] = ar.process({p[0], p[1]}).env; break;
         case TZDM_FOLD: out[0] = fold.process({p[0], p[1], p[2], p[3]}, {in[0], in[1], in[2]}).out; break;
+#ifdef TZDM_VOICE
+        case TZDM_OSC2: case TZDM_ASR: case TZDM_MULT: case TZDM_VCF: case TZDM_MIX4:
+            voice_step(voice, node.model, sampleRate, p, node.input, in[0].volts, in[1].volts, out);
+            break;
+#endif
 #ifdef TZDM_TEST
         case stimulus: out[0] = p[0]; break;
         case through: out[0] = in[0].read(); break;
@@ -134,33 +178,74 @@ struct State {
     }
 };
 
+#include "events.hpp"
+
 struct Bank {
     tzdm_plan plan{};
     State state[TZDM_NODES];
     Input in[TZDM_NODES][3];
+    bool affected[TZDM_NODES]{};
 
-    double sample() {
+    // Stage time only. Mark all downstream nodes, including through cycles,
+    // so a removed voice member can never strand a held key on another path.
+    void markVoice() {
+        for (Index i = 0; i < plan.count; ++i) affected[i] = false;
+        if (plan.abi != TZDM_ABI2) return;
+        for (Index pass = 0; pass < plan.count; ++pass) {
+            bool changed = false;
+            for (Index i = 0; i < plan.count; ++i) {
+                if (affected[i]) continue;
+                for (Index a : plan.nodes[i].input) {
+                    if (a >= TZDM_PITCH || (a && affected[(a - 1) / 8])) {
+                        affected[i] = changed = true;
+                        break;
+                    }
+                }
+            }
+            if (!changed) break;
+        }
+    }
+
+    bool compatible(const Bank& old, const Index* survivor) const {
+        if (plan.abi != TZDM_ABI2 || old.plan.abi != TZDM_ABI2) return false;
+        Index retained = 0, required = 0;
+        for (Index i = 0; i < old.plan.count; ++i) required += old.affected[i];
+        for (Index i = 0; i < plan.count; ++i) {
+            const Index j = survivor[i];
+            const bool member = j != absent && old.affected[j];
+            retained += member;
+            for (Index p = 0; p < 3; ++p) {
+                const Index a = plan.nodes[i].input[p];
+                const Index b = member ? old.plan.nodes[j].input[p] : 0;
+                if (a >= TZDM_PITCH || b >= TZDM_PITCH) {
+                    if (a != b) return false; // new, removed or retargeted adapter cable
+                } else if (b && (!a || survivor[(a - 1) / 8] != (b - 1) / 8 ||
+                                 (a - 1) % 8 != (b - 1) % 8)) return false;
+            }
+        }
+        return retained == required;
+    }
+
+    double sample(Adapter& adapter) {
         // Gather every cable before publishing any new output. This also
         // defines a one-sample delay on every edge in a feedback cycle.
         for (Index i = 0; i < plan.count; ++i) {
-            for (Index p = 0; p < inputs(plan.nodes[i].model); ++p) {
+            for (Index p = 0; p < 3; ++p) {
                 const Index a = plan.nodes[i].input[p];
-                in[i][p] = {a != 0, a ? read(a) : 0};
+                if (a >= TZDM_PITCH) in[i][p] = {true, adapter.previous[a - TZDM_PITCH]};
+                else in[i][p] = {a != 0, a ? read(a) : 0};
             }
         }
         for (Index i = 0; i < plan.count; ++i)
             state[i].process(plan.nodes[i], in[i], state[i].previous);
+        if (plan.abi == TZDM_ABI2) adapter.publish();
         return plan.monitor ? read(plan.monitor) : 0;
     }
 
     double read(Index address) const {
-        return state[(address - 1) / 4].previous[(address - 1) % 4];
+        const Index width = stride(plan.abi);
+        return state[(address - 1) / width].previous[(address - 1) % width];
     }
-};
-
-struct Event {
-    Index offset, node, parameter;
-    double value;
 };
 } // namespace
 
@@ -171,8 +256,9 @@ struct tzdm_engine {
     Index active = 0;
     bool pending = false;
     Index survivor[TZDM_NODES];
-    Event queue[TZDM_EVENTS];
-    Index count = 0;
+    Timeline timeline{};
+    Adapter adapter{};
+    Index latest = 0;
     bool muted = false, releasing = false;
     Index releaseAt = 0;
     double volts[TZDM_FRAMES];
@@ -184,8 +270,10 @@ struct tzdm_engine {
 
     void swap() {
         auto& next = banks[active ^ 1];
-        for (Index i = 0; i < next.plan.count; ++i)
-            next.state[i] = survivor[i] == absent ? State(rate) : banks[active].state[survivor[i]];
+        for (Index i = 0; i < next.plan.count; ++i) {
+            if (survivor[i] == absent) next.state[i] = State(rate, next.plan.nodes[i].model);
+            else next.state[i] = banks[active].state[survivor[i]];
+        }
         active ^= 1;
         pending = false;
     }
@@ -237,9 +325,11 @@ const float* tzdm_monitor(const tzdm_engine* e) { return e->monitor; }
 
 int tzdm_connect(tzdm_plan* plan, Index source, Index port, Index destination, Index input) {
     if (!plan || plan->count > TZDM_NODES || source >= plan->count || destination >= plan->count ||
-        port >= 4 || input >= inputs(plan->nodes[destination].model)) return TZDM_INVALID;
+        !supported(plan->abi) || port >= outputs(plan->abi, plan->nodes[source].model) ||
+        !outputs(plan->abi, plan->nodes[destination].model) ||
+        !inputSlot(plan->nodes[destination].model, input)) return TZDM_INVALID;
     auto& jack = plan->nodes[destination].input[input];
-    const Index address = 1 + 4 * source + port;
+    const Index address = 1 + stride(plan->abi) * source + port;
     if (jack || !output(*plan, address)) return TZDM_INVALID;
     jack = address;
     return TZDM_OK;
@@ -250,14 +340,15 @@ int tzdm_validate(const tzdm_plan* plan) {
     return validate(*plan);
 }
 
-int tzdm_stage(tzdm_engine* e, const tzdm_plan* plan) {
+static int stage(tzdm_engine* e, const tzdm_plan* plan, bool reset) {
     if (!e || !plan || !plan->generation) return TZDM_INVALID;
-    if (plan->generation <= e->target().generation) return TZDM_STALE;
+    if (plan->generation <= e->latest) return TZDM_STALE;
     if (e->pending) return TZDM_BUSY;
     if (const int error = tzdm_validate(plan)) return error;
     const auto& old = e->target();
     for (Index i = 0; i < plan->count; ++i) {
         e->survivor[i] = absent;
+        if (reset) continue;
         for (Index j = 0; j < old.count; ++j) {
             if (plan->nodes[i].model == old.nodes[j].model && sameId(plan->nodes[i], old.nodes[j])) {
                 e->survivor[i] = j;
@@ -265,26 +356,68 @@ int tzdm_stage(tzdm_engine* e, const tzdm_plan* plan) {
             }
         }
     }
-    e->banks[e->active ^ 1].plan = *plan;
-    e->count = 0; // edits replace all controls, including queued commands for old slots
+    auto& next = e->banks[e->active ^ 1];
+    next.plan = *plan;
+    next.markVoice();
+    if (!reset && next.compatible(e->banks[e->active], e->survivor)) {
+        e->timeline.retainAdapter();
+    } else {
+        e->timeline.count = 0;
+        e->adapter = {};
+        // Never seed a replacement feedback path with a stale gate. A direct
+        // or unplugged SIG can fall normally. Leave unrelated modules alone.
+        for (Index i = 0; i < plan->count; ++i) {
+            const Index j = e->survivor[i];
+            if (j == absent || !e->banks[e->active].affected[j]) continue;
+            const auto& n = plan->nodes[i];
+            if (n.model == TZDM_MULT || (n.model == TZDM_ASR && n.input[1] && n.input[1] < TZDM_PITCH))
+                e->survivor[i] = absent;
+        }
+    }
+    e->latest = plan->generation;
     e->pending = true;
     return TZDM_OK;
 }
 
-int tzdm_set(tzdm_engine* e, Index generation, Index offset, Index node, Index slot, double value) {
-    if (!e) return TZDM_INVALID;
+int tzdm_stage(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, false); }
+int tzdm_stage_reset(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, true); }
+
+static int schedule(tzdm_engine* e, Index generation, Event event) {
+    if (!e || !generation) return TZDM_INVALID;
     const auto& plan = e->target();
     if (generation != plan.generation) return TZDM_STALE;
-    if (node >= plan.count || !parameter(plan.nodes[node].model, slot, value)) return TZDM_INVALID;
-    if (e->muted || (e->releasing && offset >= e->releaseAt)) return TZDM_MUTED;
-    if (e->count == TZDM_EVENTS) return TZDM_CAPACITY;
-    Index i = e->count++;
-    while (i && e->queue[i - 1].offset > offset) {
-        e->queue[i] = e->queue[i - 1];
-        --i;
-    }
-    e->queue[i] = {offset, node, slot, value};
-    return TZDM_OK;
+    if (event.kind == Kind::control) {
+        if (event.node >= plan.count ||
+            !valid(parameter(plan.nodes[event.node].model, event.slot), event.value)) return TZDM_INVALID;
+    } else if (plan.abi != TZDM_ABI2) return TZDM_INVALID;
+    if (!event.off() && (e->muted || (e->releasing && event.offset >= e->releaseAt))) return TZDM_MUTED;
+    if (e->timeline.add(event)) return TZDM_OK;
+    if (event.off()) tzdm_panic(e); // even the dedicated release reserve filled
+    return TZDM_CAPACITY;
+}
+
+int tzdm_set(tzdm_engine* e, Index generation, Index offset, Index node, Index slot, double value) {
+    return schedule(e, generation, {offset, Kind::control, node, slot, value});
+}
+
+static bool integer(double value, Index max = UINT32_MAX) {
+    return value >= 0 && value <= max && Index(value) == value;
+}
+
+int tzdm_note_on(tzdm_engine* e, double generation, double offset,
+                 double owner, double note, double velocity) {
+    if (!integer(generation) || !integer(offset) || !integer(owner, TZDM_OWNERS - 1) ||
+        !integer(note, 127) || !integer(velocity, 127)) return TZDM_INVALID;
+    return schedule(e, Index(generation), {Index(offset), Kind::key, Index(owner), Index(note), velocity});
+}
+
+int tzdm_note_off(tzdm_engine* e, double generation, double offset, double owner, double note) {
+    return tzdm_note_on(e, generation, offset, owner, note, 0);
+}
+
+int tzdm_cc1(tzdm_engine* e, double generation, double offset, double value) {
+    if (!integer(generation) || !integer(offset) || !integer(value, 127)) return TZDM_INVALID;
+    return schedule(e, Index(generation), {Index(offset), Kind::cc1, 0, 0, value});
 }
 
 int tzdm_release(tzdm_engine* e, Index generation, Index offset) {
@@ -302,7 +435,14 @@ void tzdm_panic(tzdm_engine* e) {
     if (!e) return;
     e->muted = true;
     e->releasing = false;
-    e->count = 0;
+    e->timeline.count = 0;
+    e->adapter = {};
+    auto& active = e->banks[e->active];
+    if (active.plan.abi == TZDM_ABI2 || e->target().abi == TZDM_ABI2) {
+        e->pending = false; // a cancelled generation cannot be staged again
+        for (Index i = 0; i < active.plan.count; ++i)
+            if (active.affected[i]) active.state[i] = State(e->rate, active.plan.nodes[i].model);
+    }
 }
 
 int tzdm_resume(tzdm_engine* e, Index generation) {
@@ -321,22 +461,21 @@ int tzdm_render(tzdm_engine* e, Index frames) {
     auto& bank = e->banks[e->active];
     Index consumed = 0;
     for (Index i = 0; i < frames; ++i) {
-        if (e->releasing && i == e->releaseAt) tzdm_panic(e);
-        while (consumed < e->count && e->queue[consumed].offset == i) {
-            const Event& event = e->queue[consumed++];
-            bank.plan.nodes[event.node].param[event.parameter] = event.value;
+        if (e->releasing && i == e->releaseAt) {
+            e->muted = true;
+            e->releasing = false;
         }
-        const double v = bank.sample();
+        while (consumed < e->timeline.count && e->timeline.queue[consumed].offset == i) {
+            const Event& event = e->timeline.queue[consumed++];
+            if (e->muted && !event.off()) continue;
+            if (event.kind == Kind::control) bank.plan.nodes[event.node].param[event.slot] = event.value;
+            else e->adapter.apply(event);
+        }
+        const double v = bank.sample(e->adapter);
         e->volts[i] = v;
         e->monitor[i] = e->muted ? 0 : float(tzdm::dsp::detail::Range{-0.25, 0.25, 0}.clamp(v * 0.04));
     }
     if (e->releasing) e->releaseAt -= frames;
-    Index keep = 0;
-    for (Index i = consumed; i < e->count; ++i) {
-        auto event = e->queue[i];
-        event.offset -= frames;
-        e->queue[keep++] = event;
-    }
-    e->count = keep;
+    e->timeline.advance(consumed, frames, e->muted);
     return TZDM_OK;
 }

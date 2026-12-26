@@ -4,10 +4,11 @@ See [the contracts](../contracts/README.md) for patch validation, enabled contro
 
 ## Build and verify
 
-From the repository root use Node 24, pnpm 11.5.2 and the frozen install. Supply a native C++17 compiler (`CXX`, default `c++`) and LLVM Clang with wasm-ld (`WASM_CXX`, default `clang++`). For a pinned Wasm toolchain set `ZIG` to the absolute path of Zig 0.14.1, which provides Clang 19.1.7 and takes precedence. Both targets compile the same [engine.cpp](engine.cpp) with strict floating point and contraction disabled.
+From the repository root use Node 24, pnpm 11.5.2 and the frozen install. Supply a native C++17 compiler (`CXX`, default `c++`) and LLVM Clang with wasm-ld (`WASM_CXX`, default `clang++`). **For R02 set `ZIG` to the absolute path of Zig 0.14.1** on Linux. It supplies Clang 19.1.7 for Wasm and builds the shared kernels for both targets. With `ZIG` unset, the existing Clang-only build supports ABI 1, rejects ABI 2 plans and explicitly skips the R02 matrix. The current site workflow does not set `ZIG`. Both targets compile the same [engine.cpp](engine.cpp) with strict floating point and contraction disabled.
 
 ```sh
 pnpm install --frozen-lockfile
+export ZIG=/path/to/zig
 pnpm test:contracts
 pnpm test:dsp
 pnpm test:engine
@@ -22,7 +23,7 @@ The [build script](build.mjs) prints compiler versions, sizes and SHA-256 digest
 
 1. Call `tzdm_create(rate)` outside the callback with the actual sample rate, 8000–384000 Hz. Check for null. A native handle owns one allocation. Each Wasm instance has four fixed slots. Handles own separate state, queues and buffers. Serialize access to each handle and use it only until `tzdm_destroy`. Use a fresh handle for a new rate or session. Discard messages for old sessions before calling the API.
 2. Compile on the **control thread**. Pass the result of `openPatch` or a complete edited rack to [compileRack(rack, generation)](compile.mjs). It validates against the contract, maps immutable IDs and host slots to direct indices and returns a 3,088-byte little-endian plan. Views and bindings stay with the caller. Use a positive, strictly increasing uint32 generation per edit. Start a new session before wrapping.
-3. Native callers can build a zero-initialized `tzdm_plan` directly. Set ABI 1, generation, count and the nodes in event index order. Use distinct canonical IDs (1–48 ASCII bytes, zero padded), model codes and explicit parameter values in [slot order](../contracts/host-map.json). Leave unused slots zero. Use `tzdm_connect` for each edge. It rejects unknown source models, invalid ports and second writers without changing the candidate. Discard the candidate on any error. Monitor and input addresses encode `1 + 4 * sourceIndex + outputSlot`, or zero for silence or no cable. Run `tzdm_validate` off-thread. The graph admits 0–32 modules and 0–64 cables. Only 3U OSC, looping linear AR and FOLD revision 1 are enabled.
+3. Native callers can build a zero-initialized `tzdm_plan` directly. For ABI 1 set the version, generation, count and the nodes in event index order. Use distinct canonical IDs (1–48 ASCII bytes, zero padded), model codes and explicit parameter values in [slot order](../contracts/host-map.json). Leave unused slots zero. Use `tzdm_connect` for each edge. It rejects unknown source models, invalid ports and second writers without changing the candidate. Discard the candidate on any error. Monitor and input addresses encode `1 + 4 * sourceIndex + outputSlot`, or zero for silence or no cable. Run `tzdm_validate` off-thread. The graph admits 0–32 modules and 0–64 cables. ABI 1 enables 3U OSC, looping linear AR and FOLD revision 1.
 4. Hand over the complete plan between renders. In Wasm check the byte count against `tzdm_plan_bytes()` and copy the full image to `tzdm_plan_buffer(e)`. Call `tzdm_stage(e, planPointer)`. It checks the received image defensively, records matching IDs and models and copies into the single spare bank. No pointers into the caller's plan survive. A rejected edit leaves current sound, pending edit and events untouched. On success the next nonempty render swaps banks before frame zero. Adopt the edit and undo entry only after `tzdm_generation(e)` acknowledges that generation. Zero means no graph yet.
 5. Render once per block with `tzdm_render(e, frames)`. Zero leaves everything untouched. More than 2048 frames fails without advancing time. Split longer requests. Read only the first `frames` values after success from `tzdm_volts(e)` (double) and `tzdm_monitor(e)` (float). In Wasm cache Float64Array and Float32Array views of length 2048 over the exported memory at those byte offsets. Copy out before the next block. Handle errors by silencing host playback.
 
@@ -34,19 +35,110 @@ Each frame reads all connected inputs from the previous frame before stepping an
 
 - `tzdm_set(e, generation, offset, node, parameter, value)` addresses zero-based slots in the staged generation, or the active one if none is pending. Use actual units and finite, in-range values. The unsigned offset counts samples from the start of the next nonempty block. A value of 0 applies before frame zero. Larger offsets carry across blocks. Validate JS integers before calling Wasm and read generations unsigned with `>>> 0`.
 - The 128-entry queue sorts at insertion. Equal timestamps retain submission order, so the last value for a slot wins. A full queue rejects the incoming command. Successful edits replace the complete parameter set and discard older queued controls. Resubmit any automation wanted on the new graph.
-- No playable model has a note input. `tzdm_release(e, generation, offset)` schedules a monitor mute in a separate priority slot, even while already muted. Multiple requests coalesce at the earliest offset. That release survives edits, wins ties and drops remaining control events when it fires.
+- `tzdm_release(e, generation, offset)` schedules a monitor mute in a separate priority slot, even while already muted. Multiple requests coalesce at the earliest offset. That release survives edits, wins ties and drops remaining control events when it fires.
 - Release and resume reject generation zero with `TZDM_INVALID` and any other mismatch with `TZDM_STALE`, leaving state unchanged. Target the staged generation if present. A release may target the first pending graph. `tzdm_resume(e, generation)` returns `TZDM_BUSY` until the graph is acknowledged and the release frame has rendered. For example, after a release at offset 4, resume stays busy through four frames and can succeed after the fifth.
 - `tzdm_panic(e)` needs no generation. It cancels pending controls and any scheduled release and latches mute immediately for subsequent output. A later release still blocks resume. Samples already returned belong to the host. Raw processing continues. Only an explicit successful resume unmutes.
 - Status codes are 0 OK, 1 invalid data, 2 capacity exceeded, 3 stale or wrong generation, 4 busy (pending edit or resume too early), 5 muted (control while muted or at/after release). Retry busy edits after acknowledgement. Never silently discard a failed command.
-- Rendering performs no allocation, locking, I/O, graph search, memory growth or calls to JS. Each block copies at most 32 states on a swap, consumes or carries at most 128 controls and runs two bounded passes per frame. Each model has at most three inputs. The caller owns transport, scheduling between threads and stream lifecycle.
+- Rendering performs no allocation, locking, I/O, graph search, memory growth or calls to JS. Each block copies at most 32 states on a swap, consumes or carries at most 128 ordinary commands plus 16 reserved key-ups and runs two bounded passes per frame. Each model has at most three inputs. The caller owns transport, scheduling between threads and stream lifecycle.
+
+### ABI 2 and transient notes
+
+Use the [combined rack reader](../contracts/rack-v2.mjs) and
+[compileRack](compile-v2.mjs) on the control thread. A v1 rack still emits
+ABI 1. A v2 rack emits ABI 2 even when all its modules have old revisions.
+The live R01 host keeps its original compiler entry point.
+
+Both images are 3,088 bytes. Check the length **and** validate the ABI.
+For ABI 2, use the exact codes and sparse slots in the
+[registry](../contracts/registry-v2.mjs). The first three codes retain the
+original processors. [The Zig bridge](bridge.zig) calls the [R02 kernels](../dsp/voice.zig)
+for codes 4–8. OSC pitch and ASR SIG occupy input 1, leaving input 0 empty.
+AR parameter 2 stays reserved. Codes 10–12 remain test-only. Leave all
+unused fields zero. Module outputs use `1 + 8 * node + slot` with actual
+slot membership checked, including B-MULT slots 0–5. For native adapter
+cables write the address directly to an empty node input before validation.
+Addresses 257–260 are cable origins only and each connection uses one cable.
+
+| Address | Endpoint | Voltage |
+| --- | --- | --- |
+| 257 | @test.pitch | (note − 60) / 12, initially zero |
+| 258 | @test.gate | +5 while held, otherwise zero |
+| 259 | @test.velocity | 5 × active velocity / 127, otherwise zero |
+| 260 | @test.cc1 | 5 × most recent CC1 / 127, initially zero |
+
+- `tzdm_note_on(e, generation, offset, owner, note, velocity)`,
+  `tzdm_note_off(e, generation, offset, owner, note)` and
+  `tzdm_cc1(e, generation, offset, value)` accept integer-valued doubles
+  to reject invalid numbers before Wasm i32 coercion. Generation is a
+  positive uint32, offset a uint32, owner 0–15 and all other values 0–127.
+  No input device or MIDI permission is used.
+- Assign separate owner numbers to independent sources. Each (owner, note)
+  can be down once. The last key pressed wins. Repeated presses do nothing.
+  Releasing the winner restores the previous held pitch and velocity
+  without a low gate. The final release holds pitch and lowers the gate,
+  allowing the ASR tail through. Velocity zero means key-up. An unmatched
+  key-up has no effect. Each adapter connection adds one sample of delay.
+- The [timeline](events.hpp) shares 128 ordinary entries across all commands
+  except monitor mute. Equal offsets retain submission order. Key-up also
+  has 16 reserved entries. Exhausting those triggers immediate panic and
+  returns `TZDM_CAPACITY`. Monitor mute leaves raw held notes processing,
+  accepts key-up and drops outstanding controls, CC and note-ons when it
+  fires. Use panic on interruption.
+- Target the staged generation immediately after successful staging,
+  including for key-up. An older generation returns `TZDM_STALE`. A host
+  must handle refusal, clear stale session messages and never lose a release.
+  Reorder, parameter changes and unrelated edits preserve held keys and
+  scheduled adapter events. Slot automation still needs explicit remapping.
+- Staging tracks every module downstream of an adapter cable. Removing or
+  replacing a member, changing an existing input connection to a member or
+  changing adapter destinations clears held keys, adapter history and pending
+  events. A direct or unplugged ASR can decay. Affected multiples and ASRs
+  driven by module outputs restart to avoid feeding old gates into feedback.
+  Use `tzdm_stage_reset(e, plan)` for import, reset, lesson replacement or
+  undo requiring fresh state, even when IDs match. Invalid candidates never
+  clear events or state.
+- Panic clears the adapter, its downstream processor states and all events.
+  If either bank in a pending swap uses ABI 2, panic cancels that swap.
+  Read the active generation again and discard the cancelled edit. Never
+  reuse its generation. When the first edit was cancelled, stage a higher
+  generation and render before resuming. Ordinary ABI 1 swaps keep their
+  original panic behavior.
 
 ## Regression evidence
 
-[The test runner](test.mjs) runs in [Central site validation](../../scripts/verify.sh). Instrumented native and Wasm builds add a voltage source, pass-through and Schmitt test sink only for [graph assertions](checks.cpp). The sink rises at ≥2 V and rearms at ≤1.2 V using the [TRIG convention](../../signals/jacks/tzdm-sh.json). No gate input is added to a playable model.
+[The test runner](test.mjs) runs in [Central site validation](../../scripts/verify.sh). Instrumented native and Wasm builds add a voltage source, pass-through and Schmitt test sink only for [graph assertions](checks.cpp). The sink rises at ≥2 V and rearms at ≤1.2 V using the [TRIG convention](../../signals/jacks/tzdm-sh.json). Production builds always exclude these three test models.
 
 The production Wasm is compared with [native traces](traces.cpp) and a direct kernel reference with explicit sample delays. Tolerance is 10⁻⁸ V absolute per raw sample and 10⁻⁸ per monitor sample. Event placement must match the exact frame. Each of the 12 study cases renders one second at 44.1, 48 and 96 kHz. A 4099-frame dual-CV event stream also covers 24 and 36 kHz. Every combination uses blocks of 1, 16, 64, 128, 192, 257, 512 and 2048 with final tails as needed.
 
 The 36 v1 digests identify the old renderer only. The study's parallel audio and ENV paths each gain one sample of latency. A serial chain gains one per cable. FOLD's provisional 2.5 V scale times 0.04 preserves the study's nominal 0.10 playback gain before limiting. Double-precision phase accumulation changes edge samples, especially for SAW and PUL. Smoothing runs continuously while a source is delayed. These are offline checks with no browser, hardware, SDK or real-time performance claim.
+
+### R02 regression with Zig 0.14.1
+
+[The production tests](voice-test.mjs) compare six taps from separate
+native and production Wasm renders at 8, 24, 36, 44.1, 48, 96 and 384 kHz.
+Each rate uses all eight block sizes above, a 4099-frame request split
+as 2048 + 2048 + 3 and a changing sequence of all nine sizes. The
+[native driver](voice-traces.cpp) also checks each raw lesson sample
+against [direct kernels](../dsp/trace.zig). The 400 ms lesson uses the
+frozen 40/100 ms ramps with gate high from 120 to 250 ms. The separate
+80 ms fall diagnostic stays in the processor suite.
+
+Across 2,560,400 lesson frames per tap the observed maximum raw and
+monitor differences were zero. At 48 kHz the first nonzero MIX4 sample
+was frame 5764 (zero-based) and the first sample of continuous final zero
+was 16803. These include adapter delay, pre-update ASR output and two more
+cables to MIX4. During 200–245 ms the peak was 1.41873 V and the aligned
+LP gain was one. Before 117 ms and from 370 ms onward the maximum absolute
+and half peak-to-peak raw values and the monitor peak were zero. LP still
+peaked at 0.65986 V after 370 ms. The [diagnostic LP opening and stored
+circuit comparison](../dsp/README.md) are separate measurements.
+
+Another 286,930 frames per tap check offsets 0, 1, 127, 128, 2047, 2048
+and 4097 with a 4099-frame sequence. The reference checks the four
+adapter voltages, phase continuity and ASR timing independently. Additional
+checks cover malformed images, non-finite data, feedback, four simultaneous
+handles, disconnected MIX4 CV, key ownership, queue pressure, cancellation,
+held edits and fresh handles at changed rates.
 
 ## Signal scenario coverage
 
@@ -54,11 +146,11 @@ These are software tests. The eight names come from [the committed simulations](
 
 | Scenario | Digital assertion here | Deferred and why |
 | --- | --- | --- |
-| `voice` | 220 Hz TRI → FOLD, two identical ENV copies and 8 V loop peak in the live edit and timing checks | ASR gate, buffered multiple, VCF, MIX4, gain and loading require models outside this rack. |
-| `env-full-depth` | AR spans 0–8 V. The processor tests check +5 V at full FOLD depth. The graph routes the same ENV to both CVs. | AO scaling, VCF and MIX4 saturation and load curves require their respective models. |
-| `pitch` | OSC at 220 Hz and timed TUNE changes stay aligned with the kernel. | No 1 V/oct jack, split, AB or scope impedance in revision 1. No cents error inferred. |
+| `voice` | 220 Hz TRI → FOLD → VCF → MIX4, 8 V ASR through B-MULT, raw floors and gain | Physical loading and analog calibration remain open. |
+| `env-full-depth` | AR spans 0–8 V. The processor tests check +5 V at full FOLD depth. The graph routes the same ENV to both CVs. | The DSP suite sweeps MIX4 depth. Physical AO, dry VCF gain and loading remain outside this rack. |
+| `pitch` | OSC at 220 Hz and timed TUNE changes stay aligned with the kernel. | Revision 2 tests 110, 220 and 440 Hz via pitch. Physical impedance and AB remain outside this test. |
 | `random-melody` | Deferred | No NOISE, sample and hold, AR EOC or OSC pitch jack. A loop alone cannot verify capture, droop or pitch. |
-| `gates` | A 100 Hz bipolar PUL gives 12 rising edges in 120 ms through a delayed test sink. Hysteresis suppresses chatter. | AR EOC, SIG and STG, OSC sync and a real sample-and-hold circuit are absent. |
-| `highest` | Deferred | No MINMAX, gated AR, MIX4 or VCF to evaluate crossings, OR, AND or gain. |
+| `gates` | A 100 Hz bipolar PUL gives 12 rising edges in 120 ms through a delayed test sink. Hysteresis suppresses chatter. | AR EOC and STG, OSC sync and a real sample-and-hold circuit are absent. |
+| `highest` | Deferred | MINMAX crossings, OR and AND need a separate processor. |
 | `mixdown` | SIN → FOLD in the study matrix. Concurrent TRI and SAW are checked by the processor suite. | No noise, AB selector, MIX5 or AO for leakage, summing or inverting gain. |
-| `selected-offset` | Deferred | No SEL-V, LFO range or VCF. The scenario's 500 Hz carrier also exceeds the 440 Hz sketch limit. |
+| `selected-offset` | Deferred | No SEL-V or LFO range. The scenario's 500 Hz carrier also exceeds the 440 Hz sketch limit. |
