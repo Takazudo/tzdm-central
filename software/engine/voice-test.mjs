@@ -7,6 +7,7 @@ import { migrateStudy } from '../contracts/patch.mjs'
 import { lesson as study } from '../contracts/lesson.mjs'
 import { voiceLesson } from '../contracts/voice-lesson.mjs'
 import { build } from './build.mjs'
+import { testPhysical } from './physical-test.mjs'
 import { testTopology } from './topology-test.mjs'
 import { compileRack } from './compile-v2.mjs'
 
@@ -117,6 +118,7 @@ function measure([tri, env, copy, , lp, raw], rate) {
 function matrix(api, temp, rates) {
   const trace = nativeTrace(temp)
   testTopology(api, trace)
+  testPhysical(api, trace)
   let frames = 0, probesChecked = 0, maxVolts = 0, maxMonitor = 0, monitorFloor = 0
   for (const rate of [...rates, 8000, 384000]) {
     for (const events of [false, true]) {

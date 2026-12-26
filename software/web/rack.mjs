@@ -4,6 +4,7 @@ import { compileRack } from '../engine/compile-v2.mjs'
 
 // Share ownership even if two independently hydrated islands bundle this file.
 const owner = Symbol.for('tzdm.audio.owner')
+let sessionId = 0
 const maxCommands = 128, releaseReserve = 16
 const integer = (value, max) => Number.isInteger(value) && value >= 0 && value <= max
 const abort = message => new DOMException(message, 'AbortError')
@@ -32,23 +33,36 @@ async function loadEngine(url, signal) {
   return WebAssembly.compile(await response.arrayBuffer())
 }
 
+function physicalState(v3, previous, text) {
+  const { mode, rack } = v3.openPatch(text)
+  if (mode !== 'physical') throw new Error('Legacy fan-out requires separate playback or explicit conversion')
+  const undo = previous ? [...previous.undo.slice(1 - v3.limits.undo), previous.active] : []
+  return { active: rack, undo: Object.freeze(undo) }
+}
+
 // Call on mount in the browser, once per consumer. No audio or asset requests
 // until start() runs synchronously in the user's click/key handler.
-export function mountRack(initial, { base = '/playground-audio/', sampleRate, notes = false } = {}) {
+export function mountRack(initial, { base = '/playground-audio/', sampleRate, notes = false, physical = false } = {}) {
   // Opt in explicitly. The original island still refuses v2 files.
-  const { importState, saveRack } = notes ? voice : legacy
+  notes ||= !!physical
+  const { importState, saveRack } = physical ? { importState: physicalState.bind(null, physical), saveRack: physical.saveRack }
+    : notes ? voice : legacy
+  const compile = physical ? physical.compile : compileRack
   const prepare = (previous, candidate) =>
     importState(previous, typeof candidate === 'string' ? candidate : saveRack(candidate))
   const replacements = new WeakSet()
   const directory = new URL(base, location.href)
   if (directory.origin !== location.origin || !directory.pathname.endsWith('/'))
     throw new Error('Expected a same-origin audio directory')
-  const states = new Set(), scopes = new Set()
+  const states = new Set(), scopes = new Set(), probes = new Set()
+  let recoverMuted = false
   let session = null, disposed = false
   let state = Object.freeze({
     ...prepare(null, initial), phase: 'stopped', sampleRate: null, requestedRate: sampleRate ?? null,
     generation: 0, appliedFrame: null, pending: false, muted: false, error: null,
   })
+
+  if (physical) compile(state.active, 1)
 
   function publish(change) {
     state = Object.freeze({ ...state, ...change })
@@ -63,6 +77,8 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
     clearTimeout(s.timeout)
     s.abort.abort()
     s.pending?.reject(reason)
+    s.gesture?.abandon(reason)
+    if (error && physical) recoverMuted = true
     for (const command of s.commands.values()) {
       clearTimeout(command.timeout)
       command.reject(reason)
@@ -99,6 +115,21 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
   function receive(s, data) {
     if (session !== s) return
     if (!data) return finish(s, new Error('Unreadable rack response'))
+    if (physical && data.type === 'probes') {
+      // Return credit even for a late packet from a previous selection.
+      if (data.session !== s.id || !Number.isSafeInteger(data.serial) || data.serial <= s.serial) return
+      s.serial = data.serial
+      post(s, { type: 'probeCredit', serial: data.serial })
+      if (!s.selection || data.generation !== state.generation || data.selection !== s.selection.id) return
+      const readings = s.selection.ids.map((id, i) => {
+        const { min, max, last, flags } = data.readings[i]
+        return { id, min, max, last, connected: !!(flags & 1),
+          normal: flags & 2 ? 'zero' : flags & 4 ? 'a-in' : null,
+          high: flags & 8 ? !!(flags & 16) : null }
+      })
+      notify(probes, { ...data, readings })
+      return
+    }
     if (data.type === 'scope') {
       notify(scopes, data)
       if (session === s) post(s, { type: 'credit' })
@@ -112,6 +143,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
         return finish(s, new Error('Invalid rack response'))
       clearTimeout(command.timeout)
       s.commands.delete(data.id)
+      if (data.type === 'selectProbes' && !data.code) s.selection = { id: data.id, ids: command.ids }
       if (data.type === 'panic' || data.type === 'resume') {
         s[data.type] = null
         if (!data.code && data.id > s.transport) {
@@ -123,7 +155,11 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
         const error = new Error(data.type + ' refused (' + data.code + ')')
         command.reject(error)
         if (data.type === 'noteOff' || data.type === 'panic') finish(s, error)
-      } else command.resolve({ generation: data.generation, frame: data.frame })
+      } else {
+        const receipt = { generation: data.generation, frame: data.frame }
+        if (physical) Object.assign(receipt, { session: s.id, sequence: data.id })
+        command.resolve(receipt)
+      }
       return
     }
     if (data.type === 'fatal') return finish(s, new Error(data.reason))
@@ -140,11 +176,15 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
       publish({ pending: false, error: data.cancelled ? null : error.message })
       return
     }
-    if (data.abi !== edit.history.active.version || !Number.isSafeInteger(data.frame) ||
+    if ((physical && data.physical !== true) || data.abi !== (physical ? 2 : edit.history.active.version) ||
+        !Number.isSafeInteger(data.frame) ||
         (state.generation ? data.frame <= state.appliedFrame : data.frame !== 0))
       return finish(s, new Error('Invalid graph acknowledgement'))
     s.pending = null
-    publish({ ...edit.history, generation: edit.generation, appliedFrame: data.frame, pending: false, phase: 'running',
+    s.selection = null
+    const muted = state.muted || (!state.generation && recoverMuted)
+    recoverMuted = false
+    publish({ ...edit.history, muted, generation: edit.generation, appliedFrame: data.frame, pending: false, phase: 'running',
       sampleRate: s.context.sampleRate, error: null })
     edit.resolve(edit.history.active)
   }
@@ -166,13 +206,14 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
     if (session !== s) return
     if (document.hidden || context.state !== 'running') throw new Error('Audio unavailable')
     const node = s.node = new AudioWorkletNode(context, 'tzdm-rack', {
-      numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [1], processorOptions: { module },
+      numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [1],
+      processorOptions: { module, physical: !!physical, session: s.id, muted: recoverMuted },
     })
     node.onprocessorerror = () => finish(s, new Error('Rack processor failed'))
     node.port.onmessageerror = () => finish(s, new Error('Unreadable rack response'))
     node.port.onmessage = event => receive(s, event.data)
     node.connect(context.destination)
-    post(s, { type: 'edit', generation: 1, plan: compileRack(state.active, 1) })
+    post(s, { type: 'edit', generation: 1, plan: compile(state.active, 1) })
   }
 
   async function start() {
@@ -180,7 +221,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
       throw new Error('Start from a user gesture on a visible page')
     if (session) return session.pending?.promise ?? state.active
     const pending = { ...deferred(), generation: 1, history: { active: state.active, undo: state.undo } }
-    const s = session = { pending, abort: new AbortController(), commands: new Map(), sequence: 0, latest: 1, transport: 0 }
+    const s = session = { id: ++sessionId, serial: 0, pending, abort: new AbortController(), commands: new Map(), sequence: 0, latest: 1, transport: 0 }
     const old = window[owner]
     window[owner] = stop
     old?.()
@@ -192,8 +233,8 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
     return pending.promise
   }
 
-  async function replace(candidate, expected, undo, reset = false) {
-    if (disposed || state.pending || expected !== state.active) throw new Error('Rack busy or changed')
+  async function replace(candidate, expected, undo, reset = false, gesture = null) {
+    if ((session?.gesture ?? null) !== gesture || disposed || state.pending || expected !== state.active) throw new Error('Rack busy or changed')
     if (undo && !state.undo.length) throw new Error('No edit to undo')
     let history = undo
       ? { active: state.undo.at(-1), undo: Object.freeze(state.undo.slice(0, -1)) }
@@ -207,7 +248,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
       history = { active: state.active, undo: state.undo }
     } else if (reset && !undo) replacements.add(history.active)
     const generation = (session?.latest ?? 0) + 1
-    const plan = compileRack(history.active, generation)
+    const plan = compile(history.active, generation)
     if (!session) {
       publish({ ...history, error: null, phase: 'stopped' })
       return history.active
@@ -225,7 +266,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
 
   // The response timestamps the target frame relative to this session's first
   // rendered graph. Nothing here is part of the patch, storage or undo list.
-  async function send(type, fields = {}) {
+  async function send(type, fields = {}, ids) {
     const s = session
     const release = type === 'noteOff'
     const transport = type === 'panic' || type === 'resume'
@@ -233,6 +274,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
     if (!s || state.phase !== 'running' || (type !== 'control' && !notes))
       throw new Error('Rack command unavailable')
     if (transport && s[type]) return s[type]
+    if (type === 'panic') s.gesture?.abandon(abort('Audition cancelled by panic'))
     if (!release && type !== 'panic' && (s.pending || s.panic || (state.muted && type !== 'resume')))
       throw new Error('Rack busy or muted')
     if (!transport && s.commands.size >= maxCommands + (release ? releaseReserve : 0)) {
@@ -245,26 +287,123 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
     // If the new image was refused, the old generation still needs its release.
     // If it was staged or already rendered, release the staged generation instead.
     const nextGeneration = s.pending?.generation ?? generation
-    const command = { ...deferred(), type, generation, nextGeneration }
+    const command = { ...deferred(), type, generation, nextGeneration, ids }
     if (transport) s[type] = command.promise
     // Later traffic must never extend a lost release's deadline.
     command.timeout = setTimeout(() => finish(s, new Error(type + ' acknowledgement timed out')),
-      release || type === 'panic' ? 1000 : 15000)
+      release || type === 'panic' || type === 'preview' || type === 'cancelPreview' ? 1000 : 15000)
     s.commands.set(id, command)
     post(s, { type, id, generation, nextGeneration, ...fields })
     return command.promise
   }
 
-  async function schedule(instance, key, value, offset = 0) {
+  function target(instance, key) {
     const modules = state.active.sound.modules
     const node = modules.findIndex(m => m.id === instance)
     const m = modules[node]
     const descriptor = m && voice.descriptorFor(m.model, m.revision)
     const slot = descriptor && typeof key === 'string' ? descriptor.slots.params.indexOf(key) : -1
-    if (slot < 0 || !integer(offset, 0xffffffff)) throw new RangeError('Invalid control or offset')
+    if (slot < 0) throw new RangeError('Invalid control or offset')
     const { min, max } = descriptor.model.params[key]
-    if (!Number.isFinite(value) || value < min || value > max) throw new RangeError('Invalid control value')
+    function check(value) {
+      if (!Number.isFinite(value) || value < min || value > max) throw new RangeError('Invalid control value')
+    }
+    return { node, slot, check }
+  }
+
+  async function schedule(instance, key, value, offset = 0) {
+    const { node, slot, check } = target(instance, key)
+    if (!integer(offset, 0xffffffff)) throw new RangeError('Invalid control or offset')
+    check(value)
     return send('control', { node, slot, value, offset })
+  }
+
+  async function selectProbes(ids, expected = state.active) {
+    if (!physical || expected !== state.active) throw new Error('Rack changed or unavailable')
+    if (!Array.isArray(ids) || ids.length > 8 || new Set(ids).size !== ids.length)
+      throw new RangeError('Expected up to eight distinct probes')
+    const names = [...ids]
+    const addresses = Uint32Array.from(names, id => physical.probeAddress(expected.sound.modules, id))
+    return send('selectProbes', { addresses }, names)
+  }
+
+  // One live gesture, one command on the port and one replaceable value.
+  // Coalesced callers share the receipt for the latest submitted value.
+  function beginAudition(instance, key, expected = state.active) {
+    const s = session
+    if (!physical || !s || s.gesture || state.pending || state.muted || s.panic ||
+        state.phase !== 'running' || expected !== state.active) throw new Error('Audition unavailable')
+    const { node, slot, check } = target(instance, key)
+    let flight, queued, heard = false, ending = false
+    const gesture = s.gesture = {
+      abandon(reason) {
+        ending = true
+        queued?.reject(reason)
+        queued = null
+        if (s.gesture === gesture) s.gesture = null
+      },
+    }
+    function dispatch(item) {
+      flight = item
+      send('preview', { node, slot, value: item.value }).then(receipt => {
+        heard = true
+        item.resolve({ ...receipt, value: item.value })
+      }, item.reject).then(() => {
+        flight = null
+        if (queued) {
+          const latest = queued
+          queued = null
+          dispatch(latest)
+        }
+      })
+    }
+    function preview(value) {
+      if (ending) return Promise.reject(abort('Audition ended'))
+      try { check(value) } catch (error) { return Promise.reject(error) }
+      if (flight) {
+        queued ??= deferred()
+        queued.value = value
+        return queued.promise
+      }
+      const item = { ...deferred(), value }
+      dispatch(item)
+      return item.promise
+    }
+    async function restore() {
+      if (s.gesture !== gesture || !heard) return
+      try { return await send('cancelPreview') }
+      catch (error) {
+        if (s.gesture === gesture) finish(s, error)
+        throw error
+      }
+    }
+    async function end(commit, value) {
+      if (ending) throw abort('Audition ended')
+      ending = true
+      queued?.resolve({ superseded: true })
+      queued = null
+      try {
+        if (flight) await flight.promise.catch(() => {})
+        if (s.gesture !== gesture) throw abort('Audition ended')
+        if (!commit) return await restore()
+        try {
+          check(value)
+          if (value === expected.sound.modules[node].params[key]) {
+            await restore()
+            return expected
+          }
+          const draft = structuredClone(expected)
+          draft.sound.modules[node].params[key] = value
+          return await replace(draft, expected, false, false, gesture)
+        } catch (error) {
+          await restore()
+          throw error
+        }
+      } finally {
+        if (s.gesture === gesture) s.gesture = null
+      }
+    }
+    return { preview, commit: value => end(true, value), cancel: () => end(false) }
   }
 
   // Owner 0..15 identifies an independent input (keyboard, each pointer, ...).
@@ -272,13 +411,13 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
   async function noteOn(owner, note, velocity = 127, offset = 0) {
     if (!integer(owner, 15) || !integer(note, 127) || !integer(velocity, 127) || !integer(offset, 0xffffffff))
       throw new RangeError('Invalid note, owner, velocity or offset')
-    if (state.active.version !== 2) throw new Error('Notes require a v2 rack')
+    if (!physical && state.active.version !== 2) throw new Error('Notes require a v2 rack')
     return send(velocity ? 'noteOn' : 'noteOff', { owner, note, velocity, offset })
   }
 
   async function cc1(value, offset = 0) {
     if (!integer(value, 127) || !integer(offset, 0xffffffff)) throw new RangeError('Invalid CC1 or offset')
-    if (state.active.version !== 2) throw new Error('CC1 requires a v2 rack')
+    if (!physical && state.active.version !== 2) throw new Error('CC1 requires a v2 rack')
     return send('cc1', { value, offset })
   }
 
@@ -302,6 +441,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
     get state() { return state },
     subscribe: listener => subscribe(states, listener),
     onScope: listener => subscribe(scopes, listener),
+    ...(physical && { beginAudition, selectProbes, onProbes: listener => subscribe(probes, listener) }),
     commit: (candidate, expected = state.active) => replace(candidate, expected, false),
     undo: () => replace(null, state.active, true),
     // Use reset for a lesson selection or a previously parsed import.
@@ -316,6 +456,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
       stop()
       states.clear()
       scopes.clear()
+      probes.clear()
     },
   }
 }

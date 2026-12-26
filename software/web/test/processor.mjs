@@ -18,9 +18,9 @@ globalThis.registerProcessor = (name, implementation) => {
 }
 await import('../worklet.mjs')
 
-export function processor(module, rate) {
+export function processor(module, rate, options) {
   globalThis.sampleRate = rate
-  return new Processor({ processorOptions: { module } })
+  return new Processor({ processorOptions: { module, ...options } })
 }
 
 export function testProcessor(module) {
