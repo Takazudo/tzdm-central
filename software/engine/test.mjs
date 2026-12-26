@@ -27,6 +27,25 @@ function wasm(path) {
   return api
 }
 
+async function packageBoundary() {
+  for (const entry of ['compile', 'compile-v2', 'compile-v3', 'build']) {
+    assert.equal(await import('@tzdm/engine/' + entry), await import('./' + entry + '.mjs'))
+  }
+  const api = await import('@tzdm/engine/compile-v3')
+  assert.deepEqual(Object.keys(api), ['compilePhysicalRack', 'physicalRuntime'])
+  const { compilePhysicalRack, physicalRuntime } = api
+  assert.equal(physicalRuntime.compile, compilePhysicalRack)
+  const { voiceLesson } = await import('@tzdm/contracts/voice-lesson')
+  const { rack } = physicalRuntime.openPatch(JSON.stringify(voiceLesson.patch))
+  assert.deepEqual(compilePhysicalRack(rack, 37), combined(voiceLesson.patch, 37))
+  assert.equal(physicalRuntime.probeAddress(rack.sound.modules, 'motion.sig'), 265)
+  for (const path of ['compile-v3.mjs', 'physical-test', 'physical-test.mjs', 'voice-test.mjs',
+    'measure.mjs', 'engine.cpp', 'engine.h', 'probes.hpp', 'package.json']) {
+    await assert.rejects(import('@tzdm/engine/' + path), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
+  }
+  console.log('PASS engine package exports, physical compiler and runtime, private paths blocked')
+}
+
 function contracts() {
   assert.deepEqual([limits.modules, limits.cables, limits.idLength], [32, 64, 48])
   for (const [name, model] of Object.entries(host.models)) {
@@ -150,6 +169,7 @@ function compare(api, rack, rate, block, wave, route) {
 }
 
 try {
+  await packageBoundary()
   contracts()
   instrumented()
   const engine = join(temp, 'engine.wasm')
