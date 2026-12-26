@@ -25,6 +25,8 @@ It keeps two kinds of knowledge side by side:
 - **Authored documentation** under `doc/src/content/docs/`: the project brief, architecture, research, decisions, verification plans and the next-actions handoff.
 - **Exact-component evidence** under `.claude/skills/`: one owner bundle per exact component, with sources, facts, verdicts, coverage and pin maps. The component pages under `/docs/components/` are generated from it and never edited by hand.
 
+For the proposed standalone Playground, see the [software roadmap, interaction tests and implementation prompts](software/roadmap/README.md).
+
 ## Commands
 
 | Command | What it does |
