@@ -1,0 +1,198 @@
+"""Synthetic join tests only. No device, layout or source here is a proposal."""
+import copy
+import json
+import tempfile
+from pathlib import Path
+
+from .circuits import check_circuit
+from .contract import ROLES, decode, digest, require
+from .designs import MINIMUM, check_design
+from .groups import load_all, load_group, owned
+
+TEST = "Synthetic contract test only"
+PILOTS = {
+    "P001": (["tTIE1", "tTIE2", "tTIE3", "tTIE4"], ["iSTART", "tONCE", "oDONE"]),
+    "P061": (["oLAST", "iCLEAR"], ["oSTILL", "kDWELL"]),
+    "P106": (["iFREEZ"], ["oRANK"]),
+    "P130": (["iONCE"], ["tREV"]),
+}
+REMOVALS = {"P021": ("sWINDOW", ["sWINA", "sWINB"]), "P055": ("iPACE", ["iHI", "iLO"]),
+            "P059": ("sOPEN", ["sRATE", "sSPAN"]), "P069": ("sPULL", ["sUP", "sDOWN"]),
+            "P080": ("oCLAP", ["kPAN", "oL", "oR"])}
+
+
+def fixture(identity):
+    key = identity["key"]
+    header = dict(version=1, hold=True, tests="NOT RUN", key=key, family=identity["family"])
+    controls, needs, lines = [], [], []
+
+    def add(instance, block, kind, role, panel):
+        needs.append(dict(id=instance, block=block, role=role, kind=kind, terminals=TEST))
+        fields = ["manufacturer", "mpn", "suffix", "package", "supplier", "order_code", "assembly"]
+        gaps = [dict(field=k, consequence=TEST, resolve=TEST) for k in fields]
+        lines.append(dict(id="line-" + instance, board_role=block, description=TEST,
+                          value_spec=TEST, tolerance=TEST, rating=TEST, manufacturer=None,
+                          mpn=None, package=None, suffix=None, supplier=None, order_code=None,
+                          assembly="unresolved", rationale=TEST, evidence=["test"], gaps=gaps,
+                          instances=[instance], qty=1, controls=panel))
+
+    for i, k in enumerate(identity["controls"] + ["extra-status"]):
+        role = ROLES.get(k[0], "indicator")
+        label = "LEGEND" if i == 0 else k[1:]
+        controls.append(dict(id=k, label=label, role=role, role_alias=None, reason=TEST, function=TEST,
+                             priority="live", range=TEST, normal=TEST, load=TEST, lamp=TEST,
+                             states=["low", "high"] if k.startswith("t") else [],
+                             centre_zero=k.startswith("b"), block="front", instance=f"p{i}"))
+        add(f"p{i}", "front", "front", role, [k])
+    for part, block, kind in [("cap", "rear", "passive"), ("chip", "rear", "ic"),
+                              ("a", "front", "mate"), ("b", "rear", "mate")]:
+        add(part, block, kind, TEST, [])
+    blocks = [dict(id=k, board=k, domain="mixed", purpose=TEST, behavior=TEST, topology=TEST,
+                   instances=[n["id"] for n in needs if n["block"] == k]) for k in ("front", "rear")]
+    edge = dict(source="front", destination="rear", signal="test", kind=TEST,
+                output="send", input="receive", link="ab")
+    diagram = dict(blocks=blocks, edges=[edge], drawing="diagram.svg")
+    link = dict(id="ab", first="a", second="b", signals=["test"])
+    chip = dict(instance="chip", capacity=2, used=[dict(slot="A", function="buffer")],
+                unused=[dict(slot="B", function="parked")], bypass=["cap"])
+    population = dict(needs=needs, lines=lines, channels=[chip], links=[link], fitted=len(needs),
+                      extras=[dict(id="knob", category="finish", description=TEST, qty=1,
+                                   controls=[controls[0]["id"]])], csv=key + ".csv")
+    source = dict(id="test", authority="project", url="https://example.invalid/test", revision="test",
+                  date="2000-01-01", locator=TEST, conditions=TEST, verdict="UNSOURCED")
+    behavior = dict.fromkeys("timing startup reset simultaneous clipping inactive failure recovery "
+                             "impedance depth_with_cable processing".split(), TEST)
+    circuit = dict(**header, delta=copy.deepcopy(identity["delta"]), patch=TEST,
+                   controls=controls[:-1], supplemental=controls[-1:], population=population,
+                   sources=[source], analysis="analysis.md", diagram=diagram, behavior=behavior,
+                   calculations=[dict(subject=TEST, formula="1 + 1", result=2, units=TEST,
+                                      assumptions=TEST)],
+                   experiment=dict(risk=TEST, procedure=TEST, criterion=TEST))
+    layouts = []
+    for name, cols in [("Compact", 5), ("Play", 4)]:
+        points = [dict(control=k["id"], x=6 + i % cols * 12, y=8 + i // cols * 13,
+                       rotation=0, group=TEST) for i, k in enumerate(controls)]
+        margins = [dict(check=k, pair=TEST, required_mm=v, actual_mm=v+1, basis=TEST)
+                   for k, v in MINIMUM.items()]
+        views = {k: name + "-" + k + ".svg" for k in ("visual_evidence", "cut", "plugged", "print")}
+        layouts.append(dict(id=name, hp=14, width_mm=70.8, height_mm=128.5, width_source=TEST,
+                            grouping=name, cable_path=TEST, reach=TEST, margins=margins,
+                            generator_errors=[], parts=points, **views, **{"pass": True}))
+    limit = dict(check="body", pair=TEST, required_mm=0, actual_mm=-1, basis=TEST)
+    design = dict(**header, circuit_sha256=digest(circuit), gesture=TEST, reject_test=TEST,
+                  layouts=layouts, selected="Compact", selection_reason=TEST,
+                  rejections=[dict(hp=12, why=TEST, limit=limit)], width_history="history.md",
+                  comparison="comparison.md")
+    return circuit, design
+
+
+def reject(reason, operation):
+    try:
+        operation()
+    except ValueError as error:
+        if reason in str(error):
+            return
+        raise
+    raise RuntimeError(f"accepted invalid fixture: {reason}")
+
+
+def mutations(identity):
+    circuit, design = fixture(identity)
+    bad_circuits = [
+        ("printed labels", lambda c: c["controls"][1].update(label="legend")),
+        ("missing or extra", lambda c: c["diagram"].pop("edges")),
+        ("connector signals", lambda c: c["diagram"]["edges"].clear()),
+        ("stale delta", lambda c: c["delta"]["add"].pop()),
+        ("fitted ledger", lambda c: c["population"]["lines"].pop(-4)),
+        ("block ledger", lambda c: c["population"]["needs"].pop(-4)),
+        ("IC capacity", lambda c: c["population"]["channels"][0]["used"].append(dict(slot="C", function=TEST))),
+        ("channel slot", lambda c: c["population"]["channels"][0]["unused"][0].update(slot="A")),
+        ("alias reason", lambda c: c["controls"][0].update(reason=None)),
+        ("connector end", lambda c: c["population"]["links"][0].update(second="a")),
+        ("control assignment", lambda c: c["population"]["lines"][0].update(controls=[])),
+        ("front role", lambda c: c["controls"][0].update(role="output")),
+        ("quantity", lambda c: c["population"]["lines"][0].update(qty=2)),
+        ("expected", lambda c: c.update(hold=False)),
+        ("expected", lambda c: c.update(hold=1)),
+        ("extra", lambda c: c.update(released=True)),
+    ]
+    bad_designs = [
+        ("cloned layout", lambda d: d["layouts"][1].update(parts=d["layouts"][0]["parts"])),
+        ("insufficient margin", lambda d: d["layouts"][0]["margins"][0].update(actual_mm=0.59)),
+        ("missing margins", lambda d: d["layouts"][1].update(margins=[])),
+        ("finite", lambda d: d["layouts"][0]["parts"][0].update(y=float("nan"))),
+        ("generator errors", lambda d: d["layouts"][0]["generator_errors"].append("collision")),
+        ("panel set", lambda d: d["layouts"][0]["parts"].pop()),
+        ("wider selection", lambda d: d["layouts"][0].update(hp=16, width_mm=81)),
+        ("stale circuit", lambda d: d.update(circuit_sha256="wrong")),
+        ("expected", lambda d: d.update(tests="PASSED")),
+    ]
+    for reason, mutate in bad_circuits:
+        c = copy.deepcopy(circuit)
+        mutate(c)
+        reject(reason, lambda: check_circuit(c, identity))
+    for reason, mutate in bad_designs:
+        d = copy.deepcopy(design)
+        mutate(d)
+        reject(reason, lambda: check_design(d, circuit))
+    print(f"Rejected {len(bad_circuits) + len(bad_designs)} circuit and design mutations")
+
+
+def populate(root, identities):
+    for tool in ("circuit-tools", "panel-tools"):
+        (root / tool).mkdir()
+        (root / tool / "validate.py").write_text(
+            "def validate_group(directory, circuits, designs):\n"
+            "    if len(circuits) != 15 or len(designs) != (15 if directory.name[0]=='D' else 0):\n"
+            "        raise ValueError('plugin arguments')\n", encoding="utf-8")
+    groups = {}
+    for identity in identities.values():
+        c, d = fixture(identity)
+        for group, row in [(identity["circuit_group"], c), (identity["design_group"], d)]:
+            folder = root / group
+            if group not in groups:
+                folder.mkdir()
+                groups[group] = []
+                files = [c["analysis"], c["diagram"]["drawing"]] if row is c else [
+                    d["width_history"], d["comparison"],
+                    *(x[k] for x in d["layouts"] for k in ("visual_evidence", "cut", "plugged", "print"))]
+                for path in files:
+                    (folder / path).write_text(TEST, encoding="utf-8")
+            groups[group].append(row)
+        pop = c["population"]
+        csv = "instance,line\n" + "".join(f"{i},{line['id']}\n" for line in pop["lines"]
+                                          for i in line["instances"])
+        (root / identity["circuit_group"] / pop["csv"]).write_text(csv, encoding="utf-8")
+    for group, rows in groups.items():
+        (root / group / "records.json").write_text(json.dumps(rows), encoding="utf-8")
+
+
+def self_test(data):
+    _, identities = data
+    for study, changes in PILOTS.items():
+        for version, additions in zip(("A", "B"), changes):
+            require(identities[f"{study}-{version}"]["delta"] == dict(add=additions, remove=[]),
+                    f"{study} pilot")
+    for study, (old, additions) in REMOVALS.items():
+        require(identities[study + "-B"]["delta"] == dict(add=additions, remove=[old]),
+                f"{study} removal")
+    mutations(identities["P001-A"])
+    reject("duplicate", lambda: decode('{"hold":false,"hold":true}'))
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        populate(root, identities)
+        index, rows = load_all(root, data)
+        require(len(index) == 390 and sum(len(r["controls"]) for r in rows) == 4763, "projection")
+        load_group(root, data, "C01")
+        reject("unsafe path", lambda: owned(root, "C01/../D01/records.json"))
+        first = root / "C01/records.json"
+        rows_c = decode(first.read_text(encoding="utf-8"))
+        first.write_text(json.dumps(rows_c[:-1]), encoding="utf-8")
+        reject("exactly its 15", lambda: load_all(root, data))
+        first.write_text(json.dumps(rows_c), encoding="utf-8")
+        (root / "panel-tools/validate.py").write_text("def validate_group(*a): return False\n")
+        reject("must raise", lambda: load_group(root, data, "D01"))
+        (root / "C01/diagram.svg").unlink()
+        reject("missing or empty", lambda: load_group(root, data, "C01"))
+    print("Verified pilot changes, ownership, plugin failure, JSON keys, paths and partial rejection")
+    return rows
