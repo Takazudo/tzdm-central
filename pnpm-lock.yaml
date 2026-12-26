@@ -24,6 +24,18 @@ importers:
         specifier: 4.173.1
         version: 4.173.1(@types/node@22.20.8)
 
+  apps/playground:
+    dependencies:
+      '@tzdm/contracts':
+        specifier: workspace:*
+        version: link:../../software/contracts
+      '@tzdm/engine':
+        specifier: workspace:*
+        version: link:../../software/engine
+      '@tzdm/web-audio':
+        specifier: workspace:*
+        version: link:../../software/web
+
   doc:
     dependencies:
       '@takazudo/zfb':
@@ -57,6 +69,34 @@ importers:
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
+
+  software/contracts: {}
+
+  software/editor:
+    dependencies:
+      '@tzdm/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@tzdm/panels':
+        specifier: workspace:*
+        version: link:../panels
+
+  software/engine:
+    dependencies:
+      '@tzdm/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
+  software/panels: {}
+
+  software/web:
+    dependencies:
+      '@tzdm/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@tzdm/engine':
+        specifier: workspace:*
+        version: link:../engine
 
 packages:
 
