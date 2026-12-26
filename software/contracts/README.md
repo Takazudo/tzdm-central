@@ -64,6 +64,6 @@ An editable rack has `format`, `version`, `sound` and optionally `view` and `bin
 
 ### When inputs change
 
-The [binding checks](test/bindings.test.mjs) compare the five relevant module records with [the reviewed design](https://github.com/Takazudo/tzdm-central/tree/e73ff767071c5dbdc38c37f517a716f67aa654d4). Each fingerprint covers the hub entry, panel rows sorted by ascending U and jack record, serialized together as a JSON array. The checks also hash each real SVG and verify the board commits, refs, coordinates and directions. Review a changed design against the new board pin. Update affected variants, revisions and tests together. Never restore a board or generated export from an older snapshot to pass this check.
+The [binding checks](test/bindings.test.mjs) compare the five relevant module records with [the reviewed design](https://github.com/Takazudo/tzdm-central/tree/4868036690ae9fb675e6678b04e219fc9f9aa3bd). Each fingerprint covers the hub entry, panel rows sorted by ascending U and jack record, serialized together as a JSON array. The checks also hash each real SVG and verify the board commits, refs, coordinates and directions. Review a changed design against the new board pin. Update affected variants, revisions and tests together. Never restore a board or generated export from an older snapshot to pass this check.
 
 Keep the study schema fixed. A future incompatible contract needs a new version and an explicit migration. Retain existing IDs and host slots, including reserved ones, when adding support.

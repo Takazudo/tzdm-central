@@ -21,6 +21,7 @@ Two separate things live in this folder:
 4. Run `node catalog/where-used.mjs --check` and review the difference.
 5. Refresh the panel viewer: `python3 panels/export.py <folder>` ([panels/README.md](../panels/README.md#the-panel-viewer)).
 6. Run the patches and commit their results: [signals/README.md](../signals/README.md#after-a-module-changes).
+7. Run `pnpm test:contracts`. When OSC, AR, FOLD or a multiple changed, review the change and update its pins: [when inputs change](../software/contracts/README.md#when-inputs-change).
 
 ## Change a shared part
 
