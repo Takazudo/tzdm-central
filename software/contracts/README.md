@@ -131,3 +131,50 @@ VCF GAIN controls the dry OUT path. Closing it would leave LP sounding. Only FRE
 For the provisional MIX4 law, channel gain is `clamp(level1 + depth × cv1 / 5, 0, 1)` before master. With signed depth `2w − 1`, travel 0.8125 maps 8 V to a nominal 5 V. Full depth reaches nominal full gain at 5 V and flattens the remaining rise. The [stored simulations](../../signals/results.json) use a [97% threshold](../../signals/patches.py). They found 7.883 V for MIX4 in `voice` and 4.815 V at full depth in `env-full-depth`. These are circuit simulation values. Digital cutoff, gain curves and timing need separate characterization, and physical pot law remains unmeasured.
 
 The [binding checks](test/bindings.test.mjs) add MIX4 and VCF projections from [the R01 main baseline](https://github.com/Takazudo/tzdm-central/tree/9036c32d7a0942b117c37d07c77e94894e9da71c). They retain all five earlier fingerprints and check the active centres against the SVG cutouts. [Contract tests](test/rack-v2.test.mjs) cover persistence and slots. Kernel parity belongs to [B](https://github.com/Takazudo/tzdm-central/issues/87), binary plans and events to [C](https://github.com/Takazudo/tzdm-central/issues/88), Web Audio to [D](https://github.com/Takazudo/tzdm-central/issues/89) and the editor to [E](https://github.com/Takazudo/tzdm-central/issues/90).
+
+## R03 A · Physical rack v3
+
+The [v3 contract](rack-v3.mjs) is opt-in. It has no storage, audio or browser dependencies. The existing Playground continues to use its frozen readers and lessons. This is the contract boundary for [#95](https://github.com/Takazudo/tzdm-central/issues/95) under [#94](https://github.com/Takazudo/tzdm-central/issues/94).
+
+### Open, edit and save
+
+```js
+import { connect, encodeRack, exportOriginal, movePlug, openPatch } from './rack-v3.mjs'
+import { lesson } from './lesson.mjs'
+
+const opened = openPatch(JSON.stringify(lesson.patch))
+const original = exportOriginal(opened)
+const moved = movePlug(opened.rack, 'cable-1', 'source.tri', 'source.saw')
+const next = connect(moved, 'tone.bias-cv', 'source.tri', [opened.rack])
+const bytes = encodeRack(next)
+```
+
+Pass the original string or Uint8Array. Check file size before reading it. The absolute ceiling is 128 KiB, reduced to 32 KiB for the study and racks v1/v2. Reject malformed UTF-8, BOMs, repeated decoded member names and nesting over 32 containers. The result includes the source format and version, exact original text, mode and frozen rack. Keep it separate from the document. Adopt a candidate only after success and any required engine acknowledgement. The caller owns revision checks, history, persistence, playback and recovery of unreadable originals.
+
+- In `physical` mode, `validateRack(rack)` checks the full v3 document. `saveRack` returns compact text, `encodeRack` its UTF-8 bytes. Both validate before encoding. Sort object keys in ascending ASCII order, preserve all array order, use ECMAScript JSON number spelling (finite binary64, negative zero becomes 0), then append one LF. See the [feedback example](test/vectors-v3/feedback.json). No other fields are accepted.
+- The [descriptor](test/vectors-v3/descriptor.json) keeps the eight exact tuples, active parameters and ports, test outputs, dimensions in U and HP, engine codes and sparse host slots. Only canonical addresses work. Signal roles describe use. Every free OUT can drive any free IN, including one on its own module. A monitor taps a module output or is null. A test output can originate one cable and cannot be monitored. `inputConnection` distinguishes a plugged input from its normal even at zero volts. Passive contacts remain unsupported.
+- Modules keep their v2 fields in sound execution order. Cables add a stable `id` alongside `from` and `to`. The two identity sets are disjoint. New IDs follow the existing lowercase slug grammar. `connect` accepts either start. `movePlug` and `unplug` check the cable ID and exact existing end. A reroute changes only one endpoint. A drop on the same socket returns the original rack.
+- Pass reachable undo and redo racks as the final argument of `connect` and `duplicateInstance` to reserve historical IDs. Duplication takes a source ID and `{ row, left, x, y }`, copying the pinned settings without connections or automation. `removeInstance` clears both positions, incident edges and any tap on the removed module. Commands return candidates without writing history or mutating the source.
+- Each instance requires one rack placement and one diagram position. Rows have `id, u, hp` with U of 1 or 3 and 1–512 HP. A placement has `id, row, left, locked`. Use integer left HP, exact variant width and height, and no overlaps. `movePlacement` checks a single move to free space. A locked placement refuses moves and removal. Diagram `id, x, y` and each camera's `panX, panY` use ±16384 world units. Zoom is ⅛–8. Assign the test strip and monitor the reserved presentation IDs in the descriptor.
+- `bindings.legacy` preserves up to 32 opaque `id, kind, target` records. No automatic slot assignment. `bindings.macros` holds up to eight unique `slot, target` pairs, numbered 1–8. Active targets are unique instance.parameter addresses. Removal sets target to null and stores its old address as `orphan`. Its instance ID stays reserved. Undo by reopening the exact prior snapshot. No live events or device details belong in either list.
+
+### Legacy recovery
+
+Study input first passes the frozen migration. For rack input preserve saved sound order and all pins. Allocate cable IDs in edge order, skipping used identities. Pack a 3U row in module order with a default budget of 84 HP or the occupied width if larger. Retain all saved positions and the old camera in Diagram. Fill gaps by upstream layer, collapsing cycles and breaking ties by ASCII ID. The rack camera starts at the origin at 1×. [R01](test/vectors-v3/r01.json) occupies 20 HP and [R02](test/vectors-v3/r02.json) occupies 40 HP.
+
+In `legacy` mode keep the v1/v2 rack read-only for original playback and print. Present every element of `opened.conflicts` by origin and destination. For either mode, `exportOriginal(opened)` recovers unchanged source text. Pass the current candidate as a second argument to check for a lossy downgrade. A refusal lists changed sections in `error.details.differences`.
+
+```js
+import { previewConversion } from './rack-v3.mjs'
+
+// Example for the legacy-playback case in cases.json, after explicit selection.
+const preview = previewConversion(opened.original, { remove: [], split: ['@test.gate'], hp: 42 })
+// Present preview.report and wait for confirmation before taking the copy.
+const editableCopy = preview.confirm()
+```
+
+List every selected edge ID to remove. Name each still-branched origin once in `split`. Choose a row budget explicitly. The preview places real pinned 2 HP B-MULTs, using three outputs per bank and the B normal. Additional multiples consume the shallowest free socket first. Review removed edges, exact placements and cables, HP, module and cable budgets, route delays in samples, the ±10 V modeled limit and binding counts. A capacity error carries the budget in `details.report`. Confirmation returns a frozen v3 copy. Timing and range may change. Never overwrite the old source.
+
+### Portable verification
+
+Run `pnpm test:contracts` from the root. Under [test/vectors-v3](test/vectors-v3/), verify `sha256sum -c SHA256SUMS`. Read each [case](test/vectors-v3/cases.json) as raw UTF-8 from `text` or bytes decoded from `hex`. Compare canonical output with `file` byte for byte twice, legacy playback with `conflicts`, or errors with `code` and `path`. [PatchError codes](test/vectors-v3/diagnostics.json) are stable. Paths use JSON Pointer, empty for the whole input. Human-readable messages are explanatory. The simultaneous-capacity test uses 32 modules, 64 cables, 32 rows, 32 legacy records, eight macros and 48-character IDs. A separate conservative calculation bounds every supported encoding. These checks cover the JS contract. Native replay, physical plan validation and session transactions have separate owners.
