@@ -1,10 +1,12 @@
-import { models } from '../contracts/models.mjs'
-import { importState, saveRack } from '../contracts/patch.mjs'
-import { compileRack, slots } from '../engine/compile.mjs'
+import * as legacy from '../contracts/patch.mjs'
+import * as voice from '../contracts/rack-v2.mjs'
+import { compileRack } from '../engine/compile-v2.mjs'
 
 // Share ownership even if two independently hydrated islands bundle this file.
 const owner = Symbol.for('tzdm.audio.owner')
-const maxControls = 128
+const maxCommands = 128, releaseReserve = 16
+const integer = (value, max) => Number.isInteger(value) && value >= 0 && value <= max
+const abort = message => new DOMException(message, 'AbortError')
 
 function notify(listeners, value) {
   for (const listener of listeners) {
@@ -22,10 +24,6 @@ function deferred() {
   return { promise, resolve, reject }
 }
 
-function prepare(previous, candidate) {
-  return importState(previous, typeof candidate === 'string' ? candidate : saveRack(candidate))
-}
-
 async function loadEngine(url, signal) {
   const response = await fetch(url, { signal, mode: 'same-origin', redirect: 'error' })
   if (!response.ok) throw new Error('Rack engine HTTP ' + response.status)
@@ -36,7 +34,12 @@ async function loadEngine(url, signal) {
 
 // Call on mount in the browser, once per consumer. No audio or asset requests
 // until start() runs synchronously in the user's click/key handler.
-export function mountRack(initial, { base = '/playground-audio/', sampleRate } = {}) {
+export function mountRack(initial, { base = '/playground-audio/', sampleRate, notes = false } = {}) {
+  // Opt in explicitly. The original island still refuses v2 files.
+  const { importState, saveRack } = notes ? voice : legacy
+  const prepare = (previous, candidate) =>
+    importState(previous, typeof candidate === 'string' ? candidate : saveRack(candidate))
+  const replacements = new WeakSet()
   const directory = new URL(base, location.href)
   if (directory.origin !== location.origin || !directory.pathname.endsWith('/'))
     throw new Error('Expected a same-origin audio directory')
@@ -44,7 +47,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate } =
   let session = null, disposed = false
   let state = Object.freeze({
     ...prepare(null, initial), phase: 'stopped', sampleRate: null, requestedRate: sampleRate ?? null,
-    generation: 0, pending: false, error: null,
+    generation: 0, appliedFrame: null, pending: false, muted: false, error: null,
   })
 
   function publish(change) {
@@ -56,12 +59,15 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate } =
     if (s !== session || !s) return
     session = null
     if (window[owner] === stop) delete window[owner]
-    const reason = error ?? new DOMException('Rack stopped', 'AbortError')
+    const reason = error ?? abort('Rack stopped')
     clearTimeout(s.timeout)
     s.abort.abort()
     s.pending?.reject(reason)
-    for (const control of s.controls.values()) control.reject(reason)
-    s.controls.clear()
+    for (const command of s.commands.values()) {
+      clearTimeout(command.timeout)
+      command.reject(reason)
+    }
+    s.commands.clear()
     const { context, node } = s
     if (node) {
       node.onprocessorerror = node.port.onmessage = node.port.onmessageerror = null
@@ -74,6 +80,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate } =
       if (context.state !== 'closed') context.close().catch(() => {})
     }
     publish({ phase: error ? 'error' : 'stopped', generation: 0, pending: false, sampleRate: null,
+      muted: false, appliedFrame: null,
       error: error?.message ?? null })
   }
 
@@ -91,21 +98,32 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate } =
 
   function receive(s, data) {
     if (session !== s) return
+    if (!data) return finish(s, new Error('Unreadable rack response'))
     if (data.type === 'scope') {
       notify(scopes, data)
       if (session === s) post(s, { type: 'credit' })
       return
     }
-    if (data.type === 'control') {
-      const command = s.controls.get(data.id)
-      if (!command) return
-      s.controls.delete(data.id)
-      if (!s.pending) {
-        if (s.controls.size) deadline(s)
-        else clearTimeout(s.timeout)
+    if (data.id !== undefined) {
+      const command = s.commands.get(data.id)
+      if (!command || command.type !== data.type ||
+          (data.generation !== command.generation && data.generation !== command.nextGeneration)) return
+      if (!Number.isSafeInteger(data.frame) || data.frame < 0 || !integer(data.code, 5))
+        return finish(s, new Error('Invalid rack response'))
+      clearTimeout(command.timeout)
+      s.commands.delete(data.id)
+      if (data.type === 'panic' || data.type === 'resume') {
+        s[data.type] = null
+        if (!data.code && data.id > s.transport) {
+          s.transport = data.id
+          publish({ muted: data.type === 'panic' })
+        }
       }
-      if (data.code) command.reject(new Error('Control refused (' + data.code + ')'))
-      else command.resolve()
+      if (data.code) {
+        const error = new Error(data.type + ' refused (' + data.code + ')')
+        command.reject(error)
+        if (data.type === 'noteOff' || data.type === 'panic') finish(s, error)
+      } else command.resolve({ generation: data.generation, frame: data.frame })
       return
     }
     if (data.type === 'fatal') return finish(s, new Error(data.reason))
@@ -113,17 +131,20 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate } =
     if (!edit || data.generation !== edit.generation) return
     if (data.type !== 'applied' && data.type !== 'rejected') return
     if (s.context.state !== 'running' || document.hidden) return stop()
-    if (!s.controls.size) clearTimeout(s.timeout)
+    clearTimeout(s.timeout)
     if (data.type === 'rejected') {
-      const error = new Error('Graph refused (' + data.code + ')')
+      const error = data.cancelled ? abort('Edit cancelled by panic') : new Error('Graph refused (' + data.code + ')')
       if (!state.generation) return finish(s, error)
       s.pending = null
       edit.reject(error)
-      publish({ pending: false, error: error.message })
+      publish({ pending: false, error: data.cancelled ? null : error.message })
       return
     }
+    if (data.abi !== edit.history.active.version || !Number.isSafeInteger(data.frame) ||
+        (state.generation ? data.frame <= state.appliedFrame : data.frame !== 0))
+      return finish(s, new Error('Invalid graph acknowledgement'))
     s.pending = null
-    publish({ ...edit.history, generation: edit.generation, pending: false, phase: 'running',
+    publish({ ...edit.history, generation: edit.generation, appliedFrame: data.frame, pending: false, phase: 'running',
       sampleRate: s.context.sampleRate, error: null })
     edit.resolve(edit.history.active)
   }
@@ -155,11 +176,11 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate } =
   }
 
   async function start() {
-    if (disposed || document.hidden || navigator.userActivation?.isActive === false)
+    if (disposed || document.hidden || navigator.userActivation?.isActive !== true)
       throw new Error('Start from a user gesture on a visible page')
     if (session) return session.pending?.promise ?? state.active
     const pending = { ...deferred(), generation: 1, history: { active: state.active, undo: state.undo } }
-    const s = session = { pending, abort: new AbortController(), controls: new Map(), sequence: 0 }
+    const s = session = { pending, abort: new AbortController(), commands: new Map(), sequence: 0, latest: 1, transport: 0 }
     const old = window[owner]
     window[owner] = stop
     old?.()
@@ -171,14 +192,21 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate } =
     return pending.promise
   }
 
-  async function replace(candidate, expected, undo) {
+  async function replace(candidate, expected, undo, reset = false) {
     if (disposed || state.pending || expected !== state.active) throw new Error('Rack busy or changed')
     if (undo && !state.undo.length) throw new Error('No edit to undo')
-    const history = undo
+    let history = undo
       ? { active: state.undo.at(-1), undo: Object.freeze(state.undo.slice(0, -1)) }
       : prepare(state, candidate)
-    if (!undo && saveRack(history.active) === saveRack(state.active)) return state.active
-    const generation = state.generation + 1
+    // File imports and lesson/reset boundaries invalidate even matching IDs.
+    // Undo across a boundary must not move a new held key back into the old lesson.
+    if (notes && (undo ? replacements.has(state.active) : typeof candidate === 'string')) reset = true
+    const equal = !undo && saveRack(history.active) === saveRack(state.active)
+    if (equal) {
+      if (!reset || !session) return state.active
+      history = { active: state.active, undo: state.undo }
+    } else if (reset && !undo) replacements.add(history.active)
+    const generation = (session?.latest ?? 0) + 1
     const plan = compileRack(history.active, generation)
     if (!session) {
       publish({ ...history, error: null, phase: 'stopped' })
@@ -186,37 +214,82 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate } =
     }
     const s = session
     const remap = state.active.sound.modules.map(old =>
-      history.active.sound.modules.findIndex(next => next.id === old.id && next.model === old.model))
+      history.active.sound.modules.findIndex(next =>
+        next.id === old.id && next.model === old.model && next.revision === old.revision))
     const pending = s.pending = { ...deferred(), generation, history }
+    s.latest = generation // never reuse a rejected or panic-cancelled generation
     deadline(s)
-    publish({ pending: true, error: null })
-    if (session === s) post(s, { type: 'edit', plan, generation, remap })
+    // Post before notifying subscribers. Even a synchronous key-up or panic
+    // from a subscriber will follow this edit on the same ordered port.
+    post(s, { type: 'edit', plan, generation, remap, reset })
+    if (session === s) publish({ pending: true, error: null })
     return pending.promise
   }
 
-  // Transient, timestamped modulation in engine units. Persistent knob edits
-  // go through commit() so save, print and undo use the acknowledged settings.
-  async function schedule(instance, key, value, offset = 0) {
+  // The response timestamps the target frame relative to this session's first
+  // rendered graph. Nothing here is part of the patch, storage or undo list.
+  async function send(type, fields = {}) {
     const s = session
-    if (!s || state.pending || s.controls.size >= maxControls) throw new Error('Control queue unavailable')
+    const release = type === 'noteOff'
+    const transport = type === 'panic' || type === 'resume'
+    if (notes && type === 'panic' && state.phase === 'starting') return stop()
+    if (!s || state.phase !== 'running' || (type !== 'control' && !notes))
+      throw new Error('Rack command unavailable')
+    if (transport && s[type]) return s[type]
+    if (!release && type !== 'panic' && (s.pending || s.panic || (state.muted && type !== 'resume')))
+      throw new Error('Rack busy or muted')
+    if (!transport && s.commands.size >= maxCommands + (release ? releaseReserve : 0)) {
+      const error = new Error('Command queue unavailable')
+      if (release) finish(s, error)
+      throw error
+    }
+    const id = ++s.sequence
+    const generation = state.generation
+    // If the new image was refused, the old generation still needs its release.
+    // If it was staged or already rendered, release the staged generation instead.
+    const nextGeneration = s.pending?.generation ?? generation
+    const command = { ...deferred(), type, generation, nextGeneration }
+    if (transport) s[type] = command.promise
+    // Later traffic must never extend a lost release's deadline.
+    command.timeout = setTimeout(() => finish(s, new Error(type + ' acknowledgement timed out')),
+      release || type === 'panic' ? 1000 : 15000)
+    s.commands.set(id, command)
+    post(s, { type, id, generation, nextGeneration, ...fields })
+    return command.promise
+  }
+
+  async function schedule(instance, key, value, offset = 0) {
     const modules = state.active.sound.modules
     const node = modules.findIndex(m => m.id === instance)
-    const model = modules[node]?.model
-    const slot = model ? slots[model].params.indexOf(key) : -1
-    if (slot < 0 || !Number.isInteger(offset) || offset < 0 || offset > 0xffffffff)
-      throw new RangeError('Invalid control or offset')
-    const { min, max } = models[model].params[key]
+    const m = modules[node]
+    const descriptor = m && voice.descriptorFor(m.model, m.revision)
+    const slot = descriptor && typeof key === 'string' ? descriptor.slots.params.indexOf(key) : -1
+    if (slot < 0 || !integer(offset, 0xffffffff)) throw new RangeError('Invalid control or offset')
+    const { min, max } = descriptor.model.params[key]
     if (!Number.isFinite(value) || value < min || value > max) throw new RangeError('Invalid control value')
-    const id = ++s.sequence, command = deferred()
-    if (!s.controls.size) deadline(s)
-    s.controls.set(id, command)
-    post(s, { type: 'control', id, generation: state.generation, node, slot, value, offset })
-    return command.promise
+    return send('control', { node, slot, value, offset })
+  }
+
+  // Owner 0..15 identifies an independent input (keyboard, each pointer, ...).
+  // Velocity zero shares the reserved key-up path, including during an edit.
+  async function noteOn(owner, note, velocity = 127, offset = 0) {
+    if (!integer(owner, 15) || !integer(note, 127) || !integer(velocity, 127) || !integer(offset, 0xffffffff))
+      throw new RangeError('Invalid note, owner, velocity or offset')
+    if (state.active.version !== 2) throw new Error('Notes require a v2 rack')
+    return send(velocity ? 'noteOn' : 'noteOff', { owner, note, velocity, offset })
+  }
+
+  async function cc1(value, offset = 0) {
+    if (!integer(value, 127) || !integer(offset, 0xffffffff)) throw new RangeError('Invalid CC1 or offset')
+    if (state.active.version !== 2) throw new Error('CC1 requires a v2 rack')
+    return send('cc1', { value, offset })
   }
 
   const lifecycle = new AbortController()
   const options = { signal: lifecycle.signal, capture: true }
   window.addEventListener('keydown', event => { if (event.key === 'Escape') stop() }, options)
+  // Capture would also see focus changes between controls inside the rack.
+  if (notes) window.addEventListener('blur', stop, { signal: lifecycle.signal })
   window.addEventListener('pagehide', stop, options)
   window.addEventListener('popstate', stop, options)
   document.addEventListener('freeze', stop, options)
@@ -234,6 +307,11 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate } =
     onScope: listener => subscribe(scopes, listener),
     commit: (candidate, expected = state.active) => replace(candidate, expected, false),
     undo: () => replace(null, state.active, true),
+    // Use reset for a lesson selection or a previously parsed import.
+    // commit(rawText) also resets, while commit(rack) preserves compatible state.
+    reset: (candidate = state.active, expected = state.active) => replace(candidate, expected, false, true),
+    noteOn, noteOff: (owner, note, offset = 0) => noteOn(owner, note, 0, offset),
+    cc1, panic: () => send('panic'), resume: () => send('resume'),
     schedule, start, stop,
     dispose() {
       disposed = true

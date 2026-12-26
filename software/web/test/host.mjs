@@ -1,3 +1,4 @@
+import { testTransactions } from './transactions.mjs'
 import assert from 'node:assert/strict'
 import { getEventListeners } from 'node:events'
 import { setImmediate } from 'node:timers/promises'
@@ -70,7 +71,7 @@ export async function testHost(wasm) {
     const node = nodes.at(-1)
     assert.equal(node.sent.length, 1)
     assert.equal(node.sent[0].generation, 1)
-    node.reply({ type: 'applied', generation: 1 })
+    node.reply({ type: 'applied', abi: 1, generation: 1, frame: 0 })
     await Promise.all([started, again])
     assert.equal(rack.state.phase, 'running')
     assert.equal(rack.state.requestedRate, 48000)
@@ -122,7 +123,7 @@ export async function testHost(wasm) {
   const rejected = b.commit(candidate, active)
   assert.equal(b.state.pending, true)
   await assert.rejects(b.commit(initial), /busy/)
-  node.reply({ type: 'applied', generation: 1 })
+  node.reply({ type: 'applied', abi: 1, generation: 1, frame: 0 })
   assert.equal(b.state.active, active)
   assert.equal(b.state.undo, undo)
   node.reply({ type: 'rejected', generation: 2, code: 1 })
@@ -133,14 +134,16 @@ export async function testHost(wasm) {
 
   const transaction = b.commit(candidate, active)
   env.to = 'tone.in'
-  node.reply({ type: 'applied', generation: 2 })
+  node.reply({ type: 'applied', abi: 1, generation: 2, frame: 128 }) // rejected generation replay
+  assert.equal(b.state.active, active)
+  node.reply({ type: 'applied', abi: 1, generation: 3, frame: 256 })
   const applied = await transaction
   assert.equal(applied.sound.cables[1].to, 'tone.bias-cv')
   assert.equal(b.state.undo[0], active)
   await assert.rejects(b.commit(initial, active), /changed/)
   const rollback = b.undo()
   assert.equal(b.state.active, applied)
-  node.reply({ type: 'applied', generation: 3 })
+  node.reply({ type: 'applied', abi: 1, generation: 4, frame: 512 })
   await rollback
   assert.equal(b.state.active, active)
   assert.equal(b.state.undo.length, 0)
@@ -197,13 +200,14 @@ export async function testHost(wasm) {
   const cancelled = a.commit(off)
   const late = final.port.onmessage
   a.dispose()
-  late({ data: { type: 'applied', generation: 2 } })
+  late({ data: { type: 'applied', abi: 1, generation: 2 } })
   await assert.rejects(cancelled, { name: 'AbortError' })
   assert.deepEqual(a.state.active, initial)
   await assert.rejects(a.start())
   b.dispose()
+  await testTransactions(wasm, nodes, initial)
   for (let i = 0; i < 30; ++i) mount().dispose()
-  for (const type of ['keydown', 'pagehide', 'popstate']) assert.equal(getEventListeners(window, type).length, 0)
+  for (const type of ['keydown', 'pagehide', 'popstate', 'blur']) assert.equal(getEventListeners(window, type).length, 0)
   for (const type of ['freeze', 'visibilitychange']) assert.equal(getEventListeners(document, type).length, 0)
   assert.ok(contexts.every(c => c.state === 'closed' && !c.onstatechange))
   assert.ok(nodes.every(n => n.closed && !n.connected && !n.onprocessorerror && !n.port.onmessage))
