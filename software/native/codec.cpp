@@ -47,6 +47,17 @@ double range(const Value& value, const string& path, double min, double max, boo
     return value.number();
 }
 
+// JSON strings are decoded into UTF-8. Count as JS String.length before
+// checking the individual address components. Four-byte code points use two
+// UTF-16 units. An unpaired escaped surrogate occupies one three-byte sequence.
+size_t utf16Length(std::string_view decoded) {
+    size_t units = 0;
+    for (unsigned char byte : decoded) {
+        if ((byte & 0xc0) != 0x80) units += byte >= 0xf0 ? 2 : 1;
+    }
+    return units;
+}
+
 const string& identifier(const Value& value, std::string_view path) {
     const auto& id = value.text();
     check(!id.empty() && id.size() <= TZDM_ID && id[0] >= 'a' && id[0] <= 'z' &&
@@ -340,7 +351,7 @@ struct Builder {
                 fields(item, path, keys);
                 const auto& key = item[orphan ? "orphan" : "target"].text();
                 auto dot = key.find('.');
-                check(key.size() <= 2 * TZDM_ID + 1 && dot != string::npos &&
+                check(utf16Length(key) <= 2 * TZDM_ID + 1 && dot != string::npos &&
                       key.find('.', dot + 1) == string::npos, "BINDING", path);
                 Target target;
                 if (orphan) {

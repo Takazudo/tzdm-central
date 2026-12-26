@@ -3,7 +3,7 @@
 This is the N handoff for [#102](https://github.com/Takazudo/tzdm-central/issues/102).
 The native path reads bytes, constructs an engine image and renders without a
 browser, device, SDK or open view. It uses the [merged C API](../engine/engine.h)
-at base `c5739f5907248fc5d9402105b652ed66c6bc8fa0`. The existing players and
+at base `ee125207d8b16a6cc9401c60bcb1dc75ecdadc0f`. The existing players and
 their URLs are unchanged.
 
 ## Reproduce
@@ -20,6 +20,21 @@ pnpm test:contracts
 pnpm test:engine
 node software/native/test.mjs
 ```
+
+The default suite guards ordinary C++ scalar and array allocation and
+deletion during render, including the engine's nothrow allocation path.
+Run `node software/native/test.mjs --sanitize` separately for ASan and
+UBSan. This build lets the sanitizer runtime intercept allocations. It
+instruments the C and C++ code and leaves the Zig object as built by the
+engine. LeakSanitizer requires a runner that permits its process inspection.
+Record a blocked leak check separately on restricted runners. No sanitizer
+options are suppressed by the suite.
+
+For a second Wasm runtime, install `wasmtime==51.0.0` in an isolated Python
+environment and run `node software/native/test.mjs --wasmtime`. This adds
+[byte comparisons](test/replay.py) against the same native traces with
+independent block splitting and queued automation. The default suite needs
+only Node's WebAssembly runtime.
 
 To consume the C++ control code independently, generate the private include
 once at build time. The [generator](generate.mjs) compares the live export
@@ -45,6 +60,9 @@ decoded keys, 128 KiB overall and 32 KiB for old files. Catch `Error` and
 use its [code](../contracts/test/vectors-v3/diagnostics.json) and JSON Pointer
 path. Never replace the current snapshot on failure. Treat returned documents
 as immutable. Keep original bytes separate from the working document.
+The wire caps count UTF-8 bytes. The binding address limit counts 97
+UTF-16 code units before testing the instance and parameter separately,
+matching JS diagnostic priority. Accepted identifiers remain ASCII.
 
 - Physical documents include both layouts, cameras, pins, ordered modules
   and cables, opaque bindings, macros and orphan markers. Canonical bytes
@@ -107,10 +125,22 @@ The host holds at most 128 pending macro requests in a separate fixed array
 and eight running ramps. It coalesces each slot to one C write per sample.
 This gives no extra capacity in the C timeline. A full host array rejects
 the new request. A refused C write during render returns its status,
-silences the remaining buffer and panics. Remap carries a ramp or queued
-request only across the same slot, instance ID, model code, parameter slot
-and unchanged base or captured value. Reset, removal, reassignment or an
-explicit value edit drops that work. A stale generation returns C status 3.
+silences the remaining buffer and panics. Carry automation only across the
+same macro slot, instance ID, model code and parameter slot. A reset,
+removal or reassignment drops the affected work.
+
+Pass edit intent explicitly when staging a candidate.
+
+- Use `Change::remap` for edits to a current `save()` snapshot. A value
+  differing from the last applied value cancels that lane's ramp and
+  queued writes, including a deliberate return from 440 Hz to the original
+  220 Hz. Other unchanged lanes keep their schedules.
+- Use `Change::structure` for a structural edit based on the committed
+  document, such as a reorder during a ramp. An unchanged base parameter
+  then retains the live value and remaining schedule. For mixed edits,
+  start from the latest snapshot and use `Change::remap`.
+
+A stale generation returns C status 3.
 Host-only statuses 6, 7 and 8 mean orphan, unassigned and wrong playback
 mode. No orphan writes to another instance.
 
@@ -118,17 +148,18 @@ mode. No orphan writes to another instance.
 
 Recorded on Debian 13 x86-64, GCC 14.2, Node 24.22.3 and Zig 0.14.1.
 [SHA256SUMS](../contracts/test/vectors-v3/SHA256SUMS) pins the six input
-files. The native engine object was 76,176 bytes with SHA-256
-`61d95633a025a6e835d8d562e8bdec90ee6826c6a7c8838e18c4af7822f1c5a4`.
+files. Native object debug records vary by checkout. The production
+engine object after `objcopy --strip-debug` had SHA-256
+`65e914cc9994ac1525abf09b3cdd63f13bec611ec524d25b12152601f84b69ae`.
 Production Wasm was 24,852 bytes with SHA-256
 `1c30bc7e2f345b81d38c739b22245322181c807a33c094f0b609df6006fb2315`,
 no imports and fixed 1 MiB memory.
 
 | Test | Observed |
 | --- | --- |
-| [G1 bytes and diagnostics](test/codec.mjs) | 32 physical cases replayed twice, five legacy branch cases, 80 refusals. Exact canonical, conflict records, plan bytes and diagnostic code/path agreement. Includes all study fixtures, both lessons, empty and simultaneous limits. |
+| [G1 bytes and diagnostics](test/codec.mjs) | 32 physical cases replayed twice, five legacy branch cases, 80 refusals and 7,395 Unicode binding cases (17 symbols × 29 lengths × 15 binding shapes). Exact canonical, conflict records, plan bytes and diagnostic code/path agreement. Includes all study fixtures, both lessons, empty and simultaneous limits. |
 | G2 occupancy | 42 OUT × 22 IN, 924 pairs, both starts, 48 self-routes, 1,848 occupied endpoint refusals. Separate traces cover crossed roles, feedback and connected zero breaking the B normal. |
-| [G8 sample replay](test/host.mjs) | 505,405 frames. Maximum error zero for raw volts and monitor at tolerance 10⁻⁸. Dual-mono channels equal. 48 kHz gate from 120 to 250 ms, first signal 5764, final zero from 16803, LP tail nonzero. |
+| [G8 sample replay](test/host.mjs) | 505,405 frames. Maximum error zero for raw volts and monitor at tolerance 10⁻⁸. Wasmtime replay matched byte for byte. Dual-mono channels equal. 48 kHz gate from 120 to 250 ms, first signal 5764, final zero from 16803, LP tail nonzero. |
 | [Lifecycle](test/host.cpp) | Two dissimilar simultaneous racks compared to independent controls through 100 pane lifetimes, corrupt restores, remap, panic, full queues, headless recall and 48→96 kHz rebuild. C++ allocation and deletion guarded during mock renders. |
 
 The voice and eight-parameter replay use 8, 24, 36, 44.1, 48, 96 and

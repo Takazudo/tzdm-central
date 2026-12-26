@@ -20,7 +20,7 @@ void Host::Automation::insert(Event e) noexcept {
 }
 
 void Host::Automation::prepare(const Document& doc, const Document& previous,
-                              const Automation& old, bool remap, tzdm_plan& image) noexcept {
+                              const Automation& old, Change change, tzdm_plan& image) noexcept {
     clear();
     frame = 0;
     bool carry[macroCount]{};
@@ -31,17 +31,19 @@ void Host::Automation::prepare(const Document& doc, const Document& previous,
         auto& value = node.param[t.parameter];
         applied[i] = value;
         const auto& last = previous.macros[i];
-        if (!remap || last.state != Target::mapped || last.parameter != t.parameter) continue;
+        if (change == Change::reset || last.state != Target::mapped || last.parameter != t.parameter) continue;
         const auto& before = previous.plan.nodes[last.node];
         if (node.model != before.model || std::memcmp(node.id, before.id, TZDM_ID)) continue;
-        // Explicit edits supersede live automation. A pure reorder may
-        // carry either the committed base or a freshly captured value.
-        if (value != before.param[t.parameter] && value != old.applied[i]) continue;
+        // Identical bytes can mean either a deliberate revert to the base
+        // value or a reorder of the base document. Only the latter may
+        // ignore a difference from the last applied value.
+        const bool unchangedBase = change == Change::structure && value == before.param[t.parameter];
+        if (!unchangedBase && value != old.applied[i]) continue;
         carry[i] = true;
         value = applied[i] = old.applied[i];
         ramps[i] = old.ramps[i];
     }
-    if (remap) {
+    if (change != Change::reset) {
         frame = old.frame;
         for (unsigned i = 0; i < old.count; ++i)
             if (carry[old.events[i].slot]) events[count++] = old.events[i];
@@ -52,14 +54,14 @@ int Host::stage(std::string_view bytes, Change change) {
     if (pending) return TZDM_BUSY;
     if (latest == UINT32_MAX) return TZDM_CAPACITY;
     auto candidate = decode(bytes, latest + 1);
-    const bool remap = change == Change::remap;
+    const bool remap = change != Change::reset;
     if (candidate.legacy() != (mode == Mode::legacyPlayback) || (candidate.legacy() && remap))
         return wrongMode;
 
     auto& next = docs[active ^ 1];
     next = std::move(candidate);
     auto image = next.plan;
-    automation[active ^ 1].prepare(next, docs[active], automation[active], remap, image);
+    automation[active ^ 1].prepare(next, docs[active], automation[active], change, image);
     auto* e = engine.get();
     int status = next.legacy() ? tzdm_stage_reset(e, &image)
         : remap ? tzdm_stage_physical_remap(e, &image, sizeof image)

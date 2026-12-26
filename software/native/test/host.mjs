@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { lesson } from '../../contracts/lesson.mjs'
 import { voiceLesson } from '../../contracts/voice-lesson.mjs'
 import { migrateStudy } from '../../contracts/rack-v2.mjs'
@@ -33,6 +34,8 @@ function fixtures(dir) {
   stale.bindings.macros = voice.bindings.macros
   file('voice', saveRack(voice))
   file('reverse', saveRack(reverse))
+  reverse.sound.modules.find(m => m.id === 'source').params.hz = 440
+  file('reverse-captured', saveRack(reverse))
   file('removed', saveRack(removed))
   file('rebound', saveRack(rebound))
   file('invalid', JSON.stringify(invalid))
@@ -64,7 +67,7 @@ function fixtures(dir) {
 
 // Independent reference. Expand the host's normalized automation analytically
 // and feed each sample to the unmodified Wasm C boundary in actual units.
-function automation(api, engine, rack) {
+function automation(api, engine, rack, events) {
   const lanes = targets.map((target, i) => {
     const [id, key] = target.split('.')
     const node = rack.sound.modules.findIndex(m => m.id === id)
@@ -80,7 +83,9 @@ function automation(api, engine, rack) {
         value = elapsed === duration ? goal : base + (goal - base) * (elapsed / duration)
       if (i === 7 && frame >= 3000 && frame < 8000) value = 0.5 * ((frame - 2999) / 5000)
       if (value === undefined) return
-      assert.equal(api.tzdm_set(engine, 1, 0, node, t.slots.params.indexOf(key), value), 0)
+      const param = t.slots.params.indexOf(key)
+      events?.push([frame, node, param, value])
+      assert.equal(api.tzdm_set(engine, 1, 0, node, param, value), 0)
       m.params[key] = value
     }
   })
@@ -98,6 +103,7 @@ export function testHost(dir, client) {
   const memory = api.memory.buffer
   assert.equal(memory.byteLength, 1048576)
   assert.throws(() => api.memory.grow(1), RangeError)
+  const replays = process.argv.includes('--wasmtime') ? [] : null
   let compared = 0, maxRaw = 0, maxMonitor = 0
   function compare(name, rate, frames, scenario = 1) {
     const output = execFileSync(client, [name, rate, frames, scenario].map(String), { cwd: dir, maxBuffer: 4 * 2 ** 20 })
@@ -115,7 +121,8 @@ export function testHost(dir, client) {
       assert.equal(api.tzdm_note_on(e, 1, scenario === 1 ? rate * 0.12 : 0, 0, 60, 100), 0)
       assert.equal(api.tzdm_note_off(e, 1, scenario === 1 ? rate / 4 : 6901, 0, 60), 0)
     }
-    const automate = scenario === 2 && automation(api, e, state)
+    const events = replays ? [] : null
+    const automate = scenario === 2 && automation(api, e, state, events)
     const volts = new Float64Array(memory, api.tzdm_volts(e), 2048)
     const monitor = new Float32Array(memory, api.tzdm_monitor(e), 2048)
     const raw = new Float64Array(frames), limited = new Float32Array(frames)
@@ -143,6 +150,11 @@ export function testHost(dir, client) {
       offset += n * 12
     }
     assert.equal(output.subarray(offset).toString(), legacy ? bytes.toString() : saveRack(state))
+    if (replays) {
+      const file = 'trace-' + replays.length
+      writeFileSync(join(dir, file), output.subarray(0, offset))
+      replays.push({ file, rate, frames, scenario, legacy, image: Buffer.from(image).toString('hex'), events, blocks })
+    }
     compared += frames
     if (name === 'zero') assert(raw.every(x => !x))
     else assert(raw.some(x => x !== 0), name)
@@ -159,5 +171,9 @@ export function testHost(dir, client) {
   for (const name of ['branch', 'filter', 'normal', 'zero', 'audio-gate', 'gate-audio', 'cv-pitch', 'feedback'])
     compare(name, 48000, 19200)
   for (const name of ['study', 'old']) compare(name, 48000, 19200, 0)
+  if (replays) {
+    const script = fileURLToPath(new URL('replay.py', import.meta.url))
+    execFileSync('python3', [script], { cwd: dir, input: JSON.stringify(replays), stdio: ['pipe', 'inherit', 'inherit'] })
+  }
   console.log('PASS G8 native stereo vs Wasm, 7 rates, 8 ramps, split blocks', { compared, maxRaw, maxMonitor })
 }

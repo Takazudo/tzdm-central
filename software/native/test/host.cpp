@@ -11,18 +11,36 @@ using namespace tzdm::native;
 
 extern "C" void boundary(const tzdm_plan*, const tzdm_plan*, const uint32_t*, const uint32_t*);
 
-// Guard C++ allocation and destruction during actual mock render calls.
+// A separate, unsanitized build instruments C++ allocation. Let ASan
+// intercept every new and delete itself in the sanitizer build.
+#ifdef TZDM_GUARD_ALLOCATIONS
 static bool rendering;
+static size_t allocations, releases;
 void* operator new(size_t n) {
     assert(!rendering);
-    if (auto* p = std::malloc(n ? n : 1)) return p;
+    if (auto* p = std::malloc(n ? n : 1)) {
+        ++allocations;
+        return p;
+    }
     throw std::bad_alloc();
 }
 void* operator new[](size_t n) { return ::operator new(n); }
-void operator delete(void* p) noexcept { assert(!rendering); std::free(p); }
+void* operator new(size_t n, const std::nothrow_t&) noexcept {
+    try { return ::operator new(n); }
+    catch (const std::bad_alloc&) { return nullptr; }
+}
+void* operator new[](size_t n, const std::nothrow_t& tag) noexcept { return ::operator new(n, tag); }
+void operator delete(void* p) noexcept {
+    assert(!rendering);
+    if (p) ++releases;
+    std::free(p);
+}
 void operator delete(void* p, size_t) noexcept { ::operator delete(p); }
 void operator delete[](void* p) noexcept { ::operator delete(p); }
 void operator delete[](void* p, size_t) noexcept { ::operator delete(p); }
+void operator delete(void* p, const std::nothrow_t&) noexcept { ::operator delete(p); }
+void operator delete[](void* p, const std::nothrow_t&) noexcept { ::operator delete(p); }
+#endif
 
 static std::string file(const std::string& name) {
     std::ifstream in(name, std::ios::binary);
@@ -37,9 +55,13 @@ struct Block {
         assert(n <= 4099);
         std::fill_n(left, n, NAN);
         std::fill_n(right, n, NAN);
+#ifdef TZDM_GUARD_ALLOCATIONS
         rendering = true;
+#endif
         int status = h.render(n, left, right, raw);
+#ifdef TZDM_GUARD_ALLOCATIONS
         rendering = false;
+#endif
         assert(status == expected);
         for (unsigned i = 0; i < n; ++i) {
             assert(std::isfinite(raw[i]) && std::abs(left[i]) <= 0.25f);
@@ -118,7 +140,7 @@ static void mapping(const std::string& voice, const std::string& reverse) {
     b.run(h, 25);
     auto mid = h.save();
     assert(decode(mid, 8).plan.nodes[0].param[0] == 275);
-    assert(h.stage(reverse, Host::Change::remap) == TZDM_OK);
+    assert(h.stage(reverse, Host::Change::structure) == TZDM_OK);
     assert(h.save() == mid && h.automate(1, 1, 0, 0) == TZDM_STALE);
     b.run(h, 75);
     auto applied = decode(h.save(), 8);
@@ -158,6 +180,52 @@ static void mapping(const std::string& voice, const std::string& reverse) {
     assert(h.stage(voice) == TZDM_OK);
     b.run(h, 1);
     assert(h.save() == voice && h.generation() == 7);
+}
+
+// Same candidate value as the committed base is still an edit when the
+// caller started at save(). Keep the independent queued FOLD change.
+static void editIntent(const std::string& voice, const std::string& reverse) {
+    for (auto requested : {220, 221}) {
+        Host h(48000);
+        Block b;
+        assert(h.stage(voice) == TZDM_OK && h.automate(1, 1, 0, 1) == TZDM_OK);
+        b.run(h, 1);
+        auto edited = h.save();
+        const auto hz = edited.find("\"hz\":440");
+        assert(hz != std::string::npos);
+        edited.replace(hz + 5, 3, std::to_string(requested));
+        assert(h.automate(1, 1, 5, 0) == TZDM_OK);
+        assert(h.automate(1, 2, 5, 1) == TZDM_OK);
+        assert(h.stage(edited, Host::Change::remap) == TZDM_OK);
+        b.run(h, 1);
+        assert(h.generation() == 2 && h.save() == edited);
+        b.run(h, 5);
+        auto plan = decode(h.save(), 2).plan;
+        assert(plan.nodes[0].param[0] == requested && plan.nodes[3].param[0] == 1);
+    }
+    // Both a structural reorder of the old base and a reorder of the
+    // current snapshot preserve 440 Hz until the exact queued sample.
+    for (auto intent : {Host::Change::structure, Host::Change::remap}) {
+        Host h(48000);
+        Block b;
+        assert(h.stage(voice) == TZDM_OK && h.automate(1, 1, 0, 1) == TZDM_OK);
+        b.run(h, 1);
+        assert(h.automate(1, 1, 5, 0) == TZDM_OK);
+        auto reordered = intent == Host::Change::structure ? reverse : file("reverse-captured");
+        assert(h.stage(reordered, intent) == TZDM_OK);
+        b.run(h, 5);
+        assert(h.generation() == 2 && decode(h.save(), 2).plan.nodes[5].param[0] == 440);
+        b.run(h, 1);
+        assert(decode(h.save(), 2).plan.nodes[5].param[0] == 55);
+    }
+    Host h(48000);
+    Block b;
+    assert(h.stage(voice) == TZDM_OK && h.automate(1, 1, 0, 1, 100) == TZDM_OK);
+    b.run(h, 25);
+    assert(decode(h.save(), 1).plan.nodes[0].param[0] == 275);
+    assert(h.stage(voice, Host::Change::remap) == TZDM_OK);
+    b.run(h, 100);
+    assert(h.save() == voice); // explicit revert also ends an in-flight ramp
 }
 
 // The pane owns a read-only snapshot. Destroy it between every callback,
@@ -266,10 +334,17 @@ int main(int argc, char** argv) {
         trace(argv[1], std::stoul(argv[2]), std::stoul(argv[3]), std::stoi(argv[4]));
         return 0;
     }
+#ifdef TZDM_GUARD_ALLOCATIONS
+    const auto before = allocations, freed = releases;
+    { Host instance(48000); } // exercise the engine's nothrow allocation
+    assert(allocations > before && allocations - before == releases - freed);
+    std::cout << "C++ render allocation guard active\n";
+#endif
     const auto voice = file("voice"), reverse = file("reverse");
     probes(voice, reverse);
     pressure(voice, reverse);
     mapping(voice, reverse);
+    editIntent(voice, reverse);
     lifecycle(voice);
     std::cout << "PASS C ABI, preview/cancel, probes, queue 128+16, remap, orphan, panic, "
                  "two instances, 100 pane cycles, restore and rate rebuild\n";

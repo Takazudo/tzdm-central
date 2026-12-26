@@ -9,7 +9,9 @@ namespace tzdm::native {
 class Host {
 public:
     enum class Mode { physical, legacyPlayback };
-    enum class Change { reset, remap };
+    // remap edits a current save() snapshot. structure applies a structural
+    // edit to the committed document without overwriting automation.
+    enum class Change { reset, remap, structure };
     // Preserve C status values 0..5. An orphan and an empty slot both ignore automation.
     enum { orphan = 6, unassigned = 7, wrongMode = 8 };
 
@@ -54,7 +56,7 @@ private:
         void clear() noexcept { count = 0; ramps = {}; }
         void insert(Event event) noexcept;
         void prepare(const Document& doc, const Document& previous, const Automation& old,
-                     bool remap, tzdm_plan& image) noexcept;
+                     Change change, tzdm_plan& image) noexcept;
     };
     const Mode mode;
     std::unique_ptr<tzdm_engine, decltype(&tzdm_destroy)> engine;

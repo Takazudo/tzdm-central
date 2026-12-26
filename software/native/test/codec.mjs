@@ -150,6 +150,46 @@ export function testCodec(client) {
   assert.deepEqual([accepted, legacy, rejected], [32, 5, 80])
   console.log('PASS G1 native import, canonical replay twice and plan bytes', { accepted, legacy, rejected })
 
+  // Sweep the address limit in JS code units with raw, escaped, paired and
+  // lone surrogates. Also check which fault wins over slot and ID errors.
+  const symbols = ['é', 'ß', 'λ', '中', 'ࠀ', 'ａ', '😀', '𐐀', '𐀀', '🧩', 'e\u0301',
+    '\ud800', '\udc00', '\udfff', '\udbff', '\u0000', '\uffff']
+  const counts = [1, 2, 3, 4, 5, 8, 10, 15, 16, 22, 23, 24, 25, 30, 31, 32, 33, 44,
+    45, 46, 47, 48, 49, 92, 93, 94, 95, 96, 97]
+  const original = JSON.parse(vector('r02.json'))
+  const beforeUnicode = rejected
+  for (const symbol of symbols) for (const count of counts) {
+    const token = symbol.repeat(count)
+    const address = token + '.hz'
+    const name = JSON.stringify(symbol) + ' × ' + count
+    const target = { target: address }
+    const orphan = { target: null, orphan: address }
+    const tests = [
+      { slot: 1, ...target }, { slot: 1, ...orphan },
+      { slot: 0, ...target }, { slot: 9, ...orphan },
+      { slot: 1, target: 'source.' + token },
+      { slot: 1, target: null, orphan: 'gone.' + token },
+      { slot: 1, target: token + '.hz.extra' },
+      { slot: 1, target: 'source.hz', orphan: address },
+      { slot: 1, target: token },
+      { id: 'a', kind: 'device', ...target }, { id: 'a', kind: 'macro', ...orphan },
+      { id: '0', kind: 'macro', ...target }, { id: '0', kind: 'bad', ...orphan },
+      { id: 'a', kind: 'device', target: 'source.' + token },
+      { id: 'a', kind: 'device', target: null, orphan: 'gone.' + token },
+    ]
+    for (const [i, item] of tests.entries()) {
+      const field = 'slot' in item ? 'macros' : 'legacy'
+      const bindings = { legacy: [], macros: [], [field]: [item] }
+      let raw = JSON.stringify({ ...original, bindings })
+      if (i % 3 === 2) raw = raw.replace(/[^\x00-\x7f]/g,
+        c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'))
+      replay(name + ' case ' + i, raw)
+    }
+  }
+  flush()
+  assert.equal(rejected - beforeUnicode, 7395)
+  console.log('PASS 7395 Unicode binding diagnostics including paths and error priority')
+
   const modules = [], origins = Object.keys(descriptor.sources), inputs = []
   for (const { code, model, variant } of descriptor.registry) for (const id of ['a' + code, 'b' + code]) {
     modules.push(createInstance(id, variant.model, model.revision))
