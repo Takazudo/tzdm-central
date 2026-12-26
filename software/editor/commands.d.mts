@@ -9,7 +9,7 @@ export type Part = Readonly<{
   id?: string, group?: 'inputs' | 'outputs' | 'params', slot?: number, reason?: string, value?: string | number
   motion: Readonly<{ axis: string, hit: readonly number[], min?: readonly number[], max?: readonly number[] }>
 }>
-export function reduce(rack: PhysicalRack, command: Edit, history?: PhysicalRack[]): PhysicalRack
+export function reduce(rack: PhysicalRack, command: Edit, history?: readonly Rack[]): PhysicalRack
 export function panelParts(index: unknown, module: Instance): readonly Part[]
 export function parameter(rack: Rack, id: string, key: string): Parameter
 export function socket(rack: Rack, address: string): Readonly<{ direction: 'in' | 'out', kinds: readonly string[] }>

@@ -3,12 +3,15 @@
 import assert from 'node:assert/strict'
 import { setImmediate } from 'node:timers/promises'
 import { createSession } from '../../editor/session.mjs'
+import { checkHistoryIds } from '../../editor/test/identity.mjs'
 import { voiceLesson } from '../../contracts/voice-lesson.mjs'
 import { createAudioPort } from '../session.mjs'
 import { processor } from './processor.mjs'
 import { compareWindows } from './voice.mjs'
 
 export async function testEditorHost(nextConnection) {
+  await checkHistoryIds(initial => createSession({ initial, audio: createAudioPort() }))
+  console.log('PASS Web port legacy identity reservations in undo and redo from both views')
   const writes = []
   const storage = { getItem: () => writes.at(-1) ?? null, setItem: (_, text) => writes.push(text) }
   const initial = JSON.stringify(voiceLesson.patch)

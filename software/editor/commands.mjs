@@ -96,17 +96,21 @@ function placement(rack, id) {
   return p
 }
 
-function freshModule(racks) {
+// All binding targets name existing modules. Only physical racks also have
+// identified cables and disabled bindings whose orphan IDs must stay reserved.
+function freshId(racks, prefix) {
   const used = new Set()
   for (const rack of racks) {
-    for (const item of [...rack.sound.modules, ...rack.sound.cables]) used.add(item.id)
+    for (const m of rack.sound.modules) used.add(m.id)
+    if (rack.version !== 3) continue
+    for (const c of rack.sound.cables) used.add(c.id)
     for (const b of [...rack.bindings.macros, ...rack.bindings.legacy]) {
       if (b.orphan) used.add(b.orphan.split('.')[0])
     }
   }
   let i = 1
-  while (used.has('module-' + i)) ++i
-  return 'module-' + i
+  while (used.has(prefix + i)) ++i
+  return prefix + i
 }
 
 // Run on a private draft. Shift only actual collisions and their successors.
@@ -134,7 +138,18 @@ export function reduce(rack, command, history = []) {
   validateRack(rack)
   const { type, id, key } = command
   switch (type) {
-    case 'connect': return connect(rack, command.start, command.end, history)
+    case 'connect': {
+      // The physical codec takes v3 history only. A legacy module can still
+      // occupy the ID it proposed for the new edge, even on the redo branch.
+      const physical = history.filter(r => r.version === 3)
+      const connected = connect(rack, command.start, command.end, physical)
+      if (physical.length === history.length) return connected
+      const fresh = freshId([rack, ...history], 'cable-')
+      if (connected.sound.cables.at(-1).id === fresh) return connected
+      const draft = structuredClone(connected)
+      draft.sound.cables.at(-1).id = fresh
+      return freeze(JSON.parse(saveRack(draft)))
+    }
     case 'movePlug': {
       const moved = movePlug(rack, id, command.oldEnd, command.end)
       return moved === rack ? freeze(structuredClone(moved)) : moved
@@ -147,7 +162,7 @@ export function reduce(rack, command, history = []) {
   switch (type) {
     case 'add':
     case 'duplicate': {
-      const fresh = freshModule([rack, ...history])
+      const fresh = freshId([rack, ...history], 'module-')
       let m
       if (type === 'add') {
         const entry = descriptor.registry.find(t => t.code === command.code)

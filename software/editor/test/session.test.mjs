@@ -11,6 +11,7 @@ import { manifest } from '@tzdm/panels/manifest'
 import { createSession, storageKey } from '@tzdm/editor/session'
 import { adjust, detent, panelParts, parameter } from '@tzdm/editor/commands'
 import { faults, studies } from '../../contracts/test/fixtures.mjs'
+import { checkHistoryIds } from './identity.mjs'
 
 const voice = JSON.stringify(voiceLesson.patch)
 const oldKey = 'tzdm.playground.v1'
@@ -42,6 +43,7 @@ function setup(initial, storage = memory()) {
   const audio = {
     state: { phase: 'stopped', generation: 0, muted: false },
     open() {},
+    dispose() {},
     subscribe(fn) { this.notify = fn },
     onScope(fn) { this.scope = fn },
     onProbes(fn) { this.send = fn },
@@ -374,6 +376,36 @@ test('G6 rack insertion, locks, independent diagram, two FOLDs, binding orphans 
   assert.deepEqual(placements(s), [])
   assert.equal(setup(undefined, storage).s.exportText(), s.exportText())
   assert.deepEqual(s.state.active.sound, { modules: [], cables: [], monitor: null })
+})
+
+test('G6 reserve legacy module IDs for additions, duplicates and cables in both history directions', () =>
+  checkHistoryIds(initial => setup(initial).s))
+
+test('G6 combine orphan IDs in undo with unbound legacy IDs in redo before clearing redo', async () => {
+  const study = JSON.stringify(lesson.patch)
+  const prior = structuredClone(openPatch(study).rack)
+  prior.bindings.macros.push({ slot: 1, target: null, orphan: 'module-2.fold' })
+  prior.bindings.legacy.push({ kind: 'device', id: 'b', target: null, orphan: 'cable-4.hz' })
+  const old = JSON.parse(voice.replaceAll('tone', 'module-1').replaceAll('source', 'cable-3'))
+  old.sound.cables.push({ from: '@test.gate', to: 'split.b-in' })
+  for (const command of [
+    { type: 'duplicate', id: 'tone', ...here },
+    { type: 'connect', start: 'source.saw', end: 'tone.bias-cv' },
+  ]) {
+    const { s, storage } = setup(JSON.stringify(prior))
+    await s.dispatch({ type: 'open', input: study })
+    await s.dispatch({ type: 'open', input: JSON.stringify(old) })
+    assert.equal(s.state.mode, 'legacy')
+    await s.dispatch(undo)
+    const restored = s.exportText()
+    await s.dispatch(command)
+    if (command.type === 'connect') assert.equal(cables(s).at(-1).id, 'cable-5')
+    else assert.equal(modules(s).at(-1).id, 'module-3')
+    assert.deepEqual(storage.writes, [restored, s.exportText()])
+    await s.dispatch(undo)
+    await s.dispatch(undo)
+    assert.deepEqual(s.state.active, prior)
+  }
 })
 
 test('G6 revision and session identity, 32-entry history, redo invalidation, no mutation by consumers', async () => {
