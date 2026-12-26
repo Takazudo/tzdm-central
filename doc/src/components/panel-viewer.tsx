@@ -28,7 +28,7 @@ interface Panel {
   parts: Part[];
 }
 
-const PANELS = data as Panel[];
+export const PANELS = data as Panel[];
 const MODULES = [...new Set(PANELS.map((p) => p.module))];
 
 const LAYERS = [
@@ -224,7 +224,7 @@ function picture(part: Part): Child {
   }
 }
 
-function Hardware({ panel }: { panel: Panel }) {
+export function Hardware({ panel }: { panel: Panel }) {
   return (
     <svg class="pv-hardware" viewBox={`0 0 ${panel.w} ${panel.h}`} aria-hidden="true">
       <g data-layer="screw">
@@ -239,7 +239,7 @@ function Hardware({ panel }: { panel: Panel }) {
           {panel.parts
             .filter((part) => layer.kinds.includes(part.kind))
             .map((part) => (
-              <g transform={`translate(${part.x} ${part.y})`}>
+              <g data-part={part.ref} transform={`translate(${part.x} ${part.y})`}>
                 <title>{[part.name, KIND_LABEL[part.kind], part.ref].filter(Boolean).join(" · ")}</title>
                 {picture(part)}
               </g>

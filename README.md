@@ -31,11 +31,12 @@ It keeps two kinds of knowledge side by side:
 | --- | --- |
 | `pnpm install` | Install dependencies |
 | `pnpm dev` | Dev server, regenerating component pages as evidence changes |
-| `pnpm build` | Publish selected models, generate component pages, build the site |
+| `pnpm build` | Publish selected models, generate component pages and build the site with the [Playground Wasm toolchain](software/engine/README.md#build-and-verify) |
 | `pnpm check` | Validate evidence, check generated output is current, type-check the site |
 | `pnpm test:contracts` | Verify [software panel bindings and saved patches](software/contracts/README.md) against the pinned designs |
 | `pnpm test:dsp` | Check [OSC, AR and FOLD](software/dsp/README.md) in native C++17 and fresh WebAssembly builds |
 | `pnpm test:engine` | Check the [patch graph, edit and event timing](software/engine/README.md) in native C++17 and fresh WebAssembly builds |
+| `pnpm test:web` | Exercise the [rack audio boundary](software/web/README.md) offline and in a local Chromium AudioWorklet |
 | `pnpm check:site` | Post-build checks: references, publication scope, links |
 | `pnpm circuit:check` | Validate the component evidence (offline) |
 | `pnpm circuit:generate` | Regenerate the component pages and the preflight report |
@@ -52,9 +53,9 @@ Agent-facing commands (new component bundles, online source refresh) are listed 
 | pnpm 11 (via corepack) | Yes | Install and scripts |
 | Python ≥3.10 | Yes | Evidence validation (standard library only) |
 | git | Yes | History and review diffs |
-| C++17 compiler and LLVM Clang with wasm-ld or Zig 0.14.1 | For DSP and engine checks | Build the native and Wasm tests |
+| C++17 compiler and LLVM Clang with wasm-ld or Zig 0.14.1 | For DSP, engine and web checks | Build the native and Wasm tests |
 | Docker with the pinned KiCad image | No | Footprint previews |
-| Chrome | No | Browser smoke check |
+| Chromium | For browser and web checks | Playwright Chromium or a local `CHROME` executable |
 | Network | No | Downloading sources and assets only; the build is offline |
 | easyeda2kicad | No | Importing CAD assets for LCSC-listed parts |
 

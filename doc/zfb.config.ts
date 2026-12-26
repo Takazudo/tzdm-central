@@ -22,7 +22,7 @@ const site = zudoDoc({
     ogSiteName: true,
     twitterCard: "summary_large_image",
   },
-  home: { image: { src: "/tzdm-logo.svg", width: 2023, height: 1000, alt: "tzdm logo: a bird chasing seven fish, beside the letters tzdm" }, imageLayout: "large", introMarkdown: "Takazudo Modular is a set of fifteen small synthesizer modules. Start with the [module index](/docs/project/), or look at all front panels in the [panel viewer](/docs/panels/). Find [shared parts](/docs/project/catalog/), [shared circuits](/docs/architecture/shared-circuits/), [dimensions](/docs/architecture/dimensions/) and the [open holds](/docs/verification/holds/) of all modules.", sitemapHeading: "Explore tzdm" },
+  home: { image: { src: "/tzdm-logo.svg", width: 2023, height: 1000, alt: "tzdm logo: a bird chasing seven fish, beside the letters tzdm" }, imageLayout: "large", introMarkdown: "**[Play a first patch](/docs/playground/)** — move one cable and hear a triangle change shape.\n\nTakazudo Modular is a set of small synthesizer modules. Browse the [module index](/docs/project/), or look at all front panels in the [panel viewer](/docs/panels/). Find [shared parts](/docs/project/catalog/), [shared circuits](/docs/architecture/shared-circuits/), [dimensions](/docs/architecture/dimensions/) and the [open holds](/docs/verification/holds/) of all modules.", sitemapHeading: "Explore tzdm" },
   // Required by the v1 asset URLs (FOOTPRINT_ASSET_BASE / MODEL_ASSET_BASE
   // in the package are root-absolute) — this already is the default, kept
   // explicit so it is never accidentally changed.
@@ -53,6 +53,7 @@ const site = zudoDoc({
       categoryMatch: "project",
       children: [
         { label: "Module index", path: "/docs/project", categoryMatch: "project" },
+        { label: "Playground", path: "/docs/playground", categoryMatch: "playground" },
         { label: "Panel viewer", path: "/docs/panels", categoryMatch: "panels" },
       ],
     },
