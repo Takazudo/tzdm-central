@@ -28,3 +28,4 @@ trap 'kill "$worker" 2>/dev/null || true' EXIT
 curl --retry 25 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8831/ -o /dev/null
 node scripts/browser.mjs
 node scripts/viewer.mjs
+node scripts/playground.mjs

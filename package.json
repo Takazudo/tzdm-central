@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "pnpm --dir doc dev",
-    "build": "zudo-circuit-doc models && zudo-circuit-doc generate && node scripts/assets.mjs --prepare && pnpm --dir doc build && node scripts/assets.mjs",
+    "build": "zudo-circuit-doc models && zudo-circuit-doc generate && node scripts/assets.mjs --prepare && pnpm --dir doc build && node scripts/assets.mjs && node software/web/build.mjs doc/dist/playground-audio",
     "check": "zudo-circuit-doc check && pnpm --dir doc check",
     "test:contracts": "node --test software/contracts/test/*.test.mjs",
     "test:dsp": "node software/dsp/test.mjs",

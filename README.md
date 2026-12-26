@@ -31,7 +31,7 @@ It keeps two kinds of knowledge side by side:
 | --- | --- |
 | `pnpm install` | Install dependencies |
 | `pnpm dev` | Dev server, regenerating component pages as evidence changes |
-| `pnpm build` | Publish selected models, generate component pages, build the site |
+| `pnpm build` | Publish selected models, generate component pages and build the site with the [Playground Wasm toolchain](software/engine/README.md#build-and-verify) |
 | `pnpm check` | Validate evidence, check generated output is current, type-check the site |
 | `pnpm test:contracts` | Verify [software panel bindings and saved patches](software/contracts/README.md) against the pinned designs |
 | `pnpm test:dsp` | Check [OSC, AR and FOLD](software/dsp/README.md) in native C++17 and fresh WebAssembly builds |

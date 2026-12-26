@@ -12,7 +12,7 @@ out=$(mktemp -d)
 node software/web/build.mjs "$out"
 ```
 
-Both commands compile Wasm from source. The second writes exactly `engine.wasm` and `worklet.js` to a fresh output directory. The site integration should serve those files under `/playground-audio/` with `application/wasm` and `text/javascript`, respectively, on HTTPS or localhost. Keep both requests same-origin without redirects and allow Wasm compilation under the site's CSP. Bundle the host and its imports with the island. The worklet has no imports. This step adds no site route or public assets. Recheck MIME, CSP, caching, missing files, publication scope and navigation on the actual site build when connecting the island.
+Both commands compile Wasm from source. The production build writes only `engine.wasm` and `worklet.js` under `doc/dist/playground-audio/`. Use the engine toolchain for `pnpm build`. Run `pnpm exec wrangler dev --local --port 8831` after building, then `node scripts/playground.mjs` from the repository root.
 
 ## Island contract
 
@@ -58,4 +58,14 @@ audio.dispose()
 2. The [mock host](test/host.mjs) controls loading, replies, failures and lifecycle events. It requests 48 kHz and supplies 44.1 kHz. No device runs here.
 3. The [running graph](test/browser.mjs) uses Playwright clicks and a localhost server with a restrictive CSP and no cross-origin isolation. It reports requested and actual rates, exercises a missing asset and retry, compares a real output window with the offline engine, reroutes and unplugs ENV, mutes, undoes and stops with Escape.
 
-These tests make no listening, physical output, mobile-device or analog equivalence claim. The editor still needs route-level tests for pointer, keyboard and touch gestures, cancellation, alignment and saved, printed and audible results.
+These tests make no listening, physical output, mobile-device or analog equivalence claim. The route checks below use a local Worker.
+
+## Folding a triangle
+
+The [wide MDX page](../../doc/src/content/docs/playground/index.mdx) opens with the three real 3U panels and a static recipe. The [island](../../doc/src/components/playground.tsx) supplies the panel viewer’s hardware by variant. [The editor](editor.mjs) clones that markup for independent instances and takes control centres from the pinned panel bindings. The SVG cable layer uses the same millimetre coordinates, with one horizontal row in sound order. Zoom and pan are local viewing aids. Optional imported view and binding data round-trip with the file. Removing a module drops its dependent records and silences a monitor on that module.
+
+Drag a dashed jack to a free input or start at an empty input. Drag a connected input to move its plug or drop it on Unplug. Tap or activate the same pair with the keyboard. Cancel clears a selection, and Escape also stops audio. An output can feed several inputs. Drag a marked control vertically or use arrows, with Shift for finer steps. Release commits the change. Reset patch stops playback. Undo restores the last acknowledged settings without starting playback.
+
+Use Edit in free rack to keep the current connections and add or reorder modules. Save JSON exports the current rack. Open JSON accepts both supported formats. A successful edit also saves locally when browser storage is available. Printing includes the connections even when the cables are hidden on screen.
+
+The Worker regression runs mouse and Chromium-emulated touch in both themes, checks alignment after zoom and resize, observes edit counts during motion and monitor peaks after edits, and injects a refused plan. It also covers keyboard editing, files, empty racks, print, static rendering, recovery and history navigation. A physical touchscreen and listening evaluation remain separate checks.
