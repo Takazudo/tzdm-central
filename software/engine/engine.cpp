@@ -42,10 +42,18 @@ Index inputs(Index model) {
     return model == TZDM_FOLD ? 3 : 0;
 }
 
+Index outputs(Index model) {
+#ifdef TZDM_TEST
+    if (model == stimulus || model == through || model == gate) return 1;
+#endif
+    if (model == TZDM_OSC) return 4;
+    return model == TZDM_AR || model == TZDM_FOLD ? 1 : 0;
+}
+
 bool output(const tzdm_plan& plan, Index address) {
     if (!address) return true;
     const Index node = (address - 1) / 4;
-    return node < plan.count && (plan.nodes[node].model == TZDM_OSC || (address - 1) % 4 == 0);
+    return node < plan.count && (address - 1) % 4 < outputs(plan.nodes[node].model);
 }
 
 bool parameter(Index model, Index slot, double value) {
@@ -280,9 +288,10 @@ int tzdm_set(tzdm_engine* e, Index generation, Index offset, Index node, Index s
 }
 
 int tzdm_release(tzdm_engine* e, Index generation, Index offset) {
-    if (!e) return TZDM_INVALID;
+    if (!e || !generation) return TZDM_INVALID;
     if (generation != e->target().generation) return TZDM_STALE;
-    if (!e->muted && (!e->releasing || offset < e->releaseAt)) {
+    // A scheduled release also blocks resume when the monitor is already muted.
+    if (!e->releasing || offset < e->releaseAt) {
         e->releaseAt = offset;
         e->releasing = true;
     }
@@ -297,7 +306,7 @@ void tzdm_panic(tzdm_engine* e) {
 }
 
 int tzdm_resume(tzdm_engine* e, Index generation) {
-    if (!e) return TZDM_INVALID;
+    if (!e || !generation) return TZDM_INVALID;
     if (generation != e->target().generation) return TZDM_STALE;
     if (e->releasing || e->pending) return TZDM_BUSY;
     e->muted = false;

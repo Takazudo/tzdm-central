@@ -43,6 +43,8 @@ uint32_t tzdm_generation(const tzdm_engine *engine);
 
 // Offsets from the next sample, before processing it. Target the staged
 // generation if present. Release/panic silence the monitor until explicit resume.
+// Release and resume reject generation zero (TZDM_INVALID). Even while muted,
+// a scheduled release blocks resume (TZDM_BUSY) until it fires. Panic clears it.
 int tzdm_set(tzdm_engine *engine, uint32_t generation, uint32_t offset,
              uint32_t node, uint32_t parameter, double value);
 int tzdm_release(tzdm_engine *engine, uint32_t generation, uint32_t offset);

@@ -210,6 +210,81 @@ int limits() {
     return 0;
 }
 
+int rejectedSource() {
+    tzdm_plan plan{1, 1, 2, 5, {
+        {"bad", 99, {}, {}}, {"tone", TZDM_FOLD, {}, {0.28, 0.38, 0, 0.68}}
+    }};
+    const auto original = plan;
+    CHECK(tzdm_connect(&plan, 0, 0, 1, 0) == TZDM_INVALID);
+    const auto* before = reinterpret_cast<const unsigned char*>(&original);
+    const auto* after = reinterpret_cast<const unsigned char*>(&plan);
+    for (Index i = 0; i < sizeof(plan); ++i) CHECK(before[i] == after[i]);
+    plan.nodes[0] = {"good", TZDM_AR, {}, {0.18, 0.76}};
+    CHECK(tzdm_connect(&plan, 0, 0, 1, 0) == TZDM_OK && tzdm_validate(&plan) == TZDM_OK);
+    return 0;
+}
+
+int firstGraph(bool panic) {
+    Handle e;
+    tzdm_plan plan{1, 1, 1, 2, {{"osc", TZDM_OSC, {}, {110}}}};
+    if (panic) tzdm_panic(e);
+    CHECK(tzdm_release(e, 0, 0) == TZDM_INVALID);
+    CHECK(tzdm_resume(e, 0) == TZDM_INVALID);
+    CHECK(tzdm_release(e, 1, 0) == TZDM_STALE && tzdm_resume(e, 1) == TZDM_STALE);
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK && tzdm_generation(e) == 0);
+    CHECK(tzdm_release(e, 0, 0) == TZDM_INVALID && tzdm_resume(e, 0) == TZDM_INVALID);
+    CHECK(tzdm_resume(e, 1) == TZDM_BUSY);
+    CHECK(tzdm_render(e, 1) == TZDM_OK && tzdm_generation(e) == 1);
+    CHECK(e[0] == -5 && tzdm_monitor(e)[0] == (panic ? 0.f : -0.2f));
+    CHECK(tzdm_resume(e, 1) == TZDM_OK);
+
+    // Rejected commands must leave both the queued pitch and release intact.
+    CHECK(tzdm_set(e, 1, 0, 0, 0, 220) == TZDM_OK);
+    CHECK(tzdm_release(e, 1, 2) == TZDM_OK);
+    CHECK(tzdm_release(e, 0, 0) == TZDM_INVALID && tzdm_resume(e, 0) == TZDM_INVALID);
+    CHECK(tzdm_release(e, 2, 0) == TZDM_STALE && tzdm_resume(e, 2) == TZDM_STALE);
+    CHECK(tzdm_render(e, 3) == TZDM_OK);
+    tzdm::dsp::Osc reference(48000);
+    reference.process({110});
+    for (Index i = 0; i < 3; ++i) {
+        const double v = reference.process({220}).tri;
+        CHECK(e[i] == v && tzdm_monitor(e)[i] == (i < 2 ? float(v * 0.04) : 0.f));
+    }
+    return 0;
+}
+
+int mutedRelease(bool panic, bool edit) {
+    Handle e;
+    tzdm_plan plan{1, 1, 1, 2, {{"osc", TZDM_OSC, {}, {110}}}};
+    CHECK(tzdm_stage(e, &plan) == TZDM_OK);
+    if (!panic) CHECK(tzdm_release(e, 1, 0) == TZDM_OK); // target first pending edit
+    CHECK(tzdm_render(e, 1) == TZDM_OK && tzdm_generation(e) == 1);
+    CHECK(tzdm_monitor(e)[0] == (panic ? -0.2f : 0.f));
+    if (panic) tzdm_panic(e);
+    CHECK(tzdm_release(e, 1, 4) == TZDM_OK && tzdm_resume(e, 1) == TZDM_BUSY);
+    if (edit) {
+        plan.generation++;
+        CHECK(tzdm_stage(e, &plan) == TZDM_OK);
+        CHECK(tzdm_release(e, 1, 0) == TZDM_STALE && tzdm_resume(e, 1) == TZDM_STALE);
+    }
+    CHECK(tzdm_render(e, 4) == TZDM_OK);
+    for (Index i = 0; i < 4; ++i) CHECK(e[i] < 0 && tzdm_monitor(e)[i] == 0);
+    // The next frame is the deadline. A later release cannot postpone it.
+    CHECK(tzdm_release(e, plan.generation, 8) == TZDM_OK);
+    CHECK(tzdm_resume(e, plan.generation) == TZDM_BUSY);
+    CHECK(tzdm_render(e, 1) == TZDM_OK && e[0] < 0 && tzdm_monitor(e)[0] == 0);
+    CHECK(tzdm_resume(e, plan.generation) == TZDM_OK);
+    CHECK(tzdm_render(e, 1) == TZDM_OK && tzdm_monitor(e)[0] == float(e[0] * 0.04));
+    // A new release after acknowledgement is binding too, until a new panic.
+    tzdm_panic(e);
+    CHECK(tzdm_release(e, plan.generation, 4) == TZDM_OK);
+    CHECK(tzdm_resume(e, plan.generation) == TZDM_BUSY);
+    tzdm_panic(e);
+    CHECK(tzdm_resume(e, plan.generation) == TZDM_OK);
+    CHECK(tzdm_render(e, 5) == TZDM_OK && tzdm_monitor(e)[4] < 0);
+    return 0;
+}
+
 int commands() {
     Handle e;
     tzdm_plan plan{1, 1, 1, 1, {{"src", stimulus, {}, {1}}}};
@@ -254,6 +329,12 @@ extern "C" int checks() {
     if (const int line = gates()) return line;
     if (const int line = edits()) return line;
     if (const int line = limits()) return line;
+    if (const int line = rejectedSource()) return line;
+    for (int panic = 0; panic < 2; ++panic) {
+        if (const int line = firstGraph(panic)) return line;
+        if (const int line = mutedRelease(panic, false)) return line;
+        if (const int line = mutedRelease(panic, true)) return line;
+    }
     return commands();
 }
 
