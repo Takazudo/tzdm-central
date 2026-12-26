@@ -316,13 +316,43 @@ int tzdm_validate(const tzdm_plan* plan) {
     return validate(*plan);
 }
 
+int tzdm_validate_physical(const tzdm_plan* plan, Index bytes) {
+    if (bytes != sizeof(tzdm_plan) || !plan || plan->abi != TZDM_ABI2) return TZDM_INVALID;
+    if (const int error = tzdm_validate(plan)) return error;
+    // The ordinary validator established sparse input and address membership.
+    // Each destination has one field. Count only actual plugs, never normals.
+    bool used[TZDM_CC1 + 1]{};
+    for (Index i = 0; i < plan->count; ++i) {
+        if (plan->nodes[i].model > TZDM_MIX4) return TZDM_INVALID;
+        for (const Index address : plan->nodes[i].input) {
+            if (!address) continue;
+            if (used[address]) return TZDM_INVALID;
+            used[address] = true;
+        }
+    }
+    return TZDM_OK;
+}
+
+int tzdm_connect_physical(tzdm_plan* plan, Index bytes, Index address, Index destination, Index input) {
+    if (!address || !plan || bytes != sizeof(tzdm_plan) || destination >= plan->count ||
+        destination >= TZDM_NODES || input >= 3 || plan->nodes[destination].input[input])
+        return TZDM_INVALID;
+    // Check the complete candidate, including this plug, before publishing it.
+    tzdm_plan next = *plan;
+    next.nodes[destination].input[input] = address;
+    if (const int error = tzdm_validate_physical(&next, bytes)) return error;
+    plan->nodes[destination].input[input] = address;
+    return TZDM_OK;
+}
+
 enum class Stage { replace, reset, remap };
 
-static int stage(tzdm_engine* e, const tzdm_plan* plan, Stage mode) {
+static int stage(tzdm_engine* e, const tzdm_plan* plan, Stage mode, bool physical = false) {
     if (!e || !plan || !plan->generation) return TZDM_INVALID;
     if (plan->generation <= e->latest) return TZDM_STALE;
     if (e->pending) return TZDM_BUSY;
-    if (const int error = tzdm_validate(plan)) return error;
+    const int error = physical ? tzdm_validate_physical(plan, sizeof(*plan)) : tzdm_validate(plan);
+    if (error) return error;
     const auto& old = e->target();
     Index remap[TZDM_NODES];
     for (auto& target : remap) target = absent;
@@ -351,6 +381,13 @@ static int stage(tzdm_engine* e, const tzdm_plan* plan, Stage mode) {
 int tzdm_stage(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, Stage::replace); }
 int tzdm_stage_reset(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, Stage::reset); }
 int tzdm_stage_remap(tzdm_engine* e, const tzdm_plan* plan) { return stage(e, plan, Stage::remap); }
+
+int tzdm_stage_physical_remap(tzdm_engine* e, const tzdm_plan* plan, Index bytes) {
+    return bytes == sizeof(tzdm_plan) ? stage(e, plan, Stage::remap, true) : TZDM_INVALID;
+}
+int tzdm_stage_physical_reset(tzdm_engine* e, const tzdm_plan* plan, Index bytes) {
+    return bytes == sizeof(tzdm_plan) ? stage(e, plan, Stage::reset, true) : TZDM_INVALID;
+}
 
 static int schedule(tzdm_engine* e, Index generation, Event event) {
     if (!e || !generation) return TZDM_INVALID;

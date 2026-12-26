@@ -48,6 +48,15 @@ int tzdm_stage_remap(tzdm_engine *engine, const tzdm_plan *plan);
 int tzdm_stage_reset(tzdm_engine *engine, const tzdm_plan *plan);
 uint32_t tzdm_generation(const tzdm_engine *engine);
 
+// Physical v3 uses the ABI 2 image with one consumer per source, including
+// the four test outputs. A monitor is a tap. Use a separate legacy playback
+// handle for old branched documents. No connection or stage mutates on error.
+int tzdm_validate_physical(const tzdm_plan *plan, uint32_t bytes);
+int tzdm_connect_physical(tzdm_plan *plan, uint32_t bytes, uint32_t address,
+                          uint32_t destination, uint32_t input);
+int tzdm_stage_physical_remap(tzdm_engine *engine, const tzdm_plan *plan, uint32_t bytes);
+int tzdm_stage_physical_reset(tzdm_engine *engine, const tzdm_plan *plan, uint32_t bytes);
+
 // Offsets from the next sample, before processing it. Target the staged
 // generation if present. Release/panic silence the monitor until explicit resume.
 // Release and resume reject generation zero (TZDM_INVALID). Even while muted,

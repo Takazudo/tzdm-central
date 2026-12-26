@@ -32,6 +32,18 @@ static int replay() {
             status = cmd[0] == 'S' ? tzdm_stage(e, &plan) : tzdm_validate(&plan);
             break;
         }
+        case 'B': case 'M': case 'X': case 'C': {
+            tzdm_plan plan;
+            if (!std::fread(&plan, sizeof(plan), 1, stdin)) return 2;
+            if (cmd[0] == 'B') status = tzdm_validate_physical(&plan, cmd[2]);
+            if (cmd[0] == 'M') status = tzdm_stage_physical_remap(e, &plan, cmd[2]);
+            if (cmd[0] == 'X') status = tzdm_stage_physical_reset(e, &plan, cmd[2]);
+            if (cmd[0] == 'C') {
+                status = tzdm_connect_physical(&plan, cmd[2], cmd[3], cmd[4], cmd[5]);
+                if (!std::fwrite(&plan, sizeof(plan), 1, stdout)) return 3;
+            }
+            break;
+        }
         case 'N': status = tzdm_note_on(e, cmd[2], cmd[3], cmd[4], cmd[5], cmd[6]); break;
         case 'F': status = tzdm_note_off(e, cmd[2], cmd[3], cmd[4], cmd[5]); break;
         case 'P': tzdm_panic(e); break;
