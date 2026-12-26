@@ -7,11 +7,11 @@ export const playable = freeze({
 })
 
 // Front view, millimetres from top left. Bind by ref, never by array position.
-function part(ref, name, kind, x, y, centred = false) {
+export function part(ref, name, kind, x, y, centred = false) {
   return { ref, name, kind, x, y, centred }
 }
 
-function panel(model, units, hp, width, boardRevision, boards, sha256, bindings, banks = []) {
+export function panel(model, units, hp, width, boardRevision, boards, sha256, bindings, banks = []) {
   const id = model + '-' + units + 'u'
   return {
     id, revision: 1, model, modelRevision: 1,
