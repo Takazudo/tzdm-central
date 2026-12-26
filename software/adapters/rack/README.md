@@ -21,7 +21,17 @@ node software/adapters/rack/render.mjs "$scratch/run"
 
 [probe.cpp](probe.cpp) is a headless test executable with a 2.6.6-specific SDK context. It opens the linked plugin with immediate symbol resolution, invokes `init`, parses the manifest through Rack, checks registration and creates both an empty browser preview and a module widget. It compares 369,664 frames with a direct kernel at float output precision, including interleaved instances, destruction, resets, changes from 24 to 192 kHz, all plug combinations with stale voltages, a second input channel, independent modulation and control extremes.
 
-[render.mjs](render.mjs) reads the built assets and the probe's `widgets.tsv`. It checks the actual SDK boxes, labels, ranges, slider handle positions, rotary transforms, ink bounds and contrast. Inspect `panel-{0.75,1,2,4}x.png` side by side. Each sheet shows the source, generated panel, default and extreme values, then the same poses with synthetic cables. These are Chromium projections at 75 Rack pixels per inch. They cannot establish host rendering, hit testing or sound. The repository gate runs only [art.mjs](art.mjs) to verify the manifest, host slots and panel inputs offline without an SDK.
+[render.mjs](render.mjs) reads the built assets and the probe's `widgets.tsv`. It checks the actual SDK boxes, labels, ranges, slider handle positions, rotary transforms, ink bounds and contrast. Inspect `panel-{0.75,1,1.5,2,4}x.png` side by side. Each sheet shows the source, generated panel, default and extreme values, then the same poses with synthetic cables. These are Chromium projections at 75 Rack pixels per inch. They cannot establish host rendering, hit testing or sound. The repository gate runs only [art.mjs](art.mjs) to verify the manifest, host slots and panel inputs offline without an SDK.
+
+## Capability and host checks
+
+The offline check selects code 3 from the [reviewed panel manifest](../../panels/README.md). It requires the Rack flag for `tzdm-fold` model 1, DSP 1, variant `tzdm-fold-3u` revision 1. Panel revision 2 is a separate pin. The check joins all eight editable parts by ref and rejects changes to the target, tuple, state, slot, jack centre, motion axis, ID, direction, artwork hash or normal. Other faces, Diagram, calibrated behavior and Playground patch import are unsupported. A Rack output with multiple cables cannot map directly to v3's single-use OUT. Rack owns the cables and bypass state.
+
+In a separate 2,048-frame comparison, the probe supplies connected zero volts and checks exact continuation across an SDK bypass. FOLD declares no dry route. The engine silences OUT on bypass and the kernel holds its history until processing resumes. The SDK parameter JSON round-trip restores four distinct values in a fresh instance without cables. No custom data stores smoothing or DC history. This leaves full patch persistence and host reload open.
+
+The projected G3 check measures slider caps, dial centres, jacks and synthetic plug tips against the manifest within 1 CSS pixel per axis. It repeats after translation, viewport resize, scrolling to the edge and switching browser colour preference. The minimum test scale is 75% and fit uses 570 px of panel height at 150%. Rack's fixed face has no light variant. Live dragging, edge scrolling and themes in a running host still need observation.
+
+Rack keeps its original ±135° dial endpoints (5° short of each manifest endpoint), 8 mm depth dial (7 mm hit width in the manifest) and 8 × 38 mm slider track (7.6 × 34.8 mm swept cap area). These checked differences retain the existing artwork and 30 mm travel. The dial controls are continuous without mechanical detents.
 
 ## Stable identities and layout
 
