@@ -9,7 +9,7 @@ import { processor } from './processor.mjs'
 const initial = openPatch(JSON.stringify(voiceLesson.patch)).rack
 const ids = ['source.tri', 'tone.in', '@test.gate', 'motion.sig', 'split.b-in', 'split.a-out-1', 'tone.out', 'mix.out']
 
-export async function testPhysicalHost(nodes) {
+export async function testPhysicalHost(nextConnection) {
   const legacy = structuredClone(voiceLesson.patch)
   legacy.sound.cables.push({ from: '@test.gate', to: 'split.b-in' })
   assert.throws(() => mountRack(JSON.stringify(legacy), { physical }), /fan-out/)
@@ -30,11 +30,11 @@ export async function testPhysicalHost(nodes) {
     return out
   }
   async function play() {
-    const count = nodes.length
+    // Module compilation is asynchronous. Wait for the connection itself,
+    // then drive the first render that unblocks start().
+    const connected = nextConnection()
     const boot = audio.start()
-    for (let i = 0; nodes.length === count && i < 1000; i++) await setImmediate()
-    assert.equal(nodes.length, count + 1)
-    node = nodes.at(-1)
+    node = await Promise.race([connected, boot])
     p = processor(node.options.module, node.context.sampleRate, node.options)
     render()
     await boot
