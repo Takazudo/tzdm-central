@@ -5925,6 +5925,518 @@
     "comparison": "P070-Core/README.md"
   },
   {
+    "key": "P070-A",
+    "scope": "proposal",
+    "version": 1,
+    "family": "gestures-and-pitch",
+    "hold": true,
+    "tests": "NOT RUN",
+    "circuit_sha256": "45d7fc85f4e7f9247bbe307cef0a64d0ed21c5cecc73f6a998cad7680f935863",
+    "gesture": "Patch 2 V to A and B and 1 V to C. Send OA to the lead filter, OB and OC to two backing voices and FREE to a meter. Start in ALL with LIMIT at 3 V and RELAX short. Set AWT halfway and CWT full. Raise BWT alone. FREE should reach zero near halfway. Finish with all three weights full.",
+    "reject_test": "Fit all seven leads. Hold LIMIT as BWT crosses halfway, then switch LOCK both ways with the weights full. Reject a brushed AWT, a hidden A1ST or backing voices that fail to recover in their two-to-one ratio.",
+    "selection_reason": "Compact at 9 HP saves 6 HP against Play and 3 HP against the earlier 12 HP sketch. Every voice reads straight down. Play separates the input fan from the outputs when frequent repatching matters.",
+    "selected": "Compact",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 9,
+        "width_mm": 45.32,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "control": "sAWT",
+            "x": 5.8,
+            "y": 34,
+            "group": "Lane A",
+            "rotation": 0
+          },
+          {
+            "control": "iA",
+            "x": 5.8,
+            "y": 89,
+            "group": "Lane A",
+            "rotation": 0
+          },
+          {
+            "control": "oOA",
+            "x": 5.8,
+            "y": 110,
+            "group": "Lane A",
+            "rotation": 0
+          },
+          {
+            "control": "sBWT",
+            "x": 17.02,
+            "y": 34,
+            "group": "Lane B",
+            "rotation": 180
+          },
+          {
+            "control": "iB",
+            "x": 17.02,
+            "y": 89,
+            "group": "Lane B",
+            "rotation": 0
+          },
+          {
+            "control": "oOB",
+            "x": 17.02,
+            "y": 110,
+            "group": "Lane B",
+            "rotation": 0
+          },
+          {
+            "control": "sCWT",
+            "x": 28.24,
+            "y": 34,
+            "group": "Lane C",
+            "rotation": 0
+          },
+          {
+            "control": "iC",
+            "x": 28.24,
+            "y": 89,
+            "group": "Lane C",
+            "rotation": 0
+          },
+          {
+            "control": "oOC",
+            "x": 28.24,
+            "y": 110,
+            "group": "Lane C",
+            "rotation": 0
+          },
+          {
+            "control": "sLIMIT",
+            "x": 39.5,
+            "y": 34,
+            "group": "Budget",
+            "rotation": 180
+          },
+          {
+            "control": "kRELAX",
+            "x": 35,
+            "y": 69,
+            "group": "Budget",
+            "rotation": 0
+          },
+          {
+            "control": "oFREE",
+            "x": 39.5,
+            "y": 96,
+            "group": "Budget",
+            "rotation": 0
+          },
+          {
+            "control": "tALOCK",
+            "x": 9,
+            "y": 69,
+            "group": "Priority",
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "sAWT / neighbour",
+            "actual_mm": 0.3,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iA / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iA / oOA",
+            "actual_mm": 21.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iC / kRELAX",
+            "actual_mm": 10.111551,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tALOCK ALL / tALOCK LOCK",
+            "actual_mm": 0.6559,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tALOCK A1ST / tALOCK",
+            "actual_mm": 0.1499,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sAWT / sBWT",
+            "actual_mm": 4.52,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sAWT / sBWT",
+            "actual_mm": 11.22,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iA / iB",
+            "actual_mm": 1.22,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sAWT / sBWT",
+            "actual_mm": 0.22,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "sLIMIT / M3-1",
+            "actual_mm": 7.25,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sLIMIT / sBWT",
+            "actual_mm": 67.110682,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 36.492328,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "Follow each weight down to its input and red output nut. Plug the low row first, then fan the upper leads to the left of each nut. The rightmost track sets the ceiling. RELAX slows ceiling changes. Reach LOCK under AWT from the left. Keep clear of the A plug directly below.",
+        "reach": "Reach LOCK under AWT from the left. Keep clear of the A plug directly below. Fit all seven leads. Hold LIMIT as BWT crosses halfway, then switch LOCK both ways with the weights full. Reject a brushed AWT, a hidden A1ST or backing voices that fail to recover in their two-to-one ratio.",
+        "cable_path": "Follow each weight down to its input and red output nut. Plug the low row first, then fan the upper leads to the left of each nut. The rightmost track sets the ceiling. RELAX slows ceiling changes.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P070-A/Compact-visual_evidence.svg",
+        "cut": "P070-A/Compact-cut.svg",
+        "plugged": "P070-A/Compact-plugged.svg",
+        "print": "P070-A/Compact-print.svg"
+      },
+      {
+        "id": "Play",
+        "hp": 15,
+        "width_mm": 75.8,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "control": "iA",
+            "x": 6,
+            "y": 18,
+            "group": "Patch",
+            "rotation": 0
+          },
+          {
+            "control": "iB",
+            "x": 6,
+            "y": 41,
+            "group": "Patch",
+            "rotation": 0
+          },
+          {
+            "control": "iC",
+            "x": 6,
+            "y": 64,
+            "group": "Patch",
+            "rotation": 0
+          },
+          {
+            "control": "oFREE",
+            "x": 6,
+            "y": 87,
+            "group": "Patch",
+            "rotation": 0
+          },
+          {
+            "control": "sAWT",
+            "x": 21,
+            "y": 41,
+            "group": "Demands",
+            "rotation": 0
+          },
+          {
+            "control": "sBWT",
+            "x": 35,
+            "y": 41,
+            "group": "Demands",
+            "rotation": 180
+          },
+          {
+            "control": "sCWT",
+            "x": 49,
+            "y": 41,
+            "group": "Demands",
+            "rotation": 0
+          },
+          {
+            "control": "oOA",
+            "x": 21,
+            "y": 106,
+            "group": "Shares",
+            "rotation": 0
+          },
+          {
+            "control": "oOB",
+            "x": 35,
+            "y": 106,
+            "group": "Shares",
+            "rotation": 0
+          },
+          {
+            "control": "oOC",
+            "x": 49,
+            "y": 106,
+            "group": "Shares",
+            "rotation": 0
+          },
+          {
+            "control": "sLIMIT",
+            "x": 66.8,
+            "y": 48,
+            "group": "Budget",
+            "rotation": 0
+          },
+          {
+            "control": "kRELAX",
+            "x": 64.8,
+            "y": 95,
+            "group": "Budget",
+            "rotation": 0
+          },
+          {
+            "control": "tALOCK",
+            "x": 28,
+            "y": 79,
+            "group": "Priority",
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iA / neighbour",
+            "actual_mm": 1.0,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iA / support",
+            "actual_mm": 1.15,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iA / iB",
+            "actual_mm": 23.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iA / sAWT",
+            "actual_mm": 7.5,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tALOCK ALL / tALOCK LOCK",
+            "actual_mm": 0.6559,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tALOCK A1ST / tALOCK",
+            "actual_mm": 0.1499,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sAWT / sBWT",
+            "actual_mm": 7.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sAWT / sBWT",
+            "actual_mm": 14.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "oOA / oOB",
+            "actual_mm": 4.0,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sAWT / sBWT",
+            "actual_mm": 3.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oOA / M3-2",
+            "actual_mm": 14.545049,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sLIMIT / sBWT",
+            "actual_mm": 55.832023,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 97.943861,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "Bring A, B and C in down the left, pulling the leads aside before inserting FREE. Take the three shares below their weights. The offset right track and RELAX form a separate ceiling strip. Reach up between OA and OB for LOCK. Its lower position points toward their gap.",
+        "reach": "Reach up between OA and OB for LOCK. Its lower position points toward their gap. Fit all seven leads. Hold LIMIT as BWT crosses halfway, then switch LOCK both ways with the weights full. Reject a brushed AWT, a hidden A1ST or backing voices that fail to recover in their two-to-one ratio.",
+        "cable_path": "Bring A, B and C in down the left, pulling the leads aside before inserting FREE. Take the three shares below their weights. The offset right track and RELAX form a separate ceiling strip.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P070-A/Play-visual_evidence.svg",
+        "cut": "P070-A/Play-cut.svg",
+        "plugged": "P070-A/Play-plugged.svg",
+        "print": "P070-A/Play-print.svg"
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iA / iB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iA / iB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iA / iB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iA / iB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). sAWT / sBWT fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "sAWT / sBWT",
+          "actual_mm": -1.0228,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "width_history": "P070-A/study.json",
+    "comparison": "P070-A/README.md"
+  },
+  {
     "key": "P070-B",
     "scope": "proposal",
     "version": 1,

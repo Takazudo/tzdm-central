@@ -6,11 +6,7 @@ Choose a gesture, then open the [width and reach table](choices.md) for both fro
 * **Elastic Unison** makes a following voice harder to shake off than to catch. [Core](P067-Core/README.md) separates the distances, [A](P067-A/README.md) follows a fifth and [B](P067-B/README.md) lets the pitch rest while the latch keeps listening.
 * **Bend Table** draws four points across one sweep. Hear the [same path both ways](P068-Core/README.md), a [different return](P068-A/README.md) or a [pause inside a curve](P068-B/README.md).
 * **Interval Magnet** leaves part of the bend intact. Compare [continuous pull](P069-Core/README.md), [sampled destinations](P069-A/README.md) and [different correction by sign](P069-B/README.md).
-* **Motion Budget** trades depth among three voices. [Core](P070-Core/README.md) shares a fixed ceiling. [B](P070-B/README.md) moves it from a separate envelope.
-
-## Open design decision
-
-P070-A would give the lead first claim. Send 2 V to each lane, bring the weights up, set LIMIT at 3 V and monitor all three outputs and FREE. Moving LOCK from ALL to lead priority should change equal 1 V shares to 2, 0.5 and 0.5 V. Test recovery after reducing the budget below A alone. The [circuit](../C14/P070-A.md) calls the lower state A. The letter clears the moving tip by 0.012 mm, below the shared 0.05 mm limit. The proposed 9 and 15 HP arrangements in [fronts.py](fronts.py) both fail. Neither has a selected width or a passing record. See [the review](review.md) before comparing this option.
+* **Motion Budget** trades depth among three voices. [Core](P070-Core/README.md) shares a fixed ceiling. [A](P070-A/README.md) reserves a share for the lead when LOCK is set to A1ST. [B](P070-B/README.md) moves the ceiling from a separate envelope.
 
 ## Fitting a hand
 

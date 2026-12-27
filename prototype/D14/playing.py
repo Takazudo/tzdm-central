@@ -123,12 +123,12 @@ GUIDES = {
         "B and OB sit below the moving finger.",
         "Find B in the middle of the input trio and OB beneath the middle weight."),
     "P070-A": (
-        "Patch 2 V each into A, B and C. Watch OA, OB, OC and FREE. Set LIMIT to 3 V and RELAX short. Bring AWT and CWT to full, then raise BWT fully. Switch LOCK from ALL to A priority. Expect the shared 1 V each to become 2, 0.5 and 0.5 V with FREE near zero.",
-        "The first line keeps its accent where Core reduces it. A can use up the entire allowance if its demand exceeds LIMIT.",
-        "With seven cords fitted, hold LIMIT and move BWT through the threshold. Switch priority twice. Reject a brushed AWT or a failure of B and C to recover together.",
-        "Reserve for lead protection. Check delayed recovery after a saturated priority change.",
-        "The lever is below the first weight, away from RELAX.",
-        "The lever splits the gap below the first two lanes."),
+        "Patch 2 V to A and B and 1 V to C. Send OA to the lead filter, OB and OC to two backing voices and FREE to a meter. Start in ALL with LIMIT at 3 V and RELAX short. Set AWT halfway and CWT full. Raise BWT alone. FREE should reach zero near halfway. Finish with all three weights full.",
+        "In ALL, expect 1.2, 1.2 and 0.6 V after settling. Flip LOCK down to A1ST. The lead should brighten as OA rises to 2 V. OB and OC should fall to about 0.67 and 0.33 V. Core cannot reserve that first share.",
+        "Fit all seven leads. Hold LIMIT as BWT crosses halfway, then switch LOCK both ways with the weights full. Reject a brushed AWT, a hidden A1ST or backing voices that fail to recover in their two-to-one ratio.",
+        "Choose A1ST when the lead must cut through. Lower LIMIT below the lead demand, then restore ALL and check for delayed recovery after the backing voices fall silent.",
+        "Reach LOCK under AWT from the left. Keep clear of the A plug directly below.",
+        "Reach up between OA and OB for LOCK. Its lower position points toward their gap."),
     "P070-B": (
         "Patch three 2 V demands. Send OA, OB and OC to a mixer’s controls, scope FREE and raise the weights fully. Set RELAX short and LIMIT near 3 V. Apply a 0–1 V envelope to CAP. Sweep DEPTH through its click. The settled sum at the peak should move from about 2 V through 3 V to 4 V.",
         "An external phrase can duck or lift all three voices. Core needs a hand on LIMIT for the same move. The ceiling clips at zero and 5 V.",

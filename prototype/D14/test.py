@@ -1,10 +1,24 @@
 """Verify every generated front against its circuit and repeat the caption checks."""
+from copy import deepcopy
 import json
 from xml.etree import ElementTree
 
 from prototype.shared.contract import require
 from .build import HERE, CIRCUITS, GUIDES, reconcile
 from .fronts import adapter, arrange, evidence
+
+
+def check_priority(c, hp, parts, intent):
+    """A change of pitch or width cannot fix ink too close to its own lever."""
+    former = deepcopy(c)
+    switch = next(p for p in former["controls"] if p["id"] == "tALOCK")
+    require((switch["label"], switch["states"]) == ("LOCK", ["ALL", "A1ST"]),
+            "check both priority captions against the circuit")
+    switch["states"][1] = "A"
+    failures = adapter.diagnose(former, hp, parts, intent).failures()
+    require(any(m["check"] == "legend" and m["pair"] == "tALOCK A / tALOCK"
+                and m["actual_mm"] == 0.012 and m["required_mm"] == 0.05 for m in failures),
+            "the former lower caption must fail the lever sweep")
 
 
 def check(c, row):
@@ -18,6 +32,8 @@ def check(c, row):
         name = layout["id"]
         hp, parts, intent = arrange(key, name == "Play")
         require((layout["hp"], layout["parts"], history[name]) == (hp, parts, intent), key + " drawing source")
+        if key == "P070-A":
+            check_priority(c, hp, parts, intent)
         refs = {ref for path in intent["signal"] for ref in path if ref in front}
         require(refs == front.keys(), key + " incomplete contour")
         view = ElementTree.parse(HERE / layout["plugged"])

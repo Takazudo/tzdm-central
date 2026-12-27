@@ -17,4 +17,5 @@ Bold widths are preferred for these proposals. Savings compare with the earlier 
 | [P069-A](P069-A/README.md) | 9 | **8** | 11 | 2 | iNOTE / iSNAP · 0.471919 / 0.1 | bTRIM / kSTICK · 3 / 0.1 | 7 HP · iNOTE / iSNAP · 3 / 13.68 |
 | [P069-B](P069-B/README.md) | 9 | **7** | 13 | 3 | sDOWN / sUP · 0.6 / 0.1 | bTRIM / oERROR · 3 / 0.1 | 6 HP · sDOWN / sUP · -1.1024 / 0.1 |
 | [P070-Core](P070-Core/README.md) | 12 | **9** | 15 | 3 | sAWT / sBWT · 0.22 / 0.1 | sAWT / sBWT · 3 / 0.1 | 8 HP · sAWT / sBWT · -1.0228 / 0.1 |
+| [P070-A](P070-A/README.md) | 13 | **9** | 15 | 3 | sAWT / sBWT · 0.22 / 0.1 | sAWT / sBWT · 3 / 0.1 | 8 HP · sAWT / sBWT · -1.0228 / 0.1 |
 | [P070-B](P070-B/README.md) | 14 | **9** | 17 | 3 | sAWT / sBWT · 0.22 / 0.1 | sAWT / sBWT · 3 / 0.1 | 8 HP · sAWT / sBWT · -1.0228 / 0.1 |
