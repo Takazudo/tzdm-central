@@ -73,13 +73,22 @@ def panel(b, s, ids):
             b.job("nand", name+" = NAND("+name+" debounce, same)",block)
             dest, kind = "time", "5 V mode"
         else:
-            recipe = dict(s="slider", k="knob", b="signed")[p]
+            recipe = None
+            # The local meter and its control follower share low-current quads.
+            if p=="s":
+                b.front(cid,"C17590043","1 ground, 3 +REF at 0°, exchange 1 and 3 at 180°, 2 wiper, B anode, E cathode, L isolated")
+                b.rc(name+"meter","R2",name+" E to ground",5.1,block)
+                b.part(name+"return",block,"C2500","discrete","Meter reverse return",name+" 1 E, 3 B, 2 isolated")
+                b.amp(name+" B",name+" wiper",name+" E",block)
+            else:
+                b.front(cid,"C5830005" if p=="k" else "C5440403",
+                        ("1 ground" if p=="k" else "1 −REF")+", 2 wiper, 3 +REF")
+            b.amp(name,name+" wiper",block=block)
             span = "±5 V, click at zero" if p=="b" else "0…5 V, continuous"
             normal = "As set, up increases" if p=="s" else "As set, clockwise increases"
             load = "Wiper into high impedance buffer"
             if p=="s":
                 lamp = "Red meter follows local travel, dark to 2.3 mA. L isolated"
-                b.amp(name, name+" wiper",block=block)
         if recipe:
             b.call(recipe,block,cid,control=cid)
         src, dst = (("time" if name in LOGIC else "path"),"send") if p=="o" else (block,dest)

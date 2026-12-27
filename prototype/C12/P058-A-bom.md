@@ -34,17 +34,23 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | front | output limit | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 3 | oA.limit, oB.limit, oPASS.limit | assembly |
 | front | remote feedback | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 2 | oA.sense, oB.sense | assembly |
 | front | local compensation | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 2 | oA.fast, oB.fast | assembly |
-| front | unipolar fader | 10k linear, red lamp | 20% | 0.1 W track, lamp VF specified at 20 mA only | Bourns | PTL30-10R0-103B2 | 30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT) | C17590043 | unresolved | 3 | sRATEA.panel, sRATEB.panel, sOVER.panel | assembly, lamp |
-| front | lamp current | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | unresolved | 3 | sRATEA.sense, sRATEB.sense, sOVER.sense | assembly |
-| front | lamp return | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 3 | sRATEA.reverse, sRATEB.reverse, sOVER.reverse | assembly, manufacturer evidence |
-| front | continuous | 100k linear | 20% | 50 mW 20 V DC | Bourns | PTV09A-4025F-B104 | 9 mm potentiometer, rear mount, 25 mm flat shaft (THT) | C5830005 | unresolved | 1 | kROUND.panel | assembly |
 | front | plug | 1x3 plug | See limits, no nominal passive tolerance | 3 A contact (mirror), mating open | hanxia | HX PZ2.54-1x3P TP-YQ | 1x3 pin header, 2.54 mm, staggered SMD feet, vertical | C41417360 | unresolved | 4 | mate12.plug, mate20.plug, mate23.plug, mate26.plug | assembly, manufacturer evidence |
 | engine | socket | 1x3 socket | See limits, no nominal passive tolerance | 3 A contact (mirror), mating open | XFCN | PM254V-11-03-H85 | 1x3 socket, 2.54 mm, 8.5 mm high (THT) | C541850 | unresolved | 4 | mate12.socket, mate20.socket, mate23.socket, mate26.socket | assembly, manufacturer evidence |
 | engine | amp | OPA4197IPWR | See limits, no nominal passive tolerance | dual ±2.25 to ±18 V recommended | Texas Instruments | OPA4197IPWR | TSSOP-14 (PW) | C2057327 | unresolved | 1 | pool.engine.amp.1 | assembly |
 | engine | local bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 2 | pool.engine.amp.1.VCC, pool.engine.amp.1.VEE | assembly |
 | front | cmp | LM393BIPWR | See limits, no nominal passive tolerance | 36 V supply limit, common mode ≤ VCC minus 2 V over temperature | Texas Instruments | LM393BIPWR | TSSOP-8 (PW) | C2869777 | unresolved | 1 | pool.front.cmp.1 | assembly |
-| front | local bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 5 | pool.front.cmp.1.VCC, pool.front.amp.1.VCC, pool.front.amp.1.VEE, pool.front.amp.2.VCC, pool.front.amp.2.VEE | assembly |
-| front | amp | OPA4197IPWR | See limits, no nominal passive tolerance | dual ±2.25 to ±18 V recommended | Texas Instruments | OPA4197IPWR | TSSOP-14 (PW) | C2057327 | unresolved | 2 | pool.front.amp.1, pool.front.amp.2 | assembly |
+| front | local bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 3 | pool.front.cmp.1.VCC, pool.front.amp.1.VCC, pool.front.amp.1.VEE | assembly |
+| front | amp | OPA4197IPWR | See limits, no nominal passive tolerance | dual ±2.25 to ±18 V recommended | Texas Instruments | OPA4197IPWR | TSSOP-14 (PW) | C2057327 | unresolved | 1 | pool.front.amp.1 | assembly |
+| front | unipolar fader | 10k linear, red lamp | 20% | 0.1 W track, lamp VF specified at 20 mA only | Bourns | PTL30-10R0-103B2 | 30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT) | C17590043 | unresolved | 1 | partsRATEA | assembly, lamp |
+| front | RATEA E to ground | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | unresolved | 1 | RATEAmeter | assembly |
+| front | Meter reverse return | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | RATEAreturn | assembly, manufacturer evidence |
+| front | unipolar fader | 10k linear, red lamp | 20% | 0.1 W track, lamp VF specified at 20 mA only | Bourns | PTL30-10R0-103B2 | 30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT) | C17590043 | unresolved | 1 | partsRATEB | assembly, lamp |
+| front | RATEB E to ground | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | unresolved | 1 | RATEBmeter | assembly |
+| front | Meter reverse return | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | RATEBreturn | assembly, manufacturer evidence |
+| front | unipolar fader | 10k linear, red lamp | 20% | 0.1 W track, lamp VF specified at 20 mA only | Bourns | PTL30-10R0-103B2 | 30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT) | C17590043 | unresolved | 1 | partsOVER | assembly, lamp |
+| front | OVER E to ground | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | unresolved | 1 | OVERmeter | assembly |
+| front | Meter reverse return | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | OVERreturn | assembly, manufacturer evidence |
+| front | continuous | 100k linear | 20% | 50 mW 20 V DC | Bourns | PTV09A-4025F-B104 | 9 mm potentiometer, rear mount, 25 mm flat shaft (THT) | C5830005 | unresolved | 1 | partkROUND | assembly |
 | front | two-state toggle | ON-ON | See limits, no nominal passive tolerance | 3 A at 28 V DC resistive, low current open | Dailywell | 2MS1T1B1M2QES-5 | miniature toggle, SPDT ON-ON, 10-48 bushing (THT) | C908280 | unresolved | 1 | parttLEAD | assembly, manufacturer evidence, contacts |
 | front | 5V to LEAD sense | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | LEADpull | assembly |
 | front | LEAD sense to LEAD debounce | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | LEADseries | assembly |
@@ -98,10 +104,10 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | AbiasV to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | AbiasVfb | assembly |
 | engine | AbiasV across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | AbiasVcomp | assembly |
 | engine | AbiasV to A IABC | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | AIset | assembly |
-| engine | Adrive to A plus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | Asense | assembly, manufacturer evidence |
+| engine | Adrive to A plus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | Asense | assembly |
 | engine | A plus to ground | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | Ascale | assembly |
 | engine | 1 lo, 3 hi, 2 A null wiper | 20000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-203E | SMD-3 3.8×3.6 mm | C720648 | unresolved | 1 | Atrim | assembly, manufacturer evidence, track rating |
-| engine | A null wiper to A minus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | Anull | assembly, manufacturer evidence |
+| engine | A null wiper to A minus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | Anull | assembly |
 | engine | A minus to ground | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | Abalance | assembly |
 | engine | rawA to Aslow tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | Aslowseries | assembly |
 | engine | Aslow tap to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | Aslowreturn | assembly |
@@ -147,16 +153,19 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | BbiasV to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | BbiasVfb | assembly |
 | engine | BbiasV across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | BbiasVcomp | assembly |
 | engine | BbiasV to B IABC | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | BIset | assembly |
-| engine | Bdrive to B plus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | Bsense | assembly, manufacturer evidence |
+| engine | Bdrive to B plus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | Bsense | assembly |
 | engine | B plus to ground | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | Bscale | assembly |
 | engine | 1 lo, 3 hi, 2 B null wiper | 20000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-203E | SMD-3 3.8×3.6 mm | C720648 | unresolved | 1 | Btrim | assembly, manufacturer evidence, track rating |
-| engine | B null wiper to B minus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | Bnull | assembly, manufacturer evidence |
+| engine | B null wiper to B minus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | Bnull | assembly |
 | engine | B minus to ground | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | Bbalance | assembly |
 | engine | rawB to Bslow tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | Bslowseries | assembly |
 | engine | Bslow tap to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | Bslowreturn | assembly |
 | front | handsamp1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsamp1VCC | assembly |
 | front | handsamp1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsamp1VEE | assembly |
 | front | amp function | Quad rail-to-rail op amp, 2.5 MHz typical | ±100 µV maximum offset at 25 °C under specified conditions | 4.5 to 36 V, 250 µA per channel maximum quiescent over temperature | Texas Instruments | OPA4196ID | SOIC-14 (D) | C2865003 | unresolved | 1 | handsamp1 | assembly, closed-loop response |
+| front | handsamp2 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsamp2VCC | assembly |
+| front | handsamp2 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsamp2VEE | assembly |
+| front | amp function | Quad rail-to-rail op amp, 2.5 MHz typical | ±100 µV maximum offset at 25 °C under specified conditions | 4.5 to 36 V, 250 µA per channel maximum quiescent over temperature | Texas Instruments | OPA4196ID | SOIC-14 (D) | C2865003 | unresolved | 1 | handsamp2 | assembly, closed-loop response |
 | front | handsnand1 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsnand15V | assembly |
 | front | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | handsnand1 | assembly |
 | engine | pathamp1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathamp1VCC | assembly |
@@ -200,16 +209,6 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand12 | assembly |
 | engine | timenand13 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timenand135V | assembly |
 | engine | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand13 | assembly |
-| engine | timenand14 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timenand145V | assembly |
-| engine | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand14 | assembly |
-| engine | timenand15 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timenand155V | assembly |
-| engine | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand15 | assembly |
-| engine | timenand16 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timenand165V | assembly |
-| engine | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand16 | assembly |
-| engine | timenand17 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timenand175V | assembly |
-| engine | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand17 | assembly |
-| engine | timenand18 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timenand185V | assembly |
-| engine | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand18 | assembly |
 | engine | pathmux1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmux1VCC | assembly |
 | engine | pathmux1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmux1VEE | assembly |
 | engine | mux function | Four active-high SPST | IC limits by parameter | Dual ±5 to ±17 V | Texas Instruments | TMUX6112PWR | TSSOP-16 (PW) | C2673384 | unresolved | 1 | pathmux1 | assembly |
@@ -239,7 +238,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pathmul2 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmul2VEE | assembly |
 | engine | mul function | XY/10 V + Z | Parameter limits, see cited conditions | ±8…18 V operating, rated at ±15 V | Analog Devices | AD633ARZ-R7 | SOIC_N-8 R-8 | C77810 | unresolved | 1 | pathmul2 | assembly |
 
-Proposed fitted total 276
+Proposed fitted total 266
 
 - Separate finish · 1 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

@@ -34,7 +34,7 @@ NOTES = {
     "Stable gate levels ≥20 ms allow ramp discharge. A waiting comparator launches progress after the adjustable delay. Oscillator phase runs continuously.",
     "Startup clears wave and ramp memories. Start with GATE low. End an active window to discharge its ramps.",
     "TIME adds to WAIT. SKEW changes unequal slopes independently of the transition.",
-    "Outside the note window a switch selects ground at VIB. RAMP decays to zero during reset. The oscillator returns to FAST.",
+    "Outside the note window a switch selects ground at VIB. RAMP decays to zero when the start condition clears. In release mode after expiry it retains progress until a new note. The oscillator returns to FAST.",
     "Progress stops near the upper reference. If transfer error drives an endpoint out of range, narrow the speed spread and retrigger.",
     "A falling control current lengthens each transition. The speed weight moves from FAST to SLOW. Depth progress reduces the VCA attenuation, then the output gate selects sound or silence.",
     "wave endpoints, wait and progress comparators", "wave direction, note and progress enables"),
@@ -46,7 +46,7 @@ NOTES = {
     "With no drive the charge stays isolated. Changing PEAK or KNEE still edits the voltage at the parked point.",
     "The endpoint window stops normal outward travel. A forced overshoot needs inward drive or HOME.",
     "Select the smaller of position and remaining distance to form a triangular weight. Twice that weight addresses the shoulder. The remaining linear term sets the endpoint.",
-    "drive signs, midpoint and end windows", "RUN, STOP and travel permit"),
+    "drive signs, speed, midpoint and end windows", "RUN, STOP and travel permit"),
 }
 
 TRIALS={}

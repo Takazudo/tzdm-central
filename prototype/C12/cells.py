@@ -3,6 +3,43 @@ from prototype.C07.parts import Voice
 
 
 class Motion(Voice):
+    def __init__(self, study):
+        super().__init__()
+        self.study=study
+        self.inv.update(GND="5V", **{"5V":"GND"})
+
+    def both(self,a,b):
+        if "GND" in (a,b):
+            return "GND"
+        if "5V" in (a,b):
+            return b if a=="5V" else a
+        return super().both(a,b)
+
+    def either(self,a,b):
+        if "GND" in (a,b):
+            return b if a=="GND" else a
+        return super().either(a,b)
+
+    def pack(self):
+        # Complement folding can leave internal NAND outputs with no sink.
+        # Preserve intentional feedback loops and connector outputs.
+        import re
+        while True:
+            consumers=set()
+            for channels in self.jobs.values():
+                for text in channels:
+                    consumers.update(re.findall(r"[a-zA-Z][a-zA-Z0-9]*",text.split(" = NAND(")[-1]))
+            gates=self.jobs["time","nand"]
+            keep=[g for g in gates if g.split()[0] in consumers or g.split()[0] in ("END","PASS")]
+            if len(keep)==len(gates):
+                break
+            self.jobs["time","nand"]=keep
+        super().pack()
+        for item in self.plan["local"]:
+            if item["need"]["id"]=="pathota1" and self.study==59:
+                item["allocation"]["unused"][0]["function"]=(
+                    "IABC to VEE, diode open, both inputs, current output and buffer input grounded, buffer output open")
+
     def inv1(self, name, src):
         return self.invert(name, [(src,"R100")])
 
@@ -34,6 +71,10 @@ class Motion(Voice):
     def feed(self, tag, src, dest, enable, r):
         self.rc(tag+"R",r,src+" to "+tag+" switch",12)
         self.mux(tag+" switch",enable,dest+" VG")
+
+    def clean_edge(self, name, src):
+        first=self.gate(src,src)
+        return self.gate(first,first,name)
 
     def latch(self, name, set_high, set_low):
         self.gate(self.neg(set_high),"not"+name,name)
@@ -69,6 +110,17 @@ class Motion(Voice):
         # Preserve recipe gain and cable stages. The low-current exception
         # concerns only separately allocated local quads, including park slots.
         super().part(key,block,code,kind,role,terminals,**params)
+        if code in ("R499k","R499"):
+            local=self.plan["local"][-1]
+            part=local["selection"]
+            fields="manufacturer mpn package suffix value_spec tolerance rating"
+            local["sources"].append(dict(id="motion-"+code,authority="manufacturer",
+                url="https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+                revision="PYu-RC_Group_51_RoHS_L V.14", date="2026-12-17",
+                locator="Ordering scheme p 2, Table 2 RC0603 standard power p 5",
+                conditions=" · ".join(f+"="+part[f] for f in fields.split())+" · 07 normal power, F tolerance, 70 °C max before derating",
+                verdict="PASS - primary-source confirmed"))
+            part["gaps"]=[g for g in part["gaps"] if g["field"]!="manufacturer evidence"]
         if code!="C2057327" or (key=="pathamp1" and self.study!=59):
             return
         local=self.plan["local"][-1]

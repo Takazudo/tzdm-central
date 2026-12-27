@@ -23,8 +23,7 @@ def create(identity):
     ids=identity["controls"]
     patch,risk,test,criterion,subject,formula,result,units,assume,change=TRIALS[key]
     purpose,topology,timing,reset,simultaneous,inactive,clip,detail,decisions,actions=NOTES[s]
-    b=Motion()
-    b.study=s
+    b=Motion(s)
     rails=["VCC","VEE","GND","5V","CREF","+REF","-REF"]
     b.block("rack","engine","power","Furnish protected rails, local logic and references",
             "Check both rails before accepting events","Shrouded header, diodes, PTCs, reservoirs, 5 V regulator and buffered reference pair")
@@ -142,10 +141,13 @@ def report(row,title):
           table(["Link","Mates","Contacts"],[[l["id"],l["first"]+" ↔ "+l["second"],", ".join(l["signals"]+["NC"]*(3-len(l["signals"])))] for l in pop["links"]]),
           "## Playing states",path["behavior"],
           table(["Condition","Response"],[[k.replace("_"," ").capitalize(),v] for k,v in row["behavior"].items() if v]),
-          "## Panel interface","Original legend retained for each ID. Toggle order is open then grounded.",
+          "## Panel interface","The printed legend is the ID without its role prefix. Toggle order is open then grounded. Swap track ends for inverted faders and retain B positive, E negative, L isolated.",
           table(["ID","Legend","Role","Priority","Action","Range","Normal","Load","States or lamp","Instance"],
              [[c[k] for k in ("id","label","role","priority","function","range","normal","load")]+[
                  " → ".join(c["states"]) or c["lamp"] or "—",c["instance"]] for c in row["controls"]]),
+          "## Separate finishing items",
+          table(["Item","Count","Associated keys"],[[e["description"],e["qty"],", ".join(e["controls"]) or "Whole instrument"]
+                                                 for e in pop["extras"]]),
           "## Calculated limits",f"[Review calculations and rejection limits](review.md#{key[:4].lower()})",
           table(["Quantity","Expression","Result","Assumption"],[[c["subject"],c["formula"],str(c["result"])+" "+c["units"],c["assumptions"]] for c in row["calculations"]]),
           "## Rejection test",exp["risk"],exp["procedure"],"Pass if the following holds. "+exp["criterion"],
@@ -185,15 +187,17 @@ def main(check):
 
 Flatten an orbit, bend a note, hand two waves back and forth, let vibrato bloom or reverse along a shoulder. Each link follows one gesture through its own circuit, controls, experiment and quantity-one parts list. A and B independently change Core. Compact and Play share the same electrical population.
 
-**Physical hold. Hardware tests NOT RUN.** Read the [engineering limits, sources and open decisions](engineering.md) before comparing counts. Fitted means proposed installed instances including sockets and installed devices. Pairs count plug/socket interconnects. Open counts distinct MPNs with missing manufacturer or suffix evidence, including unresolved device and supplier suffixes. Every group still needs assembly confirmation. Rail estimates in mA exclude faults and inrush.
+**Physical hold. Hardware tests NOT RUN.** Read the [electrical design](engineering.md) and [candidate review](review.md) before comparing counts. Fitted means proposed installed instances including sockets and installed devices. Pairs count plug/socket interconnects. Open counts distinct MPNs with missing manufacturer or suffix evidence. The separate pin, warm leakage, fit and lamp gaps remain visible on each parts page. Every group still needs assembly confirmation. Rail estimates in mA exclude faults and inrush.
 
 """+table(["Version","Instrument","Front","Fitted","ICs","Used","Parked","Pairs","Groups","Open","+12","−12"],totals)+"""
 
 See the [sensitivity calculations and regression results](review.md) for radius, damping, overlap, envelope timing and reversal.
 
+All versions use the [reviewed recipe API](../circuit-tools/README.md), the [step-memory allocation helpers](../C01/parts.py) and the [analog channel helpers](../C07/parts.py). Local low-current choices, signal functions, gap handling and design checks are confined to this group.
+
 The [panel manifest](interfaces.json) retains each editable label, control key, role, order code and physical instance. See [records](records.json) for complete standalone populations and [plans](recipes.json) for their logical inputs. The CSV repeats group counts on each physical instance. Count rows once.
 
-Edit the source tables in `front.py`, `studies.py`, `cells.py` and `engines.py`. Run these checks from the root, omitting `--check` to rebuild the local projections.
+Edit the source tables in `front.py`, `studies.py`, `cells.py` and `engines.py`. The interface test uses the [panel workflow dependencies](../panel-tools/README.md#first-run). Run these checks from the root, omitting `--check` to rebuild the local projections.
 
 ```sh
 python3 -B -m prototype.C12.build --check

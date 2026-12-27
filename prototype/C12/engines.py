@@ -34,7 +34,7 @@ def spring(b, v):
     b.run()
     b.bias("springBias","RATE")
     moving=b.both("RUN",b.neg("BRAKE")) if v=="A" else "RUN"
-    b.timer("strike", "TRIG")
+    b.timer("strike", b.clean_edge("hitEdge","TRIG"))
     b.inv1("kickMinus","KICK")
     b.product("pushTerm","PUSH","FORCE")
     b.product("linearLoss","VEL","DAMP")
@@ -84,6 +84,8 @@ def relay(b, v):
     endpoints(b)
     lead="LEAD" if v=="A" else "GND"
     live=b.both("PLAY","RUN")
+    # Reserve both monostable complements before they feed the owner latch.
+    b.inv.update(fromA="notfromA",notfromA="fromA",fromB="notfromB",notfromB="fromB")
     b.latch("ownsB",b.either("fromA",b.both("STOP",lead)),
             b.either("fromB",b.both("STOP",b.neg(lead))))
     b.div("width","OVER","R100","R100")
@@ -95,7 +97,8 @@ def relay(b, v):
         high,low=direction(b,node,"GND" if a else "5V")
         # Parked threshold is already asserted on resumption. Only a renewed
         # low-to-high edge of the comparator may emit a pulse.
-        accepted=b.reg("arrived"+tag,b.both(owner,live),high if a else low,
+        clock=b.clean_edge(tag+"arrival",high if a else low)
+        accepted=b.reg("arrived"+tag,b.both(owner,live),clock,
                        b.both("RUN",b.neg(low if a else high)))
         b.timer("from"+tag,accepted,"R100","C100")
         b.rc(tag+"elapsedR","R100","from"+tag+" to elapsed"+tag,6)
@@ -122,7 +125,7 @@ def vibrato(b, v):
     endpoints(b)
     active=b.both("RUN","GATE")
     if v=="A":
-        armed=b.reg("played","5V","GATE")
+        armed=b.reg("played","5V",b.clean_edge("noteEdge","GATE"))
         release=b.both(armed,b.neg("GATE"))
         active=b.either(b.both(active,b.neg("OFF")),b.both(release,"OFF"))
     b.div("delayDial","WAIT","R100","R100")
@@ -133,8 +136,9 @@ def vibrato(b, v):
         b.div(control+"portion",control,"R20","R100")
         b.add(control+"drive","lo",control+"portion")
         b.ramp(node,start,control+"drive","top",n=2)
-    b.gain("weight","rateProgress" if v=="B" else "RAMP","R10","R10")
-    b.blend("rateNow","FAST","SLOW","weight")
+    progression="rateProgress" if v=="B" else "RAMP"
+    b.inv1("minusWeight",progression)
+    b.product("rateNow","SLOW",progression,"FAST",x2="FAST",y2="minusWeight")
     b.bias("oscBias","rateNow")
     b.store("wave",1)
     direction(b,"wave","GND")
@@ -145,20 +149,22 @@ def vibrato(b, v):
     b.invert("centred",[("wave","R100"),("centreNeg","R100")])
     b.inv1("centreNeg","centre")
     b.product("depthV","RAMP","DEPTH")
-    b.invert("atten",[("lo","R100"),("depthV","R51")],"R20")
-    b.cell("gainCell","centred","atten","mod VG","R100")
-    b.rc("modGain","R10","mod to mod VG",12)
-    b.rc("modComp","C22p","mod to mod VG",12)
-    b.amp("mod","GND","mod VG")
-    sound="mod"
+    terms=[("lo","R100"),("depthV","R51")]
+    b.part("veeClamp","rack","C47460","discrete","Protect VCA on loss of VEE",
+           "SS14 anode VEE, cathode ground")
     if v=="A":
         b.div("tailLength","TAIL","R20","R100")
         b.add("tailDrive","lo","tailLength")
         done=b.ramp("fade",b.both(release,"OFF"),"tailDrive","top",n=4)
-        b.gain("fadeWeight","fade")
-        sound=b.blend("fading","mod","GND","fadeWeight")
-        active=b.both(active,b.neg(done))
-    b.swap("VIB","GND",sound,active)
+        expired=b.latch("expired",b.both(done,release),b.neg(release))
+        terms.append((b.inv1("fadeMinus","fade"),"R51"))
+        active=b.both(active,b.neg(expired))
+    b.invert("atten",terms,"R20")
+    b.cell("gainCell","centred","atten","mod VG","R100")
+    b.rc("modGain","R10","mod to mod VG",12)
+    b.rc("modComp","C1","mod to mod VG",12)
+    b.amp("mod","GND","mod VG")
+    b.swap("VIB","GND","mod",active)
 
 
 def contour(b, v):
@@ -173,6 +179,7 @@ def contour(b, v):
     pos=b.compare("positive","demand","band")
     neg=b.compare("negativeGo","negative","band")
     b.store("POS",2)
+    b.compare("speedOpen","SPEED","GND")
     if v=="B":
         high,low=direction(b,"POS","GND")
         up=b.either(b.both("TURN","notPOSDown"),b.both(b.neg("TURN"),pos))
@@ -187,11 +194,14 @@ def contour(b, v):
         up,down,drive=pos,neg,"demand"
     b.gate(b.neg(high),b.neg(low),"END")
     inward=b.either(b.both(up,b.neg(high)),b.both(down,b.neg(low)))
-    moving=b.both(b.both(inward,b.either(pos,neg)),"RUN")
+    moving=b.both(b.both(inward,b.either(pos,neg)),b.both("RUN","speedOpen"))
     b.product("slope","SPEED","GND",y2=drive)
     b.feed("advance","slope","POS",moving,"R1M")
     b.div("centre","hi","R100","R100")
-    b.compare("right","POS","centre")
+    # Keep midpoint hysteresis far below the endpoint window for retracing.
+    b.rc("midSense","R1","POS to midSense",1)
+    b.rc("midHys","R1M","right to midSense",6)
+    b.comparator("right","midSense","centre")
     b.invert("remaining",[("POS","R100"),("lo","R100")])
     b.swap("tent","POS","remaining","right")
     knee="KNEE"
