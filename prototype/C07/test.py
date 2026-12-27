@@ -7,6 +7,8 @@ from copy import deepcopy
 from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
 from .parts import API, ROOT
+from .build import summary
+from .review import check as check_sensitivity
 
 def read(name):
     return json.loads((ROOT/(name+".json")).read_text())
@@ -97,6 +99,47 @@ def main():
         assert chips["SSI2130Q-RT"]==(s=="P035")
         assert chips["SSI2164S-TU"]==(s in ("P032","P033","P035"))
         assert chips["AD633ARZ-R7"]=={"P031":int(v=="B"),"P032":4+(v=="B"),"P033":1,"P034":3,"P035":2+(v=="A")}[s]
+        # Keep the mathematical models tied to their actual channel and part choices.
+        used=[slot["function"] for c in pop["channels"] for slot in c["used"]]
+        counts,open_parts=summary(row)
+        expected={line["mpn"] for line in pop["lines"] for g in line["gaps"]
+                  if g["field"] in ("manufacturer evidence","supplier suffix","suffix")}
+        assert counts[7]==len(expected) and set(open_parts)==expected
+        if s=="P031" or key=="P035-B":
+            assert "BAT54S,215" in open_parts
+        if s=="P031":
+            assert {"fall = NAND(EXT, 5V)","countClock = NAND(fall, 5V)",
+                    "dryClock = NAND(fall, 5V)"}.issubset(used)
+            assert sum("CLK=countClock " in job for job in used)==4
+            assert sum("on fall rise" in job for job in used)==2
+            assert not any("CLK=EXT " in job or "high on EXT " in job for job in used)
+        if s=="P032":
+            for axis in (("X","Y") if v=="A" else ("SIN","COS")):
+                for tail in ("pump0","pump1","pump2","start"):
+                    assert codes[axis+tail]["mpn"]=="RC0603FR-071ML"
+                assert codes[axis+"loss"]["mpn"]=="RT0603BRD0751KL"
+        if s=="P033":
+            assert codes["densityseries"]["mpn"]=="RC0603FR-0720KL"
+            assert codes["densityreturn"]["mpn"]=="GRM1885C1H103JA01D"
+            assert all(codes[n]["mpn"]=="RC0603FR-071ML" for n in ("amountSeries","offsetHalf"))
+            assert "density to " in needs["whiteFeed" if v=="A" else "peakstop"]["terminals"]
+            assert "fresh = NAND(notEvent, 5V)" in used
+        if s=="P034":
+            assert chips["TC33X-2-203E"]==4
+            for side in ("left","right"):
+                assert codes[side+"block"]["mpn"]=="CC0603KRX7R9BB104"
+                assert side+"AC to GND" in needs[side+"return"]["terminals"]
+                for axis in "IQ":
+                    assert codes[side+axis+"range"]["mpn"]=="RT0603BRD07100KL"
+                    assert codes[side+axis+"null"]["mpn"]=="TC33X-2-203E"
+                    assert codes[side+axis+"inject"]["mpn"]==codes[side+axis+"att"]["mpn"]
+        if s=="P035":
+            assert {"SIGN = NAND(directionOC, 5V)", "forward = NAND(SIGN, 5V)"}.issubset(used)
+            assert "forward to sign sense" in needs["signHyst"]["terminals"]
+        if s in ("P033","P035"):
+            source="mute" if s=="P033" else "forward"
+            assert "+REF through switch high on "+source+" to muteReference" in used
+            assert "muteReference to muteV tap" in needs["muteVtop"]["terminals"]
         assert ("modcap" in needs)==(key=="P035-B")
         assert ("secondramp" in needs)==(key=="P033-B")
         assert ("SUMseries" in needs)==(key=="P034-B")
@@ -124,6 +167,7 @@ def main():
                       parked=sum(len(c["unused"]) for c in pop["channels"]))
     print("15 independent sets, 159 controls, 90 rejected mutations",dict(totals))
     print("Nominal witnesses passed, TURN max/min",witnesses())
+    check_sensitivity()
 
 if __name__=="__main__":
     main()

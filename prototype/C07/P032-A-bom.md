@@ -55,11 +55,14 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | X to negX virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negXin0 | assembly |
 | engine | negX to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negXfb | assembly |
 | engine | negX across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | negXcomp | assembly |
-| engine | negX to X summing node | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Xstart | assembly |
+| engine | negX to X sustain 0 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Xpump0 | assembly |
+| engine | X sustain 0 to X sustain 1 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Xpump1 | assembly |
+| engine | X sustain 1 to X sustain 2 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Xpump2 | assembly |
+| engine | X sustain 2 to X summing node | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Xstart | assembly |
 | engine | X to Xsixth tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | Xsixthtop | assembly |
 | engine | Xsixth tap to GND | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | Xsixthfoot | assembly |
 | engine | Bipolar amplitude sense | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | Xlim | assembly, manufacturer evidence |
-| engine | X loss to X summing node | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | Xloss | assembly |
+| engine | X loss to X summing node | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Xloss | assembly |
 | engine | X to Y current input | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Yin | assembly |
 | engine | Y input to Y stability tap | 499 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499RL | 0603 | C137714 | unresolved | 1 | Yz | assembly, manufacturer evidence |
 | engine | Y stability tap to GND | 560 pF NP0 | ±5% | 50 V | YAGEO | CC0603JRNPO9BN561 | 0603 | C107054 | unresolved | 1 | Ycap | assembly, manufacturer evidence |
@@ -67,11 +70,14 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | Y to negY virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negYin0 | assembly |
 | engine | negY to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negYfb | assembly |
 | engine | negY across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | negYcomp | assembly |
-| engine | negY to Y summing node | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Ystart | assembly |
+| engine | negY to Y sustain 0 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Ypump0 | assembly |
+| engine | Y sustain 0 to Y sustain 1 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Ypump1 | assembly |
+| engine | Y sustain 1 to Y sustain 2 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Ypump2 | assembly |
+| engine | Y sustain 2 to Y summing node | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Ystart | assembly |
 | engine | Y to Ysixth tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | Ysixthtop | assembly |
 | engine | Ysixth tap to GND | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | Ysixthfoot | assembly |
 | engine | Bipolar amplitude sense | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | Ylim | assembly, manufacturer evidence |
-| engine | Y loss to Y summing node | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | Yloss | assembly |
+| engine | Y loss to Y summing node | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Yloss | assembly |
 | engine | X to SIN low branch | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | SINlo | assembly |
 | engine | negX to SIN high branch | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | SINhi | assembly |
 | engine | SIN tap to GND | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | SINbias | assembly |
@@ -137,7 +143,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pathcmp1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathcmp1VCC | assembly |
 | engine | cmp function | LM393BIPWR | See limits, no nominal passive tolerance | 36 V supply limit, common mode ≤ VCC minus 2 V over temperature | Texas Instruments | LM393BIPWR | TSSOP-8 (PW) | C2869777 | unresolved | 1 | pathcmp1 | assembly |
 
-Proposed fitted total 167
+Proposed fitted total 173
 
 - Separate finish · 2 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

@@ -23,10 +23,10 @@ CHANGES={
     "P035-B":"STOP clears the guarded store even with FREEZE high. Freeze captures the post-AC value, leaving INDEX, BIAS and pitch live. Releasing reacquires the present input."
 }
 TIME={
-31:("Wrap counters at the selected terminal word","EXT, START when fitted","D2A D3A D5B D7C EXT"),
+31:("Wrap counters at the selected terminal word","EXT, START when fitted","D2A D3A D5B D7C dryClock"),
 32:("Select the active quadrant","under, over","endpoint enables, HALF pair when fitted"),
 33:("Accept one complete burst group","event, restLevel","mute"),
-35:("Qualify polarity and startup","forward","SIGN, STOP, AC pair and track when fitted")
+35:("Qualify polarity and startup","directionOC","forward, SIGN, STOP, AC pair and track when fitted")
 }
 def create(identity):
     key=identity["key"]
@@ -108,14 +108,19 @@ def budget(row):
         row["calculations"].append(dict(subject=subject,formula=formula,result=round(result,3),units=units,assumptions=assumptions))
     hands=Counter(c["id"][0] for c in row["controls"])
     light=2.31*hands["s"]
-    ref=.625*hands["s"]+.063*hands["k"]+1.25*hands["b"]+1
+    trim_load=counts["TC33X-2-203E"]*.67 if row["key"].startswith("P034") else 0
+    ref=trim_load+.625*hands["s"]+.063*hands["k"]+1.25*hands["b"]+1
     calc("Lamp ceiling",str(hands["s"])+" × 2.31",light,"5.01 V on 2.178 kΩ, rounded up")
-    calc("Reference load","0.625s + 0.063k + 1.25b + 1",ref,"s, k, b are track counts at −20%, allow 1 mA for networks")
+    calc("Reference load","0.625s + 0.063k + 1.25b + 1 + "+str(trim_load),ref,"s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim")
     analog={"OPA4197IPWR":6,"SSI2164S-TU":8,"LM13700MX/NOPB":5,"AD633ARZ-R7":6,
             "TMUX6112PWR":.05,"AS3340AD":12}
     shared=sum(counts[m]*i for m,i in analog.items())
     calc("Dual rail allowance"," + ".join(f"{counts[m]} × {i:g}" for m,i in analog.items() if counts[m]),shared,
          "In order of fitted types only. "+", ".join(m for m in analog if counts[m]))
+    if counts["LM13700MX/NOPB"]:
+        # Reserve both sides for bias supplied through the drive amplifiers.
+        calc("OTA bias reserve","4 × 1.1",4.4,"Four bias arms, each below 1.1 mA at the proposed drive limit")
+        shared+=4.4
     logic=0
     if counts["UA78L05ACDR"]:
         logic=7+3+1.2*counts["LM393BIPWR"]+hands["t"]*.54+counts["NOISE2"]*5+counts["SSI2130Q-RT"]*5
@@ -123,10 +128,11 @@ def budget(row):
              "Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads")
         calc("Regulator heat","6.3 × (input − 7) + 11.3 × 7",6.3*(logic-7)+11.3*7,"Ignore filter drop for heat estimate","mW")
     plus=shared+logic+light+ref+1.2+counts["LM393BIPWR"]+8
-    minus=shared+counts["MC79L05ACDR"]*7+counts["SSI2130Q-RT"]*5+10
-    calc("Positive rail","dual + regulator + lamps + reference load + 1.2 + comparator packages + 8",plus,
+    minus=trim_load+shared+counts["MC79L05ACDR"]*7+counts["SSI2130Q-RT"]*5+10
+    dual="dual + OTA bias reserve" if counts["LM13700MX/NOPB"] else "dual"
+    calc("Positive rail",dual+" + regulator + lamps + reference load + 1.2 + comparator packages + 8",plus,
          "Continuous proposal including 8 mA signal and output allowance")
-    calc("Negative rail","dual + 7 per negative regulator + 5 per SSI2130 + 10",minus,
+    calc("Negative rail",dual+" + 7 per negative regulator + 5 per SSI2130 + 10 + "+str(trim_load),minus,
          "Includes inverted reference loads and signal returns")
     assert ref<10 and logic<20 and max(plus,minus)<120,(row["key"],plus,minus,logic,ref)
 
@@ -135,7 +141,7 @@ def summary(row):
     pop=row["population"]
     channels=pop["channels"]
     gaps=sorted({line["mpn"] for line in pop["lines"] for g in line["gaps"]
-                 if g["field"] in ("manufacturer evidence","supplier suffix")})
+                 if g["field"] in ("manufacturer evidence","supplier suffix","suffix")})
     return [len(row["controls"]),pop["fitted"],len(channels),
             sum(len(a["used"]) for a in channels),sum(len(a["unused"]) for a in channels),
             len(pop["links"]),len(pop["lines"]),len(gaps),*(x["result"] for x in row["calculations"][-2:])],gaps
@@ -168,7 +174,7 @@ def report(row,title):
           table(["ID","Legend","Role","Priority","Action","Range","Normal","Load","States or lamp","Instance"],
              [[c[k] for k in ("id","label","role","priority","function","range","normal","load")]+[
                  " → ".join(c["states"]) or c["lamp"] or "—",c["instance"]] for c in row["controls"]]),
-          "## Calculated limits",
+          "## Calculated limits",f"[Review calculations and rejection limits](review.md#{key[:4].lower()})",
           table(["Quantity","Expression","Result","Assumption"],[[c["subject"],c["formula"],str(c["result"])+" "+c["units"],c["assumptions"]] for c in row["calculations"]]),
           "## Rejection test",exp["risk"],exp["procedure"],"Pass if the following holds. "+exp["criterion"],
           "## Package audit",f"{counts[1]} proposed instances across {counts[6]} groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers "+", ".join(gaps)+". See CSV for the consequence and next check per line.",
@@ -207,9 +213,11 @@ def main(check):
 
 Hold a top note and draw lower voices beneath it, turn a sine around a circle, separate bursts of noise, play the difference between two pitches or stop and reverse a triangle. Each link follows one gesture through its own circuit, controls, experiment and quantity-one parts list. A and B independently change Core. Compact and Play share the same electrical population.
 
-**Physical hold. Hardware tests NOT RUN.** Read the [engineering limits, sources and open decisions](engineering.md) before comparing counts. Fitted means proposed installed instances including sockets and installed devices. Pairs count plug/socket interconnects. Open counts distinct MPNs with missing manufacturer or supplier suffix evidence. Every group still needs assembly confirmation. Rail estimates in mA exclude faults and inrush.
+**Physical hold. Hardware tests NOT RUN.** Read the [engineering limits, sources and open decisions](engineering.md) before comparing counts. Fitted means proposed installed instances including sockets and installed devices. Pairs count plug/socket interconnects. Open counts distinct MPNs with missing manufacturer or suffix evidence, including unresolved device and supplier suffixes. Every group still needs assembly confirmation. Rail estimates in mA exclude faults and inrush.
 
 """+table(["Version","Instrument","Front","Fitted","ICs","Used","Parked","Pairs","Groups","Open","+12","−12"],totals)+"""
+
+See the [sensitivity calculations and regression results](review.md) for clock fan-out, low-pitch distortion, event density, carrier offsets and reverse gain.
 
 The [panel manifest](interfaces.json) retains each editable label, control key, role, order code and physical instance. See [records](records.json) for complete standalone populations and [plans](recipes.json) for their logical inputs. The CSV repeats group counts on each physical instance. Count rows once.
 

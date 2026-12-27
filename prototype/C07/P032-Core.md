@@ -28,7 +28,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | rack | Protect the bus and furnish VCC, VEE, GND, +REF, -REF, 5V | Shrouded entry, filtered precision reference and inverter, filtered local regulator | 24 |
 | hands | Read FREQ, TUNE, ANGLE, DEPTH, PITCH, MOVE | Input followers, lamp feedback and debounced toggles where fitted | 30 |
-| path | Maintain quadrature and rotate a reference | Matched SSI2164 integrators, symmetric amplitude control, bounded interpolation and radius correction. | 82 |
+| path | Maintain quadrature and rotate a reference | Matched SSI2164 integrators, symmetric amplitude control, bounded interpolation and radius correction. | 88 |
 | send | Drive SIN, COS, TURN | Local unity feedback before series isolation | 11 |
 | time | Select the active quadrant | Schmitt NAND control and polarity complements | 2 |
 
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Playing states
 
-At combined 4 V, speed = +0.2 V. g = 10^(−0.2/0.66) ≈ 0.498. With 51 kΩ and 1 nF, f ≈ 1553 Hz. Select C and input R pairs to 0.5%. The reciprocal pitch slope is about 0.199 V/octave at 25 °C and varies with absolute temperature. With t in volts clipped to 0…5, line = SIN/2 + (COS−SIN)t/10. TURN = 2 line × [1 + 6.1 t(5−t)/100]. At endpoints the other basis vanishes ideally. At quarter travel the radius is 1.017. Reject offsets that stop the loop at the low end.
+At combined 4 V, speed = +0.2 V. g = 10^(−0.2/0.66) ≈ 0.498. With 51 kΩ and 1 nF, f ≈ 1553 Hz. Select C and input R pairs to 0.5%. Each inverted axis feeds 4 MΩ for startup. Its buffered sixth feeds a bipolar limiter through 51 kΩ. Retain <5% THD on both axes. The reciprocal pitch slope is about 0.199 V/octave at 25 °C and varies with absolute temperature. With t in volts clipped to 0…5, line = SIN/2 + (COS−SIN)t/10. TURN = 2 line × [1 + 6.1 t(5−t)/100]. At endpoints the other basis vanishes ideally. At quarter travel the radius is 1.017. Reject offsets that stop the loop at the low end.
 
 | Condition | Response |
 | --- | --- |
@@ -77,16 +77,18 @@ Original legend retained for each ID. Toggle order is open then grounded.
 
 ## Calculated limits
 
+[Review calculations and rejection limits](review.md#p032)
+
 | Quantity | Expression | Result | Assumption |
 | --- | --- | --- | --- |
 | Midpoint radius | sqrt(0.5) × (1 + 6.1 × 0.625/10) | 0.97669 relative | Equal matched bases, 2.5 V angle and zero MOVE |
 | Lamp ceiling | 2 × 2.31 | 4.62 mA | 5.01 V on 2.178 kΩ, rounded up |
-| Reference load | 0.625s + 0.063k + 1.25b + 1 | 3.563 mA | s, k, b are track counts at −20%, allow 1 mA for networks |
+| Reference load | 0.625s + 0.063k + 1.25b + 1 + 0 | 3.563 mA | s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim |
 | Dual rail allowance | 8 × 6 + 1 × 8 + 4 × 6 + 1 × 0.05 | 80.05 mA | In order of fitted types only. OPA4197IPWR, SSI2164S-TU, AD633ARZ-R7, TMUX6112PWR |
 | Regulator input | 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V | 11.2 mA | Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads |
 | Regulator heat | 6.3 × (input − 7) + 11.3 × 7 | 105.56 mW | Ignore filter drop for heat estimate |
 | Positive rail | dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 | 109.633 mA | Continuous proposal including 8 mA signal and output allowance |
-| Negative rail | dual + 7 per negative regulator + 5 per SSI2130 + 10 | 90.05 mA | Includes inverted reference loads and signal returns |
+| Negative rail | dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 | 90.05 mA | Includes inverted reference loads and signal returns |
 
 ## Rejection test
 
@@ -98,7 +100,7 @@ Pass if the following holds. 90° ±5° between bases, midpoint within 1 dB of e
 
 ## Package audit
 
-149 proposed instances across 116 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAV99,215, CC0603JRNPO9BN561, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, RC0603FR-07499RL. See CSV for the consequence and next check per line.
+155 proposed instances across 122 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAV99,215, CC0603JRNPO9BN561, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, RC0603FR-07499RL. See CSV for the consequence and next check per line.
 
 | IC | Assigned sections | Parked sections | Bypass |
 | --- | --- | --- | --- |

@@ -22,13 +22,17 @@ def organ(b,v):
     b.rc("normalLimit","R1","internal to EXT normal via INT",6)
     b.run("START" if v=="A" else None)
     # Releasing clear on falling edges gives a half-cycle to settle before count.
-    b.reg("sync1","5V",b.neg("EXT"))
-    b.reg("enable","sync1",b.neg("EXT"))
+    # A single Schmitt input sees the open collector. Isolate the dry switch.
+    b.gate("EXT","5V","fall")
+    b.gate("fall","5V","countClock")
+    b.gate("fall","5V","dryClock")
+    b.reg("sync1","5V","fall")
+    b.reg("enable","sync1","fall")
     for n,terminal,tap in [(2,"QA","QA"),(3,"QB","QA"),(5,"QC","QB"),(7,"QB AND QC","QC")]:
         key="DIV"+str(n)
         load=b.gate("D7B","D7C") if n==7 else b.neg("D"+str(n)+terminal[-1])
-        b.job("binary",f"D{n} CLK=EXT /CLR=enable /LOAD={load} (low at {terminal}), {tap} to {key} gate, unused outputs isolated","time")
-    for key,gate in [("DRY","EXT"),("DIV2","D2A"),("DIV3","D3A"),("DIV5","D5B"),("DIV7","D7C")]:
+        b.job("binary",f"D{n} CLK=countClock /CLR=enable /LOAD={load} (low at {terminal}), {tap} to {key} gate, unused outputs isolated","time")
+    for key,gate in [("DRY","dryClock"),("DIV2","D2A"),("DIV3","D3A"),("DIV5","D5B"),("DIV7","D7C")]:
         b.mux(key,gate,key+" switched")
         b.rc(key+"pull","R51",key+" switched to GND")
         b.rc(key+"dc","C1u",key+" switched to "+key+" AC",10)
@@ -50,13 +54,18 @@ def organ(b,v):
     b.amp("LOW",lower)
 
 
-def sustain(b,name,neg):
+def sustain(b,name,neg,slow=False):
     # Positive small-signal conductance, symmetric nonlinear loss.
+    if slow:
+        for n in range(3):
+            tap=name+" sustain "+str(n)
+            b.rc(name+"pump"+str(n),"R1M",neg+" to "+tap,10)
+            neg=tap
     b.rc(name+"start","R1M",neg+" to "+name+" summing node",10)
     b.div(name+"sixth",name,"R100","R20")
     b.part(name+"lim","path","C2500","discrete","Bipolar amplitude sense",
            "1 and 2 "+name+" sixth tap buffer, 3 "+name+" loss")
-    b.rc(name+"loss","R10",name+" loss to "+name+" summing node",5)
+    b.rc(name+"loss","R51" if slow else "R10",name+" loss to "+name+" summing node",5)
 
 
 def rotate(b,v):
@@ -67,7 +76,7 @@ def rotate(b,v):
         b.cell(axis,src,"speed",axis+" summing node")
         b.rc(axis+"int","C1",axis+" to "+axis+" summing node, select matched pair",10)
         b.amp(axis,"GND",axis+" summing node")
-        sustain(b,axis,b.invert("neg"+axis,[(axis,"R100")]))
+        sustain(b,axis,b.invert("neg"+axis,[(axis,"R100")]),slow=True)
     if v=="A":
         b.swap("SIN","X","negX","HALF")
         b.swap("COS","Y","negY","HALF")
@@ -115,20 +124,26 @@ def field(b,v):
     b.filter("dark","whiteAC","R10","C10")
     b.gain("colourCV","COLOR","R10","R10")
     b.product("grainFeed","whiteAC","colourCV","dark","dark")
+    # Average only the detector stimulus. Keep the audio colour branch bright.
+    b.filter("density","whiteAC","R20","C10")
     if v=="A":
-        b.rc("whiteFeed","R1","whiteAC to WHITE normal",5)
-    b.div("peaks","SOURCE" if v=="A" else "whiteAC","R100","R100","+REF")
+        b.rc("whiteFeed","R1","density to WHITE normal",5)
+    b.div("peaks","SOURCE" if v=="A" else "density","R100","R100","+REF")
     b.div("amount","SPARKS","R100","R100","S-CV")
     b.div("offset","+REF","R10","R10")
-    b.invert("negThresh",[("offset","R100"),("+REF","R1M"),("+REF","R1M")])
-    b.invert("threshold",[("negThresh","R100"),("amount","R499k")])
+    b.rc("offsetHalf","R1M","+REF to halfBias",6)
+    b.invert("negThresh",[("offset","R100"),("+REF","R1M"),("halfBias","R1M")])
+    b.rc("amountSeries","R1M","amount to densityScale",6)
+    b.invert("threshold",[("negThresh","R100"),("densityScale","R499k")])
     b.rc("peakIn","R10","peaks to event comparator +")
     b.rc("peakHys","R1M","event to event comparator +")
     b.comparator("event","event comparator +","threshold")
     b.div("restLevel","REST","R100","R100","R-CV")
     b.run()
     # D captures eligibility only on actual positive threshold edges.
-    b.reg("busy","5V","event",b.both("RUN","notrelease"))
+    b.gate("event","5V","notEvent")
+    b.gate("notEvent","5V","fresh")
+    b.reg("busy","5V","fresh",b.both("RUN","notrelease"))
     timed(b,"first","busy","WIDTH","R51","C100")
     last="first"
     if v=="B":
@@ -144,8 +159,9 @@ def field(b,v):
 
 
 def gate_vca(b,src,mute,out,r,c):
-    # Buffer a 2/3 divider to isolate the nominal 10 k control input.
-    b.div("muteV",mute,"R10","R20")
+    # Use an analog reference for mute, ground via the lower arm for pass.
+    b.mux("+REF",mute,"muteReference")
+    b.div("muteV","muteReference","R10","R20")
     b.filter("envelope","muteV",r,c)
     b.cell("gate",src,"envelope","audioSum")
     b.rc("gatefb","R51",out+" to audioSum",12)
@@ -160,9 +176,12 @@ def carrier(b,tag,drive):
         b.rc(name+"att","R499k",tag+source+" to "+name+" differential tap",10)
         b.rc(name+"foot","R1",name+" differential tap to GND",.1)
         b.rc(name+"match","R1",name+" reference to GND",.1)
+        b.rc(name+"null","T20","−REF to +REF, wiper "+name+" trim",10.1)
+        b.rc(name+"inject","R499k",name+" trim to "+name+" reference",6)
         b.rc(name+"bias","R20",drive+" to "+name+" Iabc",20)
+        b.rc(name+"range","R100",drive+" to "+name+" Iabc, parallel bias correction",20)
         polarity="+ reference, − tap" if invert else "+ tap, − reference"
-        b.job("ota",name+" Iabc, "+polarity+", diode and buffer pins open. Iout to "+name+" summing node")
+        b.job("ota",name+" Iabc, "+polarity+", diodes open, buffer input grounded and output open. Iout to "+name+" summing node")
         b.rc(name+"int","C1",name+" to "+name+" summing node, select four matched",10)
         b.amp(name,"GND",name+" summing node")
         sustain(b,name,b.invert("neg"+name,[(name,"R100")]))
@@ -176,16 +195,20 @@ def difference(b,v):
     b.invert("driveRight",[("negBase","R100"),("negGap","R100")])
     carrier(b,"left","driveLeft")
     carrier(b,"right","driveRight")
-    second="rightI"
+    for side in ("left","right"):
+        b.rc(side+"block","C100",side+"I to "+side+"AC",10)
+        b.rc(side+"return","R100",side+"AC to GND",10)
+    second="rightAC"
     if v=="A":
-        b.rc("normalLimit","R1","rightI to RIGHT normal",6)
+        b.amp("rightNormal","rightAC")
+        b.rc("normalLimit","R1","rightNormal to RIGHT normal",6)
         second="ALT"
     b.product("scaled",second,"DRIVE")
-    b.product("RAW","leftI","scaled")
+    b.product("RAW","leftAC","scaled")
     b.filter("pole1","RAW","R20","C10")
     b.filter("pole2","pole1","R20","C10")
     b.filter("pole3","pole2","R20","C10")
-    b.div("spill","leftI","R100","R100",second)
+    b.div("spill","leftAC","R100","R100",second)
     b.product("leak","spill","LEAK")
     b.invert("DIFF",[("pole3","R20"),("leak","R100")],"R51")
     if v=="B":
@@ -226,8 +249,9 @@ def reverse(b,v):
     b.div("level","positive","R100","R100","+REF")
     b.rc("signSeries","R1","level to sign sense",6)
     b.rc("signHyst","R1M","forward to sign sense")
-    b.comparator("forward","sign sense","mid")
-    b.gate("forward","forward","SIGN")
+    b.comparator("directionOC","sign sense","mid")
+    b.gate("directionOC","5V","SIGN")
+    b.gate("SIGN","5V","forward")
     for polarity in ("positive","negative"):
         b.amp(polarity+"Drive",polarity,"magnitude")
     b.part("steer","path","C2500","discrete","Precision maximum positive leg",

@@ -56,7 +56,10 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | leftQ to leftI differential tap | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | leftIatt | assembly, manufacturer evidence |
 | engine | leftI differential tap to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | leftIfoot | assembly |
 | engine | leftI reference to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | leftImatch | assembly |
+| engine | −REF to +REF, wiper leftI trim | 20000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-203E | SMD-3 3.8×3.6 mm | C720648 | unresolved | 1 | leftInull | assembly, manufacturer evidence, track rating |
+| engine | leftI trim to leftI reference | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | leftIinject | assembly, manufacturer evidence |
 | engine | driveLeft to leftI Iabc | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | leftIbias | assembly |
+| engine | driveLeft to leftI Iabc, parallel bias correction | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | leftIrange | assembly |
 | engine | leftI to leftI summing node, select four matched | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | leftIint | assembly |
 | engine | leftI to negleftI virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negleftIin0 | assembly |
 | engine | negleftI to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negleftIfb | assembly |
@@ -69,7 +72,10 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | leftI to leftQ differential tap | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | leftQatt | assembly, manufacturer evidence |
 | engine | leftQ differential tap to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | leftQfoot | assembly |
 | engine | leftQ reference to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | leftQmatch | assembly |
+| engine | −REF to +REF, wiper leftQ trim | 20000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-203E | SMD-3 3.8×3.6 mm | C720648 | unresolved | 1 | leftQnull | assembly, manufacturer evidence, track rating |
+| engine | leftQ trim to leftQ reference | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | leftQinject | assembly, manufacturer evidence |
 | engine | driveLeft to leftQ Iabc | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | leftQbias | assembly |
+| engine | driveLeft to leftQ Iabc, parallel bias correction | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | leftQrange | assembly |
 | engine | leftQ to leftQ summing node, select four matched | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | leftQint | assembly |
 | engine | leftQ to negleftQ virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negleftQin0 | assembly |
 | engine | negleftQ to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negleftQfb | assembly |
@@ -82,7 +88,10 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | rightQ to rightI differential tap | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | rightIatt | assembly, manufacturer evidence |
 | engine | rightI differential tap to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | rightIfoot | assembly |
 | engine | rightI reference to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | rightImatch | assembly |
+| engine | −REF to +REF, wiper rightI trim | 20000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-203E | SMD-3 3.8×3.6 mm | C720648 | unresolved | 1 | rightInull | assembly, manufacturer evidence, track rating |
+| engine | rightI trim to rightI reference | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | rightIinject | assembly, manufacturer evidence |
 | engine | driveRight to rightI Iabc | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | rightIbias | assembly |
+| engine | driveRight to rightI Iabc, parallel bias correction | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | rightIrange | assembly |
 | engine | rightI to rightI summing node, select four matched | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | rightIint | assembly |
 | engine | rightI to negrightI virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negrightIin0 | assembly |
 | engine | negrightI to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negrightIfb | assembly |
@@ -95,7 +104,10 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | rightI to rightQ differential tap | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | rightQatt | assembly, manufacturer evidence |
 | engine | rightQ differential tap to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | rightQfoot | assembly |
 | engine | rightQ reference to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | rightQmatch | assembly |
+| engine | −REF to +REF, wiper rightQ trim | 20000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-203E | SMD-3 3.8×3.6 mm | C720648 | unresolved | 1 | rightQnull | assembly, manufacturer evidence, track rating |
+| engine | rightQ trim to rightQ reference | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | rightQinject | assembly, manufacturer evidence |
 | engine | driveRight to rightQ Iabc | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | rightQbias | assembly |
+| engine | driveRight to rightQ Iabc, parallel bias correction | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | rightQrange | assembly |
 | engine | rightQ to rightQ summing node, select four matched | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | rightQint | assembly |
 | engine | rightQ to negrightQ virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negrightQin0 | assembly |
 | engine | negrightQ to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negrightQfb | assembly |
@@ -105,14 +117,18 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | rightQsixth tap to GND | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | rightQsixthfoot | assembly |
 | engine | Bipolar amplitude sense | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | rightQlim | assembly, manufacturer evidence |
 | engine | rightQ loss to rightQ summing node | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | rightQloss | assembly |
+| engine | leftI to leftAC | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | leftblock | assembly |
+| engine | leftAC to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | leftreturn | assembly |
+| engine | rightI to rightAC | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | rightblock | assembly |
+| engine | rightAC to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | rightreturn | assembly |
 | engine | RAW to pole1 tap | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | pole1series | assembly |
 | engine | pole1 tap to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | pole1return | assembly |
 | engine | pole1 to pole2 tap | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | pole2series | assembly |
 | engine | pole2 tap to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | pole2return | assembly |
 | engine | pole2 to pole3 tap | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | pole3series | assembly |
 | engine | pole3 tap to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | pole3return | assembly |
-| engine | leftI to spill tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | spilltop | assembly |
-| engine | spill tap to rightI | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | spillfoot | assembly |
+| engine | leftAC to spill tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | spilltop | assembly |
+| engine | spill tap to rightAC | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | spillfoot | assembly |
 | engine | pole3 to DIFF virtual ground | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | DIFFin0 | assembly |
 | engine | leak to DIFF virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | DIFFin1 | assembly |
 | engine | DIFF to virtual ground | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | DIFFfb | assembly |
@@ -158,7 +174,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pathmul3 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmul3VEE | assembly |
 | engine | mul function | XY/10 V + Z | Parameter limits, see cited conditions | ±8…18 V operating, rated at ±15 V | Analog Devices | AD633ARZ-R7 | SOIC_N-8 R-8 | C77810 | unresolved | 1 | pathmul3 | assembly |
 
-Proposed fitted total 188
+Proposed fitted total 204
 
 - Separate finish · 3 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

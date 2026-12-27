@@ -17,8 +17,8 @@ flowchart LR
   hands -->|"VCC VEE GND · supply"| send
   rack -->|"VCC, VEE, GND, +REF, -REF, 5V · supply"| path
   rack -->|"VCC, VEE, GND, +REF, -REF, 5V · supply"| time
-  path -->|"forward · analog and comparator decisions"| time
-  time -->|"SIGN, STOP, AC pair and track when fitted · logic 0/5 V"| path
+  path -->|"directionOC · analog and comparator decisions"| time
+  time -->|"forward, SIGN, STOP, AC pair and track when fitted · logic 0/5 V"| path
   hands -->|"PITCH, MOD, GND, I-CV · buffered input"| path
   path -->|"FULL, REV, GND · audio"| send
   time -->|"SIGN, GND · logic"| send
@@ -49,7 +49,7 @@ flowchart LR
 
 ## Playing states
 
-At −4 V MOD with full INDEX and centred BIAS, rate ≈ −1.422 V, magnitude gives 2.85 µA through 499 kΩ, about 57% of nominal speed. A 0…2.5 V triangle is centred at 1.25 V and inverted by 51/20 to ±3.19 V. The 1 kΩ × 100 nF control pole takes 0.46 ms to settle within 1%. Inspect sign timing before listening to REV.
+At −4 V MOD with full INDEX and centred BIAS, rate ≈ −1.422 V, magnitude gives 2.85 µA through 499 kΩ, about 57% of nominal speed. A 0…2.5 V triangle is centred at 1.25 V and inverted by 51/20 to ±3.19 V. The 1 kΩ × 100 nF control pole takes 0.46 ms to settle within 1%. Two Schmitt stages derive SIGN and forward. Forward switches +REF into the mute divider. Check direction and reverse gain before listening.
 
 | Condition | Response |
 | --- | --- |
@@ -85,16 +85,18 @@ Original legend retained for each ID. Toggle order is open then grounded.
 
 ## Calculated limits
 
+[Review calculations and rejection limits](review.md#p035)
+
 | Quantity | Expression | Result | Assumption |
 | --- | --- | --- | --- |
 | Turning voltage | −2.5 × 51 / (100 × 0.5) | -2.55 V | Nominal full index, unity normal and no offset |
 | Lamp ceiling | 2 × 2.31 | 4.62 mA | 5.01 V on 2.178 kΩ, rounded up |
-| Reference load | 0.625s + 0.063k + 1.25b + 1 | 4.813 mA | s, k, b are track counts at −20%, allow 1 mA for networks |
+| Reference load | 0.625s + 0.063k + 1.25b + 1 + 0 | 4.813 mA | s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim |
 | Dual rail allowance | 9 × 6 + 1 × 8 + 2 × 6 + 1 × 0.05 | 74.05 mA | In order of fitted types only. OPA4197IPWR, SSI2164S-TU, AD633ARZ-R7, TMUX6112PWR |
 | Regulator input | 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V | 16.74 mA | Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads |
 | Regulator heat | 6.3 × (input − 7) + 11.3 × 7 | 140.462 mW | Ignore filter drop for heat estimate |
 | Positive rail | dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 | 110.423 mA | Continuous proposal including 8 mA signal and output allowance |
-| Negative rail | dual + 7 per negative regulator + 5 per SSI2130 + 10 | 89.05 mA | Includes inverted reference loads and signal returns |
+| Negative rail | dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 | 89.05 mA | Includes inverted reference loads and signal returns |
 
 ## Rejection test
 
@@ -118,14 +120,14 @@ Pass if the following holds. One SIGN change per crossing, no FULL step above 50
 | pool.front.amp.3 | 1/2/3 hands/kFREQ unity wiper buffer · 7/6/5 hands/bTUNE unity wiper buffer · 8/9/10 hands/bBIAS unity wiper buffer | 14/13/12 unity feedback to minus, plus at ground, output isolated | pool.front.amp.3.VCC, pool.front.amp.3.VEE |
 | handsamp1 | 1/2/3 INDEX from + INDEX wiper and − INDEX unity feedback · 7/6/5 BACK from + BACK wiper and − BACK unity feedback | 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | handsamp1VCC, handsamp1VEE |
 | timenand1 | 1/2/3 AC = NAND(ACRC, ACRC) · 4/5/6 notPOR = NAND(POR, POR) · 9/10/8 STOP = NAND(POR, 5V) · 12/13/11 RUN = NAND(STOP, STOP) | — | timenand15V |
-| timenand2 | 1/2/3 notAC = NAND(AC, AC) · 4/5/6 SIGN = NAND(forward, forward) | 9/10/8 Both inputs grounded, Y open · 12/13/11 Both inputs grounded, Y open | timenand25V |
+| timenand2 | 1/2/3 notAC = NAND(AC, AC) · 4/5/6 SIGN = NAND(directionOC, 5V) · 9/10/8 forward = NAND(SIGN, 5V) | 12/13/11 Both inputs grounded, Y open | timenand25V |
 | pathamp1 | 1/2/3 mid from + mid tap and − mid unity feedback · 7/6/5 coupled from + coupled tap and − coupled unity feedback · 8/9/10 feed from + feed tap and − feed unity feedback · 14/13/12 index from + index tap and − index unity feedback | — | pathamp1VCC, pathamp1VEE |
 | pathamp2 | 1/2/3 negative from + GND and − negative virtual ground · 7/6/5 positive from + GND and − positive virtual ground · 8/9/10 level from + level tap and − level unity feedback · 14/13/12 positiveDrive from + positive and − magnitude | — | pathamp2VCC, pathamp2VEE |
 | pathamp3 | 1/2/3 negativeDrive from + negative and − magnitude · 7/6/5 quarter from + quarter tap and − quarter unity feedback · 8/9/10 FULL from + FULL plus and − FULL minus · 14/13/12 muteV from + muteV tap and − muteV unity feedback | — | pathamp3VCC, pathamp3VEE |
 | pathamp4 | 1/2/3 envelope from + envelope tap and − envelope unity feedback · 7/6/5 selected from + GND and − audioSum · 8/9/10 REV from + GND and − REV virtual ground | 14/13/12 Ground plus, feedback minus, output isolated | pathamp4VCC, pathamp4VEE |
 | pathtz1 | oscillator 1 triangle, 2/3 bias, 4/5/15/16/20/31 GND, 6/19/24/28/29/30 open, 9…13 zero mix current open, 7 EXPO, 14 TCAP, 17 STOP, 18 forward, 21 LIN, 22 scale, 23 mid, 26 BW, 32 mid. EP electrically isolated, 25 shunted | — | pathtz15V, pathtz1VEE |
-| pathmux1 | 3/1/2 feed low branch through switch high on notAC to feed tap · 14/16/15 feed high branch through switch high on AC to feed tap | 11/9/10 S, SEL and D grounded · 6/8/7 S, SEL and D grounded | pathmux1VCC, pathmux1VEE |
+| pathmux1 | 3/1/2 feed low branch through switch high on notAC to feed tap · 14/16/15 feed high branch through switch high on AC to feed tap · 11/9/10 +REF through switch high on forward to muteReference | 6/8/7 S, SEL and D grounded | pathmux1VCC, pathmux1VEE |
 | pathmul1 | product depth = (feed − GND) × (index − GND) / 10 V + GND | — | pathmul1VCC, pathmul1VEE |
 | pathmul2 | product reverse = (selected − GND) × (BACK − GND) / 10 V + GND | — | pathmul2VCC, pathmul2VEE |
-| pathcmp1 | 1/2/3 forward open collector, + sign sense and − mid | 7/6/5 plus ground, minus +REF, output isolated | pathcmp1VCC |
+| pathcmp1 | 1/2/3 directionOC open collector, + sign sense and − mid | 7/6/5 plus ground, minus +REF, output isolated | pathcmp1VCC |
 | pathquad1 | 2/3/4 gate current input, VC envelope, current into audioSum | 7/6/5 All three pins grounded · 10/11/12 All three pins grounded · 15/14/13 All three pins grounded | pathquad1VCC, pathquad1VEE |

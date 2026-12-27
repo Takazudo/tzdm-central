@@ -65,7 +65,7 @@ CASES={
 # action, state, interaction and worked operating limits
 STORY={
 31:("Divide a single conditioned edge stream","AS3340AD pulse and four synchronous modulo loops. Switch DC fader levels, remove their means and sum.",
-    "EXT rising clocks all four. Two falling samples qualify clear release. Require both phases ≥20 µs and 20 Hz…10 kHz.",
+    "A Schmitt stage reads EXT. Separate inversions distribute one common rising countClock and isolate dryClock. Two falling samples qualify clear release. Require both phases ≥20 µs and 20 Hz…10 kHz.",
     "Count from zero after enable. DRY follows EXT even during clear. Power reset leaves AC tails.",
     "A plug takes precedence over pitch. Any edge during insertion can count. Faders add independently.",
     "Without clocks the switched levels settle to DC and all coupling capacitors discharge. Internal oscillator runs while disconnected.",
@@ -75,23 +75,23 @@ STORY={
     "Noise starts the loop. No phase reset. Check both axes build up within 250 ms and return after overload.",
     "MOVE adds DEPTH × MOVE / 10 V to ANGLE before endpoint selection. Excess excursion dwells at the nearest basis.",
     "At zero DEPTH the rotation stays manual. Both basis signals continue at either endpoint.",
-    "At combined 4 V, speed = +0.2 V. g = 10^(−0.2/0.66) ≈ 0.498. With 51 kΩ and 1 nF, f ≈ 1553 Hz. Select C and input R pairs to 0.5%. The reciprocal pitch slope is about 0.199 V/octave at 25 °C and varies with absolute temperature. With t in volts clipped to 0…5, line = SIN/2 + (COS−SIN)t/10. TURN = 2 line × [1 + 6.1 t(5−t)/100]. At endpoints the other basis vanishes ideally. At quarter travel the radius is 1.017. Reject offsets that stop the loop at the low end."),
+    "At combined 4 V, speed = +0.2 V. g = 10^(−0.2/0.66) ≈ 0.498. With 51 kΩ and 1 nF, f ≈ 1553 Hz. Select C and input R pairs to 0.5%. Each inverted axis feeds 4 MΩ for startup. Its buffered sixth feeds a bipolar limiter through 51 kΩ. Retain <5% THD on both axes. The reciprocal pitch slope is about 0.199 V/octave at 25 °C and varies with absolute temperature. With t in volts clipped to 0…5, line = SIN/2 + (COS−SIN)t/10. TURN = 2 line × [1 + 6.1 t(5−t)/100]. At endpoints the other basis vanishes ideally. At quarter travel the radius is 1.017. Reject offsets that stop the loop at the low end."),
 33:("Convert fresh peaks into separated bursts","Positive threshold with hysteresis, edge capture, timed windows with independent clear stretching and a noise VCA.",
     "Every rising crossing clocks BUSY high. BUSY remains high through the final quiet ramp. Only a fresh crossing after clear can start again.",
     "POR clears registers and one-shots. Allow an initial quiet cycle. No level retrigger on release.",
     "Changing WIDTH or REST moves a running threshold immediately. Decreasing below the active ramp ends that state. New events during busy do not queue.",
     "Detector listens before colour. With no threshold crossing TICKS remains low and GRAIN muted.",
-    "At 5 V a control u sets stop level (5+5u)/7 V. Q charges C through R until −RC ln(1−stop/5), then the 221 stretches asynchronous clear. Ramp returns through 1.5 kΩ and the switch. RC = 5.1 ms for WIDTH and 100 ms for REST, giving 0.79…9.92 ms and 15.4…194.6 ms nominal. Measure actual quiet time before counting. SPARKS reduces the 3.50 V threshold to 2.50 V, with about 50 mV hysteresis at the sense node. Trigger probability depends on the noise distribution."),
+    "At 5 V a control u sets stop level (5+5u)/7 V. Q charges C through R until −RC ln(1−stop/5), then the 221 stretches asynchronous clear. Ramp returns through 1.5 kΩ and the switch. RC = 5.1 ms for WIDTH and 100 ms for REST, giving 0.79…9.92 ms and 15.4…194.6 ms nominal. Measure actual quiet time before counting. A separate 200 µs low-pass averages the white stream for detection. SPARKS reduces the threshold from 3.25 to 2.916 V with about 49 mV hysteresis at the sense node. Two Schmitt stages restore the rising edge before BUSY. Plugged SOURCE where fitted bypasses the averaging. Mute switches +REF to a buffered divider."),
 34:("Separate the two frequency products","Two OTA quadrature loops, drive multiplier and product multiplier, three buffered low-pass sections and an independent leak feed.",
     "Continuous. Tune the carriers to 3.5…5 kHz and keep their difference below 500 Hz for useful separation.",
-    "Allow both oscillators to build from noise and warm up, then trim by ear or counter. No retrigger or stored phase.",
+    "Null all four OTA inputs at service, checking both axis centres throughout the sweep. Allow startup and warmup before tuning by ear or counter. No retrigger or stored phase.",
     "BASE and B-CV set both bias currents. Right adds 100/499 × (GAP + G-CV) and 0.1 × TRIM volts. DRIVE scales the product only.",
     "At zero DRIVE the ideal product disappears but LEAK still passes both carriers. Exact unison can produce DC.",
-    "With 4 V peaks and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band."),
+    "Block internal carrier DC before both branches. With measured 4 V peaks at the product path and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band."),
 35:("Reverse a running triangle and reveal its negative intervals","Compare signed rate, rectify its modulus for LIN, steer TIME REVERSE and smooth the separate reverse VCA.",
     "Keep combined pitch within the trimmed 50 Hz…3 kHz forward range. DC slow ramps first, then test at audio rates.",
     "POR holds hard sync high. On release the core continues with the current rate. Stop at zero is intentional, changing sign never asserts sync.",
     "AC removes steady MOD before indexing. Signed rate = 2.5 + (100/499) BIAS + (100/51) × mod × index/10 in volts. Index is the average of INDEX and I-CV.",
     "At INDEX zero only bias remains. BACK zero removes REV but preserves SIGN and FULL.",
-    "At −4 V MOD with full INDEX and centred BIAS, rate ≈ −1.422 V, magnitude gives 2.85 µA through 499 kΩ, about 57% of nominal speed. A 0…2.5 V triangle is centred at 1.25 V and inverted by 51/20 to ±3.19 V. The 1 kΩ × 100 nF control pole takes 0.46 ms to settle within 1%. Inspect sign timing before listening to REV.")
+    "At −4 V MOD with full INDEX and centred BIAS, rate ≈ −1.422 V, magnitude gives 2.85 µA through 499 kΩ, about 57% of nominal speed. A 0…2.5 V triangle is centred at 1.25 V and inverted by 51/20 to ±3.19 V. The 1 kΩ × 100 nF control pole takes 0.46 ms to settle within 1%. Two Schmitt stages derive SIGN and forward. Forward switches +REF into the mute divider. Check direction and reverse gain before listening.")
 }
