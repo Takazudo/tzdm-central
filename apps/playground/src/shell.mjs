@@ -92,9 +92,15 @@ async function switchView(name, module, centre = false) {
   try {
     await session.switchView(name)
     const id = module ?? (!selected && state().selection)
-    const first = id && [...view.items.values()].find(p => p.module === id && p.part.enabled)
-    if (first) focusPart(first, true)
-    else if (selected) focusPart(selected, centre)
+    const face = id && [...stage.querySelectorAll('.face')].find(n => n.dataset.instance === id)
+    if (face) {
+      // Keep the module selected. Its first control has a different identity
+      // and zooming in on it would overwrite the other view's camera.
+      const target = face.querySelector('.node-head') ?? face
+      select(null, id)
+      target.focus({ preventScroll: true })
+      view.reveal(target, !!module)
+    } else if (selected) focusPart(selected, centre)
     else stage.focus({ preventScroll: true })
   } catch (reason) { error(reason) }
 }

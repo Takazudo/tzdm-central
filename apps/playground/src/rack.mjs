@@ -237,6 +237,7 @@ function projection(session, index, name, world) {
       if (placement) {
         faces.set(module.id, { node, placement, x, y })
         node.classList.add(placement.locked ? 'locked' : 'movable')
+        node.tabIndex = -1
         node.setAttribute('role', 'group')
         node.ariaLabel = module.id + (placement.locked ? ' · locked' : ' · drag to move')
       }
