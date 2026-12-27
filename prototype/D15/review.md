@@ -46,3 +46,15 @@ The disposable 126-page build served `/docs/prototype/` and `/docs/prototype/p07
 In the P072-B and P075-A captures, the guide sits to the right on desktop and follows the scrollable panel comparison on mobile. Reload retained each version. The mobile rail showed part of the next front at the right edge. The index filters stacked on mobile. Graphite body and surface colours remained #3A4146 on #F2F3F2 in light and #D3D5D9 on #242629 in dark, matching the reference routes.
 
 Chromium resolved the inner metal outline and bar on every scale sheet within 0.01 mm of 128.5 mm and 50 mm respectively when converting CSS pixels at 96 per inch. This verifies the SVG scaling only. Paper scale, masking by real cables and the ability to complete the proposed gestures remain open.
+
+### Playing guide review
+
+The guide revision at `d82143c` leaves all 120 SVGs, 15 width histories, selections and circuit digests unchanged from `bec0602`. The guide test exercises all 15 versions and rejects nine examples of lost or misleading instructions. The Play descriptions now preserve REST, LINK, STOP and RECOIL exactly as printed.
+
+In the same disposable D01 and D15 build, opening **Playing guide** by keyboard on the five detail routes showed the revised notes in both themes at 1440 × 900 and 390 × 844. The two fronts retained their 514 px height at 4 px/mm. The guide wrapped below the comparison on mobile. The focus ring and the paragraphs were visible when scrolled below the header. No document overflow or page exception occurred.
+
+* P072-B identifies the right-hand UP as the switch name. BOTH above and UP below identify the intended states. The contact check is still outstanding.
+* P073-Core separates listening with TRIG open from recording settled pairs with an external clock. The slower starting interval allows time to check settling before trying 2 Hz.
+* P074-B describes the Compact knob position near the bottom of the panel. Both fronts specify a high LIMIT setting for the freeze.
+
+**Publication hold.** The build and projection checks passed. The publication scan rejected one inherited circuit source reference in each of the 15 detail JSON files. The separate strict link check reported only the two existing archive exceptions. Recheck the circuit bindings, exports and scan after the source correction. No paper, electrical or hand test has been run.
