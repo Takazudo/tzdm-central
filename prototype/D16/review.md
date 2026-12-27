@@ -50,4 +50,14 @@ The disposable Graphite build paired D16 with D01. At `/docs/prototype/` and `/d
 
 The separate standard pilot and synthetic runs covered filters, empty results, selected sets, exports, failed drawing and data requests, keyboard focus, comparison changes, scale, parts links and reset. The site scan retained its two existing archive exceptions. No production registration or existing viewer changed.
 
-**Open circuit wording.** The [owner request](https://github.com/Takazudo/tzdm-central/issues/153#issuecomment-8117569075) concerns SKIN in P077-Core/B, RETURN in P079-Core/A and FLAM in P080-Core/B. Keep these six narrative comparisons on hold. Their panel controls and signal routes exclude the absent jacks. Review any corrected circuit records before rebinding their digests.
+## Circuit guidance after the panel review
+
+[The six wording questions](https://github.com/Takazudo/tzdm-central/issues/153#issuecomment-8117569075) were resolved by [the C16 correction](https://github.com/Takazudo/tzdm-central/pull/227) at integration revision `8a2d0e810de7b4a03ea9c9b400cd2520347b48b8`. The earlier drawing review above still applies. Regenerating at `6f2c2df58df7c69614eb26dbc5184b475189068a` changed all fifteen circuit digests. It preserved every layout, choice, limit, narrower trial and patch instruction. The 120 SVGs and all five sets of comparison images matched the original review byte for byte.
+
+| Fronts checked | If peaks flatten or sum | Separate version with an extra input |
+| --- | --- | --- |
+| P077-Core and P077-B | Back off ACC while listening to SHELL. Close SNAP to check for leakage. | Only P077-A accepts SKIN, up to ±3 V peak. |
+| P079-Core and P079-A | Lower VEL or pull TAIL down. Repeat at both TUNE limits. | Only P079-B accepts RETURN, up to ±3 V peak. |
+| P080-Core and P080-B | At short GAP, reduce the strongest tap weights and allow room at the mixer. | Only P080-A accepts FLAM, from 0 to 5 V. |
+
+The paired fronts share one circuit per version. The corrected assumptions also distinguish damping on P076-B, returned energy on P078-A and click modulation on P078-B. No controls, timings, electrical values or component quantities changed. Independent panel review and all physical checks remain open.
