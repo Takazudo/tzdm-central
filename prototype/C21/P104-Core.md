@@ -10,20 +10,20 @@ Make permissions live until the beat and freeze the winning voltage. Change from
 
 | Stable ID | Legend | Gesture or signal | Range | Default or inactive | Interface | Lamp or up / down |
 | --- | --- | --- | --- | --- | --- | --- |
-| iCLK | CLK | Advance on a qualified rise | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
-| iRST | RST | High cancels pending actions and holds reset | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
+| iCLK | CLK | Advance on a qualified rise | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iRST | RST | High cancels pending actions and holds reset | 0–5 V sampled level | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
 | sV1 | V1 | Raise to increase captured pitch on 1 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 1 owns the beat, independent of level |
 | sV2 | V2 | Raise to increase captured pitch on 2 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 2 owns the beat, independent of level |
 | sV3 | V3 | Raise to increase captured pitch on 3 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 3 owns the beat, independent of level |
 | sV4 | V4 | Raise to increase captured pitch on 4 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 4 owns the beat, independent of level |
 | tYES1 | YES1 | Permission without ASK1 | maintained ON–ON | NO suggested, physical position retained | contact at signal level | YES / NO |
-| iASK1 | ASK1 | Admit lane 1 | 0–5 V rising logic | YES1 via 1 kΩ, YES high or NO low | 100 kΩ shunt plus hysteresis path | — |
+| iASK1 | ASK1 | Admit lane 1 | 0–5 V sampled level | YES1 via 1 kΩ, YES high or NO low | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
 | tYES2 | YES2 | Permission without ASK2 | maintained ON–ON | NO suggested, physical position retained | contact at signal level | YES / NO |
-| iASK2 | ASK2 | Admit lane 2 | 0–5 V rising logic | YES2 via 1 kΩ, YES high or NO low | 100 kΩ shunt plus hysteresis path | — |
+| iASK2 | ASK2 | Admit lane 2 | 0–5 V sampled level | YES2 via 1 kΩ, YES high or NO low | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
 | tYES3 | YES3 | Permission without ASK3 | maintained ON–ON | NO suggested, physical position retained | contact at signal level | YES / NO |
-| iASK3 | ASK3 | Admit lane 3 | 0–5 V rising logic | YES3 via 1 kΩ, YES high or NO low | 100 kΩ shunt plus hysteresis path | — |
+| iASK3 | ASK3 | Admit lane 3 | 0–5 V sampled level | YES3 via 1 kΩ, YES high or NO low | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
 | tYES4 | YES4 | Permission without ASK4 | maintained ON–ON | NO suggested, physical position retained | contact at signal level | YES / NO |
-| iASK4 | ASK4 | Admit lane 4 | 0–5 V rising logic | YES4 via 1 kΩ, YES high or NO low | 100 kΩ shunt plus hysteresis path | — |
+| iASK4 | ASK4 | Admit lane 4 | 0–5 V sampled level | YES4 via 1 kΩ, YES high or NO low | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
 | oCV | CV | pitch node from last winning fader | 0–5 V | Hold through SKIP | ≥100 kΩ, ≤500 pF including cable, one destination | — |
 | oHIT | HIT | 2 ms per successful scan | 0 or nominal +5 V | Low outside event | ≥100 kΩ, ≤500 pF including cable, one destination | — |
 | oSKIP | SKIP | 2 ms per empty scan | 0 or nominal +5 V | Low outside event | ≥100 kΩ, ≤500 pF including cable, one destination | — |

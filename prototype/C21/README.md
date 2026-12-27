@@ -10,7 +10,7 @@ Relay waits for a musician. Splice trades one waveform for another. Anchor inter
 | [P101-A](P101-A.md) | 16 | 252 | 143 | 15 | 15/29/2/38 | 1/2/0/0 | 63.7/8.1 | C151161, C167874, C167879, C17590043, C318884, C39843328, C41417360, C47546, C541850, C56407603, C7501626 |
 | [P101-B](P101-B.md) | 16 | 251 | 144 | 15 | 15/27/4/38 | 1/2/0/0 | 63.7/8.1 | C151161, C167874, C167879, C17590043, C318884, C39843328, C41417360, C47546, C541850, C56407603, C7501626 |
 | [P102-Core](P102-Core.md) | 17 | 232 | 138 | 14 | 15/36/4/44 | 4/4/1/0 | 78.2/35.2 | C151161, C155248, C167874, C167879, C17590043, C318884, C39843328, C41417360, C47546, C541850, C56407603, C7501626 |
-| [P102-A](P102-A.md) | 18 | 244 | 148 | 14 | 17/41/4/48 | 4/5/2/0 | 84.25/41.25 | C151161, C155248, C167874, C167879, C17590043, C318884, C39843328, C41417360, C47546, C541850, C56407603, C7501626 |
+| [P102-A](P102-A.md) | 18 | 245 | 149 | 14 | 17/41/4/48 | 4/5/2/0 | 84.25/41.25 | C151161, C155248, C167874, C167879, C17590043, C318884, C39843328, C41417360, C47546, C541850, C56407603, C7501626 |
 | [P102-B](P102-B.md) | 18 | 233 | 139 | 14 | 15/36/4/44 | 4/4/1/0 | 78.2/35.2 | C151161, C155248, C167874, C167879, C17590043, C318884, C39843328, C41417360, C47546, C541850, C56407603, C7501626, C908280 |
 | [P103-Core](P103-Core.md) | 15 | 237 | 145 | 15 | 17/36/6/45 | 4/3/1/0 | 80.15/34.15 | C151161, C155248, C167874, C167879, C17590043, C318884, C39843328, C41417360, C47546, C541850, C56407603, C7501626 |
 | [P103-A](P103-A.md) | 16 | 244 | 152 | 15 | 18/37/9/47 | 4/4/1/0 | 80.2/34.2 | C151161, C155248, C167874, C167879, C17590043, C318884, C39843328, C41417360, C47546, C541850, C56407603, C7501626 |
@@ -24,9 +24,9 @@ Relay waits for a musician. Splice trades one waveform for another. Anchor inter
 
 [Evidence and decisions](evidence.md) · [Control handoff](interfaces.csv) · [Circuits and instances](records.json) · [Recipe inputs](recipes.json)
 
-The 253 control rows preserve source keys independently for each option. Edit legends through the control definitions with an alias reason. Keep terminal 3 high on upright tracks and swap ends when rotating. Protect fader travel with both neighbour cables fitted. Lamp ownership indicates the active lane, independent of slider height.
+Across the alternatives, 3,708 instance records map to 2,239 proposed groups. These totals describe comparisons only. The 253 control rows preserve source keys independently for each option. Edit legends through the control definitions with an alias reason. Keep terminal 3 high on upright tracks and swap ends when rotating. Protect fader travel with both neighbour cables fitted. Lamp ownership indicates the active lane, independent of slider height.
 
-Reproduce from repository root with Python 3.10 or later. Omit --check to regenerate the proposed evidence here.
+Reproduce from repository root with Python 3.10 or later. With the panel workflow dependencies add --panel to test.py for direct profile and directed-path checks. Omit --check to regenerate the proposed evidence here.
 
 ```sh
 python3 prototype/C21/build.py --check

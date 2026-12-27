@@ -22,7 +22,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -37,9 +37,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -140,8 +140,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -157,8 +157,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -174,8 +174,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -191,8 +191,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -208,8 +208,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -226,7 +226,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -1659,7 +1659,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT1.load",
@@ -1701,7 +1701,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT2.load",
@@ -1743,7 +1743,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT3.load",
@@ -1785,7 +1785,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT4.load",
@@ -1827,7 +1827,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT5.load",
@@ -9741,7 +9741,7 @@
       "timing": "NEXT wins over cue, cue over master. Merge coincident requests and enforce 10 ms between advances. Accept 0–100 Hz with high and low each ≥1 ms.",
       "startup": "Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse.",
       "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
-      "simultaneous": "Reset wins, then NEXT, fresh WAIT, deadline, clock. Collapse same-sample events.",
+      "simultaneous": "Reset wins, then NEXT, fresh WAIT, clock. Collapse same-sample events.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
       "inactive": "Off-stage edges are discarded. CV returns toward ground with no selector.",
       "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
@@ -9776,7 +9776,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -9791,9 +9791,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -9894,8 +9894,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -9911,8 +9911,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -9928,8 +9928,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -9945,8 +9945,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -9962,8 +9962,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -9980,7 +9980,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -11443,7 +11443,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT1.load",
@@ -11485,7 +11485,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT2.load",
@@ -11527,7 +11527,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT3.load",
@@ -11569,7 +11569,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT4.load",
@@ -11611,7 +11611,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT5.load",
@@ -19623,7 +19623,7 @@
       "timing": "NEXT wins over cue, cue over master. Merge coincident requests and enforce 10 ms between advances. Accept 0–100 Hz with high and low each ≥1 ms.",
       "startup": "Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse.",
       "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
-      "simultaneous": "Reset wins, then NEXT, fresh WAIT, deadline, clock. Collapse same-sample events.",
+      "simultaneous": "Reset wins, then NEXT, fresh WAIT, clock. Collapse same-sample events.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
       "inactive": "Off-stage edges are discarded. CV returns toward ground with no selector.",
       "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
@@ -19658,7 +19658,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -19673,9 +19673,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -19776,8 +19776,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -19793,8 +19793,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -19810,8 +19810,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -19827,8 +19827,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -19844,8 +19844,8 @@
         "function": "Fresh release edge",
         "priority": "patch",
         "range": "0–5 V rising logic",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects CLK",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -19862,7 +19862,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -21333,7 +21333,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT1.load",
@@ -21375,7 +21375,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT2.load",
@@ -21417,7 +21417,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT3.load",
@@ -21459,7 +21459,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT4.load",
@@ -21501,7 +21501,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects CLK"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects CLK"
         },
         {
           "id": "iWAIT5.load",
@@ -29640,7 +29640,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -29655,9 +29655,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -39195,7 +39195,7 @@
       "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
       "simultaneous": "Reset wins, then use one input snapshot per clock. Apply previously stable modes before the step.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
-      "inactive": "Idle routes disconnected. Armed dry state follows BED.",
+      "inactive": "Idle routes disconnected. Armed dry state follows BED. Allow 50 ms on reset for the 1 MΩ bleeds to park the slew nodes.",
       "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
       "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Missing musical clock alone freezes progression.",
       "impedance": "Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns.",
@@ -39228,7 +39228,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -39243,9 +39243,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -39788,6 +39788,7 @@
             "blendBase",
             "LAPLow",
             "LAPZero",
+            "restPark",
             "otherBy0",
             "otherBy1",
             "other",
@@ -41835,6 +41836,13 @@
           "kind": "passive",
           "role": "idle event low",
           "terminals": "LAP driver input to ground · screened at 5.25 V, 0.000278409 W at Rmin"
+        },
+        {
+          "id": "restPark",
+          "block": "route",
+          "kind": "passive",
+          "role": "startup dry complement",
+          "terminals": "restC to +REF · screened at 5.25 V, 2.78409e-05 W at Rmin"
         },
         {
           "id": "otherBy0",
@@ -46908,6 +46916,39 @@
         {
           "id": "L0126",
           "board_role": "Front",
+          "description": "startup dry complement",
+          "instances": [
+            "restPark"
+          ],
+          "controls": [],
+          "qty": 1,
+          "evidence": [
+            "src-rc0603fr-071ml-ds",
+            "src-rc0603fr-071ml-jlcpcb",
+            "design-C105578"
+          ],
+          "manufacturer": "YAGEO",
+          "mpn": "RC0603FR-071ML",
+          "package": "0603",
+          "value_spec": "1M 1%",
+          "tolerance": "1%",
+          "rating": "0.1 W, 75 V ceiling",
+          "suffix": "RC0603FR-071ML",
+          "supplier": "JLCPCB",
+          "order_code": "C105578",
+          "assembly": "unresolved",
+          "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+          "gaps": [
+            {
+              "field": "assembly",
+              "consequence": "No assembly commitment for RC0603FR-071ML",
+              "resolve": "Confirm exact package, process and service for C105578 before route selection"
+            }
+          ]
+        },
+        {
+          "id": "L0127",
+          "board_role": "Front",
           "description": "package bypass",
           "instances": [
             "otherBy0"
@@ -46939,7 +46980,7 @@
           ]
         },
         {
-          "id": "L0127",
+          "id": "L0128",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46972,7 +47013,7 @@
           ]
         },
         {
-          "id": "L0128",
+          "id": "L0129",
           "board_role": "Front",
           "description": "other · route",
           "instances": [
@@ -47009,7 +47050,7 @@
           ]
         },
         {
-          "id": "L0129",
+          "id": "L0130",
           "board_role": "Front",
           "description": "product scaling",
           "instances": [
@@ -47042,7 +47083,7 @@
           ]
         },
         {
-          "id": "L0130",
+          "id": "L0131",
           "board_role": "Front",
           "description": "product scaling",
           "instances": [
@@ -47075,7 +47116,7 @@
           ]
         },
         {
-          "id": "L0131",
+          "id": "L0132",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47108,7 +47149,7 @@
           ]
         },
         {
-          "id": "L0132",
+          "id": "L0133",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47141,7 +47182,7 @@
           ]
         },
         {
-          "id": "L0133",
+          "id": "L0134",
           "board_role": "Front",
           "description": "routemux1 · route",
           "instances": [
@@ -47178,7 +47219,7 @@
           ]
         },
         {
-          "id": "L0134",
+          "id": "L0135",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47211,7 +47252,7 @@
           ]
         },
         {
-          "id": "L0135",
+          "id": "L0136",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47244,7 +47285,7 @@
           ]
         },
         {
-          "id": "L0136",
+          "id": "L0137",
           "board_role": "Front",
           "description": "routemux2 · route",
           "instances": [
@@ -47281,7 +47322,7 @@
           ]
         },
         {
-          "id": "L0137",
+          "id": "L0138",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47314,7 +47355,7 @@
           ]
         },
         {
-          "id": "L0138",
+          "id": "L0139",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47347,7 +47388,7 @@
           ]
         },
         {
-          "id": "L0139",
+          "id": "L0140",
           "board_role": "Front",
           "description": "routemux3 · route",
           "instances": [
@@ -47384,7 +47425,7 @@
           ]
         },
         {
-          "id": "L0140",
+          "id": "L0141",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47417,7 +47458,7 @@
           ]
         },
         {
-          "id": "L0141",
+          "id": "L0142",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47450,7 +47491,7 @@
           ]
         },
         {
-          "id": "L0142",
+          "id": "L0143",
           "board_role": "Front",
           "description": "routemux4 · route",
           "instances": [
@@ -47487,7 +47528,7 @@
           ]
         },
         {
-          "id": "L0143",
+          "id": "L0144",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47520,7 +47561,7 @@
           ]
         },
         {
-          "id": "L0144",
+          "id": "L0145",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47553,7 +47594,7 @@
           ]
         },
         {
-          "id": "L0145",
+          "id": "L0146",
           "board_role": "Front",
           "description": "routemux5 · route",
           "instances": [
@@ -47590,7 +47631,7 @@
           ]
         },
         {
-          "id": "L0146",
+          "id": "L0147",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47623,7 +47664,7 @@
           ]
         },
         {
-          "id": "L0147",
+          "id": "L0148",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -47656,7 +47697,7 @@
           ]
         },
         {
-          "id": "L0148",
+          "id": "L0149",
           "board_role": "Front",
           "description": "routeC20573271 · route",
           "instances": [
@@ -47689,7 +47730,7 @@
           ]
         }
       ],
-      "fitted": 244,
+      "fitted": 245,
       "extras": [
         {
           "id": "iFinish",
@@ -49279,7 +49320,7 @@
       "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
       "simultaneous": "Reset wins, then use one input snapshot per clock. Apply previously stable modes before the step.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
-      "inactive": "Idle routes disconnected. Armed dry state follows BED.",
+      "inactive": "Idle routes disconnected. Armed dry state follows BED. Allow 50 ms on reset for the 1 MΩ bleeds to park the slew nodes.",
       "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
       "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Missing musical clock alone freezes progression.",
       "impedance": "Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns.",
@@ -49312,7 +49353,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -49327,9 +49368,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -51732,7 +51773,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 empty bus, up ground, down buffered BED"
+          "terminals": "2 empty bus, 1 up ground, 3 down buffered BED"
         },
         {
           "id": "IN1Feed",
@@ -59019,7 +59060,7 @@
       "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
       "simultaneous": "Reset wins, then use one input snapshot per clock. Apply previously stable modes before the step.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
-      "inactive": "Idle routes disconnected. Armed dry state follows BED.",
+      "inactive": "Idle routes disconnected. Armed dry state follows BED. Allow 50 ms on reset for the 1 MΩ bleeds to park the slew nodes.",
       "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
       "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Missing musical clock alone freezes progression.",
       "impedance": "Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns.",
@@ -59050,7 +59091,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -59065,9 +59106,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -59185,7 +59226,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -59202,7 +59243,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -59219,7 +59260,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -59236,7 +59277,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -59253,7 +59294,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -60713,7 +60754,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND1.load",
@@ -60741,7 +60782,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND2.load",
@@ -60769,7 +60810,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND3.load",
@@ -60797,7 +60838,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND4.load",
@@ -60825,7 +60866,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND5.load",
@@ -68981,7 +69022,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -68996,9 +69037,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -69116,7 +69157,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -69133,7 +69174,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -69150,7 +69191,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -69167,7 +69208,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -69184,7 +69225,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -70695,7 +70736,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND1.load",
@@ -70723,7 +70764,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND2.load",
@@ -70751,7 +70792,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND3.load",
@@ -70779,7 +70820,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND4.load",
@@ -70807,7 +70848,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND5.load",
@@ -79317,7 +79358,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -79332,9 +79373,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -79452,7 +79493,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -79469,7 +79510,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -79486,7 +79527,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -79503,7 +79544,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -79520,7 +79561,7 @@
         "function": "Substitute voltage before scaling",
         "priority": "patch",
         "range": "0–5 V",
-        "normal": "TN pilot via 1 MΩ to 5V, empty selects WAVE",
+        "normal": "pilot via 1 MΩ to 5V, empty selects WAVE",
         "load": "90.9 kΩ (100 kΩ parallel 1 MΩ), source ≤100 Ω",
         "states": [],
         "lamp": null,
@@ -81006,7 +81047,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND1.load",
@@ -81034,7 +81075,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND2.load",
@@ -81062,7 +81103,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND3.load",
@@ -81090,7 +81131,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND4.load",
@@ -81118,7 +81159,7 @@
           "block": "sense",
           "kind": "front",
           "role": "input",
-          "terminals": "S ground, T signal, TN TN pilot via 1 MΩ to 5V, empty selects WAVE"
+          "terminals": "S ground, T signal, TN pilot via 1 MΩ to 5V, empty selects WAVE"
         },
         {
           "id": "iLAND5.load",
@@ -89525,7 +89566,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -89540,9 +89581,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -89645,9 +89686,9 @@
         "reason": null,
         "function": "Admit lane 1",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES1 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -89682,9 +89723,9 @@
         "reason": null,
         "function": "Admit lane 2",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES2 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -89719,9 +89760,9 @@
         "reason": null,
         "function": "Admit lane 3",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES3 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -89756,9 +89797,9 @@
         "reason": null,
         "function": "Admit lane 4",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES4 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -91855,7 +91896,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes1",
@@ -91911,7 +91952,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes2",
@@ -91967,7 +92008,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes3",
@@ -92023,7 +92064,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes4",
@@ -99610,7 +99651,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -99625,9 +99666,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -99730,9 +99771,9 @@
         "reason": null,
         "function": "Admit lane 1",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES1 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -99767,9 +99808,9 @@
         "reason": null,
         "function": "Admit lane 2",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES2 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -99804,9 +99845,9 @@
         "reason": null,
         "function": "Admit lane 3",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES3 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -99841,9 +99882,9 @@
         "reason": null,
         "function": "Admit lane 4",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES4 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -102016,7 +102057,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes1",
@@ -102072,7 +102113,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes2",
@@ -102128,7 +102169,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes3",
@@ -102184,7 +102225,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes4",
@@ -109926,7 +109967,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -109941,9 +109982,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -110046,9 +110087,9 @@
         "reason": null,
         "function": "Admit lane 1",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES1 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -110083,9 +110124,9 @@
         "reason": null,
         "function": "Admit lane 2",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES2 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -110120,9 +110161,9 @@
         "reason": null,
         "function": "Admit lane 3",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES3 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -110157,9 +110198,9 @@
         "reason": null,
         "function": "Admit lane 4",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "YES4 via 1 kΩ, YES high or NO low",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -110225,9 +110266,9 @@
         "reason": null,
         "function": "High makes every lane eligible",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -112375,7 +112416,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes1",
@@ -112431,7 +112472,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes2",
@@ -112487,7 +112528,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes3",
@@ -112543,7 +112584,7 @@
           "block": "hand",
           "kind": "front",
           "role": "two-state toggle",
-          "terminals": "2 to normal resistor, up 5V, down ground"
+          "terminals": "2 to normal resistor, 1 up 5V, 3 down ground"
         },
         {
           "id": "yes4",
@@ -120333,7 +120374,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -120348,9 +120389,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -130942,7 +130983,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -130957,9 +130998,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -141812,7 +141853,7 @@
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,
@@ -141827,9 +141868,9 @@
         "reason": null,
         "function": "High cancels pending actions and holds reset",
         "priority": "patch",
-        "range": "0–5 V rising logic",
+        "range": "0–5 V sampled level",
         "normal": "0 V",
-        "load": "100 kΩ shunt plus hysteresis path",
+        "load": "100 kΩ shunt plus hysteresis path, source ≤100 Ω",
         "states": [],
         "lamp": null,
         "centre_zero": false,

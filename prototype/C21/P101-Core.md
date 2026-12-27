@@ -10,19 +10,19 @@ Interrupt the five live pitches with a cue or a manual override. Change from the
 
 | Stable ID | Legend | Gesture or signal | Range | Default or inactive | Interface | Lamp or up / down |
 | --- | --- | --- | --- | --- | --- | --- |
-| iCLK | CLK | Advance on a qualified rise | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
-| iRST | RST | High cancels pending actions and holds reset | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
+| iCLK | CLK | Advance on a qualified rise | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iRST | RST | High cancels pending actions and holds reset | 0–5 V sampled level | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
 | sV1 | V1 | Raise to increase note voltage on 1 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 1 owns the beat, independent of level |
 | sV2 | V2 | Raise to increase note voltage on 2 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 2 owns the beat, independent of level |
 | sV3 | V3 | Raise to increase note voltage on 3 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 3 owns the beat, independent of level |
 | sV4 | V4 | Raise to increase note voltage on 4 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 4 owns the beat, independent of level |
 | sV5 | V5 | Raise to increase note voltage on 5 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 5 owns the beat, independent of level |
-| iWAIT1 | WAIT1 | Fresh release edge | 0–5 V rising logic | TN pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path | — |
-| iWAIT2 | WAIT2 | Fresh release edge | 0–5 V rising logic | TN pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path | — |
-| iWAIT3 | WAIT3 | Fresh release edge | 0–5 V rising logic | TN pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path | — |
-| iWAIT4 | WAIT4 | Fresh release edge | 0–5 V rising logic | TN pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path | — |
-| iWAIT5 | WAIT5 | Fresh release edge | 0–5 V rising logic | TN pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path | — |
-| iNEXT | NEXT | Advance once regardless of cue | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
+| iWAIT1 | WAIT1 | Fresh release edge | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iWAIT2 | WAIT2 | Fresh release edge | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iWAIT3 | WAIT3 | Fresh release edge | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iWAIT4 | WAIT4 | Fresh release edge | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iWAIT5 | WAIT5 | Fresh release edge | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iNEXT | NEXT | Advance once regardless of cue | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
 | oHIT | HIT | 2 ms on every new arrival | 0 or nominal +5 V | Low outside event | ≥100 kΩ, ≤500 pF including cable, one destination | — |
 | oCV | CV | Selected live weight | 0–5 V | Remain on active note | ≥100 kΩ, ≤500 pF including cable, one destination | — |
 
@@ -58,12 +58,12 @@ flowchart LR
 | route | Front | Transfer the active signal | SEL drives CV. HIT follows the selected voltage. | One live wiper switch per stage and separate pilot comparators |
 | out | Front | Isolate cables | CV, HIT | Local unity or split feedback, 1.5 kΩ series per jack |
 
-SEL drives CV. HIT follows the selected voltage. TN carries a pilot instead of a copy of the clock. The controller supplies the same empty-jack action and can ignore false cue levels. Stay on the live pitch while clocks are absent. A 1 MΩ pull leaves the 12 kΩ worst midpoint low by 16 mV at most in the 210 Ω switch scenario at 5 V. Use as a modulation pitch proposal pending tracking tests.
+SEL drives CV. HIT follows the selected voltage. TN carries a pilot instead of a copy of the clock. The controller supplies the same empty-jack action and can ignore false cue levels. The active fader remains live while waiting. Discard further requests inside the 10 ms recovery interval. A 1 MΩ pull leaves the 12 kΩ worst midpoint low by 16 mV at most in the 210 Ω switch scenario at 5 V. Use as a modulation pitch proposal pending tracking tests.
 
 | State or action | Consequence |
 | --- | --- |
-| Ready | No stage. First CLK or NEXT enters 1, ignoring all prior cues. |
-| Empty lane | Only CLK or NEXT advances. Ignore WAIT logic even if its pilot is moving. |
+| Ready | No stage. First CLK or NEXT enters 1, ignoring all prior cues. Each edge input must first be observed low after reset. |
+| Empty lane | Only qualified CLK or NEXT advances. Ignore WAIT while the stage remains empty. |
 | Occupied lane | Require a low observed after entry then a rise on this WAIT alone. No held or off-lane edge counts. |
 | Advance | Blank SEL for 10 µs. Connect the next wiper modulo five. Emit HIT 1 ms after acceptance for 2 ms. |
 | Repatch | Inhibit WAIT and CLK during contact qualification. Re-arm from low, retaining the stage. NEXT remains live. |
@@ -73,7 +73,7 @@ SEL drives CV. HIT follows the selected voltage. TN carries a pilot instead of a
 | Timing | NEXT wins over cue, cue over master. Merge coincident requests and enforce 10 ms between advances. Accept 0–100 Hz with high and low each ≥1 ms. |
 | Startup | Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse. |
 | Reset | RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table. |
-| Simultaneous | Reset wins, then NEXT, fresh WAIT, deadline, clock. Collapse same-sample events. |
+| Simultaneous | Reset wins, then NEXT, fresh WAIT, clock. Collapse same-sample events. |
 | Clipping | Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset. |
 | Inactive | Off-stage edges are discarded. CV returns toward ground with no selector. |
 | Failure | Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes. |

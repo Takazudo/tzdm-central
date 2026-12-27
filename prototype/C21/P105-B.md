@@ -10,8 +10,8 @@ Set each duck depth independently of the shared input level. Change from the bas
 
 | Stable ID | Legend | Gesture or signal | Range | Default or inactive | Interface | Lamp or up / down |
 | --- | --- | --- | --- | --- | --- | --- |
-| iCLK | CLK | Advance on a qualified rise | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
-| iRST | RST | High cancels pending actions and holds reset | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
+| iCLK | CLK | Advance on a qualified rise | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iRST | RST | High cancels pending actions and holds reset | 0–5 V sampled level | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
 | sDEP1 | DEP1 | Raise to increase modulation depth on 1 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 1 owns the beat, independent of level |
 | sDEP2 | DEP2 | Raise to increase modulation depth on 2 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 2 owns the beat, independent of level |
 | sDEP3 | DEP3 | Raise to increase modulation depth on 3 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 3 owns the beat, independent of level |
