@@ -24,9 +24,13 @@ def elastic(b, v):
         b.split("fixedDrive","-REF",top="R100",foot="R10")
         b.amp("fixed","fixedDrive")
         b.comparator("timeout","elapsed","+REF")
+        # Expiry belongs to the interval, even when leakage drops the live
+        # comparator. Clear only after erase falls, never during the read.
+        trail = b.both(b.neg(blank),b.delay(blank,"eraseTrail"))
+        expired = b.reg("expired","5V","timeout",b.both(start,b.neg(trail)))
         b.integrator("elapsed","fixed",["R1M","R1M"],b.both(run,b.neg("timeout")),b.either("STOP",blank))
         b.comparator("longEnough","elapsed","floor")
-        sample = reduce(b.both,[down,history,"longEnough",b.neg("timeout")])
+        sample = reduce(b.both,[down,history,"longEnough",b.neg("timeout"),b.neg(expired)])
         b.split("initial","+REF",top="R100",foot="R22")
         b.amp("initialHeight","initial")
         b.bank("height","elapsed",sample,"initialHeight",count=5)
@@ -36,7 +40,7 @@ def elastic(b, v):
         b.select("X","pastPeak","denominator","elapsed")
         b.ratio()
         b.select("RAMP",run,"quotient","GND")
-        b.edge("time","path","tick, sample, history, run and denominator guards","5 V phases")
+        b.edge("time","path","tick, sample, history, expired, run and denominator guards","5 V phases")
         b.edge("path","time","timeout, longEnough, safeU, pastPeak","period limits")
     else:
         b.comparator("full","RAMP","+REF")
@@ -120,7 +124,14 @@ def flywheel(b, v):
 def fan(b, v):
     b.run("KILL")
     b.shot("reload","STRIKE","R22","C10")
-    armed = b.reg("active","5V","notreload")
+    if v=="A":
+        # First inhibit play, then retire flags after the last VALUE sample.
+        # At reload release, fail silent unless the old stroke is gone.
+        retiring = b.delay("reload","retire","R51","C1")
+        inhibit = b.both("reload",b.neg(retiring))
+        armed = b.reg("active","quiescent","notreload",b.both("RUN",b.neg(inhibit)))
+    else:
+        armed = b.reg("active","5V","notreload")
     play = b.both(armed,b.neg("reload"))
     b.difference("reverseRate","RANGE","+REF")
     # More RANGE lowers the magnitude of the negative drive.
@@ -134,7 +145,7 @@ def fan(b, v):
     flag_run = play
     if v=="A":
         # Retire a last real event before erasing history on the new stroke.
-        retire = b.both("reload",b.delay("reload","retire","R100","C1"))
+        retire = b.both("reload",retiring)
         flag_run = b.both("RUN",b.neg(retire))
     flags = []
     voices = ["ONE","TWO","THREE","FOUR"]
@@ -152,23 +163,33 @@ def fan(b, v):
         flags.append(b.reg("done"+n,"5V",fresh,flag_run))
         b.shot(name,flags[-1],"R100","C10",clear=play)
     all_done = reduce(b.both,flags)
-    b.shot("END",b.both(play,b.delay(all_done,"finish","R100","C1")),"R100","C10",clear=play)
+    if v=="A":
+        # Clear both timers on reload. Releasing play cannot itself clock END.
+        delay = b.shot("finishDelay",all_done,"R10","C10",clear=play)
+        b.shot("END",b.neg(delay),"R100","C10",clear=b.both(play,all_done))
+    else:
+        b.shot("END",b.both(play,b.delay(all_done,"finish","R100","C1")),"R100","C10",clear=play)
     b.edge("time","path","sweep enable and discharge","5 V ramp controls")
     b.edge("path","time","past1…4 and atTop","5 V crossings")
     if v == "A":
         # Every pair records whether the higher index had already fired at
         # the lower index's rise. A trailing sample can resolve overlapping requests.
         after = {}
-        early = {i:b.delay(flags[i],"early"+str(i+1),"R1","C1") for i in range(1,4)}
+        early = {i:b.delay(flags[i],"early"+str(i+1),"R4","C22p") for i in range(1,4)}
         for i in range(4):
             for j in range(i+1,4):
                 q = b.reg(f"before{i+1}{j+1}",early[j],flags[i],flag_run)
                 after[i,j], after[j,i] = q,b.neg(q)
-        windows = [b.both(x,b.neg(b.delay(x,x+"Old"))) for x in flags]
+        old = [b.delay(x,x+"Old","R4","C1") for x in flags]
+        windows = [b.both(x,b.neg(y)) for x,y in zip(flags,old)]
         pending = reduce(b.either,windows)
         # Sample on the falling edge, after the pairwise decisions settle.
         # Keep selection across reload, clear it asynchronously only on KILL.
-        clk = b.neg(b.delay(pending,"freeze","R1","C1"))
+        freeze = b.delay(pending,"freeze","R1","C1")
+        clk = b.neg(freeze)
+        # Winner registers intentionally survive a reload.
+        stale = flags+old+list(early.values())+[pending,freeze,"finishDelayReq","finishDelay","ENDReq","END"]
+        b.alias("quiescent",b.neg(reduce(b.either,stale)))
         for i in range(4):
             wins = [b.either(b.neg(flags[j]),after[i,j]) for j in range(4) if j!=i]
             winner = reduce(b.both,[flags[i]]+wins)

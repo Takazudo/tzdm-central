@@ -142,9 +142,8 @@ def summary(row):
 
 
 def report(row,title):
-    from .studies import DETAIL, LIMITS
+    from .studies import detail, LIMITS
     key = row["key"]
-    study = int(key[1:4])
     diagram,pop,exp = row["diagram"],row["population"],row["experiment"]
     flow = ["```mermaid","flowchart LR"]
     for b in diagram["blocks"]:
@@ -169,7 +168,7 @@ def report(row,title):
         table(["Source","Legend","Role","Priority","Action","Range","Normal","Load","Lamp or throws","Part"],
               [[c[k] for k in ("id","label","role","priority","function","range","normal","load")]+
                [c["lamp"] or " / ".join(c["states"]) or "—",c["instance"]] for c in row["controls"]]),
-        "## Signal path and limiting case",DETAIL[study],LIMITS[key],
+        "## Signal path and limiting case",detail(key),LIMITS[key],
         table(["Quantity","Expression","Result","Conditions"],
               [(c["subject"],c["formula"],str(c["result"])+" "+c["units"],c["assumptions"]) for c in row["calculations"]]),
         "## Rejection experiment",exp["risk"],exp["procedure"],"Proposed pass condition · "+exp["criterion"],

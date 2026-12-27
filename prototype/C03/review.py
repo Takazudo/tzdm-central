@@ -2,7 +2,7 @@
 import json
 from math import log, exp, expm1
 from pathlib import Path
-from itertools import product
+from itertools import permutations, product
 
 ROOT = Path(__file__).resolve().parent
 
@@ -18,10 +18,25 @@ def obligations(rows):
                 failures.append(key+" insufficient warm retention")
             if key=="P011-B" and not {"divider","height5","elapsedzero","localRampzero"}<=parts.keys():
                 failures.append(key+" 8 V/s × 0.3 s = 2.4 V before blanking, versus 3.75 V")
+            if key=="P011-B" and ("expired samples 5V on timeout" not in slots or "eraseTrailC" not in parts):
+                failures.append(key+" timeout can fall before period acquisition")
+        if key=="P013-A":
+            if "active samples quiescent" not in slots or "finishDelay on finishDelayReq" not in slots:
+                failures.append(key+" old END can qualify on reload release")
+            if any(parts[f"early{i}C"]["order_code"]!="C105620" for i in (2,3,4)):
+                failures.append(key+" delayed comparison loses distinct 0.5 us arrivals")
         if key.startswith("P012") and ("lead" not in parts or parts["lead"]["order_code"]!="C99782"):
             failures.append(key+" undamped loop")
         if key=="P013-A" and "before12" not in slots:
             failures.append(key+" near-tie blind interval")
+            expected = {"retireR":"C861458","retireC":"C163508","finishDelayR":"C98220",
+                        "finishDelayC":"C85973","freezeR":"C110776","freezeC":"C163508"}
+            expected.update({f"early{i}R":"C99782" for i in (2,3,4)})
+            expected.update({f"done{i}OldR":"C99782" for i in range(1,5)})
+            if any(parts.get(i,{}).get("order_code")!=code for i,code in expected.items()):
+                failures.append(key+" END or VALUE timing parts differ from model")
+            if "ENDReq samples 5V on notfinishDelay rise" not in slots:
+                failures.append(key+" END needs a new timer edge")
         if key.startswith("P014"):
             if parts["attackR"]["order_code"]!="C114065":
                 failures.append(key+" 1.3167 ms < 1.3527 ms erase")
@@ -59,6 +74,42 @@ def elastic():
     retained,edges,level = clock(short,3,.75)
     assert retained==short and len(edges)==1 and level==5
     assert clock(retained,.4,.75)[0]==h
+    # The elapsed integrator stops at timeout. A downward drift during DOWN
+    # can reopen the live comparator even after a fully observed timeout.
+    # Model both elapsed and height leakage signs separately. Times in s.
+    def boundary(v,height,expired,drift,storage,latched):
+        writes = 0
+        # 1540 µs read, 7 µs isolation and 1540 µs discharge.
+        for us in range(3087):
+            down = us<1540
+            erase = us>=1547
+            timeout = v>=5
+            expired |= timeout
+            if down and .22445<v and not timeout and not (latched and expired):
+                height += (v-height)*(1-exp(-1/195.825))
+                writes += 1
+            else:
+                height += storage*1e-6
+            v = v*exp(-1/195.825) if erase else v+drift*1e-6
+        # The trailing edge starts the asynchronous clear after transfer.
+        return height,writes,expired,v
+    for direction,bias in product((-1,1),repeat=2):
+        # Timeout had already asserted while the clock was absent. Allow a
+        # 1 µV overrun at DOWN, and a ±0.1 V/s integrator stress example.
+        leak = bias*21.04/475
+        before = h+leak*(3-.4)
+        args = (5.000001,before,True,direction*.1,leak)
+        old,writes,_,_ = boundary(*args,False)
+        assert (writes>0)==(direction<0)
+        if writes:
+            assert old>4.99
+        after,writes,expired,residual = boundary(*args,True)
+        assert expired and not writes and residual<.005
+        assert abs(after-before-leak*dead)<1e-9
+        # Re-arm on erase fall. No timeout on the following 400 ms sample.
+        new,writes,expired,_ = boundary(h,after,False,direction*.1,leak,True)
+        assert not expired and writes==1540 and abs(new-h)<.001
+    print("Gap: rejected expired period for four leakage pairs, next valid period acquired")
     # Reset clears elapsed time, reloads the initial denominator and needs a new edge.
     assert clock(initial,0,.75)==(initial,[],0)
     assert abs(clock(initial,.5,.75)[1][0]-.300628)<1e-5
@@ -115,37 +166,115 @@ def tailor():
 
 
 def fan():
-    # Microseconds. Model pair latches and sample at each trailing group edge.
-    def run(hits,reload=None,kill=None):
-        delay = log(2)
+    # Times in µs. Use the commercial 4.5 V Schmitt limits as a screen.
+    rise = [1.55/4.5,3.15/4.5]
+    fall = [.90/4.5,2.45/4.5]
+    def up(tau,trip):
+        return -tau*log(1-trip)
+    def down(tau,trip):
+        return -tau*log(trip)
+    # Previous circuit. After all voices, both old RC delays can outlast reload.
+    retired = up(100,.5)
+    stale_until = retired+down(100,fall[0])
+    assert retired<154<stale_until
+
+    # Old completion request, pulse and trailing edge are cleared by play low.
+    # Sweep independent threshold and component endpoints including a strike
+    # just after the last event, during the delay, during END and after END.
+    def rearm(stale,kill=False):
+        return not kill and not any(stale)
+    for i in range(17):
+        assert not rearm([n==i for n in range(17)])
+    assert not rearm([],True)
+    trials = 0
+    slack = []
+    for tr,tw,tf,rr,rw,rf,reload in product(rise,rise,fall,(.999*.95,1.001*1.05),
+            (.99*.95,1.01*1.05),(.999*.95,1.001*1.05),(154*.99*.95,154*1.01*1.05)):
+        # Allow 1 µs each for asynchronous control, sample settling and
+        # retirement logic. Old flag RC discharges from a full rail.
+        guard = up(51*rr,tr)
+        latest_sample = up(4.7*rw,tw)+down(rf,tf)+1
+        quiet = guard+1+down(4.7*rw,tf)+1
+        slack.append((guard-latest_sample,reload-quiet))
+        assert latest_sample<guard<quiet<reload
+        for age,clear_delay in product((-1,0,1,35,69,70,71,300,800),(.08,.16)):
+            # Relative to reload rise. Exercise both delay-clear orders around
+            # END clear at 120 ns. Do not assume the outputs fall together.
+            flags = {1,2,3,4} if age>=0 else {1,2,3}
+            delay = 0<=age<70
+            end = 70<=age<770
+            end_enabled = len(flags)==4
+            active = False
+            events = []
+            actions = [(clear_delay,"drop"),(.12,"inhibit"),(guard+1,"retire"),
+                       (reload,"sample"),(reload+100,1),(reload+200,3),
+                       (reload+300,2),(reload+400,4),(reload+470,"drop")]
+            for t,action in sorted(actions):
+                if action=="drop":
+                    if delay and end_enabled:
+                        end = True
+                        events.append(t)
+                    delay = False
+                elif action=="inhibit":
+                    end_enabled = end = False
+                elif action=="retire":
+                    flags.clear()
+                elif action=="sample":
+                    active = rearm([bool(flags),delay,end,t<quiet])
+                    assert active and not end_enabled
+                elif active:
+                    flags.add(action)
+                    if len(flags)==4:
+                        end_enabled = delay = True
+            # Earlier inverse-Q rise can request a runt until clear. Neither
+            # order leaves anything at rearm, and a new completion fires once.
+            assert [t for t in events if t>=reload]==[reload+470]
+            assert [t for t in events if t<reload]==([.08] if 0<=age<70 and clear_delay<.12 else [])
+            trials += 1
+    print("Old END high until µs",stale_until,"retirement trials",trials,
+          "minimum sample and rearm slack µs",*[min(x) for x in zip(*slack)])
+
+    def run(hits,reload=None,kill=None,delay=4.7*.022*log(2)):
         arrivals = {i:t for t,i in hits if (reload is None or t<reload) and (kill is None or t<kill)}
         winners = []
         for t in sorted(set(arrivals.values())):
-            if any(t<u<t+10*delay for u in arrivals.values()):
+            if any(t<u<t+4.7*log(2) for u in arrivals.values()):
                 continue
-            sample = t+11*delay
+            sample = t+5.7*log(2)
             if kill is not None and sample>=kill:
                 continue
-            assert reload is None or sample<reload+100*delay
+            assert reload is None or sample<reload+51*log(2)
             present = [i for i,u in arrivals.items() if u<=t]
             def beats(i,j):
                 lo,hi = sorted((i,j))
-                return (i==lo)==(arrivals[hi]+delay< arrivals[lo])
+                return (i==lo)==(arrivals[hi]+delay<arrivals[lo])
             winners.append([i for i in present if all(beats(i,j) for j in present if i!=j)])
         if kill is not None:
             winners.append([])
         return winners
-    for gap in (500,250,100,20,2):
-        assert run([(0,4),(gap,3)])[-1]==[3]
-        assert run([(0,3),(gap,4)])[-1]==[4]
+
+    reverse = [(0,4),(.5,3)]
+    chain = reverse+[(1,2)]
+    assert run(reverse,delay=log(2))==[[4]]
+    assert run(chain,delay=log(2))==[[]]
+    # Include 0…20 pF load beyond the 22 pF part, 2×31 ns gate delays,
+    # 25 ns setup and 50 ns relative timing allowance on distinct events.
+    bound = up(4.7*1.01*(.022*1.05+.020),max(rise))+.062+.025+.050
+    assert bound<.5
+    for size in range(2,5):
+        for order in permutations(range(1,5),size):
+            for gap in (500,250,100,20,2,.5):
+                hits = [(i*gap,voice) for i,voice in enumerate(order)]
+                assert run(hits,delay=bound)[-1]==[order[-1]]
+    assert run(reverse)==[[3]] and run(chain)==[[2]]
     assert run([(0,3),(0,4)])==[[4]]
     assert run([(0,4),(2,3),(20,1)],reload=3)==[[3]]
     assert run([(0,4),(2,3)],kill=3)==[[]]
     assert run([(0,4),(2,3)],kill=30)==[[3],[]]
-    # Preserve failures as physical holds, including non-transitive comparisons.
-    assert run([(0,4),(.5,3)])==[[4]]
-    assert run([(0,4),(.5,3),(1,2)])==[[]]
-    print("VALUE hold: reversed 0.5 us order and three-way cycle")
+    # Sub-aperture order and cyclic pair results are still physical holds.
+    assert run([(0,4),(.05,3)])==[[4]]
+    assert run([(0,4),(.05,3),(.1,2)])==[[]]
+    print("VALUE sensitivity screen µs",bound,"unresolved 0.05 µs and three-way order")
 
 
 def loop(n,r,d,c=40,k=200,phi=0,initial=4,ref=5,stop=15,pfd=0):
