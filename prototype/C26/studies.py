@@ -305,7 +305,7 @@ def study(n, v):
 LOGIC = """Use active-high 5 V logic. The travel register samples wantR on the squared rising edge and holds wentR throughout the move. Entering reset presets that register and clears parity. A 100 kΩ × 1 µF ready filter inhibits operation during a clean ramp. The Schottky discharges toward the falling rail. Hold external RST during a slow or interrupted rise. With CLK low no movement is possible.
 
 1. Immediately blank the display decoder with rise AND NOT land. The 10 kΩ × 1 nF step delay gives direction setup before the CD4029B rises. Its 5 V U/D setup requirement is 340 ns. Binary positions are 1–7. The separate always-on decoder sees low bits zero after either 7→8 or 1→0. A 4.7 kΩ × 1 nF Schmitt delay filters address skew, then PE loads 1 when going right and 7 when going left. The opposite transition back through that filter stretches preset. Reset forces 1 regardless of the clock.
-2. A 22 kΩ × 10 nF delay from rise strobes land once. The 4051 reads one maintained TURN at the new low bits. Its 10 kΩ discharge and 1 kΩ return give <6 µs to settle to 1% for a provisional 500 Ω switch and 100 pF. Only land clocks the parity update. The display decoder now enables one fader and light. The bus can droop during blanking. No sample-and-hold is claimed.
+2. A 22 kΩ × 10 nF delay from rise strobes land once. The 4051 reads one maintained TURN at the new low bits. Its 22 kΩ discharge and 1 kΩ return give <12 µs to settle to 1% for a provisional 500 Ω switch and 100 pF. Only land clocks the parity update. The display decoder now enables one fader and light. The bus can droop during blanking. No sample-and-hold is claimed.
 3. Delay land by (100 + 100) kΩ × 10 nF before send. The earliest screened pulse is 752 µs after reopening. Verify the CV is within 25 mV of target before it rises. Qualify the selected direction with run AND send AND NOT end. End follows send through 100 kΩ × 10 nF. Require 0.35–1.4 ms high at the jack and one clean edge. Both lamps show held travel regardless of pulse width. Verify the cable response against the receiving gate.
 
 Using the 4.5 V Schmitt threshold examples 1.55–3.15 V, −ln(1−VT/VCC) spans 0.422–1.204. Screen 0.40–1.25 times RC with factors 0.94–1.07 for component spread. Count starts 3.76–13.38 µs after capture. Require blank by 2 µs, skew below 0.5 µs, PE width ≥1 µs versus 130 ns at 5 V, and jam settled by 40 µs including the round trip. Earliest land is 82.72 µs. The two cascaded discharge delays can total about 5.4 ms. Verify 8 ms low is enough to rearm. Check actual thresholds at 4.75–5.25 V, slow crossings, feedback hold times, start races and every wrap. These are design screens."""
@@ -324,7 +324,7 @@ PWM = """Use a separate 10-bit timer at 48 MHz / 1024 = 46.875 kHz. Set count = 
 def system_text(b):
     if not b.cpu:
         return LOGIC + (
-            "\n\nKICK uses its own delayed rising toggle with inverted Q feeding D. Equality of turn and kick parity requests right. A 10 kΩ × 1 nF delay after the collector puts coincident kicks after direction capture. XOR commutes, so this has the same next direction as applying KICK last. Require ≤2 µs collector skew for coincidence, or separation ≥100 µs otherwise. Edges in the gray region can move a reversal by one clock. Require KICK high and low ≥1 ms."
+            "\n\nKICK uses its own delayed rising toggle with inverted Q feeding D. Equality of turn and kick parity requests right. A 10 kΩ × 1 nF delay after the collector puts coincident kicks after direction capture. XOR commutes, so this has the same next direction as applying KICK last. Require ≤2 µs collector skew for coincidence, or separation ≥100 µs otherwise. Edges in the gray region can move a reversal by one clock. Require KICK high and low ≥1 ms. The 4.7 kΩ pull-up lengthens this rising delay to roughly 14.7 µs nominal. Verify at the loaded collector."
             if b.a
             else ""
         )
@@ -369,6 +369,152 @@ def table(headers, rows):
         return "| " + " | ".join(str(x).replace("|", "&#124;") for x in fields) + " |"
 
     return "\n".join([line(headers), line(["---"] * len(headers)), *(line(r) for r in rows)])
+
+
+def transitions(n, version):
+    """Describe actual boundary transactions separately from the electrical limits."""
+    states = {
+        126: [
+            (
+                "Position p, direction d",
+                "CLK rises",
+                "Capture d, blank switches, count p+d",
+                "Hold d on direction lamp",
+            ),
+            ("Count 0 or 8", "Low bits 000", "Reload 7 or 1, no extra clock", "No event on reload"),
+            (
+                "Valid new note",
+                "Land once",
+                "XOR turn parity with new lever",
+                "Select note, pulse travelled side after settling",
+            ),
+            ("Between beats", "Edit lever", "Retain both stored bits", "No new pulse"),
+        ],
+        127: [
+            ("Ordinary", "No CALL", "Next cyclic address", "CV, no JUMP"),
+            ("Ordinary", "CALL", "Save cyclic successor, enter first HOME or 1", "JUMP"),
+            (
+                "Solo",
+                "Nested CALL only",
+                "Ignore request, take ordinary solo step subject to return policy",
+                "No entry accent",
+            ),
+            ("Solo", "BACK", "Consume saved address, exit solo", "JUMP once"),
+        ],
+        128: [
+            ("Running", "Clock, absolute sum <1", "Retain sum and address", "No new pulse"),
+            (
+                "Running",
+                "Clock, absolute sum ≥1",
+                "Move by sign, keep signed remainder",
+                "GATE and any TURN",
+            ),
+            ("Moved", "First move of opposite sign", "Replace previous direction", "One TURN"),
+            ("Stopped clock", "Edit WIDTH", "Keep current pulse deadline", "Change next gate only"),
+        ],
+        129: [
+            (
+                "New lap",
+                "First CLK",
+                "Latch divisors, evaluate natural set",
+                "LAP and natural CLASH if full",
+            ),
+            ("Effective mask empty", "Same CLK", "Keep address, increment lap", "No HIT"),
+            (
+                "One or more bits",
+                "First or subsequent CLK",
+                "Play lowest remaining bit and clear it",
+                "CV and HIT",
+            ),
+            (
+                "Final bit consumed",
+                "End of same transaction",
+                "Increment lap, wrap after 60",
+                "Wait for next CLK",
+            ),
+        ],
+        130: [
+            (
+                "Entry",
+                "First CLK or previous LAST",
+                "Latch endpoints, selection and direction",
+                "HIT at leading note",
+            ),
+            ("Inside", "Edit CUT or SEL", "Keep previous snapshot", "Current phrase finishes"),
+            ("Terminal", "Visit final address", "Request boundary on next clock", "HIT plus LAST"),
+            (
+                "Single note",
+                "Entry and terminal coincide",
+                "Finish pass within one beat",
+                "Both outputs every visit",
+            ),
+        ],
+    }[n]
+    if version:
+        change = {
+            126: [
+                (
+                    "Any non-reset state",
+                    "KICK",
+                    "Toggle independent kick parity after the current direction capture",
+                    "No pulse without a move",
+                ),
+                ("Landed", "Raised TURN", "Latch caught until next land", "BOUNCE with direction pulse"),
+            ],
+            127: [
+                (
+                    "Solo at 6",
+                    "AUTO high at CLK",
+                    "Return once even with CALL or BACK",
+                    "JUMP, no visit to 1 unless saved",
+                ),
+                (
+                    "Solo",
+                    "Edit saved fader",
+                    "Keep address, pass voltage continuously",
+                    "MAIN follows parked note",
+                ),
+            ],
+            128: [
+                (
+                    "Any phase",
+                    "BRAKE high",
+                    "Retain phase, suppress step",
+                    "Cancel open and delayed pulses",
+                ),
+                (
+                    "Any running phase",
+                    "Fresh frame",
+                    "Convert magnitude to voltage",
+                    "DRIVE follows even at rest between clocks",
+                ),
+            ],
+            129: [
+                (
+                    "New lap",
+                    "FILL high",
+                    "Use mask 31 after natural test",
+                    "All five HITs, CLASH remains natural",
+                ),
+                (
+                    "New lap",
+                    "Snapshot",
+                    "Retain original population count through lap",
+                    "COUNT = count × 1 V",
+                ),
+            ],
+            130: [
+                (
+                    "Boundary",
+                    "Pending ONCE",
+                    "Borrow one adjacent span then force live selection",
+                    "LAST still marks borrowed end",
+                ),
+                ("Boundary", "REV high", "Start at right and stop at left", "LAST moves to left"),
+            ],
+        }[n][version - 1]
+        states.append(change)
+    return table(["State", "Condition", "Transaction", "Result"], states)
 
 
 def report(row, b):
@@ -531,9 +677,9 @@ def report(row, b):
         chart.append(f'  {src} -->|"{label}"| {dst}')
     graph = "\n".join(chart)
     rails = (
-        "30 mA buck input allocation includes 50 mA downstream at 4.5 V, 80% efficiency and 11.3 V input (24.9 mA plus 5.1 mA reserve). Allow 30 mA core and I/O, 2 mA lamp, 5 mA pulls, 3 mA control switching and 10 mA reserve. Check 4.49 V from 0.765 × (1 + 48.7/10), Schottky isolation and LDO 3.208 V from 0.8 × (1 + 3.01/1). At 4.2 V LDO input allow 50 mW heat."
+        "The +5 V allocation covers up to five 4.7 kΩ pulls (5.65 mA), threshold divider (0.2 mA), regulator (6 mA) and reserve. The 30 mA buck input allocation includes 50 mA downstream at 4.5 V, 80% efficiency and 11.3 V input (24.9 mA plus 5.1 mA reserve). Allow 30 mA core and I/O, 2 mA lamp, 5 mA pulls, 3 mA control switching and 10 mA reserve. Check 4.49 V from 0.765 × (1 + 48.7/10), Schottky isolation and LDO 3.208 V from 0.8 × (1 + 3.01/1). At 4.2 V LDO input allow 50 mW heat."
         if cpu
-        else "Within the logic budget allow 6 mA regulator overhead, 4 mA lamps, 4 mA comparator pulls and 4 mA logic and divider. Verify transient RC charging and fanout."
+        else "Within the logic budget allow 6 mA regulator overhead, 4 mA lamps, 4 mA comparator pulls, 1.7 mA for seven raised TURN inputs (7 × 5.25 / 21.78 kΩ), 0.2 mA divider and 2.1 mA CMOS margin. Verify transient RC charging and fanout."
     )
     return f"""# {row["key"]} · {name}
 
@@ -556,6 +702,8 @@ def report(row, b):
 {operating}
 
 {d["rules"]}
+
+{transitions(n,v)}
 
 ## Controls and ports
 
@@ -644,7 +792,7 @@ def summary(rows):
     return (
         """# Travel · Five ways to move through a row
 
-**Physical hold · all hardware experiments NOT RUN.** Front includes two supplemental lamps on each Pendulum. Open a version for its playing event, state transitions, calculated witness, limiting assumption, experiment, connector schedule and visible population. Every line has an unresolved assembly route. Order identifiers are research leads. No alternates, sockets or DNP devices are proposed. Each fader has an integral light. Pendulum also needs two distinct light guides.
+**Physical hold · all hardware experiments NOT RUN.** Front includes two supplemental lamps on each Pendulum. Open a version for its playing event, state transitions, calculated witness, limiting assumption, experiment, connector schedule and visible population. Every line has an unresolved assembly route. Each CSV links a distinct logical obligation to its group, sources and open questions. Order identifiers are research leads. No alternates, sockets or DNP devices are proposed. Each fader has an integral light. Pendulum also needs two distinct light guides.
 
 """
         + table(
@@ -681,6 +829,6 @@ python3 prototype/shared/check.py --circuit C26
 
 
 
-Omit --check to regenerate only this directory from the candidate register, version specifications and shared recipes. The CSV has one row per physical obligation. Group quantities repeat and must never be summed. IC capacity includes fixed devices as one service slot. Connector pairs are separate from bypass and IC counts. Evidence dates belong to their own sources. Table calculations and structural tests do not simulate or measure a circuit.
+With the pinned panel dependencies, add `--panel` to test.py to check part profiles. Omit --check to regenerate only this directory from the candidate register, version specifications and shared recipes. The CSV has one row per physical obligation. Group quantities repeat and must never be summed. IC capacity includes fixed devices as one service slot. Connector pairs are separate from bypass and IC counts. Evidence dates belong to their own sources. Table calculations and structural tests do not simulate or measure a circuit.
 """
     )

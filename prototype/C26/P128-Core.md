@@ -58,6 +58,13 @@ flowchart LR
 
 For normalized clockwise u, RATE = 0.5 × 40^u Hz and WIDTH = 1 + 39u ms. External CLK opens TN even when stopped. A plug transition can count, so patch under reset. For calibrated FOOT x in volts use sign(x) × clamp((|x|−0.10)/4.90,0,1). Snap within 15 mV of the half landmarks and 60 mV of the ends to exact half or full. Add to signed residual. At absolute value ≥1 move one modulo five, subtract that signed unit and trigger GATE. TURN compares completed moves only, never the first move. Cut a long gate at the next pulse and allow 250 µs low before retrigger.
 
+| State | Condition | Transaction | Result |
+| --- | --- | --- | --- |
+| Running | Clock, absolute sum <1 | Retain sum and address | No new pulse |
+| Running | Clock, absolute sum ≥1 | Move by sign, keep signed remainder | GATE and any TURN |
+| Moved | First move of opposite sign | Replace previous direction | One TURN |
+| Stopped clock | Edit WIDTH | Keep current pulse deadline | Change next gate only |
+
 ## Controls and ports
 
 Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch legends are shown up then down. Verify the throw mapping by continuity.
@@ -120,7 +127,7 @@ FOOT uses a separate 20 kΩ input, 10 kΩ to 3V2 and 20 kΩ to ground. Nominal 1
 
 At V5 set to 4 V, the active follower drives S5 through 1 kΩ. With a provisional 210 Ω switch and 1 MΩ return, 4 × 10⁶ / 1001210 = 3.9952 V at the CV driver. Tip feedback corrects the 1.5 kΩ cable drop. Require ±25 mV from the measured wiper after 2 ms at 100 kΩ and 500 pF. See [error and fault budgets](evidence.md) for the temperature and switch assumptions.
 
-The allocations use 6 mA per quad including parked channels, 25 µA per switch package per rail, 4 mA for signal, ladder and cable drive, 14 mA through the +5 V regulator and 1 mA per comparator package. These are design ceilings to test. The reference allocation is 4.73 mA including 1.4 mA overhead, 0.64 mA per worst-case track and 0.065 mA per knob. 30 mA buck input allocation includes 50 mA downstream at 4.5 V, 80% efficiency and 11.3 V input (24.9 mA plus 5.1 mA reserve). Allow 30 mA core and I/O, 2 mA lamp, 5 mA pulls, 3 mA control switching and 10 mA reserve. Check 4.49 V from 0.765 × (1 + 48.7/10), Schottky isolation and LDO 3.208 V from 0.8 × (1 + 3.01/1). At 4.2 V LDO input allow 50 mW heat.
+The allocations use 6 mA per quad including parked channels, 25 µA per switch package per rail, 4 mA for signal, ladder and cable drive, 14 mA through the +5 V regulator and 1 mA per comparator package. These are design ceilings to test. The reference allocation is 4.73 mA including 1.4 mA overhead, 0.64 mA per worst-case track and 0.065 mA per knob. The +5 V allocation covers up to five 4.7 kΩ pulls (5.65 mA), threshold divider (0.2 mA), regulator (6 mA) and reserve. The 30 mA buck input allocation includes 50 mA downstream at 4.5 V, 80% efficiency and 11.3 V input (24.9 mA plus 5.1 mA reserve). Allow 30 mA core and I/O, 2 mA lamp, 5 mA pulls, 3 mA control switching and 10 mA reserve. Check 4.49 V from 0.765 × (1 + 48.7/10), Schottky isolation and LDO 3.208 V from 0.8 × (1 + 3.01/1). At 4.2 V LDO input allow 50 mW heat.
 
 At 12 V input the regulator power bound is 168 mW, about 19.3 °C rise at 115 °C/W. One saturated short adds up to 12/1.485 mA to either rail, bringing positive demand to 85.861 mA. A hot fuse with little margin may trip. Reject sustained heating, folded rails or failure to recover after removal. Multiple shorts and power sequencing remain open.
 

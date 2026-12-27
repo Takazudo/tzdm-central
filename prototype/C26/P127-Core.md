@@ -57,6 +57,13 @@ flowchart LR
 
 Capture rising requests even between beats, one pending bit each. Consume both on the next CLK. Outside solo, CALL saves (current mod 6)+1 and selects the lowest HOME or 1. BACK alone advances. Inside solo ignore nested CALL and advance normally unless BACK restores the saved index. A jump emits JUMP even at the same address.
 
+| State | Condition | Transaction | Result |
+| --- | --- | --- | --- |
+| Ordinary | No CALL | Next cyclic address | CV, no JUMP |
+| Ordinary | CALL | Save cyclic successor, enter first HOME or 1 | JUMP |
+| Solo | Nested CALL only | Ignore request, take ordinary solo step subject to return policy | No entry accent |
+| Solo | BACK | Consume saved address, exit solo | JUMP once |
+
 ## Controls and ports
 
 Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch legends are shown up then down. Verify the throw mapping by continuity.
@@ -126,7 +133,7 @@ Digital commands and levers only. No ADC conversions or DAC needed. The single r
 
 At V6 set to 4 V, the active follower drives S6 through 1 kΩ. With a provisional 210 Ω switch and 1 MΩ return, 4 × 10⁶ / 1001210 = 3.9952 V at the CV driver. Tip feedback corrects the 1.5 kΩ cable drop. Require ±25 mV from the measured wiper after 2 ms at 100 kΩ and 500 pF. See [error and fault budgets](evidence.md) for the temperature and switch assumptions.
 
-The allocations use 6 mA per quad including parked channels, 25 µA per switch package per rail, 4 mA for signal, ladder and cable drive, 14 mA through the +5 V regulator and 1 mA per comparator package. These are design ceilings to test. The reference allocation is 5.24 mA including 1.4 mA overhead, 0.64 mA per worst-case track and 0.065 mA per knob. 30 mA buck input allocation includes 50 mA downstream at 4.5 V, 80% efficiency and 11.3 V input (24.9 mA plus 5.1 mA reserve). Allow 30 mA core and I/O, 2 mA lamp, 5 mA pulls, 3 mA control switching and 10 mA reserve. Check 4.49 V from 0.765 × (1 + 48.7/10), Schottky isolation and LDO 3.208 V from 0.8 × (1 + 3.01/1). At 4.2 V LDO input allow 50 mW heat.
+The allocations use 6 mA per quad including parked channels, 25 µA per switch package per rail, 4 mA for signal, ladder and cable drive, 14 mA through the +5 V regulator and 1 mA per comparator package. These are design ceilings to test. The reference allocation is 5.24 mA including 1.4 mA overhead, 0.64 mA per worst-case track and 0.065 mA per knob. The +5 V allocation covers up to five 4.7 kΩ pulls (5.65 mA), threshold divider (0.2 mA), regulator (6 mA) and reserve. The 30 mA buck input allocation includes 50 mA downstream at 4.5 V, 80% efficiency and 11.3 V input (24.9 mA plus 5.1 mA reserve). Allow 30 mA core and I/O, 2 mA lamp, 5 mA pulls, 3 mA control switching and 10 mA reserve. Check 4.49 V from 0.765 × (1 + 48.7/10), Schottky isolation and LDO 3.208 V from 0.8 × (1 + 3.01/1). At 4.2 V LDO input allow 50 mW heat.
 
 At 12 V input the regulator power bound is 168 mW, about 19.3 °C rise at 115 °C/W. One saturated short adds up to 12/1.485 mA to either rail, bringing positive demand to 81.371 mA. A hot fuse with little margin may trip. Reject sustained heating, folded rails or failure to recover after removal. Multiple shorts and power sequencing remain open.
 

@@ -1,6 +1,6 @@
 # Travel · Five ways to move through a row
 
-**Physical hold · all hardware experiments NOT RUN.** Front includes two supplemental lamps on each Pendulum. Open a version for its playing event, state transitions, calculated witness, limiting assumption, experiment, connector schedule and visible population. Every line has an unresolved assembly route. Order identifiers are research leads. No alternates, sockets or DNP devices are proposed. Each fader has an integral light. Pendulum also needs two distinct light guides.
+**Physical hold · all hardware experiments NOT RUN.** Front includes two supplemental lamps on each Pendulum. Open a version for its playing event, state transitions, calculated witness, limiting assumption, experiment, connector schedule and visible population. Every line has an unresolved assembly route. Each CSV links a distinct logical obligation to its group, sources and open questions. Order identifiers are research leads. No alternates, sockets or DNP devices are proposed. Each fader has an integral light. Pendulum also needs two distinct light guides.
 
 | Version | Front | Fitted | Open lines | Mate pairs | ICs/used/parked/bypass | Key packages | Identity or pin evidence to revisit | + / − mA magnitude |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -38,4 +38,4 @@ python3 prototype/shared/check.py --circuit C26
 
 
 
-Omit --check to regenerate only this directory from the candidate register, version specifications and shared recipes. The CSV has one row per physical obligation. Group quantities repeat and must never be summed. IC capacity includes fixed devices as one service slot. Connector pairs are separate from bypass and IC counts. Evidence dates belong to their own sources. Table calculations and structural tests do not simulate or measure a circuit.
+With the pinned panel dependencies, add `--panel` to test.py to check part profiles. Omit --check to regenerate only this directory from the candidate register, version specifications and shared recipes. The CSV has one row per physical obligation. Group quantities repeat and must never be summed. IC capacity includes fixed devices as one service slot. Connector pairs are separate from bypass and IC counts. Evidence dates belong to their own sources. Table calculations and structural tests do not simulate or measure a circuit.

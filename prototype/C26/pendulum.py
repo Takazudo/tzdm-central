@@ -113,7 +113,7 @@ def pendulum(b):
         b.switch(
             "TURN" + k, "Reverse on arrival at " + k, ["ON", "OFF"], "2 to Y" + k + ", 3 to +5 V, 1 open"
         )
-        b.rc("throw" + k, "hand", R10, "down and break bias", "Y" + k + " to ground")
+        b.rc("throw" + k, "hand", "C114065", "down and break bias", "Y" + k + " to ground")
     b.rc("senseSeries", "hand", "C106235", "return isolation", "Z to turnSense")
     b.path("hand", "time", "turnSense", "selected 5 V contact")
     inv("turnSense", "nHit")

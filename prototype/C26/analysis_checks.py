@@ -23,7 +23,9 @@ def pendulum():
     assert [x[0] for x in visits] == [4, 5, 6, 5, 4, 3, 2, 3]
     assert [(p, d) for p, d, hit in visits if hit] == [(6, 1), (2, -1)]
     assert 10 * 0.94 * 0.4 > 2 + 0.34
-    assert 220 * 0.94 * 0.4 > 40
+    assert 7 * 5.25 / 21.78 < 1.7
+    assert 4.61 * (22.22 + 1.01 + 0.5) * 0.1 < 12
+    assert 220 * 0.94 * 0.4 > 40 + 12
     assert 2000 * 0.94 * 0.4 > 100 * math.log(1000)
 
 

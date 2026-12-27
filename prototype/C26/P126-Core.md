@@ -57,6 +57,13 @@ flowchart LR
 
 The rising edge captures direction, the delayed edge counts and a later strobe samples only the arrived contact. Wrap is modular, without implicit reversal. Keep contacts stable for 5 ms each side of CLK.
 
+| State | Condition | Transaction | Result |
+| --- | --- | --- | --- |
+| Position p, direction d | CLK rises | Capture d, blank switches, count p+d | Hold d on direction lamp |
+| Count 0 or 8 | Low bits 000 | Reload 7 or 1, no extra clock | No event on reload |
+| Valid new note | Land once | XOR turn parity with new lever | Select note, pulse travelled side after settling |
+| Between beats | Edit lever | Retain both stored bits | No new pulse |
+
 ## Controls and ports
 
 Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch legends are shown up then down. Verify the throw mapping by continuity.
@@ -90,7 +97,7 @@ Stable IDs keep the original legends. All faders move upward for more. Lamp driv
 Use active-high 5 V logic. The travel register samples wantR on the squared rising edge and holds wentR throughout the move. Entering reset presets that register and clears parity. A 100 kΩ × 1 µF ready filter inhibits operation during a clean ramp. The Schottky discharges toward the falling rail. Hold external RST during a slow or interrupted rise. With CLK low no movement is possible.
 
 1. Immediately blank the display decoder with rise AND NOT land. The 10 kΩ × 1 nF step delay gives direction setup before the CD4029B rises. Its 5 V U/D setup requirement is 340 ns. Binary positions are 1–7. The separate always-on decoder sees low bits zero after either 7→8 or 1→0. A 4.7 kΩ × 1 nF Schmitt delay filters address skew, then PE loads 1 when going right and 7 when going left. The opposite transition back through that filter stretches preset. Reset forces 1 regardless of the clock.
-2. A 22 kΩ × 10 nF delay from rise strobes land once. The 4051 reads one maintained TURN at the new low bits. Its 10 kΩ discharge and 1 kΩ return give <6 µs to settle to 1% for a provisional 500 Ω switch and 100 pF. Only land clocks the parity update. The display decoder now enables one fader and light. The bus can droop during blanking. No sample-and-hold is claimed.
+2. A 22 kΩ × 10 nF delay from rise strobes land once. The 4051 reads one maintained TURN at the new low bits. Its 22 kΩ discharge and 1 kΩ return give <12 µs to settle to 1% for a provisional 500 Ω switch and 100 pF. Only land clocks the parity update. The display decoder now enables one fader and light. The bus can droop during blanking. No sample-and-hold is claimed.
 3. Delay land by (100 + 100) kΩ × 10 nF before send. The earliest screened pulse is 752 µs after reopening. Verify the CV is within 25 mV of target before it rises. Qualify the selected direction with run AND send AND NOT end. End follows send through 100 kΩ × 10 nF. Require 0.35–1.4 ms high at the jack and one clean edge. Both lamps show held travel regardless of pulse width. Verify the cable response against the receiving gate.
 
 Using the 4.5 V Schmitt threshold examples 1.55–3.15 V, −ln(1−VT/VCC) spans 0.422–1.204. Screen 0.40–1.25 times RC with factors 0.94–1.07 for component spread. Count starts 3.76–13.38 µs after capture. Require blank by 2 µs, skew below 0.5 µs, PE width ≥1 µs versus 130 ns at 5 V, and jam settled by 40 µs including the round trip. Earliest land is 82.72 µs. The two cascaded discharge delays can total about 5.4 ms. Verify 8 ms low is enough to rearm. Check actual thresholds at 4.75–5.25 V, slow crossings, feedback hold times, start races and every wrap. These are design screens.
@@ -109,7 +116,7 @@ Using the 4.5 V Schmitt threshold examples 1.55–3.15 V, −ln(1−VT/VCC) span
 
 At V7 set to 4 V, the active follower drives S7 through 1 kΩ. With a provisional 210 Ω switch and 1 MΩ return, 4 × 10⁶ / 1001210 = 3.9952 V at the CV driver. Tip feedback corrects the 1.5 kΩ cable drop. Require ±25 mV from the measured wiper after 2 ms at 100 kΩ and 500 pF. See [error and fault budgets](evidence.md) for the temperature and switch assumptions.
 
-The allocations use 6 mA per quad including parked channels, 25 µA per switch package per rail, 4 mA for signal, ladder and cable drive, 18 mA through the +5 V regulator and 1 mA per comparator package. These are design ceilings to test. The reference allocation is 5.88 mA including 1.4 mA overhead, 0.64 mA per worst-case track and 0.065 mA per knob. Within the logic budget allow 6 mA regulator overhead, 4 mA lamps, 4 mA comparator pulls and 4 mA logic and divider. Verify transient RC charging and fanout.
+The allocations use 6 mA per quad including parked channels, 25 µA per switch package per rail, 4 mA for signal, ladder and cable drive, 18 mA through the +5 V regulator and 1 mA per comparator package. These are design ceilings to test. The reference allocation is 5.88 mA including 1.4 mA overhead, 0.64 mA per worst-case track and 0.065 mA per knob. Within the logic budget allow 6 mA regulator overhead, 4 mA lamps, 4 mA comparator pulls, 1.7 mA for seven raised TURN inputs (7 × 5.25 / 21.78 kΩ), 0.2 mA divider and 2.1 mA CMOS margin. Verify transient RC charging and fanout.
 
 At 12 V input the regulator power bound is 216 mW, about 24.8 °C rise at 115 °C/W. One saturated short adds up to 12/1.485 mA to either rail, bringing positive demand to 55.011 mA. A hot fuse with little margin may trip. Reject sustained heating, folded rails or failure to recover after removal. Multiple shorts and power sequencing remain open.
 
@@ -302,19 +309,19 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | turnsBy0 | assembly |
 | Front | turns · hand | 8:1 CMOS scanner | on resistance depends on signal | 2–10 V, signals within rails | Nexperia | 74HC4051PW,118 | TSSOP-16 | C5645 | unresolved | 1 | turns | assembly, suffix, application |
 | Front | two-state toggle | ON-ON | See limits, no nominal passive tolerance | 3 A at 28 V DC resistive, low current open | Dailywell | 2MS1T1B1M2QES-5 | miniature toggle, SPDT ON-ON, 10-48 bushing (THT) | C908280 | unresolved | 1 | tTURN1 | assembly, manufacturer evidence, contacts |
-| Front | down and break bias | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | throw1 | assembly |
+| Front | down and break bias | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | throw1 | assembly |
 | Front | two-state toggle | ON-ON | See limits, no nominal passive tolerance | 3 A at 28 V DC resistive, low current open | Dailywell | 2MS1T1B1M2QES-5 | miniature toggle, SPDT ON-ON, 10-48 bushing (THT) | C908280 | unresolved | 1 | tTURN2 | assembly, manufacturer evidence, contacts |
-| Front | down and break bias | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | throw2 | assembly |
+| Front | down and break bias | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | throw2 | assembly |
 | Front | two-state toggle | ON-ON | See limits, no nominal passive tolerance | 3 A at 28 V DC resistive, low current open | Dailywell | 2MS1T1B1M2QES-5 | miniature toggle, SPDT ON-ON, 10-48 bushing (THT) | C908280 | unresolved | 1 | tTURN3 | assembly, manufacturer evidence, contacts |
-| Front | down and break bias | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | throw3 | assembly |
+| Front | down and break bias | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | throw3 | assembly |
 | Front | two-state toggle | ON-ON | See limits, no nominal passive tolerance | 3 A at 28 V DC resistive, low current open | Dailywell | 2MS1T1B1M2QES-5 | miniature toggle, SPDT ON-ON, 10-48 bushing (THT) | C908280 | unresolved | 1 | tTURN4 | assembly, manufacturer evidence, contacts |
-| Front | down and break bias | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | throw4 | assembly |
+| Front | down and break bias | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | throw4 | assembly |
 | Front | two-state toggle | ON-ON | See limits, no nominal passive tolerance | 3 A at 28 V DC resistive, low current open | Dailywell | 2MS1T1B1M2QES-5 | miniature toggle, SPDT ON-ON, 10-48 bushing (THT) | C908280 | unresolved | 1 | tTURN5 | assembly, manufacturer evidence, contacts |
-| Front | down and break bias | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | throw5 | assembly |
+| Front | down and break bias | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | throw5 | assembly |
 | Front | two-state toggle | ON-ON | See limits, no nominal passive tolerance | 3 A at 28 V DC resistive, low current open | Dailywell | 2MS1T1B1M2QES-5 | miniature toggle, SPDT ON-ON, 10-48 bushing (THT) | C908280 | unresolved | 1 | tTURN6 | assembly, manufacturer evidence, contacts |
-| Front | down and break bias | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | throw6 | assembly |
+| Front | down and break bias | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | throw6 | assembly |
 | Front | two-state toggle | ON-ON | See limits, no nominal passive tolerance | 3 A at 28 V DC resistive, low current open | Dailywell | 2MS1T1B1M2QES-5 | miniature toggle, SPDT ON-ON, 10-48 bushing (THT) | C908280 | unresolved | 1 | tTURN7 | assembly, manufacturer evidence, contacts |
-| Front | down and break bias | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | throw7 | assembly |
+| Front | down and break bias | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | throw7 | assembly |
 | Front | return isolation | 1k 1% | 1% | 0.0625 W, 50 V ceiling | YAGEO | RC0402FR-071KL | 0402 | C106235 | unresolved | 1 | senseSeries | assembly |
 | Front | event default | 100k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-07100KL | 0603 | C14675 | unresolved | 1 | LEFTOff | assembly |
 | Front | indicator | red 0402 | See limits, no nominal passive tolerance | 25 mA, 60 mW absolute at 25 C, brightness at low current open | Kingbright | APG1005SEC/E-T | 0402 (1.0 x 0.5 mm) SMD LED | C5360599 | unresolved | 1 | extra-LEFT | assembly, brightness |
