@@ -40,11 +40,14 @@ def check_sources(sources, lines):
                     "exact identity needs primary and supplier evidence or explicit gap")
 
 
+def normalized_label(text):
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
 def check_front(row, expected, needs):
     controls = by_id(row["controls"] + row["supplemental"], "front")
     require({c["id"] for c in row["controls"]} == set(expected["controls"]), "front set")
-    unique((" ".join(unicodedata.normalize("NFKC", c["label"]).casefold().split())
-            for c in controls.values()), "printed labels")
+    unique((normalized_label(c["label"]) for c in controls.values()), "printed labels")
     physical = unique((c["instance"] for c in controls.values()), "front assignment")
     require(physical == {k for k, n in needs.items() if n["kind"] == "front"}, "front instances")
     for key, control in controls.items():
@@ -58,7 +61,8 @@ def check_front(row, expected, needs):
                 require(control["reason"], f"{key}: alias reason")
             require(control["centre_zero"] == (key[0] == "b"), f"{key}: centre zero")
             if key.startswith("t"):
-                require(len(unique(control["states"], key)) == 2, f"{key}: toggle meanings")
+                states = {normalized_label(state) for state in control["states"]}
+                require(len(control["states"]) == len(states) == 2, f"{key}: toggle meanings")
             if key.startswith("s"):
                 require(control["lamp"], f"{key}: lamp")
         else:
@@ -79,8 +83,11 @@ def check_population(pop, blocks, needs, front):
         require(line["qty"] == len(parts) > 0, f"{line['id']}: quantity")
         require(all(blocks[needs[i]["block"]]["board"] == line["board_role"] for i in parts),
                 f"{line['id']}: board role")
-        require(len({(needs[i]["kind"], needs[i]["role"]) for i in parts
-                     if needs[i]["kind"] == "front"}) <= 1, "different front roles on one line")
+        kinds = {needs[i]["kind"] for i in parts}
+        require(len(kinds) == 1, f"{line['id']}: mixed physical kinds")
+        if "front" in kinds:
+            require(len({needs[i]["role"] for i in parts}) == 1,
+                    f"{line['id']}: different front roles on one line")
         require(unique(line["controls"], "line controls") == {front[i] for i in parts if i in front},
                 f"{line['id']}: control assignment")
     extras = by_id(pop["extras"], "extras")

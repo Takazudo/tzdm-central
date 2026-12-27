@@ -96,9 +96,37 @@ def reject(reason, operation):
     raise RuntimeError(f"accepted invalid fixture: {reason}")
 
 
+def combine(circuit, first, second):
+    lines = circuit["population"]["lines"]
+    a, b = [next(line for line in lines if i in line["instances"]) for i in (first, second)]
+    a["instances"].extend(b["instances"])
+    a["controls"].extend(b["controls"])
+    a["qty"] += b["qty"]
+    lines.remove(b)
+
+
+def set_toggle(circuit, states):
+    switch = next(c for c in circuit["controls"] if c["id"] == "tTIE1")
+    switch["states"] = states
+
+
+REGRESSIONS = [
+    ("mixed physical kinds", lambda c: combine(c, "cap", "chip")),
+    ("mixed physical kinds", lambda c: combine(c, "p0", "a")),
+    ("different front roles", lambda c: combine(c, "p0", "p4")),
+    ("toggle meanings", lambda c: set_toggle(c, ["On", "on"])),
+    ("toggle meanings", lambda c: set_toggle(c, ["On", "Ｏｎ"])),
+    ("toggle meanings", lambda c: set_toggle(c, ["Hold now", "Hold   now"])),
+]
+
+
 def mutations(identity):
     circuit, design = fixture(identity)
+    compatible = copy.deepcopy(circuit)
+    combine(compatible, "p0", "p1")
+    check_circuit(compatible, identity)
     bad_circuits = [
+        *REGRESSIONS,
         ("printed labels", lambda c: c["controls"][1].update(label="legend")),
         ("missing or extra", lambda c: c["diagram"].pop("edges")),
         ("connector signals", lambda c: c["diagram"]["edges"].clear()),
@@ -152,6 +180,44 @@ def mutations(identity):
     print(f"Rejected {len(bad_circuits) + len(bad_designs)} circuit and design mutations")
 
 
+def write_csv(directory, c):
+    pop = c["population"]
+    csv = "instance,line\n" + "".join(f"{i},{line['id']}\n" for line in pop["lines"]
+                                      for i in line["instances"])
+    (directory / pop["csv"]).write_text(csv, encoding="utf-8")
+
+
+def collection_mutations(root, data):
+    """Keep the CSV, quantities and circuit hash consistent so only the intended check fails."""
+    c_path, d_path = root / "C01/records.json", root / "D01/records.json"
+    circuits = decode(c_path.read_text(encoding="utf-8"))
+    designs = decode(d_path.read_text(encoding="utf-8"))
+    original = next(c for c in circuits if c["key"] == "P001-A")
+    design = next(d for d in designs if d["key"] == original["key"])
+
+    def install(circuit):
+        c_path.write_text(json.dumps([circuit if c is original else c for c in circuits]),
+                          encoding="utf-8")
+        write_csv(c_path.parent, circuit)
+        design["circuit_sha256"] = digest(circuit)
+        d_path.write_text(json.dumps(designs), encoding="utf-8")
+
+    for reason, mutate in REGRESSIONS:
+        circuit = copy.deepcopy(original)
+        mutate(circuit)
+        install(circuit)
+        reject(reason, lambda: load_all(root, data, fixtures=True))
+    compatible = copy.deepcopy(original)
+    combine(compatible, "p0", "p1")
+    install(compatible)
+    _, projected = load_group(root, data, "D01", fixtures=True)
+    variant = next(row for row in projected if row["key"] == original["key"])
+    require(any(line["instances"] == ["p0", "p1"] and line["qty"] == 2
+                for line in variant["lines"]), "compatible faders lost from projection")
+    install(original)
+    print(f"Rejected {len(REGRESSIONS)} reconciled collection mutations and retained paired faders")
+
+
 def populate(root, identities):
     for tool in ("circuit-tools", "panel-tools"):
         (root / tool).mkdir()
@@ -173,10 +239,7 @@ def populate(root, identities):
                 for path in files:
                     (folder / path).write_text(TEST, encoding="utf-8")
             groups[group].append(row)
-        pop = c["population"]
-        csv = "instance,line\n" + "".join(f"{i},{line['id']}\n" for line in pop["lines"]
-                                          for i in line["instances"])
-        (root / identity["circuit_group"] / pop["csv"]).write_text(csv, encoding="utf-8")
+        write_csv(root / identity["circuit_group"], c)
     for group, rows in groups.items():
         (root / group / "records.json").write_text(json.dumps(rows), encoding="utf-8")
 
@@ -196,8 +259,11 @@ def self_test(data):
         root = Path(tmp)
         populate(root, identities)
         reject("wrong record scope", lambda: load_all(root, data))
+        collection_mutations(root, data)
         index, rows = load_all(root, data, fixtures=True)
         require(len(index) == 390 and sum(len(r["controls"]) for r in rows) == 4763, "projection")
+        require(sum(r["fitted"] for r in rows) == 6713 and
+                sum(len(r["layouts"]) for r in rows) == 780, "fixture totals")
         load_group(root, data, "C01", fixtures=True)
         reject("unsafe path", lambda: owned(root, "C01/../D01/records.json"))
         first = root / "C01/records.json"
