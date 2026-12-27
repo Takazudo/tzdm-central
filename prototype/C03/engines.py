@@ -121,17 +121,45 @@ def flywheel(b, v):
         b.edge("path","time","good","overrun clears history")
 
 
+def value_selection(b, flags, after):
+    """Two fixed pairs, then a final between the two selected voices."""
+    def pair(i,j):
+        first = b.both(flags[i],b.either(b.neg(flags[j]),after[i,j]))
+        return first,b.both(flags[j],b.neg(first))
+
+    left = pair(0,1)
+    right = pair(2,3)
+    # The comparison latches can form a cycle. Compare only the two
+    # finalists, which have a single shared order bit between them.
+    advances = []
+    for i,selected in enumerate(left):
+        beats = [b.either(b.neg(other),after[i,j]) for j,other in enumerate(right,2)]
+        advances.append(reduce(b.both,[selected]+beats))
+    take_left = b.either(*advances)
+    return ([b.both(q,take_left) for q in left]+
+            [b.both(q,b.neg(take_left)) for q in right])
+
+
+def completion(b, play, flags):
+    # Only a new fourth flag can start the delay. Reload clears both timers.
+    all_done = reduce(b.both,flags)
+    delay = b.shot("finishDelay",all_done,"R10","C10",clear=play)
+    b.shot("END",b.neg(delay),"R100","C10",clear=b.both(play,all_done))
+
+
+def retired(b, flags, extra=()):
+    stale = flags+list(extra)+["finishDelayReq","finishDelay","ENDReq","END"]
+    return b.neg(reduce(b.either,stale))
+
+
 def fan(b, v):
     b.run("KILL")
     b.shot("reload","STRIKE","R22","C10")
-    if v=="A":
-        # First inhibit play, then retire flags after the last VALUE sample.
-        # At reload release, fail silent unless the old stroke is gone.
-        retiring = b.delay("reload","retire","R51","C1")
-        inhibit = b.both("reload",b.neg(retiring))
-        armed = b.reg("active","quiescent","notreload",b.both("RUN",b.neg(inhibit)))
-    else:
-        armed = b.reg("active","5V","notreload")
+    # First inhibit play, then retire flags after the last possible VALUE
+    # sample. At reload release fail silent unless the old stroke is gone.
+    retiring = b.delay("reload","retire","R51","C1")
+    inhibit = b.both("reload",b.neg(retiring))
+    armed = b.reg("active","quiescent","notreload",b.both("RUN",b.neg(inhibit)))
     play = b.both(armed,b.neg("reload"))
     b.difference("reverseRate","RANGE","+REF")
     # More RANGE lowers the magnitude of the negative drive.
@@ -142,11 +170,8 @@ def fan(b, v):
     if v == "B":
         b.reg("back","MIRROR","STRIKE")
         b.edge("time","path","back and complement","5 V direction")
-    flag_run = play
-    if v=="A":
-        # Retire a last real event before erasing history on the new stroke.
-        retire = b.both("reload",retiring)
-        flag_run = b.both("RUN",b.neg(retire))
+    retire = b.both("reload",retiring)
+    flag_run = b.both("RUN",b.neg(retire))
     flags = []
     voices = ["ONE","TWO","THREE","FOUR"]
     for j,name in enumerate(voices,1):
@@ -162,13 +187,9 @@ def fan(b, v):
         fresh = b.both(play,past)
         flags.append(b.reg("done"+n,"5V",fresh,flag_run))
         b.shot(name,flags[-1],"R100","C10",clear=play)
-    all_done = reduce(b.both,flags)
-    if v=="A":
-        # Clear both timers on reload. Releasing play cannot itself clock END.
-        delay = b.shot("finishDelay",all_done,"R10","C10",clear=play)
-        b.shot("END",b.neg(delay),"R100","C10",clear=b.both(play,all_done))
-    else:
-        b.shot("END",b.both(play,b.delay(all_done,"finish","R100","C1")),"R100","C10",clear=play)
+    completion(b,play,flags)
+    if v!="A":
+        b.alias("quiescent",retired(b,flags))
     b.edge("time","path","sweep enable and discharge","5 V ramp controls")
     b.edge("path","time","past1…4 and atTop","5 V crossings")
     if v == "A":
@@ -179,7 +200,7 @@ def fan(b, v):
         for i in range(4):
             for j in range(i+1,4):
                 q = b.reg(f"before{i+1}{j+1}",early[j],flags[i],flag_run)
-                after[i,j], after[j,i] = q,b.neg(q)
+                after[i,j] = q
         old = [b.delay(x,x+"Old","R4","C1") for x in flags]
         windows = [b.both(x,b.neg(y)) for x,y in zip(flags,old)]
         pending = reduce(b.either,windows)
@@ -188,11 +209,9 @@ def fan(b, v):
         freeze = b.delay(pending,"freeze","R1","C1")
         clk = b.neg(freeze)
         # Winner registers intentionally survive a reload.
-        stale = flags+old+list(early.values())+[pending,freeze,"finishDelayReq","finishDelay","ENDReq","END"]
-        b.alias("quiescent",b.neg(reduce(b.either,stale)))
-        for i in range(4):
-            wins = [b.either(b.neg(flags[j]),after[i,j]) for j in range(4) if j!=i]
-            winner = reduce(b.both,[flags[i]]+wins)
+        extra = old+list(early.values())+[pending,freeze]
+        b.alias("quiescent",retired(b,flags,extra))
+        for i,winner in enumerate(value_selection(b,flags,after)):
             q = b.reg("winner"+str(i+1),winner,clk)
             b.rc("guard"+str(i+1),"R2","CV"+str(i+1)+" to select"+str(i+1))
             b.mux("select"+str(i+1),q,"VALUEbus")

@@ -45297,6 +45297,145 @@
     }
    },
    {
+    "id": "retireR",
+    "reason": "reload to retireRC requires reload to retireRC",
+    "test": "Verify retireR terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "retireR",
+     "block": "time",
+     "role": "reload to retireRC",
+     "kind": "passive",
+     "terminals": "reload to retireRC"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "retireC",
+    "reason": "retireRC to GND requires retireRC to GND",
+    "test": "Verify retireC terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "retireC",
+     "block": "time",
+     "role": "retireRC to GND",
+     "kind": "passive",
+     "terminals": "retireRC to GND"
+    },
+    "selection": {
+     "manufacturer": "Samsung Electro-Mechanics",
+     "mpn": "CL10C102JB8NNNC",
+     "package": "0603",
+     "value_spec": "1n 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CL10C102JB8NNNC",
+     "supplier": "JLCPCB",
+     "order_code": "C163508",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CL10C102JB8NNNC",
+       "resolve": "Confirm exact package, process and service for C163508 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cl10c102jb8nnnc-spec",
+      "authority": "manufacturer",
+      "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10C102JB8NNN&type=specsheet",
+      "revision": "CL10C102JB8NNN Issued date JUL.17.2020",
+      "date": "2026-12-21",
+      "locator": "index 0, label none printed (first sheet) · Section A Samsung Part Number and Section B Structure & Dimension (sheet 1); Section C Temperature Characteristics row (sheet 1)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CL10C102JB8NNNC · C163508 · fact-cl10c102jb8nnnc-manufacturer, fact-cl10c102jb8nnnc-capacitance, fact-cl10c102jb8nnnc-tolerance, fact-cl10c102jb8nnnc-voltage, fact-cl10c102jb8nnnc-tcc, fact-cl10c102jb8nnnc-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cl10c102jb8nnnc-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C163508",
+      "revision": "C163508 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C163508, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CL10C102JB8NNNC · C163508 · fact-cl10c102jb8nnnc-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C163508",
+      "authority": "project",
+      "revision": "924f8f98da7cef77defb708403d6263d37a05cd1",
+      "url": "https://github.com/Takazudo/tzdm-sel-v/blob/924f8f98da7cef77defb708403d6263d37a05cd1/hardware/tzdm-sel-v-3u/cad/fab/tzdm-sel-v-3u-bom.csv",
+      "locator": "C404 / CL10C102JB8NNNC / C163508",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-samsung-cl-mlcc / rec-cl10c102jb8nnnc",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
     "id": "reverseRatehalftop",
     "reason": "RANGE to reverseRatehalf requires RANGE to reverseRatehalf",
     "test": "Verify reverseRatehalftop terminal function and stress during the stated transition and reset",
@@ -48601,86 +48740,86 @@
     }
    },
    {
-    "id": "finishR",
-    "reason": "notN47 to finishRC requires notN47 to finishRC",
-    "test": "Verify finishR terminal function and stress during the stated transition and reset",
+    "id": "finishDelayAckR",
+    "reason": "finishDelay to finishDelayAckRC requires finishDelay to finishDelayAckRC",
+    "test": "Verify finishDelayAckR terminal function and stress during the stated transition and reset",
     "need": {
-     "id": "finishR",
+     "id": "finishDelayAckR",
      "block": "time",
-     "role": "notN47 to finishRC",
+     "role": "finishDelay to finishDelayAckRC",
      "kind": "passive",
-     "terminals": "notN47 to finishRC"
+     "terminals": "finishDelay to finishDelayAckRC"
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-0710KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RC0603FR-0710KL",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C98220",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rt0603brd07100kl-ds",
+      "id": "src-rc0603fr-0710kl-ds",
       "authority": "manufacturer",
-      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
-      "revision": "RT series Product specification V.17",
-      "date": "2026-12-19",
-      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD07100KL · C122538 · fact-rt0603brd07100kl-manufacturer, fact-rt0603brd07100kl-orderable-identity, fact-rt0603brd07100kl-ratings, fact-rt0603brd07100kl-tolerance-tcr, fact-rt0603brd07100kl-stability, fact-rt0603brd07100kl-dimensions, fact-rt0603brd07100kl-resistance",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rt0603brd07100kl-jlcpcb",
+      "id": "src-rc0603fr-0710kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C122538",
-      "revision": "C122538 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C122538, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD07100KL · C122538 · fact-rt0603brd07100kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C122538",
+      "id": "design-C98220",
       "authority": "project",
-      "revision": "924f8f98da7cef77defb708403d6263d37a05cd1",
-      "url": "https://github.com/Takazudo/tzdm-sel-v/blob/924f8f98da7cef77defb708403d6263d37a05cd1/hardware/tzdm-sel-v-3u/cad/fab/tzdm-sel-v-3u-bom.csv",
-      "locator": "R101 / RT0603BRD07100KL / C122538",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd07100kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "stress": 5.3,
     "limits": {
-     "ohm": 100000,
-     "pct": 0.1,
+     "ohm": 10000,
+     "pct": 1,
      "W": 0.1,
      "V": 75
     }
    },
    {
-    "id": "finishC",
-    "reason": "finishRC to GND requires finishRC to GND",
-    "test": "Verify finishC terminal function and stress during the stated transition and reset",
+    "id": "finishDelayAckC",
+    "reason": "finishDelayAckRC to GND requires finishDelayAckRC to GND",
+    "test": "Verify finishDelayAckC terminal function and stress during the stated transition and reset",
     "need": {
-     "id": "finishC",
+     "id": "finishDelayAckC",
      "block": "time",
-     "role": "finishRC to GND",
+     "role": "finishDelayAckRC to GND",
      "kind": "passive",
-     "terminals": "finishRC to GND"
+     "terminals": "finishDelayAckRC to GND"
     },
     "selection": {
      "manufacturer": "Samsung Electro-Mechanics",
@@ -48731,6 +48870,145 @@
       "locator": "C404 / CL10C102JB8NNNC / C163508",
       "date": "2026-12-26",
       "conditions": "Reference BOM only. Owner tzdm-central/component-samsung-cl-mlcc / rec-cl10c102jb8nnnc",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "finishDelayR",
+    "reason": "finishDelay RXCX to 5V requires finishDelay RXCX to 5V",
+    "test": "Verify finishDelayR terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "finishDelayR",
+     "block": "time",
+     "role": "finishDelay RXCX to 5V",
+     "kind": "passive",
+     "terminals": "finishDelay RXCX to 5V"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "finishDelayC",
+    "reason": "finishDelay CX to RXCX requires finishDelay CX to RXCX",
+    "test": "Verify finishDelayC terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "finishDelayC",
+     "block": "time",
+     "role": "finishDelay CX to RXCX",
+     "kind": "passive",
+     "terminals": "finishDelay CX to RXCX"
+    },
+    "selection": {
+     "manufacturer": "Murata",
+     "mpn": "GRM1885C1H103JA01D",
+     "package": "0603",
+     "value_spec": "10n 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "GRM1885C1H103JA01D",
+     "supplier": "JLCPCB",
+     "order_code": "C85973",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for GRM1885C1H103JA01D",
+       "resolve": "Confirm exact package, process and service for C85973 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-grm1885c1h103ja01d-datasheet",
+      "authority": "manufacturer",
+      "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM1885C1H103JA01-01A.pdf",
+      "revision": "GRM1885C1H103JA01-01A 2026-06-17",
+      "date": "2026-11-10",
+      "locator": "index 1, label 2 · Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · GRM1885C1H103JA01D · C85973 · fact-grm1885c1h103ja01d-manufacturer, fact-grm1885c1h103ja01d-identity, fact-grm1885c1h103ja01d-nominal, fact-grm1885c1h103ja01d-voltage, fact-grm1885c1h103ja01d-temperature, fact-grm1885c1h103ja01d-body, fact-grm1885c1h103ja01d-insulation",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-grm1885c1h103ja01d-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C85973",
+      "revision": "C85973 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C85973, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · GRM1885C1H103JA01D · C85973 · fact-grm1885c1h103ja01d-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C85973",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C9 / GRM1885C1H103JA01D / C85973",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-murata-grm1885c1h103ja01d / rec-grm1885c1h103ja01d",
       "verdict": "NEEDS BENCH"
      }
     ],
@@ -49684,15 +49962,15 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N10 = NAND(active, notreload)"
+       "function": "notretireRC = NAND(retireRC, retireRC)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN10 = NAND(N10, N10)"
+       "function": "retire = NAND(notretireRC, notretireRC)"
       },
       {
        "slot": "12/13/11",
-       "function": "notatTop = NAND(atTop, atTop)"
+       "function": "notretire = NAND(retire, retire)"
       }
      ],
      "unused": [],
@@ -49832,7 +50110,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N13 = NAND(notN10, notatTop)"
+       "function": "N13 = NAND(reload, notretire)"
       },
       {
        "slot": "4/5/6",
@@ -49840,7 +50118,7 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N15 = NAND(notN10, past1)"
+       "function": "N15 = NAND(RUN, N13)"
       },
       {
        "slot": "12/13/11",
@@ -49984,19 +50262,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notONEAckRC = NAND(ONEAckRC, ONEAckRC)"
+       "function": "N17 = NAND(active, notreload)"
       },
       {
        "slot": "4/5/6",
-       "function": "ONEAck = NAND(notONEAckRC, notONEAckRC)"
+       "function": "notN17 = NAND(N17, N17)"
       },
       {
        "slot": "9/10/8",
-       "function": "notONEAck = NAND(ONEAck, ONEAck)"
+       "function": "notatTop = NAND(atTop, atTop)"
       },
       {
        "slot": "12/13/11",
-       "function": "N20 = NAND(notN10, notONEAck)"
+       "function": "N20 = NAND(notN17, notatTop)"
       }
      ],
      "unused": [],
@@ -50140,7 +50418,7 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N22 = NAND(notN10, past2)"
+       "function": "N22 = NAND(reload, retire)"
       },
       {
        "slot": "9/10/8",
@@ -50148,7 +50426,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "notTWOAckRC = NAND(TWOAckRC, TWOAckRC)"
+       "function": "N24 = NAND(RUN, N22)"
       }
      ],
      "unused": [],
@@ -50288,19 +50566,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "TWOAck = NAND(notTWOAckRC, notTWOAckRC)"
+       "function": "notN24 = NAND(N24, N24)"
       },
       {
        "slot": "4/5/6",
-       "function": "notTWOAck = NAND(TWOAck, TWOAck)"
+       "function": "N26 = NAND(notN17, past1)"
       },
       {
        "slot": "9/10/8",
-       "function": "N27 = NAND(notN10, notTWOAck)"
+       "function": "notN26 = NAND(N26, N26)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN27 = NAND(N27, N27)"
+       "function": "notONEAckRC = NAND(ONEAckRC, ONEAckRC)"
       }
      ],
      "unused": [],
@@ -50440,19 +50718,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N29 = NAND(notN10, past3)"
+       "function": "ONEAck = NAND(notONEAckRC, notONEAckRC)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN29 = NAND(N29, N29)"
+       "function": "notONEAck = NAND(ONEAck, ONEAck)"
       },
       {
        "slot": "9/10/8",
-       "function": "notTHREEAckRC = NAND(THREEAckRC, THREEAckRC)"
+       "function": "N31 = NAND(notN17, notONEAck)"
       },
       {
        "slot": "12/13/11",
-       "function": "THREEAck = NAND(notTHREEAckRC, notTHREEAckRC)"
+       "function": "notN31 = NAND(N31, N31)"
       }
      ],
      "unused": [],
@@ -50592,19 +50870,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notTHREEAck = NAND(THREEAck, THREEAck)"
+       "function": "N33 = NAND(notN17, past2)"
       },
       {
        "slot": "4/5/6",
-       "function": "N34 = NAND(notN10, notTHREEAck)"
+       "function": "notN33 = NAND(N33, N33)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN34 = NAND(N34, N34)"
+       "function": "notTWOAckRC = NAND(TWOAckRC, TWOAckRC)"
       },
       {
        "slot": "12/13/11",
-       "function": "N36 = NAND(notN10, past4)"
+       "function": "TWOAck = NAND(notTWOAckRC, notTWOAckRC)"
       }
      ],
      "unused": [],
@@ -50744,19 +51022,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN36 = NAND(N36, N36)"
+       "function": "notTWOAck = NAND(TWOAck, TWOAck)"
       },
       {
        "slot": "4/5/6",
-       "function": "notFOURAckRC = NAND(FOURAckRC, FOURAckRC)"
+       "function": "N38 = NAND(notN17, notTWOAck)"
       },
       {
        "slot": "9/10/8",
-       "function": "FOURAck = NAND(notFOURAckRC, notFOURAckRC)"
+       "function": "notN38 = NAND(N38, N38)"
       },
       {
        "slot": "12/13/11",
-       "function": "notFOURAck = NAND(FOURAck, FOURAck)"
+       "function": "N40 = NAND(notN17, past3)"
       }
      ],
      "unused": [],
@@ -50896,19 +51174,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N41 = NAND(notN10, notFOURAck)"
+       "function": "notN40 = NAND(N40, N40)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN41 = NAND(N41, N41)"
+       "function": "notTHREEAckRC = NAND(THREEAckRC, THREEAckRC)"
       },
       {
        "slot": "9/10/8",
-       "function": "N43 = NAND(done1, done2)"
+       "function": "THREEAck = NAND(notTHREEAckRC, notTHREEAckRC)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN43 = NAND(N43, N43)"
+       "function": "notTHREEAck = NAND(THREEAck, THREEAck)"
       }
      ],
      "unused": [],
@@ -51048,7 +51326,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N45 = NAND(notN43, done3)"
+       "function": "N45 = NAND(notN17, notTHREEAck)"
       },
       {
        "slot": "4/5/6",
@@ -51056,7 +51334,7 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N47 = NAND(notN45, done4)"
+       "function": "N47 = NAND(notN17, past4)"
       },
       {
        "slot": "12/13/11",
@@ -51200,19 +51478,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notfinishRC = NAND(finishRC, finishRC)"
+       "function": "notFOURAckRC = NAND(FOURAckRC, FOURAckRC)"
       },
       {
        "slot": "4/5/6",
-       "function": "finish = NAND(notfinishRC, notfinishRC)"
+       "function": "FOURAck = NAND(notFOURAckRC, notFOURAckRC)"
       },
       {
        "slot": "9/10/8",
-       "function": "N51 = NAND(notN10, finish)"
+       "function": "notFOURAck = NAND(FOURAck, FOURAck)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN51 = NAND(N51, N51)"
+       "function": "N52 = NAND(notN17, notFOURAck)"
       }
      ],
      "unused": [],
@@ -51352,19 +51630,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notENDAckRC = NAND(ENDAckRC, ENDAckRC)"
+       "function": "notN52 = NAND(N52, N52)"
       },
       {
        "slot": "4/5/6",
-       "function": "ENDAck = NAND(notENDAckRC, notENDAckRC)"
+       "function": "N54 = NAND(done1, done2)"
       },
       {
        "slot": "9/10/8",
-       "function": "notENDAck = NAND(ENDAck, ENDAck)"
+       "function": "notN54 = NAND(N54, N54)"
       },
       {
        "slot": "12/13/11",
-       "function": "N56 = NAND(notN10, notENDAck)"
+       "function": "N56 = NAND(notN54, done3)"
       }
      ],
      "unused": [],
@@ -51505,13 +51783,1077 @@
       {
        "slot": "1/2/3",
        "function": "notN56 = NAND(N56, N56)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N58 = NAND(notN56, done4)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN58 = NAND(N58, N58)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "notfinishDelayAckRC = NAND(finishDelayAckRC, finishDelayAckRC)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand155V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand155V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand165V",
+    "reason": "timenand16 5V bypass to GND requires timenand16 5V bypass to GND",
+    "test": "Verify timenand165V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand165V",
+     "block": "time",
+     "role": "timenand16 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand16 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand16",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand16 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand16",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand16",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "finishDelayAck = NAND(notfinishDelayAckRC, notfinishDelayAckRC)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "notfinishDelayAck = NAND(finishDelayAck, finishDelayAck)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "N63 = NAND(notN17, notfinishDelayAck)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "notN63 = NAND(N63, N63)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand165V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand165V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand175V",
+    "reason": "timenand17 5V bypass to GND requires timenand17 5V bypass to GND",
+    "test": "Verify timenand175V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand175V",
+     "block": "time",
+     "role": "timenand17 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand17 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand17",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand17 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand17",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand17",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "N65 = NAND(notN17, notN58)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "notN65 = NAND(N65, N65)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notENDAckRC = NAND(ENDAckRC, ENDAckRC)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "ENDAck = NAND(notENDAckRC, notENDAckRC)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand175V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand175V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand185V",
+    "reason": "timenand18 5V bypass to GND requires timenand18 5V bypass to GND",
+    "test": "Verify timenand185V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand185V",
+     "block": "time",
+     "role": "timenand18 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand18 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand18",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand18 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand18",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand18",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notENDAck = NAND(ENDAck, ENDAck)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N70 = NAND(notN65, notENDAck)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN70 = NAND(N70, N70)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "N72 = NAND(notdone1, notdone2)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand185V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand185V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand195V",
+    "reason": "timenand19 5V bypass to GND requires timenand19 5V bypass to GND",
+    "test": "Verify timenand195V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand195V",
+     "block": "time",
+     "role": "timenand19 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand19 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand19",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand19 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand19",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand19",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN72 = NAND(N72, N72)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N74 = NAND(notN72, notdone3)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN74 = NAND(N74, N74)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "N76 = NAND(notN74, notdone4)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand195V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand195V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand205V",
+    "reason": "timenand20 5V bypass to GND requires timenand20 5V bypass to GND",
+    "test": "Verify timenand205V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand205V",
+     "block": "time",
+     "role": "timenand20 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand20 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand20",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand20 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand20",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand20",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN76 = NAND(N76, N76)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N78 = NAND(notN76, notfinishDelayReq)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN78 = NAND(N78, N78)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "N80 = NAND(notN78, notfinishDelay)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand205V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand205V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand215V",
+    "reason": "timenand21 5V bypass to GND requires timenand21 5V bypass to GND",
+    "test": "Verify timenand215V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand215V",
+     "block": "time",
+     "role": "timenand21 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand21 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand21",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand21 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand21",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand21",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN80 = NAND(N80, N80)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N82 = NAND(notN80, notENDReq)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN82 = NAND(N82, N82)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "N84 = NAND(notN82, notEND)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand215V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand215V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand225V",
+    "reason": "timenand22 5V bypass to GND requires timenand22 5V bypass to GND",
+    "test": "Verify timenand225V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand225V",
+     "block": "time",
+     "role": "timenand22 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand22 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand22",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand22 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand22",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand22",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN84 = NAND(N84, N84)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "quiescent = NAND(N84, N84)"
       }
      ],
      "unused": [
-      {
-       "slot": "4/5/6",
-       "function": "Both inputs grounded, Y open"
-      },
       {
        "slot": "9/10/8",
        "function": "Both inputs grounded, Y open"
@@ -51522,11 +52864,11 @@
       }
      ],
      "bypass": [
-      "timenand155V"
+      "timenand225V"
      ]
     },
     "rails": {
-     "5V": "timenand155V"
+     "5V": "timenand225V"
     },
     "programming": null
    },
@@ -51661,7 +53003,7 @@
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "active samples 5V on notreload rise. /CLR RUN, /PRE high, complement notactive"
+       "function": "active samples quiescent on notreload rise. /CLR notN15, /PRE high, complement notactive"
       }
      ],
      "unused": [],
@@ -51801,11 +53143,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "done1 samples 5V on notN15 rise. /CLR notN10, /PRE high, complement notdone1"
+       "function": "done1 samples 5V on notN26 rise. /CLR notN24, /PRE high, complement notdone1"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "ONEReq samples 5V on done1 rise. /CLR notN20, /PRE high, complement notONEReq"
+       "function": "ONEReq samples 5V on done1 rise. /CLR notN31, /PRE high, complement notONEReq"
       }
      ],
      "unused": [],
@@ -51945,11 +53287,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "done2 samples 5V on notN22 rise. /CLR notN10, /PRE high, complement notdone2"
+       "function": "done2 samples 5V on notN33 rise. /CLR notN24, /PRE high, complement notdone2"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "TWOReq samples 5V on done2 rise. /CLR notN27, /PRE high, complement notTWOReq"
+       "function": "TWOReq samples 5V on done2 rise. /CLR notN38, /PRE high, complement notTWOReq"
       }
      ],
      "unused": [],
@@ -52089,11 +53431,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "done3 samples 5V on notN29 rise. /CLR notN10, /PRE high, complement notdone3"
+       "function": "done3 samples 5V on notN40 rise. /CLR notN24, /PRE high, complement notdone3"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "THREEReq samples 5V on done3 rise. /CLR notN34, /PRE high, complement notTHREEReq"
+       "function": "THREEReq samples 5V on done3 rise. /CLR notN45, /PRE high, complement notTHREEReq"
       }
      ],
      "unused": [],
@@ -52233,11 +53575,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "done4 samples 5V on notN36 rise. /CLR notN10, /PRE high, complement notdone4"
+       "function": "done4 samples 5V on notN47 rise. /CLR notN24, /PRE high, complement notdone4"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "FOURReq samples 5V on done4 rise. /CLR notN41, /PRE high, complement notFOURReq"
+       "function": "FOURReq samples 5V on done4 rise. /CLR notN52, /PRE high, complement notFOURReq"
       }
      ],
      "unused": [],
@@ -52377,15 +53719,14 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "ENDReq samples 5V on notN51 rise. /CLR notN56, /PRE high, complement notENDReq"
-      }
-     ],
-     "unused": [
+       "function": "finishDelayReq samples 5V on notN58 rise. /CLR notN63, /PRE high, complement notfinishDelayReq"
+      },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "D and clock grounded, preset and clear high, outputs open"
+       "function": "ENDReq samples 5V on notfinishDelay rise. /CLR notN70, /PRE high, complement notENDReq"
       }
      ],
+     "unused": [],
      "bypass": [
       "timeff65V"
      ]
@@ -52536,7 +53877,7 @@
       },
       {
        "slot": "5/9/10/11/6/7",
-       "function": "ONE on ONEReq rising at B, A grounded, /CLR notN10, inverse notONE"
+       "function": "ONE on ONEReq rising at B, A grounded, /CLR notN17, inverse notONE"
       }
      ],
      "unused": [],
@@ -52686,11 +54027,11 @@
      "used": [
       {
        "slot": "13/1/2/3/14/15",
-       "function": "TWO on TWOReq rising at B, A grounded, /CLR notN10, inverse notTWO"
+       "function": "TWO on TWOReq rising at B, A grounded, /CLR notN17, inverse notTWO"
       },
       {
        "slot": "5/9/10/11/6/7",
-       "function": "THREE on THREEReq rising at B, A grounded, /CLR notN10, inverse notTHREE"
+       "function": "THREE on THREEReq rising at B, A grounded, /CLR notN17, inverse notTHREE"
       }
      ],
      "unused": [],
@@ -52840,11 +54181,11 @@
      "used": [
       {
        "slot": "13/1/2/3/14/15",
-       "function": "FOUR on FOURReq rising at B, A grounded, /CLR notN10, inverse notFOUR"
+       "function": "FOUR on FOURReq rising at B, A grounded, /CLR notN17, inverse notFOUR"
       },
       {
        "slot": "5/9/10/11/6/7",
-       "function": "END on ENDReq rising at B, A grounded, /CLR notN10, inverse notEND"
+       "function": "finishDelay on finishDelayReq rising at B, A grounded, /CLR notN17, inverse notfinishDelay"
       }
      ],
      "unused": [],
@@ -52854,6 +54195,161 @@
     },
     "rails": {
      "5V": "timetime35V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timetime45V",
+    "reason": "timetime4 5V bypass to GND requires timetime4 5V bypass to GND",
+    "test": "Verify timetime45V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timetime45V",
+     "block": "time",
+     "role": "timetime4 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timetime4 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timetime4",
+    "reason": "time sections requires 16 5V 8 GND. Q/A/B/clear/CX/RXCX, inverse Q on 4 and 12",
+    "test": "Verify timetime4 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timetime4",
+     "block": "time",
+     "role": "time sections",
+     "kind": "ic",
+     "terminals": "16 5V 8 GND. Q/A/B/clear/CX/RXCX, inverse Q on 4 and 12"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "CD74HC221M96",
+     "package": "SOIC-16 (D)",
+     "value_spec": "CD74HC221M96",
+     "tolerance": "See limits, no nominal passive tolerance",
+     "rating": "2 to 6 V supply",
+     "suffix": "CD74HC221M96",
+     "supplier": "JLCPCB",
+     "order_code": "C133954",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CD74HC221M96",
+       "resolve": "Confirm exact package, process and service for C133954 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cd74hc221m96-ds",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/cd74hc221.pdf",
+      "revision": "SCHS166F Rev. F",
+      "date": "2026-12-23",
+      "locator": "index 5, label 6 · Pinout and truth table (index 0 and 1); ratings and DC table (index 3 and 4); pulse width (index 5); figure 6 K factor (index 7)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CD74HC221M96 · C133954 · fact-cd74hc221m96-manufacturer, fact-cd74hc221m96-orderable-identity, fact-cd74hc221m96-pinout, fact-cd74hc221m96-function, fact-cd74hc221m96-absolute-maximum, fact-cd74hc221m96-operating, fact-cd74hc221m96-input-levels, fact-cd74hc221m96-output-high, fact-cd74hc221m96-quiescent, fact-cd74hc221m96-pulse-width, fact-cd74hc221m96-k-factor",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cd74hc221m96-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C133954",
+      "revision": "C133954 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C133954, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CD74HC221M96 · C133954 · fact-cd74hc221m96-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C133954",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "U5 / CD74HC221M96 / C133954",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-ti-cd74hc221m96 / rec-cd74hc221m96",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "allocation": {
+     "instance": "timetime4",
+     "capacity": 2,
+     "used": [
+      {
+       "slot": "13/1/2/3/14/15",
+       "function": "END on ENDReq rising at B, A grounded, /CLR notN65, inverse notEND"
+      }
+     ],
+     "unused": [
+      {
+       "slot": "5/9/10/11/6/7",
+       "function": "A, B, clear low. Outputs and RC pins isolated"
+      }
+     ],
+     "bypass": [
+      "timetime45V"
+     ]
+    },
+    "rails": {
+     "5V": "timetime45V"
     },
     "programming": null
    },
@@ -53747,11 +55243,11 @@
      "used": [
       {
        "slot": "3/1/2",
-       "function": "rateN through switch high on notN13 to sweep feed"
+       "function": "rateN through switch high on notN20 to sweep feed"
       },
       {
        "slot": "14/16/15",
-       "function": "sweep discharge through switch high on N10 to sweep minus"
+       "function": "sweep discharge through switch high on N17 to sweep minus"
       }
      ],
      "unused": [
@@ -65657,7 +67153,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "N144 = NAND(done3, notbefore13)"
+       "function": "N144 = NAND(done1, N143)"
       }
      ],
      "unused": [],
@@ -65797,11 +67293,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N145 = NAND(done4, notbefore14)"
+       "function": "notN144 = NAND(N144, N144)"
       },
       {
        "slot": "4/5/6",
-       "function": "N146 = NAND(done1, N143)"
+       "function": "N146 = NAND(done2, N144)"
       },
       {
        "slot": "9/10/8",
@@ -65809,7 +67305,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "N148 = NAND(notN146, N144)"
+       "function": "N148 = NAND(done4, notbefore34)"
       }
      ],
      "unused": [],
@@ -65949,19 +67445,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN148 = NAND(N148, N148)"
+       "function": "N149 = NAND(done3, N148)"
       },
       {
        "slot": "4/5/6",
-       "function": "N150 = NAND(notN148, N145)"
+       "function": "notN149 = NAND(N149, N149)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN150 = NAND(N150, N150)"
+       "function": "N151 = NAND(done4, N149)"
       },
       {
        "slot": "12/13/11",
-       "function": "N152 = NAND(done1, before12)"
+       "function": "notN151 = NAND(N151, N151)"
       }
      ],
      "unused": [],
@@ -66101,15 +67597,15 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N153 = NAND(done3, notbefore23)"
+       "function": "N153 = NAND(notN149, notbefore13)"
       },
       {
        "slot": "4/5/6",
-       "function": "N154 = NAND(done4, notbefore24)"
+       "function": "N154 = NAND(notN151, notbefore14)"
       },
       {
        "slot": "9/10/8",
-       "function": "N155 = NAND(done2, N152)"
+       "function": "N155 = NAND(notN144, N153)"
       },
       {
        "slot": "12/13/11",
@@ -66253,7 +67749,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N157 = NAND(notN155, N153)"
+       "function": "N157 = NAND(notN155, N154)"
       },
       {
        "slot": "4/5/6",
@@ -66261,11 +67757,11 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N159 = NAND(notN157, N154)"
+       "function": "N159 = NAND(notN149, notbefore23)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN159 = NAND(N159, N159)"
+       "function": "N160 = NAND(notN151, notbefore24)"
       }
      ],
      "unused": [],
@@ -66405,19 +67901,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N161 = NAND(done1, before13)"
+       "function": "N161 = NAND(notN146, N159)"
       },
       {
        "slot": "4/5/6",
-       "function": "N162 = NAND(done2, before23)"
+       "function": "notN161 = NAND(N161, N161)"
       },
       {
        "slot": "9/10/8",
-       "function": "N163 = NAND(done4, notbefore34)"
+       "function": "N163 = NAND(notN161, N160)"
       },
       {
        "slot": "12/13/11",
-       "function": "N164 = NAND(done3, N161)"
+       "function": "notN163 = NAND(N163, N163)"
       }
      ],
      "unused": [],
@@ -66557,11 +68053,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN164 = NAND(N164, N164)"
+       "function": "N165 = NAND(N157, N163)"
       },
       {
        "slot": "4/5/6",
-       "function": "N166 = NAND(notN164, N162)"
+       "function": "N166 = NAND(notN144, N165)"
       },
       {
        "slot": "9/10/8",
@@ -66569,7 +68065,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "N168 = NAND(notN166, N163)"
+       "function": "N168 = NAND(notN146, N165)"
       }
      ],
      "unused": [],
@@ -66713,15 +68209,15 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N170 = NAND(done1, before14)"
+       "function": "notN165 = NAND(N165, N165)"
       },
       {
        "slot": "9/10/8",
-       "function": "N171 = NAND(done2, before24)"
+       "function": "N171 = NAND(notN149, notN165)"
       },
       {
        "slot": "12/13/11",
-       "function": "N172 = NAND(done3, before34)"
+       "function": "notN171 = NAND(N171, N171)"
       }
      ],
      "unused": [],
@@ -66861,163 +68357,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N173 = NAND(done4, N170)"
+       "function": "N173 = NAND(notN151, notN165)"
       },
       {
        "slot": "4/5/6",
        "function": "notN173 = NAND(N173, N173)"
-      },
-      {
-       "slot": "9/10/8",
-       "function": "N175 = NAND(notN173, N171)"
-      },
-      {
-       "slot": "12/13/11",
-       "function": "notN175 = NAND(N175, N175)"
-      }
-     ],
-     "unused": [],
-     "bypass": [
-      "timenand445V"
-     ]
-    },
-    "rails": {
-     "5V": "timenand445V"
-    },
-    "programming": null
-   },
-   {
-    "id": "timenand455V",
-    "reason": "timenand45 5V bypass to GND requires timenand45 5V bypass to GND",
-    "test": "Verify timenand455V terminal function and stress during the stated transition and reset",
-    "need": {
-     "id": "timenand455V",
-     "block": "time",
-     "role": "timenand45 5V bypass to GND",
-     "kind": "passive",
-     "terminals": "timenand45 5V bypass to GND"
-    },
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603KRX7R9BB104",
-     "package": "0603",
-     "value_spec": "100n 50V X7R",
-     "tolerance": "10%",
-     "rating": "50 V",
-     "suffix": "CC0603KRX7R9BB104",
-     "supplier": "JLCPCB",
-     "order_code": "C14663",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
-       "resolve": "Confirm exact package, process and service for C14663 before route selection"
-      }
-     ]
-    },
-    "sources": [
-     {
-      "id": "src-cc0603krx7r9bb104-ds",
-      "authority": "manufacturer",
-      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
-      "date": "2026-12-20",
-      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-cc0603krx7r9bb104-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C14663",
-      "revision": "C14663 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C14663",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "stress": 5.3,
-    "limits": {
-     "V": 50
-    }
-   },
-   {
-    "id": "timenand45",
-    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
-    "test": "Verify timenand45 terminal function and stress during the stated transition and reset",
-    "need": {
-     "id": "timenand45",
-     "block": "time",
-     "role": "nand sections",
-     "kind": "ic",
-     "terminals": "14 5V 7 GND. A/B/Y"
-    },
-    "selection": {
-     "manufacturer": "Texas Instruments",
-     "mpn": "SN74HC132PWR",
-     "package": "TSSOP-14 (PW)",
-     "suffix": "SN74HC132PWR",
-     "value_spec": "Quad Schmitt NAND",
-     "rating": "2 to 6 V",
-     "tolerance": "IC limits by parameter",
-     "supplier": "LCSC",
-     "order_code": "C132995",
-     "assembly": "unresolved",
-     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No demonstrated assembly route",
-       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
-      }
-     ]
-    },
-    "sources": [
-     {
-      "id": "ti-nand",
-      "authority": "manufacturer",
-      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
-      "revision": "SCLS034H",
-      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
-      "date": "2026-12-27",
-      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "order-nand",
-      "authority": "supplier",
-      "url": "https://www.lcsc.com/product-detail/C132995.html",
-      "revision": "Listing dated 2026-12-27",
-      "locator": "Product model, brand, package and code",
-      "date": "2026-12-27",
-      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
-      "verdict": "CONFIRMED - distributor identity only"
-     }
-    ],
-    "allocation": {
-     "instance": "timenand45",
-     "capacity": 4,
-     "used": [
-      {
-       "slot": "1/2/3",
-       "function": "N177 = NAND(notN175, N172)"
-      },
-      {
-       "slot": "4/5/6",
-       "function": "notN177 = NAND(N177, N177)"
       }
      ],
      "unused": [
@@ -67031,11 +68375,11 @@
       }
      ],
      "bypass": [
-      "timenand455V"
+      "timenand445V"
      ]
     },
     "rails": {
-     "5V": "timenand455V"
+     "5V": "timenand445V"
     },
     "programming": null
    },
@@ -68462,11 +69806,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "winner1 samples notN150 on notfreeze rise. /CLR RUN, /PRE high, complement notwinner1"
+       "function": "winner1 samples notN166 on notfreeze rise. /CLR RUN, /PRE high, complement notwinner1"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "winner2 samples notN159 on notfreeze rise. /CLR RUN, /PRE high, complement notwinner2"
+       "function": "winner2 samples notN168 on notfreeze rise. /CLR RUN, /PRE high, complement notwinner2"
       }
      ],
      "unused": [],
@@ -68606,11 +69950,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "winner3 samples notN168 on notfreeze rise. /CLR RUN, /PRE high, complement notwinner3"
+       "function": "winner3 samples notN171 on notfreeze rise. /CLR RUN, /PRE high, complement notwinner3"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "winner4 samples notN177 on notfreeze rise. /CLR RUN, /PRE high, complement notwinner4"
+       "function": "winner4 samples notN173 on notfreeze rise. /CLR RUN, /PRE high, complement notwinner4"
       }
      ],
      "unused": [],
@@ -71292,6 +72636,145 @@
       "locator": "C9 / GRM1885C1H103JA01D / C85973",
       "date": "2026-12-26",
       "conditions": "Reference BOM only. Owner tzdm-central/component-murata-grm1885c1h103ja01d / rec-grm1885c1h103ja01d",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "retireR",
+    "reason": "reload to retireRC requires reload to retireRC",
+    "test": "Verify retireR terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "retireR",
+     "block": "time",
+     "role": "reload to retireRC",
+     "kind": "passive",
+     "terminals": "reload to retireRC"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "retireC",
+    "reason": "retireRC to GND requires retireRC to GND",
+    "test": "Verify retireC terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "retireC",
+     "block": "time",
+     "role": "retireRC to GND",
+     "kind": "passive",
+     "terminals": "retireRC to GND"
+    },
+    "selection": {
+     "manufacturer": "Samsung Electro-Mechanics",
+     "mpn": "CL10C102JB8NNNC",
+     "package": "0603",
+     "value_spec": "1n 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CL10C102JB8NNNC",
+     "supplier": "JLCPCB",
+     "order_code": "C163508",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CL10C102JB8NNNC",
+       "resolve": "Confirm exact package, process and service for C163508 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cl10c102jb8nnnc-spec",
+      "authority": "manufacturer",
+      "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10C102JB8NNN&type=specsheet",
+      "revision": "CL10C102JB8NNN Issued date JUL.17.2020",
+      "date": "2026-12-21",
+      "locator": "index 0, label none printed (first sheet) · Section A Samsung Part Number and Section B Structure & Dimension (sheet 1); Section C Temperature Characteristics row (sheet 1)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CL10C102JB8NNNC · C163508 · fact-cl10c102jb8nnnc-manufacturer, fact-cl10c102jb8nnnc-capacitance, fact-cl10c102jb8nnnc-tolerance, fact-cl10c102jb8nnnc-voltage, fact-cl10c102jb8nnnc-tcc, fact-cl10c102jb8nnnc-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cl10c102jb8nnnc-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C163508",
+      "revision": "C163508 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C163508, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CL10C102JB8NNNC · C163508 · fact-cl10c102jb8nnnc-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C163508",
+      "authority": "project",
+      "revision": "924f8f98da7cef77defb708403d6263d37a05cd1",
+      "url": "https://github.com/Takazudo/tzdm-sel-v/blob/924f8f98da7cef77defb708403d6263d37a05cd1/hardware/tzdm-sel-v-3u/cad/fab/tzdm-sel-v-3u-bom.csv",
+      "locator": "C404 / CL10C102JB8NNNC / C163508",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-samsung-cl-mlcc / rec-cl10c102jb8nnnc",
       "verdict": "NEEDS BENCH"
      }
     ],
@@ -76309,86 +77792,86 @@
     }
    },
    {
-    "id": "finishR",
-    "reason": "notN47 to finishRC requires notN47 to finishRC",
-    "test": "Verify finishR terminal function and stress during the stated transition and reset",
+    "id": "finishDelayAckR",
+    "reason": "finishDelay to finishDelayAckRC requires finishDelay to finishDelayAckRC",
+    "test": "Verify finishDelayAckR terminal function and stress during the stated transition and reset",
     "need": {
-     "id": "finishR",
+     "id": "finishDelayAckR",
      "block": "time",
-     "role": "notN47 to finishRC",
+     "role": "finishDelay to finishDelayAckRC",
      "kind": "passive",
-     "terminals": "notN47 to finishRC"
+     "terminals": "finishDelay to finishDelayAckRC"
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-0710KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RC0603FR-0710KL",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C98220",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rt0603brd07100kl-ds",
+      "id": "src-rc0603fr-0710kl-ds",
       "authority": "manufacturer",
-      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
-      "revision": "RT series Product specification V.17",
-      "date": "2026-12-19",
-      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD07100KL · C122538 · fact-rt0603brd07100kl-manufacturer, fact-rt0603brd07100kl-orderable-identity, fact-rt0603brd07100kl-ratings, fact-rt0603brd07100kl-tolerance-tcr, fact-rt0603brd07100kl-stability, fact-rt0603brd07100kl-dimensions, fact-rt0603brd07100kl-resistance",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rt0603brd07100kl-jlcpcb",
+      "id": "src-rc0603fr-0710kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C122538",
-      "revision": "C122538 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C122538, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD07100KL · C122538 · fact-rt0603brd07100kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C122538",
+      "id": "design-C98220",
       "authority": "project",
-      "revision": "924f8f98da7cef77defb708403d6263d37a05cd1",
-      "url": "https://github.com/Takazudo/tzdm-sel-v/blob/924f8f98da7cef77defb708403d6263d37a05cd1/hardware/tzdm-sel-v-3u/cad/fab/tzdm-sel-v-3u-bom.csv",
-      "locator": "R101 / RT0603BRD07100KL / C122538",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd07100kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "stress": 5.3,
     "limits": {
-     "ohm": 100000,
-     "pct": 0.1,
+     "ohm": 10000,
+     "pct": 1,
      "W": 0.1,
      "V": 75
     }
    },
    {
-    "id": "finishC",
-    "reason": "finishRC to GND requires finishRC to GND",
-    "test": "Verify finishC terminal function and stress during the stated transition and reset",
+    "id": "finishDelayAckC",
+    "reason": "finishDelayAckRC to GND requires finishDelayAckRC to GND",
+    "test": "Verify finishDelayAckC terminal function and stress during the stated transition and reset",
     "need": {
-     "id": "finishC",
+     "id": "finishDelayAckC",
      "block": "time",
-     "role": "finishRC to GND",
+     "role": "finishDelayAckRC to GND",
      "kind": "passive",
-     "terminals": "finishRC to GND"
+     "terminals": "finishDelayAckRC to GND"
     },
     "selection": {
      "manufacturer": "Samsung Electro-Mechanics",
@@ -76439,6 +77922,145 @@
       "locator": "C404 / CL10C102JB8NNNC / C163508",
       "date": "2026-12-26",
       "conditions": "Reference BOM only. Owner tzdm-central/component-samsung-cl-mlcc / rec-cl10c102jb8nnnc",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "finishDelayR",
+    "reason": "finishDelay RXCX to 5V requires finishDelay RXCX to 5V",
+    "test": "Verify finishDelayR terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "finishDelayR",
+     "block": "time",
+     "role": "finishDelay RXCX to 5V",
+     "kind": "passive",
+     "terminals": "finishDelay RXCX to 5V"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "finishDelayC",
+    "reason": "finishDelay CX to RXCX requires finishDelay CX to RXCX",
+    "test": "Verify finishDelayC terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "finishDelayC",
+     "block": "time",
+     "role": "finishDelay CX to RXCX",
+     "kind": "passive",
+     "terminals": "finishDelay CX to RXCX"
+    },
+    "selection": {
+     "manufacturer": "Murata",
+     "mpn": "GRM1885C1H103JA01D",
+     "package": "0603",
+     "value_spec": "10n 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "GRM1885C1H103JA01D",
+     "supplier": "JLCPCB",
+     "order_code": "C85973",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for GRM1885C1H103JA01D",
+       "resolve": "Confirm exact package, process and service for C85973 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-grm1885c1h103ja01d-datasheet",
+      "authority": "manufacturer",
+      "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM1885C1H103JA01-01A.pdf",
+      "revision": "GRM1885C1H103JA01-01A 2026-06-17",
+      "date": "2026-11-10",
+      "locator": "index 1, label 2 · Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · GRM1885C1H103JA01D · C85973 · fact-grm1885c1h103ja01d-manufacturer, fact-grm1885c1h103ja01d-identity, fact-grm1885c1h103ja01d-nominal, fact-grm1885c1h103ja01d-voltage, fact-grm1885c1h103ja01d-temperature, fact-grm1885c1h103ja01d-body, fact-grm1885c1h103ja01d-insulation",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-grm1885c1h103ja01d-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C85973",
+      "revision": "C85973 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C85973, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · GRM1885C1H103JA01D · C85973 · fact-grm1885c1h103ja01d-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C85973",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C9 / GRM1885C1H103JA01D / C85973",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-murata-grm1885c1h103ja01d / rec-grm1885c1h103ja01d",
       "verdict": "NEEDS BENCH"
      }
     ],
@@ -77392,15 +79014,15 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N10 = NAND(active, notreload)"
+       "function": "notretireRC = NAND(retireRC, retireRC)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN10 = NAND(N10, N10)"
+       "function": "retire = NAND(notretireRC, notretireRC)"
       },
       {
        "slot": "12/13/11",
-       "function": "notatTop = NAND(atTop, atTop)"
+       "function": "notretire = NAND(retire, retire)"
       }
      ],
      "unused": [],
@@ -77540,7 +79162,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N13 = NAND(notN10, notatTop)"
+       "function": "N13 = NAND(reload, notretire)"
       },
       {
        "slot": "4/5/6",
@@ -77548,7 +79170,7 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N15 = NAND(notN10, past1)"
+       "function": "N15 = NAND(RUN, N13)"
       },
       {
        "slot": "12/13/11",
@@ -77692,19 +79314,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notONEAckRC = NAND(ONEAckRC, ONEAckRC)"
+       "function": "N17 = NAND(active, notreload)"
       },
       {
        "slot": "4/5/6",
-       "function": "ONEAck = NAND(notONEAckRC, notONEAckRC)"
+       "function": "notN17 = NAND(N17, N17)"
       },
       {
        "slot": "9/10/8",
-       "function": "notONEAck = NAND(ONEAck, ONEAck)"
+       "function": "notatTop = NAND(atTop, atTop)"
       },
       {
        "slot": "12/13/11",
-       "function": "N20 = NAND(notN10, notONEAck)"
+       "function": "N20 = NAND(notN17, notatTop)"
       }
      ],
      "unused": [],
@@ -77848,7 +79470,7 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N22 = NAND(notN10, past2)"
+       "function": "N22 = NAND(reload, retire)"
       },
       {
        "slot": "9/10/8",
@@ -77856,7 +79478,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "notTWOAckRC = NAND(TWOAckRC, TWOAckRC)"
+       "function": "N24 = NAND(RUN, N22)"
       }
      ],
      "unused": [],
@@ -77996,19 +79618,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "TWOAck = NAND(notTWOAckRC, notTWOAckRC)"
+       "function": "notN24 = NAND(N24, N24)"
       },
       {
        "slot": "4/5/6",
-       "function": "notTWOAck = NAND(TWOAck, TWOAck)"
+       "function": "N26 = NAND(notN17, past1)"
       },
       {
        "slot": "9/10/8",
-       "function": "N27 = NAND(notN10, notTWOAck)"
+       "function": "notN26 = NAND(N26, N26)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN27 = NAND(N27, N27)"
+       "function": "notONEAckRC = NAND(ONEAckRC, ONEAckRC)"
       }
      ],
      "unused": [],
@@ -78148,19 +79770,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N29 = NAND(notN10, past3)"
+       "function": "ONEAck = NAND(notONEAckRC, notONEAckRC)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN29 = NAND(N29, N29)"
+       "function": "notONEAck = NAND(ONEAck, ONEAck)"
       },
       {
        "slot": "9/10/8",
-       "function": "notTHREEAckRC = NAND(THREEAckRC, THREEAckRC)"
+       "function": "N31 = NAND(notN17, notONEAck)"
       },
       {
        "slot": "12/13/11",
-       "function": "THREEAck = NAND(notTHREEAckRC, notTHREEAckRC)"
+       "function": "notN31 = NAND(N31, N31)"
       }
      ],
      "unused": [],
@@ -78300,19 +79922,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notTHREEAck = NAND(THREEAck, THREEAck)"
+       "function": "N33 = NAND(notN17, past2)"
       },
       {
        "slot": "4/5/6",
-       "function": "N34 = NAND(notN10, notTHREEAck)"
+       "function": "notN33 = NAND(N33, N33)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN34 = NAND(N34, N34)"
+       "function": "notTWOAckRC = NAND(TWOAckRC, TWOAckRC)"
       },
       {
        "slot": "12/13/11",
-       "function": "N36 = NAND(notN10, past4)"
+       "function": "TWOAck = NAND(notTWOAckRC, notTWOAckRC)"
       }
      ],
      "unused": [],
@@ -78452,19 +80074,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN36 = NAND(N36, N36)"
+       "function": "notTWOAck = NAND(TWOAck, TWOAck)"
       },
       {
        "slot": "4/5/6",
-       "function": "notFOURAckRC = NAND(FOURAckRC, FOURAckRC)"
+       "function": "N38 = NAND(notN17, notTWOAck)"
       },
       {
        "slot": "9/10/8",
-       "function": "FOURAck = NAND(notFOURAckRC, notFOURAckRC)"
+       "function": "notN38 = NAND(N38, N38)"
       },
       {
        "slot": "12/13/11",
-       "function": "notFOURAck = NAND(FOURAck, FOURAck)"
+       "function": "N40 = NAND(notN17, past3)"
       }
      ],
      "unused": [],
@@ -78604,19 +80226,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N41 = NAND(notN10, notFOURAck)"
+       "function": "notN40 = NAND(N40, N40)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN41 = NAND(N41, N41)"
+       "function": "notTHREEAckRC = NAND(THREEAckRC, THREEAckRC)"
       },
       {
        "slot": "9/10/8",
-       "function": "N43 = NAND(done1, done2)"
+       "function": "THREEAck = NAND(notTHREEAckRC, notTHREEAckRC)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN43 = NAND(N43, N43)"
+       "function": "notTHREEAck = NAND(THREEAck, THREEAck)"
       }
      ],
      "unused": [],
@@ -78756,7 +80378,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N45 = NAND(notN43, done3)"
+       "function": "N45 = NAND(notN17, notTHREEAck)"
       },
       {
        "slot": "4/5/6",
@@ -78764,7 +80386,7 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N47 = NAND(notN45, done4)"
+       "function": "N47 = NAND(notN17, past4)"
       },
       {
        "slot": "12/13/11",
@@ -78908,19 +80530,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notfinishRC = NAND(finishRC, finishRC)"
+       "function": "notFOURAckRC = NAND(FOURAckRC, FOURAckRC)"
       },
       {
        "slot": "4/5/6",
-       "function": "finish = NAND(notfinishRC, notfinishRC)"
+       "function": "FOURAck = NAND(notFOURAckRC, notFOURAckRC)"
       },
       {
        "slot": "9/10/8",
-       "function": "N51 = NAND(notN10, finish)"
+       "function": "notFOURAck = NAND(FOURAck, FOURAck)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN51 = NAND(N51, N51)"
+       "function": "N52 = NAND(notN17, notFOURAck)"
       }
      ],
      "unused": [],
@@ -79060,19 +80682,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notENDAckRC = NAND(ENDAckRC, ENDAckRC)"
+       "function": "notN52 = NAND(N52, N52)"
       },
       {
        "slot": "4/5/6",
-       "function": "ENDAck = NAND(notENDAckRC, notENDAckRC)"
+       "function": "N54 = NAND(done1, done2)"
       },
       {
        "slot": "9/10/8",
-       "function": "notENDAck = NAND(ENDAck, ENDAck)"
+       "function": "notN54 = NAND(N54, N54)"
       },
       {
        "slot": "12/13/11",
-       "function": "N56 = NAND(notN10, notENDAck)"
+       "function": "N56 = NAND(notN54, done3)"
       }
      ],
      "unused": [],
@@ -79213,13 +80835,1077 @@
       {
        "slot": "1/2/3",
        "function": "notN56 = NAND(N56, N56)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N58 = NAND(notN56, done4)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN58 = NAND(N58, N58)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "notfinishDelayAckRC = NAND(finishDelayAckRC, finishDelayAckRC)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand155V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand155V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand165V",
+    "reason": "timenand16 5V bypass to GND requires timenand16 5V bypass to GND",
+    "test": "Verify timenand165V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand165V",
+     "block": "time",
+     "role": "timenand16 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand16 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand16",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand16 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand16",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand16",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "finishDelayAck = NAND(notfinishDelayAckRC, notfinishDelayAckRC)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "notfinishDelayAck = NAND(finishDelayAck, finishDelayAck)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "N63 = NAND(notN17, notfinishDelayAck)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "notN63 = NAND(N63, N63)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand165V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand165V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand175V",
+    "reason": "timenand17 5V bypass to GND requires timenand17 5V bypass to GND",
+    "test": "Verify timenand175V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand175V",
+     "block": "time",
+     "role": "timenand17 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand17 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand17",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand17 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand17",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand17",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "N65 = NAND(notN17, notN58)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "notN65 = NAND(N65, N65)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notENDAckRC = NAND(ENDAckRC, ENDAckRC)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "ENDAck = NAND(notENDAckRC, notENDAckRC)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand175V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand175V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand185V",
+    "reason": "timenand18 5V bypass to GND requires timenand18 5V bypass to GND",
+    "test": "Verify timenand185V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand185V",
+     "block": "time",
+     "role": "timenand18 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand18 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand18",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand18 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand18",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand18",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notENDAck = NAND(ENDAck, ENDAck)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N70 = NAND(notN65, notENDAck)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN70 = NAND(N70, N70)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "N72 = NAND(notdone1, notdone2)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand185V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand185V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand195V",
+    "reason": "timenand19 5V bypass to GND requires timenand19 5V bypass to GND",
+    "test": "Verify timenand195V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand195V",
+     "block": "time",
+     "role": "timenand19 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand19 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand19",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand19 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand19",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand19",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN72 = NAND(N72, N72)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N74 = NAND(notN72, notdone3)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN74 = NAND(N74, N74)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "N76 = NAND(notN74, notdone4)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand195V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand195V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand205V",
+    "reason": "timenand20 5V bypass to GND requires timenand20 5V bypass to GND",
+    "test": "Verify timenand205V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand205V",
+     "block": "time",
+     "role": "timenand20 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand20 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand20",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand20 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand20",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand20",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN76 = NAND(N76, N76)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N78 = NAND(notN76, notfinishDelayReq)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN78 = NAND(N78, N78)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "N80 = NAND(notN78, notfinishDelay)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand205V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand205V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand215V",
+    "reason": "timenand21 5V bypass to GND requires timenand21 5V bypass to GND",
+    "test": "Verify timenand215V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand215V",
+     "block": "time",
+     "role": "timenand21 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand21 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand21",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand21 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand21",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand21",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN80 = NAND(N80, N80)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N82 = NAND(notN80, notENDReq)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN82 = NAND(N82, N82)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "N84 = NAND(notN82, notEND)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand215V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand215V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand225V",
+    "reason": "timenand22 5V bypass to GND requires timenand22 5V bypass to GND",
+    "test": "Verify timenand225V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand225V",
+     "block": "time",
+     "role": "timenand22 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand22 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand22",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand22 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand22",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand22",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN84 = NAND(N84, N84)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "quiescent = NAND(N84, N84)"
       }
      ],
      "unused": [
-      {
-       "slot": "4/5/6",
-       "function": "Both inputs grounded, Y open"
-      },
       {
        "slot": "9/10/8",
        "function": "Both inputs grounded, Y open"
@@ -79230,11 +81916,11 @@
       }
      ],
      "bypass": [
-      "timenand155V"
+      "timenand225V"
      ]
     },
     "rails": {
-     "5V": "timenand155V"
+     "5V": "timenand225V"
     },
     "programming": null
    },
@@ -79369,7 +82055,7 @@
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "active samples 5V on notreload rise. /CLR RUN, /PRE high, complement notactive"
+       "function": "active samples quiescent on notreload rise. /CLR notN15, /PRE high, complement notactive"
       }
      ],
      "unused": [],
@@ -79513,7 +82199,7 @@
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "done1 samples 5V on notN15 rise. /CLR notN10, /PRE high, complement notdone1"
+       "function": "done1 samples 5V on notN26 rise. /CLR notN24, /PRE high, complement notdone1"
       }
      ],
      "unused": [],
@@ -79653,11 +82339,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "ONEReq samples 5V on done1 rise. /CLR notN20, /PRE high, complement notONEReq"
+       "function": "ONEReq samples 5V on done1 rise. /CLR notN31, /PRE high, complement notONEReq"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "done2 samples 5V on notN22 rise. /CLR notN10, /PRE high, complement notdone2"
+       "function": "done2 samples 5V on notN33 rise. /CLR notN24, /PRE high, complement notdone2"
       }
      ],
      "unused": [],
@@ -79797,11 +82483,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "TWOReq samples 5V on done2 rise. /CLR notN27, /PRE high, complement notTWOReq"
+       "function": "TWOReq samples 5V on done2 rise. /CLR notN38, /PRE high, complement notTWOReq"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "done3 samples 5V on notN29 rise. /CLR notN10, /PRE high, complement notdone3"
+       "function": "done3 samples 5V on notN40 rise. /CLR notN24, /PRE high, complement notdone3"
       }
      ],
      "unused": [],
@@ -79941,11 +82627,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "THREEReq samples 5V on done3 rise. /CLR notN34, /PRE high, complement notTHREEReq"
+       "function": "THREEReq samples 5V on done3 rise. /CLR notN45, /PRE high, complement notTHREEReq"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "done4 samples 5V on notN36 rise. /CLR notN10, /PRE high, complement notdone4"
+       "function": "done4 samples 5V on notN47 rise. /CLR notN24, /PRE high, complement notdone4"
       }
      ],
      "unused": [],
@@ -80085,11 +82771,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "FOURReq samples 5V on done4 rise. /CLR notN41, /PRE high, complement notFOURReq"
+       "function": "FOURReq samples 5V on done4 rise. /CLR notN52, /PRE high, complement notFOURReq"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "ENDReq samples 5V on notN51 rise. /CLR notN56, /PRE high, complement notENDReq"
+       "function": "finishDelayReq samples 5V on notN58 rise. /CLR notN63, /PRE high, complement notfinishDelayReq"
       }
      ],
      "unused": [],
@@ -80099,6 +82785,151 @@
     },
     "rails": {
      "5V": "timeff65V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timeff75V",
+    "reason": "timeff7 5V bypass to GND requires timeff7 5V bypass to GND",
+    "test": "Verify timeff75V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timeff75V",
+     "block": "time",
+     "role": "timeff7 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timeff7 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timeff7",
+    "reason": "ff sections requires 14 5V 7 GND. /CLR/D/CLK//PRE/Q//Q",
+    "test": "Verify timeff7 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timeff7",
+     "block": "time",
+     "role": "ff sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. /CLR/D/CLK//PRE/Q//Q"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC74PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC74PWR",
+     "value_spec": "Dual positive-edge D register",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C6761",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC74PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-ff",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc74.pdf",
+      "revision": "SCLS094F",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC74PWR · package=TSSOP-14 (PW) · suffix=SN74HC74PWR · value_spec=Dual positive-edge D register · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-ff",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C6761.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC74PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C6761 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timeff7",
+     "capacity": 2,
+     "used": [
+      {
+       "slot": "1/2/3/4/5/6",
+       "function": "ENDReq samples 5V on notfinishDelay rise. /CLR notN70, /PRE high, complement notENDReq"
+      }
+     ],
+     "unused": [
+      {
+       "slot": "13/12/11/10/9/8",
+       "function": "D and clock grounded, preset and clear high, outputs open"
+      }
+     ],
+     "bypass": [
+      "timeff75V"
+     ]
+    },
+    "rails": {
+     "5V": "timeff75V"
     },
     "programming": null
    },
@@ -80243,7 +83074,7 @@
       },
       {
        "slot": "5/9/10/11/6/7",
-       "function": "ONE on ONEReq rising at B, A grounded, /CLR notN10, inverse notONE"
+       "function": "ONE on ONEReq rising at B, A grounded, /CLR notN17, inverse notONE"
       }
      ],
      "unused": [],
@@ -80393,11 +83224,11 @@
      "used": [
       {
        "slot": "13/1/2/3/14/15",
-       "function": "TWO on TWOReq rising at B, A grounded, /CLR notN10, inverse notTWO"
+       "function": "TWO on TWOReq rising at B, A grounded, /CLR notN17, inverse notTWO"
       },
       {
        "slot": "5/9/10/11/6/7",
-       "function": "THREE on THREEReq rising at B, A grounded, /CLR notN10, inverse notTHREE"
+       "function": "THREE on THREEReq rising at B, A grounded, /CLR notN17, inverse notTHREE"
       }
      ],
      "unused": [],
@@ -80547,11 +83378,11 @@
      "used": [
       {
        "slot": "13/1/2/3/14/15",
-       "function": "FOUR on FOURReq rising at B, A grounded, /CLR notN10, inverse notFOUR"
+       "function": "FOUR on FOURReq rising at B, A grounded, /CLR notN17, inverse notFOUR"
       },
       {
        "slot": "5/9/10/11/6/7",
-       "function": "END on ENDReq rising at B, A grounded, /CLR notN10, inverse notEND"
+       "function": "finishDelay on finishDelayReq rising at B, A grounded, /CLR notN17, inverse notfinishDelay"
       }
      ],
      "unused": [],
@@ -80561,6 +83392,161 @@
     },
     "rails": {
      "5V": "timetime35V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timetime45V",
+    "reason": "timetime4 5V bypass to GND requires timetime4 5V bypass to GND",
+    "test": "Verify timetime45V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timetime45V",
+     "block": "time",
+     "role": "timetime4 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timetime4 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timetime4",
+    "reason": "time sections requires 16 5V 8 GND. Q/A/B/clear/CX/RXCX, inverse Q on 4 and 12",
+    "test": "Verify timetime4 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timetime4",
+     "block": "time",
+     "role": "time sections",
+     "kind": "ic",
+     "terminals": "16 5V 8 GND. Q/A/B/clear/CX/RXCX, inverse Q on 4 and 12"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "CD74HC221M96",
+     "package": "SOIC-16 (D)",
+     "value_spec": "CD74HC221M96",
+     "tolerance": "See limits, no nominal passive tolerance",
+     "rating": "2 to 6 V supply",
+     "suffix": "CD74HC221M96",
+     "supplier": "JLCPCB",
+     "order_code": "C133954",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CD74HC221M96",
+       "resolve": "Confirm exact package, process and service for C133954 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cd74hc221m96-ds",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/cd74hc221.pdf",
+      "revision": "SCHS166F Rev. F",
+      "date": "2026-12-23",
+      "locator": "index 5, label 6 · Pinout and truth table (index 0 and 1); ratings and DC table (index 3 and 4); pulse width (index 5); figure 6 K factor (index 7)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CD74HC221M96 · C133954 · fact-cd74hc221m96-manufacturer, fact-cd74hc221m96-orderable-identity, fact-cd74hc221m96-pinout, fact-cd74hc221m96-function, fact-cd74hc221m96-absolute-maximum, fact-cd74hc221m96-operating, fact-cd74hc221m96-input-levels, fact-cd74hc221m96-output-high, fact-cd74hc221m96-quiescent, fact-cd74hc221m96-pulse-width, fact-cd74hc221m96-k-factor",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cd74hc221m96-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C133954",
+      "revision": "C133954 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C133954, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CD74HC221M96 · C133954 · fact-cd74hc221m96-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C133954",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "U5 / CD74HC221M96 / C133954",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-ti-cd74hc221m96 / rec-cd74hc221m96",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "allocation": {
+     "instance": "timetime4",
+     "capacity": 2,
+     "used": [
+      {
+       "slot": "13/1/2/3/14/15",
+       "function": "END on ENDReq rising at B, A grounded, /CLR notN65, inverse notEND"
+      }
+     ],
+     "unused": [
+      {
+       "slot": "5/9/10/11/6/7",
+       "function": "A, B, clear low. Outputs and RC pins isolated"
+      }
+     ],
+     "bypass": [
+      "timetime45V"
+     ]
+    },
+    "rails": {
+     "5V": "timetime45V"
     },
     "programming": null
    },
@@ -81918,11 +84904,11 @@
      "used": [
       {
        "slot": "3/1/2",
-       "function": "rateN through switch high on notN13 to sweep feed"
+       "function": "rateN through switch high on notN20 to sweep feed"
       },
       {
        "slot": "14/16/15",
-       "function": "sweep discharge through switch high on N10 to sweep minus"
+       "function": "sweep discharge through switch high on N17 to sweep minus"
       },
       {
        "slot": "11/9/10",

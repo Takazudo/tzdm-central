@@ -90,19 +90,19 @@ CASES = {
     "At the detector, only the final third good return asserts LOCK. Clear within 7 ms of a prolonged error and immediately upon debounced HOLD.",
     "Half tolerance","−100 ln(1 − (2.5 / 11) / 5)",4.652,"ms","100 ms RC with full 5 V logic swing"),
 "P013-Core": ("Place four percussion strokes at 10, 40, 20 and 60 ms and patch END as a cue.",
-    "An old pending crossing might survive a second strike.",
-    "Tune using a 100 ms sweep and strike once. Strike again 30 ms into a new run.",
-    "Hear ONE, THREE, TWO, FOUR within 2 ms of each setting then one END. No old event at 40 or 60 ms in the interrupted run.",
+    "An old pending crossing or a delayed END might survive a second strike.",
+    "Tune using a 100 ms sweep and strike once. Strike again 30 ms into a new run. Repeat the restrike during END and with all four flags held high well beyond END.",
+    "Hear ONE, THREE, TWO, FOUR within 2 ms of each setting then one END. No old event at 40 or 60 ms in the interrupted run. No END after reload until the new fourth voice.",
     "New fourth event","30 + 60",90,"ms","Measured from the original strike, settings include reload"),
 "P013-A": ("Patch VALUE to a filter. Set the third knob to 3 V and the fourth to 4 V.",
     "Overlapping winner windows might bridge two knob outputs.",
-    "Use the four reference delays, then tie THREE and FOUR. Sweep the separation through ±250, ±20, ±2 and ±0.5 µs. Fire FOUR, THREE and TWO 0.5 µs apart. Move the winner, restrike just before and after completion, during END and after END. Assert KILL during selection.",
+    "Use the four reference delays, then tie THREE and FOUR. Sweep the separation through ±250, ±20, ±2 and ±0.5 µs. Fire FOUR, THREE and TWO 0.5 µs apart. Repeat all voice orders at 0.05 µs spacing and check for a missing or early selection. Move the winner, restrike just before and after completion, during END and after END. Assert KILL during selection.",
     "VALUE follows 3 V after THREE and 4 V after FOUR within 30 mV after 2 ms. An exact tie chooses FOUR. Every distinct group must leave its last voice selected even on restrike. The three-way test must select TWO. No old END may return after reload. KILL returns to zero.",
     "Loaded fourth knob","4 × 1000 / (1000 + 2.2 + 0.35)",3.9898,"V","kΩ, provisional switch resistance"),
 "P013-B": ("Drive MIRROR every other stroke. Use a quarter-travel DLY2 and a 100 ms sweep.",
     "A moving direction gate could invert pending delays mid-stroke.",
-    "Toggle MIRROR halfway through a stroke and hold through the next. Repeat with equal delays.",
-    "The first TWO stays near 25.6 ms and the next near 74.7 ms within 2 ms. Exactly four voices fire per uninterrupted run.",
+    "Toggle MIRROR halfway through a stroke and hold through the next. Repeat with equal delays and restrike during END and after the completed sweep.",
+    "The first TWO stays near 25.6 ms and the next near 74.7 ms within 2 ms. Exactly four voices fire per uninterrupted run. No repeated END on the next reload release.",
     "Reflected delay","0.154 + 100 × (0.75 + 0.01) / 1.02",74.664,"ms","At maximum RANGE"),
 "P014-Core": ("Play 40, 120 and 80 ms gates spaced 300 ms apart. Set FIRST to 60 ms at unity scale.",
     "A short gap can corrupt the held width or miss CUT.",
@@ -146,7 +146,7 @@ def story(key):
         values[1] = "Time each interval with fixed current. Divide elapsed voltage by the last valid height, then compare that normalized sweep to a held position."
         values[3] = "Reset loads 0.902 V and parks the sweep. After RUN qualification wait for a fresh SYNC rise or the first internal tick."
         values[7] = "MOVE defaults to zero. Without a cable RATE sets the internal clock. A static patch supplies no new DOWN."
-    if key=="P013-A":
+    if key.startswith("P013"):
         values[2] += " On reload clear playback, retire the previous flags, then sample quiescent. If anything remains pending, suppress the new sweep and retry with a fresh strike."
     return values
 
@@ -161,7 +161,7 @@ Pin 13 sources or sinks through 4.7 kΩ, the strapped 10 kΩ track and the isola
 A 2.2 kΩ preset path with 350 Ω switch needs about 705 ms for 0.1% at nominal capacitance. At 44 µF, 2.222 kΩ plus 350 Ω needs 782 ms. A 1 µA leak loses 25 mV/s at 40 µF and 50 mV/s at 20 µF. At 4 Hz and ÷64 that latter loss gives 3.91% drift at 200 Hz/V and 5.86% at 300 Hz/V. See [loop evidence](evidence.md#flywheel-loop) for the simulated edge states and failed tuning corners. Capture, float leakage and HOLD remain conditional.""",
 13: """A difference stage forms RANGE − 5 V. Add the −0.5 V equivalent through a 1 MΩ leg before restoring polarity. Through 1 MΩ into 10 nF the negative drive makes a full sweep in 50/(5.5 − RANGE) ms with RANGE in volts. Reload is 0.7 × 22 kΩ × 10 nF ≈ 154 µs. Each 10 kΩ setting arm meets two 1 MΩ legs to reference and ground, giving (p + 0.01)/1.02 of full scale. Set p = 1.02(t − 0.154)/100 − 0.01 for a desired t in ms at the slow end. Use about 9.04%, 39.64%, 19.24% and 60.04%.
 
-On reload clear the four flags and clear active shots to create a low gap on immediate restrikes. Each fresh crossing sets its own flag even if the control moves back. {completion} Verify Schmitt delay with the actual thresholds. At minimum sweep a 49 mV margin above zero gives about 89 µs after reload before the first crossing. Independent resistor and capacitor tolerances can move absolute times by over 6% before drive error. Calibrate the timing experiment from the observed slope.""",
+On reload immediately clear active shots and inhibit play. After about 35 µs the 51 kΩ / 1 nF retirement guard clears the old flags. Before starting a fresh sweep require all four flags and both completion requests and timer outputs low. Each fresh crossing sets its own flag even if the control moves back. Only a fresh all-four edge starts the resettable 10 kΩ / 10 nF delay. Its falling edge requests END with play and all four flags high. Both timers reset when play stops. See [restrike evidence](evidence.md#fan-selection). Verify Schmitt delay with the actual thresholds. At minimum sweep a 49 mV margin above zero gives about 89 µs after reload before the first crossing. Independent resistor and capacitor tolerances can move absolute times by over 6% before drive error. Calibrate the timing experiment from the observed slope.""",
 14: """Charge from −5 V through two 1 MΩ resistors into 100 nF. The recording and playback slopes are each 25 V/s nominal. The first falling within edge sets capped, removing charge until opened goes low. Raising CEIL again cannot resume integration. A lower CEIL reached mid-note freezes the existing value without discharging it. CEIL through 4.7 kΩ with 100 kΩ to +5 V gives (100 CEIL + 23.5)/104.7 V. At the next rise, use the chosen basis voltage across SCALE and add half the basis via a buffered divider. Store the result before starting playback. The playback peak is 7.5 V, leaving 3.8 V to the assumed rail. At 7.5 V into 1 kΩ peak dissipation is about 56.3 mW. The minimum of 5 × 2.2/102.2 V gives 4.31 ms. Triggering COPY directly from the live LEN would let the end of a short note change its own playback.
 
 A 100 kΩ / 1 nF extension keeps record erase off across save handoffs. Reject any overlap at the fastest guard corner. The 22 kΩ / 100 nF attack lasts 1.54 ms nominal and also clears playback. Its 1.448 ms short corner exceeds the 1.353 ms required by the 1.5 kΩ playback erase. The 1 kΩ width store needs only 0.980 ms at the same assumed switch corner. An early attack samples busy before the short clear interval and reports CUT. The two independent RC products can scale duration by (1.01 × 1.05)/(0.99 × 0.95) = 1.128 before offsets. Reject a unit missing the width targets and measure both slopes before choosing a tighter capacitor grade. An attack arriving during save is outside the gap limit.""",
@@ -171,12 +171,7 @@ Bias each comparator input toward +5 V through equal 100 kΩ legs. A ±5 mV comp
 }
 
 def detail(key):
-    text = DETAIL[int(key[1:4])]
-    if not key.startswith("P013"):
-        return text
-    completion = ("The completion timer and END shot both reset when play stops." if key=="P013-A"
-                  else "An AND of all four flags passes through 100 kΩ and 1 nF before the END shot.")
-    return text.format(completion=completion)
+    return DETAIL[int(key[1:4])]
 
 
 LIMITS = {
@@ -187,7 +182,7 @@ LIMITS = {
 "P012-A":"HALF feedback requests 512…640 Hz. Even the approximate centre estimate cannot establish the upper boundary. Reject a unit that stalls or slips during a 4→5 Hz step. Logic selection under reset avoids a fractional feedback cycle.",
 "P012-B":"Pin 1 low charges 100 nF through 1 MΩ toward logic high. Compare against TOL/11. Delay discharge by a nominal 69 µs so a rejected interval still holds all three registers clear at its return. Allow at least 1 ms between comparisons for discharge. A 25 nA comparator current through 1 MΩ could move the threshold equivalent by 25 mV, about 0.53 ms near mid-setting. At zero TOL do not infer lock. Loss of both clocks can leave stale history until reset.",
 "P013-Core":"Four crossing flags must all clear before the new sweep. At 30 ms the old ONE and THREE have sounded. The replacement ONE and THREE land near 40 and 50 ms. Probe TWO and FOUR separately to reject false positives at similar times.",
-"P013-A":"Six pair latches sample the slightly delayed higher-numbered flag on each lower-numbered rise. If already high the lower voice fired later. Otherwise the higher wins once present. The 4.7 kΩ / 22 pF paths delay these comparisons about 72 ns at half supply before logic and load. Compare each fired voice against every other fired voice and sample winners together after the last overlapping 3.26 µs window falls, with about 0.69 µs extra delay. Inhibit new hits immediately on reload and retire the old flags after about 35 µs inside the 154 µs reload. Only a fresh all-four edge can start the resettable 70 µs completion delay. Its trailing edge requests END while play and all four flags remain high. Keep selection until another hit or KILL. Each 2.2 kΩ arm limits a two-source conflict to ≈1.15 mA. The 0.25 ms spacing is a physical test point only. Closer distinct voices still require last-event behavior. See [unresolved near ties](evidence.md#fan-selection).",
+"P013-A":"Six pair latches sample the slightly delayed higher-numbered flag on each lower-numbered rise. If already high the lower voice fired later. Otherwise the higher wins once present. The 4.7 kΩ / 22 pF paths delay these comparisons about 72 ns at half supply before logic and load. Compare ONE against TWO, THREE against FOUR, then the two selected voices. A lone fired voice advances automatically. The two-stage choice selects exactly one fired voice for settled comparison bits even in a cycle. Sample after the last overlapping 3.26 µs window falls with about 0.69 µs extra delay. Require the four window delays, three comparison delays, pending and freeze low too before rearming. Keep selection until another hit or KILL. Each 2.2 kΩ arm limits a two-source conflict to ≈1.15 mA. All distinct voices still require last-event behavior. At 0.05 µs the model still selects an earlier voice in 26 of 60 orders. The [bounded arbitration proposal](evidence.md#fan-selection) needs an owner decision. Physical resolution remains open.",
 "P013-B":"Select the buffered live level or +REF minus that level with complementary switches and 10 kΩ guards. Mirror is sampled at strike, ahead of the 154 µs discharge. A 0.1% pair mismatch near full scale can cost 10 mV, about a fifth of the endpoint margin. Qualify both ends and the sampling aperture.",
 "P014-Core":"For 120 ms at unity the adverse RC ratio alone permits 135.3 ms. The proposed ±12 ms test can reject a tolerance corner. At high CEIL measure the clipping knee independently from the playback slope.",
 "P014-A":"A separate end latch triggers only the first qualified expiry after load. Interrupt at 90 ms to test that dropping busy cannot produce an end marker. The maximum nominal 300 ms copy can reach 338 ms under the independent RC screen.",

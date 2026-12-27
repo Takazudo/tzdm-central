@@ -1,8 +1,14 @@
 """Independent timing witnesses and circuit obligations. Run as a module."""
+from copy import deepcopy
 import json
 from math import log, exp, expm1
 from pathlib import Path
 from itertools import permutations, product
+
+if __package__:
+    from .engines import completion, retired, value_selection
+else:
+    from engines import completion, retired, value_selection
 
 ROOT = Path(__file__).resolve().parent
 
@@ -20,23 +26,32 @@ def obligations(rows):
                 failures.append(key+" 8 V/s × 0.3 s = 2.4 V before blanking, versus 3.75 V")
             if key=="P011-B" and ("expired samples 5V on timeout" not in slots or "eraseTrailC" not in parts):
                 failures.append(key+" timeout can fall before period acquisition")
-        if key=="P013-A":
-            if "active samples quiescent" not in slots or "finishDelay on finishDelayReq" not in slots:
-                failures.append(key+" old END can qualify on reload release")
-            if any(parts[f"early{i}C"]["order_code"]!="C105620" for i in (2,3,4)):
-                failures.append(key+" delayed comparison loses distinct 0.5 us arrivals")
         if key.startswith("P012") and ("lead" not in parts or parts["lead"]["order_code"]!="C99782"):
             failures.append(key+" undamped loop")
-        if key=="P013-A" and "before12" not in slots:
-            failures.append(key+" near-tie blind interval")
-            expected = {"retireR":"C861458","retireC":"C163508","finishDelayR":"C98220",
-                        "finishDelayC":"C85973","freezeR":"C110776","freezeC":"C163508"}
-            expected.update({f"early{i}R":"C99782" for i in (2,3,4)})
-            expected.update({f"done{i}OldR":"C99782" for i in range(1,5)})
-            if any(parts.get(i,{}).get("order_code")!=code for i,code in expected.items()):
-                failures.append(key+" END or VALUE timing parts differ from model")
+        if key.startswith("P013"):
+            if "active samples quiescent on notreload rise" not in slots:
+                failures.append(key+" missing retirement check")
+            if "finishDelay on finishDelayReq rising" not in slots or "finishC" in parts:
+                failures.append(key+" stale completion path")
             if "ENDReq samples 5V on notfinishDelay rise" not in slots:
                 failures.append(key+" END needs a new timer edge")
+            expected = {"retireR":"C861458","retireC":"C163508","finishDelayR":"C98220",
+                        "finishDelayC":"C85973","reloadR":"C114065","reloadC":"C85973",
+                        "ENDR":"C122538","ENDC":"C85973"}
+            if key=="P013-A":
+                if any(f"before{i}{j} samples early{j} on done{i} rise" not in slots
+                       for i in range(1,4) for j in range(i+1,5)):
+                    failures.append(key+" missing pair comparison")
+                expected.update(freezeR="C110776",freezeC="C163508")
+                for i in range(1,5):
+                    expected[f"done{i}OldR"] = "C99782"
+                    expected[f"done{i}OldC"] = "C163508"
+                    if i>1:
+                        expected[f"early{i}R"] = "C99782"
+                        expected[f"early{i}C"] = "C105620"
+            for name,code in expected.items():
+                if parts.get(name,{}).get("order_code")!=code:
+                    failures.append(key+" wrong timing part "+name)
         if key.startswith("P014"):
             if parts["attackR"]["order_code"]!="C114065":
                 failures.append(key+" 1.3167 ms < 1.3527 ms erase")
@@ -165,6 +180,116 @@ def tailor():
     print("Erase and save ms",erase,save,"minimum attack",1.54*.99*.95)
 
 
+def fan_negatives(rows):
+    """One defect per copy. Bypass unrelated schema checks and require the right diagnostic."""
+    rejected = 0
+    for row in rows:
+        key = row["key"]
+        if not key.startswith("P013"):
+            continue
+        changes = [
+            ("active samples quiescent","active samples 5V","missing retirement check"),
+            ("ENDReq samples 5V on notfinishDelay","ENDReq samples 5V on notreload","END needs a new timer edge"),
+            ("finishDelay on finishDelayReq","finishDelay on reloadReq","stale completion path")]
+        names = ["retireR","retireC","finishDelayR","finishDelayC","reloadR","reloadC","ENDR","ENDC"]
+        if key=="P013-A":
+            changes.append(("before12 samples early2","before12 samples done2","missing pair comparison"))
+            names += ["early2R","early3C","freezeR","freezeC","done4OldR","done1OldC"]
+        for old,new,message in changes+[(n,None,"wrong timing part "+n) for n in names]:
+            bad = deepcopy(row)
+            pop = bad["population"]
+            if new is None:
+                line = next(l for l in pop["lines"] if old in l["instances"])
+                line["order_code"] = "C122538" if old!="ENDR" else "C861458"
+            else:
+                item = next(x for a in pop["channels"] for x in a["used"] if old in x["function"])
+                item["function"] = item["function"].replace(old,new)
+            try:
+                obligations([bad])
+            except ValueError as error:
+                assert key+" "+message in str(error).splitlines(),(key,old,error)
+                rejected += 1
+            else:
+                raise AssertionError((key,"accepted",old))
+    assert rejected==40
+    print("Rejected independent Fan defects",rejected)
+
+
+class BooleanProbe:
+    """Check the same decisions used by the proposal with settled logic levels."""
+    def __init__(self,high=()):
+        self.high = high
+        self.timers = {}
+
+    def read(self,x):
+        return x in self.high if isinstance(x,str) else x
+
+    def neg(self,x):
+        return not self.read(x)
+
+    def both(self,x,y):
+        return self.read(x) and self.read(y)
+
+    def either(self,x,y):
+        return self.read(x) or self.read(y)
+
+    def shot(self,name,edge,r,c,clear):
+        self.timers[name] = (edge,clear)
+        return name
+
+
+def fan_logic():
+    for version in ("Core","A","B"):
+        flags = ["done"+str(i) for i in range(1,5)]
+        other = ["old1","old2","old3","old4","early2","early3","early4","pending","freeze"] if version=="A" else []
+        assert retired(BooleanProbe(),flags,other)
+        for stale in flags+other+["finishDelayReq","finishDelay","ENDReq","END"]:
+            assert not retired(BooleanProbe({stale}),flags,other)
+    for state in product((False,True),repeat=6):
+        play,delay,*flags = state
+        probe = BooleanProbe({"finishDelay"} if delay else set())
+        completion(probe,play,flags)
+        assert probe.timers["finishDelay"]==(all(flags),play)
+        assert probe.timers["END"]==(not delay,play and all(flags))
+
+    # Independent reference chooses a finalist by index, never by ANDing
+    # all three comparisons. Exercise even inconsistent pair orderings.
+    pairs = [(i,j) for i in range(4) for j in range(i+1,4)]
+    for flags in product((False,True),repeat=4):
+        for bits in product((False,True),repeat=6):
+            after = dict(zip(pairs,bits))
+            def later(i,j):
+                if i is None or not flags[i]:
+                    return j
+                if j is None or not flags[j]:
+                    return i
+                return i if after[i,j] else j
+            index = later(later(0,1),later(2,3))
+            result = value_selection(BooleanProbe(),flags,after)
+            assert sum(result)==int(any(flags)) and all(not x or flags[i] for i,x in enumerate(result))
+            if any(flags):
+                assert result[index]
+    print("Fan decisions: 33 stale inputs, 64 timer states, 1024 arbitration states")
+
+
+def decision_bound():
+    # Conditional owner proposal only. Times in ns. Even grant arbitrary
+    # comparison bits inside ±400 ns, while requiring correct order outside.
+    pairs = [(i,j) for i in range(4) for j in range(i+1,4)]
+    count = worst = 0
+    for times in product((0,50,400,401,800,801),repeat=4):
+        choices = [(False,True) if abs(times[i]-times[j])<=400 else (times[i]>times[j],)
+                   for i,j in pairs]
+        for bits in product(*choices):
+            result = value_selection(BooleanProbe(),[True]*4,dict(zip(pairs,bits)))
+            lag = max(times)-times[result.index(True)]
+            assert lag<=800
+            worst = max(worst,lag)
+            count += 1
+    assert worst==800
+    print("Conditional comparison cases",count,"worst lag ns",worst)
+
+
 def fan():
     # Times in µs. Use the commercial 4.5 V Schmitt limits as a screen.
     rise = [1.55/4.5,3.15/4.5]
@@ -177,14 +302,31 @@ def fan():
     retired = up(100,.5)
     stale_until = retired+down(100,fall[0])
     assert retired<154<stale_until
+    # Even immediate flag clearing in Core/B left a charged completion
+    # input high at play release. This old level gate fires with no voices.
+    core_until = down(100,fall[0])
+    assert 154<core_until
+    def legacy_end(clear_time,reload,threshold):
+        # Full old capacitor discharges once flags clear. The old request
+        # sees the rising level of play AND delayed completion at release.
+        previous = False
+        events = []
+        for t in (0,reload,reload+100):
+            level = exp(-max(t-clear_time,0)/100)
+            request = t>=reload and level>threshold
+            if request and not previous:
+                events.append(t)
+            previous = request
+        return events
+    assert legacy_end(0,154,fall[0])==[154]
+    assert legacy_end(retired,154,fall[0])==[154]
+    assert not legacy_end(0,154,fall[1])
 
     # Old completion request, pulse and trailing edge are cleared by play low.
     # Sweep independent threshold and component endpoints including a strike
     # just after the last event, during the delay, during END and after END.
     def rearm(stale,kill=False):
         return not kill and not any(stale)
-    for i in range(17):
-        assert not rearm([n==i for n in range(17)])
     assert not rearm([],True)
     trials = 0
     slack = []
@@ -231,10 +373,10 @@ def fan():
             assert [t for t in events if t>=reload]==[reload+470]
             assert [t for t in events if t<reload]==([.08] if 0<=age<70 and clear_delay<.12 else [])
             trials += 1
-    print("Old END high until µs",stale_until,"retirement trials",trials,
+    print("Old Core/B and A END high until µs",core_until,stale_until,"retirement trials",trials,
           "minimum sample and rearm slack µs",*[min(x) for x in zip(*slack)])
 
-    def run(hits,reload=None,kill=None,delay=4.7*.022*log(2)):
+    def run(hits,reload=None,kill=None,delay=4.7*.022*log(2),legacy=False):
         arrivals = {i:t for t,i in hits if (reload is None or t<reload) and (kill is None or t<kill)}
         winners = []
         for t in sorted(set(arrivals.values())):
@@ -248,19 +390,26 @@ def fan():
             def beats(i,j):
                 lo,hi = sorted((i,j))
                 return (i==lo)==(arrivals[hi]+delay<arrivals[lo])
-            winners.append([i for i in present if all(beats(i,j) for j in present if i!=j)])
+            if legacy:
+                winners.append([i for i in present if all(beats(i,j) for j in present if i!=j)])
+            else:
+                flags = [i in present for i in range(1,5)]
+                after = {(i,j): flags[i] and flags[j] and beats(i+1,j+1)
+                         for i in range(4) for j in range(i+1,4)}
+                chosen = value_selection(BooleanProbe(),flags,after)
+                winners.append([i+1 for i,active in enumerate(chosen) if active])
         if kill is not None:
             winners.append([])
         return winners
 
     reverse = [(0,4),(.5,3)]
     chain = reverse+[(1,2)]
-    assert run(reverse,delay=log(2))==[[4]]
-    assert run(chain,delay=log(2))==[[]]
+    assert run(reverse,delay=log(2),legacy=True)==[[4]]
+    assert run(chain,delay=log(2),legacy=True)==[[]]
     # Include 0…20 pF load beyond the 22 pF part, 2×31 ns gate delays,
     # 25 ns setup and 50 ns relative timing allowance on distinct events.
     bound = up(4.7*1.01*(.022*1.05+.020),max(rise))+.062+.025+.050
-    assert bound<.5
+    assert bound<.4
     for size in range(2,5):
         for order in permutations(range(1,5),size):
             for gap in (500,250,100,20,2,.5):
@@ -271,10 +420,24 @@ def fan():
     assert run([(0,4),(2,3),(20,1)],reload=3)==[[3]]
     assert run([(0,4),(2,3)],kill=3)==[[]]
     assert run([(0,4),(2,3)],kill=30)==[[3],[]]
-    # Sub-aperture order and cyclic pair results are still physical holds.
+    # The physical latest-distinct criterion still fails in close groups.
+    groups = [o for n in range(2,5) for o in permutations(range(1,5),n)]
+    old_empty = old_wrong = wrong = 0
+    for order in groups:
+        hits = [(i*.05,voice) for i,voice in enumerate(order)]
+        old = run(hits,legacy=True)[-1]
+        old_empty += not old
+        old_wrong += bool(old) and old!=[order[-1]]
+        current = run(hits)[-1]
+        assert len(current)==1 and current[0] in order
+        wrong += current!=[order[-1]]
+        assert run([(0,voice) for voice in order])[-1]==[max(order)]
+    assert (old_empty,old_wrong)==(8,22)
     assert run([(0,4),(.05,3)])==[[4]]
-    assert run([(0,4),(.05,3),(.1,2)])==[[]]
-    print("VALUE sensitivity screen µs",bound,"unresolved 0.05 µs and three-way order")
+    assert run([(0,4),(.05,3),(.1,2)])==[[2]]
+    assert wrong==26
+    print("VALUE screen µs",bound,"at 0.05 µs old empty/wrong",old_empty,old_wrong,
+          "new empty/wrong",0,wrong)
 
 
 def loop(n,r,d,c=40,k=200,phi=0,initial=4,ref=5,stop=15,pfd=0):
@@ -377,6 +540,9 @@ def flywheel():
 
 def audit(rows):
     obligations(rows)
+    fan_negatives(rows)
+    fan_logic()
+    decision_bound()
     elastic()
     flywheel()
     fan()
