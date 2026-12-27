@@ -4,6 +4,7 @@ from copy import deepcopy
 import json
 from math import cosh, exp, isclose, log, pi, sqrt
 from .build import build, totals
+from .regression import regressions
 from .parts import ROOT, API
 from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
@@ -156,8 +157,9 @@ def run():
         except ValueError:
             continue
         raise AssertionError("Accepted bad "+field)
+    regressions(rows)
     physics()
-    print("C10 checks passed • 15 panels, six negative cases,",
+    print("C10 checks passed • 15 panels, six structural mutations,",
           sum(len(r["controls"]) for r in rows),"controls,",
           sum(totals(r)[-1]<0 for r in rows),"negative hot margins")
 

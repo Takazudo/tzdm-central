@@ -7,7 +7,7 @@ Choose a patch to see its signal path, playing states, calculated limits, test a
 | Option | Instrument | Front | Fitted | IC | Used | Parked | Pairs | Gaps | Route open | Insert | mA + | mA − | Hot margin |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [P046-Core](P046-Core.md) | Strike Position Bar | 11 | 247 | 21 | 59 | 13 | 9 | 10 | 247 | 0 | 108.293 | 82.05 | -12.293 |
-| [P046-A](P046-A.md) | Strike Position Bar | 12 | 270 | 24 | 68 | 14 | 9 | 10 | 270 | 0 | 111.653 | 82.15 | -15.653 |
+| [P046-A](P046-A.md) | Strike Position Bar | 12 | 273 | 24 | 71 | 13 | 9 | 10 | 273 | 0 | 110.023 | 82.15 | -14.023 |
 | [P046-B](P046-B.md) | Strike Position Bar | 12 | 263 | 24 | 67 | 15 | 9 | 10 | 263 | 0 | 117.538 | 85.1 | -21.538 |
 | [P047-Core](P047-Core.md) | Plucked Charge Line | 10 | 210 | 21 | 46 | 14 | 8 | 14 | 209 | 1 | 94.913 | 60.05 | 1.087 |
 | [P047-A](P047-A.md) | Plucked Charge Line | 11 | 235 | 24 | 52 | 18 | 9 | 15 | 234 | 1 | 100.593 | 63.1 | -4.593 |

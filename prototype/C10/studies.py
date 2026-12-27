@@ -11,10 +11,10 @@ CASES={
           "EXC sums with the pulse. A simultaneous movement can split the pulse between zones."),
 "46A":("Let the bar ring, tap DAMP during the tail, then strike again immediately.",
        "Stored brake time steals the next attack.",
-       "Compare a dry hit with a DAMP edge 20 ms later and another STRIKE after 5 ms. Repeat coincident edges and across power-up.",
-       "During a brake see ≥20 dB decay within 2 ms. The next peak returns within 2 dB of dry. No second hit on release.",
-       "DAMP rising while STRIKE is low initiates about 26 ms of 22 kΩ shunts on both states of each mode. The rearm comparator clears the timer when STRIKE is high.",
-       "STRIKE has priority after comparator delay. A held DAMP does not request another window. Reject any trigger on clear release."),
+       "Compare dry with DAMP at +20 ms and STRIKE 5 ms later. Hold DAMP across two further strikes and the 26 ms timeout. Sweep DAMP through both STRIKE edges, including coincidence and ±1, ±10 and ±100 µs. Repeat with DAMP entirely inside STRIKE, release in either order and try a fresh DAMP after idle. Probe pins 2, 3, 13 and 5 through startup too.",
+       "See ≥20 dB decay within 2 ms of a free brake and the next peak within 2 dB of dry. Pin 13 must clear within 20 µs of STRIKE at the collector, stay low through overlap and release, then fire once per eligible new edge. No second hit on release.",
+       "When armed, a fresh DAMP rise starts about 26 ms of 22 kΩ shunts across all six states. STRIKE cancels the window. The interlock holds clear low through any overlap until both gates are low.",
+       "STRIKE wins simultaneous rises after propagation. Holding DAMP through STRIKE release cannot request another brake. Check the release aperture separately."),
 "46B":("Strike near one end. Keep POS fixed while moving PICK through the centre and back.",
        "A pickup switch unloads a resonator or substitutes for strike weighting.",
        "Track midX and BODY simultaneously on an end strike. Move PICK during decay. Repeat an actual centre strike.",
@@ -104,7 +104,11 @@ For R = 100, 51 and 22 kΩ, the first two cells use E and the third uses 50/61 �
     "hit, malletMiddle, topDrive, edge","262 µs estimated strike, allow ≥2 ms between rising edges. Weight changes remain live throughout the pulse.",
     "Start with STRIKE low. Ignore any startup click and wait for all three states to decay.",
     "Remove drive and allow passive leakage to clear both states of each mode."),
-47:("""The detector charges through 1 kΩ and a diode during the 262 µs pulse. With a 0.65 V diode model and 100 nF, the peak is about 4 V. It falls with τ = 10 ms. The threshold 2.55 − 0.425 BURST spans 2.55…0.425 V, giving about 4.5…22.4 ms after charging. PICK sets E = 20(5−PICK)/51 V. The send summer injects 0.05 G(E) × (noiseAC + EXC) while open. With white pulses centred near ±2.5 V, full pick alone requests up to 125 mV peak before filtering. Coincident external drive can exceed the delay swing. Reduce PICK on distortion.
+47:("""The detector charges through 1 kΩ and a diode during the 262 µs pulse. With a 0.65 V diode model and 100 nF, the peak is about 4 V. It falls with τ = 10 ms. The threshold 2.55 − 0.425 BURST spans 2.55…0.425 V, giving about 4.5…22.4 ms after charging. PICK sets E = 20(5−PICK)/51 V. For open burst and an empty line, pluck = −(10/100)(noiseAC + EXC). The switched signal sees 51 kΩ in parallel with 1 MΩ. With 350 Ω assumed on, transfer L ≈ 0.99284. The picked cell produces −(51/51)G(E) times burst. The send summer uses 10 kΩ feedback and two independent 20 kΩ inputs. Injection is therefore **−0.05 L G(E)** per source. The return leg still contributes −0.5 times its signed signal. Closing the window leaves a 1 MΩ pull to ground.
+
+With noiseAC alone at ±2.5 V and full PICK the prefilter target is 125 mV peak ideally, about 124 mV with that switch. Resistor corners alone scale the ideal result by 0.9675…1.0335 using 1% on 10 and 20 kΩ and 0.1% on 51 and 100 kΩ. Verify gain and EC error separately. A same-sign 5 V EXC gives 0.75 V at pluck, 14.7 µA into the cell and up to 375 mV nominal injection before return. The delay sheet gives 0.36 V at 2.5% THD, 40 kHz clock and 1 kHz input with unclear swing convention. Its 0.25 Vrms distortion example cannot establish a peak limit for this bias or waveform.
+
+Use 200 mV peak as a provisional screening target at pin 3 around bias. Even white alone can request 330 mV with coherent repeats at the estimated loop maximum. Start coincident plucks at PICK = 3 V and high LOSS. Recheck with low LOSS. The coherent estimate then reaches 64 mV at maximum loop, before switching, gain spread, bias error and filter transients. Measure actual clipping and reduce PICK on distortion. Check the first packet separately with high LOSS and known noiseAC and EXC steps, one at a time. Require inverted gain within 10% of −0.05 at full PICK before the filters, including both INVERT states or TOUCH levels where present. Reject clipping at the reduced starting drive.
 
 The timer demand H = (50 + 5 LENGTH + L-CV)/21 V settles through 4.76 kΩ and 100 nF. Assume thresholds H and H/2. In µs, T = 9.4 ln[(5−H/2)/(5−H)] + 4.7 ln 2. Predicted CP = 500/T kHz after division, 40.85…79.98 kHz. Delay is 512/CP ms with CP in kHz. This spans 6.40…12.53 ms. Clock range, duty, non-overlap and VGG remain gating questions. Check both phases at load before evaluating pitch.
 
@@ -160,10 +164,21 @@ def numbers(n,v):
         add("Middle drive outside node","5 × 0.1 × 0.51",.255,"V","Magnitude of a lone hit at the acceleration sum")
         add("Highest upper frequency","G(50/61−0.5−0.05−0.25)/(2π × 22 kΩ × 10 nF)",1e5*gain(50/61-.8)/(2*pi*22),"Hz","Nominal extreme controls, check adverse EC sign")
         if v=="A":
+            add("Clear assertion RC estimate","−ln(0.30) × (4.7 + 2.2 + 2.2) × 1.01 × 1.05",
+                -log(.3)*9.1*1.01*1.05,"µs","1 nF each, 70% rising threshold model. Verify propagation separately")
+            add("Guard discharge estimate","−ln(0.20) × 2.2 × 1.01 × 1.05",
+                -log(.2)*2.2*1.01*1.05,"µs","20% falling threshold model, starting with guard fully charged")
             add("Brake residual time to −20 dB","ln(10) × (22000 + 350) × 10 nF",log(10)*.2235,"ms","350 Ω assumed on resistance on both states")
         if v=="B":
             add("End pickup boost","20 log10(2)",6.0206,"dB","Two equal legs, no clipping")
     if n==47:
+        loop=10**.2*20/51
+        add("Open injection","(−10/100) × (−51/51) × (−10/20)",-.05,"V/V","Per input, G = 1, ideal switch, ignore compensation poles")
+        add("Noise alone","2500 × 0.05",125,"mV peak","Full PICK, empty line, ideal switch")
+        add("Loaded injection","125 / (1 + 350 × (1/51000 + 1/1000000))",125/(1+350*(1/51000+1/1e6)),
+            "mV peak","Full PICK, noise alone, assumed switch resistance")
+        add("Coherent overlap","375 / (1 − loop)",375/(1-loop),"mV peak","Full pick plus EXC, ideal linear estimate exceeds screening target")
+        add("Reduced overlap","375 G(40/51) / (1 − loop)",375*gain(40/51)/(1-loop),"mV peak","3 V PICK, ideal switch, steady coherent stress scenario")
         add("First packet","1024/(2 × 50000)",.01024,"s","50 kHz per phase before group delay")
         add("Worst nominal recirculation","10^(4/20) × 20/51",10**.2*20/51,"V/V","Both branches coherent, unity loss cell and +4 dB insertion")
         if v=="A":
@@ -203,7 +218,7 @@ PATHS={
     50: "AIR + BREATH → air ─┬→ hysteresis ← VENT + V-CV\n                    │      └→ complementary jet switches and losses\nNOISE2 → HISS → air gain → WIND → selected mode → PIPE"
 }
 EXTRA={
-    "46A":"DAMP → cleared timer → six shunts. STRIKE → rearm comparator → timer clear.",
+    "46A":"DAMP → B of timer → BRAKE → six shunts. STRIKE and DAMP → NAND interlock → guarded timer clear.",
     "46B":"PICK → window → mid and high pickup legs after storage.",
     "47A":"INVERT → parallel signed current legs between feedback and send.",
     "47B":"TOUCH → second loss cell between feedback and send.",
@@ -214,3 +229,16 @@ EXTRA={
     "50A":"BORE → paired additional current legs on the upper mode.",
     "50B":"TONGUE → unblocked comparator → series break before WIND."
 }
+
+INTERLOCK = """The CD74HC221 can fire on clear release with A low and B high. The two middle Schmitt NANDs remember a strike. Once settled, LOCK(next) = sensed STRIKE OR (LOCK AND DAMP). The last gate inverts the filtered LOCK to drive active-low clear. STRIKE also drives the independent hit half directly.
+
+| Condition | Pin 3 and brake response |
+|---|---|
+| Both low after startup or cancelled window | After the guard, clear high with B low. Wait for a new rise |
+| Armed, DAMP rises alone | Pin 13 rises once. DAMP falling does not shorten the pulse. Further rises during the pulse are ignored |
+| Timeout with DAMP still high | Pin 13 stays low until DAMP falls and rises again |
+| STRIKE high, including simultaneous rises | LOCK sets, pin 3 falls and cancels any transient brake. The hit proceeds independently |
+| STRIKE falls first, DAMP high | Feedback keeps LOCK high. Repeated hits leave the brake off |
+| DAMP falls first or pulses during STRIKE | STRIKE still holds clear low. With both low the guard discharges and B is already low on rearm |
+
+The 2.2 kΩ and 1 nF sense branch delays a falling STRIKE so a coincident rising DAMP can reach the hold gate. The second 2.2 kΩ and 1 nF guard delays clear release past the falling B edge. Estimate τ = 6.9 µs for sensed rise including the 4.7 kΩ pull-up, 2.2 µs for sensed fall and each guard edge. A 20 µs brake overlap costs about 0.78 dB at 22.35 kΩ and 10 nF. Check the real peak including switching. Treat skew near STRIKE release as an asynchronous arbitration risk. A genuinely new DAMP after both have gone low may brake the new note. Reject a second or delayed window from an overlapping gate, including a glitch at clear release. Verify thresholds, loading, comparator recovery and propagation on both sides of coincidence."""

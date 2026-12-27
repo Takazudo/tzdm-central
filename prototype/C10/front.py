@@ -35,6 +35,35 @@ TO_EXC={46:"STRIKE POS P-CV EXC HARD DAMP",47:"PLUCK EXC BURST PICK",
         50:"AIR VENT HISS BREATH V-CV TONGUE"}
 
 
+# The shared logic recipe screens a fixed 2 V drop. The delay line draws
+# more. Keep the dependent threshold, gate and pulse obligations explicit
+# for this family only, using the same parts and terminal assignments.
+LINE_MA={"Core":20.76,"A":22.39,"B":21.89}
+
+
+def line_supply(p,v):
+    i=LINE_MA[v]
+    p.rc("logicFilter","100",f"VCC to regulator input at {i} mA, {i*i*.101:.4f} mW at 101 Ω",
+         round(i*.101,6))
+    rails={"input":p.rc("regInput","1u","filtered VCC to ground"),
+           "output":p.rc("regOutput","10u","5V to ground",5.25)}
+    p.part("lineReg","C87360","ic","logic","8 filtered VCC, 1 +5 V, 2/3/6/7 ground, 4/5 open",
+           allocation=dict(instance="lineReg",capacity=1,used=[dict(slot="1",function="Supply local 5V")],
+                           unused=[],bypass=list(rails.values())),rails=rails,programming=None)
+    p.rc("crefTop","20k","5V to CREF",5.25)
+    p.rc("crefFoot","10k","CREF to ground",5.25)
+    p.rc("crefCap","100n","CREF to ground",5.25)
+
+
+def line_gate(p,c,label):
+    p.part(c+"Panel","C56407603","front","input","S ground, T signal, TN 0 V",control=c,normal="0 V")
+    p.rc(c+"Load","100k1",label+" tip to ground")
+    p.rc(c+"Limit","100k1",label+" tip to "+label+" plus")
+    p.part(c+"Clamp","C47546","discrete","gate clamp","1 ground, 2 VCC, 3 "+label+" plus")
+    p.rc(c+"Hyst","1M",label+" collector to "+label+" plus")
+    p.cmp(label,label+" plus","CREF")
+
+
 def front(p,n,v,ids):
     p.block("rack","engine","power","Protect the rack and derive references",
             "±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.",
@@ -49,9 +78,11 @@ def front(p,n,v,ids):
     logic=n!=49 or v!="Core"
     threshold=gates or n==50 or (n==49 and v=="A")
     for r,use in [("power",True),("reference",True),("logic",logic),("threshold",threshold)]:
-        if use:
+        if use and not (n==47 and r in ("logic","threshold")):
             p.call(r,"rack",r)
     p.home="rack"
+    if n==47:
+        line_supply(p,v)
     p.part("negCatch","C47460","discrete","Negative rail rise clamp",
            "VEE anode to ground cathode. Additional catch during asymmetric start")
     p.cross("rack","hands","power",["VCC","VEE","GND","+REF"]+
@@ -125,7 +156,9 @@ def front(p,n,v,ids):
             p.rc(label+"limit","1k",label+" common to "+label,5.3)
             p.rc(label+"off","10k",label+" to ground")
             p.rc(label+"filter","100n",label+" to ground")
-        if recipe:
+        if n==47 and recipe=="gate":
+            line_gate(p,c,label)
+        elif recipe:
             p.call(recipe,home,c,control=c)
         path=(dest,"send",domain) if prefix=="o" else ("hands",dest,domain)
         paths.setdefault(path,[]).append(label)

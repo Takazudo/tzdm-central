@@ -68,10 +68,19 @@ def bar(p,v):
     p.cell("upperHit","topDrive","edge")
     p.home="excite"
     if v=="A":
-        p.cmp("rearm","CREF","STRIKE")
+        # Clear release with B still high triggers a 221. Hold clear through overlap.
+        p.rc("senseR","2k2","STRIKE to sensed",5.3)
+        p.rc("senseC","1n","sensed to GND",5.3)
+        p.rc("guardR","2k2","LOCK to guard",5.3)
+        p.rc("guardC","1n","guard to GND",5.3)
+        p.ic("interlock","lock","14 5V, 7 GND. A/B/Y in each slot",
+             [dict(slot="1/2/3",function="quiet = NAND(sensed,sensed)"),
+              dict(slot="4/5/6",function="LOCK = NAND(quiet,keep)"),
+              dict(slot="9/10/8",function="keep = NAND(LOCK,DAMP)"),
+              dict(slot="12/13/11",function="rearm = NAND(guard,guard)")],[],["5V"])
         p.ic("damper","C133954",
              "16 5V, 8 GND, 1 low, 2 DAMP, 3 rearm, 13 BRAKE, 4 open. 14 CX and 15 RXCX. 9 low, 10 STRIKE, 11 high, 5 strikePulse Q, 6 CX, 7 RXCX, 12 open",
-             [dict(slot="13/1/2/3/14/15",function="Clear damping window while STRIKE high"),
+             [dict(slot="13/1/2/3/14/15",function="DAMP rising only when armed. STRIKE holds clear low through DAMP overlap"),
               dict(slot="5/9/10/11/6/7",function="Non-retriggerable strikePulse Q")],[],["5V"])
         p.rc("strikeR","37k4","5V to damper 7")
         p.rc("strikeC","10n","damper 6 to 7")
@@ -101,7 +110,12 @@ def bar(p,v):
 def line(p,v):
     p.home="excite"
     noise(p)
-    p.call("pulse","excite","pluckPulse")
+    p.ic("pluckPulse","C133954",
+         "16 5V, 8 GND, 1 low, 2 PLUCK, 3 high, 13 pluckPulse Q, 4 open, 14 CX, 15 RXCX",
+         [dict(slot="13/1/2/3/14/15",function="PLUCK rising to pluckPulse Q")],
+         [dict(slot="5/9/10/11/6/7",function="9/10/11 low, 5/12 and 6/7 isolated")],["5V"])
+    p.rc("pluckTiming","37k4","5V to pluckPulse 15",5.25)
+    p.rc("pluckCap","10n","pluckPulse 14 to 15",5.25)
     p.rc("charge","1k","pluckPulse Q to burst diode",5.3)
     p.part("burstDiode","C2500","discrete","Peak detector","1 charge, 3 envelope, 2 open")
     p.rc("memory","100n","envelope to ground")
@@ -158,7 +172,7 @@ def line(p,v):
         p.tap("touchEC","touchLogic","10k","10k")
         p.cell("touched","feedback","touchEC")
         send=p.inv("restore",("touched","51k"),fb="51k")
-    p.inv("send",("picked","100k"),(send,"20k"),fb="10k")
+    p.inv("send",("picked","20k"),(send,"20k"),fb="10k")
     p.lp("aa1","send","51k","1n")
     p.lp("filteredSend","aa1","51k","1n")
     p.inv("STRING",("colour","10k"))

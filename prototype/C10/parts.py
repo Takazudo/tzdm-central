@@ -11,7 +11,7 @@ REG = API["recipes"]["PARTS"]
 HUB = ROOT.parents[1]
 USAGE = json.loads((HUB / "catalog/usage.json").read_text())
 BASE = "f4d617be44ae93662578301b24a5e621a1c5b227"
-VALUES = {"1k":"C110776", "2k2":"C114662", "4k7":"C99782", "8k2":"C114637",
+VALUES = {"100":"C105588", "100k1":"C14675", "1k":"C110776", "2k2":"C114662", "4k7":"C99782", "8k2":"C114637",
           "10k":"C98220", "20k":"C105575", "22k":"C114065", "37k4":"C163425",
           "51k":"C861458", "100k":"C122538", "1M":"C105578", "22p":"C105620",
           "1n":"C163508", "10n":"C85973", "100n":"C14663", "1u":"C15849", "10u":"C13585"}
@@ -22,6 +22,8 @@ LOCAL = {
 }
 TI = "https://www.ti.com/lit/ds/symlink/"
 DATA = {
+    "lock": ("Texas Instruments","SN74HC132PWR","TSSOP-14 (PW)","quad Schmitt NAND","2–6 V",
+             "C132995",TI+"sn74hc132.pdf","SCLS034H","PW pin functions, thresholds, truth table and orderable addendum"),
     "quad": ("Texas Instruments","OPA4991IPWR","TSSOP-14 PW","quad voltage amplifier","2.7–40 V total",
              "C2873620",TI+"opa4991.pdf","SBOS969F","PW pins, electrical characteristics IQ and package addendum"),
     "mux": ("Texas Instruments","TMUX6112PWR","TSSOP-16 PW","four high-true SPST","±5 to ±17 V",
@@ -91,7 +93,8 @@ def choose(code):
                tokens("manufacturer mpn package suffix value_spec tolerance rating")+" · Identity and nominal envelope only",
                "PASS - primary-source confirmed" if established else "NEEDS BENCH",
                ds["retrieval_date"] if code in LOCAL else "2026-12-27")
-    vendor_url = {"mux":"https://jlcpcb.com/partdetail/C2673384","noise":"https://electricdruid.net/product/noise2-white-pink-generator/",
+    vendor_url = {"lock":"https://www.lcsc.com/product-detail/Gates_Texas-Instruments_C132995.html",
+                  "mux":"https://jlcpcb.com/partdetail/C2673384","noise":"https://electricdruid.net/product/noise2-white-pink-generator/",
                   "cell":"https://www.thonk.co.uk/shop/ssi2164/",
                   "bbd":"https://www.cabintechglobal.com/prod-v3207d.html",
                   "driver":"https://www.cabintechglobal.com/v3102d"}.get(code,"https://www.lcsc.com/product-detail/"+order+".html")

@@ -75,7 +75,12 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | upperHit Z to GND | 560 pF C0G | ±5% | 50 V | YAGEO | CC0603JRNPO9BN561 | 0603 | C107054 | unresolved | 1 | upperHitz | assembly |
 | engine | upperHit to upperHit virtual earth | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | upperHitreturn | assembly |
 | engine | upperHit feedback capacitor | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | upperHitpole | assembly |
-| engine | 5V to rearm collector | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | rearmpull | assembly |
+| engine | STRIKE to sensed | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | unresolved | 1 | senseR | assembly |
+| engine | sensed to GND | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | senseC | assembly |
+| engine | LOCK to guard | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | unresolved | 1 | guardR | assembly |
+| engine | guard to GND | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | guardC | assembly |
+| engine | interlock 5V bypass to ground | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | interlock5V | assembly |
+| engine | lock functions | quad Schmitt NAND | Device limits by parameter | 2–6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | interlock | assembly |
 | engine | damper 5V bypass to ground | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | damper5V | assembly |
 | engine | C133954 functions | CD74HC221M96 | See limits, no nominal passive tolerance | 2 to 6 V supply | Texas Instruments | CD74HC221M96 | SOIC-16 (D) | C133954 | unresolved | 1 | damper | assembly |
 | engine | 5V to damper 7 | 37.4k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0737K4L | 0603 | C163425 | unresolved | 1 | strikeR | assembly |
@@ -190,8 +195,6 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | quad functions | quad voltage amplifier | Device limits by parameter | 2.7–40 V total | Texas Instruments | OPA4991IPWR | TSSOP-14 PW | C2873620 | unresolved | 1 | excitequad2 | assembly |
 | engine | exciteC28697771 VCC bypass to ground | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | exciteC28697771VCC | assembly |
 | engine | C2869777 functions | LM393BIPWR | See limits, no nominal passive tolerance | 36 V supply limit, common mode ≤ VCC minus 2 V over temperature | Texas Instruments | LM393BIPWR | TSSOP-8 (PW) | C2869777 | unresolved | 1 | exciteC28697771 | assembly |
-| engine | exciteC28697772 VCC bypass to ground | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | exciteC28697772VCC | assembly |
-| engine | C2869777 functions | LM393BIPWR | See limits, no nominal passive tolerance | 36 V supply limit, common mode ≤ VCC minus 2 V over temperature | Texas Instruments | LM393BIPWR | TSSOP-8 (PW) | C2869777 | unresolved | 1 | exciteC28697772 | assembly |
 | engine | excitemux1 VCC bypass to ground | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | excitemux1VCC | assembly |
 | engine | excitemux1 VEE bypass to ground | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | excitemux1VEE | assembly |
 | engine | mux functions | four high-true SPST | Device limits by parameter | ±5 to ±17 V | Texas Instruments | TMUX6112PWR | TSSOP-16 PW | C2673384 | unresolved | 1 | excitemux1 | assembly |
@@ -226,7 +229,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | bodymux2 VEE bypass to ground | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | bodymux2VEE | assembly |
 | engine | mux functions | four high-true SPST | Device limits by parameter | ±5 to ±17 V | Texas Instruments | TMUX6112PWR | TSSOP-16 PW | C2673384 | unresolved | 1 | bodymux2 | assembly |
 
-Proposed fitted total 270
+Proposed fitted total 273
 
 - Separate finish · 2 × Jtung LS10125ZW, verify D insert and index
 - Separate finish · 4 × Black jack nut

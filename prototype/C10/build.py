@@ -5,9 +5,9 @@ from collections import Counter
 from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
 from .parts import Plan, API, ROOT
-from .front import front
+from .front import front, LINE_MA
 from .engines import ENGINES
-from .studies import CASES, DETAIL, EXTRA, PATHS, numbers
+from .studies import INTERLOCK, CASES, DETAIL, EXTRA, PATHS, numbers
 
 
 def budget(row):
@@ -29,9 +29,16 @@ def budget(row):
         pull=sum(len(x["used"]) for x in pop["channels"]
                  if x["instance"].find("cmp")>=0 or "C2869777" in x["instance"])
         fixed=(6.5+1.13*pull+count["CD74HC221M96"]+count["NOISE2"]*5+
-               6*count["V3207D"]+count["2MS1T1B1M2QES-5"]*.5)
+               6*count["V3207D"]+count["2MS1T1B1M2QES-5"]*.5+.5*count["SN74HC132PWR"])
+        if count["V3207D"]:
+            if round(fixed,6)!=LINE_MA[row["key"].split("-")[1]]:
+                raise ValueError("Reconcile delay supply allocation with logicFilter")
+            calc("Regulator feed drop","I/1000 × 101",fixed*.101,
+                 "At +1% R. Separate instance stress uses this drop with 99 Ω for a conservative power check","V")
+            calc("Regulator input margin","11.3 − I/1000 × 101 − 7",4.3-fixed*.101,
+                 "Check remaining headroom against rail sag, hot protection and dropout","V")
         calc("Regulator input",f"6.5 + {pull} × 1.13 + timed and socket loads",fixed,
-             "Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations")
+             "Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations"+(". Add 0.5 mA for the latch and RC switching" if count["SN74HC132PWR"] else ""))
         calc("Regulator rise ceiling","12 × regulator input in A × 115",12*fixed*.001*115,
              "Overestimate using full rail input and provisional 115 °C/W","°C")
         calc("Regulator feed loss","(I/1000)² × 101 × 1000",fixed**2*.101,
@@ -56,6 +63,10 @@ def create(record):
     n,v=int(key[1:4]),key.split("-")[1]
     patch,risk,procedure,criterion,transition,simultaneous=CASES[str(n)+v]
     _,exc,source,body,topology,path,timing,startup,reset=DETAIL[n]
+    if key=="P046-A":
+        source+=". Dual one-shot with Schmitt NAND interlock on brake clear"
+        startup+=" Hold both inputs low for at least 1 ms to establish LOCK low."
+        reset+=" Return both gates low before testing a new brake after power interruption."
     p=Plan()
     front(p,n,v,record["controls"])
     p.block("excite","engine","analog" if n==49 and v=="Core" else "mixed",exc,
@@ -145,6 +156,7 @@ def report(row,title):
          table(["Link","First","Second","In contact order"],[[l["id"],l["first"],l["second"],", ".join(l["signals"])] for l in pop["links"]]),
          "## State and recovery",table(["Condition","Response"],[[a.replace("_"," ").capitalize(),b] for a,b in row["behavior"].items() if b]),
          "## Worked path",main,
+         *([INTERLOCK] if k=="P046-A" else []),
          "Use [the state equations, rail limits and evidence](engineering.md) with the following calculations.",
          table(["Quantity","Calculation","Estimate","Assumption"],[[c["subject"],c["formula"],str(c["result"])+" "+c["units"],c["assumptions"]] for c in row["calculations"]]),
          "## Rejection test","**Risk to rule out.** "+test["risk"],test["procedure"],"**Pass condition.** "+test["criterion"],
