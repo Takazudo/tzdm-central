@@ -31728,6 +31728,201 @@
     "stress": 12
    },
    {
+    "id": "feedParallel",
+    "need": {
+     "id": "feedParallel",
+     "block": "rack",
+     "kind": "passive",
+     "role": "VCC to regulator input, parallel with five.filter",
+     "terminals": "VCC to regulator input, parallel with five.filter"
+    },
+    "reason": "VCC to regulator input, parallel with five.filter for Protection and bias outside the stock recipe",
+    "test": "Exercise VCC to regulator input, parallel with five.filter against the signal and stress limits in P037-B",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07100RL",
+     "package": "0603",
+     "value_spec": "100 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-07100RL",
+     "supplier": "JLCPCB",
+     "order_code": "C105588",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-07100rl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-manufacturer, fact-rc0603fr-07100rl-code, fact-rc0603fr-07100rl-resistance, fact-rc0603fr-07100rl-tolerance, fact-rc0603fr-07100rl-tcr, fact-rc0603fr-07100rl-power, fact-rc0603fr-07100rl-working-voltage, fact-rc0603fr-07100rl-dimensions, fact-rc0603fr-07100rl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-07100rl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105588",
+      "revision": "C105588 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105588, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105588",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R1 / RC0603FR-07100RL / C105588",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-07100rl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 100,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 1.27
+   },
+   {
+    "id": "bleedHigh",
+    "need": {
+     "id": "bleedHigh",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to preload midpoint",
+     "terminals": "5V regulator output to preload midpoint"
+    },
+    "reason": "5V regulator output to preload midpoint for Protection and bias outside the stock recipe",
+    "test": "Exercise 5V regulator output to preload midpoint against the signal and stress limits in P037-B",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
+    "id": "bleedLow",
+    "need": {
+     "id": "bleedLow",
+     "block": "rack",
+     "kind": "passive",
+     "role": "preload midpoint to ground",
+     "terminals": "preload midpoint to ground"
+    },
+    "reason": "preload midpoint to ground for Protection and bias outside the stock recipe",
+    "test": "Exercise preload midpoint to ground against the signal and stress limits in P037-B",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
     "id": "sumLR0_0",
     "need": {
      "id": "sumLR0_0",
@@ -39243,6 +39438,201 @@
      "V": 50
     },
     "stress": 12
+   },
+   {
+    "id": "feedParallel",
+    "need": {
+     "id": "feedParallel",
+     "block": "rack",
+     "kind": "passive",
+     "role": "VCC to regulator input, parallel with five.filter",
+     "terminals": "VCC to regulator input, parallel with five.filter"
+    },
+    "reason": "VCC to regulator input, parallel with five.filter for Protection and bias outside the stock recipe",
+    "test": "Exercise VCC to regulator input, parallel with five.filter against the signal and stress limits in P038-Core",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07100RL",
+     "package": "0603",
+     "value_spec": "100 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-07100RL",
+     "supplier": "JLCPCB",
+     "order_code": "C105588",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-07100rl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-manufacturer, fact-rc0603fr-07100rl-code, fact-rc0603fr-07100rl-resistance, fact-rc0603fr-07100rl-tolerance, fact-rc0603fr-07100rl-tcr, fact-rc0603fr-07100rl-power, fact-rc0603fr-07100rl-working-voltage, fact-rc0603fr-07100rl-dimensions, fact-rc0603fr-07100rl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-07100rl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105588",
+      "revision": "C105588 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105588, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105588",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R1 / RC0603FR-07100RL / C105588",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-07100rl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 100,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 1.27
+   },
+   {
+    "id": "bleedHigh",
+    "need": {
+     "id": "bleedHigh",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to preload midpoint",
+     "terminals": "5V regulator output to preload midpoint"
+    },
+    "reason": "5V regulator output to preload midpoint for Protection and bias outside the stock recipe",
+    "test": "Exercise 5V regulator output to preload midpoint against the signal and stress limits in P038-Core",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
+    "id": "bleedLow",
+    "need": {
+     "id": "bleedLow",
+     "block": "rack",
+     "kind": "passive",
+     "role": "preload midpoint to ground",
+     "terminals": "preload midpoint to ground"
+    },
+    "reason": "preload midpoint to ground for Protection and bias outside the stock recipe",
+    "test": "Exercise preload midpoint to ground against the signal and stress limits in P038-Core",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
    },
    {
     "id": "noiseR",
@@ -49652,6 +50042,201 @@
      "V": 50
     },
     "stress": 12
+   },
+   {
+    "id": "feedParallel",
+    "need": {
+     "id": "feedParallel",
+     "block": "rack",
+     "kind": "passive",
+     "role": "VCC to regulator input, parallel with five.filter",
+     "terminals": "VCC to regulator input, parallel with five.filter"
+    },
+    "reason": "VCC to regulator input, parallel with five.filter for Protection and bias outside the stock recipe",
+    "test": "Exercise VCC to regulator input, parallel with five.filter against the signal and stress limits in P038-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07100RL",
+     "package": "0603",
+     "value_spec": "100 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-07100RL",
+     "supplier": "JLCPCB",
+     "order_code": "C105588",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-07100rl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-manufacturer, fact-rc0603fr-07100rl-code, fact-rc0603fr-07100rl-resistance, fact-rc0603fr-07100rl-tolerance, fact-rc0603fr-07100rl-tcr, fact-rc0603fr-07100rl-power, fact-rc0603fr-07100rl-working-voltage, fact-rc0603fr-07100rl-dimensions, fact-rc0603fr-07100rl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-07100rl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105588",
+      "revision": "C105588 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105588, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105588",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R1 / RC0603FR-07100RL / C105588",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-07100rl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 100,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 1.27
+   },
+   {
+    "id": "bleedHigh",
+    "need": {
+     "id": "bleedHigh",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to preload midpoint",
+     "terminals": "5V regulator output to preload midpoint"
+    },
+    "reason": "5V regulator output to preload midpoint for Protection and bias outside the stock recipe",
+    "test": "Exercise 5V regulator output to preload midpoint against the signal and stress limits in P038-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
+    "id": "bleedLow",
+    "need": {
+     "id": "bleedLow",
+     "block": "rack",
+     "kind": "passive",
+     "role": "preload midpoint to ground",
+     "terminals": "preload midpoint to ground"
+    },
+    "reason": "preload midpoint to ground for Protection and bias outside the stock recipe",
+    "test": "Exercise preload midpoint to ground against the signal and stress limits in P038-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
    },
    {
     "id": "noiseR",
@@ -60971,6 +61556,201 @@
     "stress": 12
    },
    {
+    "id": "feedParallel",
+    "need": {
+     "id": "feedParallel",
+     "block": "rack",
+     "kind": "passive",
+     "role": "VCC to regulator input, parallel with five.filter",
+     "terminals": "VCC to regulator input, parallel with five.filter"
+    },
+    "reason": "VCC to regulator input, parallel with five.filter for Protection and bias outside the stock recipe",
+    "test": "Exercise VCC to regulator input, parallel with five.filter against the signal and stress limits in P038-B",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07100RL",
+     "package": "0603",
+     "value_spec": "100 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-07100RL",
+     "supplier": "JLCPCB",
+     "order_code": "C105588",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-07100rl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-manufacturer, fact-rc0603fr-07100rl-code, fact-rc0603fr-07100rl-resistance, fact-rc0603fr-07100rl-tolerance, fact-rc0603fr-07100rl-tcr, fact-rc0603fr-07100rl-power, fact-rc0603fr-07100rl-working-voltage, fact-rc0603fr-07100rl-dimensions, fact-rc0603fr-07100rl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-07100rl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105588",
+      "revision": "C105588 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105588, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105588",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R1 / RC0603FR-07100RL / C105588",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-07100rl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 100,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 1.27
+   },
+   {
+    "id": "bleedHigh",
+    "need": {
+     "id": "bleedHigh",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to preload midpoint",
+     "terminals": "5V regulator output to preload midpoint"
+    },
+    "reason": "5V regulator output to preload midpoint for Protection and bias outside the stock recipe",
+    "test": "Exercise 5V regulator output to preload midpoint against the signal and stress limits in P038-B",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
+    "id": "bleedLow",
+    "need": {
+     "id": "bleedLow",
+     "block": "rack",
+     "kind": "passive",
+     "role": "preload midpoint to ground",
+     "terminals": "preload midpoint to ground"
+    },
+    "reason": "preload midpoint to ground for Protection and bias outside the stock recipe",
+    "test": "Exercise preload midpoint to ground against the signal and stress limits in P038-B",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
     "id": "noiseR",
     "need": {
      "id": "noiseR",
@@ -71998,6 +72778,201 @@
     "stress": 12
    },
    {
+    "id": "feedParallel",
+    "need": {
+     "id": "feedParallel",
+     "block": "rack",
+     "kind": "passive",
+     "role": "VCC to regulator input, parallel with five.filter",
+     "terminals": "VCC to regulator input, parallel with five.filter"
+    },
+    "reason": "VCC to regulator input, parallel with five.filter for Protection and bias outside the stock recipe",
+    "test": "Exercise VCC to regulator input, parallel with five.filter against the signal and stress limits in P039-Core",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07100RL",
+     "package": "0603",
+     "value_spec": "100 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-07100RL",
+     "supplier": "JLCPCB",
+     "order_code": "C105588",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-07100rl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-manufacturer, fact-rc0603fr-07100rl-code, fact-rc0603fr-07100rl-resistance, fact-rc0603fr-07100rl-tolerance, fact-rc0603fr-07100rl-tcr, fact-rc0603fr-07100rl-power, fact-rc0603fr-07100rl-working-voltage, fact-rc0603fr-07100rl-dimensions, fact-rc0603fr-07100rl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-07100rl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105588",
+      "revision": "C105588 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105588, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105588",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R1 / RC0603FR-07100RL / C105588",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-07100rl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 100,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 1.27
+   },
+   {
+    "id": "bleedHigh",
+    "need": {
+     "id": "bleedHigh",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to preload midpoint",
+     "terminals": "5V regulator output to preload midpoint"
+    },
+    "reason": "5V regulator output to preload midpoint for Protection and bias outside the stock recipe",
+    "test": "Exercise 5V regulator output to preload midpoint against the signal and stress limits in P039-Core",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
+    "id": "bleedLow",
+    "need": {
+     "id": "bleedLow",
+     "block": "rack",
+     "kind": "passive",
+     "role": "preload midpoint to ground",
+     "terminals": "preload midpoint to ground"
+    },
+    "reason": "preload midpoint to ground for Protection and bias outside the stock recipe",
+    "test": "Exercise preload midpoint to ground against the signal and stress limits in P039-Core",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
     "id": "kDRIVE",
     "need": {
      "id": "kDRIVE",
@@ -77801,6 +78776,201 @@
      "V": 50
     },
     "stress": 12
+   },
+   {
+    "id": "feedParallel",
+    "need": {
+     "id": "feedParallel",
+     "block": "rack",
+     "kind": "passive",
+     "role": "VCC to regulator input, parallel with five.filter",
+     "terminals": "VCC to regulator input, parallel with five.filter"
+    },
+    "reason": "VCC to regulator input, parallel with five.filter for Protection and bias outside the stock recipe",
+    "test": "Exercise VCC to regulator input, parallel with five.filter against the signal and stress limits in P039-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07100RL",
+     "package": "0603",
+     "value_spec": "100 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-07100RL",
+     "supplier": "JLCPCB",
+     "order_code": "C105588",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-07100rl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-manufacturer, fact-rc0603fr-07100rl-code, fact-rc0603fr-07100rl-resistance, fact-rc0603fr-07100rl-tolerance, fact-rc0603fr-07100rl-tcr, fact-rc0603fr-07100rl-power, fact-rc0603fr-07100rl-working-voltage, fact-rc0603fr-07100rl-dimensions, fact-rc0603fr-07100rl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-07100rl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105588",
+      "revision": "C105588 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105588, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105588",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R1 / RC0603FR-07100RL / C105588",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-07100rl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 100,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 1.27
+   },
+   {
+    "id": "bleedHigh",
+    "need": {
+     "id": "bleedHigh",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to preload midpoint",
+     "terminals": "5V regulator output to preload midpoint"
+    },
+    "reason": "5V regulator output to preload midpoint for Protection and bias outside the stock recipe",
+    "test": "Exercise 5V regulator output to preload midpoint against the signal and stress limits in P039-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
+    "id": "bleedLow",
+    "need": {
+     "id": "bleedLow",
+     "block": "rack",
+     "kind": "passive",
+     "role": "preload midpoint to ground",
+     "terminals": "preload midpoint to ground"
+    },
+    "reason": "preload midpoint to ground for Protection and bias outside the stock recipe",
+    "test": "Exercise preload midpoint to ground against the signal and stress limits in P039-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
    },
    {
     "id": "kDRIVE",
@@ -85333,6 +86503,201 @@
      "V": 50
     },
     "stress": 12
+   },
+   {
+    "id": "feedParallel",
+    "need": {
+     "id": "feedParallel",
+     "block": "rack",
+     "kind": "passive",
+     "role": "VCC to regulator input, parallel with five.filter",
+     "terminals": "VCC to regulator input, parallel with five.filter"
+    },
+    "reason": "VCC to regulator input, parallel with five.filter for Protection and bias outside the stock recipe",
+    "test": "Exercise VCC to regulator input, parallel with five.filter against the signal and stress limits in P039-B",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07100RL",
+     "package": "0603",
+     "value_spec": "100 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-07100RL",
+     "supplier": "JLCPCB",
+     "order_code": "C105588",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-07100rl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-manufacturer, fact-rc0603fr-07100rl-code, fact-rc0603fr-07100rl-resistance, fact-rc0603fr-07100rl-tolerance, fact-rc0603fr-07100rl-tcr, fact-rc0603fr-07100rl-power, fact-rc0603fr-07100rl-working-voltage, fact-rc0603fr-07100rl-dimensions, fact-rc0603fr-07100rl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-07100rl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105588",
+      "revision": "C105588 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105588, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105588",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R1 / RC0603FR-07100RL / C105588",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-07100rl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 100,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 1.27
+   },
+   {
+    "id": "bleedHigh",
+    "need": {
+     "id": "bleedHigh",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to preload midpoint",
+     "terminals": "5V regulator output to preload midpoint"
+    },
+    "reason": "5V regulator output to preload midpoint for Protection and bias outside the stock recipe",
+    "test": "Exercise 5V regulator output to preload midpoint against the signal and stress limits in P039-B",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
+    "id": "bleedLow",
+    "need": {
+     "id": "bleedLow",
+     "block": "rack",
+     "kind": "passive",
+     "role": "preload midpoint to ground",
+     "terminals": "preload midpoint to ground"
+    },
+    "reason": "preload midpoint to ground for Protection and bias outside the stock recipe",
+    "test": "Exercise preload midpoint to ground against the signal and stress limits in P039-B",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
    },
    {
     "id": "kDRIVE",
@@ -97497,7 +98862,7 @@
     "signals": [
      "TOP",
      "BOTTOM",
-     "LINK"
+     "5V"
     ]
    },
    {
@@ -97506,9 +98871,9 @@
     "block": "face",
     "other": "rack",
     "signals": [
+     "LINK",
      "driven",
-     "soft",
-     "KNEE"
+     "soft"
     ]
    },
    {
@@ -97517,6 +98882,7 @@
     "block": "face",
     "other": "rack",
     "signals": [
+     "KNEE",
      "postOut",
      "CUT"
     ]
@@ -97646,6 +99012,201 @@
      "V": 50
     },
     "stress": 12
+   },
+   {
+    "id": "feedParallel",
+    "need": {
+     "id": "feedParallel",
+     "block": "rack",
+     "kind": "passive",
+     "role": "VCC to regulator input, parallel with five.filter",
+     "terminals": "VCC to regulator input, parallel with five.filter"
+    },
+    "reason": "VCC to regulator input, parallel with five.filter for Protection and bias outside the stock recipe",
+    "test": "Exercise VCC to regulator input, parallel with five.filter against the signal and stress limits in P040-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07100RL",
+     "package": "0603",
+     "value_spec": "100 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-07100RL",
+     "supplier": "JLCPCB",
+     "order_code": "C105588",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-07100rl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-manufacturer, fact-rc0603fr-07100rl-code, fact-rc0603fr-07100rl-resistance, fact-rc0603fr-07100rl-tolerance, fact-rc0603fr-07100rl-tcr, fact-rc0603fr-07100rl-power, fact-rc0603fr-07100rl-working-voltage, fact-rc0603fr-07100rl-dimensions, fact-rc0603fr-07100rl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-07100rl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105588",
+      "revision": "C105588 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105588, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-07100RL · C105588 · fact-rc0603fr-07100rl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105588",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R1 / RC0603FR-07100RL / C105588",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-07100rl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 100,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 1.27
+   },
+   {
+    "id": "bleedHigh",
+    "need": {
+     "id": "bleedHigh",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to preload midpoint",
+     "terminals": "5V regulator output to preload midpoint"
+    },
+    "reason": "5V regulator output to preload midpoint for Protection and bias outside the stock recipe",
+    "test": "Exercise 5V regulator output to preload midpoint against the signal and stress limits in P040-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
+    "id": "bleedLow",
+    "need": {
+     "id": "bleedLow",
+     "block": "rack",
+     "kind": "passive",
+     "role": "preload midpoint to ground",
+     "terminals": "preload midpoint to ground"
+    },
+    "reason": "preload midpoint to ground for Protection and bias outside the stock recipe",
+    "test": "Exercise preload midpoint to ground against the signal and stress limits in P040-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-072K2L",
+     "package": "0603",
+     "value_spec": "2.2k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-072K2L",
+     "supplier": "JLCPCB",
+     "order_code": "C114662",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-072k2l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-manufacturer, fact-rc0603fr-072k2l-code, fact-rc0603fr-072k2l-resistance, fact-rc0603fr-072k2l-tolerance, fact-rc0603fr-072k2l-tcr, fact-rc0603fr-072k2l-power, fact-rc0603fr-072k2l-working-voltage, fact-rc0603fr-072k2l-dimensions, fact-rc0603fr-072k2l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-072k2l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "revision": "C114662 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114662, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-072K2L · C114662 · fact-rc0603fr-072k2l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114662",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "R63 / RC0603FR-072K2L / C114662",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-072k2l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 2200,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
    },
    {
     "id": "ecR0_0",
@@ -100372,146 +101933,16 @@
     "stress": 12
    },
    {
-    "id": "tLINKProtect0",
-    "need": {
-     "id": "tLINKProtect0",
-     "block": "face",
-     "kind": "passive",
-     "role": "ground to throw 1",
-     "terminals": "ground to throw 1"
-    },
-    "reason": "ground to throw 1 for Playing surface outside the stock recipe",
-    "test": "Exercise ground to throw 1 against the signal and stress limits in P040-A",
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-074K7L",
-     "package": "0603",
-     "value_spec": "4.7k 1%",
-     "tolerance": "1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-074K7L",
-     "supplier": "JLCPCB",
-     "order_code": "C99782",
-     "assembly": "standard",
-     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
-     "gaps": []
-    },
-    "sources": [
-     {
-      "id": "src-rc0603fr-074k7l-ds",
-      "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-rc0603fr-074k7l-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C99782",
-      "revision": "C99782 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C99782",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R3 / RC0603FR-074K7L / C99782",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "limits": {
-     "ohm": 4700,
-     "pct": 1,
-     "W": 0.1,
-     "V": 75
-    },
-    "stress": 10
-   },
-   {
-    "id": "tLINKProtect1",
-    "need": {
-     "id": "tLINKProtect1",
-     "block": "face",
-     "kind": "passive",
-     "role": "+REF to throw 3",
-     "terminals": "+REF to throw 3"
-    },
-    "reason": "+REF to throw 3 for Playing surface outside the stock recipe",
-    "test": "Exercise +REF to throw 3 against the signal and stress limits in P040-A",
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-074K7L",
-     "package": "0603",
-     "value_spec": "4.7k 1%",
-     "tolerance": "1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-074K7L",
-     "supplier": "JLCPCB",
-     "order_code": "C99782",
-     "assembly": "standard",
-     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
-     "gaps": []
-    },
-    "sources": [
-     {
-      "id": "src-rc0603fr-074k7l-ds",
-      "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-rc0603fr-074k7l-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C99782",
-      "revision": "C99782 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C99782",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R3 / RC0603FR-074K7L / C99782",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "limits": {
-     "ohm": 4700,
-     "pct": 1,
-     "W": 0.1,
-     "V": 75
-    },
-    "stress": 10
-   },
-   {
     "id": "tLINK",
     "need": {
      "id": "tLINK",
      "block": "face",
      "kind": "front",
      "role": "two-state toggle",
-     "terminals": "1 ground, 3 +REF through individual limits. 2 common to follower"
+     "terminals": "1 ground and 3 local 5V through separate 1 kΩ limits, 2 common returns LINK"
     },
     "reason": "two-state toggle for Playing surface outside the stock recipe",
-    "test": "Exercise 1 ground, 3 +REF through individual limits. 2 common to follower against the signal and stress limits in P040-A",
+    "test": "Exercise 1 ground and 3 local 5V through separate 1 kΩ limits, 2 common returns LINK against the signal and stress limits in P040-A",
     "selection": {
      "manufacturer": "Dailywell",
      "mpn": "2MS1T1B1M2QES-5",
@@ -100592,69 +102023,264 @@
     "control": "tLINK"
    },
    {
-    "id": "tLINKRest",
+    "id": "linkThrow1",
     "need": {
-     "id": "tLINKRest",
+     "id": "linkThrow1",
      "block": "face",
      "kind": "passive",
-     "role": "LINK common to ground in break",
-     "terminals": "LINK common to ground in break"
+     "role": "ground to LINK throw 1",
+     "terminals": "ground to LINK throw 1"
     },
-    "reason": "LINK common to ground in break for Playing surface outside the stock recipe",
-    "test": "Exercise LINK common to ground in break against the signal and stress limits in P040-A",
+    "reason": "ground to LINK throw 1 for Playing surface outside the stock recipe",
+    "test": "Exercise ground to LINK throw 1 against the signal and stress limits in P040-A",
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-071ML",
+     "mpn": "RT0603BRD071KL",
      "package": "0603",
-     "value_spec": "1M 1%",
-     "tolerance": "1%",
+     "value_spec": "1k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-071ML",
+     "suffix": "RT0603BRD071KL",
      "supplier": "JLCPCB",
-     "order_code": "C105578",
+     "order_code": "C110776",
      "assembly": "standard",
      "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
      "gaps": []
     },
     "sources": [
      {
-      "id": "src-rc0603fr-071ml-ds",
+      "id": "src-rt0603brd071kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD071KL · C110776 · fact-rt0603brd071kl-manufacturer, fact-rt0603brd071kl-orderable-identity, fact-rt0603brd071kl-ratings, fact-rt0603brd071kl-tolerance-tcr, fact-rt0603brd071kl-stability, fact-rt0603brd071kl-dimensions, fact-rt0603brd071kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd071kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C110776",
+      "revision": "C110776 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C110776 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD071KL · C110776 · fact-rt0603brd071kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C110776",
+      "authority": "project",
+      "revision": "304419a3587ee3b50678c59cdf14b3cecc79dafb",
+      "url": "https://github.com/Takazudo/tzdm-scopes/blob/304419a3587ee3b50678c59cdf14b3cecc79dafb/hardware/tzdm-scopes-3u/cad/fab/tzdm-scopes-3u-bom.csv",
+      "locator": "R6 / RT0603BRD071KL / C110776",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd071kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 1000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
+    "id": "linkThrow3",
+    "need": {
+     "id": "linkThrow3",
+     "block": "face",
+     "kind": "passive",
+     "role": "5V to LINK throw 3",
+     "terminals": "5V to LINK throw 3"
+    },
+    "reason": "5V to LINK throw 3 for Playing surface outside the stock recipe",
+    "test": "Exercise 5V to LINK throw 3 against the signal and stress limits in P040-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD071KL",
+     "package": "0603",
+     "value_spec": "1k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD071KL",
+     "supplier": "JLCPCB",
+     "order_code": "C110776",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd071kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD071KL · C110776 · fact-rt0603brd071kl-manufacturer, fact-rt0603brd071kl-orderable-identity, fact-rt0603brd071kl-ratings, fact-rt0603brd071kl-tolerance-tcr, fact-rt0603brd071kl-stability, fact-rt0603brd071kl-dimensions, fact-rt0603brd071kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd071kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C110776",
+      "revision": "C110776 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C110776 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD071KL · C110776 · fact-rt0603brd071kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C110776",
+      "authority": "project",
+      "revision": "304419a3587ee3b50678c59cdf14b3cecc79dafb",
+      "url": "https://github.com/Takazudo/tzdm-scopes/blob/304419a3587ee3b50678c59cdf14b3cecc79dafb/hardware/tzdm-scopes-3u/cad/fab/tzdm-scopes-3u-bom.csv",
+      "locator": "R6 / RT0603BRD071KL / C110776",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd071kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 1000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
+   },
+   {
+    "id": "linkRest",
+    "need": {
+     "id": "linkRest",
+     "block": "limits",
+     "kind": "passive",
+     "role": "LINK common to ground at receiver",
+     "terminals": "LINK common to ground at receiver"
+    },
+    "reason": "LINK common to ground at receiver for Set positive and negative limits outside the stock recipe",
+    "test": "Exercise LINK common to ground at receiver against the signal and stress limits in P040-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
       "authority": "manufacturer",
       "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
       "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
       "date": "2026-12-17",
       "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-071ml-jlcpcb",
+      "id": "src-rc0603fr-0710kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C105578",
-      "revision": "C105578 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C105578",
+      "id": "design-C98220",
       "authority": "project",
       "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
       "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R2 / RC0603FR-071ML / C105578",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 1000000,
+     "ohm": 10000,
      "pct": 1,
      "W": 0.1,
      "V": 75
     },
-    "stress": 12
+    "stress": 5.25
+   },
+   {
+    "id": "linkLimit",
+    "need": {
+     "id": "linkLimit",
+     "block": "limits",
+     "kind": "passive",
+     "role": "LINK common to tied Schmitt inputs",
+     "terminals": "LINK common to tied Schmitt inputs"
+    },
+    "reason": "LINK common to tied Schmitt inputs for Set positive and negative limits outside the stock recipe",
+    "test": "Exercise LINK common to tied Schmitt inputs against the signal and stress limits in P040-A",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD071KL",
+     "package": "0603",
+     "value_spec": "1k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD071KL",
+     "supplier": "JLCPCB",
+     "order_code": "C110776",
+     "assembly": "standard",
+     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
+     "gaps": []
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd071kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD071KL · C110776 · fact-rt0603brd071kl-manufacturer, fact-rt0603brd071kl-orderable-identity, fact-rt0603brd071kl-ratings, fact-rt0603brd071kl-tolerance-tcr, fact-rt0603brd071kl-stability, fact-rt0603brd071kl-dimensions, fact-rt0603brd071kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd071kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C110776",
+      "revision": "C110776 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C110776 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD071KL · C110776 · fact-rt0603brd071kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C110776",
+      "authority": "project",
+      "revision": "304419a3587ee3b50678c59cdf14b3cecc79dafb",
+      "url": "https://github.com/Takazudo/tzdm-scopes/blob/304419a3587ee3b50678c59cdf14b3cecc79dafb/hardware/tzdm-scopes-3u/cad/fab/tzdm-scopes-3u-bom.csv",
+      "locator": "R6 / RT0603BRD071KL / C110776",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd071kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 1000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.25
    },
    {
     "id": "mirrorR0_0",
@@ -103884,7 +105510,7 @@
       },
       {
        "slot": "14/13/12",
-       "function": "face / LINK follows LINK common at plus, output to minus"
+       "function": "face / KNEE follows kKNEE wiper at plus, output to minus"
       }
      ],
      "unused": []
@@ -103892,221 +105518,6 @@
     "rails": {
      "VCC": "front_amp1VCC",
      "VEE": "front_amp1VEE"
-    },
-    "programming": null
-   },
-   {
-    "id": "front_amp2VCC",
-    "need": {
-     "id": "front_amp2VCC",
-     "block": "face",
-     "kind": "passive",
-     "role": "front_amp2 VCC local bypass to ground",
-     "terminals": "front_amp2 VCC local bypass to ground"
-    },
-    "reason": "front_amp2 VCC local bypass to ground for Playing surface outside the stock recipe",
-    "test": "Exercise front_amp2 VCC local bypass to ground against the signal and stress limits in P040-A",
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603KRX7R9BB104",
-     "package": "0603",
-     "value_spec": "100n 50V X7R",
-     "tolerance": "10%",
-     "rating": "50 V",
-     "suffix": "CC0603KRX7R9BB104",
-     "supplier": "JLCPCB",
-     "order_code": "C14663",
-     "assembly": "standard",
-     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
-     "gaps": []
-    },
-    "sources": [
-     {
-      "id": "src-cc0603krx7r9bb104-ds",
-      "authority": "manufacturer",
-      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
-      "date": "2026-12-20",
-      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-cc0603krx7r9bb104-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C14663",
-      "revision": "C14663 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C14663",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "limits": {
-     "V": 50
-    },
-    "stress": 12
-   },
-   {
-    "id": "front_amp2VEE",
-    "need": {
-     "id": "front_amp2VEE",
-     "block": "face",
-     "kind": "passive",
-     "role": "front_amp2 VEE local bypass to ground",
-     "terminals": "front_amp2 VEE local bypass to ground"
-    },
-    "reason": "front_amp2 VEE local bypass to ground for Playing surface outside the stock recipe",
-    "test": "Exercise front_amp2 VEE local bypass to ground against the signal and stress limits in P040-A",
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603KRX7R9BB104",
-     "package": "0603",
-     "value_spec": "100n 50V X7R",
-     "tolerance": "10%",
-     "rating": "50 V",
-     "suffix": "CC0603KRX7R9BB104",
-     "supplier": "JLCPCB",
-     "order_code": "C14663",
-     "assembly": "standard",
-     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
-     "gaps": []
-    },
-    "sources": [
-     {
-      "id": "src-cc0603krx7r9bb104-ds",
-      "authority": "manufacturer",
-      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
-      "date": "2026-12-20",
-      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-cc0603krx7r9bb104-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C14663",
-      "revision": "C14663 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C14663",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "limits": {
-     "V": 50
-    },
-    "stress": 12
-   },
-   {
-    "id": "front_amp2",
-    "need": {
-     "id": "front_amp2",
-     "block": "face",
-     "kind": "ic",
-     "role": "amp",
-     "terminals": "OUT/−/+, 4 VCC 11 VEE"
-    },
-    "reason": "amp for Playing surface outside the stock recipe",
-    "test": "Exercise OUT/−/+, 4 VCC 11 VEE against the signal and stress limits in P040-A",
-    "selection": {
-     "manufacturer": "Texas Instruments",
-     "mpn": "OPA4197IPWR",
-     "package": "TSSOP-14 (PW)",
-     "value_spec": "OPA4197IPWR",
-     "tolerance": "See limits, no nominal passive tolerance",
-     "rating": "dual ±2.25 to ±18 V recommended",
-     "suffix": "OPA4197IPWR",
-     "supplier": "JLCPCB",
-     "order_code": "C2057327",
-     "assembly": "standard",
-     "rationale": "Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.",
-     "gaps": []
-    },
-    "sources": [
-     {
-      "id": "src-opa4197ipwr-ds",
-      "authority": "manufacturer",
-      "url": "https://www.ti.com/lit/ds/symlink/opa4197.pdf",
-      "revision": "SBOS737C C",
-      "date": "2026-12-17",
-      "locator": "index 3, label 4 · Section 5 Pin Configuration and Functions, table Pin Functions: OPA2197 and OPA4197, PW (TSSOP) column",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · OPA4197IPWR · C2057327 · fact-opa4197ipwr-manufacturer, fact-opa4197ipwr-orderable-identity, fact-opa4197ipwr-pinout, fact-opa4197ipwr-supply-absolute, fact-opa4197ipwr-input-absolute, fact-opa4197ipwr-supply-recommended, fact-opa4197ipwr-offset-voltage, fact-opa4197ipwr-bias-current, fact-opa4197ipwr-common-mode-range, fact-opa4197ipwr-output-swing, fact-opa4197ipwr-quiescent-current, fact-opa4197ipwr-thermal-pw, fact-opa4197ipwr-package-land",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-opa4197ipwr-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C2057327",
-      "revision": "C2057327 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C2057327 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · OPA4197IPWR · C2057327 · fact-opa4197ipwr-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C2057327",
-      "authority": "project",
-      "revision": "855633fca7ed7482081aec8048e0c6250c60bbce",
-      "url": "https://github.com/Takazudo/tzdm-b-mult/blob/855633fca7ed7482081aec8048e0c6250c60bbce/hardware/tzdm-b-mult-1u/cad/fab/tzdm-b-mult-1u-bom.csv",
-      "locator": "U1 / OPA4197IPWR / C2057327",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-ti-opa4197ipwr / rec-opa4197ipwr",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "allocation": {
-     "instance": "front_amp2",
-     "capacity": 4,
-     "bypass": [
-      "front_amp2VCC",
-      "front_amp2VEE"
-     ],
-     "used": [
-      {
-       "slot": "1/2/3",
-       "function": "face / KNEE follows kKNEE wiper at plus, output to minus"
-      }
-     ],
-     "unused": [
-      {
-       "slot": "7/6/5",
-       "function": "Plus grounded, local follower with isolated output"
-      },
-      {
-       "slot": "8/9/10",
-       "function": "Plus grounded, local follower with isolated output"
-      },
-      {
-       "slot": "14/13/12",
-       "function": "Plus grounded, local follower with isolated output"
-      }
-     ]
-    },
-    "rails": {
-     "VCC": "front_amp2VCC",
-     "VEE": "front_amp2VEE"
     },
     "programming": null
    },
@@ -105530,7 +106941,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "limits / Invert LINK to split"
+       "function": "limits / Invert LINK through linkLimit to split"
       },
       {
        "slot": "4/5/6",

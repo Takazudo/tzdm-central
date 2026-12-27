@@ -173,7 +173,7 @@ def terraces(d):
     d.block('span','Set the terrace walls','Build symmetric boundaries around the biased waveform',
             'V = 1 + 0.4 STEP + 0.2 S-CV. Buffered outer values and one-third taps set four transitions.')
     d.block('compare','Read the thermometer','Compare level-shifted signal and references in the positive domain',
-            'Average each input with +5 reference. Each collector has a pull-up to logic and a Schmitt inverter.','mixed')
+            'Buffer each midpoint with +5 reference. One offsetX follower drives four plus inputs. Each threshold follower drives one minus input. Each collector has a pull-up to logic and a Schmitt inverter.','mixed')
     d.block('dac','Turn counts into plateaux','Read complementary thermometer bits as negative weights',
             'Four equal 100 kΩ inputs and 20 kΩ feedback. Two −5 V branches add 2 V. Capture, when present, precedes conversion.','mixed')
     d.block('error','Expose the missing voltage','Subtract the staircase from the original input','Equal-ratio subtractor and separate dry to wet fade.')
@@ -268,10 +268,10 @@ def clipping(d):
         d.divider('limits',y,f,'b','+REF','bbbb')
     d.invert('limits','floor',{'mag':'r'})
     if d.a:
-        d.front('tLINK','limits','Split uses each limit. Link mirrors TOP and maps BOTTOM to makeup.','0 or +5 V',ends=('ground','+REF'),states=['SPLIT','LINK'])
+        d.front('tLINK','limits','Split uses each limit. Link mirrors TOP and maps BOTTOM to makeup.','0 or about 0.91 × local logic rail',states=['SPLIT','LINK'])
         d.invert('limits','mirror',{'ceiling':'r'})
         d.flow('rack','limits','5V','power')
-        d.stage('limits','Invert LINK to split','nand')
+        d.stage('limits','Invert LINK through linkLimit to split','nand')
         d.stage('limits','Invert split to linked','nand')
         d.flow('limits','residual','split linked','logic')
         d.flow('limits','residual','BOTTOM')

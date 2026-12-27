@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 API = run_path(str(ROOT.parent / 'circuit-tools/validate.py'))
 REGISTER = API['recipes']['PARTS']
 PARTS = json.loads((ROOT/'components.json').read_text())
-PASSIVES = dict(r='C122538', m='C105578', k='C110776', a='C98220', b='C105575',
+PASSIVES = dict(g='C105588', r='C122538', m='C105578', k='C110776', a='C98220', b='C105575',
                 c='C114065', e='C99782', f='C4049550', h='C137714', j='C114662',
                 p='C105620', q='C105622', z='C107054', n='C163508', t='C85973',
                 u='C15849', d='C14663')
@@ -54,6 +54,11 @@ class Bank:
             self.part('face','rail'+rail,'d',rail+' to ground at front arrival')
         if any(x in self.expected for x in ('iLOCK','iWHISP','iCLOCK','tLINK')) or key.startswith(('P038','P039')):
             self.call('logic','rack','five')
+            # Keep the stock 100 ohm feed and add a second branch for the higher envelope.
+            self.part('rack','feedParallel','g','VCC to regulator input, parallel with five.filter',1.27)
+            self.part('rack','bleedHigh','j','5V regulator output to preload midpoint',5.25)
+            self.part('rack','bleedLow','j','preload midpoint to ground',5.25)
+            self.blocks['rack']['topology']+=' and 5 V logic with two 100 Ω parallel feeds and permanent 4.4 kΩ series preload.'
         if any(x in self.expected for x in ('iLOCK','iWHISP','iCLOCK')):
             self.call('threshold','face','trigger')
             self.flow('rack','face','5V','power')
@@ -159,6 +164,19 @@ class Bank:
             load='1.5 kΩ source, ≥100 kΩ, ≤1 nF'
             normal='Continuous even when unloaded, normal isolated'
             priority='patch'
+        elif c=='tLINK':
+            # Passive lever in the receiver's own supply domain, no ± rail buffer.
+            normal='SPLIT on open contact. Physical position wins when powered.'
+            self.flow('rack','face','5V','power')
+            self.local('face',c,'C908280','front',role,
+                       '1 ground and 3 local 5V through separate 1 kΩ limits, 2 common returns LINK',control=c)
+            for n,x in [('1','ground'),('3','5V')]:
+                self.part('face','linkThrow'+n,'k',x+' to LINK throw '+n,5.25)
+            self.part(b,'linkRest','a','LINK common to ground at receiver',5.25)
+            self.part(b,'linkLimit','k','LINK common to tied Schmitt inputs',5.25)
+            self.flow('face',b,'LINK','logic')
+            load='10 kΩ pull-down, 1 kΩ per throw and 1 kΩ receiver series'
+            priority='setup'
         elif tag=='t':
             normal=states[0]+' suggested at start, physical position wins'
             lo,hi=ends

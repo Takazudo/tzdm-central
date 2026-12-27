@@ -46,6 +46,9 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | front | cmp | LM393BIPWR | See limits, no nominal passive tolerance | 36 V supply limit, common mode ≤ VCC minus 2 V over temperature | Texas Instruments | LM393BIPWR | TSSOP-8 (PW) | C2869777 | unresolved | 1 | pool.front.cmp.1 | assembly |
 | front | VCC to ground at front arrival | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | standard | 1 | railVCC | source reviewed |
 | front | VEE to ground at front arrival | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | standard | 1 | railVEE | source reviewed |
+| engine | VCC to regulator input, parallel with five.filter | 100 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-07100RL | 0603 | C105588 | standard | 1 | feedParallel | source reviewed |
+| engine | 5V regulator output to preload midpoint | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | standard | 1 | bleedHigh | source reviewed |
+| engine | preload midpoint to ground | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | standard | 1 | bleedLow | source reviewed |
 | engine | LOW to sumL minus, series 1/1 | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | standard | 1 | sumLR0_0 | source reviewed |
 | engine | L-CV to sumL minus, series 1/1 | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | standard | 1 | sumLR1_0 | source reviewed |
 | engine | sumL to sumL minus, series 1/1 | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | standard | 1 | sumLR2_0 | source reviewed |
@@ -155,7 +158,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | engine_cell1 VEE local bypass to ground | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | standard | 1 | engine_cell1VEE | source reviewed |
 | engine | cell | four exponential current cells | −33 mV/dB nominal, 0.07 dB matching typical at unity | ±4 to ±18 V | Sound Semiconductor | SSI2164S-TU | 16-lead SOP, 150 mil | 4101 9303 | global | 1 | engine_cell1 | tube qualification |
 
-Proposed fitted total 184
+Proposed fitted total 187
 
 - Separate finish · 2 × Jtung LS10125ZW knob
 - Separate finish · 4 × Black M6 fine nut

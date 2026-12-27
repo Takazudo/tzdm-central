@@ -49,7 +49,7 @@ flowchart LR
 
 | Block | Domain | Purpose | Operation | Topology |
 | --- | --- | --- | --- | --- |
-| rack | power | Protection and bias | Isolate polarity faults and establish quiet references | Shrouded ±12 V entry, Schottky and PTC per rail, bulk storage and ±5 V reference |
+| rack | power | Protection and bias | Isolate polarity faults and establish quiet references | Shrouded ±12 V entry, Schottky and PTC per rail, bulk storage and ±5 V reference and 5 V logic with two 100 Ω parallel feeds and permanent 4.4 kΩ series preload. |
 | face | mixed | Playing surface | Sense patch and movement, drive lamps and isolate cables | Buffered controls and protected tips. Cross only driven nodes. |
 | source | mixed | Excite the resonators | Blend the external source with AC coupled white noise | Fixed programmed noise generator, filtered white output and passive blend. |
 | pitch | analog | Maintain octave intervals | Offset the common bus separately for each resonance | EC = base − 0.1 F − 0.02 SIZE − 0.2 SCALE. WIDTH sets damping independently. |
@@ -82,10 +82,18 @@ Each B/source = 0.1ks/(s² + dks + k²) with k = 10^(−EC/0.66)/(20 kΩ × 1 nF
 | Peak ratio | 10^(0.2/0.66) | 2.009233 ratio | equal fader voltages |
 | Aligned peak ceiling | 4 × 0.1 × 10^(0.5/0.66) | 2.288947 V peak | three equal peaks averaged, sine only |
 | Decay to 1% | ln(100) × 5.723 / (π × 121) | 0.06934 s | slowest 121 Hz, narrowest band |
-| Positive rail | 96 + 21.2 + 4.413 + 9.4 + 10 | 141.01 mA | Proposed package and load envelope in engineering.md, no short |
-| Negative magnitude | 96 + 1.25 + 0 + 10 | 107.25 mA | Proposed package and load envelope in engineering.md, no short |
+| Guaranteed resistor load floor | 4750 / (4400 × 1.01) | 1.068857 mA | Within the regulated window. Even at 1 mA the load line is below 4.75 V. |
+| Preload ceiling | 5250 / (4400 × 0.99) | 1.205234 mA | Steady 5.25 V |
+| Logic output allowance | 1.21 + 0 × 1.13 + 0 × 0.18 + 0 × 2.76 + 1 × 10 + 3 | 14.21 mA | Bleed, collector pulls, divider, LINK overlap, noise and logic reserve. NOISE2 current unknown, 10 mA is a conditional allocation only. |
+| Logic feed sum | 14.21 + 9 | 23.21 mA | Includes bias allowance. Reserve 25 mA at VCC. |
+| Regulator input floor | 11.3 − 25 × 50.5 / 1000 | 10.0375 V | Both feed arms present |
+| Per feed resistor ceiling | (25 × 0.0505)² / 99 × 1000 | 16.100063 mW | Two 100 Ω arms, ±1%, steady screen |
+| Regulator power ceiling | 12 × 25 | 300 mW | Conservative full input power |
+| Regulator junction screen | 50 + 115 × 0.012 × 25 | 84.5 °C | At 50 °C ambient using SOIC estimate, check local heating |
+| Positive rail | 96 + 26.2 + 4.413 + 9.4 + 10 + 0 | 146.01 mA | Proposed package and load envelope in engineering.md, no short |
+| Negative magnitude | 96 + 1.25 + 0 + 10 + 0 | 107.25 mA | Proposed package and load envelope in engineering.md, no short |
 
-**HOLD above 96 mA.** Reference load allowance 4.413 mA, lamps 9.4 mA, regulator including overhead 20 mA. Screen every sustained fault separately. Recheck hot hold before any physical step.
+**HOLD above 120 and 96 mA.** Reference load allowance 4.413 mA, lamps 9.4 mA, regulator including overhead 25 mA. Screen every sustained fault separately. Recheck hot hold before any physical step.
 
 ## Experiment · NOT RUN
 
@@ -97,7 +105,7 @@ Proposed pass condition — Peak ratios remain within 5% of their previous value
 
 ## Physical accounting
 
-220 proposed items, 18 IC packages, 48/63 assigned slots, 10 controls and 5 connector pairs. Missing exact order codes on 0 items. Routes outside Standard include global 3, hand 1, unresolved 66.
+223 proposed items, 18 IC packages, 48/63 assigned slots, 10 controls and 5 connector pairs. Missing exact order codes on 0 items. Routes outside Standard include global 3, hand 1, unresolved 66.
 
 | Pair | Front | Engine | Contacts in order |
 | --- | --- | --- | --- |

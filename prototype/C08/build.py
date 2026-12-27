@@ -30,17 +30,48 @@ def budget(r):
     def current(code,mA):return count[code]*mA
     amps=current('OPA4197IPWR',6)+current('OPA4991IPWR',3)
     both=amps+current('SSI2164S-TU',8)+current('AD633ARZ',6)+current('TMUX6112PWR',.1)
-    logic=current('UA78L05ACDR',20)
+    def screen(label,formula,value,unit,conditions):
+        r['calculations'].append(dict(subject=label,formula=formula,result=round(value,6),
+                                      units=unit,assumptions=conditions))
+    logic=0
+    if count['UA78L05ACDR']:
+        # No guaranteed load from logic states, oscillation or the purchased noise part.
+        gate=any(c['id'] in ('iLOCK','iWHISP','iCLOCK') for c in r['controls'])
+        collectors=4*int(r['key'].startswith('P039'))+int(gate)
+        link=int(r['key']=='P040-A')
+        noise=count['NOISE2']
+        preload_min=4750/(4400*1.01)
+        preload_max=5250/(4400*.99)
+        logic=25 if noise else 22
+        # Rounded up per load. The 3 mA reserve includes logic edges and reset.
+        out=1.21+collectors*1.13+.18*gate+2.76*link+10*noise+3
+        if out+9>logic or out>40 or preload_min<1:
+            raise ValueError('logic allocation exceeded')
+        screen('Guaranteed resistor load floor','4750 / (4400 × 1.01)',preload_min,'mA',
+               'Within the regulated window. Even at 1 mA the load line is below 4.75 V.')
+        screen('Preload ceiling','5250 / (4400 × 0.99)',preload_max,'mA','Steady 5.25 V')
+        screen('Logic output allowance',f'1.21 + {collectors} × 1.13 + {int(gate)} × 0.18 + {link} × 2.76 + {noise} × 10 + 3',
+               out,'mA','Bleed, collector pulls, divider, LINK overlap, noise and logic reserve. '
+               +('NOISE2 current unknown, 10 mA is a conditional allocation only.' if noise else 'No noise source.'))
+        screen('Logic feed sum',f'{out:g} + 9',out+9,'mA',f'Includes bias allowance. Reserve {logic} mA at VCC.')
+        screen('Regulator input floor',f'11.3 − {logic} × 50.5 / 1000',11.3-logic*.0505,'V','Both feed arms present')
+        screen('Per feed resistor ceiling',f'({logic} × 0.0505)² / 99 × 1000',(logic*.0505)**2/99*1000,
+               'mW','Two 100 Ω arms, ±1%, steady screen')
+        screen('Regulator power ceiling',f'12 × {logic}',12*logic,'mW','Conservative full input power')
+        screen('Regulator junction screen',f'50 + 115 × 0.012 × {logic}',50+115*.012*logic,'°C',
+               'At 50 °C ambient using SOIC estimate, check local heating')
     high=1.2+current('LM393BIPWR',.8)+logic
     knobs=Counter(c['id'][0] for c in r['controls'])
     lit=sum(c['lamp'] is not None and 'position' in c['lamp'] for c in r['controls'])
     ref=round(.625*lit+1.25*knobs['b']+.063*knobs['k']+.6,3)
     lamps=round(2.35*lit+4.2*(knobs['s']-lit),2)
     # Reserve the full LED reverse half-cycle on audio tracks, ground returns on position meters.
-    plus=round(both+high+ref+lamps+10,2)
-    minus=round(both+1.25*knobs['b']+4.2*(knobs['s']-lit)+10,2)
-    for label,value,formula in [('Positive rail',plus,f'{both:g} + {high:g} + {ref:g} + {lamps:g} + 10'),
-                                 ('Negative magnitude',minus,f"{both:g} + {1.25*knobs['b']:g} + {4.2*(knobs['s']-lit):g} + 10")]:
+    # Allow both bus loops on top of the ordinary drive reserve on either rail.
+    buses=3.10 if r['key'].startswith('P040') else 0
+    plus=round(both+high+ref+lamps+10+buses,2)
+    minus=round(both+1.25*knobs['b']+4.2*(knobs['s']-lit)+10+buses,2)
+    for label,value,formula in [('Positive rail',plus,f'{both:g} + {high:g} + {ref:g} + {lamps:g} + 10 + {buses:g}'),
+                                 ('Negative magnitude',minus,f"{both:g} + {1.25*knobs['b']:g} + {4.2*(knobs['s']-lit):g} + 10 + {buses:g}")]:
         r['calculations'].append(dict(subject=label,result=value,formula=formula,units='mA',assumptions='Proposed package and load envelope in engineering.md, no short'))
     return plus,minus,ref,lamps,logic
 
@@ -62,7 +93,8 @@ def generate():
                diagram=dict(drawing=key+'.md',blocks=blocks,edges=d.edges),behavior=behavior,calculations=calc,
                experiment=experiment,population=p,sources=out['sources'],analysis=key+'.md')
         pos,neg,ref,lamp,logic=budget(r)
-        flag='HOLD above 96 mA' if max(pos,neg)>96 else 'Below 96 mA screen only'
+        flag=('HOLD above 120 and 96 mA' if max(pos,neg)>120 else
+              'HOLD above 96 mA' if max(pos,neg)>96 else 'Below 96 mA screen only')
         check_circuit(r,info)
         API['reconcile'](r,d.plan)
         rows.append(r)

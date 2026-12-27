@@ -98,17 +98,21 @@ def study(key):
             exp=('Multiplier feedthrough leaves a pitched whistle over the breath.','Place a sine under F1, compare its coherent line before and 100 ms after WHISP. Check all three noise peaks.','At least 18 dB coherent suppression and under 3% peak movement on a held gate.')
     elif n==39:
         patch='Patch all three outputs and S-CV. Set DRIVE fully up. Run a ±2 V slow triangle, move BIAS through zero with STEP low, then widen the gaps.'
-        note='X = DRIVE wiper + 0.2 BIAS. At span V the thresholds are −V, −V/3, V/3 and V. Average both sides separately with +REF to stay between 0.5 and 4.5 V over the intended input range. Each collector is high above threshold. Schmitt inversion gives N = 1 below. For 5 V logic the DAC returns 2 − sum(N) volts. No analog hysteresis at the four decision points, so hovering inputs can chatter even with clean logic transitions. A single mixed comparator would lose intermediate steps.'
+        note='X = DRIVE wiper + 0.2 BIAS. At span V the thresholds are −V, −V/3, V/3 and V. Average both sides separately with +REF to stay between about 0.4 and 4.6 V over the intended input range. Each collector is high above threshold. Schmitt inversion gives N = 1 below. For 5 V logic the DAC returns 2 − sum(N) volts. No analog hysteresis at the four decision points, so hovering inputs can chatter even with clean logic transitions. A single mixed comparator would lose intermediate steps.'
         number('Plateau count','1 + crossings of four distinct thresholds',5,'levels','2 V peak, STEP and S-CV zero, DRIVE full')
         number('Wide-step count','1 + crossings at ±1 V only',3,'levels','same signal, STEP 5 V, span 3 V')
-        number('Input uncertainty','2 × (2.5 + 2 × 5 + 2 × 1.25)',30,'mV','comparator offset, two 0.1% midpoint errors and 25 nA × 50 kΩ each, excludes threshold synthesis')
+        note+=' The shared midpoint follower supplies four LM393B plus pins. Count all four currents against one shared source and a fifth at each individual threshold comparison. Use voltages measured at the buffered controls. See the full error chain in engineering.md.'
+        number('Shared comparator load','4 × (50 + 25)',300,'nA','Hot bias plus full offset-current allowance per pin, intentionally conservative')
+        number('Comparator load referred to X','2 × (4+1) × 75 nA × 50.05 kΩ',37.5375,'mV','Conservative source-resistance ceiling even with the five followers')
+        number('Comparison allowance','2 × (9 + 1.51 + 1 + 18.76875 + 4)',68.5575,'mV','Two midpoint ratios, follower bias and offset, five pin loads, comparator offset')
+        number('Wall uncertainty','22 + 76 + 68.5575',166.5575,'mV','Input and wall synthesis plus comparison. Use a rounded ±180 mV static guard at measured settings.')
         number('Supply gain error','4 × 0.2 × 0.25',.2,'V','all four bits high at ±5% logic rail error before logic output drops')
         timing='Use ≤1 kHz triangles and allow 10 µs between threshold changes. Each 4.7 kΩ pull-up at 50 pF takes 0.52 µs for 10–90%. Comparator overdrive and bounce need verification.'
         simultaneous='STEP and S-CV alter crossings, not heights. BIAS moves X alone. ERROR always subtracts from the original dry input.'
         inactive='No input with zero BIAS selects the middle code apart from offsets. BLEND down leaves MIX dry regardless of the code.'
         clipping='Keep X within ±4 V and span 0.6–3.4 V. Faster or larger signals can produce missing codes or common-mode violation.'
         recovery='Return BIAS to centre and lower amplitude. Check a five-level slow ramp in both directions.'
-        exp=('Near a wall, comparator dispersion creates repeated transitions.','At 10 Hz count plateaux at STEP 0 and 5 V, sum ERROR and STAIR with equal loads, then dwell just off a wall.','Obtain five then three levels and under 4% full-scale sum error. No extra edges outside a ±60 mV guard.')
+        exp=('Near a wall, comparator dispersion creates repeated transitions.','At 10 Hz count plateaux at STEP 0 and 5 V, sum ERROR and STAIR with equal loads, then dwell just off a wall.','Obtain five then three levels and under 4% full-scale sum error. No extra edges outside a ±180 mV input-referred guard.')
         if a:
             patch+=' Toggle CODE to FOLD and trace the sign of successive levels.'
             note+=' FOLD gives the two outer bits triple conductance and inverts the two inner voltages. Thus 2 − 3N0 + N1 + N2 − 3N3 yields −2, +1, 0, −1, +2 V. The switch selects two complete converters, each driven continuously. The 4.7 kΩ throw and 1 MΩ pull reduce magnitude by 0.47%.'
@@ -131,7 +135,13 @@ def study(key):
         number('Positive turn-on angle','asin(3/4.5)',41.8103,'degrees','hard branch, unbiased')
         number('Peak cut','4.5 − 3',1.5,'V','same instant as positive peak')
         number('Highest driven magnitude','3 × 10^(0.24/0.66) + 1',3*10**(.24/.66)+1,'V','maximum positive offset, drive and CV')
-        number('Bus pull limit','(12 + 5) / 21780',.78053,'mA','22 kΩ at −1%, adverse bus')
+        note+=' The upper MIN bus can follow the entire negative drive before the lower stop acts. Its positive pull and the losing ceiling feedback both enter the winning sink. The lower MAX winner sources its pull and the standby path. Bounds include ±9 V knee and 5.1 V stop envelopes.'
+        number('MIN pull to +12','(12 + 9) / 21.78',21/21.78,'mA','MIN follows −9 V at the worst pull corner')
+        number('MAX pull to −12','(12 + 5.1) / 21.78',17.1/21.78,'mA','MAX can reach the high stop at +5.1 V')
+        number('Standby per bus','(9 + 5.1) / 21.78',14.1/21.78,'mA','One losing branch per bus, active feedback error included in reserve')
+        number('MIN winner sink','(21 + 14.1) / 21.78',35.1/21.78,'mA','Upper pull plus standby')
+        number('MAX winner source','(17.1 + 14.1) / 21.78',31.2/21.78,'mA','Independent extrema deliberately summed')
+        number('Clamp supply reserve','round up (35.1 + 31.2) / 21.78',3.10,'mA','Added to each rail beyond the ordinary 10 mA drive reserve')
         timing='Continuous, initially test 200 Hz then 10 kHz. Local 22 kΩ × 47 pF gives a 154 kHz scale, not a settling guarantee.'
         simultaneous='OFFSET follows gain. The hard floor and ceiling cannot cross. Increasing KNEE may prevent either stop being reached.'
         inactive='At zero OFFSET, silence should give nearly zero CUT. With positive bias a DC output is intentional.'
@@ -140,7 +150,9 @@ def study(key):
         exp=('Inactive clamp saturation delays handover.','Sweep 200 Hz amplitude through both limits, apply a 1 ms overdrive burst, then a 0.5 V tone.','Independent knees within 0.15 V, then under 50 mV residual within 100 µs of return at hard setting.')
         if a:
             patch+=' Engage LINK. Lower BOTTOM to remove makeup without moving either threshold.'
-            note+=' The mechanical throw is re-squared to complementary enables. Two pairs of analog switches choose floor and finish. Series 1 kΩ limits contention during overlap. 1 MΩ bleeds define both breaks. With LINK, gain = 10^(0.02 BOTTOM/0.66), after CUT. A falling contact can briefly select SPLIT. Keeping the makeup cell warm avoids a second settling interval.'
+            number('LINK high floor','4.75 × 9.90 / 10.901 − 0.005',4.75*9.9/10.901-.005,'V','Logic-powered throw, minimum pull-down and 5 mV leakage budget')
+            number('LINK open ceiling','2 µA × (10.10 + 1.001) kΩ',.022202,'V','Both Schmitt inputs counted, compare with 0.9 V low threshold')
+            note+=' LINK derives only from the local logic supply. Independent ±REF arrival cannot drive the Schmitt inputs. The mechanical throw is re-squared to complementary enables. Two pairs of analog switches choose floor and finish. Series 1 kΩ limits contention during overlap. 1 MΩ bleeds define both breaks. With LINK, gain = 10^(0.02 BOTTOM/0.66), after CUT. A falling contact can briefly select SPLIT. Keeping the makeup cell warm avoids a second settling interval.'
             number('Largest linked output','5 × 10^(0.1/0.66)',5*10**(.1/.66),'V peak','neglect switch loss')
             simultaneous+=' LINK overrides floor first. A switch bounce can momentarily restore the old floor and bypass makeup.'
             exp=('Bottom motion still moves the negative onset in LINK.','Fix TOP at centre and sweep BOTTOM on a ±4.5 V driven sine. Measure both onsets from CUT and compare CLIP peaks.','Onsets stay within 0.1 V of ±3 V and final gain rises by 2.5–3.6 dB.')
@@ -158,4 +170,8 @@ def study(key):
         recovery=recovery,impedance='Local buffers before crossings. Keep summing, lamp sense, timing and hold nodes local. Ground sleeves and conductive panel.',
         depth_with_cable='Front and engine. 10 mm shoulder + two 1.6 mm boards + 12 mm gap + 18.1 mm connector allowance + about 10 mm bend = 53.3 mm. Check socket height, post compression and actual ribbon.',
         processing='Purchased noise generator, internal timing near 100 kHz. No host converter, schedule, memory, programming or external reset. Check brownout.' if n==38 else None)
+    if key=='P040-A':
+        behavior['startup']+=' Keep LINK in SPLIT through rail ramps. Allow ± rails to settle before enabling logic and remove logic first. Enforce the sequence in the test fixture or retain the sequencing hold.'
+        behavior['failure']+=' Rapid collapse, lost ground or logic retained after analog shutdown can backfeed the analog switches. No operation outside rail assumptions.'
+        behavior['recovery']+=' Discharge all rails and check both LINK levels before restoring a patch.'
     return patch,note,behavior,calc,dict(zip(('risk','procedure','criterion'),exp))

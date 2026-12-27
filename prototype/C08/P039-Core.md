@@ -48,14 +48,14 @@ flowchart LR
 
 | Block | Domain | Purpose | Operation | Topology |
 | --- | --- | --- | --- | --- |
-| rack | power | Protection and bias | Isolate polarity faults and establish quiet references | Shrouded ±12 V entry, Schottky and PTC per rail, bulk storage and ±5 V reference |
+| rack | power | Protection and bias | Isolate polarity faults and establish quiet references | Shrouded ±12 V entry, Schottky and PTC per rail, bulk storage and ±5 V reference and 5 V logic with two 100 Ω parallel feeds and permanent 4.4 kΩ series preload. |
 | face | mixed | Playing surface | Sense patch and movement, drive lamps and isolate cables | Buffered controls and protected tips. Cross only driven nodes. |
 | span | analog | Set the terrace walls | Build symmetric boundaries around the biased waveform | V = 1 + 0.4 STEP + 0.2 S-CV. Buffered outer values and one-third taps set four transitions. |
-| compare | mixed | Read the thermometer | Compare level-shifted signal and references in the positive domain | Average each input with +5 reference. Each collector has a pull-up to logic and a Schmitt inverter. |
+| compare | mixed | Read the thermometer | Compare level-shifted signal and references in the positive domain | Buffer each midpoint with +5 reference. One offsetX follower drives four plus inputs. Each threshold follower drives one minus input. Each collector has a pull-up to logic and a Schmitt inverter. |
 | dac | mixed | Turn counts into plateaux | Read complementary thermometer bits as negative weights | Four equal 100 kΩ inputs and 20 kΩ feedback. Two −5 V branches add 2 V. Capture, when present, precedes conversion. |
 | error | analog | Expose the missing voltage | Subtract the staircase from the original input | Equal-ratio subtractor and separate dry to wet fade. |
 
-X = DRIVE wiper + 0.2 BIAS. At span V the thresholds are −V, −V/3, V/3 and V. Average both sides separately with +REF to stay between 0.5 and 4.5 V over the intended input range. Each collector is high above threshold. Schmitt inversion gives N = 1 below. For 5 V logic the DAC returns 2 − sum(N) volts. No analog hysteresis at the four decision points, so hovering inputs can chatter even with clean logic transitions. A single mixed comparator would lose intermediate steps.
+X = DRIVE wiper + 0.2 BIAS. At span V the thresholds are −V, −V/3, V/3 and V. Average both sides separately with +REF to stay between about 0.4 and 4.6 V over the intended input range. Each collector is high above threshold. Schmitt inversion gives N = 1 below. For 5 V logic the DAC returns 2 − sum(N) volts. No analog hysteresis at the four decision points, so hovering inputs can chatter even with clean logic transitions. A single mixed comparator would lose intermediate steps. The shared midpoint follower supplies four LM393B plus pins. Count all four currents against one shared source and a fifth at each individual threshold comparison. Use voltages measured at the buffered controls. See the full error chain in engineering.md.
 
 ## Operating states
 
@@ -78,12 +78,23 @@ X = DRIVE wiper + 0.2 BIAS. At span V the thresholds are −V, −V/3, V/3 and V
 | --- | --- | --- | --- |
 | Plateau count | 1 + crossings of four distinct thresholds | 5 levels | 2 V peak, STEP and S-CV zero, DRIVE full |
 | Wide-step count | 1 + crossings at ±1 V only | 3 levels | same signal, STEP 5 V, span 3 V |
-| Input uncertainty | 2 × (2.5 + 2 × 5 + 2 × 1.25) | 30 mV | comparator offset, two 0.1% midpoint errors and 25 nA × 50 kΩ each, excludes threshold synthesis |
+| Shared comparator load | 4 × (50 + 25) | 300 nA | Hot bias plus full offset-current allowance per pin, intentionally conservative |
+| Comparator load referred to X | 2 × (4+1) × 75 nA × 50.05 kΩ | 37.5375 mV | Conservative source-resistance ceiling even with the five followers |
+| Comparison allowance | 2 × (9 + 1.51 + 1 + 18.76875 + 4) | 68.5575 mV | Two midpoint ratios, follower bias and offset, five pin loads, comparator offset |
+| Wall uncertainty | 22 + 76 + 68.5575 | 166.5575 mV | Input and wall synthesis plus comparison. Use a rounded ±180 mV static guard at measured settings. |
 | Supply gain error | 4 × 0.2 × 0.25 | 0.2 V | all four bits high at ±5% logic rail error before logic output drops |
-| Positive rail | 54 + 22.8 + 2.538 + 6.55 + 10 | 95.89 mA | Proposed package and load envelope in engineering.md, no short |
-| Negative magnitude | 54 + 1.25 + 4.2 + 10 | 69.45 mA | Proposed package and load envelope in engineering.md, no short |
+| Guaranteed resistor load floor | 4750 / (4400 × 1.01) | 1.068857 mA | Within the regulated window. Even at 1 mA the load line is below 4.75 V. |
+| Preload ceiling | 5250 / (4400 × 0.99) | 1.205234 mA | Steady 5.25 V |
+| Logic output allowance | 1.21 + 4 × 1.13 + 0 × 0.18 + 0 × 2.76 + 0 × 10 + 3 | 8.73 mA | Bleed, collector pulls, divider, LINK overlap, noise and logic reserve. No noise source. |
+| Logic feed sum | 8.73 + 9 | 17.73 mA | Includes bias allowance. Reserve 22 mA at VCC. |
+| Regulator input floor | 11.3 − 22 × 50.5 / 1000 | 10.189 V | Both feed arms present |
+| Per feed resistor ceiling | (22 × 0.0505)² / 99 × 1000 | 12.467889 mW | Two 100 Ω arms, ±1%, steady screen |
+| Regulator power ceiling | 12 × 22 | 264 mW | Conservative full input power |
+| Regulator junction screen | 50 + 115 × 0.012 × 22 | 80.36 °C | At 50 °C ambient using SOIC estimate, check local heating |
+| Positive rail | 54 + 24.8 + 2.538 + 6.55 + 10 + 0 | 97.89 mA | Proposed package and load envelope in engineering.md, no short |
+| Negative magnitude | 54 + 1.25 + 4.2 + 10 + 0 | 69.45 mA | Proposed package and load envelope in engineering.md, no short |
 
-**Below 96 mA screen only.** Reference load allowance 2.538 mA, lamps 6.55 mA, regulator including overhead 20 mA. Screen every sustained fault separately. Recheck hot hold before any physical step.
+**HOLD above 96 mA.** Reference load allowance 2.538 mA, lamps 6.55 mA, regulator including overhead 22 mA. Screen every sustained fault separately. Recheck hot hold before any physical step.
 
 ## Experiment · NOT RUN
 
@@ -91,11 +102,11 @@ Near a wall, comparator dispersion creates repeated transitions.
 
 At 10 Hz count plateaux at STEP 0 and 5 V, sum ERROR and STAIR with equal loads, then dwell just off a wall.
 
-Proposed pass condition — Obtain five then three levels and under 4% full-scale sum error. No extra edges outside a ±60 mV guard.
+Proposed pass condition — Obtain five then three levels and under 4% full-scale sum error. No extra edges outside a ±180 mV input-referred guard.
 
 ## Physical accounting
 
-138 proposed items, 14 IC packages, 40/46 assigned slots, 9 controls and 4 connector pairs. Missing exact order codes on 0 items. Routes outside Standard include unresolved 54.
+141 proposed items, 14 IC packages, 40/46 assigned slots, 9 controls and 4 connector pairs. Missing exact order codes on 0 items. Routes outside Standard include unresolved 54.
 
 | Pair | Front | Engine | Contacts in order |
 | --- | --- | --- | --- |

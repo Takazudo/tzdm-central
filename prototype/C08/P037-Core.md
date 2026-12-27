@@ -77,8 +77,8 @@ Let g = 10^(−EC/0.66), k = g/(20 kΩ × 1 nF), f = k/2π. Each pass W = s/(s+k
 | Open centre | 1/(1+100/1600) | 0.941176 V/V | 100 Hz lower and 1600 Hz upper at 400 Hz |
 | Reversed steep | (1/17)² | 0.00346 V/V | same tone and swapped edges |
 | Worst slow decay | 1/(2π × 7958 × 10^(−1.4/0.66)) | 0.002644 s | one pole at maximum EC |
-| Positive rail | 62 + 1.2 + 3.163 + 4.7 + 10 | 81.06 mA | Proposed package and load envelope in engineering.md, no short |
-| Negative magnitude | 62 + 1.25 + 0 + 10 | 73.25 mA | Proposed package and load envelope in engineering.md, no short |
+| Positive rail | 62 + 1.2 + 3.163 + 4.7 + 10 + 0 | 81.06 mA | Proposed package and load envelope in engineering.md, no short |
+| Negative magnitude | 62 + 1.25 + 0 + 10 + 0 | 73.25 mA | Proposed package and load envelope in engineering.md, no short |
 
 **Below 96 mA screen only.** Reference load allowance 3.163 mA, lamps 4.7 mA, regulator including overhead 0 mA. Screen every sustained fault separately. Recheck hot hold before any physical step.
 

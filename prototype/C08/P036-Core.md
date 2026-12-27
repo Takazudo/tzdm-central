@@ -79,8 +79,8 @@ At unity, S = 1.25(1 + cos 2ωt). Subtract its DC and double with opposite sign.
 | Leakage at reduced drive | 1.875×4 − 0.075×4³ | 2.7 V peak | 4 V after drive |
 | Cancellation sensitivity | abs(1.875 − 0.225×25) × 0.05 | 0.1875 V peak | first order root leak for 1% amplitude error |
 | Multiplier offset exposure | 10 × 0.02 × 10 | 2 V | single product error at rated ±15 V, not a lower rail guarantee |
-| Positive rail | 68 + 1.2 + 0.663 + 12.6 + 10 | 92.46 mA | Proposed package and load envelope in engineering.md, no short |
-| Negative magnitude | 68 + 0 + 12.6 + 10 | 90.6 mA | Proposed package and load envelope in engineering.md, no short |
+| Positive rail | 68 + 1.2 + 0.663 + 12.6 + 10 + 0 | 92.46 mA | Proposed package and load envelope in engineering.md, no short |
+| Negative magnitude | 68 + 0 + 12.6 + 10 + 0 | 90.6 mA | Proposed package and load envelope in engineering.md, no short |
 
 **Below 96 mA screen only.** Reference load allowance 0.663 mA, lamps 12.6 mA, regulator including overhead 0 mA. Screen every sustained fault separately. Recheck hot hold before any physical step.
 
