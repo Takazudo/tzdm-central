@@ -49980,6 +49980,77 @@
     "stress": 15
    },
    {
+    "id": "inboundMd",
+    "reason": "hi to inboundM requires hi to inboundM",
+    "test": "Check inboundMd stress and response against path operating limits at both extremes",
+    "need": {
+     "id": "inboundMd",
+     "block": "path",
+     "kind": "passive",
+     "role": "hi to inboundM",
+     "terminals": "hi to inboundM"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-071ml-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-071ml-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105578",
+      "revision": "C105578 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105578",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R2 / RC0603FR-071ML / C105578",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 1000000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 8
+   },
+   {
     "id": "inboundhys0",
     "reason": "inbound to inboundfb1 requires inbound to inboundfb1",
     "test": "Check inboundhys0 stress and response against path operating limits at both extremes",
@@ -50123,14 +50194,156 @@
    },
    {
     "id": "inboundhys2",
-    "reason": "inboundfb2 to inboundP requires inboundfb2 to inboundP",
+    "reason": "inboundfb2 to inboundfb3 requires inboundfb2 to inboundfb3",
     "test": "Check inboundhys2 stress and response against path operating limits at both extremes",
     "need": {
      "id": "inboundhys2",
      "block": "path",
      "kind": "passive",
-     "role": "inboundfb2 to inboundP",
-     "terminals": "inboundfb2 to inboundP"
+     "role": "inboundfb2 to inboundfb3",
+     "terminals": "inboundfb2 to inboundfb3"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-071ml-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-071ml-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105578",
+      "revision": "C105578 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105578",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R2 / RC0603FR-071ML / C105578",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 1000000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 8
+   },
+   {
+    "id": "inboundhys3",
+    "reason": "inboundfb3 to inboundfb4 requires inboundfb3 to inboundfb4",
+    "test": "Check inboundhys3 stress and response against path operating limits at both extremes",
+    "need": {
+     "id": "inboundhys3",
+     "block": "path",
+     "kind": "passive",
+     "role": "inboundfb3 to inboundfb4",
+     "terminals": "inboundfb3 to inboundfb4"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-071ml-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-071ml-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105578",
+      "revision": "C105578 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105578",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R2 / RC0603FR-071ML / C105578",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 1000000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 8
+   },
+   {
+    "id": "inboundhys4",
+    "reason": "inboundfb4 to inboundP requires inboundfb4 to inboundP",
+    "test": "Check inboundhys4 stress and response against path operating limits at both extremes",
+    "need": {
+     "id": "inboundhys4",
+     "block": "path",
+     "kind": "passive",
+     "role": "inboundfb4 to inboundP",
+     "terminals": "inboundfb4 to inboundP"
     },
     "selection": {
      "manufacturer": "YAGEO",

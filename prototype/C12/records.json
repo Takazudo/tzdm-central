@@ -47537,7 +47537,7 @@
      "board": "engine",
      "domain": "mixed",
      "purpose": "Convert a kick and continuous push into displacement and velocity",
-     "behavior": "Velocity advances position. Position pulls velocity back. DAMP multiplies all velocity and DRAG multiplies the portion above a diode drop. KICK charges velocity directly. Collision and positive VEL start HIT. Freeze position, sample the incoming velocity and drive the store toward its negative. Suppress new force during HIT.",
+     "behavior": "Velocity advances position. Position pulls velocity back. DAMP multiplies all velocity and DRAG multiplies the portion above a diode drop. KICK charges velocity directly. HIT starts on the rising conjunction of contact and qualified approach. Require VEL above 180 mV for reliable pickup. Slow brushes can pass silently. Freeze position, hold the incoming velocity sample and drive VEL toward its negative. Suppress new force during HIT.",
      "topology": "Two matched OTA stores, weighted acceleration summer, diode drag and excursion knees",
      "instances": [
       "mate12.socket",
@@ -47610,9 +47610,12 @@
       "inboundMa",
       "inboundMb",
       "inboundMc",
+      "inboundMd",
       "inboundhys0",
       "inboundhys1",
       "inboundhys2",
+      "inboundhys3",
+      "inboundhys4",
       "inboundpull",
       "incominglimit",
       "incomingcap",
@@ -48006,19 +48009,19 @@
    "timing": "Rising TRIG launches a nominal 262 µs impulse. Use ≥1 ms high and ≥20 ms between edges. Ignore new strikes during the one-shot.",
    "startup": "Ramp both rails together. Hold controls steady through the 100 ms RC start. Allow one second before the first event.",
    "reset": "Power clear zeros both states and clears the impulse timer. Start with TRIG low.",
-   "simultaneous": "PUSH and the kick add. FORCE signs only PUSH. Proportional and excess-speed losses operate together. Collision and positive VEL start HIT. Freeze position, sample the incoming velocity and drive the store toward its negative. Suppress new force during HIT.",
+   "simultaneous": "PUSH and the kick add. FORCE signs only PUSH. Proportional and excess-speed losses operate together. HIT starts on the rising conjunction of contact and qualified approach. Require VEL above 180 mV for reliable pickup. Slow brushes can pass silently. Freeze position, hold the incoming velocity sample and drive VEL toward its negative. Suppress new force during HIT.",
    "clipping": "Junction returns soften excursions above about 6 V. Reduce KICK and PUSH if the acceleration summer saturates.",
    "inactive": "With FORCE centred there is no intended external acceleration. Damping decays both outputs toward rest.",
-   "failure": "A still-asserted wall can create repeated impacts or a poorly captured sign change. Discard output on rail loss.",
+   "failure": "A stale inbound decision can cause a false rebound as WALL descends through a turning point. Discard output on rail loss.",
    "recovery": "Remove external drive or short. Reapply reset where present, otherwise discharge rails and restart. Repeat the rejection test.",
    "impedance": "Wipers and contact filters stay on front. Guard memory and virtual grounds locally on engine. Cross buffered signals and gate levels only.",
    "depth_with_cable": "Two boards, 10 mm shoulder and 12 mm posts. Estimate 53 mm including plug and bend by analogy. Reserve another 5 mm pending mated cable tests.",
    "processing": null
   },
   "experiment": {
-   "risk": "A still-asserted wall can create repeated impacts or a poorly captured sign change.",
-   "procedure": "Strike into WALL set to 1 V. Measure velocity immediately before and after HIT, then lower WALL behind a receding spring.",
-   "criterion": "One pulse per inward strike, reversed sign with magnitude within 10% for a 2 V incident velocity, no pulse on recession."
+   "risk": "A stale inbound decision can cause a false rebound as WALL descends through a turning point.",
+   "procedure": "Strike toward WALL and compare VEL across HIT. At minimum RATE, DAMP and DRAG with PUSH grounded, start at POS 2 V and VEL +100 mV. Sweep WALL from 1.90 V down at 10 V/s. Repeat from 1.878 V and with a receding spring.",
+   "criterion": "One pulse per 2 V approach with reversed magnitude within 10%. No new HIT at either nominal near-turn contact or during recession. Record actual contact time and VEL to distinguish an earlier qualified approach."
   },
   "population": {
    "needs": [
@@ -49094,6 +49097,13 @@
      "terminals": "hi to inboundM · screened at 15 V, 0.00225225 W at Rmin"
     },
     {
+     "id": "inboundMd",
+     "block": "path",
+     "kind": "passive",
+     "role": "hi to inboundM",
+     "terminals": "hi to inboundM · screened at 8 V, 6.46465e-05 W at Rmin"
+    },
+    {
      "id": "inboundhys0",
      "block": "path",
      "kind": "passive",
@@ -49111,8 +49121,22 @@
      "id": "inboundhys2",
      "block": "path",
      "kind": "passive",
-     "role": "inboundfb2 to inboundP",
-     "terminals": "inboundfb2 to inboundP · screened at 8 V, 6.46465e-05 W at Rmin"
+     "role": "inboundfb2 to inboundfb3",
+     "terminals": "inboundfb2 to inboundfb3 · screened at 8 V, 6.46465e-05 W at Rmin"
+    },
+    {
+     "id": "inboundhys3",
+     "block": "path",
+     "kind": "passive",
+     "role": "inboundfb3 to inboundfb4",
+     "terminals": "inboundfb3 to inboundfb4 · screened at 8 V, 6.46465e-05 W at Rmin"
+    },
+    {
+     "id": "inboundhys4",
+     "block": "path",
+     "kind": "passive",
+     "role": "inboundfb4 to inboundP",
+     "terminals": "inboundfb4 to inboundP · screened at 8 V, 6.46465e-05 W at Rmin"
     },
     {
      "id": "inboundpull",
@@ -54625,6 +54649,39 @@
     {
      "id": "L0124",
      "board_role": "engine",
+     "description": "hi to inboundM",
+     "instances": [
+      "inboundMd"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-071ml-ds",
+      "src-rc0603fr-071ml-jlcpcb",
+      "design-C105578"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0125",
+     "board_role": "engine",
      "description": "inbound to inboundfb1",
      "instances": [
       "inboundhys0"
@@ -54656,7 +54713,7 @@
      ]
     },
     {
-     "id": "L0125",
+     "id": "L0126",
      "board_role": "engine",
      "description": "inboundfb1 to inboundfb2",
      "instances": [
@@ -54689,9 +54746,9 @@
      ]
     },
     {
-     "id": "L0126",
+     "id": "L0127",
      "board_role": "engine",
-     "description": "inboundfb2 to inboundP",
+     "description": "inboundfb2 to inboundfb3",
      "instances": [
       "inboundhys2"
      ],
@@ -54722,7 +54779,73 @@
      ]
     },
     {
-     "id": "L0127",
+     "id": "L0128",
+     "board_role": "engine",
+     "description": "inboundfb3 to inboundfb4",
+     "instances": [
+      "inboundhys3"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-071ml-ds",
+      "src-rc0603fr-071ml-jlcpcb",
+      "design-C105578"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0129",
+     "board_role": "engine",
+     "description": "inboundfb4 to inboundP",
+     "instances": [
+      "inboundhys4"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-071ml-ds",
+      "src-rc0603fr-071ml-jlcpcb",
+      "design-C105578"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0130",
      "board_role": "engine",
      "description": "5V to inbound",
      "instances": [
@@ -54755,7 +54878,7 @@
      ]
     },
     {
-     "id": "L0128",
+     "id": "L0131",
      "board_role": "engine",
      "description": "HIT RXCX to 5V",
      "instances": [
@@ -54788,7 +54911,7 @@
      ]
     },
     {
-     "id": "L0129",
+     "id": "L0132",
      "board_role": "engine",
      "description": "HIT CX to RXCX",
      "instances": [
@@ -54821,7 +54944,7 @@
      ]
     },
     {
-     "id": "L0130",
+     "id": "L0133",
      "board_role": "engine",
      "description": "VEL to incoming source",
      "instances": [
@@ -54854,7 +54977,7 @@
      ]
     },
     {
-     "id": "L0131",
+     "id": "L0134",
      "board_role": "engine",
      "description": "Lane memory",
      "instances": [
@@ -54891,7 +55014,7 @@
      ]
     },
     {
-     "id": "L0132",
+     "id": "L0135",
      "board_role": "engine",
      "description": "GND to incoming initial source",
      "instances": [
@@ -54924,7 +55047,7 @@
      ]
     },
     {
-     "id": "L0133",
+     "id": "L0136",
      "board_role": "engine",
      "description": "incoming to reflect switch",
      "instances": [
@@ -54957,7 +55080,7 @@
      ]
     },
     {
-     "id": "L0134",
+     "id": "L0137",
      "board_role": "engine",
      "description": "VEL to replace switch",
      "instances": [
@@ -54990,7 +55113,7 @@
      ]
     },
     {
-     "id": "L0135",
+     "id": "L0138",
      "board_role": "engine",
      "description": "springBias to position IABC",
      "instances": [
@@ -55023,7 +55146,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0139",
      "board_role": "engine",
      "description": "negV to position plus",
      "instances": [
@@ -55056,7 +55179,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0137",
+     "id": "L0140",
      "board_role": "engine",
      "description": "position plus to ground",
      "instances": [
@@ -55089,7 +55212,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0141",
      "board_role": "engine",
      "description": "1 lo, 3 hi, 2 position null wiper",
      "instances": [
@@ -55132,7 +55255,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0139",
+     "id": "L0142",
      "board_role": "engine",
      "description": "position null wiper to position minus",
      "instances": [
@@ -55165,7 +55288,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0140",
+     "id": "L0143",
      "board_role": "engine",
      "description": "position minus to ground",
      "instances": [
@@ -55198,7 +55321,7 @@
      ]
     },
     {
-     "id": "L0141",
+     "id": "L0144",
      "board_role": "engine",
      "description": "springBias to velocity IABC",
      "instances": [
@@ -55231,7 +55354,7 @@
      ]
     },
     {
-     "id": "L0142",
+     "id": "L0145",
      "board_role": "engine",
      "description": "accelIn to velocity plus",
      "instances": [
@@ -55264,7 +55387,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0143",
+     "id": "L0146",
      "board_role": "engine",
      "description": "velocity plus to ground",
      "instances": [
@@ -55297,7 +55420,7 @@
      ]
     },
     {
-     "id": "L0144",
+     "id": "L0147",
      "board_role": "engine",
      "description": "1 lo, 3 hi, 2 velocity null wiper",
      "instances": [
@@ -55340,7 +55463,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0145",
+     "id": "L0148",
      "board_role": "engine",
      "description": "velocity null wiper to velocity minus",
      "instances": [
@@ -55373,7 +55496,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0146",
+     "id": "L0149",
      "board_role": "engine",
      "description": "velocity minus to ground",
      "instances": [
@@ -55406,7 +55529,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0150",
      "board_role": "engine",
      "description": "kickMinus to kick switch",
      "instances": [
@@ -55439,7 +55562,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0151",
      "board_role": "engine",
      "description": "POS to POSlimitTap tap",
      "instances": [
@@ -55472,7 +55595,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0152",
      "board_role": "engine",
      "description": "POSlimitTap tap to GND",
      "instances": [
@@ -55505,7 +55628,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0153",
      "board_role": "engine",
      "description": "POSlimitTap to POSclip junction",
      "instances": [
@@ -55538,7 +55661,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0154",
      "board_role": "engine",
      "description": "Opposed junction knee",
      "instances": [
@@ -55576,7 +55699,7 @@
      ]
     },
     {
-     "id": "L0152",
+     "id": "L0155",
      "board_role": "engine",
      "description": "VEL to VELlimitTap tap",
      "instances": [
@@ -55609,7 +55732,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0156",
      "board_role": "engine",
      "description": "VELlimitTap tap to GND",
      "instances": [
@@ -55642,7 +55765,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0157",
      "board_role": "engine",
      "description": "VELlimitTap to VELclip junction",
      "instances": [
@@ -55675,7 +55798,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0158",
      "board_role": "engine",
      "description": "Opposed junction knee",
      "instances": [
@@ -55713,7 +55836,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0159",
      "board_role": "front",
      "description": "handsamp1 VCC bypass to GND",
      "instances": [
@@ -55746,7 +55869,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0160",
      "board_role": "front",
      "description": "handsamp1 VEE bypass to GND",
      "instances": [
@@ -55779,7 +55902,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0161",
      "board_role": "front",
      "description": "amp function",
      "instances": [
@@ -55816,7 +55939,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0162",
      "board_role": "front",
      "description": "handsamp2 VCC bypass to GND",
      "instances": [
@@ -55849,7 +55972,7 @@
      ]
     },
     {
-     "id": "L0160",
+     "id": "L0163",
      "board_role": "front",
      "description": "handsamp2 VEE bypass to GND",
      "instances": [
@@ -55882,7 +56005,7 @@
      ]
     },
     {
-     "id": "L0161",
+     "id": "L0164",
      "board_role": "front",
      "description": "amp function",
      "instances": [
@@ -55919,7 +56042,7 @@
      ]
     },
     {
-     "id": "L0162",
+     "id": "L0165",
      "board_role": "front",
      "description": "handsamp3 VCC bypass to GND",
      "instances": [
@@ -55952,7 +56075,7 @@
      ]
     },
     {
-     "id": "L0163",
+     "id": "L0166",
      "board_role": "front",
      "description": "handsamp3 VEE bypass to GND",
      "instances": [
@@ -55985,7 +56108,7 @@
      ]
     },
     {
-     "id": "L0164",
+     "id": "L0167",
      "board_role": "front",
      "description": "amp function",
      "instances": [
@@ -56022,7 +56145,7 @@
      ]
     },
     {
-     "id": "L0165",
+     "id": "L0168",
      "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
@@ -56055,7 +56178,7 @@
      ]
     },
     {
-     "id": "L0166",
+     "id": "L0169",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -56088,7 +56211,7 @@
      ]
     },
     {
-     "id": "L0167",
+     "id": "L0170",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -56121,7 +56244,7 @@
      ]
     },
     {
-     "id": "L0168",
+     "id": "L0171",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -56154,7 +56277,7 @@
      ]
     },
     {
-     "id": "L0169",
+     "id": "L0172",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -56187,7 +56310,7 @@
      ]
     },
     {
-     "id": "L0170",
+     "id": "L0173",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -56224,7 +56347,7 @@
      ]
     },
     {
-     "id": "L0171",
+     "id": "L0174",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -56257,7 +56380,7 @@
      ]
     },
     {
-     "id": "L0172",
+     "id": "L0175",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -56290,7 +56413,7 @@
      ]
     },
     {
-     "id": "L0173",
+     "id": "L0176",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -56327,7 +56450,7 @@
      ]
     },
     {
-     "id": "L0174",
+     "id": "L0177",
      "board_role": "engine",
      "description": "pathamp4 VCC bypass to GND",
      "instances": [
@@ -56360,7 +56483,7 @@
      ]
     },
     {
-     "id": "L0175",
+     "id": "L0178",
      "board_role": "engine",
      "description": "pathamp4 VEE bypass to GND",
      "instances": [
@@ -56393,7 +56516,7 @@
      ]
     },
     {
-     "id": "L0176",
+     "id": "L0179",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -56430,7 +56553,7 @@
      ]
     },
     {
-     "id": "L0177",
+     "id": "L0180",
      "board_role": "engine",
      "description": "pathamp5 VCC bypass to GND",
      "instances": [
@@ -56463,7 +56586,7 @@
      ]
     },
     {
-     "id": "L0178",
+     "id": "L0181",
      "board_role": "engine",
      "description": "pathamp5 VEE bypass to GND",
      "instances": [
@@ -56496,7 +56619,7 @@
      ]
     },
     {
-     "id": "L0179",
+     "id": "L0182",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -56533,7 +56656,7 @@
      ]
     },
     {
-     "id": "L0180",
+     "id": "L0183",
      "board_role": "engine",
      "description": "timenand1 5V bypass to GND",
      "instances": [
@@ -56566,7 +56689,7 @@
      ]
     },
     {
-     "id": "L0181",
+     "id": "L0184",
      "board_role": "engine",
      "description": "nand function",
      "instances": [
@@ -56598,7 +56721,7 @@
      ]
     },
     {
-     "id": "L0182",
+     "id": "L0185",
      "board_role": "engine",
      "description": "timenand2 5V bypass to GND",
      "instances": [
@@ -56631,7 +56754,7 @@
      ]
     },
     {
-     "id": "L0183",
+     "id": "L0186",
      "board_role": "engine",
      "description": "nand function",
      "instances": [
@@ -56663,7 +56786,7 @@
      ]
     },
     {
-     "id": "L0184",
+     "id": "L0187",
      "board_role": "engine",
      "description": "timenand3 5V bypass to GND",
      "instances": [
@@ -56696,7 +56819,7 @@
      ]
     },
     {
-     "id": "L0185",
+     "id": "L0188",
      "board_role": "engine",
      "description": "nand function",
      "instances": [
@@ -56728,7 +56851,7 @@
      ]
     },
     {
-     "id": "L0186",
+     "id": "L0189",
      "board_role": "engine",
      "description": "timetime1 5V bypass to GND",
      "instances": [
@@ -56761,7 +56884,7 @@
      ]
     },
     {
-     "id": "L0187",
+     "id": "L0190",
      "board_role": "engine",
      "description": "time function",
      "instances": [
@@ -56794,7 +56917,7 @@
      ]
     },
     {
-     "id": "L0188",
+     "id": "L0191",
      "board_role": "engine",
      "description": "pathmul1 VCC bypass to GND",
      "instances": [
@@ -56827,7 +56950,7 @@
      ]
     },
     {
-     "id": "L0189",
+     "id": "L0192",
      "board_role": "engine",
      "description": "pathmul1 VEE bypass to GND",
      "instances": [
@@ -56860,7 +56983,7 @@
      ]
     },
     {
-     "id": "L0190",
+     "id": "L0193",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -56892,7 +57015,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0191",
+     "id": "L0194",
      "board_role": "engine",
      "description": "pathmul2 VCC bypass to GND",
      "instances": [
@@ -56925,7 +57048,7 @@
      ]
     },
     {
-     "id": "L0192",
+     "id": "L0195",
      "board_role": "engine",
      "description": "pathmul2 VEE bypass to GND",
      "instances": [
@@ -56958,7 +57081,7 @@
      ]
     },
     {
-     "id": "L0193",
+     "id": "L0196",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -56990,7 +57113,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0194",
+     "id": "L0197",
      "board_role": "engine",
      "description": "pathmul3 VCC bypass to GND",
      "instances": [
@@ -57023,7 +57146,7 @@
      ]
     },
     {
-     "id": "L0195",
+     "id": "L0198",
      "board_role": "engine",
      "description": "pathmul3 VEE bypass to GND",
      "instances": [
@@ -57056,7 +57179,7 @@
      ]
     },
     {
-     "id": "L0196",
+     "id": "L0199",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -57088,7 +57211,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0197",
+     "id": "L0200",
      "board_role": "engine",
      "description": "pathmux1 VCC bypass to GND",
      "instances": [
@@ -57121,7 +57244,7 @@
      ]
     },
     {
-     "id": "L0198",
+     "id": "L0201",
      "board_role": "engine",
      "description": "pathmux1 VEE bypass to GND",
      "instances": [
@@ -57154,7 +57277,7 @@
      ]
     },
     {
-     "id": "L0199",
+     "id": "L0202",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -57186,7 +57309,7 @@
      ]
     },
     {
-     "id": "L0200",
+     "id": "L0203",
      "board_role": "engine",
      "description": "pathmux2 VCC bypass to GND",
      "instances": [
@@ -57219,7 +57342,7 @@
      ]
     },
     {
-     "id": "L0201",
+     "id": "L0204",
      "board_role": "engine",
      "description": "pathmux2 VEE bypass to GND",
      "instances": [
@@ -57252,7 +57375,7 @@
      ]
     },
     {
-     "id": "L0202",
+     "id": "L0205",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -57284,7 +57407,7 @@
      ]
     },
     {
-     "id": "L0203",
+     "id": "L0206",
      "board_role": "engine",
      "description": "pathmux3 VCC bypass to GND",
      "instances": [
@@ -57317,7 +57440,7 @@
      ]
     },
     {
-     "id": "L0204",
+     "id": "L0207",
      "board_role": "engine",
      "description": "pathmux3 VEE bypass to GND",
      "instances": [
@@ -57350,7 +57473,7 @@
      ]
     },
     {
-     "id": "L0205",
+     "id": "L0208",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -57382,7 +57505,7 @@
      ]
     },
     {
-     "id": "L0206",
+     "id": "L0209",
      "board_role": "engine",
      "description": "pathcmp1 VCC bypass to GND",
      "instances": [
@@ -57415,7 +57538,7 @@
      ]
     },
     {
-     "id": "L0207",
+     "id": "L0210",
      "board_role": "engine",
      "description": "cmp function",
      "instances": [
@@ -57448,7 +57571,7 @@
      ]
     },
     {
-     "id": "L0208",
+     "id": "L0211",
      "board_role": "engine",
      "description": "pathota1 VCC bypass to GND",
      "instances": [
@@ -57481,7 +57604,7 @@
      ]
     },
     {
-     "id": "L0209",
+     "id": "L0212",
      "board_role": "engine",
      "description": "pathota1 VEE bypass to GND",
      "instances": [
@@ -57514,7 +57637,7 @@
      ]
     },
     {
-     "id": "L0210",
+     "id": "L0213",
      "board_role": "engine",
      "description": "ota function",
      "instances": [
@@ -57546,7 +57669,7 @@
      ]
     }
    ],
-   "fitted": 240,
+   "fitted": 243,
    "extras": [
     {
      "id": "knobs",

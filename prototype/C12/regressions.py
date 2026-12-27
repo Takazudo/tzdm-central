@@ -3,6 +3,7 @@ from functools import lru_cache
 from itertools import product
 from math import exp
 import re
+from . import spring
 
 HI = (4.98, 5.02)
 COLLECTOR = ((0., .55), (4.6, 5.25))
@@ -60,20 +61,33 @@ def limits(arms, ref, reverse):
     return result
 
 
-def window(parts, channels, name, a, z, ref, reverse=False):
+def network(parts, channels, name, a, z, *, nominal=False):
+    def arm(label, terminals):
+        ends = resistor(parts, label, terminals)
+        return (parts[label]["limits"]["ohm"],) if nominal else ends
+
     assert f"{name} open collector, + {name}P and − {name}M" in channels
     assert resistor(parts, name+"pull", "5V to "+name)[1] < 10200
     arms = []
     for side, source in (("P", a), ("M", z)):
         node = name+side
-        arms.append(resistor(parts, node+"a", source+" to "+node))
-        b,c = [resistor(parts, node+i, "hi to "+node) for i in "bc"]
-        arms.append(tuple(x*y/(x+y) for x,y in zip(b,c)))
-    nodes = [name, name+"fb1", name+"fb2", name+"P"]
-    series = [resistor(parts, name+"hys"+str(i), src+" to "+dst)
+        arms.append(arm(node+"a", source+" to "+node))
+        b,c = [arm(node+i, "hi to "+node) for i in "bc"]
+        bias = tuple(x*y/(x+y) for x,y in zip(b,c))
+        if name=="inbound" and side=="M":
+            d = arm(node+"d", "hi to "+node)
+            bias = tuple(x*y/(x+y) for x,y in zip(bias,d))
+        arms.append(bias)
+    count = 5 if name=="inbound" else 3
+    nodes = [name] + [name+"fb"+str(i) for i in range(1,count)] + [name+"P"]
+    series = [arm(name+"hys"+str(i), src+" to "+dst)
               for i,(src,dst) in enumerate(zip(nodes, nodes[1:]))]
     arms.append(tuple(map(sum, zip(*series))))
-    return limits(tuple(arms), ref, reverse)
+    return tuple(a[0] for a in arms) if nominal else tuple(arms)
+
+
+def window(parts, channels, name, a, z, ref, reverse=False):
+    return limits(network(parts,channels,name,a,z), ref, reverse)
 
 
 class Logic:
@@ -225,6 +239,10 @@ def check(key, plan, pop):
     parts = {p["id"]:p for p in plan["local"]}
     channels = "\n".join(s["function"] for p in pop["channels"] for s in p["used"])
     g = Logic(channels)
+    if key.startswith("P057-"):
+        spring.motion(g,key.split("-")[1])
+        if key=="P057-B":
+            spring.rebound(g,parts,channels,network,limits,trip)
     if key == "P059-A":
         release(g)
     if not key.startswith(("P058","P059","P060")):
@@ -296,10 +314,16 @@ def reject_faults(plans, rows):
                 return True
 
     print("Fault injection, out-of-window results expected")
+    def open_bias(parts, slots):
+        parts["inboundMd"]["limits"]["ohm"] = 1e12
+        return True
+
+    reject("P057-B", open_bias)
+    reject("P057-B", replace("collision, inbound)", "collision, 5V)"))
     reject("P060-Core", loose)
     reject("P060-A", grounded)
     reject("P060-B", replace("RUN, speedOpen)", "RUN, 5V)"))
     reject("P058-A", replace("NAND(overOpen,", "NAND(5V,"))
     reject("P059-A", stale)
     reject("P059-A", replace(", notexpired)", ", 5V)"))
-    print("Rejected loose arms, grounded threshold, bypassed speed and overlap guards, stale arming and ignored expiry")
+    print("Rejected open approach bias, missing inbound gate, loose arms, grounded threshold, bypassed speed and overlap guards, stale arming and ignored expiry")

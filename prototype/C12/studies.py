@@ -85,11 +85,11 @@ trial("P057-A","Stop a bend at its highest point with BRAKE, hold it across a no
       "Residual velocity","5 exp(−10 / 1.05)",5*exp(-10/1.05),"V","5 V initial, 1.05 ms discharge time constant",
       "BRAKE diverts both currents and shunts only velocity. The strike timer runs through a hold. Releasing mid-pulse passes its remaining fraction.")
 trial("P057-B","Raise WALL through repeated strong kicks. Patch HIT to an accent and compare rebound timing.",
-      "A still-asserted wall can create repeated impacts or a poorly captured sign change.",
-      "Strike into WALL set to 1 V. Measure velocity immediately before and after HIT, then lower WALL behind a receding spring.",
-      "One pulse per inward strike, reversed sign with magnitude within 10% for a 2 V incident velocity, no pulse on recession.",
+      "A stale inbound decision can cause a false rebound as WALL descends through a turning point.",
+      "Strike toward WALL and compare VEL across HIT. At minimum RATE, DAMP and DRAG with PUSH grounded, start at POS 2 V and VEL +100 mV. Sweep WALL from 1.90 V down at 10 V/s. Repeat from 1.878 V and with a receding spring.",
+      "One pulse per 2 V approach with reversed magnitude within 10%. No new HIT at either nominal near-turn contact or during recession. Record actual contact time and VEL to distinguish an earlier qualified approach.",
       "Threshold","5 / 11 + 1 × 100 / 120",5/11+100/120,"V","1 V WALL wiper",
-      "Collision and positive VEL start HIT. Freeze position, sample the incoming velocity and drive the store toward its negative. Suppress new force during HIT.")
+      "HIT starts on the rising conjunction of contact and qualified approach. Require VEL above 180 mV for reliable pickup. Slow brushes can pass silently. Freeze position, hold the incoming velocity sample and drive VEL toward its negative. Suppress new force during HIT.")
 trial("P058-Core","Hold PLAY high and patch A and B to two oscillators. Increase OVER while watching PASS.",
       "A parked comparator may issue a second handoff before a fresh excursion.",
       "Run 100 PASS edges with unequal rates. Pause during overlap and resume. With the timers discharged, take OVER from full to minimum before the next handoff.",

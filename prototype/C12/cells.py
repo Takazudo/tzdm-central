@@ -51,7 +51,7 @@ class Motion(Voice):
         self.part(name+"pair","path","C2500","discrete","Opposed junction knee",
                   "1 and 2 "+name+" junction, 3 "+dst)
 
-    def compare(self, name, a, z):
+    def compare(self, name, a, z, *, approach=False):
         # Independent precision arms, including a second bias path for
         # common-mode headroom at -5 V. Count the two parallel parts separately.
         for side,signal in (("P",a),("M",z)):
@@ -59,9 +59,14 @@ class Motion(Voice):
             self.rc(node+"a","R51",signal+" to "+node,15)
             self.rc(node+"b","R51","hi to "+node,15)
             self.rc(node+"c","R100","hi to "+node,15)
-        for i in range(3):
+        # The spring must revoke inbound permission while VEL is still
+        # positive. Bias only the minus input and reduce the hysteresis.
+        if approach:
+            self.rc(name+"Md","R1M","hi to "+name+"M",8)
+        count=5 if approach else 3
+        for i in range(count):
             src=name if i==0 else name+"fb"+str(i)
-            dst=name+"P" if i==2 else name+"fb"+str(i+1)
+            dst=name+"P" if i==count-1 else name+"fb"+str(i+1)
             self.rc(name+"hys"+str(i),"R1M",src+" to "+dst,8)
         return self.comparator(name,name+"P",name+"M")
 

@@ -29,6 +29,7 @@ The [corner and state checks](regressions.py) read the actual resistor obligatio
 
 | Signal in mV | Previous low, asserts | Previous high, releases |
 | --- | --- | --- |
+| P057-B VEL approach | 78…177 | 30…130 |
 | Falling foot on minus, including HOME | 46…151 | 124…231 |
 | Rising crest or ramp completion | 4921…5023 | 4842…4944 |
 | SPEED or OVER | 141…247 | 61…168 |
@@ -36,7 +37,7 @@ The [corner and state checks](regressions.py) read the actual resistor obligatio
 
 The [PTL30 end resistance](../../.claude/skills/component-bourns-ptl30-10r0-103b2/facts.json) of 20 Ω at 8 kΩ minimum track gives 12.55 mV at 5.02 V. Allow 2 mV for the follower and require ≤15 mV settled at the engine. Thus SPEED and OVER both release even from high. Reserve up to the first 5% of the nominal 5 V travel for pickup. Check slow sweeps and abrupt returns, including wiper noise. Preserve the physical zero and full-scale gestures. The increased BRAKE floor trades some sensitivity near centre for a reliable stop.
 
-Previously a grounded SPEED reference could need −33.3 mV to release. With independent 20.2, 9.9, 19.8, 10.1 and 1010 kΩ arms and feedback, even the rising trip was −68.9 mV against ground or −17.7 mV at the former minimum band. The tests reproduce those failures and reject six separate faults in the revised study, including relaxed precision, grounded reference, bypassed cutoff permissions, stale arming and ignored expiry.
+Previously a grounded SPEED reference could need −33.3 mV to release. With independent 20.2, 9.9, 19.8, 10.1 and 1010 kΩ arms and feedback, even the rising trip was −68.9 mV against ground or −17.7 mV at the former minimum band. The tests reproduce those failures and reject eight separate faults in the revised study, including an open approach bias, bypassed inbound decision, relaxed precision, grounded reference, bypassed cutoff permissions, stale arming and ignored expiry.
 
 ## P056
 
@@ -45,6 +46,14 @@ The [offline calculation](test.py) takes twelve nominal rotations, midpoint inte
 ## P057
 
 Small-signal loss ranges from 0.1 to 0.6 times the velocity state, or damping ratio 0.05…0.30. Expect underdamped decay throughout. The half-setting peak ratio is about 0.33. The 262 µs strike estimate and 7 ms wall period both use 0.7 RC. The [timer owner](../../.claude/skills/component-ti-cd74hc221m96/facts.json) only bounds its stated test point. Do not transfer that tolerance. With ±1% R and ±5% C, the shorter ideal interval spans about 246…278 µs before device variation. X7R pulse capacitors also need a biased measurement. For A and B, (4747 + 210) Ω × 210 nF ≈ 1.04 ms. For B a 2 V impact leaves under 6 mV exponential error after 7 ms with equal charge and discharge paths. An unmatched pair of switches adds gain error. The incoming memory tracks through 1 kΩ plus switch. Allow 0.6 ms for a 1% acquisition. Reject repeat collisions before this settles. Measure the brake with the limiter inactive and repeat near its knee.
+
+**Direction at contact.** The [spring regression](spring.py) takes 1 µs forward steps with minimum RATE, DAMP and DRAG, grounded PUSH, no kick, k = 4.992/s and fixed loss 0.1. Start with POS = 2 V and VEL = +100 mV. Lower WALL from 1.90 V at 10 V/s. With nominal parts and the low collector at 0 V, contact occurs at 11.970 ms with VEL = −19.85 mV. The old inbound release was −33.86 mV. That stale high bit admitted a HIT after reversal at 9.983 ms.
+
+The extra 1 MΩ bias branch and two additional 1 MΩ feedback parts change only the inbound comparison. Their current is within the signal reserve, with at most 5.02 V / 985 kΩ ≈ 5.1 µA in the extra bias branch. Test both initial comparator states. A prior high now releases at about 2.029 ms in this model. A prior low remains low. The trial from 1.878 V meets the wall just before reversal at 9.759 ms and +2.24 mV. Neither near-turn trial issues a pulse. A spring starting at −100 mV also passes without a HIT. With WALL fixed at 1.90 V and initial VEL +2 V a genuine approach yields one request at 10.612 ms and +1.881 V. For an ideal held sample and equal switch paths the 7 ms rebound ends near −1.878 V. The test reads the assigned timer edge, NAND gates and steering switches. Pulse propagation and sample error still need measurement.
+
+**Acceptance boundary.** With the independent budgets above, the latest falling trip is +30.937 mV and the highest pickup +176.862 mV. Require total delay from crossing to timer input ≤10 µs and falling slew ≤2,000 V/s while waiting for a new contact. Reserve another 5 mV for noise and discrepancy between sensed VEL and the position turning point. That leaves over 5.9 mV before reversal, even from an already asserted state. The nominal unconstrained fall is much slower. For |POS| and |VEL| ≤5 V, the modeled worst sum 5 + 2.5 + 3 + 1.125 V at k ≤23.82/s gives under 277 V/s before a kick or forced rebound. The positive kick cannot accelerate a fall. During the forced rebound the one-shot is already busy. Verify settling before rearm. The 5 mV alignment budget is a qualification requirement, especially with OTA null drift. Reject on excessive offset, chatter or delay.
+
+A very slow positive brush can be ignored, and the same small positive voltage can depend on approach history. The sign guard prevents a new pulse on recession within these bounds. Component spread also shifts actual contact time. Check both sensor levels at the trigger and allow a legitimate earlier approach if the physical wall is reached sooner. Do not infer the crossing direction from the fader setting alone.
 
 ## P058
 

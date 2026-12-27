@@ -11,7 +11,7 @@ Flatten an orbit, bend a note, hand two waves back and forth, let vibrato bloom 
 | [P056-B](P056-B.md) | Rotating Ellipse | 10 | 192 | 21 | 49 | 10 | 10 | 160 | 8 | 91.824 | 70.15 |
 | [P057-Core](P057-Core.md) | Spring Return | 9 | 182 | 20 | 49 | 10 | 9 | 156 | 8 | 79.774 | 58.1 |
 | [P057-A](P057-A.md) | Spring Return | 10 | 190 | 21 | 54 | 9 | 9 | 158 | 8 | 80.904 | 58.1 |
-| [P057-B](P057-B.md) | Spring Return | 11 | 240 | 25 | 68 | 9 | 10 | 210 | 8 | 86.844 | 60.15 |
+| [P057-B](P057-B.md) | Spring Return | 11 | 243 | 25 | 68 | 9 | 10 | 213 | 8 | 86.844 | 60.15 |
 | [P058-Core](P058-Core.md) | Crest Relay | 9 | 292 | 36 | 108 | 8 | 8 | 261 | 8 | 82.474 | 53.15 |
 | [P058-A](P058-A.md) | Crest Relay | 10 | 304 | 39 | 114 | 14 | 9 | 271 | 9 | 83.014 | 53.15 |
 | [P058-B](P058-B.md) | Crest Relay | 10 | 317 | 40 | 114 | 16 | 9 | 276 | 8 | 85.654 | 54.2 |

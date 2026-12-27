@@ -52,7 +52,7 @@ def spring(b, v):
         b.div("travel","WALL","R20","R100")
         b.add("boundary","pedestal","travel")
         b.compare("collision","POS","boundary")
-        b.compare("inbound","VEL","GND")
+        b.compare("inbound","VEL","GND",approach=True)
         b.timer("HIT",b.both("collision","inbound"),"R100","C100")
         moving=b.both(moving,b.neg("HIT"))
         b.hold("incoming","VEL",moving,lane=True)
