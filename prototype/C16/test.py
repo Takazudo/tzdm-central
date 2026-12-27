@@ -73,6 +73,59 @@ def audit(row,i,front):
     print(key,len(front),p["fitted"],len(channels),len(p["links"]),row["calculations"][-1]["result"])
 
 
+def check_guidance(key,inputs,notes,page):
+    for jack,owner in (("SKIN","P077-A"),("RETURN","P079-B"),("FLAM","P080-A")):
+        fitted="i"+jack in inputs
+        assert fitted==(key==owner)
+        for field,text in notes.items():
+            # A feedback return is legitimate. A patched return requires the jack.
+            if not fitted and (jack in text or (jack=="RETURN" and "patched return" in text.lower())):
+                raise ValueError((key,field,jack))
+        if fitted:
+            assert jack in notes["Clipping"]
+            assert any(jack in text for field,text in notes.items() if field!="Clipping")
+        assert (jack in page)==fitted,(key,jack)
+    assert all(text in page for text in notes.values())
+
+
+def guidance(rows):
+    # Inject each obsolete instruction separately into both affected versions.
+    faults={
+        "P077":("SKIN",{"Clipping":"Too much SKIN or ACC flattens the detector or shell.",
+                        "Comparator low excursion":"SKIN at −3 V has still more margin",
+                        "Tail window":"For SKIN use an external copy of this decay"}),
+        "P079":("RETURN",{"Clipping":"Use ±3 V maximum on RETURN.",
+                          "Delayed weight":"In B a patched return bypasses this weight"}),
+        "P080":("FLAM",{"Clipping":"Excess FLAM can violate recovery time.",
+                        "Tap spacing":"Mid GAP, full FLAM when fitted"})
+    }
+    rejected=0
+    for row in rows:
+        key=row["key"]
+        inputs={c["id"] for c in row["controls"] if c["role"]=="input"}
+        page=(ROOT/row["analysis"]).read_text()
+        notes={c["subject"]:c["assumptions"] for c in row["calculations"]}
+        notes["Clipping"]=row["behavior"]["clipping"]
+        check_guidance(key,inputs,notes,page)
+        if key[:4] not in faults:
+            continue
+        jack,examples=faults[key[:4]]
+        if "i"+jack in inputs:
+            assert all(jack in notes[field] for field in examples)
+            continue
+        for field,old in examples.items():
+            wrong={**notes,field:old}
+            try:
+                check_guidance(key,inputs,wrong,page.replace(notes[field],old))
+            except ValueError as error:
+                assert error.args[0]==(key,field,jack)
+                rejected+=1
+                continue
+            raise AssertionError((key,field,"accepted absent jack"))
+    assert rejected==14
+    print("PASS · three optional inputs, six fronts without them, fourteen stray jack references rejected")
+
+
 def arithmetic():
     # Nominal event counts only. Reject accidental interaction between duration and scheduling.
     for load in (1,8):
@@ -132,5 +185,6 @@ if __name__=="__main__":
     assert len(rows)==len(fronts)==len(plans)==15 and sum(map(len,fronts.values()))==158
     for r in rows:
         audit(r,ids[r["key"]],fronts[r["key"]])
+    guidance(rows)
     arithmetic()
     mutations(rows[0],ids[rows[0]["key"]],plans[rows[0]["key"]])

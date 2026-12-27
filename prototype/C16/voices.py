@@ -132,13 +132,18 @@ def wire(b):
     gain=200/51
     trip=1505/1051
     rise=trip+.05*(trip+5*gain)/(1+gain)
+    excursion="−5 V on SHELL, half amplitude in standby, collector low."
+    decay="SHELL starts at 2 V with RING full."
+    if "iSKIN" in b.ids:
+        excursion+=" With SKIN patched, the −3 V input limit leaves more margin."
+        decay+=" For a patched SKIN test, supply the same decay externally."
     b.number("Comparator low excursion","(−2.5 + 5 × 200/51)/(1 + 200/51 + .05)",(-2.5+5*gain)/(1+gain+.05),"V",
-             "−5 V shell, standby half, collector low. SKIN at −3 V has still more margin")
+             excursion)
     b.number("Crest rising threshold","T + .05 × (T + 5 × 200/51)/(1 + 200/51)",rise,"V",
              "T = 1505/1051 V at half WIRE. Collector low, feedback isolated from shell")
     b.number("Crest falling threshold","rising − 5 × .05",rise-.25,"V","Ideal 5 V high, zero low")
     b.number("Tail window",f"τ ln(2/{rise:.5f})",100/(1+10*10**(-(5/6)/.66))*log(2/rise),"ms",
-             "2 V starting shell, RING full. For SKIN use an external copy of this decay")
+             decay)
     b.number("Wire time constant",("1000" if b.v=="B" else "51")+" kΩ × 100 nF",100 if b.v=="B" else 5.1,"ms",
              "Slow branch when fitted. Gain falls exponentially in control volts, not linearly in elapsed time")
 
@@ -257,7 +262,8 @@ def rim(b):
     b.number("Most regenerative return","100/104.7 − (10/51) × 10^(−5/6/.66)",100/104.7-10/51*10**(-5/6/.66),
              "ratio","TAIL high. Require measured loop stability with both cable loads and all TUNE settings")
     b.number("Delayed weight","10^(−0.2 × (5 − PLACE)/.66)",10**(-.2*(5-place)/.66),"relative",
-             "Internal low voice before 51/20 gain. In B a patched return bypasses this weight")
+             "Internal low voice before 51/20 gain."+
+             (" A plug in RETURN bypasses this weight." if "iRETURN" in b.ids else ""))
 
 
 def clap(b):
@@ -319,7 +325,8 @@ def clap(b):
     asym=7.5 if b.v=="A" else 5
     target=(2.5+5*22/122)/2
     b.number("Tap spacing",f"1.54 − 50 ln(1 − {target:.4f}/{asym})",1.54-50*log(1-target/asym),"ms",
-             "Mid GAP, full FLAM when fitted, timing starts after recycle. First interval lacks the recycle term")
+             ("Mid GAP with FLAM at 5 V." if "iFLAM" in b.ids else "Mid GAP with both timing feeds at 5 V.")+
+             " The first interval omits the 1.54 ms recycle time.")
     b.number("Muted tap gain","−2.55/.033",-2.55/.033,"dB","Ideal gain at zero sampled peak. Verify switching feedthrough separately")
     b.number("Room decay constant","100/(1 − 37.4/51)",100/(1-37.4/51),"ms","Maximum TAIL, before exponential VC conversion")
     b.number("Tap residual","10^(−.51 × 5 × (1 − exp(−10/10))/.66)",

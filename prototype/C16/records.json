@@ -37668,7 +37668,7 @@
    "reset": "Startup grounds the wire stores and brakes the mode. Each hit restarts the shell without clearing the decaying wires.",
    "startup": "Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing.",
    "simultaneous": "A crest during a wire pulse does not extend it. BEND changes can alter a ringing mode. Keep the lever stable for 50 ms before comparisons. The detector listens only to the buffered shell. SNAP changes the noise opening, never the threshold.",
-   "clipping": "Too much SKIN or ACC flattens the detector or shell. Below threshold there is no new wire excitation. Close SNAP to isolate leakage.",
+   "clipping": "Reduce ACC if the SHELL peaks flatten. Below threshold there is no new wire excitation. Close SNAP to isolate leakage.",
    "inactive": "The shell rings independently while the wire controls decay. A sustained above-threshold level fires once until it falls.",
    "failure": "Too much positive feedback latches the detector and suppresses later wire bursts.",
    "recovery": "Remove the offending patch and lower levels. After a short or supply loss let both reservoirs discharge, check rails, restart and repeat the experiment.",
@@ -37689,7 +37689,7 @@
     "formula": "(−2.5 + 5 × 200/51)/(1 + 200/51 + .05)",
     "result": 3.441136,
     "units": "V",
-    "assumptions": "−5 V shell, standby half, collector low. SKIN at −3 V has still more margin"
+    "assumptions": "−5 V on SHELL, half amplitude in standby, collector low."
    },
    {
     "subject": "Crest rising threshold",
@@ -37710,7 +37710,7 @@
     "formula": "τ ln(2/1.64572)",
     "result": 12.609321,
     "units": "ms",
-    "assumptions": "2 V starting shell, RING full. For SKIN use an external copy of this decay"
+    "assumptions": "SHELL starts at 2 V with RING full."
    },
    {
     "subject": "Wire time constant",
@@ -48649,7 +48649,7 @@
    "reset": "Startup grounds the wire stores and brakes the mode. Each hit restarts the shell without clearing the decaying wires.",
    "startup": "Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing.",
    "simultaneous": "A crest during a wire pulse does not extend it. BEND changes can alter a ringing mode. Keep the lever stable for 50 ms before comparisons. The shell reaches TN through 1.5 kΩ. Plug insertion breaks it. A grounded plug must suppress all shell-driven wire events.",
-   "clipping": "Too much SKIN or ACC flattens the detector or shell. Below threshold there is no new wire excitation. Close SNAP to isolate leakage.",
+   "clipping": "Reduce ACC if the SHELL peaks flatten. Below threshold there is no new wire excitation. Close SNAP to isolate leakage. Keep SKIN within ±3 V peak to avoid overdriving the wire detector.",
    "inactive": "The shell rings independently while the wire controls decay. A sustained above-threshold level fires once until it falls.",
    "failure": "Normal bleed can make SKIN behave like an unintended mixer.",
    "recovery": "Remove the offending patch and lower levels. After a short or supply loss let both reservoirs discharge, check rails, restart and repeat the experiment.",
@@ -48670,7 +48670,7 @@
     "formula": "(−2.5 + 5 × 200/51)/(1 + 200/51 + .05)",
     "result": 3.441136,
     "units": "V",
-    "assumptions": "−5 V shell, standby half, collector low. SKIN at −3 V has still more margin"
+    "assumptions": "−5 V on SHELL, half amplitude in standby, collector low. With SKIN patched, the −3 V input limit leaves more margin."
    },
    {
     "subject": "Crest rising threshold",
@@ -48691,7 +48691,7 @@
     "formula": "τ ln(2/1.64572)",
     "result": 12.609321,
     "units": "ms",
-    "assumptions": "2 V starting shell, RING full. For SKIN use an external copy of this decay"
+    "assumptions": "SHELL starts at 2 V with RING full. For a patched SKIN test, supply the same decay externally."
    },
    {
     "subject": "Wire time constant",
@@ -59746,7 +59746,7 @@
    "reset": "Startup grounds the wire stores and brakes the mode. Each hit restarts the shell without clearing the decaying wires.",
    "startup": "Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing.",
    "simultaneous": "A crest during a wire pulse does not extend it. BEND changes can alter a ringing mode. Keep the lever stable for 50 ms before comparisons. RASP returns a second envelope and VCA to the final summer. Its level knob follows the cell.",
-   "clipping": "Too much SKIN or ACC flattens the detector or shell. Below threshold there is no new wire excitation. Close SNAP to isolate leakage.",
+   "clipping": "Reduce ACC if the SHELL peaks flatten. Below threshold there is no new wire excitation. Close SNAP to isolate leakage.",
    "inactive": "The shell rings independently while the wire controls decay. A sustained above-threshold level fires once until it falls.",
    "failure": "The slow contour could bleed into the fast path at zero RASP.",
    "recovery": "Remove the offending patch and lower levels. After a short or supply loss let both reservoirs discharge, check rails, restart and repeat the experiment.",
@@ -59767,7 +59767,7 @@
     "formula": "(−2.5 + 5 × 200/51)/(1 + 200/51 + .05)",
     "result": 3.441136,
     "units": "V",
-    "assumptions": "−5 V shell, standby half, collector low. SKIN at −3 V has still more margin"
+    "assumptions": "−5 V on SHELL, half amplitude in standby, collector low."
    },
    {
     "subject": "Crest rising threshold",
@@ -59788,7 +59788,7 @@
     "formula": "τ ln(2/1.64572)",
     "result": 12.609321,
     "units": "ms",
-    "assumptions": "2 V starting shell, RING full. For SKIN use an external copy of this decay"
+    "assumptions": "SHELL starts at 2 V with RING full."
    },
    {
     "subject": "Wire time constant",
@@ -97590,7 +97590,7 @@
    "reset": "Clear pending at startup and after the second stroke. New HIT starts blanking and discharges the ramp. Residual audio is allowed to decay.",
    "startup": "Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing.",
    "simultaneous": "A new hit while waiting can overwrite the interval. A crossing exactly at reset may escape. Reject such a cycle and wait 80 ms. Rim fires first. Moving inward raises low gain and attenuates the short woody component of the delayed stroke.",
-   "clipping": "Extremes of feedback or external level can clip PAIR. Use ±3 V maximum on RETURN. Feedback stability must hold at both ends of TUNE.",
+   "clipping": "If the two strikes clip PAIR, reduce VEL or shorten TAIL. Check feedback stability at both ends of TUNE.",
    "inactive": "WOOD and PLACE weight different branches. Zero WOOD suppresses the transient to a residual, never the low resonator. No unmatched delayed trigger at rest.",
    "failure": "Closely spaced opposite phases may leave a hole in the attack.",
    "recovery": "Remove the offending patch and lower levels. After a short or supply loss let both reservoirs discharge, check rails, restart and repeat the experiment.",
@@ -97625,7 +97625,7 @@
     "formula": "10^(−0.2 × (5 − PLACE)/.66)",
     "result": 0.932603,
     "units": "relative",
-    "assumptions": "Internal low voice before 51/20 gain. In B a patched return bypasses this weight"
+    "assumptions": "Internal low voice before 51/20 gain."
    },
    {
     "subject": "Dual supply packages",
@@ -109392,7 +109392,7 @@
    "reset": "Clear pending at startup and after the second stroke. New HIT starts blanking and discharges the ramp. Residual audio is allowed to decay.",
    "startup": "Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing.",
    "simultaneous": "A new hit while waiting can overwrite the interval. A crossing exactly at reset may escape. Reject such a cycle and wait 80 ms. Capture SWAP on HIT. Reverse both the excitation order and the monitored voice, preserving chronological LATE.",
-   "clipping": "Extremes of feedback or external level can clip PAIR. Use ±3 V maximum on RETURN. Feedback stability must hold at both ends of TUNE.",
+   "clipping": "If the two strikes clip PAIR, reduce VEL or shorten TAIL. Check feedback stability at both ends of TUNE.",
    "inactive": "WOOD and PLACE weight different branches. Zero WOOD suppresses the transient to a residual, never the low resonator. No unmatched delayed trigger at rest.",
    "failure": "Switching the excitation alone would leave the early voice on the late jack.",
    "recovery": "Remove the offending patch and lower levels. After a short or supply loss let both reservoirs discharge, check rails, restart and repeat the experiment.",
@@ -109427,7 +109427,7 @@
     "formula": "10^(−0.2 × (5 − PLACE)/.66)",
     "result": 0.497702,
     "units": "relative",
-    "assumptions": "Internal low voice before 51/20 gain. In B a patched return bypasses this weight"
+    "assumptions": "Internal low voice before 51/20 gain."
    },
    {
     "subject": "Dual supply packages",
@@ -121912,7 +121912,7 @@
    "reset": "Clear pending at startup and after the second stroke. New HIT starts blanking and discharges the ramp. Residual audio is allowed to decay.",
    "startup": "Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing.",
    "simultaneous": "A new hit while waiting can overwrite the interval. A crossing exactly at reset may escape. Reject such a cycle and wait 80 ms. Empty RETURN selects the full internal decay. A plug replaces it with a softened seven millisecond external slice. TUNE and WOOD then lose influence.",
-   "clipping": "Extremes of feedback or external level can clip PAIR. Use ±3 V maximum on RETURN. Feedback stability must hold at both ends of TUNE.",
+   "clipping": "If the two strikes clip PAIR, reduce VEL or shorten TAIL. Check feedback stability at both ends of TUNE. Keep RETURN within ±3 V peak. If the external stroke clips PAIR, lower the source level.",
    "inactive": "WOOD and PLACE weight different branches. Zero WOOD suppresses the transient to a residual, never the low resonator. No unmatched delayed trigger at rest.",
    "failure": "External DC or a switching click may mask the intended slice.",
    "recovery": "Remove the offending patch and lower levels. After a short or supply loss let both reservoirs discharge, check rails, restart and repeat the experiment.",
@@ -121975,7 +121975,7 @@
     "formula": "10^(−0.2 × (5 − PLACE)/.66)",
     "result": 1.0,
     "units": "relative",
-    "assumptions": "Internal low voice before 51/20 gain. In B a patched return bypasses this weight"
+    "assumptions": "Internal low voice before 51/20 gain. A plug in RETURN bypasses this weight."
    },
    {
     "subject": "Dual supply packages",
@@ -135360,7 +135360,7 @@
    "reset": "CUT high or startup clears active, clock, counter and all stores. A fresh start clears previous strokes and restarts at ONE.",
    "startup": "Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing.",
    "simultaneous": "CUT has priority. Keep HIT low across CUT release and reset recovery. A new HIT during the start strobe is ignored. Fader movement during a strobe changes its sampled peak. Restart discards old contours. The diffuse gate occurs one spacing after FOUR even if FOUR is silent.",
-   "clipping": "At full contour and close spacing, peaks can sum. Leave headroom on the receiving mixer. Excess FLAM can violate recovery time.",
+   "clipping": "At short GAP settings the tap peaks can add together. Lower the loudest faders and leave headroom on the receiving mixer.",
    "inactive": "Q4 inhibits further counting. A muted tap still consumes its interval. The room dies independently after the last attack.",
    "failure": "Retriggering a decoded count could lose tap one or replay the tail.",
    "recovery": "Remove the offending patch and lower levels. After a short or supply loss let both reservoirs discharge, check rails, restart and repeat the experiment.",
@@ -135374,7 +135374,7 @@
     "formula": "1.54 − 50 ln(1 − 1.7008/5)",
     "result": 22.328193,
     "units": "ms",
-    "assumptions": "Mid GAP, full FLAM when fitted, timing starts after recycle. First interval lacks the recycle term"
+    "assumptions": "Mid GAP with both timing feeds at 5 V. The first interval omits the 1.54 ms recycle time."
    },
    {
     "subject": "Muted tap gain",
@@ -147984,7 +147984,7 @@
    "reset": "CUT high or startup clears active, clock, counter and all stores. A fresh start clears previous strokes and restarts at ONE.",
    "startup": "Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing.",
    "simultaneous": "CUT has priority. Keep HIT low across CUT release and reset recovery. A new HIT during the start strobe is ignored. Fader movement during a strobe changes its sampled peak. Positive FLAM increases clock charging current continuously. It also compresses the wait before the room starts.",
-   "clipping": "At full contour and close spacing, peaks can sum. Leave headroom on the receiving mixer. Excess FLAM can violate recovery time.",
+   "clipping": "At short GAP settings the tap peaks can add together. Lower the loudest faders and leave headroom on the receiving mixer. Keep FLAM within 0…5 V. Excess voltage can shorten the interval below the recovery time.",
    "inactive": "Q4 inhibits further counting. A muted tap still consumes its interval. The room dies independently after the last attack.",
    "failure": "The first interval omits the discharge dwell and may collapse near the lower limit.",
    "recovery": "Remove the offending patch and lower levels. After a short or supply loss let both reservoirs discharge, check rails, restart and repeat the experiment.",
@@ -147998,7 +147998,7 @@
     "formula": "1.54 − 50 ln(1 − 1.7008/7.5)",
     "result": 14.399322,
     "units": "ms",
-    "assumptions": "Mid GAP, full FLAM when fitted, timing starts after recycle. First interval lacks the recycle term"
+    "assumptions": "Mid GAP with FLAM at 5 V. The first interval omits the 1.54 ms recycle time."
    },
    {
     "subject": "Muted tap gain",
@@ -161263,7 +161263,7 @@
    "reset": "CUT high or startup clears active, clock, counter and all stores. A fresh start clears previous strokes and restarts at ONE.",
    "startup": "Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing.",
    "simultaneous": "CUT has priority. Keep HIT low across CUT release and reset recovery. A new HIT during the start strobe is ignored. Fader movement during a strobe changes its sampled peak. ONE and THREE go left, TWO and FOUR right. PAN attenuates the opposite feeds. Both sides share the same tail and BURST stays mono.",
-   "clipping": "At full contour and close spacing, peaks can sum. Leave headroom on the receiving mixer. Excess FLAM can violate recovery time.",
+   "clipping": "At short GAP settings the tap peaks can add together. Lower the loudest faders and leave headroom on the receiving mixer.",
    "inactive": "Q4 inhibits further counting. A muted tap still consumes its interval. The room dies independently after the last attack.",
    "failure": "Shared noise and the centred tail may conceal an incorrect side assignment.",
    "recovery": "Remove the offending patch and lower levels. After a short or supply loss let both reservoirs discharge, check rails, restart and repeat the experiment.",
@@ -161277,7 +161277,7 @@
     "formula": "1.54 − 50 ln(1 − 1.7008/5)",
     "result": 22.328193,
     "units": "ms",
-    "assumptions": "Mid GAP, full FLAM when fitted, timing starts after recycle. First interval lacks the recycle term"
+    "assumptions": "Mid GAP with both timing feeds at 5 V. The first interval omits the 1.54 ms recycle time."
    },
    {
     "subject": "Muted tap gain",
