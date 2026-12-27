@@ -1,0 +1,92 @@
+// All geometry stays in the panel's mm coordinate system. Only the short
+// shoulder and the pointer are measured in screen pixels, after transforms.
+function draw(parent, tag, attributes = {}) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag)
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value)
+  parent.append(node)
+  return node
+}
+
+function curve(a, b) {
+  const slack = Math.max(a.y, b.y) + Math.min(22, 5 + Math.abs(b.x - a.x) / 4)
+  return ['M', a.x, a.y, 'C', a.x, slack, b.x, slack, b.x, b.y].join(' ')
+}
+
+function lead(parent, color) {
+  const outline = draw(parent, 'path', { fill: 'none', stroke: '#111620', 'stroke-width': 2.25 })
+  const line = draw(parent, 'path', { fill: 'none', stroke: color, 'stroke-width': 1.25 })
+  return { line, update(a, b) {
+    const d = curve(a, b)
+    outline.setAttribute('d', d)
+    line.setAttribute('d', d)
+  } }
+}
+
+export function wiring(world, anchors, width, height) {
+  const svg = draw(world, 'svg', { viewBox: [0, 0, width, height].join(' '), class: 'wire', 'aria-hidden': true })
+  const routes = new Map()
+  let moving, previous
+  function render(cables) {
+    svg.replaceChildren()
+    routes.clear()
+    for (const { id, from, to } of cables) {
+      const a = anchors.get(from), b = anchors.get(to)
+      const color = a.audio ? '#ffa447' : '#43e5bc'
+      const group = draw(svg, 'g', { 'data-cable': id ?? to })
+      const path = lead(group, color)
+      path.update(a, b)
+      routes.set(id, { group, a, b, line: path.line })
+      for (const p of [a, b]) {
+        draw(group, 'circle', { cx: p.x, cy: p.y, r: 2.55, fill: '#26272a', stroke: color, 'stroke-width': .75, 'data-plug': p.id })
+        draw(group, 'circle', { cx: p.x, cy: p.y, r: 1, fill: color })
+      }
+    }
+  }
+
+  // Called only on pickup, after actual controls and jack faces. Sample
+  // arc length from both ends, never the body of a crossing cable.
+  function shoulder({ x, y }) {
+    if (world.classList.contains('hide-cables')) return
+    const matrix = svg.getScreenCTM()
+    const scale = matrix.a
+    const p = new DOMPoint(x, y).matrixTransform(matrix.inverse())
+    const reach = Math.min(28, 7 * scale), radius = Math.max(5, 1.3 * scale)
+    const hits = []
+    for (const { a, b, line } of routes.values()) {
+      for (const end of [a, b]) {
+        if (Math.hypot(p.x - end.x, p.y - end.y) * scale > reach + radius) continue
+        const length = line.getTotalLength()
+        let distance = Infinity
+        for (let i = 0; i <= Math.min(reach, length * scale / 2); i += 2) {
+          const q = line.getPointAtLength(end === a ? i / scale : length - i / scale)
+          distance = Math.min(distance, Math.hypot(p.x - q.x, p.y - q.y) * scale)
+        }
+        if (distance <= radius) hits.push({ id: end.id, distance })
+      }
+    }
+    hits.sort((a, b) => a.distance - b.distance)
+    return hits.filter(h => h.distance <= hits[0].distance + 1).map(h => h.id)
+  }
+
+  function lift(fixed, cable) {
+    previous = routes.get(cable?.id)?.group
+    previous?.classList.add('lifted')
+    const group = draw(svg, 'g', { class: 'tether' })
+    const path = lead(group, '#fff7d2')
+    const tip = draw(group, 'circle', { r: 2.55, fill: '#fff7d2', stroke: '#17191b', 'stroke-width': .8 })
+    moving = group
+    return ({ x, y }) => {
+      const p = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse())
+      path.update(anchors.get(fixed), p)
+      tip.setAttribute('cx', p.x)
+      tip.setAttribute('cy', p.y)
+    }
+  }
+
+  function clear() {
+    previous?.classList.remove('lifted')
+    moving?.remove()
+    moving = previous = null
+  }
+  return { render, shoulder, lift, clear }
+}
