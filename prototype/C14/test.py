@@ -1,6 +1,7 @@
 """Design arithmetic and population checks. No measurements or processor implementation."""
 
 import csv
+import itertools
 import json
 import math
 from collections import Counter
@@ -8,13 +9,12 @@ from collections import Counter
 from prototype.shared.contract import catalog
 
 from .build import ROOT
-import itertools
 
 # Independent population checkpoints in Core, A, B order. Re-review on topology change.
 EXPECTED = {
     66: [189, 205, 237],
     67: [134, 164, 150],
-    68: [192, 218, 217],
+    68: [194, 220, 219],
     69: [201, 222, 208],
     70: [203, 229, 244],
 }
@@ -69,6 +69,8 @@ def check(r):
             ]
         assert math.isclose(5 * 7 / 60, 7 / 12)
     if n == 68:
+        assert {"riseLiftp", "riseLiftm"} <= needs.keys()
+        assert all(0 < (rise + 10) / 3 < 11.3 - 2 for rise in [-6, 6])
         assert ("trailC" in needs) == (v == "A")
         assert ("CURVEcap" in needs) == (v == "B")
         for j in range(-100, 410):

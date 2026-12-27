@@ -62,7 +62,7 @@ flowchart LR
 | rack | Protect and bias | Keyed bus, dual PTC and rectifier, filtered ±5 V reference, regulated logic | 25 |
 | hands | Sense the patch and hand movements | Switched jacks, continuous tracks, independent lamp current returns | 41 |
 | send | Drive one cable per output | 1.5 kΩ isolation, 100 kΩ and 1 nF split loop | 9 |
-| path | Interpolate adjacent height controls | CV → four negative hinges → three clipped ramps → four tents → weighted faders → sum and SHIFT → SMOOTH → CURVE → delayed rise test → SLOPE | 117 |
+| path | Interpolate adjacent height controls | CV → four negative hinges → three clipped ramps → four tents → weighted faders → sum and SHIFT → SMOOTH → CURVE → delayed rise test → SLOPE | 119 |
 
 | Link | Ends | Contact order |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ Proposed pass condition. Flat within 80 mV at 2.5 V. Peak within 50 mV of 2 V in
 
 ## Package audit
 
-192 proposed fitted instances across 166 groups for one instrument with either panel. Assembly remains open for every group. Use the CSV for terminal assignments, evidence locators and route checks.
+194 proposed fitted instances across 168 groups for one instrument with either panel. Assembly remains open for every group. Use the CSV for terminal assignments, evidence locators and route checks.
 
 | Instance | Used sections | Parked sections | Bypass |
 | --- | --- | --- | --- |

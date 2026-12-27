@@ -179,6 +179,9 @@ def bend(b):
     b.amp("delayed", "recent")
     b.diff("rise", "CURVE", "delayed")
     b.scale("trip", "+REF", 100, 1)
+    # A full negative release can reach −6 V. Add equal lift to both sides.
+    for side in ("p", "m"):
+        b.resistor("riseLift" + side, 51, "+REF", "SLOPE" + side)
     b.compare("SLOPE", "rise", "trip")
     b.number(
         "Rise criterion",

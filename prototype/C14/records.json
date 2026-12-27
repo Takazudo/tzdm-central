@@ -52896,6 +52896,8 @@
       "risefeedback",
       "triptop",
       "tripfoot",
+      "riseLiftp",
+      "riseLiftm",
       "SLOPEpin",
       "SLOPEplift",
       "SLOPEmin",
@@ -54250,6 +54252,20 @@
      "kind": "passive",
      "role": "triptap to GND",
      "terminals": "triptap to GND · screened at 6 V, 0.036036 W at Rmin"
+    },
+    {
+     "id": "riseLiftp",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to SLOPEp",
+     "terminals": "+REF to SLOPEp · screened at 12 V, 0.00282636 W at Rmin"
+    },
+    {
+     "id": "riseLiftm",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to SLOPEm",
+     "terminals": "+REF to SLOPEm · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "SLOPEpin",
@@ -59409,6 +59425,72 @@
     {
      "id": "L0130",
      "board_role": "engine",
+     "description": "+REF to SLOPEp",
+     "instances": [
+      "riseLiftp"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0131",
+     "board_role": "engine",
+     "description": "+REF to SLOPEm",
+     "instances": [
+      "riseLiftm"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0132",
+     "board_role": "engine",
      "description": "rise to SLOPEp",
      "instances": [
       "SLOPEpin"
@@ -59440,7 +59522,7 @@
      ]
     },
     {
-     "id": "L0131",
+     "id": "L0133",
      "board_role": "engine",
      "description": "+REF to SLOPEp",
      "instances": [
@@ -59473,7 +59555,7 @@
      ]
     },
     {
-     "id": "L0132",
+     "id": "L0134",
      "board_role": "engine",
      "description": "trip to SLOPEm",
      "instances": [
@@ -59506,7 +59588,7 @@
      ]
     },
     {
-     "id": "L0133",
+     "id": "L0135",
      "board_role": "engine",
      "description": "+REF to SLOPEm",
      "instances": [
@@ -59539,7 +59621,7 @@
      ]
     },
     {
-     "id": "L0134",
+     "id": "L0136",
      "board_role": "engine",
      "description": "5V to SLOPE",
      "instances": [
@@ -59572,7 +59654,7 @@
      ]
     },
     {
-     "id": "L0135",
+     "id": "L0137",
      "board_role": "engine",
      "description": "bank0 VCC to GND",
      "instances": [
@@ -59605,7 +59687,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0138",
      "board_role": "engine",
      "description": "bank0 VEE to GND",
      "instances": [
@@ -59638,7 +59720,7 @@
      ]
     },
     {
-     "id": "L0137",
+     "id": "L0139",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -59675,7 +59757,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0140",
      "board_role": "engine",
      "description": "bank1 VCC to GND",
      "instances": [
@@ -59708,7 +59790,7 @@
      ]
     },
     {
-     "id": "L0139",
+     "id": "L0141",
      "board_role": "engine",
      "description": "bank1 VEE to GND",
      "instances": [
@@ -59741,7 +59823,7 @@
      ]
     },
     {
-     "id": "L0140",
+     "id": "L0142",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -59778,7 +59860,7 @@
      ]
     },
     {
-     "id": "L0141",
+     "id": "L0143",
      "board_role": "engine",
      "description": "bank2 VCC to GND",
      "instances": [
@@ -59811,7 +59893,7 @@
      ]
     },
     {
-     "id": "L0142",
+     "id": "L0144",
      "board_role": "engine",
      "description": "bank2 VEE to GND",
      "instances": [
@@ -59844,7 +59926,7 @@
      ]
     },
     {
-     "id": "L0143",
+     "id": "L0145",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -59881,7 +59963,7 @@
      ]
     },
     {
-     "id": "L0144",
+     "id": "L0146",
      "board_role": "engine",
      "description": "bank3 VCC to GND",
      "instances": [
@@ -59914,7 +59996,7 @@
      ]
     },
     {
-     "id": "L0145",
+     "id": "L0147",
      "board_role": "engine",
      "description": "bank3 VEE to GND",
      "instances": [
@@ -59947,7 +60029,7 @@
      ]
     },
     {
-     "id": "L0146",
+     "id": "L0148",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -59984,7 +60066,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0149",
      "board_role": "engine",
      "description": "bank4 VCC to GND",
      "instances": [
@@ -60017,7 +60099,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0150",
      "board_role": "engine",
      "description": "bank4 VEE to GND",
      "instances": [
@@ -60050,7 +60132,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0151",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -60087,7 +60169,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0152",
      "board_role": "engine",
      "description": "bank5 VCC to GND",
      "instances": [
@@ -60120,7 +60202,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0153",
      "board_role": "engine",
      "description": "bank5 VEE to GND",
      "instances": [
@@ -60153,7 +60235,7 @@
      ]
     },
     {
-     "id": "L0152",
+     "id": "L0154",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -60190,7 +60272,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0155",
      "board_role": "engine",
      "description": "bank6 VCC to GND",
      "instances": [
@@ -60223,7 +60305,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0156",
      "board_role": "engine",
      "description": "bank6 VEE to GND",
      "instances": [
@@ -60256,7 +60338,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0157",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -60293,7 +60375,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0158",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -60326,7 +60408,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0159",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -60359,7 +60441,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0160",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -60396,7 +60478,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0161",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -60429,7 +60511,7 @@
      ]
     },
     {
-     "id": "L0160",
+     "id": "L0162",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -60462,7 +60544,7 @@
      ]
     },
     {
-     "id": "L0161",
+     "id": "L0163",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -60499,7 +60581,7 @@
      ]
     },
     {
-     "id": "L0162",
+     "id": "L0164",
      "board_role": "front",
      "description": "handsslow3 VCC bypass to GND",
      "instances": [
@@ -60532,7 +60614,7 @@
      ]
     },
     {
-     "id": "L0163",
+     "id": "L0165",
      "board_role": "front",
      "description": "handsslow3 VEE bypass to GND",
      "instances": [
@@ -60565,7 +60647,7 @@
      ]
     },
     {
-     "id": "L0164",
+     "id": "L0166",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -60602,7 +60684,7 @@
      ]
     },
     {
-     "id": "L0165",
+     "id": "L0167",
      "board_role": "engine",
      "description": "pathcmp1 VCC bypass to GND",
      "instances": [
@@ -60635,7 +60717,7 @@
      ]
     },
     {
-     "id": "L0166",
+     "id": "L0168",
      "board_role": "engine",
      "description": "cmp sections",
      "instances": [
@@ -60668,7 +60750,7 @@
      ]
     }
    ],
-   "fitted": 192,
+   "fitted": 194,
    "extras": [
     {
      "id": "knobs",
@@ -62196,6 +62278,8 @@
       "risefeedback",
       "triptop",
       "tripfoot",
+      "riseLiftp",
+      "riseLiftm",
       "SLOPEpin",
       "SLOPEplift",
       "SLOPEmin",
@@ -63718,6 +63802,20 @@
      "kind": "passive",
      "role": "triptap to GND",
      "terminals": "triptap to GND · screened at 6 V, 0.036036 W at Rmin"
+    },
+    {
+     "id": "riseLiftp",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to SLOPEp",
+     "terminals": "+REF to SLOPEp · screened at 12 V, 0.00282636 W at Rmin"
+    },
+    {
+     "id": "riseLiftm",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to SLOPEm",
+     "terminals": "+REF to SLOPEm · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "SLOPEpin",
@@ -69565,6 +69663,72 @@
     {
      "id": "L0146",
      "board_role": "engine",
+     "description": "+REF to SLOPEp",
+     "instances": [
+      "riseLiftp"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0147",
+     "board_role": "engine",
+     "description": "+REF to SLOPEm",
+     "instances": [
+      "riseLiftm"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0148",
+     "board_role": "engine",
      "description": "rise to SLOPEp",
      "instances": [
       "SLOPEpin"
@@ -69596,7 +69760,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0149",
      "board_role": "engine",
      "description": "+REF to SLOPEp",
      "instances": [
@@ -69629,7 +69793,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0150",
      "board_role": "engine",
      "description": "trip to SLOPEm",
      "instances": [
@@ -69662,7 +69826,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0151",
      "board_role": "engine",
      "description": "+REF to SLOPEm",
      "instances": [
@@ -69695,7 +69859,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0152",
      "board_role": "engine",
      "description": "5V to SLOPE",
      "instances": [
@@ -69728,7 +69892,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0153",
      "board_role": "engine",
      "description": "bank0 VCC to GND",
      "instances": [
@@ -69761,7 +69925,7 @@
      ]
     },
     {
-     "id": "L0152",
+     "id": "L0154",
      "board_role": "engine",
      "description": "bank0 VEE to GND",
      "instances": [
@@ -69794,7 +69958,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0155",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -69831,7 +69995,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0156",
      "board_role": "engine",
      "description": "bank1 VCC to GND",
      "instances": [
@@ -69864,7 +70028,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0157",
      "board_role": "engine",
      "description": "bank1 VEE to GND",
      "instances": [
@@ -69897,7 +70061,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0158",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -69934,7 +70098,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0159",
      "board_role": "engine",
      "description": "bank2 VCC to GND",
      "instances": [
@@ -69967,7 +70131,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0160",
      "board_role": "engine",
      "description": "bank2 VEE to GND",
      "instances": [
@@ -70000,7 +70164,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0161",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -70037,7 +70201,7 @@
      ]
     },
     {
-     "id": "L0160",
+     "id": "L0162",
      "board_role": "engine",
      "description": "bank3 VCC to GND",
      "instances": [
@@ -70070,7 +70234,7 @@
      ]
     },
     {
-     "id": "L0161",
+     "id": "L0163",
      "board_role": "engine",
      "description": "bank3 VEE to GND",
      "instances": [
@@ -70103,7 +70267,7 @@
      ]
     },
     {
-     "id": "L0162",
+     "id": "L0164",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -70140,7 +70304,7 @@
      ]
     },
     {
-     "id": "L0163",
+     "id": "L0165",
      "board_role": "engine",
      "description": "bank4 VCC to GND",
      "instances": [
@@ -70173,7 +70337,7 @@
      ]
     },
     {
-     "id": "L0164",
+     "id": "L0166",
      "board_role": "engine",
      "description": "bank4 VEE to GND",
      "instances": [
@@ -70206,7 +70370,7 @@
      ]
     },
     {
-     "id": "L0165",
+     "id": "L0167",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -70243,7 +70407,7 @@
      ]
     },
     {
-     "id": "L0166",
+     "id": "L0168",
      "board_role": "engine",
      "description": "bank5 VCC to GND",
      "instances": [
@@ -70276,7 +70440,7 @@
      ]
     },
     {
-     "id": "L0167",
+     "id": "L0169",
      "board_role": "engine",
      "description": "bank5 VEE to GND",
      "instances": [
@@ -70309,7 +70473,7 @@
      ]
     },
     {
-     "id": "L0168",
+     "id": "L0170",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -70346,7 +70510,7 @@
      ]
     },
     {
-     "id": "L0169",
+     "id": "L0171",
      "board_role": "engine",
      "description": "bank6 VCC to GND",
      "instances": [
@@ -70379,7 +70543,7 @@
      ]
     },
     {
-     "id": "L0170",
+     "id": "L0172",
      "board_role": "engine",
      "description": "bank6 VEE to GND",
      "instances": [
@@ -70412,7 +70576,7 @@
      ]
     },
     {
-     "id": "L0171",
+     "id": "L0173",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -70449,7 +70613,7 @@
      ]
     },
     {
-     "id": "L0172",
+     "id": "L0174",
      "board_role": "engine",
      "description": "bank7 VCC to GND",
      "instances": [
@@ -70482,7 +70646,7 @@
      ]
     },
     {
-     "id": "L0173",
+     "id": "L0175",
      "board_role": "engine",
      "description": "bank7 VEE to GND",
      "instances": [
@@ -70515,7 +70679,7 @@
      ]
     },
     {
-     "id": "L0174",
+     "id": "L0176",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -70552,7 +70716,7 @@
      ]
     },
     {
-     "id": "L0175",
+     "id": "L0177",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -70585,7 +70749,7 @@
      ]
     },
     {
-     "id": "L0176",
+     "id": "L0178",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -70618,7 +70782,7 @@
      ]
     },
     {
-     "id": "L0177",
+     "id": "L0179",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -70655,7 +70819,7 @@
      ]
     },
     {
-     "id": "L0178",
+     "id": "L0180",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -70688,7 +70852,7 @@
      ]
     },
     {
-     "id": "L0179",
+     "id": "L0181",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -70721,7 +70885,7 @@
      ]
     },
     {
-     "id": "L0180",
+     "id": "L0182",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -70758,7 +70922,7 @@
      ]
     },
     {
-     "id": "L0181",
+     "id": "L0183",
      "board_role": "front",
      "description": "handsslow3 VCC bypass to GND",
      "instances": [
@@ -70791,7 +70955,7 @@
      ]
     },
     {
-     "id": "L0182",
+     "id": "L0184",
      "board_role": "front",
      "description": "handsslow3 VEE bypass to GND",
      "instances": [
@@ -70824,7 +70988,7 @@
      ]
     },
     {
-     "id": "L0183",
+     "id": "L0185",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -70861,7 +71025,7 @@
      ]
     },
     {
-     "id": "L0184",
+     "id": "L0186",
      "board_role": "engine",
      "description": "pathcmp1 VCC bypass to GND",
      "instances": [
@@ -70894,7 +71058,7 @@
      ]
     },
     {
-     "id": "L0185",
+     "id": "L0187",
      "board_role": "engine",
      "description": "cmp sections",
      "instances": [
@@ -70927,7 +71091,7 @@
      ]
     },
     {
-     "id": "L0186",
+     "id": "L0188",
      "board_role": "engine",
      "description": "timenand1 5V bypass to GND",
      "instances": [
@@ -70960,7 +71124,7 @@
      ]
     },
     {
-     "id": "L0187",
+     "id": "L0189",
      "board_role": "engine",
      "description": "nand sections",
      "instances": [
@@ -70992,7 +71156,7 @@
      ]
     },
     {
-     "id": "L0188",
+     "id": "L0190",
      "board_role": "engine",
      "description": "pathmux1 VCC bypass to GND",
      "instances": [
@@ -71025,7 +71189,7 @@
      ]
     },
     {
-     "id": "L0189",
+     "id": "L0191",
      "board_role": "engine",
      "description": "pathmux1 VEE bypass to GND",
      "instances": [
@@ -71058,7 +71222,7 @@
      ]
     },
     {
-     "id": "L0190",
+     "id": "L0192",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -71090,7 +71254,7 @@
      ]
     }
    ],
-   "fitted": 218,
+   "fitted": 220,
    "extras": [
     {
      "id": "knobs",
@@ -72667,6 +72831,8 @@
       "risefeedback",
       "triptop",
       "tripfoot",
+      "riseLiftp",
+      "riseLiftm",
       "SLOPEpin",
       "SLOPEplift",
       "SLOPEmin",
@@ -74195,6 +74361,20 @@
      "kind": "passive",
      "role": "triptap to GND",
      "terminals": "triptap to GND · screened at 6 V, 0.036036 W at Rmin"
+    },
+    {
+     "id": "riseLiftp",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to SLOPEp",
+     "terminals": "+REF to SLOPEp · screened at 12 V, 0.00282636 W at Rmin"
+    },
+    {
+     "id": "riseLiftm",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to SLOPEm",
+     "terminals": "+REF to SLOPEm · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "SLOPEpin",
@@ -79988,6 +80168,72 @@
     {
      "id": "L0144",
      "board_role": "engine",
+     "description": "+REF to SLOPEp",
+     "instances": [
+      "riseLiftp"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0145",
+     "board_role": "engine",
+     "description": "+REF to SLOPEm",
+     "instances": [
+      "riseLiftm"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0146",
+     "board_role": "engine",
      "description": "rise to SLOPEp",
      "instances": [
       "SLOPEpin"
@@ -80019,7 +80265,7 @@
      ]
     },
     {
-     "id": "L0145",
+     "id": "L0147",
      "board_role": "engine",
      "description": "+REF to SLOPEp",
      "instances": [
@@ -80052,7 +80298,7 @@
      ]
     },
     {
-     "id": "L0146",
+     "id": "L0148",
      "board_role": "engine",
      "description": "trip to SLOPEm",
      "instances": [
@@ -80085,7 +80331,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0149",
      "board_role": "engine",
      "description": "+REF to SLOPEm",
      "instances": [
@@ -80118,7 +80364,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0150",
      "board_role": "engine",
      "description": "5V to SLOPE",
      "instances": [
@@ -80151,7 +80397,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0151",
      "board_role": "engine",
      "description": "bank0 VCC to GND",
      "instances": [
@@ -80184,7 +80430,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0152",
      "board_role": "engine",
      "description": "bank0 VEE to GND",
      "instances": [
@@ -80217,7 +80463,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0153",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -80254,7 +80500,7 @@
      ]
     },
     {
-     "id": "L0152",
+     "id": "L0154",
      "board_role": "engine",
      "description": "bank1 VCC to GND",
      "instances": [
@@ -80287,7 +80533,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0155",
      "board_role": "engine",
      "description": "bank1 VEE to GND",
      "instances": [
@@ -80320,7 +80566,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0156",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -80357,7 +80603,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0157",
      "board_role": "engine",
      "description": "bank2 VCC to GND",
      "instances": [
@@ -80390,7 +80636,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0158",
      "board_role": "engine",
      "description": "bank2 VEE to GND",
      "instances": [
@@ -80423,7 +80669,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0159",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -80460,7 +80706,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0160",
      "board_role": "engine",
      "description": "bank3 VCC to GND",
      "instances": [
@@ -80493,7 +80739,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0161",
      "board_role": "engine",
      "description": "bank3 VEE to GND",
      "instances": [
@@ -80526,7 +80772,7 @@
      ]
     },
     {
-     "id": "L0160",
+     "id": "L0162",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -80563,7 +80809,7 @@
      ]
     },
     {
-     "id": "L0161",
+     "id": "L0163",
      "board_role": "engine",
      "description": "bank4 VCC to GND",
      "instances": [
@@ -80596,7 +80842,7 @@
      ]
     },
     {
-     "id": "L0162",
+     "id": "L0164",
      "board_role": "engine",
      "description": "bank4 VEE to GND",
      "instances": [
@@ -80629,7 +80875,7 @@
      ]
     },
     {
-     "id": "L0163",
+     "id": "L0165",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -80666,7 +80912,7 @@
      ]
     },
     {
-     "id": "L0164",
+     "id": "L0166",
      "board_role": "engine",
      "description": "bank5 VCC to GND",
      "instances": [
@@ -80699,7 +80945,7 @@
      ]
     },
     {
-     "id": "L0165",
+     "id": "L0167",
      "board_role": "engine",
      "description": "bank5 VEE to GND",
      "instances": [
@@ -80732,7 +80978,7 @@
      ]
     },
     {
-     "id": "L0166",
+     "id": "L0168",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -80769,7 +81015,7 @@
      ]
     },
     {
-     "id": "L0167",
+     "id": "L0169",
      "board_role": "engine",
      "description": "bank6 VCC to GND",
      "instances": [
@@ -80802,7 +81048,7 @@
      ]
     },
     {
-     "id": "L0168",
+     "id": "L0170",
      "board_role": "engine",
      "description": "bank6 VEE to GND",
      "instances": [
@@ -80835,7 +81081,7 @@
      ]
     },
     {
-     "id": "L0169",
+     "id": "L0171",
      "board_role": "engine",
      "description": "Slow control bank",
      "instances": [
@@ -80872,7 +81118,7 @@
      ]
     },
     {
-     "id": "L0170",
+     "id": "L0172",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -80905,7 +81151,7 @@
      ]
     },
     {
-     "id": "L0171",
+     "id": "L0173",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -80938,7 +81184,7 @@
      ]
     },
     {
-     "id": "L0172",
+     "id": "L0174",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -80975,7 +81221,7 @@
      ]
     },
     {
-     "id": "L0173",
+     "id": "L0175",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -81008,7 +81254,7 @@
      ]
     },
     {
-     "id": "L0174",
+     "id": "L0176",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -81041,7 +81287,7 @@
      ]
     },
     {
-     "id": "L0175",
+     "id": "L0177",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -81078,7 +81324,7 @@
      ]
     },
     {
-     "id": "L0176",
+     "id": "L0178",
      "board_role": "front",
      "description": "handsslow3 VCC bypass to GND",
      "instances": [
@@ -81111,7 +81357,7 @@
      ]
     },
     {
-     "id": "L0177",
+     "id": "L0179",
      "board_role": "front",
      "description": "handsslow3 VEE bypass to GND",
      "instances": [
@@ -81144,7 +81390,7 @@
      ]
     },
     {
-     "id": "L0178",
+     "id": "L0180",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -81181,7 +81427,7 @@
      ]
     },
     {
-     "id": "L0179",
+     "id": "L0181",
      "board_role": "engine",
      "description": "timenand1 5V bypass to GND",
      "instances": [
@@ -81214,7 +81460,7 @@
      ]
     },
     {
-     "id": "L0180",
+     "id": "L0182",
      "board_role": "engine",
      "description": "nand sections",
      "instances": [
@@ -81246,7 +81492,7 @@
      ]
     },
     {
-     "id": "L0181",
+     "id": "L0183",
      "board_role": "engine",
      "description": "timenand2 5V bypass to GND",
      "instances": [
@@ -81279,7 +81525,7 @@
      ]
     },
     {
-     "id": "L0182",
+     "id": "L0184",
      "board_role": "engine",
      "description": "nand sections",
      "instances": [
@@ -81311,7 +81557,7 @@
      ]
     },
     {
-     "id": "L0183",
+     "id": "L0185",
      "board_role": "engine",
      "description": "pathmux1 VCC bypass to GND",
      "instances": [
@@ -81344,7 +81590,7 @@
      ]
     },
     {
-     "id": "L0184",
+     "id": "L0186",
      "board_role": "engine",
      "description": "pathmux1 VEE bypass to GND",
      "instances": [
@@ -81377,7 +81623,7 @@
      ]
     },
     {
-     "id": "L0185",
+     "id": "L0187",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -81409,7 +81655,7 @@
      ]
     },
     {
-     "id": "L0186",
+     "id": "L0188",
      "board_role": "engine",
      "description": "pathcmp1 VCC bypass to GND",
      "instances": [
@@ -81442,7 +81688,7 @@
      ]
     },
     {
-     "id": "L0187",
+     "id": "L0189",
      "board_role": "engine",
      "description": "cmp sections",
      "instances": [
@@ -81475,7 +81721,7 @@
      ]
     }
    ],
-   "fitted": 217,
+   "fitted": 219,
    "extras": [
     {
      "id": "knobs",

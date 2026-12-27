@@ -12,9 +12,9 @@ Follow a version to its playing states, signal path, controls, limiting calculat
 | [P067-Core](P067-Core.md) | Elastic Unison | 7 | 134 | 15 | 40 | 12 | 8 | 9 | 134 | 64.76 | 47.05 |
 | [P067-A](P067-A.md) | Elastic Unison | 8 | 164 | 17 | 47 | 13 | 9 | 10 | 164 | 71.3 | 53.05 |
 | [P067-B](P067-B.md) | Elastic Unison | 8 | 150 | 16 | 46 | 8 | 9 | 11 | 150 | 66.89 | 47.05 |
-| [P068-Core](P068-Core.md) | Bend Table | 9 | 192 | 15 | 45 | 7 | 10 | 9 | 192 | 56.29 | 32.0 |
-| [P068-A](P068-A.md) | Bend Table | 10 | 218 | 18 | 54 | 10 | 11 | 9 | 218 | 60.82 | 33.05 |
-| [P068-B](P068-B.md) | Bend Table | 10 | 217 | 19 | 54 | 12 | 11 | 11 | 217 | 58.47 | 32.05 |
+| [P068-Core](P068-Core.md) | Bend Table | 9 | 194 | 15 | 45 | 7 | 10 | 9 | 194 | 56.29 | 32.0 |
+| [P068-A](P068-A.md) | Bend Table | 10 | 220 | 18 | 54 | 10 | 11 | 9 | 220 | 60.82 | 33.05 |
+| [P068-B](P068-B.md) | Bend Table | 10 | 219 | 19 | 54 | 12 | 11 | 11 | 219 | 58.47 | 32.05 |
 | [P069-Core](P069-Core.md) | Interval Magnet | 8 | 201 | 13 | 25 | 10 | 7 | 17 | 201 | 74.33 | 41.05 |
 | [P069-A](P069-A.md) | Interval Magnet | 9 | 222 | 15 | 27 | 11 | 8 | 17 | 222 | 86.0 | 41.05 |
 | [P069-B](P069-B.md) | Interval Magnet | 9 | 208 | 13 | 27 | 8 | 7 | 17 | 208 | 77.27 | 41.05 |
