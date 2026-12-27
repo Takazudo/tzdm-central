@@ -57,4 +57,10 @@ In the same disposable D01 and D15 build, opening **Playing guide** by keyboard 
 * P073-Core separates listening with TRIG open from recording settled pairs with an external clock. The slower starting interval allows time to check settling before trying 2 Hz.
 * P074-B describes the Compact knob position near the bottom of the panel. Both fronts specify a high LIMIT setting for the freeze.
 
-**Publication hold.** The build and projection checks passed. The publication scan rejected one inherited circuit source reference in each of the 15 detail JSON files. The separate strict link check reported only the two existing archive exceptions. Recheck the circuit bindings, exports and scan after the source correction. No paper, electrical or hand test has been run.
+### Circuit citation check
+
+The publication scan recorded at `9cf8967` rejected one circuit citation per detail file. After the C15 source correction, regeneration at `1dfd39e` updated just the 15 circuit digests. Each circuit changed one distributor citation, covering the 470 Ω resistor in nine versions and the 499 kΩ resistor in six. The validator accepted all current pairs and rejected each earlier digest against the new circuit and each earlier circuit against the new digest.
+
+The rebuilt D01 and D15 preview passed the unchanged publication scan and strict link check with the two existing archive exceptions. All 15 D15 detail files contained the corrected references and excluded the previous URLs. The 120 drawings, 30 layouts, 130 control assignments, width histories and playing guides stayed identical. All 56 Chromium captures of the comparisons, references and study pages matched the earlier run byte for byte at the two viewport sizes and in both themes.
+
+These citations support part identity only. Physical fit, hand access, contact orientation, electrical behaviour, assembly and manufacture remain on hold.
