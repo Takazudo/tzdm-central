@@ -80,6 +80,12 @@ export async function matrix(p, url, colorScheme, capture) {
     await capture(p, width + '-' + colorScheme + '-focus-' + (rack === voice ? 2 : 1))
     await p.click('#close')
     assert(await p.locator(tune).evaluate(n => n === document.activeElement))
+    // At 390px the newly opened sheet can put a second button directly
+    // under the lifting finger. One real tap must open only the editor.
+    await p.tap(tune)
+    assert(await p.isVisible('#sheet input'))
+    assert.equal(await p.evaluate(() => writes), 0)
+    await p.tap('#close')
     const a = await centre(p.locator(tune))
     await send('touchStart', a)
     await p.locator('#sheet input').waitFor()

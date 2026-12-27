@@ -73,8 +73,22 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       view.navigate(0, 0, e.key === '-' ? .8 : 1.25)
     } else if (e.key.toLowerCase() === 'f') view.fit(true)
   })
-  // Only keyboard/assistive activations use click. Touch compatibility
-  // clicks and clicks following release must not enter the editor again.
+  // Chromium can retarget a touch click to the sheet opened on up.
+  // Discard only that contact's compatibility click, even outside the stage.
+  // A fresh press (including Panic) always takes precedence.
+  const released = new Set()
+  document.addEventListener('pointerdown', e => released.delete(e.pointerId), true)
+  stage.addEventListener('pointerup', e => {
+    released.add(e.pointerId)
+    setTimeout(() => released.delete(e.pointerId), 800)
+  }, true)
+  document.addEventListener('click', e => {
+    if (e.detail && released.delete(e.pointerId)) {
+      e.preventDefault()
+      e.stopImmediatePropagation()
+    }
+  }, true)
+  // Keep click for keyboard and assistive activations.
   stage.addEventListener('click', e => {
     const item = getItem(e.target)
     if (!e.detail && item && !active) context(item)
