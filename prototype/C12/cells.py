@@ -2,6 +2,28 @@
 from prototype.C07.parts import Voice
 
 
+# The published owner listings corroborate these LCSC identities. Keep the
+# local selections, supplier claims and evidence IDs from Voice unchanged.
+PUBLIC_ORDERS = {
+    "R499k": ("C131054", "RC0603FR-07499KL", "499000 Ω"),
+    "R499": ("C137714", "RC0603FR-07499RL", "499 Ω"),
+    "C560": ("C107054", "CC0603JRNPO9BN561", "560 pF NP0"),
+}
+
+
+def cite_order(local, code):
+    part = local["selection"]
+    order, mpn, value = PUBLIC_ORDERS[code]
+    if (part["supplier"], part["order_code"], part["manufacturer"], part["mpn"],
+            part["package"], part["value_spec"]) != ("LCSC", order, "YAGEO", mpn, "0603", value):
+        raise ValueError("Recheck the public listing for "+code)
+    ref, = (s for s in local["sources"] if s["id"]=="voice-"+code+"order" and s["authority"]=="supplier")
+    ref.update(url="https://jlcpcb.com/partdetail/"+order, date="2026-12-23",
+               revision="live listing read 2026-12-23",
+               locator=f"Section: own record of {order} in the part detail page, fields componentModelEn, "
+                       "componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount")
+
+
 class Motion(Voice):
     def __init__(self, study):
         super().__init__()
@@ -121,6 +143,8 @@ class Motion(Voice):
         # Preserve recipe gain and cable stages. The low-current exception
         # concerns only separately allocated local quads, including park slots.
         super().part(key,block,code,kind,role,terminals,**params)
+        if code in PUBLIC_ORDERS:
+            cite_order(self.plan["local"][-1], code)
         if code in ("R499k","R499"):
             local=self.plan["local"][-1]
             part=local["selection"]
