@@ -89,7 +89,7 @@ Legends retain their source text. Only centre clicks are signed. Switch legends 
 | sTAP6 | TAP6 | unipolar fader | live | Raise the buffered stage 6 return | 0…1 travel | Live position, up increases | High impedance wiper follower | Red follows positive wiper excursions, dark without a positive contribution | partsTAP6 |
 | sSWEEP | SWEEP | unipolar fader | live | Raise all six corners together | about 458 Hz…2.62 kHz | Live position, up increases | High impedance wiper follower | Red tracks manual wiper. External modulation excluded | frontsSWEEP.panel |
 | kSPREAD | SPREAD | continuous | secondary | Lower the last four corners in two steps | 0…about 1.7 octaves | Live position, clockwise increases | High impedance wiper follower | — | frontkSPREAD.panel |
-| iIN | IN | input | patch | Excite all six sections unless split | ±3 V audio, DC coupled | 0 V | 1 MΩ tip, 4.7 kΩ protection | — | frontiIN.panel |
+| iIN | IN | input | patch | Excite all six sections | ±3 V audio, DC coupled | 0 V | 1 MΩ tip, 4.7 kΩ protection | — | frontiIN.panel |
 | iF-CV | F-CV | input | patch | Raise the common corner | ±2 V | 0 V | 1 MΩ tip, 4.7 kΩ protection | — | frontiF-CV.panel |
 | oMIX | MIX | output | patch | Sum dry and active taps | ±6 V design ceiling | Zero for silence after settling, allow offset | 1.5 kΩ source into ≥100 kΩ, ≤1 nF | — | frontoMIX.panel |
 | oWET | WET | output | patch | Sum the three numbered returns alone | ±6 V design ceiling | Zero for silence after settling, allow offset | 1.5 kΩ source into ≥100 kΩ, ≤1 nF | — | frontoWET.panel |
