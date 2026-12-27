@@ -35,10 +35,18 @@ export function wiring(world, anchors, width, height) {
       const group = draw(svg, 'g', { 'data-cable': id ?? to })
       const path = lead(group, color)
       path.update(a, b)
-      routes.set(id, { group, a, b, line: path.line })
+      const rings = []
+      routes.set(id, { group, a, b, line: path.line, update() {
+        path.update(a, b)
+        for (const { circle, p } of rings) {
+          circle.setAttribute('cx', p.x)
+          circle.setAttribute('cy', p.y)
+        }
+      } })
       for (const p of [a, b]) {
-        draw(group, 'circle', { cx: p.x, cy: p.y, r: 2.55, fill: '#26272a', stroke: color, 'stroke-width': .75, 'data-plug': p.id })
-        draw(group, 'circle', { cx: p.x, cy: p.y, r: 1, fill: color })
+        const outer = draw(group, 'circle', { cx: p.x, cy: p.y, r: 2.55, fill: '#26272a', stroke: color, 'stroke-width': .75, 'data-plug': p.id })
+        const inner = draw(group, 'circle', { cx: p.x, cy: p.y, r: 1, fill: color })
+        rings.push({ circle: outer, p }, { circle: inner, p })
       }
     }
   }
@@ -88,5 +96,10 @@ export function wiring(world, anchors, width, height) {
     moving?.remove()
     moving = previous = null
   }
-  return { render, shoulder, lift, clear }
+  function reposition(moved) {
+    for (const route of routes.values()) {
+      if (moved.has(route.a) || moved.has(route.b)) route.update()
+    }
+  }
+  return { render, shoulder, lift, clear, reposition }
 }

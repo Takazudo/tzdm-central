@@ -212,3 +212,24 @@ input { width: 100%; font-size: 16px; }
   .choosing #items { flex-direction: column; }
   .choosing #items button { white-space: normal; padding-inline: 4px; text-align: center; }
 }
+
+.face.movable { cursor: grab; }
+.face.locked { cursor: not-allowed; }
+.face.locked::after, .face.ghost::after, .face.shifted::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 .65em #ffc08d;
+}
+.face.locked::after { inset: 0 25% auto; height: .8em; background: #ffc08d; }
+.face.ghost { opacity: .78; cursor: grabbing; }
+.face.ghost::after { box-shadow: inset 1.3em 0 #78f4d2, inset 0 0 0 .55em #78f4d2; }
+#items select { min-height: 44px; width: 100%; font: inherit; }
+.row-guide { position: absolute; pointer-events: none; }
+.placing .row-guide {
+  outline: .4em dashed var(--accent);
+  background: repeating-linear-gradient(90deg, var(--line) 0 .2em, transparent .2em 5.08em);
+}
+.placing .row-guide[data-units="1"] { background: none; outline-color: var(--danger); }
+.placing .ghost, .placing .shifted, .placing .wire { will-change: transform; }

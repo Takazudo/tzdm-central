@@ -11,6 +11,8 @@ import { chromium } from 'playwright'
 import { matrix, cameras, controls, imports } from './test/navigation.mjs'
 import { build } from './build.mjs'
 import { geometry } from './test/geometry.mjs'
+import { placementTests } from './test/placement.mjs'
+import { placementReview } from './test/placement-review.mjs'
 import { observe, initial, voice, replay } from './test/audio.mjs'
 
 const tune = '[data-param="source.hz"]'
@@ -194,6 +196,8 @@ test('private /playground/ · panels, input, live audio, recovery and navigation
   const errors = []
   console.log('Chromium', browser.version())
   await synthetic(browser)
+  await placementReview(browser, url)
+  await placementTests(browser, url)
   await plugTests(browser, url, wasm, capture)
   for (const colorScheme of ['light', 'dark']) {
     for (const [width, height, deviceScaleFactor] of [[1440, 990, 1], [390, 844, 2]]) {
