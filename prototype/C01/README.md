@@ -11,15 +11,15 @@ Start with a playing action. Each row links to the state table, signal diagram, 
 | [P001-B](P001-B.md) | Dwell Steps | 16 | 196 | 12 | 25 | 4 | 10 | 104 | 10 | 76.732 | 32.05 |
 | [P002-Core](P002-Core.md) | Split Sentence | 13 | 190 | 15 | 32 | 7 | 8 | 106 | 9 | 87.513 | 37.15 |
 | [P002-A](P002-A.md) | Split Sentence | 15 | 202 | 15 | 34 | 5 | 9 | 112 | 9 | 87.576 | 37.15 |
-| [P002-B](P002-B.md) | Split Sentence | 15 | 228 | 17 | 40 | 7 | 8 | 136 | 9 | 93.563 | 43.2 |
-| [P003-Core](P003-Core.md) | Voltage Canon | 13 | 170 | 19 | 53 | 11 | 8 | 125 | 6 | 84.603 | 62.2 |
-| [P003-A](P003-A.md) | Voltage Canon | 14 | 201 | 22 | 65 | 9 | 9 | 154 | 6 | 86.796 | 62.25 |
-| [P003-B](P003-B.md) | Voltage Canon | 15 | 190 | 22 | 62 | 10 | 9 | 131 | 6 | 86.733 | 62.2 |
-| [P004-Core](P004-Core.md) | Interval Stair | 10 | 165 | 22 | 53 | 16 | 8 | 126 | 6 | 71.2 | 50.15 |
-| [P004-A](P004-A.md) | Interval Stair | 11 | 176 | 24 | 62 | 15 | 9 | 135 | 7 | 71.74 | 50.15 |
-| [P004-B](P004-B.md) | Interval Stair | 12 | 176 | 22 | 56 | 13 | 9 | 134 | 6 | 71.2 | 50.15 |
+| [P002-B](P002-B.md) | Split Sentence | 15 | 210 | 17 | 40 | 7 | 8 | 118 | 9 | 93.563 | 43.2 |
+| [P003-Core](P003-Core.md) | Voltage Canon | 13 | 180 | 23 | 61 | 15 | 8 | 135 | 6 | 84.603 | 62.2 |
+| [P003-A](P003-A.md) | Voltage Canon | 14 | 211 | 26 | 73 | 13 | 9 | 164 | 6 | 86.796 | 62.25 |
+| [P003-B](P003-B.md) | Voltage Canon | 15 | 202 | 26 | 70 | 14 | 9 | 143 | 6 | 86.733 | 62.2 |
+| [P004-Core](P004-Core.md) | Interval Stair | 10 | 173 | 25 | 61 | 16 | 8 | 134 | 6 | 71.2 | 50.15 |
+| [P004-A](P004-A.md) | Interval Stair | 11 | 184 | 27 | 70 | 15 | 9 | 143 | 7 | 71.74 | 50.15 |
+| [P004-B](P004-B.md) | Interval Stair | 12 | 184 | 25 | 64 | 13 | 9 | 142 | 6 | 71.2 | 50.15 |
 | [P005-Core](P005-Core.md) | Voltage Landmarks | 11 | 209 | 34 | 110 | 8 | 8 | 167 | 6 | 74.188 | 44.2 |
-| [P005-A](P005-A.md) | Voltage Landmarks | 12 | 234 | 43 | 147 | 7 | 9 | 190 | 7 | 74.778 | 44.25 |
+| [P005-A](P005-A.md) | Voltage Landmarks | 12 | 236 | 44 | 152 | 6 | 9 | 192 | 7 | 74.778 | 44.25 |
 | [P005-B](P005-B.md) | Voltage Landmarks | 12 | 223 | 37 | 115 | 9 | 9 | 177 | 6 | 76.318 | 44.2 |
 
 [Editable interface assignments](interfaces.json) include the original IDs and proposed parts. Change the control definitions in `interface.py` and rebuild to preserve the join. The [fifteen independent circuit records](records.json) include expanded physical obligations and source locators. [Recipe plans](recipes.json) are evaluated separately. A CSV row represents one instance, even when its group quantity exceeds one.

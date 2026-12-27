@@ -10,9 +10,9 @@ Read IN and old Q1 through Q3 into M1…M4. Copy each M into its Q after dead ti
 
 | Condition | Response |
 | --- | --- |
-| Timing | ≤100 Hz. CLK high and low ≥1 ms. Keep IN stable from 50 µs before CLK through 0.4 ms after. Read 262 µs, dead time 7 µs, copy 262 µs nominal. |
+| Timing | ≤100 Hz. CLK high and low ≥1 ms. Keep IN stable from 50 µs before CLK through 0.4 ms after. Read 262 µs, dead time 7 µs, copy 262 µs nominal. Three rising-edge request registers isolate read, gap and copy from reset release. RUN low or acknowledged copy clears all three. |
 | Startup | STOP clears all eight memories, phases and flags. |
-| Reset | CLEAR wins even when a transfer is underway. Hold ≥5 ms and restart on a fresh edge. |
+| Reset | CLEAR aborts every phase. Hold ≥5 ms. Release with CLK high leaves all memories clear. Require low then a fresh rising CLK after release. |
 | Simultaneous | Copy consumes the old Q values sampled together. Ignore clocks inside the transfer envelope. |
 | Clipping | Use 0…5 V. Outside that contract the followers can saturate, and negative taps invalidate lamp metering. |
 | Inactive | Empty inputs ground through TN. Inactive pulses stay low. Without CLK the analog stores drift. |
@@ -46,7 +46,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | rack | Protect rack and establish thresholds | Shrouded bus, series diodes and PTCs, linear regulator and filter | 27 |
 | hands | Read TAP1, TAP2, TAP3, TAP4, LEVEL, IN, CLK, CLEAR | Switched jacks, lamp feedback, divider tracks and the listed local exceptions | 49 |
-| time | Make disjoint read and transfer windows | Schmitt gates, dual monostables and registered state where listed | 15 |
+| time | Make disjoint read and transfer windows | Schmitt gates, dual monostables and registered state where listed | 25 |
 | path | Snapshot all four sources before replacing any destination | Guarded master and copy stores, equal conductance mix and variable master divider | 54 |
 | send | Drive Q1, Q2, Q3, Q4, SUM | OPA4197 split feedback at each tip | 25 |
 
@@ -83,7 +83,9 @@ Keep every printed legend identical to its editable source label. Toggle meaning
 
 ## Calculated limits
 
-Each 10 nF store is driven through 1 kΩ plus a switch, with the capacitor at D. For R≤1.36 kΩ and C≤10.5 nF, 0.1% acquisition needs 99 µs. Two phases with separate followers prevent charge division. The 7 µs nominal gap must exceed switch turn-off and logic skew. A 1 pC disturbance gives 0.1 mV. At 1 nA aggregate leakage the drift is 100 mV/s per store. A value held through four 50 ms periods can drift 20 mV. Verify hold time again under freeze. Four 100 kΩ 0.1% paths into a follower have equal nominal weight and ≤0.16% relative weight error from resistors alone. LEVEL divides the buffered mean. Each Q drives one 10 kΩ track independently of its jack driver.
+[Fresh-edge sequence and recovery](engineering.md#fresh-edge-sequence)
+
+Each basic 10 nF store is driven through 1 kΩ plus a switch, with the capacitor at D. For R≤1.36 kΩ and C≤10.5 nF, 0.1% acquisition needs 99 µs. Two phases with separate followers prevent charge division. The 7 µs nominal gap must exceed switch turn-off and logic skew. A 1 pC disturbance gives 0.1 mV. A 1 nA example gives 105.3 mV/s at 9.5 nF. Four 50 ms periods can cost 21.1 mV. This example excludes warm bias. Verify hold time again under freeze. Four 100 kΩ 0.1% paths into a follower have equal nominal weight and ≤0.16% relative weight error from resistors alone. LEVEL divides the buffered mean. Each Q drives one 10 kΩ track independently of its jack driver.
 
 | Quantity | Expression | Result | Assumption |
 | --- | --- | --- | --- |
@@ -98,13 +100,13 @@ Each 10 nF store is driven through 1 kΩ plus a switch, with the capacitor at D.
 
 A storage cell reads its just-updated neighbour.
 
-Clear for 5 ms. At 20 Hz clock 4, 0, 0, 0 V with every weight and level high.
+Clear for 5 ms. At 20 Hz clock 4, 0, 0, 0 V with every weight and level high. Assert reset during each phase, drive CLK low then high under reset and release into high. Repeat with CLK held high from before reset.
 
-Proposed pass condition. One occupied Q per edge in order. SUM 1 V ±50 mV after 3 ms. Check droop over the pause.
+Proposed pass condition. One occupied Q per edge in order. SUM 1 V ±50 mV after 3 ms. Check droop over the pause. No read, transfer, address change or output pulse until a fresh rising CLK. Then one complete cycle.
 
 ## Package audit
 
-170 fitted instances across 125 groups. Assembly confirmation remains open on every group. Exact primary documentation remains open for 1206L016WR, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85. See the CSV for each consequence and test.
+180 fitted instances across 135 groups. Assembly confirmation remains open on every group. Exact primary documentation remains open for 1206L016WR, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85. See the CSV for each consequence and test.
 
 | Package | Used sections | Parked sections | Bypass IDs |
 | --- | --- | --- | --- |
@@ -118,8 +120,12 @@ Proposed pass condition. One occupied Q per edge in order. SUM 1 V ±50 mV after
 | handsamp2 | 1/2/3 TAP3 B from + TAP3 wiper and − TAP3 E · 7/6/5 TAP3 from + TAP3 wiper and − TAP3 unity feedback · 8/9/10 TAP4 B from + TAP4 wiper and − TAP4 E · 14/13/12 TAP4 from + TAP4 wiper and − TAP4 unity feedback | — | handsamp2VCC, handsamp2VEE |
 | handsamp3 | 1/2/3 LEVEL from + LEVEL wiper and − LEVEL unity feedback | 7/6/5 Ground plus, feedback minus, output isolated · 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | handsamp3VCC, handsamp3VEE |
 | timenand1 | 1/2/3 notPOR = NAND(POR, POR) · 4/5/6 notCLEAR = NAND(CLEAR, CLEAR) · 9/10/8 STOP = NAND(POR, notCLEAR) · 12/13/11 RUN = NAND(STOP, STOP) | — | timenand15V |
-| timetime1 | 13/1/2/3/14/15 read on CLK rise at B, A low, /CLR RUN, inverse notread · 5/9/10/11/6/7 gap on notread rise at B, A low, /CLR RUN, inverse notgap | — | timetime15V |
-| timetime2 | 13/1/2/3/14/15 copy on notgap rise at B, A low, /CLR RUN, inverse notcopy | 5/9/10/11/6/7 A, B, clear low. Outputs and RC pins isolated | timetime25V |
+| timenand2 | 1/2/3 clkLow = NAND(CLK, CLK) · 4/5/6 freshCLK = NAND(clkLow, clkLow) · 9/10/8 notackRC = NAND(ackRC, ackRC) · 12/13/11 blockRequests = NAND(RUN, notackRC) | — | timenand25V |
+| timenand3 | 1/2/3 arm = NAND(blockRequests, blockRequests) | 4/5/6 Both inputs grounded, Y open · 9/10/8 Both inputs grounded, Y open · 12/13/11 Both inputs grounded, Y open | timenand35V |
+| timeff1 | 1/2/3/4/5/6 readRequest samples 5V on freshCLK rise. /CLR arm, /PRE high, complement notreadRequest · 13/12/11/10/9/8 gapRequest samples 5V on notread rise. /CLR arm, /PRE high, complement notgapRequest | — | timeff15V |
+| timeff2 | 1/2/3/4/5/6 copyRequest samples 5V on notgap rise. /CLR arm, /PRE high, complement notcopyRequest | 13/12/11/10/9/8 D and clock grounded, preset and clear high, outputs open | timeff25V |
+| timetime1 | 13/1/2/3/14/15 read on readRequest rise at B, A low, /CLR RUN, inverse notread · 5/9/10/11/6/7 gap on gapRequest rise at B, A low, /CLR RUN, inverse notgap | — | timetime15V |
+| timetime2 | 13/1/2/3/14/15 copy on copyRequest rise at B, A low, /CLR RUN, inverse notcopy | 5/9/10/11/6/7 A, B, clear low. Outputs and RC pins isolated | timetime25V |
 | pathmux1 | 3/1/2 M1 source through switch high on read to M1 memory · 14/16/15 M1 initial source through switch high on STOP to M1 memory · 11/9/10 Q1 source through switch high on copy to Q1 memory · 6/8/7 Q1 initial source through switch high on STOP to Q1 memory | — | pathmux1VCC, pathmux1VEE |
 | pathmux2 | 3/1/2 M2 source through switch high on read to M2 memory · 14/16/15 M2 initial source through switch high on STOP to M2 memory · 11/9/10 Q2 source through switch high on copy to Q2 memory · 6/8/7 Q2 initial source through switch high on STOP to Q2 memory | — | pathmux2VCC, pathmux2VEE |
 | pathmux3 | 3/1/2 M3 source through switch high on read to M3 memory · 14/16/15 M3 initial source through switch high on STOP to M3 memory · 11/9/10 Q3 source through switch high on copy to Q3 memory · 6/8/7 Q3 initial source through switch high on STOP to Q3 memory | — | pathmux3VCC, pathmux3VEE |

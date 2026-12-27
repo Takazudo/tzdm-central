@@ -30,9 +30,7 @@ def controller(b, study, v, controls):
         b.rc(lane+"idle","R1M",lane+"bus to ground")
         b.amp(lane+"live",lane+"bus")
         if v=="B":
-            b.hold("CV"+lane,lane+"live","SAVE"+lane)
-            for n in range(9):
-                b.rc("CV"+lane+"extra"+str(n),"C10","CV"+lane+" memory to GND",8)
+            b.hold("CV"+lane,lane+"live","SAVE"+lane,lane=True)
         b.mux(lane+"live","WIN"+lane,"target")
     b.rc("idle","R1M","target to ground")
     b.amp("steer","target","MOVE")
@@ -51,9 +49,19 @@ def controller(b, study, v, controls):
 
 def two_phase(b,reset):
     b.run(reset)
-    b.timer("read","CLK")
-    b.timer("gap","notread","R10","C1")
-    b.timer("copy","notgap")
+    # A low, B high also fires a 221 when clear rises. Keep every B low
+    # through release. Copy clears the requests, without clearing the shots.
+    b.gate("CLK","CLK","clkLow")
+    b.gate("clkLow","clkLow","freshCLK")
+    # Do not shorten B to a propagation-delay pulse when copy first rises.
+    b.rc("ackR","R10","copy to ackRC",block="time")
+    b.rc("ackC","C1","ackRC to GND",block="time")
+    b.gate("RUN",b.neg("ackRC"),"blockRequests")
+    b.gate("blockRequests","blockRequests","arm")
+    for phase, clock in [("read","freshCLK"),("gap","notread"),("copy","notgap")]:
+        b.reg(phase+"Request","5V",clock,clear="arm")
+        b.timer(phase,phase+"Request","R10" if phase=="gap" else "R37",
+                "C1" if phase=="gap" else "C10")
     b.edge("time","path","read, copy, STOP","5 V phases")
 
 
@@ -95,6 +103,8 @@ def canon(b,v):
         src="Q"+str(i-1) if i>1 else ("bounded" if v=="A" else "IN")
         b.hold("M"+str(i),src,"read")
         b.hold("Q"+str(i),"M"+str(i),phase if i>=3 else "copy")
+        if v=="B" and i>=3:
+            b.rc("Q"+str(i)+"reserve","C10","Q"+str(i)+" memory to GND",8)
     # Four equal impedances into a unity follower implement an arithmetic mean.
     for n in "1234":
         b.rc("mix"+n,"R100","TAP"+n+" to mean")
@@ -116,7 +126,7 @@ def stair(b,v):
     # Half-scale internal candidate. Restore after summation. Limit ADD contract to ±2 V.
     b.invert("negHalf",terms,"R51")
     b.invert("next",[("negHalf","R51")])
-    b.hold("trial","next","read","HOME")
+    b.hold("trial","next","read","HOME",trial=True)
     hit=bounds(b,"trial",v=="A")
     b.hold("CV","bounded","copy","HOME")
     b.timer("EDGE",b.both(hit,"copy"),"R100","C10")
@@ -177,7 +187,9 @@ def lands(b,v):
     blank=b.both("late","take")
     enable=b.both(blank,"RUN")
     if v=="A":
-        b.reg("falling",any_high(down),"take")
+        # On a cancelled excursion retain the previous address direction.
+        keep=b.both("falling",b.neg(dirty))
+        b.reg("falling",b.either(any_high(down),keep),"take")
         mirror=b.both("falling","FALL")
     for n in "12345":
         b.rc("branch"+n,"R1","BAND"+n+" to feed"+n,6)

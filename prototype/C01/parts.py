@@ -31,12 +31,41 @@ PINS = {
              "A, B, clear low. Outputs and RC pins isolated"),
     "count": ("count", "16 5V 8 GND. clock/inhibit/reset/Q0/Q1/Q2", "14/13/15/3/2/4", "")
 }
-VALUES = dict(R1="C110776", R2="C114662", R4="C99782", R10="C98220", R20="C105575",
+VALUES = dict(R15="C4049550", R1="C110776", R2="C114662", R4="C99782", R10="C98220", R20="C105575",
               R22="C114065", R37="C163425", R51="C861458", R100="C122538", R1M="C105578",
               C22p="C105620", C1="C163508", C10="C85973", C100="C14663", C1u="C15849")
 
 
+def lane_store():
+    mpn = "CGA5L2C0G1H104J160AA"
+    fields = dict(manufacturer="TDK", mpn=mpn, suffix=mpn, package="1206",
+                  value_spec="100 nF C0G", tolerance="±5%", rating="50 VDC",
+                  supplier="LCSC", order_code="C2167479", assembly="unresolved",
+                  rationale="One 5 GΩ minimum part per lane avoids ten parallel leakage paths",
+                  gaps=[dict(field="assembly", consequence="No process commitment",
+                             resolve="Check exact JLCPCB acceptance then Global Sourcing and consignment"),
+                        dict(field="warm insulation", consequence="Unqualified one-second hold",
+                             resolve="Verify ≥5 GΩ at operating voltage and hot soak, including surface leakage")])
+    def claim(keys):
+        return " · ".join(k + "=" + fields[k] for k in keys.split())
+    primary = dict(id="tdk-store", authority="manufacturer", date="2026-12-27",
+        url="https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no="+mpn,
+        revision="Product Center listing read 2026-12-27, unnumbered",
+        locator="Dimensions and Electrical Characteristics, including minimum insulation resistance",
+        conditions=claim("manufacturer mpn package suffix value_spec tolerance rating")+
+                   " · 5000 MΩ minimum listed. Temperature and bias transfer open",
+        verdict="PASS - primary-source confirmed")
+    order = dict(id="lcsc-store", authority="supplier", date="2026-12-27",
+        url="https://www.lcsc.com/product-detail/C2167479.html", revision="Listing read 2026-12-27",
+        locator="Product model, brand, package and part number",
+        conditions=claim("manufacturer mpn package supplier order_code"),
+        verdict="CONFIRMED - distributor identity only")
+    return fields, [primary, order]
+
+
 def select(code):
+    if code == "laneStore":
+        return lane_store()
     if code in REG:
         fields, sources, gaps = API["candidate"](code)
         return dict(**fields, gaps=gaps), sources
@@ -91,6 +120,10 @@ class Build:
 
     def part(self, key, block, code, kind, role, terminals, **params):
         selection, sources = select(code)
+        if key in ("triallimit","trialclear"):
+            selection["gaps"].append(dict(field="repetitive pulse",
+                consequence="Continuous power screening does not demonstrate cyclic drift or switch survival",
+                resolve="Confirm RC1206FR-7W1K5L exponential pulse train at 100 Hz and hot TMUX current"))
         need = dict(id=key, block=block, role=role, kind=kind, terminals=terminals)
         self.plan["local"].append(dict(id=key, reason=role + " requires " + terminals,
             test="Verify " + key + " terminal function and stress during the stated transition and reset",
@@ -161,8 +194,8 @@ class Build:
     def either(self, a, b):
         return self.gate(self.neg(a),self.neg(b))
 
-    def reg(self, q, data, clk):
-        self.job("ff", q+" samples "+data+" on "+clk+" rise. /CLR RUN, /PRE high, complement not"+q,"time")
+    def reg(self, q, data, clk, clear="RUN"):
+        self.job("ff", q+" samples "+data+" on "+clk+" rise. /CLR "+clear+", /PRE high, complement not"+q,"time")
         self.inv[q], self.inv["not"+q] = "not"+q,q
         return q
 
@@ -187,10 +220,15 @@ class Build:
         self.gate(stop,stop,"RUN")
         self.inv.update(STOP="RUN",RUN="STOP")
 
-    def hold(self, name, src, track, clear="GND"):
-        self.rc(name+"limit","R1",src+" to "+name+" source",8)
+    def hold(self, name, src, track, clear="GND", *, trial=False, lane=False):
+        resistor, peak = ("R15", 24) if trial else ("R1", 8)
+        self.rc(name+"limit",resistor,src+" to "+name+" source",peak)
         self.mux(name+" source", track, name+" memory")
-        self.rc(name+"cap","C10",name+" memory to GND",8)
-        self.rc(name+"clear","R1",clear+" to "+name+" initial source",8)
+        if lane:
+            self.part(name+"cap","path","laneStore","passive","Lane memory",
+                      name+" memory to GND",limits={"V":50},stress=8)
+        else:
+            self.rc(name+"cap","C10",name+" memory to GND",12 if trial else 8)
+        self.rc(name+"clear",resistor,clear+" to "+name+" initial source",peak)
         self.mux(name+" initial source","STOP",name+" memory")
         return self.amp(name,name+" memory")

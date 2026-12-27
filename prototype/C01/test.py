@@ -7,6 +7,7 @@ import json
 from prototype.shared.circuits import check_circuit
 from prototype.shared.contract import catalog
 from .parts import ROOT, API
+from .revision_tests import revised
 
 
 def dwell(ties=(),once=False):
@@ -118,7 +119,8 @@ def proposals():
     manifest=json.loads((ROOT/"interfaces.json").read_text())
     assert len(rows)==len(plans)==len(manifest)==15
     expected=catalog()[1]
-    totals=[172,188,196,190,202,228,170,201,190,165,176,176,209,234,223]
+    revised(rows,plans)
+    totals=[172,188,196,190,202,210,180,211,202,173,184,184,209,236,223]
     for row,total in zip(rows,totals,strict=True):
         key=row["key"]
         pop=row["population"]

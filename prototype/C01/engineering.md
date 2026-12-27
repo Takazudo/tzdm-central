@@ -33,7 +33,7 @@ Use 40…43 as ADC-capable GPIO numbers on the B package. A 10 kΩ pair gives 0�
 
 Use active-low clear on dual shots and registers. The Schmitt POR path has a 100 kΩ × 1 µF nominal time constant of 100 ms. Check capacitor bias, short power interruptions and reset release with clock already high. Require fresh low then high edges after release. RC alone cannot establish brownout immunity. A 100 kΩ / 100 nF toggle filter gives 10 ms nominal before the Schmitt function. Check both throw labels against terminal 1. Q and inverted Q appear in the allocation table as a name and its “not” prefix. Unused complementary outputs stay open. TOP is register Q4. Time labels in the diagrams denote logic domains.
 
-Use the [CD74HC221 timing approximation](https://www.ti.com/lit/ds/symlink/cd74hc221.pdf) at 4.5 V as a starting point for 5 V. Width ≈ 0.7RC gives 261.8 µs at 37.4 kΩ / 10 nF, 7 µs at 10 kΩ / 1 nF, and 700 µs at 100 kΩ / 10 nF. With ±1% R and ±5% C the first window is 246…278 µs before IC variation. Check ≥220 µs actual, a ≥2 µs gap with no overlap, and no retrigger on long gates. Read falling starts gap, gap falling starts copy. Use 1 kΩ guards at bounded sources. Two series paths at 1.001 kΩ plus two assumed 350 Ω switches each give 6.91 × 2702 Ω × 10.5 nF = 196 µs to 0.1%. Verify that margin over temperature and check the added charge from the clear path.
+Use the [CD74HC221 timing approximation](https://www.ti.com/lit/ds/symlink/cd74hc221.pdf) at 4.5 V as a starting point for 5 V. Width ≈ 0.7RC gives 261.8 µs at 37.4 kΩ / 10 nF, 7 µs at 10 kΩ / 1 nF, and 700 µs at 100 kΩ / 10 nF. With ±1% R and ±5% C the first window is 246…278 µs before IC variation. Check ≥220 µs actual, a ≥2 µs gap with no overlap, and no retrigger on long gates. Falling phases clock the request registers below. Use 1 kΩ guards at bounded sources. Two series paths at 1.001 kΩ plus two assumed 350 Ω switches each give 6.91 × 2702 Ω × 10.5 nF = 196 µs to 0.1%. Verify that margin over temperature and check the added charge from the clear path.
 
 For Canon A and Stair, compare the trial, ground and reference after equal 51 kΩ legs giving (signal + 10 V)/3. Even a −7 V trial gives 1 V, and a +11.3 V overload gives 7.1 V. Low and high collectors assert outside the window. A separate selector takes the interior or the relevant rail, optionally HOME. At an exact boundary the comparator can resolve either way. Sweep ±30 mV through each threshold and measure the transition and any pulse chatter. For Landmarks, test a stalled intermediate code during the settling aperture. Two different changes less than a window apart can collapse into one. If a comparator changes near capture, require a new stable crossing or reset. This is a stepped modulation source with no pitch guarantee.
 
@@ -70,3 +70,55 @@ Prefer JLCPCB including front parts, then Global Sourcing, then consignment. No 
 | 2MS1T1B1M2QES-5 and TS-1187A-B-A-B | Exact searches led to switch families and third-party listings. Verify maintained throw, service contact pairing and low-current continuity against manufacturer drawings |
 
 Prioritise a power and hold-time review before any physical decision. A warm leakage failure changes the storage choice. A controller current failure changes the supply budget. Either change needs a fresh count and independent review.
+
+## Fresh edge sequence
+
+**Canon and Stair, all versions.** The [CD74HC221M96 sheet SCHS166F](https://www.ti.com/lit/ds/symlink/cd74hc221.pdf), pp. 1–2, truth table and reset sequence note, gives a third trigger. With A low, take B low then high during reset and release reset while B stays high. That can start a pulse. Connecting CLK directly to B can therefore move a sequence without a new clock. Feeding idle inverted phase outputs directly to successive B pins has the same exposure after an interrupted cycle.
+
+Use three positive-edge [SN74HC74PWR](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf) sections with data and preset high, common active-low clear arm, and Q driving each respective B. The one-shots keep A low and active-low clear RUN. See SCLS094F function table for the distinction between release of clear and a clock edge. Two Schmitt NANDs restore positive CLK polarity. The other three new NAND functions invert the delayed copy sense and form arm = RUN AND NOT ackRC. The added 10 kΩ and 1 nF sense copy, giving 10 µs nominal RC. With ±1% and ±5% tolerances, RC spans 9.405…10.605 µs before the Schmitt threshold factor. This delays acknowledgement so that B does not collapse to a propagation pulse. Require 1…50 µs to acknowledge, well above the 21 ns minimum B high width at 4.5 V over the full HC range in SCHS166F, Prerequisite for Switching Function. Verify thresholds, recovery and skew on the actual rails. The timer continues after B drops. Only its reset aborts the pulse.
+
+| Event | Request and phase | Observable state |
+|---|---|---|
+| STOP, including power-up or interruption of read, gap or copy | RUN and arm low, requests zero, all timers reset. Inverted phase outputs return high under clear | Canon discharges both banks, including frozen cells. Stair tracks HOME and resets the counter. Suppress THAW, EDGE, LAP and roll |
+| Release after ≥5 ms, CLK low or high | arm rises, all B inputs remain low. A previously high clock is static | Remain clear or home. No transfer or count |
+| Fresh low then rising CLK after release | readRequest sets, read rises. Require ≥1 ms low before the first edge | Snapshot inputs and freeze state |
+| End of read, then end of gap | notread clocks gapRequest, notgap clocks copyRequest. Each rising request starts one shot | Commit only during copy. Freeze masks the late pair. Evaluate boundary and lap from the old address |
+| Acknowledged copy, then end of copy | arm clears all requests while copy finishes. Falling copy updates lastIce or clocks the counter once. arm returns after discharge | Resume idle without another read even if CLK stays high |
+
+Three request slots, five NAND slots, two timing passives and package bypass are added. The pre-existing spare NAND capacity differs between Canon and Stair. A reset asserted at the exact capture aperture can leave a transient before clear dominates. Check the specified reset dwell and a quiet release, including interrupted copy. No timing or brownout guarantee follows from the ideal state test.
+
+## Cancelled crossings
+
+Landmarks A uses the previous thermometer word and the settled one at take. Let dirty be any unequal bit and down any previously high bit now low. Clock **falling ← down OR (falling AND NOT dirty)** with the same take edge as changed and the address. The five added NAND functions include the hold path. Only an actual change generates STEP. With FALL enabled, descending into band 2 selects fader 4. A 100 µs excursion into 3 and back to 2 before take keeps fader 4. The blanked output coasts on its capacitor during wait. Test all bands in both directions with distinct voltages, including the fixed middle and direct jumps. Reject a changed selection or STEP on any cancelled excursion. This concerns unchanged switch settings and a stable aperture, separate from a deliberate FALL toggle.
+
+## Trial stress
+
+**Stair, all versions.** Track the old trial voltage separately from the committed CV. For B write u = CV + INC + ADD × DEPTH. A negative trial of −7 V at CV = 0 commits 0 V. Switching from −5 and −2 V contributions to +5 and +2 V gives +7 V next, a **14 V** capacitor reversal. A +12 V request from 5 V stores at most the positive swing and commits 5 V. The next negative request reaches −2 V, nominal reversal 14 V before saturation, or 13.3 V at an assumed +11.3 V ceiling. Independent endpoints span 19 V but are not adjacent in the bounded recurrence. Core can reverse 10 V and REHOME can jump from +10 V to −5 V if HOME is zero. Reset can connect +5 V HOME to a −7 V store. The old 8 V screen missed these loads.
+
+Use RC1206FR-7W1K5L, C4049550, 1.5 kΩ ±1%, 0.5 W on **both** trial acquisition and HOME reset, one per path. Keep the grounded 50 V C0G capacitor at 12 V absolute stress. The resistor screen reserves a 24 V reversal across the two rails. These calculations assume a stiff step and 0…350 Ω switch resistance. Zero is conservative for peak current, 350 Ω is a design ceiling to verify, and 75 Ω from the typical plot is insufficient as a guaranteed lower bound.
+
+| Quantity | Calculation | Result |
+|---|---|---|
+| Peak at 14 V | I₀ = ΔV/(1485 + 0), P₀ = I₀² × 1485 | 9.43 mA, 132 mW |
+| Peak at 24 V | Same lower resistance | 16.17 mA, 388 mW, below the 400 mW continuous screen |
+| Slow corner | τ = (1515 + 350) × 10.5 nF, 0.1% at ln(1000)τ | 19.58 µs, 135.3 µs before amplifier recovery versus 220 µs required minimum read |
+| Pulse train | P(t) = I₀²R exp(−2t/τ). Energy ≤ Cmax ΔV²/2, average at 100 Hz | 1.029 µJ and 103 µW at 14 V, 3.024 µJ and 303 µW at 24 V |
+
+[YAGEO PYu-RC_Group_51_RoHS_L V.14](https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l), 14 November 2025, p. 2 code 7W, p. 6 table 3 and p. 9 short-time overload, gives the double-power rating and a five-second room-temperature qualification. That test supplies no repetitive exponential pulse curve for this suffix. The energy above is calculated from the assumed waveform. Keep the repetitive-load gap open. [TMUX6112PWR SCDS383F](https://www.ti.com/lit/ds/symlink/tmux6112.pdf) §6.4 gives ±25 mA at 25 °C. Confirm hot switching, charge injection, rail swing and repetitive stress before accepting the trial. Inspect the high-to-low recovery within the read window.
+
+## Retention
+
+**One second after acquisition, per independent node.** Keep Split B under 15 mV and Canon B within 100 mV. Take magnitudes, including two off drains per store, with no leakage cancellation. Use 5.1 V for the leakage screen and initial −5% capacitance tolerance. Require an additional surface and contamination allowance no larger than 0.10 nA per complete guarded node, equivalent to ≥51 GΩ to ground. This is an acceptance requirement with no measured evidence.
+
+| Contributor | Conditional room calculation | Evidence and limitation |
+|---|---|---|
+| Track switch and clear switch | 0.020 nA each | [SCDS383F §6.5 p. 6](https://www.ti.com/lit/ds/symlink/tmux6112.pdf), ID(OFF) at ±15 V supplies and opposed 10 V terminals. Use 0.14 nA magnitude per drain for −40…85 °C. Verify transfer to ±11.3 V |
+| Follower positive input | 0.020 nA | [OPA4197IPWR SBOS737C §6.7 p. 7](https://www.ti.com/lit/ds/symlink/opa4197.pdf), IB at 25 °C, ±4…18 V supplies with midpoint common mode and output, 10 kΩ load to midpoint. Verify the 0…5 V follower trajectory. PW package full-range limit is 15 nA over −40…125 °C. No interpolation to a guaranteed 50 °C value |
+| GRM1885C1H103JA01D, 10 nF | 5.1 V / 10 GΩ = 0.51 nA per capacitor | [Murata GRM1885C1H103JA01-01A](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM1885C1H103JA01-01A.pdf), p. 3 insulation test item 5. Room rated-voltage result, conditional at the storage voltage |
+| CGA5L2C0G1H104J160AA, 100 nF | 5.1 V / 5 GΩ = 1.02 nA | [TDK electrical characteristics](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA5L2C0G1H104J160AA) and [LCSC C2167479](https://www.lcsc.com/product-detail/C2167479.html), read 27 December 2026. C0G 50 V ±5%, 1206. Keep this order separate from unresolved catalog suffix T0Y0N. Verify hot insulation and bias conditions |
+
+Split B's former ten parallel parts could consume 10 × 0.51 = 5.10 nA in capacitor leakage alone, above the 95 nF × 15 mV / 1 s = 1.425 nA ceiling. Each lane now uses one TDK part. Canon B previously allowed 1 nA into 9.5 nF minimum, already 105.3 mV/s. Q3 and Q4 now each have two parallel Murata parts. At 19 nF minimum the limit becomes 1.90 nA. Their 21 nF maximum still acquires in 196 µs through 1351 Ω to 0.1%.
+
+The conditional room sum per node in either revised circuit is 1.02 + 2 × 0.020 + 0.020 + 0.10 = **1.18 nA**. The predicted one-second losses are 12.43 mV or less at 95 nF and 62.11 mV or less at 19 nF under those assumptions. Characterize switch charge step separately from drift. A 1 pC example changes 19 nF by 53 µV. Reject if the remaining margin is consumed by charge, bias shifts, absorption or other errors.
+
+**Warm retention on hold for both versions.** Even carrying room insulation forward optimistically, the conservative bias screen becomes 1.02 + 0.28 + 15 + 0.10 = 16.40 nA. This permits 173 mV or 864 mV in one second at minimum capacitance. The limits cannot certify performance and do not predict a specific unit's actual loss. Require measured full-node retention at both polarities of leakage, all levels, continuing activity on the other channels and 25/50 °C soak. Revisit follower or storage architecture if the original limits cannot be met. No physical qualification has run.

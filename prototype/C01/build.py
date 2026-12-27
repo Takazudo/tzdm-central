@@ -33,7 +33,7 @@ LIMIT = {
 DETAIL = {
     1:"A 1 MΩ bleed and a 350 Ω assumed switch lose 1.75 mV at 5 V. Wiper voltages stay live. During a 5 µs break parasitic discharge can notch the contour, so scope the equal-level transition. At 2.5 V ADC maximum each sector spans 400 codes. ±1% divider arms allow ±25 mV full-scale, already eight percent of one sector. Calibrate endpoints before applying 32 codes of one-sided hysteresis. A single fixed threshold could chatter.",
     2:"The winner servo senses MOVE before 2.2 kΩ, with 1 µF after it. At ±10 V steer, the 100 kΩ / 1 kΩ divider applies ±99 mV to the OTA. Use Iabc ≈ (11.3−1.4)/(20k + GLIDE) = 495…82.5 µA. The ideal current ceiling gives CΔV/I ≈ 10.1…60.6 ms for a full swing, plus a 2.2 ms linear tail. A ±20% track expands the slow estimate to 70.7 ms. Bias dependence, X5R derating and saturation recovery make these estimates only. Check stability at both ends. Even the minimum gives a short glide. The low current end of the pot is strapped to avoid an open wiper. WHO reports the winner even while the contour is moving.",
-    3:"Each 10 nF store is driven through 1 kΩ plus a switch, with the capacitor at D. For R≤1.36 kΩ and C≤10.5 nF, 0.1% acquisition needs 99 µs. Two phases with separate followers prevent charge division. The 7 µs nominal gap must exceed switch turn-off and logic skew. A 1 pC disturbance gives 0.1 mV. At 1 nA aggregate leakage the drift is 100 mV/s per store. A value held through four 50 ms periods can drift 20 mV. Verify hold time again under freeze. Four 100 kΩ 0.1% paths into a follower have equal nominal weight and ≤0.16% relative weight error from resistors alone. LEVEL divides the buffered mean. Each Q drives one 10 kΩ track independently of its jack driver.",
+    3:"Each basic 10 nF store is driven through 1 kΩ plus a switch, with the capacitor at D. For R≤1.36 kΩ and C≤10.5 nF, 0.1% acquisition needs 99 µs. Two phases with separate followers prevent charge division. The 7 µs nominal gap must exceed switch turn-off and logic skew. A 1 pC disturbance gives 0.1 mV. A 1 nA example gives 105.3 mV/s at 9.5 nF. Four 50 ms periods can cost 21.1 mV. This example excludes warm bias. Verify hold time again under freeze. Four 100 kΩ 0.1% paths into a follower have equal nominal weight and ≤0.16% relative weight error from resistors alone. LEVEL divides the buffered mean. Each Q drives one 10 kΩ track independently of its jack driver.",
     4:"A virtual-ground summer uses 100 kΩ input legs and 51 kΩ feedback. The next stage multiplies by −100/51. Four independent 0.1% resistors can give (1.001/0.999)²−1 ≈ 0.401% gain error, about 20 mV per pass at 5 V before offsets. Saturation is deliberately tested on the trial store, never integrated into a hidden state. A 10 nF hold at 1 nA drifts 2 mV per 20 ms. Even a 10 mV detent error can accumulate 100 mV over ten updates. Test slow clocks separately. The stretched Q3 reset avoids relying on a short decode glitch. Verify the minimum reset width at 5 V and the first Q0 setup interval.",
     5:"Five 51 kΩ 0.1% sections set 1 V spacing. Follower isolation avoids loading the ladder. SHIFT fraction is taken at the bottom of five 10 kΩ legs, then added using two inversions. With identical 51 kΩ signal and reference arms and a 1 MΩ injection leg, switching feedback from 0 to HYST changes threshold by at most 5.005 × 51.051/990 = 0.259 V. This leaves over 0.73 V even at 0.998 V band spacing, before offsets and noise. X = −1…6 V keeps the biased sense nodes near 1.95…5.5 V. Test the zero-hysteresis end for chatter. The 10 nF output memory bridges blanking with about 27 µV drift over 270 µs at 1 nA. Verify a single STEP even on skipped bands."
 }
@@ -91,6 +91,25 @@ def create(identity,index):
         diagram=dict(drawing=key+".md",blocks=b.blocks,edges=b.edges),behavior=behavior,
         experiment=dict(risk=risk,procedure=test,criterion=criterion),population=pop,sources=out["sources"],
         analysis=key+".md",calculations=[dict(subject=subject,formula=formula,result=result,units=units,assumptions=assume)])
+    if s in (3,4):
+        behavior["timing"] += " Three rising-edge request registers isolate read, gap and copy from reset release. RUN low or acknowledged copy clears all three."
+        row["experiment"]["procedure"] += " Assert reset during each phase, drive CLK low then high under reset and release into high. Repeat with CLK held high from before reset."
+        row["experiment"]["criterion"] += " No read, transfer, address change or output pulse until a fresh rising CLK. Then one complete cycle."
+    if key in ("P003-B","P002-B"):
+        minimum = 19 if s==3 else 95
+        if s==3:
+            row["calculations"].append(dict(subject="Frozen tap drift",formula="1.18 nA × 1 s / 19 nF",
+                result=62.106,units="mV",assumptions="Conditional room screen at minimum C, rounded up"))
+        row["calculations"].append(dict(subject="Warm retention hold",formula=f"16.4 nA × 1 s / {minimum} nF",
+            result=round(16400/minimum,3),units="mV",assumptions="Fails even assuming room insulation. Actual hot leakage unbounded by cited data"))
+    if s==4:
+        row["calculations"].append(dict(subject="Trial and reset resistor peak screen",formula="24² / 1485",
+            result=0.388,units="W",assumptions="Full rail reversal envelope, zero switch resistance. Pulse qualification open"))
+        row["calculations"].append(dict(subject="Trial 0.1% acquisition",formula="ln(1000) × (1515 + 350) × 10.5 nF",
+            result=135.3,units="µs",assumptions="Upper RC estimate rounded up before amplifier recovery"))
+    if key=="P004-B":
+        row["calculations"].append(dict(subject="Reachable trial reversal",formula="(0 + 5 + 2) − (0 − 5 − 2)",
+            result=14,units="V",assumptions="Ideal continuous controls, previous trial low and committed CV zero"))
     budget(row,s)
     check_circuit(row,identity)
     API["reconcile"](row,b.plan)
@@ -154,9 +173,9 @@ def report(row,title):
         "P001-A":"Map TIE1…4 to outgoing indices, including 4→1. Four simultaneous closures need 4 × 3.2/10 kΩ = 1.28 mA from the digital budget.",
         "P001-B":"Latch START independently of CLK, clear pending completion and allow the next clock to sound the cue. Ignore repeated CLK after DONE until rearmed.",
         "P002-A":"LOCK uses the 1:2 ADC network. One nominal code corresponds to 500/3200 = 0.156 ms. At the midpoint the divider tolerance alone can shift expiry by 2.5 ms. Calibrate to test the 251 ms case.",
-        "P002-B":"Each lane has ten parallel 10 nF C0G parts. A 1.36 kΩ path and 105 nF maximum require 0.99 ms for 0.1% acquisition. SAVE gives 1.5 ms. Expect finite droop, particularly over long rests. Test the two 5 mA charging peaks together.",
+        "P002-B":"Each lane uses one 100 nF CGA5L2C0G1H104J160AA, replacing ten parallel parts. A 1.36 kΩ path and 105 nF maximum require 0.99 ms for 0.1% acquisition. SAVE gives 1.5 ms. The 15 mV/s target is conditional at room temperature and on hold warm. Test the two 5 mA charging peaks together.",
         "P003-A":"Write summer gain uses 51/51 and 51/100, followed by unity inversion. Worst nominal internal sum is 7.55 V, with 3.75 V rail margin before swing and tolerance. Use the window circuit described in the engineering notes.",
-        "P003-B":"Failure to retain a 1 s chord within 0.1 V at temperature would require a new storage decision. The memory remains analog even when the clock stops.",
+        "P003-B":"Q3 and Q4 each use two parallel 10 nF capacitors. Acquisition needs ≤196 µs at 21 nF and 1.351 kΩ. Retaining a 1 s chord within 0.1 V is conditional at room temperature and on hold warm. The memory remains analog even when the clock stops.",
         "P004-A":"The switch selects the replacement source and leaves EDGE decoding independent. Changing REHOME during the copy aperture can mix sources. Set it between phrases.",
         "P004-B":"At +5 V stored, +5 V increment and +2 V external the first sum reaches −6.12 V. The restored +12 V request may saturate. Check that the upper comparator still wins and the reverse step releases.",
         "P005-A":"Read direction only on a real band change. A large descent sets the same flag as a single falling comparator. Band three is invariant under reflection and needs only one path.",
@@ -165,6 +184,15 @@ def report(row,title):
     view={}
     for e in edges:
         view.setdefault((e["source"],e["destination"],e["kind"]),[]).append(e["signal"])
+    checks=[]
+    if s in (3,4):
+        checks.append("[Fresh-edge sequence and recovery](engineering.md#fresh-edge-sequence)")
+    if s==4:
+        checks.append("[Trial reversal, peak power and pulse limits](engineering.md#trial-stress)")
+    if key in ("P002-B","P003-B"):
+        checks.append("[Component leakage and warm hold](engineering.md#retention)")
+    if key=="P005-A":
+        checks.append("[Direction on cancelled crossings](engineering.md#cancelled-crossings)")
     text=[f"# {key} · {title}",row["patch"],
           "**Physical hold · hardware tests NOT RUN.** Calculated proposal for either panel option. [Engineering limits and sources](engineering.md) · [Expanded list](%s.csv) · [Population table](%s-bom.md)"%(key,key),
           "## Playing states",path["behavior"],
@@ -178,7 +206,7 @@ def report(row,title):
           table(["ID","Legend","Role","Priority","Action","Range","Normal","Load","States or lamp","Instance"],
                 [[c["id"],c["label"],c["role"],c["priority"],c["function"],c["range"],c["normal"],c["load"],
                   c["lamp"] or " → ".join(c["states"]) or "—",c["instance"]] for c in row["controls"]]),
-          "## Calculated limits",DETAIL[s],extra.get(key,""),
+          "## Calculated limits",*checks,DETAIL[s],extra.get(key,""),
           table(["Quantity","Expression","Result","Assumption"],[(c["subject"],c["formula"],str(c["result"])+" "+c["units"],c["assumptions"]) for c in row["calculations"]]),
           "## First experiment",exp["risk"],exp["procedure"],"Proposed pass condition. "+exp["criterion"],
           "## Package audit",f"{totals[1]} fitted instances across {totals[6]} groups. Assembly confirmation remains open on every group. Exact primary documentation remains open for "+", ".join(gaps)+". See the CSV for each consequence and test.",
