@@ -1,4 +1,5 @@
 """Return matrix and spring transducers. All references are logical functions."""
+from math import exp
 
 
 def cv(b,name,inputs):
@@ -23,8 +24,7 @@ def delay(b,lane,n):
         rc("int"+str(a),"C100",f"{a} to {d}")
     for i in range(3):
         b.raw(lane+"bias"+str(i),"C45783",lane+" pin 2 to GND",5)
-    for i in range(5):
-        b.raw(lane+"bulk"+str(i),"C45783",lane+" VA to GND",6)
+    b.raw(lane+"bulk","C13585",lane+" VA to GND",6)
     b.raw(lane+"couple","C13585",lane+" limited to AC",6)
     for key,src,dst in [("in","AC","pre"),("inFB","15","pre"),("out","12","post"),("outFB","14","post")]:
         rc(key+"r","R10",src+" to "+key+"mid")
@@ -115,7 +115,17 @@ def spring(b):
         cv(b,control+"gain",[(control+"loss",10),("GND",10)])
     b.cell("strikeCell",strike,"HITgain","DRIVEsum")
     b.transimpedance("DRIVE")
-    b.chip("driver","drive","1,4,5 VEE. 7 VCC. 3 DRIVE, 2 local feedback from 6, 6 to ballast. 8 flag open",
+    # Limit after all strike gains, immediately before the front power buffer.
+    b.edge("hands","send","+REF -REF","clamp references")
+    for name,source in (("upper","+REF"),("lower","-REF")):
+        b.rc(name+"top","R51",source+" to "+name+"tap",6,"send")
+        b.rc(name+"a","R37",name+"tap to "+name+"mid",6,"send")
+        b.rc(name+"b","R37",name+"mid to GND",6,"send")
+        b.amp(name,name+"tap",block="send")
+    b.rc("strikeGuard","R10","DRIVE to boundedStrike",16,"send")
+    b.part("strikeClamp","send","C47546","discrete","Bipolar strike limiter",
+           "1 lower, 2 upper, 3 boundedStrike. Verify both polarities and overshoot")
+    b.chip("driver","drive","1,4,5 VEE. 7 VCC. 3 boundedStrike, 2 local feedback from 6, 6 to ballast. 8 flag open",
            [("6/2/3","Drive six parallel ballast branches")],["VEE1","VEE4","VEE5","VCC"],"send")
     b.cell("washCell","RECOVER","WASHgain","washsum")
     b.transimpedance("wash")
@@ -129,10 +139,18 @@ def spring(b):
     b.number("Window endpoints",".7 × (10 + 100) × 1",77,"ms max nominal","7 ms at minimum. Effective C, track and timer coefficient need testing.")
     b.number("Driver current","3000 / hypot(250 + .8, 10)",3000/((250.8)**2+100)**.5,"mA peak",
              "3 V at unity HIT, 1 kHz inductive approximation. Current flatness deteriorates with frequency.")
+    b.number("Fast edge","6 × (1 − exp(−50/1100)) × 1100/50",6*(1-exp(-50/1100))*1100/50,"V peak",
+             "Settled −3 to +3 V over 50 µs, 110 kΩ and 10 nF. Reverse the edge too. Bound a full excursion by 6 V.")
+    b.number("Limiter references","5 × 74.8 / (51 + 74.8)",5*74.8/125.8,"V magnitude",
+             "Two independent buffered dividers. Require each within ±3.05 V including offset and clamp current.")
+    b.number("Ballast limit","1000 × (3.05 + .50 + .10)/(1500 × .99 / 6)",3650/247.5,"mA peak",
+             "Shorted load, conditional diode drop ≤0.50 V and 100 mV total dynamic error. Reject driver peaks above 3.65 V.")
+    b.number("Power buffer heating","(24 × .010 + 12 × .015) × 96.7",.420*96.7,"°C rise",
+             "Conservative continuous output envelope. Require hot dummy test, including clamp and driver dissipation.")
     b.number("Pickup","0.020 × (1 + 100/10)²",2.42,"V peak","Both gains full. Check ±30 mV before overload.")
     b.number("Return attenuation","2.5/.033",2.5/.033,"dB","BRAKE down at nominal control slope. WASH remains independent.")
     if b.v=="A":
-        b.number("Simultaneous maximum","3/2 + 5.25 × 10/37.4",1.5+5.25*10/37.4,"V peak",
-                 "Full-scale slice and high rail edge. TICK length 0.7 ms into 1 ms AC return.")
+        b.number("Coincident edge","(6/2 + 5.25 × 10/37.4) × 1.01/.99",(3+5.25*10/37.4)*1.01/.99,"V peak",
+                 "Before HIT and limiting. Worst aligned audio and KICK with adverse summing resistors, either sign.")
     if b.v=="B":
         b.number("ROOM","2.42 × 100/101.5",2.42*100/101.5,"V peak","20 mV pickup, BRAKE down, loaded at 100 kΩ.")

@@ -115,14 +115,32 @@ class Instrument(Analog):
         for k,c,t,v in [
             ("enable","C14675","VCC to EN",12),("bias","C114065","EN to ground",3),
             ("bulk","C13585","VCC to ground at VIN",12),("boot","C14663","BST to SW",6),
-            ("energy","C167874","SW to VA",[.42,1]),("upper","C861458","VA to tap",6),
+            ("energy","C167874","SW to VA",[1.2,2.1]),("upper","C861458","VA to tap",6),
             ("middle","C99782","tap to FB",6),("foot","C98220","FB to ground",1)]:
             self.raw("va"+k,c,t,v,"local")
-        for i in range(3):
-            self.raw("vaout"+str(i),"C45783","VA to GND",6,"local")
-        self.number("Audio rail",".765 × (1 + 55.7/10)",.765*6.57,"V","Feedback assumption. Confirm ripple, startup and effective ceramic C.")
-        self.number("Buck ripple","5.026 × (1 − 5.026/12) / (3.76 × .58)",5.026*(1-5.026/12)/(3.76*.58),"A pp",
-                    "580 kHz estimate at −20% L. At 65 mA allow 0.42 A RMS and 1 A peak, verify hot saturation.")
+        # Five 10 µF reservoirs total, including the ones at the audio packages.
+        for i in range(4 if self.digital else 3):
+            self.raw("vaout"+str(i),"C13585","VA to GND",6,"local")
+        bypass = 1 if self.digital else 2
+        high = (50 + .1*bypass)*1.10*1.15
+        self.number("Audio rail",".768 × (1 + 55.7/10)",.768*6.57,"V",
+                    "TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.")
+        self.number("VA nominal",f"5 × 10 + {bypass} × .1",50+.1*bypass,"µF",
+                    "Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.")
+        self.number("VA lower screen","50 × .90 × .85 × .60",50*.9*.85*.6,"µF",
+                    "Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.")
+        self.number("VA upper screen",f"(50 + .1 × {bypass}) × 1.10 × 1.15",high,"µF",
+                    "No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.")
+        ripple=3/(3.3*.45)
+        charge=high*.006
+        self.number("VA charging current",f"{high:.5f} µF × 6 V/ms",charge,"A",
+                    "Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.")
+        self.number("Buck ripple","(12/4)/(3.3 × .45)",ripple,"A pp",
+                    "Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.")
+        self.number("Start peak","charging + .65 + ripple/2",charge+.65+ripple/2,"A",
+                    "Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.")
+        self.number("Start RMS","sqrt((charging + .65)² + ripple²/12)",((charge+.65)**2+ripple**2/12)**.5,"A",
+                    "Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.")
 
     def lowpass(self,key,src,r=10,c="C1"):
         self.resistor(key+"R",r,src,key+"pole")

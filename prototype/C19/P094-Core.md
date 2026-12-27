@@ -69,7 +69,7 @@ flowchart LR
 | hands | Sense patch and travel | Tip protection, followers, lamp servos and maintained contacts | 41 |
 | send | Separate cable loads | Unity before 1.5 kΩ except dedicated spring ballast | 8 |
 | clock | Service synchronous audio and control | RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD | 55 |
-| local | Keep converter clocks off the reference | TPS562208 synchronous buck | 13 |
+| local | Keep converter clocks off the reference | TPS562208 synchronous buck | 14 |
 | path | Move nulls around a common reference | Two interpolators on a shared ring, moving-branch low-pass, signed output and reference mixer | 63 |
 
 | Link | Ends | Contact order |
@@ -104,8 +104,14 @@ Legends retain their source text. All tracks have continuous travel. Switch lege
 
 | Quantity | Expression | Result | Conditions |
 | --- | --- | --- | --- |
-| Audio rail | .765 × (1 + 55.7/10) | 5.02605 V | Feedback assumption. Confirm ripple, startup and effective ceramic C. |
-| Buck ripple | 5.026 × (1 − 5.026/12) / (3.76 × .58) | 1.33939 A pp | 580 kHz estimate at −20% L. At 65 mA allow 0.42 A RMS and 1 A peak, verify hot saturation. |
+| Audio rail | .768 × (1 + 55.7/10) | 5.04576 V | TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple. |
+| VA nominal | 5 × 10 + 1 × .1 | 50.1 µF | Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature. |
+| VA lower screen | 50 × .90 × .85 × .60 | 22.95 µF | Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature. |
+| VA upper screen | (50 + .1 × 1) × 1.10 × 1.15 | 63.3765 µF | No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs. |
+| VA charging current | 63.37650 µF × 6 V/ms | 0.38026 A | Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging. |
+| Buck ripple | (12/4)/(3.3 × .45) | 2.0202 A pp | Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model. |
+| Start peak | charging + .65 + ripple/2 | 2.04036 A | Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation. |
+| Start RMS | sqrt((charging + .65)² + ripple²/12) | 1.18386 A | Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget. |
 | Scan bank | 5 kΩ × 10 nF × ln(8192) | 450.55 µs | Worst nominal ½ LSB step for 12 bits. GPIO40 onward in order LAG, DEPTH, MIX, RATE, DAMP, CV. 1 kHz repeat. Verify aperture, injection and ADC reference. |
 | GPIO capacity | 8 − 6 | 2 free ADC | Single ended. Wipers /2, signed (CV + 5)/4, both nominal 0…2.5 V. |
 | Converter path | 3 × .2 / 1.5 × 1.7 × 2 × 2.2 | 2.992 V peak | Nominal midband at unity patch gain. 10 kΩ ADC loads 20/10 kΩ. Negate digital DAC words before inverting output. |
@@ -115,22 +121,22 @@ Legends retain their source text. All tracks have continuous travel. Switch lege
 | SRAM use | 2048 × 4 + 196608 | 204800 bytes | 520 KiB target. Reserve 128 KiB hot code and tables, 32 KiB stacks, 16 KiB DMA, 16 KiB control and scratch. |
 | Reference load | .63 × 3 + .063 × 2 + 1.3 | 3.316 mA | Include even signal tracks as a reserve and allow 1.3 for inverter, thresholds, ADC bias and loss subtractors. |
 | Integral lights | 2.31 × 3 | 6.93 mA | At 5.01 V and 2178 Ω minimum, include time meters at full travel. |
-| Converted rail input | (5.03 × 38 + 4.5 × 58)/(.80 × 11.3) | 50.01549 mA | 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input. |
-| Positive rail | 22 + 6.93 + 3.316 + 1.2 + 50.0155 + 0 + 5 | 88.46149 mA | Dual rail packages, lamps, reference load and IQ, both bucks, logic and signal reserve. Check rail minimum and heating. |
+| Converted rail input | (5.30 × 38 + 4.75 × 58)/(.80 × 11.3) | 52.75442 mA | Upper rail ceilings, 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input. |
+| Positive rail | 22 + 6.93 + 3.316 + 1.2 + 52.7544 + 0 + 5 | 91.20042 mA | Dual rail packages, lamps, reference load and IQ, both bucks, logic and signal reserve. Check rail minimum and heating. |
 | Negative rail | 22 + 5 + 1 | 28 mA | Dual rail ICs, drive allowance and bias sink. |
-| Hot PTC margin | 96 − larger rail | 7.53851 mA | 50 °C still-air screening assumption. Excludes faults. |
+| Hot PTC margin | 96 − larger rail | 4.79958 mA | 50 °C still-air screening assumption. Excludes faults. |
 
 ## Rejection experiment
 
 A latency mismatch can shift or fill the expected null.
 
-Sweep a low-level sine at 96 and 192 samples difference with damping bypassed. Hold halfway and toggle polarity.
+Sweep a low-level sine at 96 and 192 samples difference with damping bypassed. Hold halfway and toggle polarity. Sweep VA startup and load at rail and temperature extremes, including hot restart.
 
-Proposed pass condition. Spacing 488.28 and 244.14 Hz within 2%. At least 30 dB first dip at matched levels and unchanged reference.
+Proposed pass condition. Spacing 488.28 and 244.14 Hz within 2%. At least 30 dB first dip at matched levels and unchanged reference. Require 20…68 µF effective, settled VA 4.5…5.30 V, no hiccup or growing oscillation and coil ≤2.10 A peak, ≤1.20 A RMS.
 
 ## Package audit
 
-200 proposed fitted instances across 145 groups for one instrument with either panel. Assembly remains open for every group. Use the CSV for terminal assignments, evidence locators and route checks.
+201 proposed fitted instances across 146 groups for one instrument with either panel. Assembly remains open for every group. Use the CSV for terminal assignments, evidence locators and route checks.
 
 | Instance | Used sections | Parked sections | Bypass |
 | --- | --- | --- | --- |

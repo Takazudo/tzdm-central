@@ -46,9 +46,9 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | VA to tap | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | vaupper | assembly |
 | engine | tap to FB | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | vamiddle | assembly |
 | engine | FB to ground | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | vafoot | assembly |
-| engine | VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | vaout0 | assembly |
-| engine | VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | vaout1 | assembly |
-| engine | VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | vaout2 | assembly |
+| engine | VA to GND | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | vaout0 | assembly |
+| engine | VA to GND | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | vaout1 | assembly |
+| engine | VA to GND | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | vaout2 | assembly |
 | engine | Reverse rail guard | SS14 | See limits, no nominal passive tolerance | 40 V VRRM, 1 A average subject to thermal conditions | Vishay | SS14-E3/61T | SMA (DO-214AC) | C47460 | unresolved | 1 | railCatch | assembly |
 | front | output | PJ301CM | See limits, no nominal passive tolerance | 30 V DC 0.5 A drawing, model link open | HOAUC | HYCW-PJ301CM-146B | 3.5 mm mono panel jack with switch, threaded bushing, 3 PCB terminals (THT) | C56407603 | unresolved | 1 | partoA | assembly, manufacturer evidence, model |
 | front | Adrive to tip | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | Alimit | assembly |
@@ -131,11 +131,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | A pin 2 to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Abias0 | assembly |
 | engine | A pin 2 to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Abias1 | assembly |
 | engine | A pin 2 to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Abias2 | assembly |
-| engine | A VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Abulk0 | assembly |
-| engine | A VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Abulk1 | assembly |
-| engine | A VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Abulk2 | assembly |
-| engine | A VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Abulk3 | assembly |
-| engine | A VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Abulk4 | assembly |
+| engine | A VA to GND | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | Abulk | assembly |
 | engine | A limited to AC | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | Acouple | assembly |
 | engine | A AC to inmid | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | Ainr | assembly |
 | engine | A inmid to pre | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | Ains | assembly |
@@ -193,11 +189,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | B pin 2 to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Bbias0 | assembly |
 | engine | B pin 2 to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Bbias1 | assembly |
 | engine | B pin 2 to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Bbias2 | assembly |
-| engine | B VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Bbulk0 | assembly |
-| engine | B VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Bbulk1 | assembly |
-| engine | B VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Bbulk2 | assembly |
-| engine | B VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Bbulk3 | assembly |
-| engine | B VA to GND | 22u 25V X5R | 20% | 25 V | Samsung Electro-Mechanics | CL21A226MAQNNNE | 0805 | C45783 | unresolved | 1 | Bbulk4 | assembly |
+| engine | B VA to GND | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | Bbulk | assembly |
 | engine | B limited to AC | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | Bcouple | assembly |
 | engine | B AC to inmid | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | Binr | assembly |
 | engine | B inmid to pre | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | Bins | assembly |
@@ -273,7 +265,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | cell1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | cell1VEE | assembly |
 | engine | Gain control | Quad exponential VCA | −33 mV/dB nominal | ±4…18 V | Sound Semiconductor | SSI2164S-TU | SOP-16 tube | Ecomp_Chip_SSI_2164_Red | unresolved | 1 | cell1 | assembly, order_code |
 
-Proposed fitted total 293
+Proposed fitted total 285
 
 - Separate finish · 2 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

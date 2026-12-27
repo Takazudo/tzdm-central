@@ -27,11 +27,11 @@ def budget(b,pop):
     # Continuous budgets exclude shorts and start-up. Current ceilings are acceptance targets.
     analog={91:62,92:0}.get(b.idx,38)
     core=58 if b.digital else 0
-    converted=(5.03*analog+4.5*core)/(.8*11.3)
-    b.number("Converted rail input",f"(5.03 × {analog} + 4.5 × {core})/(.80 × 11.3)",converted,"mA",
-             "80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input.")
+    converted=(5.30*analog+4.75*core)/(.8*11.3)
+    b.number("Converted rail input",f"(5.30 × {analog} + 4.75 × {core})/(.80 × 11.3)",converted,"mA",
+             "Upper rail ceilings, 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input.")
     logic=0 if b.digital else 10+1.14*sum(c["recipe"]=="gate" for c in b.plan["calls"])
-    load=5+(15 if b.idx==92 else 0)
+    load=5+(17 if b.idx==92 else 0)  # 15 mA drive + 2 mA clamp allowance
     plus=dual+2.31*lamps+ref+1.2+converted+logic+load
     minus=dual+load+1
     b.number("Positive rail",f"{dual} + {2.31*lamps:g} + {ref:g} + 1.2 + {converted:.4f} + {logic:g} + {load}",plus,
@@ -49,6 +49,12 @@ def record(identity):
     b.pack()
     purpose,action,topology,timing,start,sim,clip,idle=PATH[b.idx]
     patch,change,risk,test,criterion=CASES[key]
+    if b.idx==92:
+        test+=" With full HIT and FIRE open apply both ±3 V reversals in 50 µs at maximum HPF resistance. Check driver pin 6 and ballast current on 10 Ω and shorted dummies."
+        criterion+=" Require |pin 6| ≤3.65 V and |drive| <15 mA including overshoot."
+    else:
+        test+=" Sweep VA startup and load at rail and temperature extremes, including hot restart."
+        criterion+=" Require 20…68 µF effective, settled VA 4.5…5.30 V, no hiccup or growing oscillation and coil ≤2.10 A peak, ≤1.20 A RMS."
     b.block("path","engine","mixed",purpose,action+" "+change,topology)
     out=API["expand"](b.plan,{a["id"]:a["board"] for a in b.blocks},key+".csv")
     pop=out["population"]

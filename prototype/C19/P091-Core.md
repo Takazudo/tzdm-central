@@ -73,7 +73,7 @@ flowchart LR
 | send | Separate cable loads | Unity before 1.5 kΩ except dedicated spring ballast | 10 |
 | time | Suppress power-on events | 5 V Schmitt logic and RC release | 7 |
 | local | Keep converter clocks off the reference | TPS562208 synchronous buck | 13 |
-| path | Distribute timed answers | Two PT2399S wet paths, four exponential gain cells, separate feedback switches and an isolated monitor blend | 174 |
+| path | Distribute timed answers | Two PT2399S wet paths, four exponential gain cells, separate feedback switches and an isolated monitor blend | 166 |
 
 | Link | Ends | Contact order |
 | --- | --- | --- |
@@ -109,29 +109,35 @@ Legends retain their source text. All tracks have continuous travel. Switch lege
 
 | Quantity | Expression | Result | Conditions |
 | --- | --- | --- | --- |
-| Audio rail | .765 × (1 + 55.7/10) | 5.02605 V | Feedback assumption. Confirm ripple, startup and effective ceramic C. |
-| Buck ripple | 5.026 × (1 − 5.026/12) / (3.76 × .58) | 1.33939 A pp | 580 kHz estimate at −20% L. At 65 mA allow 0.42 A RMS and 1 A peak, verify hot saturation. |
+| Audio rail | .768 × (1 + 55.7/10) | 5.04576 V | TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple. |
+| VA nominal | 5 × 10 + 2 × .1 | 50.2 µF | Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature. |
+| VA lower screen | 50 × .90 × .85 × .60 | 22.95 µF | Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature. |
+| VA upper screen | (50 + .1 × 2) × 1.10 × 1.15 | 63.503 µF | No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs. |
+| VA charging current | 63.50300 µF × 6 V/ms | 0.38102 A | Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging. |
+| Buck ripple | (12/4)/(3.3 × .45) | 2.0202 A pp | Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model. |
+| Start peak | charging + .65 + ripple/2 | 2.04112 A | Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation. |
+| Start RMS | sqrt((charging + .65)² + ripple²/12) | 1.18452 A | Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget. |
 | First repeat | 3 × 10/100 × 14.7/19.4 × 10^(−0.5/20) × 5.1 | 1.09448 V peak | Either direct port before cable, no feedback, nominal 4 MHz midband, excludes coupling losses. |
 | Loop ceiling | 20/51 × 10^(2.5/20) × 1.1 × 1.05 × 1.03 | 0.62213 per pass | Conditional measured row sum ≤1.10 including control error, filters ≤1.05 relative, 3% resistor allowance. Verify all frequencies. |
 | Time floor | 10 × .99 | 9.9 kΩ | Above 6.6 kΩ at 5 MHz. Verify cold startup and wiper failure. |
 | Reference load | .63 × 4 + .063 × 2 + 1.3 | 3.946 mA | Include even signal tracks as a reserve and allow 1.3 for inverter, thresholds, ADC bias and loss subtractors. |
 | Integral lights | 2.31 × 4 | 9.24 mA | At 5.01 V and 2178 Ω minimum, include time meters at full travel. |
-| Converted rail input | (5.03 × 62 + 4.5 × 0)/(.80 × 11.3) | 34.49779 mA | 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input. |
-| Positive rail | 27 + 9.24 + 3.946 + 1.2 + 34.4978 + 10 + 5 | 90.88379 mA | Dual rail packages, lamps, reference load and IQ, both bucks, logic and signal reserve. Check rail minimum and heating. |
+| Converted rail input | (5.30 × 62 + 4.75 × 0)/(.80 × 11.3) | 36.34956 mA | Upper rail ceilings, 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input. |
+| Positive rail | 27 + 9.24 + 3.946 + 1.2 + 36.3496 + 10 + 5 | 92.73556 mA | Dual rail packages, lamps, reference load and IQ, both bucks, logic and signal reserve. Check rail minimum and heating. |
 | Negative rail | 27 + 5 + 1 | 33 mA | Dual rail ICs, drive allowance and bias sink. |
-| Hot PTC margin | 96 − larger rail | 5.11621 mA | 50 °C still-air screening assumption. Excludes faults. |
+| Hot PTC margin | 96 − larger rail | 3.26444 mA | 50 °C still-air screening assumption. Excludes faults. |
 
 ## Rejection experiment
 
 A middle position may reinforce both loops.
 
-Log isolated and simultaneous impulses at both time stops and five PASS positions. Throw CUT after the second arrival.
+Log isolated and simultaneous impulses at both time stops and five PASS positions. Throw CUT after the second arrival. Sweep VA startup and load at rail and temperature extremes, including hot restart.
 
-Proposed pass condition. Loop peak ratio below 0.7 per circulation above noise. No regenerated arrival one longest transit after CUT.
+Proposed pass condition. Loop peak ratio below 0.7 per circulation above noise. No regenerated arrival one longest transit after CUT. Require 20…68 µF effective, settled VA 4.5…5.30 V, no hiccup or growing oscillation and coil ≤2.10 A peak, ≤1.20 A RMS.
 
 ## Package audit
 
-274 proposed fitted instances across 249 groups for one instrument with either panel. Assembly remains open for every group. Use the CSV for terminal assignments, evidence locators and route checks.
+266 proposed fitted instances across 241 groups for one instrument with either panel. Assembly remains open for every group. Use the CSV for terminal assignments, evidence locators and route checks.
 
 | Instance | Used sections | Parked sections | Bypass |
 | --- | --- | --- | --- |

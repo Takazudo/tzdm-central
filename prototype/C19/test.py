@@ -3,14 +3,15 @@ from collections import Counter
 from copy import deepcopy
 import csv
 import json
-from math import hypot, isclose, log, pi
+from math import isclose, log, pi
 from prototype.shared.circuits import check_circuit
 from prototype.shared.contract import catalog
 from .parts import API, ROOT
+from .review import check_limits, regressions
 
 TOTALS={
-"P091":[274,289,293],"P092":[181,195,185],"P093":[221,227,229],
-"P094":[200,207,209],"P095":[209,222,227]}
+"P091":[266,281,285],"P092":[192,206,196],"P093":[222,228,230],
+"P094":[201,208,210],"P095":[210,223,228]}
 COUNTS={"P091":(4,2,0),"P092":(3,0,1),"P093":(1,0,0),"P094":(0,0,0),"P095":(0,0,0)}
 
 
@@ -82,8 +83,7 @@ def screens():
             assert (20/51)*1.1*1.05*1.03*10**(.125)<.7
     assert 150<150+(10-9.2)*20/(11.74-9.2)<157
     assert 256<227+(20-16.76)*47/(22-16.76)<257
-    assert 3/hypot(1485/6,.8)<.015
-    assert 3/2+5.25*10/37.4<3 and 2.5/.033>75
+    assert 2.5/.033>75
     assert 24**2/1485<.4
     assert isclose(.02*(1+100/10)**2,2.42)
     assert 5e3*10e-9*log(8192)<.001
@@ -117,6 +117,7 @@ def main():
         with (ROOT/(key+".csv")).open() as f:
             csv_rows=list(csv.DictReader(f))
         audit(row,manifest[key],csv_rows)
+        check_limits(row,plans[key],csv_rows)
         wrong=deepcopy(manifest[key])
         x,y=[c for c in wrong if c["id"].startswith("s")][:2]
         x["instance"],y["instance"]=y["instance"],x["instance"]
@@ -127,6 +128,7 @@ def main():
             broken["population"][field].pop()
             reject(lambda:check_circuit(broken,ident))
     screens()
+    regressions()
     print("PASS",len(rows),"versions, 178 controls, 90 rejected mutations, independent analytical limits")
     print(sum(r["population"]["fitted"] for r in rows),"proposed instances across alternatives. Hardware tests NOT RUN.")
 

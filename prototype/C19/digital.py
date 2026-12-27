@@ -91,6 +91,10 @@ def process(b):
              "One core, 30720 cycle processing ceiling. Reserve 10240 for interrupts, scanning and contention. Measure worst paths.")
     if b.idx==93:
         b.number("History","32768 / 46875",32768/FS,"s","Float mono. Double-read old and new addresses during scrubs.")
+        b.number("Read safety horizon","3 × (16 + 32 + 64 + 64) + 2",530,"frames",
+                 "Worst closing speed, prediction cadence, scheduling, prior and new fades, interpolation neighbors. Guard both ends of every active window.")
+        b.number("Relocation reserve","640 − 530",110,"frames",
+                 "Trigger on projected entry into the 640-frame exclusion zone. Admit new windows with ≥1024 frames on both sides.")
         b.number("Dry at half","3 × 10^(−1.25/.66)",3*10**(-1.25/.66),"V peak",
                  "Exponential dry taper, digital wet complement. Check gain law at protected rails.")
         if b.v=="A":
@@ -102,7 +106,15 @@ def process(b):
         if b.v=="A":
             b.number("Regeneration norm","1/(1 − .55)",1/.45,"gain","Convex interpolation and damping. Scale injection by 1 − g.")
         if b.v=="B":
-            b.number("Crossing","12 × (0 + 5)/10",6,"ms","0 V ANCHOR matches a 6 ms moving tap including common guard.")
+            b.number("Crossing","12 × (0 + 5)/10",6,"ms","After calibration, centre ANCHOR and LAG at the same 281.25-frame offset before the common guard.")
+            corner=(5/19.8)/(1/20.2+1/19.8+1/10.1)
+            b.number("Raw crossing error","(5/19.8 / (1/20.2 + 1/19.8 + 1/10.1) − 1.25) × 4800",
+                     (corner-1.25)*4800,"µs","Uncalibrated adverse divider at 0 V. Reject nominal decoding.")
+            b.number("Anchor code step","3.208/4096 × 4800",3.208/4096*4800,"µs",
+                     "Typical code exceeds the 1 kHz null allowance. Use measured three-point map and ±2-code centre lock.")
+            b.number("Null residual","π × 1000 × .075/46875 + 2 × .001 + .001",
+                     pi*1000*.075/FS+.003,"relative",
+                     "1 kHz, ≤0.075 frame mismatch, MIX within .001 of half, .001 residual reserve. Require <.01 relative to POS.")
     else:
         b.number("Second attack","1 − .9 × 1 × .8",.28,"early multiplier","DUCK full, envelope .8. No late gain change.")
         if b.v=="A":
