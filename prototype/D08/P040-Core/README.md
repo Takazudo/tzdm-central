@@ -1,0 +1,109 @@
+# Unequal Clipping · P040-Core
+
+**Physical hold · hardware and hand tests NOT RUN.**
+
+[Compare the family](../README.md) · [Circuit and signal diagram](../../C08/P040-Core.md) · [Parts](../../C08/P040-Core-bom.md) · [Paths and track ends](study.json) · [Drawing review](../review.md)
+
+## Try this phrase
+
+Patch CLIP and CUT. Send a 3 V peak sine. Put BOTTOM at its deepest limit and TOP halfway, then raise DRIVE while leaving KNEE hard and OFFSET centred.
+
+Set OFFSET at zero and KNEE hard. Park BOTTOM fully up for −5 V and TOP halfway for +3 V. Lift DRIVE toward 1.5×.
+
+On a 3 V peak sine expect the positive crest alone to lose 1.5 V. Compare CLIP to CUT, then soften KNEE to hear rounding enter CUT before the stops.
+
+**Watch the lamps.** TOP, BOTTOM and DRIVE show position. D-CV and the actual clip point are invisible.
+
+**Try to disprove it.** Cable both outputs. Fail if the DRIVE stroke shifts BOTTOM or the clamp hangs after a large crest. Lower drive and check CUT approaches zero with hard knee and no clipping.
+
+**Curation.** Keep for independent half cycles. A in LINK would force the negative side to follow TOP.
+
+## Choose a panel
+
+Compact at 8 HP saves 4 HP against the 12 HP sketch. The separation before DRIVE is larger than between the limits. KNEE below it allows a forward stroke followed by a turn.
+
+Drop IN and D-CV outside the CLIP and CUT pair. Route the residual out below the drive hand.
+
+Both drawings use the same signal paths and front parts. At 4 px/mm in the comparison, each face is 514 px tall. Print at 100% and measure the 50 mm line before testing.
+
+| Compact | Play |
+| --- | --- |
+| ![Compact](Compact-visual_evidence.svg) | ![Play](Play-visual_evidence.svg) |
+
+### Compact · 8 HP · 40.3 mm
+
+Two adjacent stops beside a slightly lower gain lane. The extra gap and 4 mm drop mark DRIVE beside the stops. Turn KNEE below that stroke.
+
+Try together — TOP + BOTTOM, BOTTOM + DRIVE, DRIVE + KNEE.
+
+[Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale print](Compact-print.svg)
+
+No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+
+### Play · 10 HP · 50.5 mm
+
+Upper stops and a lower right drive stroke under KNEE. DRIVE starts a separate lower sweep with KNEE above it. Reach across from the two high stops without moving BOTTOM.
+
+Try together — TOP + BOTTOM, BOTTOM + DRIVE, DRIVE + KNEE.
+
+[Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [Scale print](Play-print.svg)
+
+No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+
+## Compare clearances
+
+Each cell gives the limiting pair and actual / required mm. Span is unused reach. See the [screen assumptions](../../panel-tools/README.md).
+
+| Screen | Compact | Play |
+| --- | --- | --- |
+| adjacent | sTOP / neighbour · 0.5 / 0.05 | kKNEE / neighbour · 0.539 / 0.05 |
+| body | sTOP / support · 1.15 / 0.05 | sBOTTOM / support · 1.9 / 0.05 |
+| centre | bOFFSET / label mask · 7.90585 / 0.05 | bOFFSET / label mask · 4.9 / 0.05 |
+| column | iD-CV / oCUT · 19 / 13.68 | iD-CV / oCLIP · 18 / 13.68 |
+| drape | bOFFSET / iIN · 8.23538 / 0.1 | bOFFSET / iD-CV · 10 / 0.1 |
+| feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
+| label | bOFFSET + / bOFFSET OFFSET · 0.6676 / 0.05 | bOFFSET + / bOFFSET OFFSET · 0.6676 / 0.05 |
+| legend | iD-CV D-CV / iD-CV · 0.6044 / 0.05 | iD-CV D-CV / iD-CV · 0.6044 / 0.05 |
+| motion | sBOTTOM / sTOP · 5.3 / 0.1 | sBOTTOM / sTOP · 7.864 / 0.1 |
+| pitch | sBOTTOM / sTOP · 12 / 9.7 | sBOTTOM / sTOP · 14.564 / 9.7 |
+| plug | oCLIP / oCUT · 2 / 0.1 | iD-CV / iIN · 5.474 / 0.1 |
+| print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
+| reach | sBOTTOM / sTOP · 1 / 0.1 | sBOTTOM / sTOP · 3.564 / 0.1 |
+| screw | oCLIP / M3-2 · 8.08941 / 0.05 | kKNEE / M3-1 · 6 / 0.05 |
+| span | sDRIVE / kKNEE · 55.6587 / 0 | sBOTTOM / sDRIVE · 40.5979 / 0 |
+| strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
+| support | jack shoulders · 26.8701 / 12 | jack shoulders · 33.4694 / 12 |
+| web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
+
+## Narrower trials
+
+Body area alone rules out widths below 4 HP with 109.8 mm support height and 0.1 mm side insets. For each bank, reduce x in proportion to width, keeping y, orientation, grip, bodies and print size fixed. Only that arrangement fails. Other groupings remain possible. All dimensions in mm. [Width sources and provisional sizes](../../panel-tools/README.md#width-and-motion-assumptions).
+
+| Bank | HP | Width | Failed screen | Limiting pair · actual / required |
+| --- | --- | --- | --- | --- |
+| Compact | 4 | 20.0 | column | oCLIP / oCUT · 0 / 13.68 |
+| Compact | 5 | 25.0 | column | oCLIP / oCUT · 0 / 13.68 |
+| Compact | 6 | 30.0 | column | oCLIP / oCUT · 0 / 13.68 |
+| Compact | 7 | 35.16 | reach | bOFFSET / kKNEE · -0.5509 / 0.1 |
+| Play | 4 | 20.0 | column | iD-CV / iIN · 0 / 13.68 |
+| Play | 5 | 25.0 | column | iD-CV / iIN · 0 / 13.68 |
+| Play | 6 | 30.0 | column | iD-CV / iIN · 0 / 13.68 |
+| Play | 7 | 35.16 | adjacent | kKNEE / neighbour · -2.3586 / 0.05 |
+| Play | 8 | 40.3 | adjacent | kKNEE / neighbour · -1.3877 / 0.05 |
+| Play | 9 | 45.32 | adjacent | kKNEE / neighbour · -0.4395 / 0.05 |
+
+## Front register
+
+Quantities are for one option. The same legend and circuit instance serve both arrangements. Coordinates are x, y from top left in mm. An arrow gives upper then lower switch text.
+
+| ID | Legend | Function | Compact | Play | Fitted instance |
+| --- | --- | --- | --- | --- | --- |
+| sTOP | TOP | Raise ceiling | 6, 34 | 8.192, 34 | sTOP.panel |
+| sBOTTOM | BOTTOM | Move the floor farther below zero | 18, 34 | 22.756, 34 | sBOTTOM.panel |
+| sDRIVE | DRIVE | Raise gain before offset | 33, 38 | 41.871, 65 | sDRIVE.panel |
+| kKNEE | KNEE | Turn toward diode rounding before the stops | 30, 72 | 40.961, 21 | kKNEE |
+| bOFFSET | OFFSET | Move the waveform against fixed stops | 10, 72 | 22.756, 69 | bOFFSET.panel |
+| iIN | IN | Source for asymmetric saturation | 7, 91 | 7.282, 90 | iIN.panel |
+| iD-CV | D-CV | Positive raises gain | 33, 91 | 22.756, 90 | iD-CV.panel |
+| oCLIP | CLIP | hard directly · driver takes hard | 14, 110 | 14.564, 108 | oCLIP.panel |
+| oCUT | CUT | Driven minus hard, includes soft rounding · driver takes CUT | 26, 110 | 35.499, 108 | oCUT.panel |
