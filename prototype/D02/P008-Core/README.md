@@ -50,7 +50,7 @@ Both arrangements use the same 14 controls. Read switch positions from top to bo
 | Requests | RESET | Priority reset while high | Incoming leads |
 | Arrivals | CV | Live destination voltage | Arrival |
 | Arrivals | LEAP | Pulse on two-stage advance | Arrival |
-| Arrivals | HIT | Pulse on each accepted clock move | Arrival |
+| Arrivals | HIT | Pulse per accepted clocked move | Arrival |
 
 [Signal diagram and timing](../../C02/P008-Core.md) · [Parts for one instrument](../../C02/P008-Core-bom.md) · [Individual parts](../../C02/P008-Core.csv)
 

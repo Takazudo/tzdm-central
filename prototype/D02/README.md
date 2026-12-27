@@ -19,14 +19,14 @@ Open a version to compare pitch, timing, hand sequence, cable routes, fallback w
 | Fork Map | [P008-Core](P008-Core/README.md) | 14 | **11** | 18 | kCUT1 / kCUT2 · 0.715138 / 0.1 | kCUT1 / kCUT2 · 1.0 / 0.1 |
 | Fork Map | [P008-A](P008-A/README.md) | 16 | **14** | 21 | kCUT1 / kCUT2 · 0.715138 / 0.1 | kCUT1 / kCUT2 · 1.0 / 0.1 |
 | Fork Map | [P008-B](P008-B/README.md) | 16 | **11** | 18 | kCUT1 / kCUT2 · 0.715138 / 0.1 | kCUT1 / kCUT2 · 1.0 / 0.1 |
-| Gate Fingerprint | [P009-Core · held](word.md) | 13 | 9 trial | 14 trial | iCLEAR / iCLK · 0.2 / 0.1 | sAGE1 / sAGE2 · 1.8 / 0.1 |
-| Gate Fingerprint | [P009-A · held](word.md) | 14 | 9 trial | 14 trial | iCLEAR / iCLK · 0.2 / 0.1 | sAGE1 / sAGE2 · 1.8 / 0.1 |
-| Gate Fingerprint | [P009-B · held](word.md) | 16 | 10 trial | 15 trial | iCLK / iDATA · 0.15 / 0.1 | kMIN / tBIT3 · 1.797059 / 0.1 |
+| Gate Fingerprint | [P009-Core](P009-Core/README.md) | 13 | **9** | 14 | iCLEAR / iCLK · 0.2 / 0.1 | sAGE1 / sAGE2 · 1.8 / 0.1 |
+| Gate Fingerprint | [P009-A](P009-A/README.md) | 14 | **9** | 14 | iCLEAR / iCLK · 0.2 / 0.1 | sAGE1 / sAGE2 · 1.8 / 0.1 |
+| Gate Fingerprint | [P009-B](P009-B/README.md) | 16 | **10** | 15 | iCLK / iDATA · 0.15 / 0.1 | kMIN / tBIT3 · 1.797059 / 0.1 |
 | Grid Intervals | [P010-Core](P010-Core/README.md) | 14 | **14** | 18 | sCOL1 / sCOL2 · 0.2 / 0.1 | kRANGE / sCOL1 · 0.7 / 0.1 |
 | Grid Intervals | [P010-A](P010-A/README.md) | 16 | **14** | 18 | sCOL1 / sCOL2 · 0.2 / 0.1 | kRANGE / sCOL1 · 0.7 / 0.1 |
 | Grid Intervals | [P010-B](P010-B/README.md) | 16 | **14** | 18 | sCOL1 / sCOL2 · 0.2 / 0.1 | kRANGE / sCOL1 · 0.7 / 0.1 |
 
-**Gate Fingerprint is on hold for a lever legend correction.** None of its six positions has passed the full screen. The other 12 versions supply 24 drawings with four views each. Sorted Arpeggio B has exactly the required 0.1 mm plug gap. Start any future mock-up with that row fully occupied.
+All 15 versions supply two fitted proposals with four views each. Gate Fingerprint reads newest first. LO means an absent gate and HI a present gate. Read the weight directly in the same column, above the switch in Play and below it in Compact. Sorted Arpeggio B has exactly the required 0.1 mm plug gap. Start any future mock-up with that row fully occupied.
 
 ## Method
 
@@ -51,9 +51,9 @@ MIX4 provides a contiguous hand path, but its exceptional 9.6 mm pitch leaves no
 Use the [pinned tools](../panel-tools/README.md#first-run). The drawing source checks control roles, exact instances, finishing quantities, circuit paths, switch states, full grip travel and opaque cables. The builder compares the diagrams, width histories, all four SVGs per arrangement and playing guides against the source notes.
 
 ```sh
-python3 -B -m prototype.D02.build --exclude-held --check
+python3 -B -m prototype.D02.build --check
 python3 prototype/panel-tools/test.py
 python3 prototype/shared/check.py --design D02
 ```
 
-The first command checks only the 12 illustrated versions. The full group check must fail until the other three pass. Remove the exclusion and rebuild the complete set after the legend correction. [Drawing review](review.md) · [Playing notes](playing.py) · [Records](records.json)
+The builder checks all 15 pairs. Omit `--check` to rebuild from the playing notes and panel coordinates. [Drawing review](review.md) · [Playing notes](playing.py) · [Records](records.json)

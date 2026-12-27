@@ -3127,7 +3127,7 @@
     "family": "step-memory",
     "hold": true,
     "tests": "NOT RUN",
-    "circuit_sha256": "6bc28c3dbc7cb36f69179280e977a3d0182ba0f14e8224af6b1c134e6e3a823e",
+    "circuit_sha256": "3cac66966e2215d517f8270a1b5d87e67532cb7ad19e5ba1253215791b31d459",
     "gesture": "Hold PATH just below CUT2 and move V2 under the sounding note. Turn CUT2 below PATH before the edge to skip V3. The red lamps show live levels, so follow the output to identify the active stage.",
     "reject_test": "Reach down the second column while turning its dial. Reject any disturbance of CUT1 or CUT3 or a double HIT. Settle PATH and CUT2 at least 0.5 ms either side of CLK and repeat away from comparator ambiguity.",
     "layouts": [
@@ -3675,7 +3675,7 @@
     "family": "step-memory",
     "hold": true,
     "tests": "NOT RUN",
-    "circuit_sha256": "f559debbb2c547891dce752c14eaea090575968aa2cab563100c008239ccf713",
+    "circuit_sha256": "77763dd99838497207c471f563854f25f0d78194d997abca98a30540c46b3194",
     "gesture": "Move V2 with one finger and turn BIAS positive with the other. Check CUT2 immediately above V2. Its red slider lamp tracks the note, so use LEAP to hear the decision and the signed centre mark to find nominal zero.",
     "reject_test": "With all leads hanging, reach to the right-hand click while riding V2. Reject if V4 follows the pinch, either sign disappears or SELF moves. Measure the residual bias at the detent before judging marginal forks.",
     "layouts": [
@@ -4837,6 +4837,1631 @@
     ],
     "width_history": "P008-B/study.json",
     "comparison": "P008-B/README.md"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P009-Core",
+    "family": "step-memory",
+    "hold": true,
+    "tests": "NOT RUN",
+    "circuit_sha256": "924de66561d5fbf2cb534e597b3b228e120f3706bf4806c9aa40a510e40650e7",
+    "gesture": "Set the word first. As the pattern shifts, slide AGE2 in the same column as BIT2. The lamp follows its weight even when the bit is zero. Changing BIT2 alone cannot shift history.",
+    "reject_test": "Patch DATA and MATCH and flip BIT2 at both AGE2 stops. Reject if BIT1 moves or the switch itself fires MATCH. Hold levers stable for 50 ms before the next clock to separate contact bounce from a shifted word.",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 9,
+        "width_mm": 45.32,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "control": "sNOW",
+            "x": 5.7,
+            "y": 50,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT0",
+            "x": 5.7,
+            "y": 18,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE1",
+            "x": 17.0,
+            "y": 50,
+            "group": "Age 1",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT1",
+            "x": 17.0,
+            "y": 18,
+            "group": "Age 1",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE2",
+            "x": 28.3,
+            "y": 50,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT2",
+            "x": 28.3,
+            "y": 18,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE3",
+            "x": 39.6,
+            "y": 50,
+            "group": "Age 3",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT3",
+            "x": 39.6,
+            "y": 18,
+            "group": "Age 3",
+            "rotation": 0
+          },
+          {
+            "control": "iDATA",
+            "x": 5.2,
+            "y": 88,
+            "group": "History",
+            "rotation": 0
+          },
+          {
+            "control": "iCLK",
+            "x": 15.4,
+            "y": 88,
+            "group": "History",
+            "rotation": 0
+          },
+          {
+            "control": "iCLEAR",
+            "x": 25.6,
+            "y": 88,
+            "group": "History",
+            "rotation": 0
+          },
+          {
+            "control": "oCV",
+            "x": 10.3,
+            "y": 108,
+            "group": "Readout",
+            "rotation": 0
+          },
+          {
+            "control": "oMATCH",
+            "x": 34.0,
+            "y": 108,
+            "group": "Readout",
+            "rotation": 0
+          }
+        ],
+        "grouping": "The target word sits above four age weights, with NOW always first. Input sockets gather under the newest end.",
+        "cable_path": "Run the three input cords between CV and MATCH or outside CV. Keep the two readouts apart.",
+        "reach": "The target word sits above four age weights, with NOW always first. Input sockets gather under the newest end. Patch DATA and MATCH and flip BIT2 at both AGE2 stops. Reject if BIT1 moves or the switch itself fires MATCH. Hold levers stable for 50 ms before the next clock to separate contact bounce from a shifted word.",
+        "generator_errors": [],
+        "visual_evidence": "P009-Core/Compact-visual_evidence.svg",
+        "cut": "P009-Core/Compact-cut.svg",
+        "plugged": "P009-Core/Compact-plugged.svg",
+        "print": "P009-Core/Compact-print.svg",
+        "pass": true,
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iDATA / neighbour",
+            "actual_mm": 0.2,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iDATA / support",
+            "actual_mm": 0.35,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iCLEAR / oMATCH",
+            "actual_mm": 20.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iDATA / sNOW",
+            "actual_mm": 15.255494,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tBIT3 LO / tBIT3 BIT3",
+            "actual_mm": 0.7141,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBIT0 LO / tBIT0",
+            "actual_mm": 0.1362,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 4.6,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 11.3,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLEAR / iCLK",
+            "actual_mm": 0.2,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "iCLEAR / iCLK",
+            "actual_mm": 0.2,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "tBIT3 / M3-1",
+            "actual_mm": 4.3,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sNOW / tBIT0",
+            "actual_mm": 54.55,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 35.063371,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ]
+      },
+      {
+        "id": "Play",
+        "hp": 14,
+        "width_mm": 70.8,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "control": "sNOW",
+            "x": 20.0,
+            "y": 42,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT0",
+            "x": 20.0,
+            "y": 77,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE1",
+            "x": 32.8,
+            "y": 42,
+            "group": "Age 1",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT1",
+            "x": 32.8,
+            "y": 77,
+            "group": "Age 1",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE2",
+            "x": 45.6,
+            "y": 42,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT2",
+            "x": 45.6,
+            "y": 77,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE3",
+            "x": 58.4,
+            "y": 42,
+            "group": "Age 3",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT3",
+            "x": 58.4,
+            "y": 77,
+            "group": "Age 3",
+            "rotation": 0
+          },
+          {
+            "control": "iDATA",
+            "x": 5.4,
+            "y": 22,
+            "group": "Incoming leads",
+            "rotation": 0
+          },
+          {
+            "control": "iCLK",
+            "x": 5.4,
+            "y": 45,
+            "group": "Incoming leads",
+            "rotation": 0
+          },
+          {
+            "control": "iCLEAR",
+            "x": 5.4,
+            "y": 68,
+            "group": "Incoming leads",
+            "rotation": 0
+          },
+          {
+            "control": "oCV",
+            "x": 18.0,
+            "y": 109,
+            "group": "Readback",
+            "rotation": 0
+          },
+          {
+            "control": "oMATCH",
+            "x": 64.8,
+            "y": 109,
+            "group": "Readback",
+            "rotation": 0
+          }
+        ],
+        "grouping": "Each switch drops below its weight. The oldest pair stays at right while all inputs move left.",
+        "cable_path": "Hang CLEAR below CLK at left and take MATCH down from the far right.",
+        "reach": "Each switch drops below its weight. The oldest pair stays at right while all inputs move left. Patch DATA and MATCH and flip BIT2 at both AGE2 stops. Reject if BIT1 moves or the switch itself fires MATCH. Hold levers stable for 50 ms before the next clock to separate contact bounce from a shifted word.",
+        "generator_errors": [],
+        "visual_evidence": "P009-Core/Play-visual_evidence.svg",
+        "cut": "P009-Core/Play-cut.svg",
+        "plugged": "P009-Core/Play-plugged.svg",
+        "print": "P009-Core/Play-print.svg",
+        "pass": true,
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iCLEAR / neighbour",
+            "actual_mm": 0.4,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iCLEAR / support",
+            "actual_mm": 0.55,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iCLEAR / iCLK",
+            "actual_mm": 23.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iCLK / sNOW",
+            "actual_mm": 7.1,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tBIT3 LO / tBIT3 BIT3",
+            "actual_mm": 0.7141,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBIT0 LO / tBIT0",
+            "actual_mm": 0.1362,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 6.1,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 12.8,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLK / sNOW",
+            "actual_mm": 6.25,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 1.8,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oCV / M3-2",
+            "actual_mm": 10.476721,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sNOW / tBIT0",
+            "actual_mm": 51.55,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.515,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 105.344008,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ]
+      }
+    ],
+    "selected": "Compact",
+    "selection_reason": "Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. The fixed left-to-right reading order keeps finger travel short. Play tests whether the lower levers help players who trim from the bottom.",
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      }
+    ],
+    "width_history": "P009-Core/study.json",
+    "comparison": "P009-Core/README.md"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P009-A",
+    "family": "step-memory",
+    "hold": true,
+    "tests": "NOT RUN",
+    "circuit_sha256": "f14766b3e5447721cde25341dc8569a8b8f5c2ea2a7436c9f96ad3ec06cfda7c",
+    "gesture": "Use the fourth age to locate BIT3, then reach for INVERT. Ride AGE2 and compare its red weight lamp with the actual gated CV. The oldest bit participates in the match even as it is about to leave.",
+    "reject_test": "Flip BIT2 at both ends of AGE2 with DATA and MATCH patched. Reject a neighbouring throw. After a match has armed the change, edit the target and allow it to settle. Verify that the pending change still occurs exactly once.",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 9,
+        "width_mm": 45.32,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "control": "sNOW",
+            "x": 5.7,
+            "y": 50,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT0",
+            "x": 5.7,
+            "y": 18,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE1",
+            "x": 17.0,
+            "y": 50,
+            "group": "Age 1",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT1",
+            "x": 17.0,
+            "y": 18,
+            "group": "Age 1",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE2",
+            "x": 28.3,
+            "y": 50,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT2",
+            "x": 28.3,
+            "y": 18,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE3",
+            "x": 39.6,
+            "y": 50,
+            "group": "Age 3",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT3",
+            "x": 39.6,
+            "y": 18,
+            "group": "Age 3",
+            "rotation": 0
+          },
+          {
+            "control": "tINVERT",
+            "x": 39,
+            "y": 84,
+            "group": "Next gate",
+            "rotation": 0
+          },
+          {
+            "control": "iDATA",
+            "x": 5.2,
+            "y": 88,
+            "group": "History",
+            "rotation": 0
+          },
+          {
+            "control": "iCLK",
+            "x": 15.4,
+            "y": 88,
+            "group": "History",
+            "rotation": 0
+          },
+          {
+            "control": "iCLEAR",
+            "x": 25.6,
+            "y": 88,
+            "group": "History",
+            "rotation": 0
+          },
+          {
+            "control": "oCV",
+            "x": 10.3,
+            "y": 108,
+            "group": "Readout",
+            "rotation": 0
+          },
+          {
+            "control": "oMATCH",
+            "x": 34.0,
+            "y": 108,
+            "group": "Readout",
+            "rotation": 0
+          }
+        ],
+        "grouping": "INVERT sits below the oldest lane, deliberately outside the four targets. MATCH lies on the same side.",
+        "cable_path": "Bring CLEAR down between the two outputs. Take MATCH straight down so INVERT remains free above it.",
+        "reach": "INVERT sits below the oldest lane, deliberately outside the four targets. MATCH lies on the same side. Flip BIT2 at both ends of AGE2 with DATA and MATCH patched. Reject a neighbouring throw. After a match has armed the change, edit the target and allow it to settle. Verify that the pending change still occurs exactly once.",
+        "generator_errors": [],
+        "visual_evidence": "P009-A/Compact-visual_evidence.svg",
+        "cut": "P009-A/Compact-cut.svg",
+        "plugged": "P009-A/Compact-plugged.svg",
+        "print": "P009-A/Compact-print.svg",
+        "pass": true,
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iDATA / neighbour",
+            "actual_mm": 0.2,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iDATA / support",
+            "actual_mm": 0.35,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iCLEAR / oMATCH",
+            "actual_mm": 20.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iCLEAR / tINVERT",
+            "actual_mm": 6.923859,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tINVERT OFF / tINVERT INVERT",
+            "actual_mm": 0.6581,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBIT0 LO / tBIT0",
+            "actual_mm": 0.1362,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 4.6,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 11.3,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLEAR / iCLK",
+            "actual_mm": 0.2,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "iCLEAR / iCLK",
+            "actual_mm": 0.2,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "tBIT3 / M3-1",
+            "actual_mm": 4.3,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "tINVERT / tBIT3",
+            "actual_mm": 32.597514,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 35.063371,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ]
+      },
+      {
+        "id": "Play",
+        "hp": 14,
+        "width_mm": 70.8,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "control": "sNOW",
+            "x": 20.0,
+            "y": 42,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT0",
+            "x": 20.0,
+            "y": 77,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE1",
+            "x": 32.8,
+            "y": 42,
+            "group": "Age 1",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT1",
+            "x": 32.8,
+            "y": 77,
+            "group": "Age 1",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE2",
+            "x": 45.6,
+            "y": 42,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT2",
+            "x": 45.6,
+            "y": 77,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE3",
+            "x": 58.4,
+            "y": 42,
+            "group": "Age 3",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT3",
+            "x": 58.4,
+            "y": 77,
+            "group": "Age 3",
+            "rotation": 0
+          },
+          {
+            "control": "iDATA",
+            "x": 5.4,
+            "y": 22,
+            "group": "Incoming leads",
+            "rotation": 0
+          },
+          {
+            "control": "iCLK",
+            "x": 5.4,
+            "y": 45,
+            "group": "Incoming leads",
+            "rotation": 0
+          },
+          {
+            "control": "iCLEAR",
+            "x": 5.4,
+            "y": 68,
+            "group": "Incoming leads",
+            "rotation": 0
+          },
+          {
+            "control": "tINVERT",
+            "x": 58,
+            "y": 104,
+            "group": "Next gate",
+            "rotation": 0
+          },
+          {
+            "control": "oCV",
+            "x": 18.0,
+            "y": 109,
+            "group": "Readback",
+            "rotation": 0
+          },
+          {
+            "control": "oMATCH",
+            "x": 41.0,
+            "y": 109,
+            "group": "Readback",
+            "rotation": 0
+          }
+        ],
+        "grouping": "The word sits below the weight bank. INVERT drops another tier beyond the two output jacks.",
+        "cable_path": "Route the left input stack and keep the bottom right free for the fill lever.",
+        "reach": "The word sits below the weight bank. INVERT drops another tier beyond the two output jacks. Flip BIT2 at both ends of AGE2 with DATA and MATCH patched. Reject a neighbouring throw. After a match has armed the change, edit the target and allow it to settle. Verify that the pending change still occurs exactly once.",
+        "generator_errors": [],
+        "visual_evidence": "P009-A/Play-visual_evidence.svg",
+        "cut": "P009-A/Play-cut.svg",
+        "plugged": "P009-A/Play-plugged.svg",
+        "print": "P009-A/Play-print.svg",
+        "pass": true,
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iCLEAR / neighbour",
+            "actual_mm": 0.4,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iCLEAR / support",
+            "actual_mm": 0.55,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iCLEAR / iCLK",
+            "actual_mm": 23.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iCLK / sNOW",
+            "actual_mm": 7.1,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tINVERT OFF / tINVERT INVERT",
+            "actual_mm": 0.6581,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBIT0 LO / tBIT0",
+            "actual_mm": 0.1362,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 6.1,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 12.8,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLK / sNOW",
+            "actual_mm": 6.25,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 1.8,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oCV / M3-2",
+            "actual_mm": 10.476721,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sNOW / tBIT0",
+            "actual_mm": 51.55,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.515,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 94.001915,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ]
+      }
+    ],
+    "selected": "Compact",
+    "selection_reason": "Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. A separate tier makes INVERT hard to count as a fifth bit. Play gives the fill hand its own corner.",
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      }
+    ],
+    "width_history": "P009-A/study.json",
+    "comparison": "P009-A/README.md"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P009-B",
+    "family": "step-memory",
+    "hold": true,
+    "tests": "NOT RUN",
+    "circuit_sha256": "0974387487e1b6ddb732e1e8595b6d967b89e634d228a1d32361215a2a61578c",
+    "gesture": "Set the threshold once, then work BIT2 and AGE2. The lamp follows weight while SCORE reacts to target switches immediately. Glance at a gate monitor for NEAR, which updates at the next judgement.",
+    "reject_test": "Patch DATA, MATCH and NEAR. Flip BIT2 at either AGE2 stop and reach for MIN. Reject a bumped BIT1 or an immediate NEAR change between clocks. Measure the actual logic rail before setting a close threshold.",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 10,
+        "width_mm": 50.5,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "control": "sNOW",
+            "x": 5.7,
+            "y": 50,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT0",
+            "x": 5.7,
+            "y": 18,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE1",
+            "x": 17.0,
+            "y": 50,
+            "group": "Age 1",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT1",
+            "x": 17.0,
+            "y": 18,
+            "group": "Age 1",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE2",
+            "x": 28.3,
+            "y": 50,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT2",
+            "x": 28.3,
+            "y": 18,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE3",
+            "x": 39.6,
+            "y": 50,
+            "group": "Age 3",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT3",
+            "x": 39.6,
+            "y": 18,
+            "group": "Age 3",
+            "rotation": 0
+          },
+          {
+            "control": "kMIN",
+            "x": 41,
+            "y": 83,
+            "group": "Tolerance",
+            "rotation": 0
+          },
+          {
+            "control": "iDATA",
+            "x": 5.1,
+            "y": 85,
+            "group": "History",
+            "rotation": 0
+          },
+          {
+            "control": "iCLK",
+            "x": 15.25,
+            "y": 85,
+            "group": "History",
+            "rotation": 0
+          },
+          {
+            "control": "iCLEAR",
+            "x": 26.8,
+            "y": 85,
+            "group": "History",
+            "rotation": 0
+          },
+          {
+            "control": "oCV",
+            "x": 10.4,
+            "y": 108,
+            "group": "Gate and weight",
+            "rotation": 0
+          },
+          {
+            "control": "oNEAR",
+            "x": 21.0,
+            "y": 108,
+            "group": "Gate and weight",
+            "rotation": 0
+          },
+          {
+            "control": "oMATCH",
+            "x": 33.9,
+            "y": 108,
+            "group": "Agreement",
+            "rotation": 0
+          },
+          {
+            "control": "oSCORE",
+            "x": 44.6,
+            "y": 108,
+            "group": "Agreement",
+            "rotation": 0
+          }
+        ],
+        "grouping": "MIN sits at the right of the three incoming sockets. NEAR and MATCH sit between the two voltage outputs.",
+        "cable_path": "Start with NEAR and MATCH. Drop CLK and CLEAR through the gaps without crossing the threshold knob.",
+        "reach": "MIN sits at the right of the three incoming sockets. NEAR and MATCH sit between the two voltage outputs. Patch DATA, MATCH and NEAR. Flip BIT2 at either AGE2 stop and reach for MIN. Reject a bumped BIT1 or an immediate NEAR change between clocks. Measure the actual logic rail before setting a close threshold.",
+        "generator_errors": [],
+        "visual_evidence": "P009-B/Compact-visual_evidence.svg",
+        "cut": "P009-B/Compact-cut.svg",
+        "plugged": "P009-B/Compact-plugged.svg",
+        "print": "P009-B/Compact-print.svg",
+        "pass": true,
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iDATA / neighbour",
+            "actual_mm": 0.1,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iDATA / support",
+            "actual_mm": 0.25,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iCLEAR / oMATCH",
+            "actual_mm": 23.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iCLEAR / kMIN",
+            "actual_mm": 3.340153,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tBIT3 LO / tBIT3 BIT3",
+            "actual_mm": 0.7141,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBIT0 LO / tBIT0",
+            "actual_mm": 0.1362,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 4.6,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 11.3,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLK / iDATA",
+            "actual_mm": 0.15,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "iCLK / iDATA",
+            "actual_mm": 0.15,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "tBIT3 / M3-1",
+            "actual_mm": 4.362387,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "kMIN / tBIT2",
+            "actual_mm": 35.627599,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.525,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 45.708314,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ]
+      },
+      {
+        "id": "Play",
+        "hp": 15,
+        "width_mm": 75.8,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "control": "sNOW",
+            "x": 20.0,
+            "y": 42,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT0",
+            "x": 20.0,
+            "y": 77,
+            "group": "Age 0",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE1",
+            "x": 32.8,
+            "y": 42,
+            "group": "Age 1",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT1",
+            "x": 32.8,
+            "y": 77,
+            "group": "Age 1",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE2",
+            "x": 45.6,
+            "y": 42,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "tBIT2",
+            "x": 45.6,
+            "y": 77,
+            "group": "Age 2",
+            "rotation": 0
+          },
+          {
+            "control": "sAGE3",
+            "x": 58.4,
+            "y": 42,
+            "group": "Age 3",
+            "rotation": 180
+          },
+          {
+            "control": "tBIT3",
+            "x": 58.4,
+            "y": 77,
+            "group": "Age 3",
+            "rotation": 0
+          },
+          {
+            "control": "iDATA",
+            "x": 5.4,
+            "y": 22,
+            "group": "Incoming leads",
+            "rotation": 0
+          },
+          {
+            "control": "iCLK",
+            "x": 5.4,
+            "y": 45,
+            "group": "Incoming leads",
+            "rotation": 0
+          },
+          {
+            "control": "iCLEAR",
+            "x": 5.4,
+            "y": 68,
+            "group": "Incoming leads",
+            "rotation": 0
+          },
+          {
+            "control": "kMIN",
+            "x": 65,
+            "y": 94,
+            "group": "Tolerance",
+            "rotation": 0
+          },
+          {
+            "control": "oCV",
+            "x": 18.0,
+            "y": 109,
+            "group": "Readback",
+            "rotation": 0
+          },
+          {
+            "control": "oMATCH",
+            "x": 30.333,
+            "y": 109,
+            "group": "Readback",
+            "rotation": 0
+          },
+          {
+            "control": "oSCORE",
+            "x": 42.667,
+            "y": 109,
+            "group": "Readback",
+            "rotation": 0
+          },
+          {
+            "control": "oNEAR",
+            "x": 55.0,
+            "y": 109,
+            "group": "Readback",
+            "rotation": 0
+          }
+        ],
+        "grouping": "The lever row moves below the weights. MIN stands just above the output end nearest NEAR.",
+        "cable_path": "Run the three incoming leads at left. Follow SCORE then NEAR along the output row.",
+        "reach": "The lever row moves below the weights. MIN stands just above the output end nearest NEAR. Patch DATA, MATCH and NEAR. Flip BIT2 at either AGE2 stop and reach for MIN. Reject a bumped BIT1 or an immediate NEAR change between clocks. Measure the actual logic rail before setting a close threshold.",
+        "generator_errors": [],
+        "visual_evidence": "P009-B/Play-visual_evidence.svg",
+        "cut": "P009-B/Play-cut.svg",
+        "plugged": "P009-B/Play-plugged.svg",
+        "print": "P009-B/Play-print.svg",
+        "pass": true,
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iCLEAR / neighbour",
+            "actual_mm": 0.4,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iCLEAR / support",
+            "actual_mm": 0.55,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iCLEAR / iCLK",
+            "actual_mm": 23.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "kMIN / oNEAR",
+            "actual_mm": 7.027756,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tBIT3 LO / tBIT3 BIT3",
+            "actual_mm": 0.7141,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBIT0 LO / tBIT0",
+            "actual_mm": 0.1362,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 6.1,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sAGE1 / sAGE2",
+            "actual_mm": 12.8,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "oCV / oMATCH",
+            "actual_mm": 2.333,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kMIN / tBIT3",
+            "actual_mm": 1.797059,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oCV / M3-2",
+            "actual_mm": 10.476721,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sNOW / tBIT0",
+            "actual_mm": 51.55,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 100.145694,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ]
+      }
+    ],
+    "selected": "Compact",
+    "selection_reason": "Compact saves 5 HP against Play and 8 HP against the earlier 18 HP sketch. The continuous threshold occupies the old-age side away from NOW. Play puts SCORE beside NEAR to make the two partial-match signals easy to trace.",
+    "rejections": [
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLK / iDATA fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLK / iDATA",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      }
+    ],
+    "width_history": "P009-B/study.json",
+    "comparison": "P009-B/README.md"
   },
   {
     "scope": "proposal",

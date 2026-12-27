@@ -50,7 +50,7 @@ Both arrangements use the same 16 controls. Read switch positions from top to bo
 | Decision and result | RESET | Priority reset while high | Incoming leads |
 | Decision and result | CV | Live destination voltage | Arrival |
 | Decision and result | LEAP | Pulse on two-stage advance | Arrival |
-| Decision and result | HIT | Pulse on each accepted clock move | Arrival |
+| Decision and result | HIT | Pulse per accepted clocked move | Arrival |
 | Branch source | SELF · EXT / CV | Compare PATH / pre-edge CV plus signed bias | Branch source |
 | Branch source | BIAS | Add signed voltage in SELF only, centre tick at nominal zero | Branch source |
 

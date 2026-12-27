@@ -24,6 +24,12 @@ def join(c):
     k = c["key"]
     controls = c["controls"] + c["supplemental"]
     require(set(IDS[k]["controls"]) == {item["id"] for item in c["controls"]}, k)
+    if k.startswith("P008-"):
+        hit, = [p for p in controls if p["id"] == "oHIT"]
+        require(("forced return" in hit["function"]) == (k == "P008-B"), k + " HIT scope")
+    if k.startswith("P009-"):
+        bits = [p for p in controls if p["id"].startswith("tBIT")]
+        require(len(bits) == 4 and all(p["states"] == ["LO", "HI"] for p in bits), k + " bit order")
     pop = c["population"]
     require(Counter(q["id"] for q in controls) == Counter(
         name for line in pop["lines"] for name in line["controls"]), k + " fitted controls")
@@ -125,8 +131,6 @@ def guide(c, data, lower, ladders):
         ref = q["id"]
         mark = " · " + " / ".join(q["states"]) if q["states"] else ""
         function = q["function"]
-        if key in ("P008-Core", "P008-A") and ref == "oHIT":
-            function = "Pulse on each accepted clock move"
         lines.append(f"| {groups[0][ref]} | {q['label']}{mark} | {function} | {groups[1][ref]} |")
     lines += ["", f"[Signal diagram and timing](../../C02/{key}.md) · "
               f"[Parts for one instrument](../../C02/{key}-bom.md) · [Individual parts](../../C02/{key}.csv)",
@@ -158,7 +162,6 @@ def guide(c, data, lower, ladders):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--exclude-held", action="store_true", help="partial review only, omit P009")
     args = parser.parse_args()
     records = []
 
@@ -171,16 +174,14 @@ def main():
             file.write_bytes(text.encode())
 
     for c in CIRCUITS:
-        if args.exclude_held and c["key"].startswith("P009-"):
-            continue
         data, files = study(c)
         records.append(data)
         for path, text in files.items():
             save(path, text)
         print(c["key"], len(c["controls"]), "assignments and eight views", flush=True)
-    require(len(records) == (12 if args.exclude_held else 15), "unexpected version count")
+    require(len(records) == 15 and {r["key"] for r in records} == set(NOTES), "version coverage")
     save("records.json", encode(records))
-    print("PARTIAL, P009 on hold" if args.exclude_held else "15 versions", "· Physical hold")
+    print("15 versions · Physical hold")
 
 
 if __name__ == "__main__":
