@@ -39,7 +39,7 @@ FUNCTION = {
 NORMALS = {"TRIG":"buffered A", "I":"internal cosine", "Q":"internal sine", "SPLIT":"buffered stage 3"}
 SWITCH = {"FLIP":["NORM","FLIP"], "LOCK":["FREE","LOCK"]}
 SPANS = {41:{"SHIFT":"±108 mV nominal", "W-CV":"±5 V, 1 V adds 20 points", "SOFT":"44…1000 µs nominal"},
-         42:{"RATE":"about +40 Hz", "RANGE":"about +40 Hz", "R-CV":"±2 V, fine modulation",
+         42:{"RATE":"about +20 Hz", "RANGE":"about +40 Hz", "R-CV":"±2 V, fine modulation",
              "LOOP":"0…0.20 return", "I":"±3 V cosine", "Q":"±3 V sine"},
          43:{"SWEEP":"about 458 Hz…2.62 kHz", "SPREAD":"0…about 1.7 octaves", "F-CV":"±2 V"},
          44:{"ATTACK":"2…100 ms RC", "DECAY":"20…1000 ms RC", "SHIFT":"−5…+5 V, centre direct"},

@@ -6,8 +6,8 @@ def splice(b):
     b.block("time","engine","logic","Capture before clearing","READ then ZERO. Qualify the next arrival after clear.",
             "Schmitt power reset, non-retriggerable monostables and validity register")
     b.edge("rack","time","5V GND","supply")
-    b.edge("path","time","RISE","5 V collector")
-    b.edge("time","path","READ ZERO VALID STOP","5 V switches")
+    b.edge("path","time","RISE INSIDE WIDE","5 V collector")
+    b.edge("time","path","READ ZERO VALID STOP WINDOW EDGE","5 V switches")
     b.run()
     source = "TRIG" if b.v=="A" else "A"
     # Common positive offset keeps the comparator inputs away from ground.
@@ -64,6 +64,10 @@ def splice(b):
     if b.v=="B":
         b.invert("negativeSwap",[(x,"R51") for x in ("A","LEVEL","negJoin")],"R51")
         b.invert("SWAP",[("negativeSwap","R51")],"R51")
+    if b.v=="A":
+        b.number("Timing override","200 Hz A / 100 Hz TRIG",2,"A cycles per arrival","Both inputs running, TN open")
+    elif b.v=="B":
+        b.number("Recovered source","1 + 2 − (0.75 × 1 + 0.25 × 2)",1.75,"V","Quarter wet instantaneous mix, A = 1 V and scaled B = 2 V")
     b.number("Arrival period","5 V × 10 ms / (1 MΩ × 10 nF)",5,"V","Ideal full cycle before timing overhead")
     b.number("Quarter insert","0.25 × (10 − 0.096) + 0.070",2.546,"ms","After settling, nominal READ 26 µs and ZERO 70 µs")
     b.number("Double pitch","0.25 × (5 − 0.096) + 0.070",1.296,"ms","One earlier cycle after each pitch step")
@@ -73,7 +77,7 @@ def splice(b):
 
 def pair(b):
     # Quadrature oscillator. The first derivative of cosine is negative sine.
-    b.invert("negTune",[("RATE","R51"),("RANGE","R51"),("DEPTH","R100")],"R51")
+    b.invert("negTune",[("RATE","R20"),("RANGE","R10"),("DEPTH","R20")],"R10")
     b.diff("tune","-REF","negTune")
     for name, other, sign in [("cos","sin","−"),("sin","cos","+")]:
         b.resistor(name+"bias",37,"tune",name+"Iabc",18)
@@ -111,6 +115,8 @@ def pair(b):
     b.invert("negDown",[("real","R51"),("imag","R51")],"R51")
     b.invert("DOWN",[("negDown","R51")],"R51")
     angle = sum(sign*2*degrees(atan(2*pi*1000*rc*1e-6)) for sign,rc in zip((1,-1,1,-1),(1000,220,51,4.7)))
+    if b.v=="A":
+        b.number("Reversed external Q","1000 − 100",900,"Hz at UP","Q polarity reversal interchanges product signs")
     b.number("Quadrature separation","Σ ±2 atan(2π f RC)",angle,"degrees","1 kHz, two all-pass sections per branch")
     b.number("Carrier setpoint","2π × 100 × 100 nF × 101 / 19.2",330.522,"µA","Small-signal gm/Iabc = 19.2 per volt at room temperature")
     b.number("Upper partial","1000 + 100",1100,"Hz","Matched 3 V peak carriers, correct handedness")
@@ -166,6 +172,10 @@ def ladder(b):
     b.invert("WET",[("wetSum","R51")],"R51")
     b.invert("MIX",[("wetSum","R22"),("negDry","R100")],"R22")
     b.invert("negDry",[("DRY","R51")],"R51")
+    if b.v=="A":
+        b.number("Reversed TAP2 at notch","0.22 × (3 + 3)",1.32,"V peak","Equal DRY and reversed TAP2, other taps closed")
+    if b.v=="B":
+        b.number("Fourth tap phase","−2 atan(1)",-90,"degrees","SPLIT supplies a single stage at its own corner, independent of IN")
     b.number("Open pole","1/(2π × 51 kΩ × 1 nF)",3120.685,"Hz","Cell gain unity")
     b.number("Equal-corner notch","3120.685 × 10^(−0.3/0.66)",3120.685*10**(-.3/.66),"Hz","Half sweep, no CV, spread zero. Inverted TAP2 changes cancellation to addition")
     b.number("TAP4 return","3 × 22/100",.66,"V peak","One fully open tap, before cable")
@@ -210,12 +220,13 @@ def imprint(b):
         t=str(n)
         for source in ("VOICE","CARR"):
             k=source+t
-            # A buffered output for each band. Middle pairs include the passive interstage loading.
+            # A buffered output for each band. Isolate the middle high-pass and low-pass poles.
             if n>1:
                 b.rc(k+"highC","C10",source+" to "+k+"high",12)
                 b.resistor(k+"highR",[0,0,100,22,4][n],k+"high","GND")
             if n<4:
-                b.resistor(k+"lowR",[0,100,22,4][n],source if n==1 else k+"high",k+"low")
+                feed = source if n==1 else b.amp(k+"isolated",k+"high")
+                b.resistor(k+"lowR",[0,100,22,4][n],feed,k+"low")
                 b.rc(k+"lowC","C10",k+"low to GND",12)
             b.amp(k,k+("low" if n<4 else "high"))
         # Precision positive peak with an active standby path.
@@ -260,7 +271,9 @@ def imprint(b):
     b.invert("OUT",[("negativeOut","R51")],"R51")
     b.invert("negativeEnv",[(name,"R100") for name in names],"R22")
     b.invert("ENV",[("negativeEnv","R51")],"R51")
-    b.number("Isolated band corners","1/(2π × 100 kΩ × 10 nF)",159.155,"Hz","Other isolated poles 723 and 3386 Hz, loaded pairs interact")
+    if b.v=="A":
+        b.number("Reversed bass","5 − 1",4,"carrier band","Direct SHIFT, FLIP held and lowest envelope alone")
+    b.number("Isolated band corners","1/(2π × 100 kΩ × 10 nF)",159.155,"Hz","Other isolated poles 723 and 3386 Hz, buffered middle poles")
     b.number("Fast charge","(350 Ω + 2.55 kΩ ∥ 100 kΩ) × 1 µF",2.8366,"ms","350 Ω assumed switch, continuously enabled, ignore concurrent bleed")
     b.number("Low band injection","3 × (3/5) × 20/51",.70588,"V peak","3 V held peak and 3 V corresponding carrier before overlap or loading")
     if b.v=="B":
@@ -320,9 +333,11 @@ def slope(b):
         b.comparator("SIGN","signSense","signRef")
     b.invert("negMix",[("ROUND","R100"),("RASP","R100")],"R51")
     b.invert("MIX",[("negMix","R51")],"R51")
-    b.number("Iabc maximum panel","(−5 + 5 + 10) / 51 kΩ",196.078,"µA","Assume Iabc input at −10 V, ignore switch drop")
-    b.number("Positive ceiling","196.078 µA × tanh(110/52) / 100 nF",1.905,"V/ms","11.1 V steer, 26 mV thermal voltage")
-    b.number("Tracking tail","I × 2.2 kΩ",.4191,"V","MOVE reaches target before the storage capacitor")
-    b.number("Five volt step","5 / 1.905",2.625,"ms","Linear extrapolation before exponential tail")
+    if b.v=="A":
+        b.number("Release window","5 × 2.2/102.2 × 122/22",.597,"V","Absolute error at maximum DOWN, zero D-CV")
+    b.number("Iabc maximum panel","(−5 + 5 + 10) / 52 kΩ",192.308,"µA","Assume Iabc input at −10 V, ignore switch drop")
+    b.number("Positive ceiling","192.308 µA × tanh(110/52) / 100 nF",1.868,"V/ms","11.1 V steer, 26 mV thermal voltage")
+    b.number("Tracking tail","I × 2.2 kΩ",.411,"V","MOVE reaches target before the storage capacitor")
+    b.number("Five volt step","5 / 1.868",2.677,"ms","Linear extrapolation before exponential tail")
     if b.v=="B":
         b.number("SIGN trip","5 + (11.3 − 5) × 1.5/11.5 × 122/22",9.557,"V steer","Threshold before current calibration")
