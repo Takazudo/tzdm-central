@@ -85,6 +85,8 @@ class Plan:
             fields.add("control")
             c = call["control"]
             require(c.startswith(FRONT[op]) and len(c) > 1, r + ": mismatched role")
+        if op == "lamp":
+            fields.add("control")
         if op == "stack":
             fields.update(("other", "signals"))
         if op in ("gate", "input") and "normal" in call:
@@ -161,6 +163,23 @@ class Plan:
             add("feedback", "C861458", "reference feedback", "−REF to minus", 5.1)
             add("comp", "C105620", "inverter compensation", "−REF to minus", 5.1)
             stage("amp", "invert +REF to −REF, plus grounded")
+        elif op == "lamp":
+            # Unlike the gate comparator, this window spans both rails.
+            led = name(call["control"])
+            require(led.startswith("extra-"), r + ": clip lamp needs supplemental ID")
+            self.part(r+".led", b, "C5360599", "front", "indicator",
+                      "1 cathode to both collectors, 2 anode to current limit", control=led)
+            add("feed", "C14675", "sense upper", "sum to clip sense", 12)
+            add("foot", "C14675", "sense lower", "clip sense to ground", 12)
+            for rail in ("VCC", "VEE"):
+                add(rail+"R", "C123417", "window outer", rail+" to threshold", 12)
+                add(rail+"G", "C98220", "window inner", rail+" threshold to ground", 12)
+            add("limit", "C114637", "lamp current", "VCC to LED anode", 24)
+            self.package(r+".window", b, "C2869777", "bipolar clip window",
+                         "8 VCC, 4 VEE, common collectors, OUT/−/+",
+                         {"VCC": ("C14663", 12), "VEE": ("C14663", 12)},
+                         [dict(slot="1/2/3", function="sense above high threshold"),
+                          dict(slot="7/6/5", function="sense below low threshold")])
         elif op == "slider":
             front("C17590043", "lower ground, upper +REF, 2 wiper, B anode, E cathode, L free")
             add("sense", "C114662", "lamp current", "E to ground", 5.1)
@@ -243,6 +262,29 @@ class Plan:
         typed(n, Need, key)
         require(n["id"] == key and n["kind"] != "mate", key + ": use stack for mates")
         expected = {"id", "reason", "test", "need", "selection", "sources"}
+        # A local role cannot quietly weaken a known manufacturer's limits.
+        choice = x["selection"]
+        known = PARTS.get(choice["order_code"])
+        if known and choice["supplier"] in ("JLCPCB", "LCSC"):
+            for field in ("manufacturer", "mpn", "package"):
+                require(choice[field] == known[field], key + ": wrong " + field)
+            if choice["order_code"] in {"C39843328", "C91301", "C264087", "C194571", "C87360"}:
+                require(n["kind"] == "ic", key + ": IC allocation required")
+            if n["kind"] == "front":
+                intended = {"C56407603": {"input", "output"}, "C17590043": {"unipolar fader"},
+                            "C5360599": {"indicator"}, "C908280": {"two-state toggle"},
+                            "C5440403": {"centre click"}, "C5830005": {"continuous"},
+                            "C318884": {"button"}}
+                require(n["role"] in intended.get(choice["order_code"], set()),
+                        key + ": front role conflicts with part")
+            if "limits" in known:
+                require(all(choice[k] == known[k] for k in ("tolerance", "rating", "value_spec")) and
+                        n["kind"] == "passive" and x["limits"] == known["limits"],
+                        key + ": changed passive limits")
+            if choice["order_code"] in {s[0] for s in STAGES.values()}:
+                require(n["kind"] == "ic" and x["allocation"]["capacity"] ==
+                        next(len(PINS[f]) for f, s in STAGES.items() if s[0] == choice["order_code"]),
+                        key + ": wrong channel capacity")
         if n["kind"] == "passive":
             expected.update(("limits", "stress"))
         if n["kind"] == "ic":
@@ -337,4 +379,7 @@ def expand(plan, boards, csv_path):
     p.local_checks()
     typed(plan["extras"], list[Extra], "extras")
     p.extras = plan["extras"]
+    by_id(p.extras, "non-fitted items")
+    require(all(x["qty"] > 0 and unique(x["controls"], "extra controls") <= p.front.keys()
+                for x in p.extras), "invalid non-fitted item")
     return p.rollup(csv_path)

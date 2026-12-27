@@ -1,5 +1,6 @@
 """Resolve proposed parts offline. No placements or availability inference."""
 from pathlib import Path
+from copy import deepcopy
 from functools import lru_cache
 from prototype.shared.contract import decode, require, typed, unique
 from prototype.shared.schema import Line, Source
@@ -42,10 +43,17 @@ def register():
             bundle = owners / directory
             record, = [r for r in read(bundle / "manifest.json")["records"]
                        if r["record_id"] == item["record"] and r["lcsc"] == code]
+            facts = read(bundle / "facts.json")["facts"]
             originals = {s["source_id"]: s for s in read(bundle / "sources.json")["sources"]}
             for s in item["sources"]:
                 original = originals[s["id"]]
+                if s["verdict"] in (PRIMARY, ORDER):
+                    claims = [f["fact_id"] for f in facts if f["record_id"] == item["record"]
+                              and f["source_id"] == s["id"] and f["verdict"] == s["verdict"]]
+                    require(claims and s["conditions"].endswith(" · " + ", ".join(claims)),
+                            code + ": owner claims changed")
                 require(s["id"] in record["source_ids"] and
+                        original["document_number"] + " " + original["revision"] == s["revision"] and
                         original["authoritative_url"] == s["url"] and
                         original["retrieval_date"] == s["date"] and
                         original["locator"] in s["locator"], code + ": stale evidence")
@@ -92,7 +100,7 @@ def candidate(code):
     revision = data["pins"][item["module"]]
     sources = []
     for original in item["sources"]:
-        source = original.copy()
+        source = deepcopy(original)
         if source["url"].startswith("UNAVAILABLE:"):
             source["conditions"] += " · " + source["url"]
             source["authority"] = "project"
@@ -109,7 +117,7 @@ def candidate(code):
     fields = {k: item[k] for k in ("manufacturer", "mpn", "package", "value_spec",
                                    "tolerance", "rating")}
     # Preserve the entire ordering string even when the vendor has no separate suffix.
-    fields.update(suffix=item["mpn"], supplier="JLCPCB", order_code=code,
+    fields.update(suffix=item["mpn"], supplier="LCSC" if code == "C5360599" else "JLCPCB", order_code=code,
                   assembly="unresolved", rationale="Try JLCPCB standard, Global Sourcing, then consignment")
     gaps = [gap("assembly", "No assembly commitment for " + item["mpn"],
                 "Confirm exact package, process and service for " + code + " before route selection")]
@@ -123,6 +131,7 @@ def candidate(code):
         "C7501626": ("key", "Shifted or reversed cable", "Confirm pin 1 and shroud with keyed cable"),
         "C17590043": ("lamp", "Low-current brightness unspecified", "Check B positive and E negative at 1 mA"),
         "C39843328": ("programming", "Unprogrammed control", "Verify SWD access, reset and image readback"),
+        "C5360599": ("brightness", "Clip indication may be too dim", "Check rod contrast at 2.5 mA"),
         "C908280": ("contacts", "State may be reversed", "Measure each throw at logic current"),
     }
     if code in special:
@@ -140,6 +149,12 @@ def evidence(line, sources):
     require(any(s["authority"] != "supplier" and s["verdict"] != "NOT APPLICABLE"
                 for s in sources), "stock-only evidence")
     unique((g["field"] for g in line["gaps"]), "gap field")
+    if not any(s["verdict"] == PRIMARY for s in sources):
+        require(any(g["field"] != "assembly" for g in line["gaps"]), "missing specification gap")
+    if line["assembly"] != "unresolved":
+        require(any(s["verdict"] == ORDER and line["order_code"] and
+                    line["order_code"] in s["conditions"] for s in sources),
+                "assembly route without order evidence")
     if not line["gaps"]:
         for verdict in (PRIMARY, ORDER):
             require(any(s["verdict"] == verdict and line["mpn"] in s["conditions"] and

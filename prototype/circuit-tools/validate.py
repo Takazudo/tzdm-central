@@ -13,6 +13,10 @@ from prototype.shared.schema import Circuit, Design, Population, Source
 recipes = run_path(str(Path(__file__).with_name("recipes.py")))
 
 
+candidate = recipes["ev"]["candidate"]
+screen = recipes["ev"]["screen"]
+
+
 def expand(plan, boards, csv_path):
     try:
         return recipes["expand"](plan, boards, csv_path)
