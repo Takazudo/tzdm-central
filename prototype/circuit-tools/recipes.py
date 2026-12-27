@@ -2,6 +2,7 @@
 from collections import defaultdict
 from pathlib import Path
 from runpy import run_path
+import math
 import re
 
 from prototype.shared.contract import ROLES, require, typed, unique
@@ -32,6 +33,22 @@ def name(value):
     typed(value, str, "id")
     require(re.fullmatch(r"[A-Za-z0-9_-]+", value), "invalid id " + value)
     return value
+
+
+def processor_bypass():
+    rails = {"IO": [5, 15, 24, 29, 41, 50, 60, 76], "DV": [10, 32, 51],
+             "ADC": [59], "USB_OTP": [68], "QSPI": [69]}
+    caps = {rail+str(n): ("C60474", 1.2 if rail == "DV" else 3.4)
+            for rail, pins in rails.items() for n in pins}
+    caps.update(VIN64=("C23733", 3.4), DVnear=("C23733", 1.2),
+                DVfar=("C23733", 1.2), VREG61=("C23733", 3.4))
+    return caps
+
+
+def buck_current(vin, inductance_uH):
+    """SLVSD91D equations 4–6, 4.5 V output at 100 mA, 580 kHz forced PWM."""
+    ripple = 4.5 * (1 - 4.5 / vin) / (inductance_uH * .58)
+    return math.sqrt(.1**2 + ripple**2/12), .1 + ripple/2
 
 
 class Plan:
@@ -218,7 +235,9 @@ class Plan:
         chip("buck", "C91301", "1 GND 2 SW 3 VIN 4 FB 5 EN 6 BST",
              {"VIN": ("C14663", 12), "bulk": ("C13585", 12)})
         add("bootcap", "C14663", "bootstrap", "BST to SW", 6)
-        add("coil", "C167874", "buck energy", "SW to 4V5", [.25, 1])
+        rms, peak = buck_current(12, 4.7 * .8)
+        add("coil", "C167874", "buck energy", "SW to 4V5",
+            [math.ceil(rms*100)/100, max(1, math.ceil(peak*100)/100)])
         for n in range(3):
             add("out"+str(n), "C45783", "buck reservoir", "4V5 to ground", 5)
         add("fb1", "C165749", "buck upper", "4V5 to FB", 5)
@@ -231,12 +250,7 @@ class Plan:
         add("adc", "C109318", "ADC isolation", "3V2 to analog rail, steady drop", .25)
         for n in range(2):
             add("adc"+str(n), "C45783", "ADC reservoir", "analog rail to ground", 3.4)
-        rails = {"IO": [5, 15, 24, 29, 41, 50, 60, 76], "DV": [10, 32, 51],
-                 "ADC": [59], "USB_OTP": [68], "QSPI": [69]}
-        caps = {rail+str(n): ("C60474", 1.2 if rail == "DV" else 3.4)
-                for rail, pins in rails.items() for n in pins}
-        caps.update(VIN64=("C23733", 3.4), DVnear=("C23733", 1.2),
-                    DVfar=("C23733", 1.2), VREG61=("C23733", 3.4))
+        caps = processor_bypass()
         chip("processor", "C39843328", "IO, USB_OTP and QSPI 3V2, DV 1V1, ADC filtered. "
              "62/81 ground, 64 VIN, 65 core feedback, 66/67 open. Internal flash, SWD service", caps)
         add("core", "C42411119", "core converter", "63 LX to 1V1", [.25, 1])
@@ -264,8 +278,9 @@ class Plan:
         expected = {"id", "reason", "test", "need", "selection", "sources"}
         # A local role cannot quietly weaken a known manufacturer's limits.
         choice = x["selection"]
-        known = PARTS.get(choice["order_code"])
-        if known and choice["supplier"] in ("JLCPCB", "LCSC"):
+        known = PARTS.get(ev["known_code"](choice))
+        if known:
+            require(choice["order_code"] == ev["known_code"](choice), key + ": wrong order code")
             for field in ("manufacturer", "mpn", "package"):
                 require(choice[field] == known[field], key + ": wrong " + field)
             if choice["order_code"] in {"C39843328", "C91301", "C264087", "C194571", "C87360"}:
@@ -293,7 +308,12 @@ class Plan:
             typed(a, Channels, key)
             require(a["instance"] == key and a["used"] and
                     len(a["used"] + a["unused"]) == a["capacity"], key + ": channel count")
-            unique((s["slot"] for s in a["used"] + a["unused"]), key + " slot")
+            slots = unique((s["slot"] for s in a["used"] + a["unused"]), key + " slot")
+            for family, (code, _, _) in STAGES.items():
+                if code == choice["order_code"]:
+                    require(slots == set(PINS[family]), key + ": noncanonical package slots")
+            if choice["order_code"] == "C39843328":
+                require(slots == {"1"}, key + ": processor package slot")
             require(x["rails"] and list(x["rails"].values()) == a["bypass"], key + ": bypass rails")
             for rail in x["rails"]:
                 typed(rail, str, "rail")
@@ -328,10 +348,28 @@ class Plan:
                 for ref in x["allocation"]["bypass"]:
                     same_board(ref, "passive")
                     require(set(self.local[ref]["limits"]) == {"V"}, ref + ": need capacitor")
+                code = x["selection"]["order_code"]
+                expected = None
+                if code == "C2057327":
+                    expected = STAGES["amp"][2]
+                if code == "C39843328":
+                    expected = processor_bypass()
+                    require(x["programming"] is not None, key + ": programming access")
+                if expected:
+                    require(x["rails"].keys() == expected.keys(), key + ": package supply bypass")
+                    for rail, (cap, volts) in expected.items():
+                        part = self.local[x["rails"][rail]]
+                        require(part["selection"]["order_code"] == cap and part["stress"] >= volts,
+                                key + ": bypass specification " + rail)
                 if x["programming"] is not None:
                     same_board(x["programming"], "other")
-                if x["selection"]["mpn"] == "RP2354B":
-                    require(x["programming"] is not None, key + ": programming access")
+                    connector = self.local[x["programming"]]
+                    require(connector["selection"]["order_code"] in {"C41417360", "C541850"},
+                            key + ": programming connector")
+                    if code == "C39843328":
+                        signals = set(re.findall(r"[A-Z0-9]+", connector["need"]["terminals"].upper()))
+                        require({"SWCLK", "SWDIO"} <= signals and signals & {"GROUND", "GND"},
+                                key + ": SWD signals")
 
     def rollup(self, csv_path):
         sources, lines = {}, []
@@ -377,9 +415,72 @@ def expand(plan, boards, csv_path):
     for x in plan["local"]:
         p.extension(x)
     p.local_checks()
+    check_crossings(plan, boards)
     typed(plan["extras"], list[Extra], "extras")
     p.extras = plan["extras"]
     by_id(p.extras, "non-fitted items")
     require(all(x["qty"] > 0 and unique(x["controls"], "extra controls") <= p.front.keys()
                 for x in p.extras), "invalid non-fitted item")
     return p.rollup(csv_path)
+
+
+def check_crossings(plan, boards, edges=None):
+    """Require continuous board-to-board paths, including split and daisy-chained links."""
+    routes = defaultdict(set)
+    services = {}
+    for call in plan["calls"]:
+        op, board = call["recipe"], boards[call["block"]]
+        if op in ONCE:
+            services[op] = board
+        if op == "stack" and edges is None:
+            other = boards[call["other"]]
+            for signal in call["signals"]:
+                routes[signal, board].add(other)
+                routes[signal, other].add(board)
+    if edges is not None:
+        for edge in edges:
+            if edge["link"] is not None:
+                a, b = boards[edge["source"]], boards[edge["destination"]]
+                routes[edge["signal"], a].add(b)
+                if edge["signal"] == "GND":
+                    routes["GND", b].add(a)
+
+    def path(source, target, signal):
+        todo, seen = [source], set()
+        while todo:
+            board = todo.pop()
+            if board == target:
+                return
+            seen.add(board)
+            todo.extend(routes[signal, board] - seen)
+        raise ValueError(f"missing crossing {signal} from {source} to {target}")
+
+    bus = services["power"]
+    for board in set(boards.values()):
+        path(bus, board, "GND")
+    for call in plan["calls"]:
+        op, board = call["recipe"], boards[call["block"]]
+        if op in {"input", "cv", "audio", "slider", "lamp", "knob", "signed", "reference"}:
+            path(bus, board, "VEE")
+            path(bus, board, "VCC")
+        if op in {"gate", "logic", "processor"}:
+            path(bus, board, "VCC")
+        if op in {"gate", "threshold", "pulse"}:
+            path(services["logic"], board, "5V")
+        if op == "gate":
+            path(services["threshold"], board, "CREF")
+        if op in {"slider", "knob", "signed"}:
+            path(services["reference"], board, "+REF")
+        if op == "signed":
+            path(services["reference"], board, "-REF")
+        if op == "toggle":
+            path(services["processor"], board, "3V2")
+            path(board, services["processor"], call["control"][1:])
+    for x in plan["local"]:
+        board = boards[x["need"]["block"]]
+        code = x["selection"]["order_code"]
+        if code == "C2057327":
+            path(bus, board, "VCC")
+            path(bus, board, "VEE")
+        if code == "C39843328":
+            path(services.get("processor", bus), board, "3V2")

@@ -52,6 +52,8 @@ Use unique short invocation IDs and block IDs with letters, digits, underscore o
 
 For input and gate, omit both optional fields for a grounded switch contact. A different normal takes both `normal` and `reason` strings. The control must repeat that normal exactly. Account separately for any source buffer, level conversion and insertion detection. A plugged 0 V is valid data. For example, a wait input normalled to a clock can pass the clock when empty. A lamp that reports a cable's presence needs an independent sensor.
 
+The checker traces required signals across contacts and directed diagram edges. Use `GND` on every board and `VCC` and `VEE` from the protected supply wherever dual-rail amplifiers are used. The return can run in either direction. Supply paths follow the source towards the load. Use `5V`, `CREF`, `+REF` and `-REF` when the corresponding service crosses boards. A remote toggle takes `3V2` from the processor board and returns the stable control ID without its leading t, for example `MODE` for `tMODE`. Multiple links and a third board may carry the path. Explicitly review every additional local signal and current return.
+
 ## Callable API
 
 Run Python 3.10+ from the repository root. This example assumes the author has already defined a circuit row, diagram, controls, operating analysis and plan. The caller owns writing its group files.
@@ -102,6 +104,14 @@ Count the example's series resistor separately. For a new part, provide `selecti
 * **ic** takes the v1 `allocation`, a `rails` object from each distinct supply pin or rail label to a local capacitor ID in bypass order, and `programming`. Use null for fixed logic or the ID of a local service connector of kind other. Specify all used and parked sections. Check service voltage, programming state and reset in the analysis. A socket gets its own kind socket row with `installed` pointing at the device.
 * **front** takes a `control` ID and the exact canonical role. An input also takes `normal`. The local reason explains the exception. Include each supplemental role in the circuit and both fronts.
 * **other, discrete and power** take the common fields only. Keep alternate, DNP, mechanical and finishing items and leads as v1 extras. Include knobs, rings, nuts, washers, lamp rods, screws, spacers and leads separately where applicable. If a spacer is soldered, count it as a proposed other part and exclude it from mechanical totals.
+
+### Matching a local part
+
+For a registered code or MPN start with `candidate(code)`. Preserve all source objects, ordering fields, ratings, passive limits and retained component gaps. A documented proposed assembly route can replace the assembly gap. A supplier spelling change never relaxes the checks. Do not edit source claims to describe a new role. Use the local reason and test.
+
+For new identities with confirmed claims, provide exact `field=value` entries separated by ` · ` in the source conditions along with the actual test conditions. Primary claims identify manufacturer, mpn, package, suffix, value_spec, tolerance and rating. Supplier claims identify manufacturer, mpn, package, supplier and order_code. Never borrow registered source IDs. A research lead can stay open with an explicit gap, its consequence and next test. An order listing alone is insufficient.
+
+For OPA4197IPWR allocate exactly `1/2/3`, `7/6/5`, `8/9/10`, `14/13/12` in OUT/−/+ order across used and parked slots. Assign distinct C14663 capacitors to `VCC` and `VEE` at 12 V stress each. For local RP2354B use slot `1`, the 18 supply labels and minimum stresses from `processor_bypass()` in [recipes.py](recipes.py), and a separate service header or socket (C41417360 or C541850). Its terminals must name SWCLK, GND and SWDIO. Explain reset, timing and programming in the circuit's processing field. Prefer the complete processor recipe, which also accounts for regulators and clock. A local package alone does not provide those functions.
 
 ## Check before handoff
 

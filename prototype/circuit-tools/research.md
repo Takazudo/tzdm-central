@@ -101,6 +101,20 @@ The fixture needs no analog conversion or DAC. Keep ADC inputs inactive. For ext
 
 TPS562208DDCR SLVSD91D uses 48.7 kΩ above 10 kΩ. Using 0.765 V as the assumed feedback target gives 4.49 V. AP7365-WG-7 DS32260 Rev. 11 uses 0.8 × (1 + 3.01/1) = 3.208 V. At ±2% reference and adverse 0.1% resistors the high estimate is 3.277 V before load regulation. Verify dropout behind the diode, cold start, compensation and effective capacitance. The 12 MHz ABM8-272-T3 needs 10 pF load. Two 15 pF capacitors give 7.5 pF in series, leaving 2.5 pF for strays. Verify startup, 50 Ω maximum ESR and 200 µW maximum drive. The 10 µH and 4.7 µH coil evidence is mirrored. Actual saturation at temperature is open.
 
+**Buck coil current.** [Texas Instruments TPS562208, SLVSD91D, revision D, page 14 (PDF index 13), equations 4–6](https://www.ti.com/lit/ds/symlink/tps562208.pdf#page=14) use 580 kHz for the calculation. Assume forced PWM, triangular ripple about a 0.100 A DC load, a 4.5 V output and a protected input between 11.3 and 12 V. The inductor current can reverse at light load. Using the DC load alone understates heating.
+
+* Peak-to-peak ripple ΔI = Vout × (1 − Vout/Vin) / (L × f).
+* Peak current = Iload + ΔI/2.
+* RMS current = √(Iload² + ΔI²/12).
+
+| Vin | L | ΔI | Peak | RMS |
+| ---: | ---: | ---: | ---: | ---: |
+| 11.3 V | 4.70 µH nominal | 0.993 A | 0.597 A | 0.304 A |
+| 11.3 V | 3.76 µH at −20% | 1.242 A | 0.721 A | 0.372 A |
+| 12.0 V | 3.76 µH at −20% | 1.290 A | 0.745 A | 0.3855 A |
+
+Screen FNR4030S4R7MT, C167874 at **0.39 A RMS** rounded upward, retaining a 1 A peak allowance. The earlier 0.25 A RMS assumption was too low. The mirrored values of 2 A RMS and 2.9 A saturation give 80% screening ceilings of 1.60 A and 2.32 A. Confirm the exact manufacturer limits, effective inductance under bias, actual switching range, hot saturation, soft start and transient load before relying on that margin. This calculation applies only to the buck output coil. It does not rate the 10 µH input filter or the processor's own converter.
+
 A proposed 100 mA total post-converter budget includes the 0.32 mA closed switch and approximately 0.80 mA LDO divider. At assumed 80% buck efficiency, rack draw ≈ 4.5 × 0.1/(11.3 × 0.8) = 49.8 mA plus losses outside that model. Allow 10 mA additional margin. VEE ideal active draw is zero. For 4.2 V LDO input estimate (4.2 − 3.208) × 0.1 = 99 mW before quiescent current. Buck losses ≈ 113 mW give about 10.3 °C rise at 90.8 °C/W. Verify actual LDO thermal impedance, load steps, enable timing and hot PTC behavior. At reset, no 3.2 V signal may be driven from an unpowered domain. The principal risk is a stale or false mode change. Reject any selection before eight stable scans or a change taking over 10 ms after a settled edge, including simultaneous reset and switch changes. Condition this test on successful boot and stable power.
 
 ## Additional rejection cases

@@ -59,8 +59,7 @@ def register():
                         original["locator"] in s["locator"], code + ": stale evidence")
         for s in item["sources"]:
             typed(s, Source, code)
-        require(any(s["verdict"] == ORDER and code in s["conditions"] and
-                    item["mpn"] in s["conditions"] for s in item["sources"]), code + ": order")
+        require(any(s["verdict"] == ORDER and s["conditions"].split(" · ")[1:3] == [item["mpn"], code] for s in item["sources"]), code + ": order")
     return data
 
 
@@ -151,12 +150,46 @@ def evidence(line, sources):
     unique((g["field"] for g in line["gaps"]), "gap field")
     if not any(s["verdict"] == PRIMARY for s in sources):
         require(any(g["field"] != "assembly" for g in line["gaps"]), "missing specification gap")
+    code = known_code(line)
+    if code:
+        fields, bound, gaps = candidate(code)
+        for field in ("manufacturer", "mpn", "package", "suffix", "order_code",
+                      "rating", "value_spec", "tolerance"):
+            require(line[field] == fields[field], f"changed {line['id']}: {field} for {code}")
+        require((line["supplier"] or "").casefold() == fields["supplier"].casefold(),
+                f"changed {line['id']}: supplier for {code}")
+        originals = {s["id"]: s for s in bound}
+        require(originals == {s["id"]: s for s in sources}, f"{code}: source claim mismatch")
+        for missing in gaps:
+            if missing["field"] != "assembly":
+                require(missing in line["gaps"], f"{code}: missing retained gap {missing['field']}")
+    else:
+        # Reserve registered IDs even when a caller changes both identifiers.
+        for s in sources:
+            require(s["id"] not in reserved_ids(), "registered source on unrelated part")
+            if s["verdict"] == PRIMARY:
+                keys = ("manufacturer", "mpn", "package", "suffix", "value_spec", "tolerance", "rating")
+            elif s["verdict"] == ORDER:
+                keys = ("manufacturer", "mpn", "package", "supplier", "order_code")
+            else:
+                continue
+            tokens = s["conditions"].split(" · ")
+            require(all(line[k] and f"{k}={line[k]}" in tokens for k in keys),
+                    "unbound source claim")
     if line["assembly"] != "unresolved":
-        require(any(s["verdict"] == ORDER and line["order_code"] and
-                    line["order_code"] in s["conditions"] for s in sources),
-                "assembly route without order evidence")
-    if not line["gaps"]:
-        for verdict in (PRIMARY, ORDER):
-            require(any(s["verdict"] == verdict and line["mpn"] in s["conditions"] and
-                        (verdict != ORDER or line["order_code"] in s["conditions"])
-                        for s in sources), "evidence identity")
+        require(any(s["verdict"] == ORDER for s in sources), "assembly route without order evidence")
+
+
+@lru_cache(maxsize=1)
+def reserved_ids():
+    return {s["id"] for code in register()["parts"] for s in candidate(code)[1]}
+
+
+def known_code(selection):
+    """Either identifier triggers the full identity check, regardless of assembly status."""
+    parts = register()["parts"]
+    code = (selection["order_code"] or "").strip().upper()
+    mpn = (selection["mpn"] or "").strip().casefold()
+    if code in parts:
+        return code
+    return next((key for key, item in parts.items() if item["mpn"].casefold() == mpn), None)

@@ -73,14 +73,17 @@ def reconcile(row, plan):
     pop = row["population"]
     typed(pop, Population, "population")
     blocks = by_id(row["diagram"]["blocks"], "block")
-    expected = expand(plan, {k: b["board"] for k, b in blocks.items()}, pop["csv"])
+    boards = {k: b["board"] for k, b in blocks.items()}
+    expected = expand(plan, boards, pop["csv"])
+    recipes["check_crossings"](plan, boards, row["diagram"]["edges"])
     controls = row["controls"] + row["supplemental"]
     by_id(controls, "controls")
     front = {c["id"]: c["instance"] for c in controls}
     require(front == expected["front"], "control physical assignment")
     require({c["id"]: c["normal"] for c in controls if c["role"] == "input"} ==
             expected["normals"], "empty input normal")
-    if any(c["recipe"] == "processor" for c in plan["calls"]):
+    if (any(c["recipe"] == "processor" for c in plan["calls"]) or
+            any(x.get("programming") is not None for x in plan["local"])):
         require(row["behavior"]["processing"], "processor requirements")
     needs = by_id(pop["needs"], "needs")
     for c in controls:
