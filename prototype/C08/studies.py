@@ -106,7 +106,7 @@ def study(key):
                  'With SIZE and SCALE at zero and F1 and F3 down, sweep F2 fully up in noise. Compare HIGH and VOICE. '+exp[1],
                  'HIGH stays near 981 Hz while F2 reaches about 2794 Hz in VOICE. '+exp[2])
         if a:
-            patch+=' Move NASAL up while F2 crosses 1.59 kHz. Listen to the unchanged top solo.'
+            patch+=' Hold SIZE, SCALE and F3 steady. Raise NASAL as F2 crosses 1.59 kHz. Listen for the F3 band on HIGH to stay unchanged even when F2 is higher.'
             note+=' The balanced twin T precedes B2 alone. Its active return coefficient 200/210 lifts Q from 0.25 to 5.25. Ratio errors can fill the notch or create a peak. Screen the two 10 kΩ arms against the parallel pair and the two 10 nF arms against the parallel pair for 0.5% ratio agreement, with yield open.'
             number('Nasal null','1/(2π × 10 kΩ × 10 nF)',1591.55,'Hz','ideal matched twin T')
             number('Notch bandwidth','1591.55 / 5.25',303.15,'Hz','unity buffer, matched bridge')
