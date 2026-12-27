@@ -75,6 +75,8 @@ def steering(row):
                    for name,n in [('Scan',scan),('Mark',mark)] for bit in range(3)})
             assert r(match)==int(scan==mark)
     if key.startswith('P029'):
+        switch,=[c for c in row['controls'] if c['id']=='tX3']
+        assert switch['label']=='X3' and switch['states']==['2X','3X']
         for n in [2,3]:
             state=dict.fromkeys(ff,0)
             for cycle in range(60):
