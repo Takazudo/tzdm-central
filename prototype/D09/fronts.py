@@ -44,7 +44,7 @@ def front(key, play):
         sockets(["iA", "iB", "iW-CV"] + (["iTRIG"] if a else []) +
                 ["oEDGE", "oJOIN"] + (["oSWAP"] if b else []), not play)
         if play:
-            bank("sWIDTH sSOFT", [17, 36], 49, "Window")
+            bank("sWIDTH sSOFT", [14, 33], 49, "Window")
             put("kLEVEL", w-10, 63, "Insert")
             put("bSHIFT", w-10, 28, "Detector")
         else:
@@ -71,7 +71,7 @@ def front(key, play):
             put("kRATE", w-11, 20, "Carrier")
             put("kRANGE", 25, 43, "Coarse")
             bank("sBLEND sDEPTH"+(" sLOOP" if b else ""),
-                 [21, 32.6, 44.2] if b else [21, 34], 80, "Balance and rate CV")
+                 [21, 32.6, 44.2] if b else [21, 34], 76, "Balance and rate CV")
         pairs = [["kRATE", "sBLEND"]] + ([["sLOOP", "sBLEND"]] if b else [])
         feed("iIN kRATE kRANGE"+(" iI iQ" if a else ""), "oUP oDOWN")
         paths += [["iR-CV", "sDEPTH", "path", "oUP"],
@@ -109,6 +109,9 @@ def front(key, play):
                 put("tFLIP", 58, 75, "Order")
         else:
             bank("sBASS sLOWMID sHIMID sAIR", [5.8 + j*(w-11.6)/3 for j in range(4)], 34, "Source spectrum")
+            if not (a or b):
+                # Keep the middle words distinct without changing their type size.
+                offsets.append(dict(control="sHIMID", dx=0.8, dy=21))
             put("kATTACK", 10, 68, "Response")
             put("kDECAY", w-10, 68, "Response")
             put("bSHIFT", w/2, 87, "Destination")
@@ -133,16 +136,14 @@ def front(key, play):
             put("kGAIN", 21, 69, "Target")
             if a:
                 put("tLOCK", 35, 69, "Link")
-            if b:
-                put("oSIGN", 6, 69, "Limit")
-                put("iIN", 40, 89, "Target")
-            else:
-                put("iIN", 6, 69, "Target")
-            put("iU-CV", 6, 89, "Rise limit", dx=6.5)
+            put("iIN", 6, 69, "Target")
+            put("iU-CV", 6, 89, "Rise limit", dx=5.9)
             put("iD-CV", 20, 89, "Fall limit")
-            put("oROUND", 6, 109, "Tracker", dx=7)
-            put("oEDGES", 20, 109, "Residual", dx=7)
-            put("oMIX", 34, 109, "Blend")
+            put("oMIX", 34, 89, "Blend")
+            put("oROUND", 13, 109, "Tracker")
+            put("oEDGES", 27, 109, "Residual")
+            if b:
+                put("oSIGN", 40, 109, "Limit")
         paths += [["iIN", "kGAIN", "path", "oROUND"], ["kGAIN", "path", "oEDGES"],
                   ["kGAIN", "path", "sRASP", "path", "oMIX"]]
         feed("sUP sDOWN iU-CV iD-CV", "oROUND")
