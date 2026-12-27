@@ -61,12 +61,22 @@ def test():
         history = json.loads((ROOT / d["width_history"]).read_text())
         text = (ROOT / d["comparison"]).read_text()
         assert all(f"| {label[1:]}" in text for label in ids)
+        compact, play = d["layouts"]
+        assert d["selected"] == compact["id"] == "Compact" and compact["hp"] < play["hp"]
+        assert [r["hp"] for r in d["rejections"]] == list(range(history["lower_hp"], compact["hp"]))
+        if key == "P042-B":
+            grip = next(m for m in compact["margins"] if m["check"] == "reach")
+            assert grip["actual_mm"] >= 0.85
         for j, layout in enumerate(d["layouts"]):
             hp, points, intent = front(key, bool(j))
             assert hp == layout["hp"] and points == layout["parts"]
             assert intent == history[layout["id"]]
             assert ids <= {k for path in intent["signal"] for k in path}
-            assert not adapter.diagnose(c, hp, points, intent).warnings
+            report = adapter.diagnose(c, hp, points, intent)
+            assert not report.failures() and not report.warnings
+            ports = sorted((p for p in points if p["control"][0] in "io"), key=lambda p: (p["y"], p["x"]))
+            order = " → ".join(p["control"][1:] for p in ports)
+            assert layout["cable_path"].endswith(order+".") and layout["cable_path"] in text
             for view in VIEWS:
                 svg = ElementTree.parse(ROOT / layout[view])
                 assert svg.getroot().get("height") == ("150mm" if view == "print" else "128.5mm")

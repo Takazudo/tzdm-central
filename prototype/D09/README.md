@@ -40,6 +40,7 @@ Use the [pinned panel tools and local comparison instructions](../panel-tools/RE
 ```sh
 python3 -B -m prototype.D09.build
 python3 -B -m prototype.D09.test
+python3 -B -m prototype.D09.trials
 python3 prototype/panel-tools/test.py
 python3 prototype/shared/check.py --design D09
 ```
