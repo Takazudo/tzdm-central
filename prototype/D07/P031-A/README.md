@@ -14,7 +14,7 @@ DRY should remain as the bass tails die. Listen for the same chord attack after 
 
 ## Compare at equal height
 
-Prefer Compact at 12 HP. START occupies the break between EXT and MIX. Mark the middle black nut before adding the last two plugs. It saves 5 HP against Play and 2 HP against the 14 HP sketch. Play offers a different reach. Trace START as the third socket down. The clear lead stays away from the high DRY stop.
+Prefer Compact at 12 HP. START is the third socket from the left, immediately before the first red output, MIX. It saves 5 HP against Play and 2 HP against the 14 HP sketch. Play offers a different reach. Trace START as the third socket down. The clear lead stays away from the high DRY stop.
 
 **Try on both** · Patch START between phrases with EXT and MIX occupied. Ride DIV3 and DIV5 together during the next attack. Reject a pull on either outer register or DRY.
 

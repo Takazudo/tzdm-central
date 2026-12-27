@@ -61,7 +61,7 @@ TRIALS = {
         "Feed a steady square to EXT, take MIX and LOW, and leave DRY halfway. Set a chord once. Hold START at 5 V across a bar line, then return to 0 V.",
         "DRY should remain as the bass tails die. Listen for the same chord attack after the two accepted falling edges. Sweep the release timing for a divided voice starting late.",
         "Patch START between phrases with EXT and MIX occupied. Ride DIV3 and DIV5 together during the next attack. Reject a pull on either outer register or DRY.",
-        "START occupies the break between EXT and MIX. Mark the middle black nut before adding the last two plugs.",
+        "START is the third socket from the left, immediately before the first red output, MIX.",
         "Trace START as the third socket down. The clear lead stays away from the high DRY stop.",
         "Prefer A to Core for repeated downbeats if the four counters restart together. Keep Core for uninterrupted low drone."),
     "P031-B": Trial(
