@@ -58,7 +58,7 @@ def action(n, v):
         route("iCLK", "time oHIT")
         route("iRESET iCLK", "time path oCV")
         if v == "A":
-            route("bBIAS sV2", "path time oLEAP")
+            route("bBIAS sV1 sV2 sV3 sV4", "path time oLEAP")
             route("tSELF", "time path time oLEAP")
             together("bBIAS", "sV2")
         if v == "B":

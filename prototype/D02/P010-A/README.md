@@ -21,11 +21,17 @@ Compact saves 4 HP against Play and 4 HP against the earlier 18 HP sketch. Separ
 
 **Compact**
 
-DIAG joins the timing tier next to RESET. MOVE centres the five outputs below the lowered melody bank. Start at the central MOVE plug. Thread the four incoming leads through the five output gaps.
+DIAG joins the timing tier next to RESET. MOVE centres the five outputs below the lowered melody bank. Start at MOVE and patch the other four outputs. Bring all four incoming leads forward of the five plugs, keeping DIAG identifiable beside RESET.
 
 **Play**
 
-The axis pairs stand above a common row with DIAG left of SUM and MOVE to its right. RANGE divides the banks. Patch the five lower sockets before the two upper axis pairs. Keep the diagonal loop below SUM.
+The axis pairs stand above a common row with DIAG left of SUM and MOVE to its right. RANGE divides the banks. Patch the five lower sockets first. Bring each upper axis pair forward of the lower plugs and out to its side. Keep the diagonal loop below SUM.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are HOME and MOVE. At 12 mm pitch, Ø10 mm bodies leave 2 mm in projection. A Ø4 mm cord would need another 2 mm to pass through that gap.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 

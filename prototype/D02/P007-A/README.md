@@ -21,11 +21,17 @@ Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. The t
 
 **Compact**
 
-The capture dial starts the upper row. WIDTH sits between it and the bar lever above GAIN4. Thread the upper input cords past the lower BEAT and BAR labels. Leave the top settings clear.
+The capture dial starts the upper row. WIDTH sits between it and the bar lever above GAIN4. Keep the top settings clear. Bring the input bundle forward of the three output plugs and check that BEAT and BAR stay readable from above.
 
 **Play**
 
 The same three actions move below the trims, with the measurement pair inside the right-hand freeze lever. Take incoming triggers down the left edge. Bring BAR down below HOLD without looping over WIDTH.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
@@ -91,5 +97,9 @@ The rear rectangles alone first fit by area at 6 HP. Each trial compresses only 
 | 11 | 55.48 | — | reach · sGAIN1 / sGAIN2 · -1.4399 / 0.1 |
 | 12 | 60.6 | — | reach · sGAIN1 / sGAIN2 · -0.5576 / 0.1 |
 | 13 | 65.64 | — | adjacent · iCLK / neighbour · 0.0064 / 0.05 |
+
+**Fixed timing column**
+
+At 13 HP, hold the incoming sockets at x = 5.4 mm. Multiply every other Play x by the trial width divided by the Play width and round to four decimal places. The generator rejects RESET lettering at 0.00 mm from the GAIN1 opening.
 
 [Gesture pairs and track polarity](study.json) · [Comparison ledger](../README.md)

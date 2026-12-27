@@ -21,11 +21,17 @@ Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. A sep
 
 **Compact**
 
-INVERT sits below the oldest lane, deliberately outside the four targets. MATCH lies on the same side. Bring CLEAR down between the two outputs. Take MATCH straight down so INVERT remains free above it.
+INVERT sits below the oldest lane, deliberately outside the four targets. MATCH lies on the same side. Take MATCH straight down so INVERT remains free above it. Bring the input cords forward of CV and MATCH, then left.
 
 **Play**
 
 The word sits below the weight bank. INVERT drops another tier beyond the two output jacks. Route the left input stack and keep the bottom right free for the fill lever.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are CV and MATCH. At 23.7 mm pitch, Ø10 mm bodies leave 13.7 mm in projection. That spacing alone cannot establish a cable route.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 

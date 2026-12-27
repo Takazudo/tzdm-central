@@ -6,7 +6,7 @@ Keep A for melodies that can escape their own loop. A single V2 edit can retune 
 
 ## Try this phrase
 
-Select CV on SELF with BIAS at its centre click. Set V1 below CUT1 to arrive at V2. Set CUT2 to 2.5 V and V2 to 2 V, then advance to V3. Repeat from reset with V2 at 3 V to hear V4 with LEAP. Select EXT with PATH low and verify that BIAS no longer decides the exit.
+Select CV on SELF with BIAS at its centre click. Each departure compares the selected internal voltage V1–4 plus BIAS with its own CUT. Set V1 below CUT1 to arrive at V2. Set CUT2 to 2.5 V and V2 to 2 V, then advance to V3. Repeat from reset with V2 at 3 V to hear V4 with LEAP. Select EXT with PATH low and verify that BIAS no longer decides the exit.
 
 Move V2 with one finger and turn BIAS positive with the other. Check CUT2 immediately above V2. Its red slider lamp tracks the note, so use LEAP to hear the decision and the signed centre mark to find nominal zero.
 
@@ -26,6 +26,12 @@ A right-hand column reserves SELF and the only signed dial. The staggered four C
 **Play**
 
 The thresholds share a horizontal line, leaving the source selector and bias adjustment beside the last stage. Bring PATH down the left stack and route LEAP beneath the BIAS side. Keep the adjustment clear of returning loops.
+
+**Cable trial for both fronts**
+
+The Compact sockets share a single tier.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 

@@ -21,11 +21,17 @@ Compact saves 3 HP against Play and 2 HP against the earlier 14 HP sketch. The r
 
 **Compact**
 
-LIVE starts 10 mm higher than the four gains. RAW marks its own lane at the far right of the upper socket tier. Lead RAW straight down outside BAR. Patch the lower trio before the three input sockets.
+LIVE starts 10 mm higher than the four gains. RAW marks its own lane at the far right of the upper socket tier. Lead RAW down outside BAR. Patch the lower trio before bringing ENV, CLK and RESET forward of those plugs.
 
 **Play**
 
 The freeze lever moves below GAIN4 and RAW joins the far end of the output row beneath LIVE. Take ENV around the left edge and RAW down the opposite edge. Keep ACC well left of the dry return.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
@@ -92,5 +98,9 @@ The rear rectangles alone first fit by area at 6 HP. Each trial compresses only 
 | 12 | 60.6 | — | reach · sGAIN3 / sGAIN4 · -1.2465 / 0.1 |
 | 13 | 65.64 | — | reach · sGAIN1 / sGAIN2 · -0.4353 / 0.1 |
 | 14 | 70.8 | — | adjacent · iCLK / neighbour · 0.0438 / 0.05 |
+
+**Fixed timing column**
+
+At 14 HP, hold the incoming sockets at x = 5.4 mm. Multiply every other Play x by the trial width divided by the Play width and round to four decimal places. The generator rejects RESET lettering at 0.00 mm from the GAIN1 opening.
 
 [Gesture pairs and track polarity](study.json) · [Comparison ledger](../README.md)

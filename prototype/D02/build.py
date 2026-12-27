@@ -51,6 +51,11 @@ def join(c):
 def inspect(c, hp, points, intent):
     front, _ = adapter.build(c, hp, points, intent)
     refs = {name for path in intent["signal"] for name in path}
+    if c["key"] == "P008-A":
+        feedback = [path[0] for path in intent["signal"] if path[0].startswith("sV")
+                    and path[1:] == ["path", "time", "oLEAP"]]
+        require(sorted(feedback) == ["sV1", "sV2", "sV3", "sV4"], "incomplete SELF feedback")
+        require(["bBIAS", "sV2"] in intent["pairs"], "missing V2 bias gesture")
     labels = adapter.art.labels(front)
     for q in c["controls"]:
         ref = q["id"]
@@ -109,6 +114,46 @@ def measure(m):
     return f"{m['pair']} · {m['actual_mm']} / {m['required_mm']}"
 
 
+def cable_trial(layout):
+    sockets = [p for p in layout["parts"] if p["control"][0] in "io"]
+    bottom = max(p["y"] for p in sockets)
+    row = sorted((p["x"], p["control"][1:]) for p in sockets if p["y"] == bottom)
+    if len(row) == len(sockets):
+        return "The Compact sockets share a single tier."
+    pitch, left, right = min((round(b-a, 3), left, right)
+                             for (a, left), (b, right) in zip(row, row[1:]))
+    gap = round(pitch-10, 3)
+    return (f"Compact’s closest lower plugs are {left} and {right}. At {pitch:g} mm pitch, "
+            f"Ø10 mm bodies leave {gap:g} mm in projection. " +
+            (f"A Ø4 mm cord would need another {4-gap:g} mm to pass through that gap."
+             if gap < 4 else "That spacing alone cannot establish a cable route."))
+
+
+def fixed_column(c, play):
+    """Repeat the one-HP reduction with the incoming stack held at its datum."""
+    hp, points, intent = panel(c["key"], True)
+    ratio = widths.WIDTHS[hp-1] / widths.WIDTHS[hp]
+    trial = [p if p["group"] == "Incoming leads" else dict(p, x=round(p["x"]*ratio, 4))
+             for p in points]
+    inspect(c, hp-1, trial, intent)
+    description = (f"At {hp-1} HP, hold the incoming sockets at x = 5.4 mm. Multiply every other "
+                   "Play x by the trial width divided by the Play width and round to four decimal places. ")
+    try:
+        margins, _ = render(c, hp-1, trial, intent)
+    except ValueError as exc:
+        if not (c["key"].startswith("P007-") and "iRESET RESET: 0.00 mm to RV_sGAIN1" in str(exc)):
+            raise
+        return description + "The generator rejects RESET lettering at 0.00 mm from the GAIN1 opening."
+    require(c["key"].startswith("P006-"), "revisit the narrower Play fit")
+    grip, = [m for m in margins if m["check"] == "reach"]
+    retained, = [m for m in play["margins"] if m["check"] == "reach"]
+    require(grip["pair"] == retained["pair"], "revisit the Play grip comparison")
+    task = "switching banks beside SPAN" if c["key"] == "P006-B" else "crossing adjacent pitches"
+    return (description + f"All four views render. The {grip['pair']} grip gap is {grip['actual_mm']} mm. "
+            f"Keep the wider Play comparison for {task}. Its extra HP opens that gap to "
+            f"{retained['actual_mm']} mm. The narrower arrangement remains viable on screen.")
+
+
 def guide(c, data, lower, ladders):
     key = c["key"]
     note = NOTES[key]
@@ -121,7 +166,11 @@ def guide(c, data, lower, ladders):
         lines.append(f"| {side['id']} | {side['hp']} HP · {side['width_mm']} mm | {links} |")
     for side in data["layouts"]:
         lines += ["", f"**{side['id']}**  ", side["grouping"] + " " + side["cable_path"]]
-    lines += ["", "**Proposed rejection test**  ", note.reject, "",
+    lines += ["", "**Cable trial for both fronts**", "", cable_trial(data["layouts"][0]),
+              "", "Carry upper leads forward of any plugs below. The straight drape overlay checks visibility "
+              "but skips cable contact with plugs. Test bend radius, strain relief and insertion access "
+              "with all leads fitted. Reject a blocked release or a hidden control name.",
+              "", "**Proposed rejection test**  ", note.reject, "",
               "## What to reach for", "",
               f"Both arrangements use the same {len(c['controls'])} controls. Read switch positions from top to bottom. "
               "The percentages and voltages in the patch are proposed settings or ideal results.", "",
@@ -155,6 +204,8 @@ def guide(c, data, lower, ladders):
             limits[name, t["hp"]] = m["check"]+" · "+measure(m)
     for hp in range(lower, data["layouts"][1]["hp"]):
         lines.append(f"| {hp} | {widths.WIDTHS[hp]} | {limits.get(('Compact',hp), '—')} | {limits['Play',hp]} |")
+    if key.startswith(("P006-", "P007-")):
+        lines += ["", "**Fixed timing column**", "", fixed_column(c, data["layouts"][1])]
     lines += ["", "[Gesture pairs and track polarity](study.json) · [Comparison ledger](../README.md)"]
     return "\n".join(lines).replace("  \n", "\n\n") + "\n"
 

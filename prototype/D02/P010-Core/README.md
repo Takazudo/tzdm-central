@@ -21,11 +21,17 @@ Compact saves 4 HP against Play and 4 HP against the earlier 18 HP sketch. The v
 
 **Compact**
 
-The melody bank begins 11 mm lower than the row bank. The two outside clocks face the corresponding voltage outputs a little farther out. Connect both outside axis voltages first. Drop the clocks just inside them and run RESET between HOME and SUM.
+The melody bank begins 11 mm lower than the row bank. The two outside clocks face the corresponding voltage outputs a little farther out. Connect both outside axis voltages first. Bring the clocks and RESET forward of the four output plugs and keep RESET central.
 
 **Play**
 
-RANGE occupies the clear strip between level banks. YCLK and YCV pair on the left, XCLK and XCV on the right. Keep each axis bundle below its own hand and feed the combined trio down the centre.
+RANGE occupies the clear strip between level banks. YCLK and YCV pair on the left, XCLK and XCV on the right. Bring the two axis pairs forward of the centre row, then out toward their respective sides. Keep the combined trio central.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are HOME and SUM. At 16 mm pitch, Ø10 mm bodies leave 6 mm in projection. That spacing alone cannot establish a cable route.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 

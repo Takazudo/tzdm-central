@@ -21,11 +21,17 @@ Compact saves 5 HP against Play and 3 HP against the earlier 12 HP sketch. The 1
 
 **Compact**
 
-The four pitches form one row. SPAN and DESC occupy opposite corners above it. Clock and reset sit in the gaps above the three outputs. Fit CV, HIT and TOP first. Let CLK and RESET fall between those plugs.
+The four pitches form one row. SPAN and DESC occupy opposite corners above it. Clock and reset sit on a separate tier above the three outputs. Fit CV, HIT and TOP first. Bring CLK and RESET forward of the three plug bodies, then down.
 
 **Play**
 
 The timing pair moves to the left. A 14.6 mm pitch opens the crossing between NOTE2 and NOTE3. Keep the clock bundle left of NOTE1. Take the outer TOP lead down beside the oscillator lead group.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are CV and HIT. At 16.8 mm pitch, Ø10 mm bodies leave 6.8 mm in projection. That spacing alone cannot establish a cable route.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
@@ -90,5 +96,9 @@ The rear rectangles alone first fit by area at 5 HP. Each trial compresses only 
 | 11 | 55.48 | — | adjacent · sNOTE4 / neighbour · -0.7983 / 0.05 |
 | 12 | 60.6 | — | adjacent · iCLK / neighbour · -0.378 / 0.05 |
 | 13 | 65.64 | — | adjacent · iCLK / neighbour · 0.0064 / 0.05 |
+
+**Fixed timing column**
+
+At 13 HP, hold the incoming sockets at x = 5.4 mm. Multiply every other Play x by the trial width divided by the Play width and round to four decimal places. All four views render. The sNOTE1 / sNOTE2 grip gap is 2.5359 mm. Keep the wider Play comparison for crossing adjacent pitches. Its extra HP opens that gap to 3.6 mm. The narrower arrangement remains viable on screen.
 
 [Gesture pairs and track polarity](study.json) · [Comparison ledger](../README.md)

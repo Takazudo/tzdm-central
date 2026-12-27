@@ -21,11 +21,17 @@ Compact saves 7 HP against Play and 3 HP against the earlier 14 HP sketch. Verti
 
 **Compact**
 
-Higher odd dials and lower even dials leave room for a pinch. Every CUT remains directly above the V it leaves. Take the three output leads down first and thread CLK, RESET and PATH to their left or through the gaps.
+Higher odd dials and lower even dials leave room for a pinch. Every CUT remains directly above the V it leaves. Take the three output leads down first. Let CLK hang left and bring RESET and PATH forward of the output plugs.
 
 **Play**
 
 All four thresholds line up at one height on 19 mm centres. The vertical input stack takes PATH first. Route the PATH lead down the seam and collect HIT and LEAP below the bank.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are CV and HIT. At 12.7 mm pitch, Ø10 mm bodies leave 2.7 mm in projection. A Ø4 mm cord would need another 1.3 mm to pass through that gap.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 

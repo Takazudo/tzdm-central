@@ -21,11 +21,17 @@ Compact saves 4 HP against Play and 4 HP against the earlier 18 HP sketch. Separ
 
 **Compact**
 
-RANGE and LIMIT sit above the staggered banks. HIGH sits in the middle of the lower row between HOME and SUM. Fit the centre HIGH cord first. Keep RESET to its left and take XCLK down near XCV.
+RANGE and LIMIT sit above the staggered banks. HIGH sits in the middle of the lower row between HOME and SUM. Fit HIGH first. Take RESET down to its left and XCLK near XCV, with all three upper leads forward of the lower plugs.
 
 **Play**
 
-RANGE and LIMIT form a vertical divider, with LIMIT nearer the HIGH lead. Each axis has a separate socket pair. Fan the four combined connections down below the two dial grips. Route the axis pairs outward.
+RANGE and LIMIT form a vertical divider, with LIMIT nearer the HIGH lead. Each axis has a separate socket pair. Fan the four combined connections down below the two dial grips. Bring the axis pairs forward of those plugs and outward.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are HIGH and SUM. At 12 mm pitch, Ø10 mm bodies leave 2 mm in projection. A Ø4 mm cord would need another 2 mm to pass through that gap.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 

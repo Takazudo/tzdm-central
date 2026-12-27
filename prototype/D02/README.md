@@ -38,7 +38,11 @@ In the plugged view, red nuts send signals and black nuts receive them. Amber re
 
 Use the [screen profiles](../panel-tools/geometry.py) with 10 mm setback, 109.8 mm support height, 0.05 mm allowance per body, 1 mm opening webs and 0.8 mm at fixing edges. Check Ø6 screw heads over both full slots and a flush neighbour on either side. Try Ø10 plugs, 13.68 mm jack columns, Ø12 rotating knobs with 9 mm pinch radius, 5.5 mm fader fingers through 30.5 mm of travel and 4.5 mm fingers on a proposed ±3.2 mm lever swing. No bare trim shafts are used. Each named pair has a 105 mm opposite-stop span limit. Check curved leads, thick strain reliefs, lever angles and different hand sizes separately. Straight leads can still cover the lower panel title.
 
+Keep plug spacing separate from cable clearance. Subtract 10 mm from the pitch of adjacent Ø10 plugs before comparing that opening with a Ø4 cord. On Sorted Arpeggio B the 10.1 mm pitch passes the plug check but leaves an opening 3.9 mm too narrow for a cord. Try carrying the upper cords forward of the lower plugs instead. The drawing checks opaque leads against labels and moving hands. It skips cable contact with jack bodies. Test bend radius, strain relief, visibility and access to insert and remove each plug under a full patch.
+
 Each proposed width passes the generator with 0.6 mm print inset and a 0.15 mm feature threshold. See the [width sources](../panel-tools/widths.py). Odd widths without a recorded dimension use 5.08 × HP less 0.4 mm, pending strip checks. The width tables start at the first width where all rear rectangles could fit within the support by area. They retain vertical coordinates, moving horizontal centres by the ratio of trial width to candidate width. Bodies, labels and grip envelopes retain their size. A failure applies only to that arrangement. None establishes a global minimum.
+
+The Sorted Arpeggio and Peak Loop guides also test a stationary timing column. Sorted Arpeggio fits one HP narrower in Play with that column fixed. The illustrated Play fronts retain the extra HP for a wider two-finger comparison. Peak Loop loses RESET print clearance next to GAIN1 under the same reduction.
 
 ## A rule for the next bank
 

@@ -21,11 +21,17 @@ Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. Top a
 
 **Compact**
 
-HOLD is just above GAIN4. Three inputs and three outputs interleave below the four trims. Drop ENV, CLK and RESET between or left of ACC, BEAT and BAR. Reach over GAIN4 from above.
+HOLD is just above GAIN4. Three inputs and three outputs interleave below the four trims. Patch ACC, BEAT and BAR first. Take ENV left and carry CLK and RESET forward of the output plugs. Reach over GAIN4 from above.
 
 **Play**
 
 The lever sits under the last trim for a thumb catch after a downward stroke. The input stack clears the full width beneath the hand. Gather the three left leads away from GAIN1. Fan the three outputs down under the lever.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
@@ -90,5 +96,9 @@ The rear rectangles alone first fit by area at 5 HP. Each trial compresses only 
 | 11 | 55.48 | — | reach · sGAIN1 / sGAIN2 · -1.4399 / 0.1 |
 | 12 | 60.6 | — | reach · sGAIN1 / sGAIN2 · -0.5576 / 0.1 |
 | 13 | 65.64 | — | adjacent · iCLK / neighbour · 0.0064 / 0.05 |
+
+**Fixed timing column**
+
+At 13 HP, hold the incoming sockets at x = 5.4 mm. Multiply every other Play x by the trial width divided by the Play width and round to four decimal places. The generator rejects RESET lettering at 0.00 mm from the GAIN1 opening.
 
 [Gesture pairs and track polarity](study.json) · [Comparison ledger](../README.md)

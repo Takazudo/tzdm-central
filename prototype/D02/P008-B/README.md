@@ -12,7 +12,7 @@ Leave CUT1, CUT3 and CUT4 fixed. Work CUT2 and the glowing V2 together, then cue
 
 ## Choose a front
 
-Compact saves 7 HP against Play and 3 HP against the earlier 14 HP sketch. The two rightmost ports mark the forced return and its report with a short eye movement. Play separates their cables completely.
+Compact saves 7 HP against Play and 3 HP against the earlier 14 HP sketch. The two rightmost ports mark the forced return and its report with a short eye movement. Play moves their sockets to opposite sides.
 
 | Arrangement | Width | Equal scale views |
 | --- | --- | --- |
@@ -21,11 +21,17 @@ Compact saves 7 HP against Play and 3 HP against the earlier 14 HP sketch. The t
 
 **Compact**
 
-RETURN ends the upper request row. HOME ends the staggered lower row. The dial above each fader belongs to the departure. Patch HOME first, then run RETURN just to its left. Keep the two far-right leads identifiable by nut colour.
+RETURN ends the upper request row. HOME ends the staggered lower row. The dial above each fader belongs to the departure. Patch HOME first. Bring the request leads forward of the four lower plugs. Trace the black RETURN lead above and to the left of red HOME.
 
 **Play**
 
 RETURN ends the left stack below RESET. HOME finishes a low output strip beyond the straight row of four stage pairs. Route all requests down the left seam and follow HOME to the opposite corner.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are CV and HIT. At 12.7 mm pitch, Ø10 mm bodies leave 2.7 mm in projection. A Ø4 mm cord would need another 1.3 mm to pass through that gap.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 

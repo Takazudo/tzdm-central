@@ -21,11 +21,17 @@ Compact saves 5 HP against Play and 4 HP against the earlier 14 HP sketch. A con
 
 **Compact**
 
-SOURCE separates SPAN from DESC. Four neighbouring chord sockets follow CLK at the bottom. RESET and all three outputs rise one tier. Patch the lower row first. Feed the upper four cords through the gaps, keeping the single CV output distinct from numbered inputs.
+SOURCE separates SPAN from DESC. Four neighbouring chord sockets follow CLK at the bottom. RESET and all three outputs rise one tier. Patch CLK and CV1–4 first. Bring RESET, HIT, CV and TOP forward of the lower plugs. Trace the single red CV lead separately from the four black inputs.
 
 **Play**
 
-Each external tone sits directly below its own local alternative. Clock and reset clear the left edge of the bank. Dress CV1–4 downward between the three output cords. Keep the timing pair against the left seam.
+Each external tone sits directly below its own local alternative. Clock and reset clear the left edge of the bank. Keep the timing pair at the left seam. Bring CV1–4 forward of the output plugs before gathering the chord leads.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are CLK and CV1. At 10.1 mm pitch, Ø10 mm bodies leave 0.1 mm in projection. A Ø4 mm cord would need another 3.9 mm to pass through that gap.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
@@ -95,5 +101,9 @@ The rear rectangles alone first fit by area at 6 HP. Each trial compresses only 
 | 12 | 60.6 | — | reach · kSPAN / tSOURCE · -1.5079 / 0.1 |
 | 13 | 65.64 | — | reach · kSPAN / tSOURCE · -0.5105 / 0.1 |
 | 14 | 70.8 | — | adjacent · iCLK / neighbour · 0.0438 / 0.05 |
+
+**Fixed timing column**
+
+At 14 HP, hold the incoming sockets at x = 5.4 mm. Multiply every other Play x by the trial width divided by the Play width and round to four decimal places. All four views render. The kSPAN / tSOURCE grip gap is 0.5105 mm. Keep the wider Play comparison for switching banks beside SPAN. Its extra HP opens that gap to 1.5 mm. The narrower arrangement remains viable on screen.
 
 [Gesture pairs and track polarity](study.json) · [Comparison ledger](../README.md)

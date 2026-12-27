@@ -21,11 +21,17 @@ Compact saves 5 HP against Play and 3 HP against the earlier 12 HP sketch. The s
 
 **Compact**
 
-The answer sits beside CV below the transport. HIT shares the upper jack row so the bottom three can be read as a pair and its accent. Start with both voice leads. Drop RESET between CV and OPP and HIT between OPP and TOP.
+The answer sits beside CV below the transport. HIT shares the upper jack row so the bottom three can be read as a pair and its accent. Connect CV and OPP as a pair, then TOP. Let CLK fall left. Bring RESET and HIT forward of the voice and accent plugs.
 
 **Play**
 
 The two voices lead one continuous output row, then HIT and TOP. Direction stays over the high-numbered end of the bank. Route incoming clocks left. Follow the two leftmost bottom leads to the two oscillators.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are CV and OPP. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
@@ -91,5 +97,9 @@ The rear rectangles alone first fit by area at 5 HP. Each trial compresses only 
 | 11 | 55.48 | — | adjacent · sNOTE4 / neighbour · -0.7983 / 0.05 |
 | 12 | 60.6 | — | adjacent · iCLK / neighbour · -0.378 / 0.05 |
 | 13 | 65.64 | — | adjacent · iCLK / neighbour · 0.0064 / 0.05 |
+
+**Fixed timing column**
+
+At 13 HP, hold the incoming sockets at x = 5.4 mm. Multiply every other Play x by the trial width divided by the Play width and round to four decimal places. All four views render. The sNOTE1 / sNOTE2 grip gap is 2.5359 mm. Keep the wider Play comparison for crossing adjacent pitches. Its extra HP opens that gap to 3.6 mm. The narrower arrangement remains viable on screen.
 
 [Gesture pairs and track polarity](study.json) · [Comparison ledger](../README.md)

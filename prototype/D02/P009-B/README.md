@@ -21,11 +21,17 @@ Compact saves 5 HP against Play and 8 HP against the earlier 18 HP sketch. The c
 
 **Compact**
 
-MIN sits at the right of the three incoming sockets. NEAR and MATCH sit between the two voltage outputs. Start with NEAR and MATCH. Drop CLK and CLEAR through the gaps without crossing the threshold knob.
+MIN sits at the right of the three incoming sockets. NEAR and MATCH sit between the two voltage outputs. Start with NEAR and MATCH. Bring DATA, CLK and CLEAR forward of the lower plugs, keeping the bundle to the left of MIN.
 
 **Play**
 
 The lever row moves below the weights. MIN stands just above the output end nearest NEAR. Run the three incoming leads at left. Follow SCORE then NEAR along the output row.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are CV and NEAR. At 10.6 mm pitch, Ø10 mm bodies leave 0.6 mm in projection. A Ø4 mm cord would need another 3.4 mm to pass through that gap.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 

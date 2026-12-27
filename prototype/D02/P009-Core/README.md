@@ -21,11 +21,17 @@ Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. The f
 
 **Compact**
 
-The target word sits above four age weights, with NOW always first. Input sockets gather under the newest end. Run the three input cords between CV and MATCH or outside CV. Keep the two readouts apart.
+The target word sits above four age weights, with NOW always first. Input sockets gather under the newest end. Separate the CV and MATCH leads. Bring DATA, CLK and CLEAR forward of both plugs and gather them to the left.
 
 **Play**
 
 Each switch drops below its weight. The oldest pair stays at right while all inputs move left. Hang CLEAR below CLK at left and take MATCH down from the far right.
+
+**Cable trial for both fronts**
+
+Compact’s closest lower plugs are CV and MATCH. At 23.7 mm pitch, Ø10 mm bodies leave 13.7 mm in projection. That spacing alone cannot establish a cable route.
+
+Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
