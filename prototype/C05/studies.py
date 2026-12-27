@@ -256,24 +256,28 @@ def study(n, a, b):
                 else "Change AWINS with a shared trigger, listening for silence between gates."
             )
         )
-        reset = "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises."
+        reset = "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises. Preserve an existing break or start GAP if KILL closes an open gate."
         simultaneous = (
-            "Process natural timeout before strikes, then "
+            "KILL first. Natural expiry closes into GAP before strikes, then "
             + ("reject all if locked and still open, then " if b else "")
             + "select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening."
         )
         states = [
             (
                 "Idle",
-                "Open winner immediately, sample its LIFE at opening. Timeout closes without CUT.",
+                "With no break pending, open the winner immediately. Sample LIFE at every opening.",
             ),
             (
                 "Open",
-                "Any accepted strike including a repeat closes the gate now, emits CUT and starts a sampled GAP.",
+                "Before LIFE expires, an accepted strike including a repeat closes the gate now, emits CUT and starts a sampled GAP.",
+            ),
+            (
+                "Natural expiry",
+                "Close without CUT and start a sampled GAP even without a strike. Both gates stay low. A strike at expiry queues either voice, including the one just closed.",
             ),
             (
                 "In gap",
-                "Overwrite pending winner on a later strike without restarting GAP. At deadline open only the last winner.",
+                "Overwrite pending winner on a later strike without restarting GAP. At deadline open only the last winner. With none, return to idle.",
             ),
         ]
         if a:
@@ -291,7 +295,7 @@ def study(n, a, b):
                 )
             )
         timing = (
-            "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms."
+            "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Opening is forbidden from closure through the tick before closure + sampled GAP."
             + (" Recompute both ramps every 100 µs, minimum 50 steps." if a else "")
         )
         risk = (
@@ -318,11 +322,23 @@ def study(n, a, b):
                 "E1 about half at 150 ms without retrigger, E2 sustained."
                 if a
                 else (
-                    "HOLD gives LOST at 100 and 110, A closes at 500 and no restart before 510."
+                    "HOLD gives LOST at 100 and 110. A closes at 500. A fresh request at 510 opens at 520."
                     if b
                     else "Tie winner reverses. Compare decision ticks separately from the held 150 µs command target."
                 )
             )
+        )
+        procedure += (
+            " In separate trials set both lives to 10 ms, GAP to 1 ms. Open either voice at tick 0. "
+            "Request the same or opposite voice at tick 99, 100 or 101. Repeat with KILL high on ticks 100–109."
+            + (" Use FADE 5 ms for these boundary trials." if a else "")
+        )
+        criterion += " At 99 an accepted cut reopens at 109. Natural expiry at 100 keeps both gates low through 109. " "A request at 100 or 101 opens at 110 without CUT. KILL cancels the start." + (
+            " With HOLD, 99 gives LOST only and no restart. LOCK admits 100 and 101 into GAP."
+            if b
+            else ""
+        ) + (
+            " At 110 only the opening envelope jumps to full. KILL must silence both." if a else ""
         )
         calc = (
             "Residual gap on last change",
@@ -366,10 +382,12 @@ def study(n, a, b):
             )
         )
         reset = "RESET high cancels PASS, MISS and progress and ignores entry." + (
-            " CLEAR pulses once on RESET assertion and self-terminates even if held." if b else ""
+            " CLEAR pulses once on RESET assertion and self-terminates even if held. Overlapping CLEAR requests merge."
+            if b
+            else ""
         )
         simultaneous = (
-            "Reset first. Ignore symbols during PASS. Timeout wins at equality. Simultaneous symbols otherwise count as a single miss."
+            "Reset first. RESET suppresses a coincident timeout and all symbols. Ignore symbols during PASS. Timeout wins at equality. Consume the entire deadline tick once. Simultaneous symbols otherwise count as a single miss."
             + (" Require ACC stable for 1 ms before and after final edge." if a else "")
         )
         states = [
@@ -382,6 +400,11 @@ def study(n, a, b):
             (
                 "Partial",
                 "Advance one per correct edge. Ignore mid-word lever changes. Wrong input or elapsed deadline drops BUSY, consumes the edge and emits MISS.",
+            ),
+            (
+                "Deadline",
+                "Without RESET, issue one MISS and discard all symbols at equality. Only later edges may start a fresh word."
+                + (" Emit one CLEAR on timeout or RESET assertion, never twice." if b else ""),
             ),
             (
                 "Third correct",
@@ -431,6 +454,16 @@ def study(n, a, b):
                 if b
                 else "Expect another MISS at 1700 ms. Edits do not disturb the snapshot."
             )
+        )
+        procedure += (
+            " Separately try A–B at 0 and 100 ms. At 300 ms apply A, B, both, or RESET with A. "
+            "Observe through 601 ms. Repeat with the last A one tick early and one tick late."
+            + (" Keep ACC high for these trials." if a else "")
+        )
+        criterion += (
+            " At equality expect one MISS and no restart, or no MISS under RESET. An early A passes. "
+            "A late A starts a new word after timeout and times out at 600.1 ms."
+            + (" CLEAR once at 300 ms on timeout or RESET assertion." if b else "")
         )
         calc = ("First word slack", "300 − 250", 50, "ms", "Deadline starts at first accepted A")
         reject = "A continuously evaluated switch bank would rewrite the word in flight."

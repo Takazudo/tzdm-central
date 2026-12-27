@@ -23,16 +23,17 @@ Stable IDs retain the original role. Switch positions read up then down. Unliste
 
 | Condition | Response |
 |---|---|
-| Idle | Open winner immediately, sample its LIFE at opening. Timeout closes without CUT. |
-| Open | Any accepted strike including a repeat closes the gate now, emits CUT and starts a sampled GAP. |
-| In gap | Overwrite pending winner on a later strike without restarting GAP. At deadline open only the last winner. |
+| Idle | With no break pending, open the winner immediately. Sample LIFE at every opening. |
+| Open | Before LIFE expires, an accepted strike including a repeat closes the gate now, emits CUT and starts a sampled GAP. |
+| Natural expiry | Close without CUT and start a sampled GAP even without a strike. Both gates stay low. A strike at expiry queues either voice, including the one just closed. |
+| In gap | Overwrite pending winner on a later strike without restarting GAP. At deadline open only the last winner. With none, return to idle. |
 
 | Boundary | Contract |
 |---|---|
-| Timing | Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks. |
+| Timing | Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Opening is forbidden from closure through the tick before closure + sampled GAP. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks. |
 | Startup | Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls and prime the first complete decision table before arming. |
-| Reset | KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises. |
-| Simultaneous | Process natural timeout before strikes, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening. |
+| Reset | KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises. Preserve an existing break or start GAP if KILL closes an open gate. |
+| Simultaneous | KILL first. Natural expiry closes into GAP before strikes, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening. |
 | Clipping | Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange. |
 | Inactive | Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero. |
 | Failure | On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. A missing, stale or incomplete table commands mute and invalidates pending starts. Fault recovery has no bounded latency guarantee. |
@@ -132,9 +133,9 @@ Two free-running gate timers can overlap on crossed attacks.
 
 **Principal risk** · An obsolete winner could open for one tick.
 
-Set both lives to 500 ms and gap to 20 ms. A at 0, B at 100, A at 110 ms. Finally tie the inputs and reverse AWINS.
+Set both lives to 500 ms and gap to 20 ms. A at 0, B at 100, A at 110 ms. Finally tie the inputs and reverse AWINS. In separate trials set both lives to 10 ms, GAP to 1 ms. Open either voice at tick 0. Request the same or opposite voice at tick 99, 100 or 101. Repeat with KILL high on ticks 100–109.
 
-**Pass condition** · In free operation A drops at 100 and reopens at 120, B stays shut, no high overlap. Tie winner reverses. Compare decision ticks separately from the held 150 µs command target.
+**Pass condition** · In free operation A drops at 100 and reopens at 120, B stays shut, no high overlap. Tie winner reverses. Compare decision ticks separately from the held 150 µs command target. At 99 an accepted cut reopens at 109. Natural expiry at 100 keeps both gates low through 109. A request at 100 or 101 opens at 110 without CUT. KILL cancels the start.
 
 ## Physical packages and local support
 

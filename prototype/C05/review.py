@@ -178,6 +178,172 @@ def clock(row, needs, codes):
             assert codes[k] == code and needs[k].split(" · ")[0] == term, (c, k)
 
 
+def choke_boundaries(row, state):
+    """Check commanded gate intervals in 100 µs ticks on either side of LIFE."""
+    fade = row["key"] == "P023-A"
+    guarded = row["key"] == "P023-B"
+    reset = row["behavior"]["reset"]
+    ordering = row["behavior"]["simultaneous"]
+    assert "KILL first. Natural expiry closes into GAP before strikes" in ordering
+    assert "Preserve an existing break" in reset and "removes pending starts" in reset
+    assert "including the one just closed" in state("Natural expiry")
+    assert "With none, return to idle" in state("In gap")
+    if fade:
+        assert "Reopening interrupts only its own tail" in state("Independent releases")
+    if guarded:
+        assert "LOCK has no effect in a gap" in state("LOCK high")
+    natural_break = "start a sampled GAP even without a strike" in state("Natural expiry")
+    assert "At 99 an accepted cut reopens at 109" in row["experiment"]["criterion"]
+
+    def trace(initial, requests, locked=False, kill=None, gap=10, priority="A"):
+        active, expiry = initial, 100
+        pending = end = None
+        releases = {}
+        cuts, lost, gates, envelopes = [], [], [], []
+        for t in range(132):
+            strike = requests.get(t)
+            if strike == "AB":
+                strike = priority
+            if kill is not None and kill <= t < kill + 10:
+                if active:
+                    end = t + gap
+                active = pending = None
+                releases.clear()
+            else:
+                expired = active and t == expiry
+                if active and locked and strike and not expired:
+                    lost.append(t)
+                    strike = None
+                if active and (expired or strike):
+                    if not expired:
+                        cuts.append(t)
+                    if fade:
+                        releases[active] = t
+                    active = None
+                    if not expired or natural_break:
+                        end = t + gap
+                if strike:
+                    pending = strike
+                if end is None or t >= end:
+                    end = None
+                    if pending:
+                        active, pending, expiry = pending, None, t + 100
+                        releases.pop(active, None)
+            gates.append(active)
+            if fade:
+                # FADE = 5 ms. Compare commands before the two analog poles.
+                envelopes.append(
+                    {
+                        v: (
+                            255
+                            if active == v
+                            else (
+                                round(255 * max(0, 50 - (t - releases[v])) / 50)
+                                if v in releases
+                                else 0
+                            )
+                        )
+                        for v in "AB"
+                    }
+                )
+        return gates, cuts, lost, envelopes
+
+    for first, next_voice, t, locked in product(
+        "AB", "AB", (99, 100, 101), (False, True) if guarded else (False,)
+    ):
+        gates, cuts, lost, env = trace(first, {t: next_voice}, locked)
+        rejected = locked and t < 100
+        close = 99 if t == 99 and not rejected else 100
+        restart = close + 10
+        assert gates[:close] == [first] * close
+        assert gates[close:restart] == [None] * 10
+        assert gates[restart:] == [None if rejected else next_voice] * (len(gates) - restart)
+        assert cuts == ([99] if close == 99 else [])
+        assert lost == ([99] if rejected else [])
+        if fade:
+            assert env[close][first] == 255 and env[restart - 1][first] == 209
+            assert env[restart][next_voice] == 255
+            assert env[restart][first] == (255 if first == next_voice else 204)
+        killed, _, _, tails = trace(first, {t: next_voice}, locked, kill=100)
+        assert not any(killed[100:])
+        if fade:
+            assert all(pair == {"A": 0, "B": 0} for pair in tails[100:])
+    for voice in "AB":
+        assert not any(trace(voice, {})[0][100:])
+        for t in (100, 101, 119, 120):
+            gates = trace(voice, {t: voice}, gap=20)[0]
+            assert gates[100:120] == [None] * 20 and gates[120] == voice
+        assert trace(voice, {100: "A", 120: "AB"}, gap=20, priority=voice)[0][120] == voice
+        assert not any(trace(voice, {100: "A"}, kill=110)[0][100:])
+        # A longer break survives a KILL pulse. Only the new post-release strike may open.
+        after = trace(voice, {100: "A", 115: "B"}, kill=101, gap=20)[0]
+        assert not any(after[100:120]) and after[120] == "B"
+
+
+def key_trace(hits, with_clear, accented, until):
+    """Sparse reference trace for A–B–A, LIMIT 300 ms and OPEN 50 ms. Times are ticks."""
+    step, deadline, pass_end = 0, None, 0
+    success, miss, clear = [], [], []
+    previous_reset = False
+    for tick, symbol in hits + [(until, "")]:
+        # A timeout strictly between observations already happened. The new edge survives.
+        if deadline is not None and deadline < tick:
+            miss.append(deadline)
+            if with_clear:
+                clear.append(deadline)
+            step, deadline = 0, None
+        reset = "RESET" in symbol
+        if reset:
+            if with_clear and not previous_reset:
+                clear.append(tick)
+            step, deadline, pass_end = 0, None, 0
+            previous_reset = True
+            continue
+        previous_reset = False
+        if deadline == tick:
+            miss.append(tick)
+            if with_clear:
+                clear.append(tick)
+            step, deadline = 0, None
+            continue
+        if not symbol or tick < pass_end:
+            continue
+        if symbol != "ABA"[step] or (step == 2 and accented is not None and tick not in accented):
+            miss.append(tick)
+            step, deadline = 0, None
+        elif step == 2:
+            success.append(tick)
+            step, deadline, pass_end = 0, None, tick + 500
+        else:
+            if step == 0:
+                deadline = tick + 3000
+            step += 1
+    return success, miss, clear
+
+
+def key_boundaries(row, state):
+    ordering = row["behavior"]["simultaneous"]
+    assert "RESET suppresses a coincident timeout and all symbols" in ordering
+    assert "Consume the entire deadline tick once" in ordering
+    assert "discard all symbols at equality" in state("Deadline")
+    assert "times out at 600.1 ms" in row["experiment"]["criterion"]
+    clear = row["key"] == "P024-B"
+    accents = {2999, 3000, 3001, 5001} if row["key"] == "P024-A" else None
+
+    def trial(*events):
+        return key_trace([(0, "A"), (1000, "B"), *events], clear, accents, 6100)
+
+    once = [3000] if clear else []
+    for symbol in ("A", "B", "AB", ""):
+        assert trial((3000, symbol)) == ([], [3000], once)
+        assert trial((3000, "RESET" + symbol), (3001, "RESET")) == ([], [], once)
+    assert trial((2999, "A")) == ([2999], [], [])
+    assert trial((3001, "A")) == ([], [3000, 6001], [3000, 6001] if clear else [])
+    # Count requests here, including two overlapping CLEAR requests on distinct ticks.
+    assert trial((3001, "RESET")) == ([], [3000], [3000, 3001] if clear else [])
+    assert trial((3000, "B"), (3001, "A"), (4001, "B"), (5001, "A")) == ([5001], [3000], once)
+
+
 def verify_contract(row, sheet):
     key = row["key"]
     n = int(key[1:4])
@@ -264,6 +430,7 @@ def verify_contract(row, sheet):
             switch("tAWINS", "A", "B")
             if b:
                 switch("tLOCK", "HOLD", "FREE")
+            choke_boundaries(row, state)
             policy = state("In gap")
             assert "Overwrite pending winner on a later strike without restarting GAP" in policy
             choose = {"last": max, "first": min}[policy.split("open only the ")[1].split()[0]]
@@ -286,6 +453,7 @@ def verify_contract(row, sheet):
             )
             assert "one absolute deadline" in engine["behavior"]
             assert "Latest valid tick is LIMIT minus 100 µs" in row["behavior"]["timing"]
+            key_boundaries(row, state)
             # Equality at the deadline must consume the final symbol as a timeout.
             timeout_first = "Timeout wins at equality." in simultaneous
             assert [(t >= 3000 if timeout_first else t > 3000) for t in [2999, 3000, 3001]] == [
@@ -311,37 +479,11 @@ def verify_contract(row, sheet):
                 hits.append((1450, "RESET"))
             if a:
                 hits.extend([(1800, "A"), (1900, "B"), (2050, "A")])
-            deadline = None
-            step = 0
-            success = []
-            miss = []
-            clear = []
-            for t, ch in hits + [(2100, None)]:
-                if deadline is not None and deadline <= t:
-                    miss.append(deadline)
-                    if b:
-                        clear.append(deadline)
-                    step = 0
-                    deadline = None
-                if ch == "RESET":
-                    clear.append(t)
-                    step = 0
-                    deadline = None
-                elif ch:
-                    if ch != "ABA"[step] or (a and step == 2 and t != 250):
-                        miss.append(t)
-                        step = 0
-                        deadline = None
-                    elif step == 2:
-                        success.append(t)
-                        step = 0
-                        deadline = None
-                    else:
-                        if step == 0:
-                            deadline = t + 300
-                        step += 1
-            assert success == [250] and clear == ([1300, 1450] if b else [])
-            assert miss == [600, 1300] + ([] if b else [1700]) + ([2050] if a else [])
+            success, miss, clear = key_trace(
+                [(10 * t, ch) for t, ch in hits], b, {2500} if a else None, 21000
+            )
+            assert success == [2500] and clear == ([13000, 14500] if b else [])
+            assert miss == [6000, 13000] + ([] if b else [17000]) + ([20500] if a else [])
             if b:
                 assert "RESET at 1450" in procedure and "CLEAR at 1300 and 1450 only" in criterion
             else:
@@ -425,6 +567,20 @@ def negative_cases():
         ("P025-Core", "mux", "DWELL dump, dumpDwell", "DWELL dump, dumpHang"),
         ("P021-B", "states", "oldest eligible", "newest eligible"),
         ("P021-A", "simultaneous", "finally expire equality", "expire equality first"),
+        (
+            "P023-B",
+            "states",
+            "start a sampled GAP even without a strike",
+            "return immediately to idle",
+        ),
+        ("P023-A", "states", "including the one just closed", "except the one just closed"),
+        ("P024-Core", "states", "discard all symbols at equality", "replay the symbol in idle"),
+        (
+            "P024-B",
+            "simultaneous",
+            "RESET suppresses a coincident timeout",
+            "Timeout precedes RESET",
+        ),
         ("P023-Core", "states", "last winner", "first winner"),
         ("P024-A", "simultaneous", "Timeout wins at equality", "Symbol wins at equality"),
     ]

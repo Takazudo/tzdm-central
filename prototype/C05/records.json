@@ -48436,10 +48436,10 @@
       ]
     },
     "behavior": {
-      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks.",
+      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Opening is forbidden from closure through the tick before closure + sampled GAP. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks.",
       "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls and prime the first complete decision table before arming.",
-      "reset": "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises.",
-      "simultaneous": "Process natural timeout before strikes, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening.",
+      "reset": "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises. Preserve an existing break or start GAP if KILL closes an open gate.",
+      "simultaneous": "KILL first. Natural expiry closes into GAP before strikes, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
       "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. A missing, stale or incomplete table commands mute and invalidates pending starts. Fault recovery has no bounded latency guarantee.",
@@ -48450,8 +48450,8 @@
     },
     "patch": "Hold the bass with A and interrupt it with a snare on B. Change AWINS with a shared trigger, listening for silence between gates.",
     "experiment": {
-      "procedure": "Set both lives to 500 ms and gap to 20 ms. A at 0, B at 100, A at 110 ms. Finally tie the inputs and reverse AWINS.",
-      "criterion": "In free operation A drops at 100 and reopens at 120, B stays shut, no high overlap. Tie winner reverses. Compare decision ticks separately from the held 150 µs command target.",
+      "procedure": "Set both lives to 500 ms and gap to 20 ms. A at 0, B at 100, A at 110 ms. Finally tie the inputs and reverse AWINS. In separate trials set both lives to 10 ms, GAP to 1 ms. Open either voice at tick 0. Request the same or opposite voice at tick 99, 100 or 101. Repeat with KILL high on ticks 100–109.",
+      "criterion": "In free operation A drops at 100 and reopens at 120, B stays shut, no high overlap. Tie winner reverses. Compare decision ticks separately from the held 150 µs command target. At 99 an accepted cut reopens at 109. Natural expiry at 100 keeps both gates low through 109. A request at 100 or 101 opens at 110 without CUT. KILL cancels the start.",
       "risk": "An obsolete winner could open for one tick."
     },
     "calculations": [
@@ -56666,10 +56666,10 @@
       ]
     },
     "behavior": {
-      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Recompute both ramps every 100 µs, minimum 50 steps. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks.",
+      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Opening is forbidden from closure through the tick before closure + sampled GAP. Recompute both ramps every 100 µs, minimum 50 steps. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks.",
       "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls and prime the first complete decision table before arming.",
-      "reset": "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises.",
-      "simultaneous": "Process natural timeout before strikes, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening.",
+      "reset": "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises. Preserve an existing break or start GAP if KILL closes an open gate.",
+      "simultaneous": "KILL first. Natural expiry closes into GAP before strikes, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
       "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. A missing, stale or incomplete table commands mute and invalidates pending starts. Fault recovery has no bounded latency guarantee.",
@@ -56680,8 +56680,8 @@
     },
     "patch": "Hold the bass with A and interrupt it with a snare on B. Use E1 and E2 on two attenuators and lengthen FADE to let the tails overlap.",
     "experiment": {
-      "procedure": "Set both lives to 500 ms and gap to 20 ms. A at 0, B at 100, A at 110 ms. Set FADE to 100 ms. Repeat without the last A.",
-      "criterion": "In free operation A drops at 100 and reopens at 120, B stays shut, no high overlap. E1 about half at 150 ms without retrigger, E2 sustained.",
+      "procedure": "Set both lives to 500 ms and gap to 20 ms. A at 0, B at 100, A at 110 ms. Set FADE to 100 ms. Repeat without the last A. In separate trials set both lives to 10 ms, GAP to 1 ms. Open either voice at tick 0. Request the same or opposite voice at tick 99, 100 or 101. Repeat with KILL high on ticks 100–109. Use FADE 5 ms for these boundary trials.",
+      "criterion": "In free operation A drops at 100 and reopens at 120, B stays shut, no high overlap. E1 about half at 150 ms without retrigger, E2 sustained. At 99 an accepted cut reopens at 109. Natural expiry at 100 keeps both gates low through 109. A request at 100 or 101 opens at 110 without CUT. KILL cancels the start. At 110 only the opening envelope jumps to full. KILL must silence both.",
       "risk": "A fading tail might follow the wrong retrigger."
     },
     "calculations": [
@@ -64068,10 +64068,10 @@
       ]
     },
     "behavior": {
-      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks.",
+      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Opening is forbidden from closure through the tick before closure + sampled GAP. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks.",
       "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls and prime the first complete decision table before arming.",
-      "reset": "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises.",
-      "simultaneous": "Process natural timeout before strikes, then reject all if locked and still open, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening.",
+      "reset": "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises. Preserve an existing break or start GAP if KILL closes an open gate.",
+      "simultaneous": "KILL first. Natural expiry closes into GAP before strikes, then reject all if locked and still open, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
       "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. A missing, stale or incomplete table commands mute and invalidates pending starts. Fault recovery has no bounded latency guarantee.",
@@ -64082,8 +64082,8 @@
     },
     "patch": "Hold the bass with A and interrupt it with a snare on B. Select HOLD and send rejected strikes to a quiet click via LOST.",
     "experiment": {
-      "procedure": "Set both lives to 500 ms and gap to 20 ms. A at 0, B at 100, A at 110 ms. Try FREE, then HOLD, then strike again at 510.",
-      "criterion": "In free operation A drops at 100 and reopens at 120, B stays shut, no high overlap. HOLD gives LOST at 100 and 110, A closes at 500 and no restart before 510.",
+      "procedure": "Set both lives to 500 ms and gap to 20 ms. A at 0, B at 100, A at 110 ms. Try FREE, then HOLD, then strike again at 510. In separate trials set both lives to 10 ms, GAP to 1 ms. Open either voice at tick 0. Request the same or opposite voice at tick 99, 100 or 101. Repeat with KILL high on ticks 100–109.",
+      "criterion": "In free operation A drops at 100 and reopens at 120, B stays shut, no high overlap. HOLD gives LOST at 100 and 110. A closes at 500. A fresh request at 510 opens at 520. At 99 an accepted cut reopens at 109. Natural expiry at 100 keeps both gates low through 109. A request at 100 or 101 opens at 110 without CUT. KILL cancels the start. With HOLD, 99 gives LOST only and no restart. LOCK admits 100 and 101 into GAP.",
       "risk": "A denied attack might emerge after timeout."
     },
     "calculations": [
@@ -71176,7 +71176,7 @@
       "timing": "Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks.",
       "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls and prime the first complete decision table before arming.",
       "reset": "RESET high cancels PASS, MISS and progress and ignores entry.",
-      "simultaneous": "Reset first. Ignore symbols during PASS. Timeout wins at equality. Simultaneous symbols otherwise count as a single miss.",
+      "simultaneous": "Reset first. RESET suppresses a coincident timeout and all symbols. Ignore symbols during PASS. Timeout wins at equality. Consume the entire deadline tick once. Simultaneous symbols otherwise count as a single miss.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
       "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. A missing, stale or incomplete table commands mute and invalidates pending starts. Fault recovery has no bounded latency guarantee.",
@@ -71187,8 +71187,8 @@
     },
     "patch": "Set A–B–A and use PASS to open a fill, with MISS marking broken attempts. Change only KEY2 between phrases.",
     "experiment": {
-      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Flip KEY2 twice during the first word, returning it before the next attempt. Observe through 1750 ms.",
-      "criterion": "PASS at 250 only. MISS at 600 and 1300. The A at 1400 starts a fresh word. Expect another MISS at 1700 ms. Edits do not disturb the snapshot.",
+      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Flip KEY2 twice during the first word, returning it before the next attempt. Observe through 1750 ms. Separately try A–B at 0 and 100 ms. At 300 ms apply A, B, both, or RESET with A. Observe through 601 ms. Repeat with the last A one tick early and one tick late.",
+      "criterion": "PASS at 250 only. MISS at 600 and 1300. The A at 1400 starts a fresh word. Expect another MISS at 1700 ms. Edits do not disturb the snapshot. At equality expect one MISS and no restart, or no MISS under RESET. An early A passes. A late A starts a new word after timeout and times out at 600.1 ms.",
       "risk": "An edit might reinterpret partial progress."
     },
     "calculations": [
@@ -78622,7 +78622,7 @@
       "timing": "Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks.",
       "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls and prime the first complete decision table before arming.",
       "reset": "RESET high cancels PASS, MISS and progress and ignores entry.",
-      "simultaneous": "Reset first. Ignore symbols during PASS. Timeout wins at equality. Simultaneous symbols otherwise count as a single miss. Require ACC stable for 1 ms before and after final edge.",
+      "simultaneous": "Reset first. RESET suppresses a coincident timeout and all symbols. Ignore symbols during PASS. Timeout wins at equality. Consume the entire deadline tick once. Simultaneous symbols otherwise count as a single miss. Require ACC stable for 1 ms before and after final edge.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
       "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. A missing, stale or incomplete table commands mute and invalidates pending starts. Fault recovery has no bounded latency guarantee.",
@@ -78633,8 +78633,8 @@
     },
     "patch": "Set A–B–A and use PASS to open a fill, with MISS marking broken attempts. Select ACC to demand a strong last hit.",
     "experiment": {
-      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Select ACC and hold the accent from 248 to 252 ms. After the fresh word expires repeat A–B–A at 1800,1900,2050 ms without accent. Observe through 2100 ms.",
-      "criterion": "PASS at 250 only. MISS at 600 and 1300. The A at 1400 starts a fresh word. Expect another MISS at 1700 and a missing-accent MISS at 2050 ms.",
+      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Select ACC and hold the accent from 248 to 252 ms. After the fresh word expires repeat A–B–A at 1800,1900,2050 ms without accent. Observe through 2100 ms. Separately try A–B at 0 and 100 ms. At 300 ms apply A, B, both, or RESET with A. Observe through 601 ms. Repeat with the last A one tick early and one tick late. Keep ACC high for these trials.",
+      "criterion": "PASS at 250 only. MISS at 600 and 1300. The A at 1400 starts a fresh word. Expect another MISS at 1700 and a missing-accent MISS at 2050 ms. At equality expect one MISS and no restart, or no MISS under RESET. An early A passes. A late A starts a new word after timeout and times out at 600.1 ms.",
       "risk": "Accent setup could qualify an early accent."
     },
     "calculations": [
@@ -86254,8 +86254,8 @@
     "behavior": {
       "timing": "Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks.",
       "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls and prime the first complete decision table before arming.",
-      "reset": "RESET high cancels PASS, MISS and progress and ignores entry. CLEAR pulses once on RESET assertion and self-terminates even if held.",
-      "simultaneous": "Reset first. Ignore symbols during PASS. Timeout wins at equality. Simultaneous symbols otherwise count as a single miss.",
+      "reset": "RESET high cancels PASS, MISS and progress and ignores entry. CLEAR pulses once on RESET assertion and self-terminates even if held. Overlapping CLEAR requests merge.",
+      "simultaneous": "Reset first. RESET suppresses a coincident timeout and all symbols. Ignore symbols during PASS. Timeout wins at equality. Consume the entire deadline tick once. Simultaneous symbols otherwise count as a single miss.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
       "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. A missing, stale or incomplete table commands mute and invalidates pending starts. Fault recovery has no bounded latency guarantee.",
@@ -86266,8 +86266,8 @@
     },
     "patch": "Set A–B–A and use PASS to open a fill, with MISS marking broken attempts. Raise a filter from STEP and trigger a fall with CLEAR.",
     "experiment": {
-      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Probe STEP and CLEAR. Assert RESET at 1450 and release at 1460 ms. Observe through 1750 ms.",
-      "criterion": "PASS at 250 only. MISS at 600 and 1300. The A at 1400 starts a fresh word. First word steps to 2.4 V nominal. CLEAR at 1300 and 1450 only. RESET cancels the pending 1700 ms timeout.",
+      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Probe STEP and CLEAR. Assert RESET at 1450 and release at 1460 ms. Observe through 1750 ms. Separately try A–B at 0 and 100 ms. At 300 ms apply A, B, both, or RESET with A. Observe through 601 ms. Repeat with the last A one tick early and one tick late.",
+      "criterion": "PASS at 250 only. MISS at 600 and 1300. The A at 1400 starts a fresh word. First word steps to 2.4 V nominal. CLEAR at 1300 and 1450 only. RESET cancels the pending 1700 ms timeout. At equality expect one MISS and no restart, or no MISS under RESET. An early A passes. A late A starts a new word after timeout and times out at 600.1 ms. CLEAR once at 300 ms on timeout or RESET assertion.",
       "risk": "CLEAR may be confused with any miss."
     },
     "calculations": [
