@@ -66,14 +66,14 @@ Actual / required mm. Span gives room left inside a 105 mm reach. Feature gives 
 |---|---|---|
 | adjacent | kCV4 / neighbour · 0.61 / 0.05 | iKILL / neighbour · 1 / 0.05 |
 | body | iSTRIKE / kCV1 · 0.4 / 0.1 | iKILL / support · 1.15 / 0.05 |
-| column | iKILL / iSTRIKE · 19 / 13.68 | iKILL / iSTRIKE · 20 / 13.68 |
+| column | iKILL / iSTRIKE · 17 / 13.68 | iKILL / iSTRIKE · 20 / 13.68 |
 | drape | iKILL / sDLY1 · 3.5 / 0.1 | iKILL / kCV1 · 4 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | oVALUE VALUE / oONE ONE · 0.2304 / 0.05 | sDLY1 DLY1 / oVALUE VALUE · 7.5644 / 0.05 |
+| label | sDLY1 DLY1 / oVALUE VALUE · 2.5644 / 0.05 | sDLY1 DLY1 / oVALUE VALUE · 7.5644 / 0.05 |
 | legend | oTWO TWO / oTWO · 0.6116 / 0.05 | oTWO TWO / oTWO · 0.6116 / 0.05 |
 | motion | sDLY1 / sDLY2 · 4.63 / 0.1 | kCV1 / kCV2 · 7 / 0.1 |
 | pitch | sDLY1 / sDLY2 · 11.33 / 9.7 | sDLY1 / sDLY2 · 19 / 9.7 |
-| plug | oONE / oVALUE · 1.18034 / 0.1 | kCV1 / oVALUE · 4.13275 / 0.1 |
+| plug | oFOUR / oTHREE · 1.33 / 0.1 | kCV1 / oVALUE · 4.13275 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | sDLY1 / sDLY2 · 0.33 / 0.1 | kCV1 / kCV2 · 1 / 0.1 |
 | screw | kCV4 / M3-1 · 4 / 0.05 | oONE / M3-2 · 12.8394 / 0.05 |

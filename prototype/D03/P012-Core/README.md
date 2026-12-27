@@ -26,7 +26,7 @@ Dress the left stack straight down, top to foot in this order — REF, RESET, LO
 
 ### Play · 12 HP
 
-Hold INERT from above and throw COAST sideways with the free hand. The feedback meter plugs in below that hand.
+Hold INERT from above and operate COAST from the side with the free hand. The feedback meter plugs in below that hand.
 
 Take the lower leads straight out below the sweep. Read left to right — REF, RESET, LOCAL, HALF, ERROR.
 
@@ -57,20 +57,20 @@ Actual / required mm. Span gives room left inside a 105 mm reach. Feature gives 
 |---|---|---|
 | adjacent | sINERT / neighbour · 0.16 / 0.05 | iREF / neighbour · 0.8 / 0.05 |
 | body | iREF / support · 0.4 / 0.05 | iREF / support · 0.95 / 0.05 |
-| column | iREF / iRESET · 22 / 13.68 | — |
+| column | iREF / iRESET · 23 / 13.68 | — |
 | drape | iREF / sRATE · 5.55 / 0.1 | oLOCAL / sINERT · 32.3416 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | sRATE RATE / oLOCAL LOCAL · 0.0644 / 0.05 | tCOAST TRACK / tCOAST COAST · 0.6559 / 0.05 |
+| label | tCOAST TRACK / tCOAST COAST · 0.6559 / 0.05 | tCOAST TRACK / tCOAST COAST · 0.6559 / 0.05 |
 | legend | tCOAST TRACK / tCOAST · 0.1461 / 0.05 | tCOAST TRACK / tCOAST · 0.1461 / 0.05 |
 | motion | sINERT / sRATE · 4.5 / 0.1 | sINERT / tCOAST · 12.25 / 0.1 |
 | pitch | sINERT / sRATE · 11.2 / 9.7 | sINERT / sRATE · 23 / 9.7 |
 | plug | iREF / sRATE · 4.7 / 0.1 | iREF / iRESET · 2.25 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | sINERT / sRATE · 0.2 / 0.1 | iREF / iRESET · 2.25 / 0.1 |
-| screw | sRATE / M3-1 · 8.35358 / 0.05 | iREF / M3-2 · 9.5 / 0.05 |
+| screw | oERROR / M3-2 · 6.5 / 0.05 | iREF / M3-2 · 9.5 / 0.05 |
 | span | sINERT / tCOAST · 50.5477 / 0 | sINERT / tCOAST · 77.6303 / 0 |
 | strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.495 / 0 |
-| support | jack shoulders · 88 / 12 | jack shoulders · 49 / 12 |
+| support | jack shoulders · 92 / 12 | jack shoulders · 49 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
 
 ## Narrower trials

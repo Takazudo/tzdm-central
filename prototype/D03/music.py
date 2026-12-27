@@ -37,7 +37,7 @@ GUIDES = {
     "Flip COAST and pull INERT down without moving RATE. Watch ERROR and compare LOCAL against HALF. Reject a tempo touch, a slower catch at minimum inertia or 5% drift through the gap.",
     "Start with Core to hear the return to a single beat without A’s octave choice. Allow up to 15 seconds to settle. The tuning extremes may stall.",
     "Follow the right track straight down to COAST. The nearby left column makes it easy to follow LOCAL down to HALF.",
-    "Hold INERT from above and throw COAST sideways with the free hand. The feedback meter plugs in below that hand."),
+    "Hold INERT from above and operate COAST from the side with the free hand. The feedback meter plugs in below that hand."),
 "P012-A": (
     "With RATE central and RESET held for one second, set DOUBLE to TWO and let the switch settle for at least 50 ms before release. Feed REF at 4 Hz and send LOCAL to hats and HALF to a drum. In TRACK allow 15 seconds. Count 16 hats and eight drum beats over eight reference periods.",
     "Move COAST through a short gap, then pull down INERT. Reject accidental DOUBLE movement. Repeat in ONE under reset and count eight LOCAL edges in eight periods. Watch for a stray HALF on reset.",
@@ -72,7 +72,7 @@ GUIDES = {
     "Patch GATE from a sequence of 40, 120 and 80 ms notes 300 ms apart. Set FIRST to 60 ms, SCALE halfway and CEIL high. Reset. Send COPY to a voice and LEN to a meter. Expect 60, 40 then 120 ms after loading. Lower CEIL before the next long note.",
     "Turn CEIL while holding SCALE and reset without touching FIRST. Reject a changed opening note. On another run interrupt a long copy with a new rise after a valid gap. Expect exactly one CUT.",
     "Choose Core for articulation one note behind the fingers. Raising CEIL after recording has stopped cannot lengthen that note. Leave at least 5 ms high and 5 ms low for the handoff.",
-    "Set FIRST in the lower left lane and lift the right finger from SCALE to CEIL. Read COPY, LEN and CUT down the left.",
+    "Set FIRST in the lower of the two lanes and lift the right finger from SCALE to CEIL. Read COPY, LEN and CUT down the left.",
     "Park FIRST high on the left. Turn CEIL from the right while riding SCALE in the centre. The full record and playback group sits over the output row."),
 "P014-A": (
     "Feed a 120 ms note to GATE. Set CEIL high and SCALE fully up. Select END on REST before the next attack. Send COPY to a rim and CUT to a contrasting tick. The rim should wait about 181 ms after the next rise. Interrupt a repeat at 90 ms and expect CUT alone.",

@@ -77,7 +77,7 @@ def front(key, play):
             if b:
                 put("kTOL", 59, 26, "Qualification")
         else:
-            column(ports, step=18 if b else 22, x=5.25, shift=6.55)
+            column(ports, step=18 if b else 23, x=5.25, shift=6.55)
             put("sRATE", 18.3, 33.5, "Precharge")
             put("sINERT", 34 if b else 29.5, 63, "Correction", True)
             put("tCOAST", 35 if b else 29, 99, "Correction")
@@ -106,7 +106,7 @@ def front(key, play):
             axes = [21+j*(19 if a else 13) for j in range(4)]
         elif a:
             put("kRANGE", 10, 20, "Timebase")
-            column(ports, y=49, step=19)
+            column(ports, y=49, step=17)
             axes = [17+j*11.33 for j in range(4)]
         else:
             column(ports, step=26, x=5.25, shift=6.95)
@@ -140,7 +140,7 @@ def front(key, play):
             if a:
                 put("tREST", 50, 26, "Playback")
         else:
-            column(ports, step=18 if b else 22, x=5.25, shift=6.3)
+            column(ports, step=18 if b else 23, x=5.25, shift=6.3)
             put("sFIRST", 17.75, 77, "Opening")
             put("sSCALE", 29, 58, "Playback", True)
             put("kCEIL", 25.5, 22, "Capture")

@@ -16,7 +16,7 @@ Prefer Compact at 7 HP. Compact saves 5 HP against Play and 3 HP against the 10 
 
 ### Compact · 7 HP
 
-Set FIRST in the lower left lane and lift the right finger from SCALE to CEIL. Read COPY, LEN and CUT down the left.
+Set FIRST in the lower of the two lanes and lift the right finger from SCALE to CEIL. Read COPY, LEN and CUT down the left.
 
 Dress the left stack straight down, top to foot in this order — GATE, RESET, COPY, LEN, CUT.
 
@@ -57,20 +57,20 @@ Actual / required mm. Span gives room left inside a 105 mm reach. Feature gives 
 |---|---|---|
 | adjacent | iGATE / neighbour · 0.25 / 0.05 | iGATE / neighbour · 0.8 / 0.05 |
 | body | iGATE / support · 0.4 / 0.05 | iGATE / support · 0.95 / 0.05 |
-| column | iGATE / iRESET · 22 / 13.68 | — |
+| column | iGATE / iRESET · 23 / 13.68 | — |
 | drape | iGATE / sFIRST · 5 / 0.1 | oCOPY / sSCALE · 30.2565 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | sFIRST FIRST / oCUT CUT · 0.962 / 0.05 | oCOPY COPY / iRESET RESET · 4.486 / 0.05 |
+| label | sFIRST FIRST / oCUT CUT · 4.5788 / 0.05 | oCOPY COPY / iRESET RESET · 4.486 / 0.05 |
 | legend | iGATE GATE / iGATE · 0.6572 / 0.05 | oLEN LEN / oLEN · 0.626 / 0.05 |
 | motion | sFIRST / sSCALE · 4.55 / 0.1 | kCEIL / sSCALE · 9.65 / 0.1 |
 | pitch | sFIRST / sSCALE · 11.25 / 9.7 | sFIRST / sSCALE · 22 / 9.7 |
 | plug | oCOPY / sFIRST · 4.15 / 0.1 | iGATE / iRESET · 2.25 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | sFIRST / sSCALE · 0.25 / 0.1 | iGATE / iRESET · 2.25 / 0.1 |
-| screw | kCEIL / M3-1 · 7 / 0.05 | iGATE / M3-2 · 9.5 / 0.05 |
+| screw | oCUT / M3-2 · 6.5 / 0.05 | iGATE / M3-2 · 9.5 / 0.05 |
 | span | sSCALE / kCEIL · 53.6306 / 0 | sSCALE / kCEIL · 79.9988 / 0 |
 | strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.495 / 0 |
-| support | jack shoulders · 88 / 12 | jack shoulders · 49 / 12 |
+| support | jack shoulders · 92 / 12 | jack shoulders · 49 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
 
 ## Narrower trials
