@@ -1,6 +1,6 @@
 # Following the hand across the drawings
 
-Writer inspection of the artwork and guides at `84086026f07224cd098613183d98c18f449b3036` against the integration revision `8a2d0e810de7b4a03ea9c9b400cd2520347b48b8`. The [ledger](README.md) links each full set of margins and narrower trials. **Independent drawing review still required. Physical development on hold.** All references to grip, movement, light or sound describe a model or a proposed trial.
+The first comparison used artwork and guides at `84086026f07224cd098613183d98c18f449b3036` against the integration revision `8a2d0e810de7b4a03ea9c9b400cd2520347b48b8`. I compared the five revised Compact trials with the fronts at `3888fbf48be2052e3aa5946a8df74a3dc0784cfb` in Chromium at 4 px/mm. The other ten Compact and all fifteen Play layouts keep their earlier geometry. The [ledger](README.md) links each full set of margins and narrower trials. **Independent drawing review still required. Physical development on hold.** All references to grip, movement, light or sound describe a model or a proposed trial.
 
 ## At the same height
 
@@ -14,24 +14,30 @@ Open `/compare/#key=P056-Core&view=plugged` in the [local harness](../panel-tool
 | [P057-Core](P057-Core/README.md) | Find signed zero with PUSH and VEL fitted | FORCE reads below the rightmost track in both. The PUSH cord starts below the signs on Compact and runs on the opposite side on Play. |
 | [P057-A](P057-A/README.md) | Separate BRAKE from the continuous PUSH | Compact has three upper plugs. The BRAKE name sits above the right one. The Play stack leaves both FORCE and DAMP on the right. |
 | [P057-B](P057-B/README.md) | Move the stop while striking | WALL ends the Compact row above HIT. Play puts it next to KICK. With the 11.2 mm Compact pitch the closest fingers have just 0.10 mm extra after tolerance. |
-| [P058-Core](P058-Core/README.md) | Tell overlap from a third rate | The Compact short step and wider gap after RATEB break the row. The lower right Play slot is visually separate. PASS ends each output bank. |
-| [P058-A](P058-A/README.md) | Read A above B at the lever | Both show LEAD above the two positions. The A legend is 0.05 mm from the swept silhouette, exactly the criterion in either arrangement. Check both lever extremes under side light. |
-| [P058-B](P058-B/README.md) | Trace OPPOSE and both single-letter sends | The six Compact sockets interleave. The names clear the vertical shadows although the leads can cross the plugs in projection. Play puts OPPOSE third down. |
+| [P058-Core](P058-Core/README.md) | Tell overlap from a third rate | Compact keeps the 4 mm step to OVER. Its pitch from RATEB is 12.5624 mm against 11.2557 mm for the rate pair. The PLAY lead clears PASS by 0.861 mm. The lower right Play slot is visually separate. PASS ends each output bank. |
+| [P058-A](P058-A/README.md) | Read A above B at the lever | Both show LEAD above the two positions. The raised OVER finger clears the Compact seam by just 0.084 mm. The A legend is 0.05 mm from the swept silhouette, exactly the criterion in either arrangement. Check both lever extremes under side light. |
+| [P058-B](P058-B/README.md) | Trace OPPOSE and both single-letter sends | On Compact the six sockets interleave and PASS reads just right of the OPPOSE lead. Only 0.020 mm remains beyond the plug gap criterion. Play puts OPPOSE third down and spreads the plugs. Compare B at rest with A’s earlier crest across different transfers. Count the scheduled PASS pulses separately from any extra edge caused by OPPOSE. |
 | [P059-Core](P059-Core/README.md) | Separate speeds from timing | The 5 mm Compact step becomes 24 mm on Play. The SKEW tick stays exposed under the speed bank and clear of TIME. |
 | [P059-A](P059-A/README.md) | Identify the trigger edge before moving TAIL | TAIL sits above the switch in both. OFF is both the control name and the lower state. Read ON above the lever and OFF below. Check recognition without relying on the name. |
 | [P059-B](P059-B/README.md) | Follow the split durations | Each has five slots. WAIT, RATE and SPAN share a line below FAST and SLOW. OPEN is absent in the lettering and control list. Play leaves DEPTH below WAIT. |
 | [P060-Core](P060-Core/README.md) | Grab the right dial for the crossing | Only DRIVE has signs and a top tick. The two dials sit below the slots on Compact and above them on Play. END is separate from POS. |
-| [P060-A](P060-A/README.md) | Leave room for BACK without spoiling the click | Compact dips BACK between the main grips. Its rear envelope clears HOME by 0.15 mm against 0.10 mm required. Play moves BACK above PEAK. Check the closely spaced HOME, BACK and MOVE names on Compact. |
-| [P060-B](P060-B/README.md) | Find the turn lever without brushing DRIVE | Compact puts MAN and AUTO between the two grips, lower than their axes. Play moves both states to the far right. The signed mark stays with DRIVE. |
+| [P060-A](P060-A/README.md) | Leave room for BACK without spoiling the click | Compact dips BACK between the main grips. Its rear envelope clears HOME by 0.45 mm against 0.10 mm required. The vertical HOME lead clears SHAPE’s plug by 0.50 mm in projection. Play moves BACK above PEAK. Check the closely spaced HOME, BACK and MOVE names on Compact. |
+| [P060-B](P060-B/README.md) | Find the turn lever without brushing DRIVE | Compact puts MAN and AUTO between the two grips, lower than their axes. The HOME lead is tangent to the SHAPE plug in projection and clears its name by 0.627 mm. Play moves both states to the far right. The signed mark stays with DRIVE. |
 
-## Scale and interaction checks
+## Five narrower Compact trials
+
+I inspected the old and revised bare, cut, plugged and print views side by side in a local Chromium comparison. Each panel measured 514 CSS px high and each scale sheet 600 CSS px. The slots stayed aligned with the stops, the switch legends remained on opposite sides of the throw and the new socket rows stayed above the lower mounting slots. At 7 HP the adjusted RATEB frees the two rate fingers without changing the order of the bank. With six leads in place, the narrow gap beside PASS makes Crest Relay B the first candidate for a mock cable test. At 9 and 8 HP the lowered BACK and TURN leave the signed DRIVE mark visible.
+
+In the same local harness I paired those five Compact renders with the original Play drawings at `/compare/#key=P058-B&view=plugged` and the four other updated keys. Chromium 156.0.8078.79 decoded both candidates and all 15 references in each of four views at 1440 × 900 and 390 × 844 in light and dark. On the phone the entire 7 HP front and the left side of Play were visible together. Arrow Right moved the comparison within the page. Reload retained the requested version and view. No page overflow, script errors or cable warnings appeared. The harness uses translucent cable silhouettes. The independent lettering check treats those leads as opaque. These observations cover trial renders only. Repeat the harness and built route checks on the final drawings.
+
+## Original scale and interaction checks
 
 - Chromium 156.0.8078.79 at 1440 × 900 and 390 × 844, light and dark. Each configuration exercised 15 comparisons in four views. Both candidates and all 15 references decoded at their expected heights. The comparison strip accepted keyboard scrolling without page overflow. Reload retained the selected key and view. No control legend intersected the opaque vertical cable model. The title at the bottom can sit under leads. Synthetic P061 exposed the expected UP warning and P106 exposed the covered gate labels.
 - In print media all 30 individual sheets returned panel width and height and the 50 mm bar within 0.1 CSS px of the 96 px/in conversion. Check an actual ruler on an unfitted 100% print. The grey screws are full swept envelopes, and the three red marks on each slider are positions of one lamp.
-- The 9 HP Crest Relay B draft passed a narrower screen and was replaced. The 8 HP version keeps all six sockets. A 112 mm centre for the last Play jack put its lower body edge 0.23 mm past the support. Reducing the step to 17.5 mm leaves that centre at 109.5 mm. The 9 HP Spring Return B and Landing Vibrato Core also replace wider first passes.
+- The original 8 HP Crest Relay B comparison replaced a 9 HP draft and kept all six sockets. A 112 mm centre for the last Play jack put its lower body edge 0.23 mm past the support. Reducing the step to 17.5 mm leaves that centre at 109.5 mm. The 9 HP Spring Return B and Landing Vibrato Core also replace wider first passes.
 - The real panel heights in print media ranged from 485.652 to 485.663 CSS px. Bars ranged from 188.970 to 188.974 CSS px. P060-A’s HOME and BACK clearance is a separate support check and says nothing about the printed scale.
 
-## Built route comparison
+## Original built route comparison
 
 The collection is incomplete. I used the unchanged site compiler with D01 and D12 as the local two-group fixture in a disposable copy. The [standard pilot](../site/README.md) exercises D01 and D22 separately. No route registration or site files change in this study.
 

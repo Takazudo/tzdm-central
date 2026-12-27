@@ -59,7 +59,7 @@ def intent(n, a, b):
     return [r.split() for r in routes], [p.split() for p in pairs]
 
 
-def panel(key, play):
+def initial_bank(key, play):
     model, version = key.split("-")
     n = int(model[1:])
     a, b = version == "A", version == "B"
@@ -150,3 +150,44 @@ def panel(key, play):
         if b:
             put("tTURN", 70 if play else w/2, 28 if play else 76, "Reflection")
     return hp, points, dict(signal=paths, pairs=pairs, offsets=offsets, faders=adapter.tracks(points))
+
+
+# These are new Compact trials. The earlier relative contractions stay
+# reproducible via initial_bank, including failed trials at the same HP.
+REVISED = {"P058-Core", "P058-A", "P058-B", "P060-A", "P060-B"}
+
+
+def panel(key, play):
+    hp, points, study = initial_bank(key, play)
+    if play or key not in REVISED:
+        return hp, points, study
+
+    if key.startswith("P058"):
+        # The first contraction left the rate grips overlapping. Keep the
+        # common stop, move only RATEB and retain the step to OVER.
+        for p in points:
+            x = round(p["x"] * widths.WIDTHS[7] / widths.WIDTHS[8], 4)
+            p["x"] = round(x + 0.35, 4) if p["control"] == "sRATEB" else x
+        if key == "P058-B":
+            sockets = {"iRESET": 5.08, "iPLAY": 15.20, "iOPPOSE": 25.32,
+                       "oA": 9.80, "oB": 19.93, "oPASS": 30.08}
+            for p in points:
+                if p["control"] in sockets:
+                    p["x"] = sockets[p["control"]]
+            study["offsets"] = [dict(control="oPASS", dx=0.85, dy=-6.55)]
+    else:
+        # Keep both outer grips off the seams. Drop the third control into
+        # the middle and lower the upper sockets to clear its body and hand.
+        a = key == "P060-A"
+        w = widths.WIDTHS[hp - 1]
+        home = 13.50 if a else 13.00
+        changes = {"iHOME": (home, 95), "iMOVE": (w-home, 95),
+                   "oPOS": (w/2, 110), "oEND": (w-6, 110),
+                   "kBRAKE": (9.2, 68), "bDRIVE": (w-9.2, 68),
+                   "kBACK": (w/2, 80.4), "tTURN": (w/2, 79.5),
+                   "sKNEE": (w-19, 35), "sPEAK": (w-6.5, 35)}
+        for p in points:
+            if p["control"] in changes:
+                x, p["y"] = changes[p["control"]]
+                p["x"] = round(x, 2)
+    return hp - 1, points, study

@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from prototype.shared.contract import digest
-from .fronts import adapter, ladder, panel, render, widths
+from .fronts import REVISED, adapter, ladder, panel, render, widths
 from .playing import PLAY
 
 ROOT = Path(__file__).resolve().parent
@@ -46,6 +46,23 @@ DETAIL = {
 }
 
 
+# Each note describes a fitted alternative to an earlier failed contraction.
+ACCESS = {
+    "P058-Core": "The PLAY lead clears the PASS lettering by 0.861 mm. Lift the upper leads forward when exchanging B.",
+    "P058-A": "Fit B before PLAY. Approach LEAD from the left, check A above the lever and B below it, then reset.",
+    "P058-B": "Fit A, B and PASS before RESET, PLAY and OPPOSE. Bring the upper cords forward over the plug bodies. With all six fitted, follow PASS just right of OPPOSE. Choose Play if the lower plugs need frequent changes.",
+    "P060-A": "Use the gap between HOME and MOVE to locate BACK. Leave the dial still while inserting MOVE and watch the DRIVE tick.",
+    "P060-B": "The outer cords are tangent to the lower plugs in projection. Bring them forward before pulling SHAPE or END. Check both TURN positions with MOVE fitted.",
+}
+REVISION = {
+    "P058-Core": "Moving RATEB right by 0.35 mm preserves the common stop and the higher OVER stop.",
+    "P058-A": "Moving RATEB right by 0.35 mm separates the grips. The A mark still meets the 0.05 mm lever threshold exactly.",
+    "P058-B": "RATEB moves right by 0.35 mm. Restaggering all six sockets puts 0.12 mm between the closest plug bodies. Moving the PASS name right by 0.85 mm leaves 0.298 mm to the OPPOSE shadow.",
+    "P060-A": "Dropping BACK to 80.4 mm and the input pair to 95 mm lets DRIVE turn clear of BACK. HOME and BACK have 0.45 mm body separation.",
+    "P060-B": "Moving TURN down to 79.5 mm clears both grips. At 95 mm the input row stays 15 mm above the sends.",
+}
+
+
 def save(path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
 
@@ -77,6 +94,9 @@ def study(c):
                  for prefix in "io"]
         route = (f"Patch down the left edge, inputs {ports[0]}, then outputs {ports[1]}. Dress the bundle left and down before reaching right."
                  if i else f"Read each row left to right. Inputs {ports[0]} sit above outputs {ports[1]}. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.")
+        if not i and key in REVISED:
+            route = (f"Read left to right. Inputs {ports[0]} sit above outputs {ports[1]}. "
+                     + ACCESS[key])
         layout = dict(id=title, hp=hp, width_mm=widths.WIDTHS[hp], width_source=widths.source(hp),
                       height_mm=128.5, parts=parts, grouping=group, margins=margins,
                       cable_path=route, generator_errors=[])
@@ -92,9 +112,10 @@ def study(c):
     history["lower_hp"], rejects = ladder(c, layouts[0], history["Compact"])
     save(directory/"study.json", history)
     small, large = (l["hp"] for l in layouts)
-    delta = (f"saves {earlier-small} HP over the earlier {earlier} HP sketch" if earlier > small else
-             "retains the earlier width to separate the returning shoulder from the two live grips")
+    delta = f"saves {earlier-small} HP over the earlier {earlier} HP sketch"
     choice = f"Compact at {small} HP saves {large-small} HP against Play and {delta}. {advice}"
+    if key in REVISED:
+        choice += " "+REVISION[key]
     row = dict(key=key, version=1, family=c["family"], scope="proposal", tests="NOT RUN",
                hold=True, circuit_sha256=digest(c), gesture=patch, reject_test=test,
                selection_reason=choice, selected="Compact", layouts=layouts, rejections=rejects,
@@ -125,6 +146,14 @@ def study(c):
               f"The body area alone needs at least {history['lower_hp']} HP. Below, only x positions contract. See the [width method](../README.md).",
               "", "| HP | Limiting test | Actual / required (mm) |", "| --- | --- | --- |"]
     lines += [f"| {r['hp']} | {r['why']} | {measure(r['limit'])} |" for r in rejects]
+    if key in REVISED:
+        old = json.loads((ROOT/"initial-trials.json").read_text())[key]
+        lines += ["", "### Earlier bank", "",
+                  f"Reducing the original {old['hp']} HP arrangement proportionally failed even at {small} HP. "
+                  f"The [first trials](../initial-trials.json) retain those coordinates and limits. "
+                  "The revised bank above changes the relationships at that same width.", "",
+                  "| HP | Earlier limiting test | Actual / required (mm) |", "| --- | --- | --- |"]
+        lines += [f"| {r['hp']} | {r['why']} | {measure(r['limit'])} |" for r in old["rejections"]]
     (directory/"README.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     return row
 

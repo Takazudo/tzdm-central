@@ -4,12 +4,47 @@ from collections import Counter
 from xml.etree import ElementTree as ET
 
 from .build import CIRCUITS, ROOT, VIEWS, digest
-from .fronts import adapter, panel
+from .fronts import REVISED, adapter, initial_bank, ladder, panel
 from .playing import PLAY
 
 CODES = dict(s="C17590043", b="C5440403", k="C5830005", t="C908280",
              i="C56407603", o="C56407603")
 SWITCHES = {"tLEAD": ["A", "B"], "tOFF": ["ON", "OFF"], "tTURN": ["MAN", "AUTO"]}
+
+
+def compare_trials(circuits):
+    """Replay the first 60 misses. Moving controls can rescue a failed width."""
+    original = json.loads((ROOT/"initial-trials.json").read_text())
+    assert digest(original) == "b2c0f2e48bf3f0cf18fc230ac9d96766e0c638238ffc17423ad741c94abcdb3e"
+    assert sum(len(t["rejections"]) for t in original.values()) == 60
+    assert original.keys() == circuits.keys()
+    assert REVISED == {"P058-Core", "P058-A", "P058-B", "P060-A", "P060-B"}
+    for key, c in circuits.items():
+        old = original[key]
+        assert initial_bank(key, False) == (old["hp"], old["parts"], old["intent"])
+        assert ladder(c, old, old["intent"]) == (old["lower_hp"], old["rejections"])
+        if key not in REVISED:
+            continue
+        hp, parts, intent = panel(key, False)
+        assert hp == old["hp"] - 1 == old["rejections"][-1]["hp"]
+        assert intent["signal"] == old["intent"]["signal"]
+        assert intent["pairs"] == old["intent"]["pairs"]
+        assert intent["faders"] == old["intent"]["faders"]
+        assert {(p["control"], p["group"]) for p in parts} == {
+            (p["control"], p["group"]) for p in old["parts"]}
+        report = adapter.diagnose(c, hp, parts, intent)
+        assert not report.failures() and not report.warnings
+        if key == "P058-B":
+            from shapely.geometry import box
+            from panels import panel_art as art
+            candidate, _ = adapter.build(c, hp, parts, intent)
+            oppose = next(p for p in parts if p["control"] == "iOPPOSE")
+            lead = box(oppose["x"]-2, oppose["y"], oppose["x"]+2, 128.5)
+            legend = next(art.text(x, y, text, size)
+                          for part, x, y, text, size in art.labels(candidate) if part.ref == "oPASS")
+            assert round(legend.distance(lead), 3) == 0.298
+            assert report.limits["plug"]["actual_mm"] == 0.12
+    print("Replayed 60 original contractions and 5 narrower alternatives")
 
 
 def check():
@@ -18,6 +53,8 @@ def check():
     rows = json.loads((ROOT/"records.json").read_text())
     assert len(rows) == len(PLAY) == 15
     assert {r["key"] for r in rows} == circuits.keys() == manifest.keys() == PLAY.keys()
+    compare_trials(circuits)
+    assert sum(len(r['rejections']) for r in rows) == 55
     counts = Counter()
     for row in rows:
         key = row["key"]

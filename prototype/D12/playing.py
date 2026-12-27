@@ -44,10 +44,10 @@ PLAY = {
         "Watch PASS with both outputs fitted. Compare both starting orders with the rate pair untouched, then increase OVER beside ROUND. Reject a hidden A or B switch mark, a rate bump or a live flip that issues a pulse.",
         "Choose for a composed opening. Keep the lever away from the hand that rides the overlap."),
     "P058-B": (
-        "Patch A and B to matched scope channels and PASS to a counter. Hold PLAY high and reset. At B’s parked trough raise OPPOSE. The B trace should jump toward the same high resting level as A without a new transfer.",
+        "Patch A and B to matched scope channels and PASS to a counter. Set OVER and ROUND low. Hold PLAY high and reset. At the first transfer mark A’s resting crest. At the next transfer B parks at its trough and A starts down. Raise OPPOSE during B’s rest. Compare the new B level with the earlier A crest.",
         "Only the smoothed B output changes to its complement about 2.5 V. The ownership circuit still sees the original wave. A live polarity step may be audible.",
-        "Fit all six leads. Identify OPPOSE by sight, set both rates and vary OVER beside ROUND. With B parked, toggle the gate twice. Reject a disturbed rate, an extra PASS or two settled readings that fail to sum to about 5 V.",
-        "Keep as a comparison of output and stored state. Avoid an exposed pitch destination unless the step is wanted."),
+        "Fit all six leads. Find OPPOSE, set both rates and ride OVER beside ROUND. Return OVER to minimum. Count one normal PASS per handover. Between handovers, toggle OPPOSE twice while B remains parked. Reject a rate bump, any additional PASS caused by OPPOSE or a pair of settled B readings with the gate low and high that fail to sum to about 5 V.",
+        "Choose Compact for a fixed six-lead patch and Play for frequent swaps. Avoid an exposed pitch destination unless the step is wanted."),
     "P059-Core": (
         "Feed a long note gate to GATE, a fixed voltage to TIME and attenuated VIB to pitch. Start FAST high and SLOW low. Centre SKEW, open DEPTH and raise WAIT and OPEN together. Listen for a quick shimmer to grow broader and slower.",
         "WAIT delays the change and OPEN stretches it. One ramp drives both changes. RAMP shows progress, even at low DEPTH where a shallow motion can remain.",
