@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Playground · tzdm</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/docs/playground/#patch-book" aria-label="tzdm patch book">tzdm</a>
+  <button id="power">Start</button>
+  <button id="panic">Panic</button>
+  <span id="audio" role="status"></span>
+  <button id="lessons" aria-haspopup="dialog"><span></span></button>
+  <button id="undo">Undo</button>
+  <button id="parts" aria-haspopup="dialog">Controls</button>
+  <button id="menu" aria-label="More actions" aria-haspopup="dialog">•••</button>
+</header>
+<main>
+  <div id="stage" tabindex="0" role="region" aria-label="Rack. Arrows pan, plus and minus zoom, F fits all.">
+    <div id="world"></div>
+  </div>
+  <div id="strip">
+    <div id="keys" role="group" aria-label="Hold a note">
+      <button data-note="60" aria-label="Note 60">60</button>
+      <button data-note="72" aria-label="Note 72">72</button>
+    </div>
+    <button id="monitor" aria-haspopup="dialog"></button>
+    <canvas width="320" height="72" aria-label="Monitor waveform"></canvas>
+  </div>
+  <div id="feedback">
+    <div id="message" role="status"></div>
+    <button id="cancel" hidden>Cancel</button>
+    <button id="inspect" aria-label="Selected part actions" aria-haspopup="dialog" hidden>•••</button>
+  </div>
+  <div id="tools">
+    <button id="fine" aria-pressed="false">Fine</button>
+    <button id="out" aria-label="Zoom out">−</button>
+    <button id="scale" aria-label="Actual size"></button>
+    <button id="in" aria-label="Zoom in">+</button>
+    <button id="fit">Fit</button>
+  </div>
+  <section id="sheet" role="dialog" aria-labelledby="heading" hidden>
+    <div class="top"><h2 id="heading"></h2><button id="close">Close</button></div>
+    <p role="alert" id="problem"></p>
+    <div id="items"></div>
+  </section>
+</main>
+<input hidden type="file" accept=".json,application/json" id="file">
+<article id="print"></article>
+<noscript>Enable JavaScript to play, or read the <a href="/docs/playground/#patch-book">patch book</a>.</noscript>
+</body>
+</html>

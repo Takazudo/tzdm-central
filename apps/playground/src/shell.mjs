@@ -1,0 +1,413 @@
+import { lesson } from '@tzdm/contracts/lesson'
+import { voiceLesson } from '@tzdm/contracts/voice-lesson'
+import { limits, openPatch } from '@tzdm/contracts/rack-v3'
+import { createSession } from '@tzdm/editor/session'
+import { adjust } from '@tzdm/editor/commands'
+import { createAudioPort } from '@tzdm/web-audio/session'
+import { byId, rackView, valueText } from './rack.mjs'
+import { gestures } from './gestures.mjs'
+import { notes } from './notes.mjs'
+
+const lessons = [lesson, voiceLesson].map(({ title, patch }, i) => {
+  const input = JSON.stringify(patch)
+  return { title: '0' + (i + 1) + ' · ' + title, input, rack: openPatch(input).rack }
+})
+const storage = {
+  getItem: key => localStorage.getItem(key),
+  setItem: (key, text) => localStorage.setItem(key, text),
+}
+const session = createSession({ audio: createAudioPort(), storage, now: () => performance.now(), onError: reportError })
+const view = rackView(session, PANEL_INDEX)
+const keys = notes(session, error)
+const stage = byId('stage'), sheet = byId('sheet'), items = byId('items')
+const power = byId('power'), canvas = byId('strip').querySelector('canvas')
+const ctx = canvas.getContext('2d')
+const fine = () => byId('fine').ariaPressed === 'true'
+const input = gestures(session, view, { context, select, edit, reset, error, fine, dismiss })
+let selected, returnTo, message, probe, lastRevision, previousPhase
+const state = () => session.state
+const locked = () => state().pending || state().audio.phase === 'starting'
+
+function error(reason) {
+  if (reason?.name === 'AbortError') return
+  const text = reason?.message || 'Action unavailable'
+  if (!sheet.hidden) problem(text)
+  else say(text)
+}
+
+function problem(text) {
+  byId('problem').textContent = text
+  sheet.scrollTop = 0
+}
+
+function say(text) {
+  message = text
+  feedback()
+}
+
+function feedback() {
+  const s = state()
+  const status = s.mode === 'legacy' ? 'Legacy playback · read only'
+    : s.storageError ? 'Unsaved · Download JSON' : s.recovery ? 'Local copy protected' : ''
+  let value = ''
+  if (selected?.param) value = selected.part.spec.label + ' · ' + selected.hit.ariaValueText
+  else if (selected) value = selected.part.name + ' · ' + selected.reason
+  byId('message').textContent = [status, message || value || (s.pending ? 'Applying…' : '')].filter(Boolean).join(' · ')
+  byId('inspect').hidden = !selected
+  byId('cancel').hidden = !s.gesture
+  byId('feedback').hidden = !byId('message').textContent && !selected && !s.gesture
+}
+
+function select(item) {
+  selected?.hit.classList.remove('selected')
+  selected = item
+  item?.hit.classList.add('selected')
+  if (state().mode === 'physical') session.select(item?.part.address ?? item?.module ?? null)
+  say('')
+}
+
+function dismiss(restore = true) {
+  if (sheet.hidden) return
+  sheet.hidden = true
+  if (probe) {
+    clearInterval(probe)
+    probe = null
+    if (state().audio.phase === 'running' && !state().audio.muted && !state().pending)
+      session.observe([]).catch(error)
+  }
+  if (restore) {
+    const target = returnTo?.isConnected ? returnTo : stage
+    target.focus({ preventScroll: true })
+    if (view.items.has(target)) view.reveal(target)
+  }
+}
+
+function show(heading, content, origin) {
+  const previous = sheet.hidden ? document.activeElement : returnTo
+  dismiss(false)
+  returnTo = origin ?? previous
+  byId('heading').textContent = heading
+  byId('problem').textContent = ''
+  items.replaceChildren(...content)
+  sheet.hidden = false
+  sheet.scrollTop = 0
+  const focus = items.querySelector('input,button:enabled,a') ?? byId('close')
+  focus.focus({ preventScroll: true })
+  if (focus instanceof HTMLInputElement) focus.select()
+}
+
+function el(tag, text = '') {
+  const node = document.createElement(tag)
+  node.textContent = text
+  return node
+}
+function button(label, click, disabled = false) {
+  const node = el('button', label)
+  node.type = 'button'
+  node.disabled = disabled
+  node.onclick = click
+  return node
+}
+function actions(...nodes) {
+  const row = el('div')
+  row.className = 'actions'
+  row.append(...nodes)
+  return row
+}
+function link(label, href) {
+  const node = el('a', label)
+  node.href = href
+  return node
+}
+
+async function command(action) {
+  try {
+    await session.dispatch(action)
+    dismiss()
+    say('')
+  } catch (reason) { error(reason) }
+}
+function edit({ module: id, part }, value) {
+  return command({ type: 'set', id, key: part.id, value })
+}
+function reset({ module: id, part }) {
+  return command({ type: 'default', id, key: part.id })
+}
+function toggleFine() {
+  byId('fine').ariaPressed = !fine()
+}
+function valueEditor(item) {
+  const { spec } = item.part
+  const field = el('input')
+  field.type = 'text'
+  field.inputMode = 'decimal'
+  field.ariaLabel = spec.label + ' in ' + spec.unit
+  field.setAttribute('aria-describedby', 'problem')
+  field.value = item.value
+  const form = el('form')
+  const apply = el('button', 'Apply')
+  apply.className = 'apply'
+  function read() {
+    let text = field.value.trim()
+    if (text.toLowerCase().endsWith(spec.unit.toLowerCase())) text = text.slice(0, -spec.unit.length).trim()
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text) ||
+        !(Number(text) >= spec.min && Number(text) <= spec.max)) {
+      field.setAttribute('aria-invalid', 'true')
+      problem('Enter ' + spec.min + ' to ' + spec.max + ' ' + spec.unit + '.')
+      field.focus({ preventScroll: true })
+      return
+    }
+    field.removeAttribute('aria-invalid')
+    byId('problem').textContent = ''
+    return Number(text)
+  }
+  form.onsubmit = e => {
+    e.preventDefault()
+    const value = read()
+    if (value !== undefined) edit(item, value)
+  }
+  function step(delta) {
+    const value = read()
+    if (value !== undefined) field.value = adjust(spec, value, delta, fine())
+  }
+  const slow = button('Fine', () => { toggleFine(); slow.ariaPressed = fine() })
+  slow.ariaPressed = fine()
+  form.append(el('label', spec.min + ' – ' + spec.max + ' ' + spec.unit + ' · ' + spec.taper), field,
+    actions(button('Decrease', () => step(-.01)), slow, button('Increase', () => step(.01))),
+    actions(button('Reset · ' + valueText(spec.default, spec), () => reset(item)), apply))
+  show(item.label, [form, el('p', item.part.address + ' · Drag vertically. Hold Shift for fine adjustment.'),
+    button('Show on panel', () => { dismiss(); view.reveal(item.hit, true) }),
+    button('Macro binding', () => binding(item)), button('Help', help)], item.hit)
+}
+
+function binding(item) {
+  const { macros } = state().active.bindings
+  const rows = [el('p', 'Choose an empty macro slot or remove this binding. This only records the target in the patch.')]
+  for (let slot = 1; slot <= limits.macros; slot++) {
+    const existing = macros.find(m => m.slot === slot)
+    const bound = existing?.target === item.part.address
+    const label = bound ? 'Unbind' : existing ? existing.target ?? 'Orphaned' : 'Bind'
+    const target = bound ? null : item.part.address
+    rows.push(button('Macro ' + slot + ' · ' + label, () => command({ type: 'macro', slot, target }), !!existing && !bound))
+  }
+  show(item.label, rows, item.hit)
+}
+
+function context(item, module) {
+  if (!item) return module ? partList(module) : menu()
+  select(item)
+  if (item.param) return valueEditor(item)
+  const { part, reason } = item
+  const rows = [el('p', reason)]
+  if (part.group === 'params') rows.push(el('p', valueText(item.value, part.spec)))
+  const port = part.spec?.direction && part.address
+  const reading = el('p')
+  if (port) {
+    const cables = state().active.sound.cables.filter(c => c.from === port || c.to === port)
+    rows.push(el('p', port), ...cables.map(c => el('p', c.from + ' → ' + c.to)))
+    if (!cables.length) rows.push(el('p', part.spec.normalFrom ? 'Normal from ' + part.spec.normalFrom : 'Unpatched'))
+    rows.push(reading)
+  }
+  rows.push(button('Show on panel', () => { dismiss(); view.reveal(item.hit, true) }))
+  show(item.label, rows, item.hit)
+  if (port) {
+    let generation
+    function update() {
+      const { audio, pending, mode } = state()
+      if (mode === 'physical' && audio.phase === 'running' && !audio.muted && !pending) {
+        if (audio.generation !== generation) {
+          generation = audio.generation
+          session.observe([port]).catch(error)
+        }
+      } else generation = undefined
+      const v = session.voltage(port)
+      reading.textContent = v.status === 'live'
+        ? (v.last >= 0 ? '+' : '') + v.last.toFixed(3) + ' V · ' + Math.round(v.ageMs) + ' ms'
+        : v.status
+    }
+    update()
+    probe = setInterval(update, 50)
+  }
+}
+
+function partList(module) {
+  const rows = []
+  for (const item of view.items.values()) {
+    if (module && item.module !== module) continue
+    const detail = item.param ? item.hit.ariaValueText : item.reason
+    rows.push(button(item.label + ' · ' + detail, () => context(item)))
+  }
+  show(module ?? 'Controls & jacks', rows.length ? rows : [el('p', 'Empty rack')])
+}
+
+function choose() {
+  show('Lessons', lessons.map(({ title, input, rack }) => {
+    const hp = rack.sound.modules.reduce((sum, m) => sum + PANEL_INDEX.faces[m.variant].hp, 0)
+    return button(title + ' · ' + hp + ' HP · ' + rack.sound.cables.length + ' cables', () => replace(input))
+  }))
+}
+
+async function replace(input, ticket) {
+  if (state().dirty) {
+    show('Replace unsaved patch?', [button('Keep editing', () => dismiss()), button('Download JSON', download),
+      button('Replace patch', () => open(input, ticket))])
+  } else await open(input, ticket)
+}
+async function open(input, ticket) {
+  try {
+    await session.dispatch({ type: 'open', input }, ticket)
+    dismiss(false)
+    stage.focus()
+    say(state().mode === 'legacy' ? 'Download JSON to keep the original or Undo to go back.' : 'Opened · Save locally to keep')
+  } catch (reason) { error(reason) }
+}
+
+function download() {
+  const node = link('Download', URL.createObjectURL(new Blob([session.exportText()], { type: 'application/json' })))
+  node.download = 'tzdm-rack.json'
+  node.click()
+  setTimeout(() => URL.revokeObjectURL(node.href), 1000)
+}
+byId('file').onchange = async e => {
+  const file = e.target.files[0]
+  e.target.value = ''
+  if (!file) return
+  try {
+    const ticket = session.capture()
+    if (file.size > limits.bytes) throw new Error('Patch exceeds 128 KiB')
+    await replace(new Uint8Array(await file.arrayBuffer()), ticket)
+  } catch (reason) { error(reason) }
+}
+
+function monitor() {
+  const rows = [button('Silent', () => command({ type: 'monitor', address: null }))]
+  for (const { part } of view.items.values()) {
+    if (part.group === 'outputs') rows.push(button(part.address, () => command({ type: 'monitor', address: part.address })))
+  }
+  show('Monitor output', state().mode === 'physical' ? rows : [el('p', 'Legacy playback · read only')])
+}
+function help() {
+  show('Play the rack', [
+    el('p', 'Start with the volume low. Lesson 01 loops. For 02, hold a note with a finger, Space or Enter. Panic mutes the rack. Resume explicitly. Escape stops audio.'),
+    el('p', 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
+    el('p', 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
+    el('p', 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
+    link('Read the patch book', '/docs/playground/#patch-book'),
+  ])
+}
+function menu() {
+  const s = state()
+  const visible = !byId('strip').hidden
+  const wires = document.querySelector('.wire')
+  const rows = [
+    actions(button('Undo', () => command({ type: 'undo' }), !s.undoDepth), button('Redo', () => command({ type: 'redo' }), !s.redoDepth)),
+    button('Lessons', choose), button('Controls & jacks', () => partList()),
+    button('Monitor output', monitor),
+    actions(button('Fit all', () => { dismiss(false); view.fit(true) }), button('Actual size', () => { dismiss(false); view.actual() })),
+    button(visible ? 'Hide notes & scope' : 'Show notes & scope', () => { byId('strip').hidden = visible; dismiss() }),
+    button(wires.style.display ? 'Show cables' : 'Hide cables', () => { wires.style.display = wires.style.display ? '' : 'none'; dismiss() }),
+    button('Open JSON', () => byId('file').click()), button('Download JSON', download),
+    button('Save locally', () => {
+      try { session.save(); dismiss(); say(state().dirty ? 'Save failed' : 'Saved') } catch (reason) { error(reason) }
+    }, s.mode !== 'physical'),
+    button('Print patch', () => window.print()), button('Help', help), link('Patch book', '/docs/playground/#patch-book'),
+  ]
+  if (s.mode === 'legacy') {
+    rows.unshift(el('p', 'One output feeds multiple inputs. Download JSON keeps the original file.' +
+      (s.undoDepth ? ' Undo restores the previous patch.' : '')))
+  }
+  if (!byId('keys').hidden && s.audio.phase === 'running' && !s.audio.muted) {
+    for (const note of [60, 72]) {
+      const key = 'action-' + note
+      rows.push(actions(button('Press ' + note, () => keys.press(key, note)), button('Release ' + note, () => keys.release(key))))
+    }
+  }
+  show('Rack actions', rows)
+}
+
+function render(s) {
+  const { phase, muted, sampleRate } = s.audio
+  const running = phase === 'running'
+  if (phase !== previousPhase) {
+    if (!running) {
+      input.clear()
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+    }
+    previousPhase = phase
+    message = phase === 'error' ? 'Audio unavailable · Retry' : ''
+  }
+  power.textContent = running || phase === 'starting' ? 'Stop' : phase === 'error' ? 'Retry' : 'Start'
+  byId('panic').textContent = muted && running ? 'Resume' : 'Panic'
+  byId('audio').textContent = running ? muted ? 'Muted' : sampleRate + ' Hz' : phase
+  keys.render(s)
+  byId('undo').disabled = !s.undoDepth || locked()
+  if (s.revision !== lastRevision || s.gesture || selected) view.render(s)
+  if (s.revision !== lastRevision) {
+    lastRevision = s.revision
+    if (!selected?.hit.isConnected) selected = null
+    const { modules, cables, monitor } = s.active.sound
+    const match = lessons.find(l => JSON.stringify(l.rack.sound.modules.map(m => [m.id, m.model, m.revision])) ===
+      JSON.stringify(modules.map(m => [m.id, m.model, m.revision])))
+    const title = match?.title ?? 'Custom rack'
+    byId('lessons').firstElementChild.textContent = title
+    byId('monitor').textContent = monitor ?? 'Silent'
+    byId('keys').hidden = !modules.some(m => m.revision === 2 && ['tzdm-osc', 'tzdm-ar'].includes(m.model))
+    byId('print').textContent = [title, 'Monitor · ' + (monitor ?? 'Silent'), '',
+      ...modules.map(m => m.id + ' · ' + m.model + ' · ' + Object.entries({ ...m.fixed, ...m.params }).map(([k, v]) => k + ' ' + v).join(', ')),
+      '', ...cables.map(c => c.from + ' → ' + c.to)].join('\n')
+  }
+  feedback()
+}
+
+session.onScope(({ samples }) => {
+  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  ctx.beginPath()
+  ctx.strokeStyle = getComputedStyle(canvas).color
+  ctx.lineWidth = 2
+  for (let i = 0; i < samples.length; i++) ctx.lineTo(i / samples.length * canvas.width, (.5 - samples[i] * 1.95) * canvas.height)
+  ctx.stroke()
+})
+session.subscribe(render)
+render(state())
+
+byId('power').onclick = async () => {
+  try {
+    if (['running', 'starting'].includes(state().audio.phase)) session.stop()
+    else await session.start()
+  } catch (reason) { error(reason) }
+}
+byId('panic').onclick = async () => {
+  input.clear()
+  try {
+    const { phase, muted } = state().audio
+    if (phase === 'stopped' || phase === 'error') session.stop()
+    else if (muted) await session.resume()
+    else await session.panic()
+  } catch (reason) { session.stop(); error(reason) }
+}
+byId('lessons').onclick = choose
+byId('parts').onclick = () => partList()
+byId('undo').onclick = () => command({ type: 'undo' })
+byId('inspect').onclick = () => context(selected)
+byId('menu').onclick = menu
+byId('close').onclick = () => dismiss()
+byId('cancel').onclick = input.cancel
+byId('fine').onclick = toggleFine
+byId('in').onclick = () => view.navigate(0, 0, 1.25)
+byId('out').onclick = () => view.navigate(0, 0, .8)
+byId('fit').onclick = () => view.fit(true)
+byId('scale').onclick = view.actual
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { input.cancel(); dismiss(); return }
+  if (e.target instanceof HTMLInputElement) return
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+    e.preventDefault()
+    if (!locked()) command({ type: e.shiftKey ? 'redo' : 'undo' })
+  }
+})
+document.addEventListener('focusin', e => {
+  if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('header')) dismiss(false)
+})
+document.addEventListener('pointerdown', e => {
+  if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('#panic,#power')) dismiss(false)
+}, true)
