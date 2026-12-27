@@ -59,6 +59,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | 11 R1 to ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | vcoR | assembly |
 | engine | 6 to 7 | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | vcoC | assembly |
 | engine | PC2 to INERT low end | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | pcFeed | assembly |
+| engine | sense to loop | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | lead | assembly |
 | engine | RATE to preset source | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | unresolved | 1 | preset | assembly |
 | engine | Loop memory | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | loop0 | assembly |
 | engine | Loop memory | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | loop1 | assembly |
@@ -108,7 +109,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pathcmp1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathcmp1VCC | assembly |
 | engine | cmp sections | LM393BIPWR | See limits, no nominal passive tolerance | 36 V supply limit, common mode ≤ VCC minus 2 V over temperature | Texas Instruments | LM393BIPWR | TSSOP-8 (PW) | C2869777 | unresolved | 1 | pathcmp1 | assembly |
 
-Proposed fitted total 139
+Proposed fitted total 140
 
 - Separate finish · 1 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

@@ -27,11 +27,81 @@ A block label is a functional boundary. Multiple blocks on one board may use dif
 * **Output.** Each gate takes the local-feedback driver recipe for an uncompensated 1.5 kΩ series resistance. At 100 kΩ nominal loaded highs are 4.926 V and 3.153 V for 5 and 3.2 V. The 15 µs cable RC at 10 nF leaves about 46 time constants in a 700 µs pulse. A CV uses 100 kΩ remote sense and 1 nF local feedback. Allow about 691 µs to 0.1% on a 100 µs first-order estimate. Check at 0, 1 and 10 nF. At 5 V into 100 kΩ require 5.075 V before the limiter. A 12 V ground fault draws ≤8.09 mA in this model. A 24 V opposed fault gives 0.388 W against a 0.4 W design screen. One sourcing quad at 14.1 mA and 24 V has a conservative 31.4 °C rise at 92.6 °C/W. Add fault current to each rail estimate separately. A sustained fault can exceed 96 mA. Reject ringing, a false pulse on removal or failure to recover within 2 ms of a valid drive.
 * **Boards.** Keep exposed signal interfaces on front. The engine carries protected power, timing, guarded memories and logic. The only rheostat crossing carries correction current before the isolation switch. The storage node stays local. Check input and lamp return bounce, use the counted ground contact and keep high-impedance paths away from logic. The nominal mate height is 3.2 + 8.5 = 11.7 mm against 12 mm posts. Tolerances can consume another 0.48 mm. Check engagement and bending with the actual keyed cable and the separately counted mounting parts. No placement or depth claim follows.
 
-## Processor qualification for Divider Chords
+## Elastic storage and period
+
+The independent [timing model](review.py) solves the threshold crossing with leakage of either sign. At 2 Hz, measure from DOWN with a nominal 1.54 ms erase. The old 95 nF minimum store moved the 75% crossing to 369.06…381.93 ms under the 16.4 nA screen. Retain the **375 ±5 ms** target. Each version now holds the target on three parallel 100 nF capacitors. Count three insulation paths, three track switches, one reset switch, one follower and one board allowance. At the 5.1 V screen this gives (3 × 1.02 + 4 × 0.14 + 15 + 0.10) nA / 285 nF = 65.7 mV/s. Solving 1.54 ms + 3.75 V / (5 V / 498.46 ms ± 65.7 mV/s) gives 372.95…377.85 ms for the free ramp. Include the comparator, loading and drift of the integrator before accepting this. At 7 V use 1.4 nA per capacitor at 5 GΩ. The warm insulation limit is unknown.
+
+Each additional capacitor has a parallel switched 1.5 kΩ charging path, so the worst assumed acquisition product is unchanged. The single reset path takes up to 6.764 ms to 0.1% with five capacitors. Require RESET ≥10 ms. The −2 to +7 V target transition can demand 3 × 9 V / 1485 Ω = 18.2 mA briefly. The five-arm period store can demand 16.9 mA at a 5 V step. In B these occur in successive windows. Check driver recovery, switch current, simultaneous oscillator erase, reference disturbance and thermal duty. The divider adds up to 12 mA per rail and an estimated 288 mW at ±12 V before load. With 95.22 mA continuous estimated on positive, less than 1 mA remains below the conditional screen. Charging can exceed it. Reject if hot operation or repetitive pulses trip protection.
+
+### Shared phase in B
+
+At a 400 ms preceding period and 8 V/s, a raw ramp formerly supplied only 0.75 × 8 × (0.400 − 0.002947) = 2.382 V. Instead, reserve RATE for the normal clock and store the interval separately. With a patched clock RATE cannot change the phase. Capture the entire elapsed interval even if the output sweep has already reached its limit. The following examples use settled controls, zero MOVE, 75% LATE and a 3.087 ms blank. The period voltage is 2.273 V/s times the unblanked interval. The first cycle uses 0.902 V after reset.
+
+| Sequence | Prediction in use | RAMP and UP | Next prediction |
+| --- | --- | --- | --- |
+| Reset then static SYNC | initial | low until fresh rise | initial |
+| First interval 400 ms | initial | 3.75 V at 300.63 ms | 400 ms |
+| Extend to 500 ms | 400 ms | 3.75 V at 300.77 ms, 5 V by 400 ms | 500 ms |
+| Shorten to 200 ms | 500 ms | about 1.98 V when interrupted, no UP | 200 ms |
+| Wait 3 s | 200 ms | one UP at 150.77 ms, hold 5 V after reaching the prediction | keep 200 ms ideally, timeout rejects the long capture |
+| Next complete 400 ms | retained | one UP, then reload at the next rise | 400 ms |
+
+The height store uses five 100 nF parts. Its 475 nF minimum sees a screen of 5 × 1.02 + 6 × 0.14 + 15 + 0.10 = 21.04 nA. Solve 5mt = (H ± 0.0443(t + 0.001547))(3.75 ± 0.0657t) with elapsed active time t in seconds, slope m and preceding height H. Add blanking to obtain DOWN-relative time. The four sign combinations give 294.98…306.84 ms for 400 ms and **368.07…383.88 ms at 500 ms**. The latter fails the original 2 Hz timing screen. Hold for hot retention, including long gaps where a decaying denominator could select the initial value, and test through both polarities before approving the integrator alternative. No timing limit is relaxed.
+
+Use [AD734 Rev E](https://www.analog.com/media/en/technical-documentation/data-sheets/ad734.pdf), pp. 4, 11, 14–15 Fig. 29 and 19, SHA-256 `08e0470e855c35ada665531989bde5304cf6d159dd9b5ef761d37af39a8b18e1`. [Mouser catalog 648 p. 488](https://www.mouser.com/catalog/catalogusd/648/488.pdf) identifies 584-AD734ANZ, historical distributor evidence inspected 27 December 2026. Verify an active sourcing and through-hole assembly route. Use direct denominator control at DD high, a follower servo driving U0 with feedback at U1 via two series 1 MΩ, U2 grounded. Drive Y1 from +REF. Clamp X1 to the smaller of elapsed and U, so nominal X/U ≤1 within the specified 1.25 limit. The 0.224…5 V operating proposal stays within the 10 mV…10 V denominator range. Recheck the dynamic ratio during switching, servo stability, error near the lower limit, input loading, ±11.3 V headroom and recovery as the two stores change. The grounded output during transfer masks disturbances only if the stages recover before enabling UP.
+
+## Flywheel loop
+
+Use the same tracking model for Core, A in ONE and B. DOUBLE in TWO changes feedback to HALF. [The event model](review.py) integrates the VCO phase between the next reference edge and the next LOCAL crossing, resolving the latter by bisection. A reference rise increments the phase detector state, a feedback rise decrements it and coincident edges cancel. Saturate to −1, 0 or +1 corresponding to sink, float or source. Start the 4→5 Hz step aligned, floating, with capacitor voltage 4N/K. Use N = 64 or 128, a provisional linear K = 200 Hz/V and a 5 V supply.
+
+With feed R including switch and driver, series damping D, stored voltage V and active detector rail A, the capacitor approaches A exponentially with τ = (R + D)C. The oscillator senses A + (V − A)R/(R + D) exp(−t/τ). Phase advance in cycles is K/N times its time integral. In float use KV/N and leave storage unchanged. For example in ONE at low inertia the first new reference edge at 200 ms starts sourcing from V = 1.28 V. Feedback at 220.493 ms releases the drive at 1.47043 V. The next source interval from 400 to 417.449 ms leaves 1.62486 V. The lead resistor changes phase even before that stored voltage catches up.
+
+| Feedback and R | Best maximum period error in eight consecutive cycles, D = 0 | First eight within 1%, D = 4.7 kΩ | Final stored V at 15 s | Final maximum LOCAL error |
+| --- | --- | --- | --- | --- |
+| ÷64, 5050 Ω | 5.4692% | 3.200 s | 1.6000 | <0.0001% |
+| ÷64, 15050 Ω | 6.9561% | 4.801 s | 1.6000 | 0.0001% |
+| ÷128, 5050 Ω | 4.3457% | 4.000 s | 3.2000 | <0.0001% |
+| ÷128, 15050 Ω | 6.2226% | 7.600 s | 3.1995 | 0.0395% |
+
+Evaluate eight feedback periods and the corresponding eight or sixteen final LOCAL periods. Twelve separate starts at half-cycle offset with 0.5, 2.5 or 4.5 V preset and a 4 Hz reference reach their first window by 9.752 s. The step sweep uses K = 100, 150, 200, 250 and 300 Hz/V, both divisors, both inertia ends, 8 or 12 kΩ track, 4653 or 4747 Ω independently for each fixed resistor, 100 or 1350 Ω total switch plus driver and 20 or 44 µF effective storage. These are sensitivity assumptions. Of 640 combinations (including repeated zero-track cases), 576 reach the window by 11.61 s with final periods in tolerance. **64 fail tuning** because K = 100 and ÷128 would require 5.12 V even at 4 Hz. HOLD also misses the 5% drift limit in the high-gain, low-capacitance example. Physical capture remains open pending actual VCO curve, bias and leakage, comparator dead zone, ripple, logic delays and edge-order measurements. Eight settled 4 Hz COAST cases at 200 Hz/V, 20 µF, ±1 µA and both inertia ends and divisors recover their first window by 9.749 s after reconnection. Integrate the linearly changing held frequency over 1 s. Allow feedback to set sink during the gap and the returning REF edge to cancel it. Another edge order or contact delay can change this state. Verify recovery with both signs of phase error. Never infer lock from a missing comparison.
+
+## Fan selection
+
+The last fired voice must own VALUE even at closer separations than the 250 µs trial. The pairwise flag model checks both orders at 500, 250, 100, 20 and 2 µs separation, a simultaneous pair, a restrike 3 µs into a group and KILL before and after selection. The trailing sample nominally completes about 7.6 µs after the latest event. Check that the 69 µs retirement guard exceeds this and clears the old flags and delayed END before reload releases. KILL must clear selection immediately, with discharge of the bus and CV driver verified separately.
+
+**Physical hold.** At 0.5 µs separation with FOUR first, the delayed comparison can still pick FOUR over the later THREE. FOUR, THREE, TWO at 0, 0.5 and 1 µs can even leave no unique winner. Check latch setup, RC threshold spread, narrow gaps between windows, feedback to the control loads and switch overlap during restrike. Reject missed updates or dropouts. The ideal tie rule does not resolve physical skew.
+
+## Gate Tailor interruptions
+
+Use the 1.5 kΩ erase path of the playback integrator for the short-window test. The former 1.4 ms window could shrink to 1.3167 ms against 1.3527 ms required. The new 1.54 ms attack gives 1.4484 ms minimum under the RC-only assumptions. At that corner the timer coefficient must exceed 1.3527 / (22 × 0.1 × 0.99 × 0.95) ≈ 0.654 before recovery time. The 1 kΩ save paths still require only 0.980 ms. Even B has 5 − 2 × 1.4 × 1.01 × 1.05 − 0.2 = 1.831 ms remaining for record erase if the combined handoff guards stay within 0.2 ms. Test actual coefficient, asynchronous clear recovery, cap latch priority and both reset phases.
+
+With CEIL at 40 ms, raise to 120 ms after 60 ms of a 90 ms input. The capped flag keeps 40 ms through release. After 10 ms low, an 80 ms input can charge for 80 ms again. For the CUT test the third attack at 600 ms starts a 120 ms copy, the input falls at 620 ms and a new rise at 630 ms must truncate the copy. A continuous high input cannot supply that fourth attack.
+
+## Controller startup
 
 The [controller recipe](../circuit-tools/recipes.py) budgets rack isolation, TPS562208DDCR buck, 4.5 V reservoirs, series diode, AP7365-WG-7 set near 3.208 V, filtered ADC supply even though unused, core converter, crystal and service. Retain 14 individual 100 nF and four 4.7 µF bypass or reservoir positions for RP2354B. Use 15 pF on each crystal leg, giving about 7.5 pF plus stray load. Check for 10 pF effective and adequate startup drive. The BOOT and RUN buttons are internal service parts. SWCLK and SWDIO are on 33 and 34 with ground between signals at the header. Leave USB disconnected. Use 1 kΩ series service paths. Verify the 10 kΩ reset bias and boot strap before relying on recovery.
 
 Budget 30 mA total after conversion including divider and GPIO loads. At 80% buck efficiency, 4.5 × 30 / (11.3 × 0.8) ≈ 14.94 mA at the rack. Allow 18 mA including overhead. LDO heat at a 4.2 V input is about 30 mW before quiescent current. This budget is a **requirement**. At the recipe's 100 mA stress point allow about 60 mA from the rack, adding 42 mA and exceeding the PTC screen in every Chords version. Verify regulator startup and 0.39 A RMS, 1 A peak buck-coil screens separately. Reject the controller power choice if actual boot or continuous current exceeds the budget.
+
+Allocate the 30 mA target as 24 mA for the controller including core conversion, ≤2.24 mA for seven 10 kΩ flag and gate pulls, ≤0.64 mA for two comparator pulls, 0.80 mA for the LDO adjust pair, and 2.32 mA for quiescent current, reset, tolerances and other loads. These are design allocations. The buck feedback and enable networks draw another 4.5/58.7 ≈ 0.077 mA on 4V5 and 11.3/122 ≈ 0.093 mA at the rack, included in converter overhead. Verify reset and clock start with all three logic domains and the 48 MHz target. A 0.5 s scheduling allowance cannot bound the current at power-on.
+
+| Version | Rack positive at the 30 mA target | At 100 mA converter load with 10 mA rack reserve | Excess over 96 mA before inrush |
+| --- | --- | --- | --- |
+| Core | 81.853 mA | 123.853 mA | 27.853 mA |
+| A | 83.983 mA | 125.983 mA | 29.983 mA |
+| B | 87.916 mA | 129.916 mA | 33.916 mA |
+
+For the processor recipe alone, estimate reservoir charge using nominal Q = CV. Keep these separate by rail and do not sum downstream currents as rack current.
+
+| Node | Nominal capacitance | Charge |
+| --- | --- | --- |
+| 11.3 V buck input | 10 + 0.1 µF | 114.13 µC |
+| 4.5 V output | 3 × 22 µF | 297 µC |
+| 4.2 V after isolation | 10 µF | 42 µC |
+| 3.2 V including filtered branches | 10 + 2 × 22 + 11 × 0.1 + 2 × 4.7 µF | 206.4 µC |
+| 1.1 V DV | 2 × 4.7 + 3 × 0.1 µF | 10.67 µC |
+
+A linear 1 ms ramp alone implies 297 mA on 4V5 and 206.4 mA on 3V2, or 29.7 and 20.64 mA over 10 ms. These are example average charging currents before the ordinary loads and conversion losses. The rack also charges both entry capacitors, regulator, reference and distributed bypass. A hard 3.2 V step into the 10 Ω ADC branch or 33 Ω pin 61 branch initially implies 320 or 97 mA, with nominal 441 and 155 µs time constants. This gives 1.02 and 0.31 W peaks against continuous 0.10 and 0.0625 W ratings. Check actual slew, repetitive pulse energy, bias-dependent capacitance, current limit, inductor saturation, backfeed, brownout reset and hot PTC response. Hold all three versions for boot and steady current measurements, including a restart with charged reservoirs.
 
 The 4.7 kΩ collector pull-up, 10 kΩ series and 20 kΩ return yield 2.88 V high, about 3.05 V at the high tolerance corner. A loaded collector changes the nominal falling trip to about 1.40 V. Verify input VIH and injection into unpowered 3V2, including BAT54S leakage. Do not let a powered 5 V receiver back-feed a stopped controller. Local collector pulls use 3V2. Every flag and pulse has its own 10 kΩ low default. The digital timing and storage requirement appears in each version. Validate timing without promising a working program.
 

@@ -96,3 +96,52 @@ class Clock(Build):
             selection=part, sources=sources, rails={"5V":"pllBypass"}, programming=None,
             allocation=dict(instance="pll", capacity=1, used=[dict(slot="1", function="VCO and phase II, phase I parked")],
                             unused=[], bypass=["pllBypass"])))
+
+    def ratio(self):
+        """External-denominator mode, Fig 29, including its external servo."""
+        part = dict(manufacturer="Analog Devices",mpn="AD734ANZ",suffix="ANZ",
+                    package="PDIP-14 (N-14)",value_spec="Four-quadrant multiplier/divider",
+                    rating="±8 to ±16.5 V", tolerance="DC errors depend on denominator and supply",
+                    supplier="Mouser",order_code="584-AD734ANZ",assembly="unresolved",
+                    rationale="Direct division preserves a common 0…5 V phase for the output and trigger comparator",
+                    gaps=[dict(field="assembly",consequence="No approved through-hole route",
+                               resolve="Check JLCPCB, then Global Sourcing or consignment for the exact PDIP"),
+                          dict(field="divider accuracy",consequence="Gain and offset can move the UP edge",
+                               resolve="Sweep 0.25…5 V denominator at Y = 5 V on ±11.3 V rails over temperature"),
+                          dict(field="current supply route",consequence="Catalog identification alone cannot establish supply",
+                               resolve="Reconfirm exact suffix and service acceptance with a dated listing")])
+        def claim(keys):
+            return " · ".join(k+"="+part[k] for k in keys.split())
+        sources = [
+            dict(id="adi734",authority="manufacturer",date="2026-12-27",
+                 url="https://www.analog.com/media/en/technical-documentation/data-sheets/ad734.pdf",
+                 revision="AD734 Rev E",locator="pp 4 and 11, Fig 29 p 15, ordering guide p 19",
+                 conditions=claim("manufacturer mpn package suffix value_spec tolerance rating")+
+                 " · Direct denominator, operating range and identity only",verdict="PASS - primary-source confirmed"),
+            dict(id="order734",authority="supplier",date="2026-12-27",
+                 url="https://www.mouser.com/catalog/catalogusd/648/488.pdf",
+                 revision="Catalog 648, historical listing inspected 27 Dec 2026",locator="p 488 AD734ANZ row",
+                 conditions=claim("manufacturer mpn package supplier order_code"),
+                 verdict="CONFIRMED - distributor identity only")]
+        rails = {r:self.rc("divider"+r,"C100","AD734 "+r+" to ground",12) for r in ("VCC","VEE")}
+        self.amp("Udrive","denominator","U1")
+        self.rc("servo1","R1M","Udrive to midpoint",12)
+        self.rc("servo2","R1M","midpoint to U1",12)
+        pins = ("1 X, 2 ground, 3 Udrive, 4 U1, 5 ground, 6 +REF, 7 ground, 8 VEE, "
+                "9 open, 10 ground, 11 tied to 12 quotient, 13 and 14 VCC")
+        self.plan["local"].append(dict(
+            id="divider",reason="Render normalized phase on the same signal used by UP",
+            test="At three quarters of each unsaturated preceding period check 3.75 V at the UP crossing",
+            need=dict(id="divider",kind="ic",block="path",role="Ratiometric phase",terminals=pins),
+            selection=part,sources=sources,rails=rails,programming=None,
+            allocation=dict(instance="divider",capacity=1,used=[dict(slot="1",function="quotient = X × +REF / U1")],
+                            unused=[],bypass=list(rails.values()))))
+
+    def bank(self,name,src,track,initial="GND",count=3):
+        # Each added 100 nF has a separate limited charging path on the same node.
+        self.hold(name,src,track,initial,trial=True,lane=True)
+        for suffix in range(2,count+1):
+            ident = name+str(suffix)
+            self.store_cap(ident,name+" memory to GND")
+            self.rc(ident+"feed","R15",src+" to "+ident+" arm",12)
+            self.mux(ident+" arm",track,name+" memory")

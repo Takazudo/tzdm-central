@@ -9,14 +9,15 @@ import sys
 from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
 from .build import ROOT, API
+from . import review
 
 # Core, A, B in that order. Retain discrete expectations across regeneration.
 # Fitted, pairs, front, package count, allocated, parked, bypass.
 EXPECTED = [
-    (180,8,9,30,87,11,38), (200,9,10,32,99,7,42), (205,10,10,33,99,11,42),
-    (117,9,8,16,34,11,22), (127,10,9,18,42,11,24), (139,9,10,21,48,13,28),
-    (207,7,12,37,104,12,45), (265,9,17,51,156,12,62), (251,7,13,42,122,12,54),
-    (184,7,8,32,91,13,42), (204,8,9,37,109,13,47), (208,7,9,35,107,9,46),
+    (187,8,9,31,91,11,40), (209,9,10,34,103,11,45), (265,9,10,45,139,10,60),
+    (118,9,8,16,34,11,22), (128,10,9,18,42,11,24), (140,9,10,21,48,13,28),
+    (207,7,12,37,104,12,45), (299,9,17,64,200,14,75), (251,7,13,42,122,12,54),
+    (186,7,8,33,95,13,43), (206,8,9,38,113,11,48), (212,7,9,37,111,11,48),
     (173,7,10,13,27,6,39), (184,7,11,14,28,7,40), (185,7,12,14,30,7,41)
 ]
 
@@ -27,16 +28,17 @@ def clocks():
     late = [d + p*(500-d) for p in (.25,.5,.75)]
     assert all(abs(x-y)<2 for x,y in zip(late,[125,250,375]))
     assert [(2.5+sign)/5 for sign in (1,-1)] == [.7,.3]
-    peak = 8*(400-d-1.4-.007)/1000
-    assert abs(d+1.407+.75*peak*1000/8-300)<1
+    dead = 2*d+.007
+    peak = 5*(300.77175-dead)/(400-dead)
+    assert abs(peak-3.75)<1e-6
     # The slow maximum storage corner sets the aperture requirement.
     assert log(1000)*(1515+350)*105e-6 < d*.99*.95
     assert log(1000)*(1001+350)*105e-6 < 1.4*.99*.95
     assert 1.18/95*1000 < 12.43 and 16.4/95*1000 > 170
     one, two = (5*2**i for i in (6,7))
     assert (one,two) == (320,640)
-    fast, slow = (1-exp(-20/(r*40)) for r in (5.05,15.05))
-    assert .09<fast<.10 and .03<slow<.04
+    fast, slow = (1-exp(-20/(r*40)) for r in (9.75,19.75))
+    assert .049<fast<.051 and .024<slow<.026
     assert 1e-6/40e-6 < .026
     tol = -100*log(1-1/22)
     streak = 0
@@ -83,6 +85,7 @@ def audit(panel=False):
         raise RuntimeError("Assertions required")
     read = lambda name: json.loads((ROOT/(name+".json")).read_text())
     rows, plans, interface = map(read,("records","recipes","interfaces"))
+    review.audit(rows)
     ids = {k:i for k,i in catalog()[1].items() if i["circuit_group"]=="C03"}
     assert list(ids)==[r["key"] for r in rows]==list(plans)==list(interface)
     if panel:
@@ -120,7 +123,7 @@ def audit(panel=False):
                 assert parts[cap]["kind"]=="passive"
         # Separate required obligations derived from playing roles.
         if k.startswith("P011"):
-            assert {"heldcap","RAMPzero","floorfoot","ceilingtop","UPR","eraseC"}<=parts.keys()
+            assert {"heldcap","elapsedzero" if k.endswith("B") else "RAMPzero","floorfoot","ceilingtop","UPR","eraseC"}<=parts.keys()
             assert ("heightcap" in parts)==k.endswith("B")
             assert ("boundaryGuardC" in parts)==k.endswith("B")
             assert ("peakIsolatedC" in parts)==k.endswith("B")

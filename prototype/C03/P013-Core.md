@@ -92,7 +92,7 @@ Four crossing flags must all clear before the new sweep. At 30 ms the old ONE an
 | Lamp allowance | 4 × 2.42 | 9.68 mA | 5.25 V / 2.178 kΩ rounded up, includes tracking indicator |
 | Reference load | 4 × 0.625 + 1 × 0.063 + 1.1 | 3.663 mA | All tracks included even when driven by followers, plus inverter and bias reserve |
 | Logic feed | 7 + 2 × 1.13 + 5 × 0.54 + 2 | 13.96 mA | Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance |
-| Positive rail | 36.05 + 4 + 13.96 + 3.663 + 9.68 + 0 + 1.2 + 6 | 74.553 mA | Op amps and switches, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads |
+| Positive rail | 36.05 + 4 + 13.96 + 3.663 + 9.68 + 0 + 1.2 + 6 | 74.553 mA | Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads |
 | Negative rail | 36.05 + 8 | 44.05 mA | Dual-supply packages plus inversion and sinking allowance |
 
 ## Rejection experiment
@@ -105,7 +105,7 @@ Proposed pass condition · Hear ONE, THREE, TWO, FOUR within 2 ms of each settin
 
 ## Physical package ledger
 
-207 proposed parts, 161 groups with open assembly, 7 mate pairs. Revisit these source codes for identity or qualification gaps · C151161, C17590043, C2500, C41417360, C47546, C541850, C56407603, C7501626. See CSV for exact fields and resolutions.
+207 proposed parts, 161 groups with open assembly, 7 mate pairs. Revisit these codes and open qualification items · C151161, C17590043, C2500, C41417360, C47546, C541850, C56407603, C7501626. See CSV for exact fields and resolutions.
 
 | Instance | Allocated sections | Parked sections | Bypass |
 | --- | --- | --- | --- |

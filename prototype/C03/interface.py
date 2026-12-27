@@ -50,6 +50,8 @@ OUTPUTS.update({k:"Trigger after DLY"+str(i) for i,k in enumerate(VOICES,1)})
 
 def dial(s,v,k):
     if k == "RATE":
+        if s==11 and v=="B":
+            return "Set the internal clock only, disconnected by SYNC","≈0.51…5.56 Hz free"
         return (("Increase ramp slope","≈0.51…5.61 Hz free") if s==11 else
                 ("Set reset tuning and ERROR origin","0…5 V, central acquisition zone only"))
     if k.startswith("DLY"):
@@ -81,7 +83,7 @@ def surface(b, s, v, ids):
                 edge.append(k)
                 args = {}
                 if k=="SYNC":
-                    normal = "full via normalLimit"
+                    normal = "tick via normalLimit"
                     args.update(normal=normal, reason="Free cycle until a cable replaces the boundary")
                 b.call("gate",block,c,control=c,**args)
         elif p=="o":
@@ -131,7 +133,7 @@ def surface(b, s, v, ids):
                     lamp = "Red in TRACK, dark in HOLD, L open"
                     load = "Loop current through 4.7 kΩ minimum plus switch"
                 else:
-                    drive = "height" if k=="LATE" and v=="B" else "basis" if k=="SCALE" else None
+                    drive = "basis" if k=="SCALE" else None
                     if drive:
                         b.front(c,"C17590043","1 ground, 3 "+drive+", 2 wiper, B anode, E cathode, L open")
                         b.rc(k+"lamp","R2",k+" E to ground",block="hands")

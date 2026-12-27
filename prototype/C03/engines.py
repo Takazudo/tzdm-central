@@ -5,34 +5,47 @@ from functools import reduce
 def elastic(b, v):
     b.run("RESET")
     b.invert("slope", [("RATE","R100"), ("+REF","R1M")], "R51")
-    b.comparator("full", "RAMP", "+REF")
-    start = b.delay("RUN", "start", "R100", "C100")
-    # In the sync version the switched contact takes full through a protected buffer.
-    edge = "SYNC" if v == "B" else "full"
-    init = b.shot("init", start, "R37", "C10")
-    edge_pulse = b.shot("cycle", edge, "R20", "C100") if v=="B" else b.shot("cycle",edge,"R37","C10")
-    down = b.alias("DOWN", b.either(edge_pulse, init))
+    start = b.both("RUN",b.delay("RUN","start","R100","C100"))
     height = "+REF"
-    blank = down
     if v == "B":
-        b.rc("normalLimit","R15","full Schmitt buffer to SYNC TN",12,block="time")
-        b.alias("full Schmitt buffer", "full")
-        b.cross("time","hands","protected internal clock",["full via normalLimit"])
-        b.hold("height", "RAMP", edge_pulse, "+REF",lane=True)
-        height = "height"
-        b.cross("path","hands","buffered cycle peak",["height"])
-        readComplete = b.delay(b.neg(down),"peakIsolated")
-        blank = b.shot("erase",readComplete,"R22","C100")
-        b.edge("time","path","cycle reads old ramp before erase","5 V phase")
+        # An independent oscillator feeds only the normal. It cannot steer external time.
+        b.comparator("full","localRamp","+REF")
+        tick = b.shot("tick","full","R22","C100")
+        b.integrator("localRamp","slope",["R1M"],b.both(start,b.neg(tick)),b.either("STOP",tick))
+        b.rc("normalLimit","R15","tick to SYNC TN",12,block="time")
+        b.cross("time","hands","protected internal clock",["tick via normalLimit"])
+        first = b.reg("seenSync","5V","SYNC",start)
+        down = b.shot("DOWN","SYNC","R22","C100",clear=start)
+        read_complete = b.delay(b.neg(down),"peakIsolated")
+        blank = b.shot("erase",read_complete,"R22","C100",clear=start)
+        busy = b.either(b.either(down,blank),b.delay(down,"boundaryGuard","R100","C1"))
+        history = b.reg("history","5V",b.neg(blank),start)
+        run = reduce(b.both,["RUN",start,first,history,b.neg(busy)])
+        b.split("fixedDrive","-REF",top="R100",foot="R10")
+        b.amp("fixed","fixedDrive")
+        b.comparator("timeout","elapsed","+REF")
+        b.integrator("elapsed","fixed",["R1M","R1M"],b.both(run,b.neg("timeout")),b.either("STOP",blank))
+        b.comparator("longEnough","elapsed","floor")
+        sample = reduce(b.both,[down,history,"longEnough",b.neg("timeout")])
+        b.split("initial","+REF",top="R100",foot="R22")
+        b.amp("initialHeight","initial")
+        b.bank("height","elapsed",sample,"initialHeight",count=5)
+        b.comparator("safeU","height","floor")
+        b.select("denominator","safeU","height","initialHeight")
+        b.comparator("pastPeak","elapsed","denominator")
+        b.select("X","pastPeak","denominator","elapsed")
+        b.ratio()
+        b.select("RAMP",run,"quotient","GND")
+        b.edge("time","path","tick, sample, history, run and denominator guards","5 V phases")
+        b.edge("path","time","timeout, longEnough, safeU, pastPeak","period limits")
     else:
+        b.comparator("full","RAMP","+REF")
+        init = b.shot("init",start,"R37","C10")
+        pulse = b.shot("cycle","full","R37","C10")
+        down = b.alias("DOWN",b.either(pulse,init))
         blank = b.shot("erase",down,"R22","C100")
-    busy = b.either(down, blank)
-    if v=="B":
-        # Cover the gap between old-peak isolation and erase.
-        busy = b.either(busy,b.delay(down,"boundaryGuard","R100","C1"))
-    run = reduce(b.both,["RUN", start, b.neg(busy)])
-    b.integrator("RAMP", "slope", ["R1M"], b.both(run,b.neg("full")),
-                 b.either("STOP",blank))
+        run = reduce(b.both,["RUN",start,b.neg(b.either(down,blank))])
+        b.integrator("RAMP","slope",["R1M"],b.both(run,b.neg("full")),b.either("STOP",blank))
     choice, depth = "LATE", "DEPTH"
     if v == "A":
         # Flip at the end of the aperture so the old parity controls acquisition.
@@ -43,7 +56,7 @@ def elastic(b, v):
         b.edge("time","path","even and complement","5 V parity")
     b.invert("sum", [(choice,"R100"),(depth,"R100")])
     b.invert("target", [("sum","R100")])
-    b.hold("held", "target", blank, trial=True,lane=True)
+    b.bank("held","target",blank)
     # Shift both comparator pins above ground, including negative modulation.
     b.split("at", "RAMP", "+REF")
     b.split("want", "held", "+REF")
@@ -76,13 +89,14 @@ def flywheel(b, v):
     b.rc("pcFeed","R4","PC2 to INERT low end",block="time")
     b.cross("time","hands","correction current",["pcFeed"])
     b.cross("hands","path","variable resistance return",["INERT return"])
-    b.mux("INERT return", b.both("RUN",b.neg("COAST")), "loop")
+    b.mux("INERT return", b.both("RUN",b.neg("COAST")), "sense")
+    b.rc("lead","R4","sense to loop")
     b.rc("preset","R2","RATE to preset source")
     b.mux("preset source","STOP","loop")
     for j in range(4):
         b.part("loop"+str(j),"path","C13585","passive","Loop memory",
                "loop to GND",limits={"V":50},stress=5.3)
-    b.amp("tune","loop")
+    b.amp("tune","sense")
     b.difference("ERROR","tune","RATE")
     b.edge("time","path","STOP, tracking enable","5 V gates")
     b.edge("path","time","tune","VCO control")
@@ -117,6 +131,11 @@ def fan(b, v):
     if v == "B":
         b.reg("back","MIRROR","STRIKE")
         b.edge("time","path","back and complement","5 V direction")
+    flag_run = play
+    if v=="A":
+        # Retire a last real event before erasing history on the new stroke.
+        retire = b.both("reload",b.delay("reload","retire","R100","C1"))
+        flag_run = b.both("RUN",b.neg(retire))
     flags = []
     voices = ["ONE","TWO","THREE","FOUR"]
     for j,name in enumerate(voices,1):
@@ -130,21 +149,29 @@ def fan(b, v):
             b.rc(tag+n,r,src+" to trip"+n)
         past = b.comparator("past"+n,"sweep","trip"+n)
         fresh = b.both(play,past)
-        flags.append(b.reg("done"+n,"5V",fresh,play))
+        flags.append(b.reg("done"+n,"5V",fresh,flag_run))
         b.shot(name,flags[-1],"R100","C10",clear=play)
     all_done = reduce(b.both,flags)
     b.shot("END",b.both(play,b.delay(all_done,"finish","R100","C1")),"R100","C10",clear=play)
     b.edge("time","path","sweep enable and discharge","5 V ramp controls")
     b.edge("path","time","past1…4 and atTop","5 V crossings")
     if v == "A":
-        # Only the short leading windows arbitrate. A longer drum pulse is irrelevant.
-        windows = [b.both(x,b.neg(b.delay(x,x+"Old","R100","C1"))) for x in voices]
-        clk = b.delay(reduce(b.either,windows),"freeze")
-        higher = None
-        for i in reversed(range(4)):
-            hit = windows[i]
-            winner = hit if higher is None else b.both(hit,b.neg(higher))
-            higher = hit if higher is None else b.either(hit,higher)
+        # Every pair records whether the higher index had already fired at
+        # the lower index's rise. A trailing sample can resolve overlapping requests.
+        after = {}
+        early = {i:b.delay(flags[i],"early"+str(i+1),"R1","C1") for i in range(1,4)}
+        for i in range(4):
+            for j in range(i+1,4):
+                q = b.reg(f"before{i+1}{j+1}",early[j],flags[i],flag_run)
+                after[i,j], after[j,i] = q,b.neg(q)
+        windows = [b.both(x,b.neg(b.delay(x,x+"Old"))) for x in flags]
+        pending = reduce(b.either,windows)
+        # Sample on the falling edge, after the pairwise decisions settle.
+        # Keep selection across reload, clear it asynchronously only on KILL.
+        clk = b.neg(b.delay(pending,"freeze","R1","C1"))
+        for i in range(4):
+            wins = [b.either(b.neg(flags[j]),after[i,j]) for j in range(4) if j!=i]
+            winner = reduce(b.both,[flags[i]]+wins)
             q = b.reg("winner"+str(i+1),winner,clk)
             b.rc("guard"+str(i+1),"R2","CV"+str(i+1)+" to select"+str(i+1))
             b.mux("select"+str(i+1),q,"VALUEbus")
@@ -155,7 +182,7 @@ def fan(b, v):
 
 def tailor(b,v):
     b.run("RESET")
-    attack = b.shot("attack","GATE")
+    attack = b.shot("attack","GATE","R22","C100")
     seen = b.reg("seen","5V","GATE")
     opened = b.both(seen,"GATE")
     # Accept a release only if an attack arrived out of reset.
@@ -172,7 +199,9 @@ def tailor(b,v):
     valid = b.reg("valid","5V","notsave")
     b.split("limit","CEIL","+REF","R4","R100")
     b.comparator("within","limit","record")
-    b.integrator("record","-REF",["R1M","R1M"],b.both(opened,"within"),
+    capped = b.reg("capped","5V",b.neg("within"),opened)
+    charge = reduce(b.both,[opened,"within",b.neg(capped)])
+    b.integrator("record","-REF",["R1M","R1M"],charge,
                  b.neg(retaining))
     b.hold("LEN","record",save,lane=True)
     b.select("basis",valid,"LEN","FIRST")

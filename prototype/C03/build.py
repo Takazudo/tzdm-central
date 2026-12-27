@@ -50,19 +50,22 @@ def budget(row,s):
                                    and "contact" not in n["terminals"] for n in row["population"]["needs"])
     light = 2.42*lamps
     ref = .625*lamps + .063*counts["C5830005"] + 1.1
-    analog = 6*counts["C2057327"] + .05*counts["C2673384"]
+    analog = 6*counts["C2057327"] + .05*counts["C2673384"] + 12*counts["584-AD734ANZ"]
     logic = 7 + 1.13*inputs + .54*pulls + (4 if s==12 else 2)
     compare = counts["C2869777"]
     cpu = 18 if s==15 else 0
     plus = analog + compare + logic + ref + light + cpu + 1.2 + 6
     minus = analog + 8
+    if s==15:
+        calc(row,"Converter boot stress",f"{plus:g} − 18 + 60",plus+42,"mA",
+             "100 mA after conversion and 10 mA reserve at the rack. Above 96 mA and excludes capacitor charging")
     calc(row,"Lamp allowance",f"{lamps} × 2.42",light,"mA","5.25 V / 2.178 kΩ rounded up, includes tracking indicator")
     calc(row,"Reference load",f"{lamps} × 0.625 + {counts['C5830005']} × 0.063 + 1.1",ref,"mA",
          "All tracks included even when driven by followers, plus inverter and bias reserve")
     calc(row,"Logic feed",f"7 + {inputs} × 1.13 + {pulls} × 0.54 + {4 if s==12 else 2}",logic,"mA",
          "Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance")
     calc(row,"Positive rail",f"{analog:g} + {compare} + {logic:g} + {ref:g} + {light:g} + {cpu} + 1.2 + 6",
-         plus,"mA","Op amps and switches, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads")
+         plus,"mA","Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads")
     calc(row,"Negative rail",f"{analog:g} + 8",minus,"mA","Dual-supply packages plus inversion and sinking allowance")
 
 
@@ -127,10 +130,15 @@ def summary(row):
     pop = row["population"]
     slots = pop["channels"]
     gaps = sorted({l["order_code"] for l in pop["lines"]
-                   if any(g["field"] not in ("assembly","capture","warm insulation") for g in l["gaps"])})
+                   if any(g["field"] !="assembly" for g in l["gaps"])})
+    holds = sorted({g["field"] for l in pop["lines"] for g in l["gaps"]
+                    if g["field"] in ("warm insulation","capture","divider accuracy","current supply route")})
+    if row["key"].startswith("P015"): holds.append("boot current")
+    if row["key"]=="P013-A": holds.append("near ties")
+    if row["key"]=="P011-B": holds.append("charging peaks")
     return [len(row["controls"]),pop["fitted"],len(pop["lines"]),len(pop["links"]),len(slots),
             *[sum(len(d[field]) for d in slots) for field in ("used","unused","bypass")],
-            *[c["result"] for c in row["calculations"][-2:]],", ".join(gaps) or "—"]
+            *[c["result"] for c in row["calculations"][-2:]],", ".join(gaps+holds) or "—"]
 
 
 def report(row,title):
@@ -166,7 +174,7 @@ def report(row,title):
               [(c["subject"],c["formula"],str(c["result"])+" "+c["units"],c["assumptions"]) for c in row["calculations"]]),
         "## Rejection experiment",exp["risk"],exp["procedure"],"Proposed pass condition · "+exp["criterion"],
         "## Physical package ledger",
-        f"{stats[1]} proposed parts, {stats[2]} groups with open assembly, {stats[3]} mate pairs. Revisit these source codes for identity or qualification gaps · {stats[-1]}. See CSV for exact fields and resolutions.",
+        f"{stats[1]} proposed parts, {stats[2]} groups with open assembly, {stats[3]} mate pairs. Revisit these codes and open qualification items · {stats[-1]}. See CSV for exact fields and resolutions.",
         table(["Instance","Allocated sections","Parked sections","Bypass"],
               [[x["instance"]]+[" · ".join(q["slot"]+" "+q["function"] for q in x[k]) or "—" for k in ("used","unused")]+
                [", ".join(x["bypass"])] for x in pop["channels"]])])+"\n"
@@ -199,9 +207,11 @@ def generate(check):
 
 **Physical hold. All hardware tests NOT RUN.** Choose a version for its patch, timing, controls, signal flow, calculations and quantity-one population. A and B are separate variations. Compact and Play use exactly the same parts for that version. Power figures are continuous estimates in mA. Every group still needs assembly confirmation.
 
-"""+table(["Version","Instrument","Front","Fitted","Groups","Pairs","ICs","Used","Parked","Bypass","+12","−12","Source gaps"],index)+"""
+"""+table(["Version","Instrument","Front","Fitted","Groups","Pairs","ICs","Used","Parked","Bypass","+12","−12","Source gaps and holds"],index)+"""
 
 [Engineering and component evidence](evidence.md) · [Full records](records.json) · [Physical obligations](recipes.json) · [Panel handoff](interfaces.json)
+
+The local test includes [timing regressions](review.py) for phase normalization, damped capture, event priority and erase margins. It checks that the known physical counterexamples remain disclosed.
 
 Edit legends and roles in `interface.py` and regenerate the handoff. Keep source keys and direction. Toggle order is open then grounded sense, proposed up then down. Reverse fader track ends on inverted parts. Keep all controls and their lamp functions in each arrangement. No supplemental front devices, socketed devices, alternate populations or DNP parts. Finishing items and leads appear below each parts table.
 
