@@ -77,7 +77,7 @@ Switch legends run from open to grounded sense. Test lever direction before comm
 | oDOWN | DOWN | output | patch | Mark the start | 0/5 V before output resistor | Low when inactive | ≥100 kΩ, 0…10 nF | — | oDOWN.panel |
 | oUP | UP | output | patch | Trigger the displaced voice | 0/5 V before output resistor | Low when inactive | ≥100 kΩ, 0…10 nF | — | oUP.panel |
 | oPAIR | PAIR | output | patch | Combine both attacks | 0/5 V before output resistor | Low when inactive | ≥100 kΩ, 0…10 nF | — | oPAIR.panel |
-| oRAMP | RAMP | output | patch | Follow the rising beat phase | 0…5 V | Held at full after a missed clock, zero in reset | ≥100 kΩ, 0…10 nF | — | oRAMP.panel |
+| oRAMP | RAMP | output | patch | Follow the rising beat phase | 0…5 V | Free-running until RESET holds zero | ≥100 kΩ, 0…10 nF | — | oRAMP.panel |
 
 ## Signal path and limiting case
 

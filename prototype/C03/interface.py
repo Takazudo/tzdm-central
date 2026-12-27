@@ -88,6 +88,8 @@ def surface(b, s, v, ids):
             load = "≥100 kΩ, 0…10 nF"
             if k in ANALOG:
                 fn, span, normal = ANALOG[k]
+                if k=="RAMP" and v!="B":
+                    normal = "Free-running until RESET holds zero"
                 cv.append(k)
                 b.call("cv",block,c,control=c)
             else:

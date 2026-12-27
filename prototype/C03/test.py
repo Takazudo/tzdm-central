@@ -122,6 +122,9 @@ def audit(panel=False):
         if k.startswith("P011"):
             assert {"heldcap","RAMPzero","floorfoot","ceilingtop","UPR","eraseC"}<=parts.keys()
             assert ("heightcap" in parts)==k.endswith("B")
+            assert ("boundaryGuardC" in parts)==k.endswith("B")
+            assert ("peakIsolatedC" in parts)==k.endswith("B")
+            assert ("missed clock" in controls["oRAMP"]["normal"])==k.endswith("B")
             assert ("parityHoldC" in parts)==k.endswith("A")
         if k.startswith("P012"):
             assert parts["pll"]["mpn"]=="CD4046BPWR"
@@ -133,7 +136,9 @@ def audit(panel=False):
             assert sum(f"rev{i}fb" in parts for i in range(1,5))==4*k.endswith("B")
         if k.startswith("P014"):
             assert {"recordC","playbackC","LENcap","widthcap","CUTR"}<=parts.keys()
+            assert "recordGuardC" in parts
             assert ("priorcap" in parts)==k.endswith("B")
+            assert ("priorIsolatedC" in parts)==k.endswith("B")
             assert ("tailC" in parts)==k.endswith("A")
         if k.startswith("P015"):
             assert {"counter.swd","counter.clock","counter.processor","counter.pull"}<=parts.keys()
