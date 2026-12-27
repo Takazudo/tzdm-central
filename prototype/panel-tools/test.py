@@ -1,0 +1,232 @@
+"""Offline panel checks. Run from the repository root."""
+from copy import deepcopy
+from hashlib import sha256
+from importlib import import_module
+import json
+from pathlib import Path
+import sys
+import tempfile
+from unittest.mock import patch
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+if not __debug__:
+    sys.exit("run without -O")
+
+from panels import panel_art as art
+from prototype.shared.circuits import check_circuit
+from prototype.shared.contract import catalog, digest
+from prototype.shared.fixtures import fixture, reject
+from prototype.shared.groups import artifacts, plugin
+
+geometry = import_module("prototype.panel-tools.geometry")
+adapter = import_module("prototype.panel-tools.adapter")
+evidence = import_module("prototype.panel-tools.evidence")
+rendering = import_module("prototype.panel-tools.render")
+widths = import_module("prototype.panel-tools.widths")
+example = import_module("prototype.panel-tools.examples").example
+
+
+def reference():
+    records = json.loads((ROOT/"doc/src/components/panels.json").read_text())
+    modules = [r for r in records if r["units"] == 3]
+    assert len(modules) == 15 and len(records) == 20
+    for r in modules:
+        assert r["w"] == widths.WIDTHS[r["hp"]] and r["h"] == 128.5
+        panel = art.Panel(r["module"], r["w"], r["h"], [])
+        assert r["screws"] == [list(row[:2]) for row in art.screws(panel)]
+        assert all(p["window"] == [3, 38, 1.5] for p in r["parts"] if p["kind"] == "slider")
+        svg = (ROOT/"doc/public/panels"/(r["id"]+".svg")).read_bytes()
+        assert sha256(svg).hexdigest() == r["sha256"]
+    print("PASS 15 reference drawings, axes and slider windows")
+
+
+def all_ids():
+    count = 0
+    for identity in catalog()[1].values():
+        c, d = fixture(identity)
+        points = d["layouts"][0]["parts"]
+        controls = identity["controls"]
+        output = next(k for k in controls if k.startswith("o"))
+        start = next(k for k in controls if not k.startswith("o"))
+        intent = dict(pairs=[], signal=[[start, output]], offsets=[], faders=adapter.tracks(points))
+        panel, _ = adapter.build(c, 14, points, intent)
+        assert {p.ref for p in panel.parts} == set(controls) | {"extra-status"}
+        count += len(controls)
+    assert count == 4763
+    print("PASS 390 synthetic mappings, 4763 stable and 390 supplemental controls")
+
+
+def negatives():
+    c, _, hp, pts, study = example()
+    panel, _ = adapter.build(c, hp, pts, study)
+    screws = art.screws(panel)
+    with patch.object(art, "screws", return_value=[(1, *screws[0][1:]), screws[1]]):
+        reject("moved screw", lambda: widths.fasteners(panel))
+
+    def move(name, x, y):
+        return [dict(p, x=x, y=y) if p["control"] == name else p for p in pts]
+
+    def fails(kind, points, intent=study):
+        errors = adapter.diagnose(c, hp, points, intent).failures()
+        assert kind in {m["check"] for m in errors}, (kind, errors)
+
+    fails("motion", move("kSENSE", 22, 59))
+    fails("drape", move("oPOS", 22, 15))
+    fails("column", move("oUP", 9, 33.67))
+    fails("adjacent", move("kSENSE", 8.5, 80))
+    fails("pitch", move("sDECAY", 31.6, 42))
+    trim = deepcopy(c)
+    next(k for k in trim["controls"] if k["id"] == "kSENSE")["priority"] = "setup"
+    line = next(k for k in trim["population"]["lines"] if "kSENSE" in k["controls"])
+    line["mpn"] = "RV09AF-40-25K-B10K-0085"
+    limits = adapter.diagnose(trim, hp, move("kSENSE", 22, 70.5), study).limits
+    assert limits["trim"]["actual_mm"] == 28.5 < limits["trim"]["required_mm"] == 28.7
+    close = move("sDECAY", 34, 42)
+    close[1]["rotation"] = 0
+    fails("orientation", close, dict(study, faders=adapter.tracks(close)))
+    for field, value in (("high", 1), ("positive", "E"), ("dummy", "B")):
+        bad = deepcopy(study)
+        bad["faders"][0][field] = value
+        reject("PTL30", lambda: adapter.build(c, hp, pts, bad))
+    reject("signal", lambda: adapter.build(c, hp, pts, dict(study, signal=[["oUP", "sPLAY"]])))
+    reject("no matching", lambda: adapter.check_profile("bBIAS", "knob", "PTV09A-4025F-B103", True))
+    label = dict(study, offsets=[dict(control="sPLAY", dx=0, dy=0)])
+    fails("legend", pts, label)
+    bad, _ = adapter.build(c, hp, pts, label)
+    assert any("to sPLAY" in error for error in art.check(bad))
+    art._draw.cache_clear()
+    art._PANELS.pop(repr(bad))
+    clone = [dict(p, x=1.2*p["x"]+1, y=.8*p["y"]+2) for p in pts]
+    reject("rescaled clone", lambda: evidence.distinct(c, [dict(parts=pts), dict(parts=clone)]))
+    switch, _, n, points, intent = example("P001-A")
+    for p in points:
+        if p["control"] == "tTIE2":
+            p.update(x=25, y=111.8)
+    errors = adapter.diagnose(switch, n, points, intent).failures()
+    assert any(m["check"] == "motion" and "tTIE1 / tTIE2" in m["pair"] for m in errors)
+    print("PASS rejected moved screw, throw conflict, touching legend, obstructed fader, rescaled clone, "
+          "cable, pitch, adjacency, polarity, direction and orientation errors")
+
+
+def pilot_checks():
+    for study in ("P001", "P061", "P106", "P130"):
+        for version in ("Core", "A", "B"):
+            for play in (False, True):
+                c, _, hp, pts, intent = example(study+"-"+version, play)
+                panel, _ = adapter.build(c, hp, pts, intent)
+                sliders = [p for p in panel.parts if p.window]
+                assert sliders and all(p.dy == 21 and p.dx == 0 for p in sliders)
+                report = adapter.diagnose(c, hp, pts, intent)
+                assert not report.failures(), (c["key"], play, report.failures())
+                expected = {"P001": ["CV"], "P061": ["UP"], "P130": ["CV"],
+                            "P106": [] if play else [f"G{i}" for i in range(1, 7)]}
+                full = [w for w in report.warnings if "fully covered" in w]
+                assert full == [f"{k} fully covered" for k in expected[study]]
+                assert any("partly covered" in w for w in report.warnings)
+    print("PASS 24 below-slot layouts and opaque cable warnings")
+
+
+def roles():
+    c, _, hp, pts, intent = example("P001-A")
+    for line in (["iCLK", "oCV", "iRESET", "oENTER"], ["iCLK", "oCV", "kLEN1", "oENTER"],
+                 ["iCLK", "kLEN1", "iRESET", "oENTER"]):
+        reject("backwards signal", lambda: adapter.build(c, hp, pts, dict(intent, signal=[line])))
+
+    c, _, hp, pts, intent = example()
+    extra = c["supplemental"][0]
+    extra["role"] = "trim"
+    pop = c["population"]
+    next(n for n in pop["needs"] if n["id"] == extra["instance"])["role"] = "trim"
+    line = next(n for n in pop["lines"] if extra["id"] in n["controls"])
+    line["mpn"] = "RV09AF-40-25K-B10K-0085"
+    check_circuit(c, catalog()[1][c["key"]])
+    reject("exposed trim", lambda: adapter.build(c, hp, pts, intent))
+    for priority in ("setup", "secondary"):
+        extra["priority"] = priority
+        panel, _ = adapter.build(c, hp, pts, intent)
+        assert panel[extra["id"]].kind == "trimmer"
+    print("PASS interior port direction and reconciled supplemental trim priorities")
+
+
+def masked_pair(group, circuit, design, check):
+    # Reconstruct a fully consistent but defective submission, including its
+    # recomputed narrower trials. The master alone accepts this label position.
+    path = group/design["width_history"]
+    history = json.loads(path.read_text())
+    study = history["Compact"]
+    study["offsets"] = [dict(control="bBIAS", dx=0, dy=-7.1)]
+    compact = design["layouts"][0]
+    args = circuit, compact["hp"], compact["parts"], study
+    assert "centre" in {m["check"] for m in adapter.diagnose(*args).failures()}
+    with patch.object(geometry, "centre_marks", return_value=[]):
+        reject("missing exposed centre tick", lambda: rendering.render(*args))
+        with patch.object(rendering, "centre_marks", return_value=[]):
+            compact["margins"], files = rendering.render(*args)
+            history["lower_hp"], design["rejections"] = evidence.ladder(circuit, compact, study)
+    for kind, text in files.items():
+        (group/compact[kind]).write_bytes(text.encode())
+    path.write_text(json.dumps(history))
+    reject("centre", check)
+    print("PASS rejected rebuilt pair with zero exposed bBIAS tick")
+
+
+def pair(root):
+    c, design, _, _, _ = example()
+    design["circuit_sha256"] = digest(c)
+    history = dict(trials=[])
+    for layout in design["layouts"]:
+        name = layout["id"]
+        _, _, hp, pts, study = example(play=name == "Play")
+        history[name] = study
+        margins, files = rendering.render(c, hp, pts, study)
+        layout.update(parts=pts, hp=hp, width_mm=widths.WIDTHS[hp],
+                      width_source=widths.source(hp), margins=margins)
+        for kind, text in files.items():
+            svg = ElementTree.fromstring(text)
+            assert svg.get("height") == ("150mm" if kind == "print" else "128.5mm")
+            (root/layout[kind]).write_bytes(text.encode())
+        locked = json.loads(Path(__file__).with_name("paired.json").read_text())
+        assert rendering.hashes(files) == locked["P061-Core-"+name], name
+        print(name, rendering.hashes(files)["visual_evidence"])
+        if name == "Compact":
+            history["lower_hp"], design["rejections"] = evidence.ladder(c, layout, study)
+            assert [m["hp"] for m in design["rejections"]] == list(range(3, 10))
+    design.update(width_history="search.json", comparison="comparison.md")
+    (root/design["width_history"]).write_text(json.dumps(history))
+    (root/design["comparison"]).write_text("Synthetic paired test")
+    return c, design
+
+
+def joined():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        group = root/"D13"
+        group.mkdir()
+        (root/"panel-tools").mkdir()
+        (root/"panel-tools/validate.py").write_bytes(Path(__file__).with_name("validate.py").read_bytes())
+        c, design = pair(group)
+        artifacts(group, design)
+        before = digest([c, design])
+        check = lambda: plugin(root, "D13", [c], [design])
+        check()
+        assert digest([c, design]) == before and not art._draw.cache_info().currsize
+        old = design["rejections"][0]["limit"]["actual_mm"]
+        design["rejections"][0]["limit"]["actual_mm"] -= .5
+        reject("stale width history", check)
+        design["rejections"][0]["limit"]["actual_mm"] = old
+        (group/design["layouts"][0]["plugged"]).write_text("<svg/>")
+        reject("stale plugged", check)
+        masked_pair(group, c, design, check)
+        print("PASS read-only shared plugin, both views rebuilt, stale trials and altered overlay rejected")
+
+
+if __name__ == "__main__":
+    reference()
+    all_ids()
+    negatives()
+    roles()
+    pilot_checks()
+    joined()
+    import_module("prototype.panel-tools.width_test").run()
