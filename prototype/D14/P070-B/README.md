@@ -2,7 +2,7 @@
 
 **Proposal on physical hold. All listening and hand tests remain unrun.**
 
-Patch three 2 V demands and bring the weights to full, send OA, OB and OC to a mixer’s controls and scope FREE. Set RELAX short and LIMIT near 3 V. Apply a 0–1 V envelope to CAP. Sweep DEPTH through its click. The settled sum at the peak should move from about 2 V through 3 V to 4 V.
+Patch three 2 V demands. Send OA, OB and OC to a mixer’s controls, scope FREE and raise the weights fully. Set RELAX short and LIMIT near 3 V. Apply a 0–1 V envelope to CAP. Sweep DEPTH through its click. The settled sum at the peak should move from about 2 V through 3 V to 4 V.
 
 An external phrase can duck or lift all three voices. Core needs a hand on LIMIT for the same move. The ceiling clips at zero and 5 V.
 

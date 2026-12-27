@@ -436,7 +436,7 @@
           {
             "control": "oFOLDED",
             "x": 5.6,
-            "y": 64,
+            "y": 60,
             "group": "Patch",
             "rotation": 0
           },
@@ -501,7 +501,7 @@
           {
             "check": "column",
             "pair": "iPITCH / oFOLDED",
-            "actual_mm": 28.0,
+            "actual_mm": 24.0,
             "required_mm": 13.68,
             "basis": "jack column pitch"
           },
@@ -521,8 +521,8 @@
           },
           {
             "check": "label",
-            "pair": "sFLOOR FLOOR / oFOLDED FOLD",
-            "actual_mm": 0.2132,
+            "pair": "tWIDE 1 / tWIDE WIDE",
+            "actual_mm": 0.542,
             "required_mm": 0.05,
             "basis": "separate label boxes"
           },
@@ -542,8 +542,8 @@
           },
           {
             "check": "plug",
-            "pair": "bFINE / oFOLDED",
-            "actual_mm": 6.0,
+            "pair": "kGUARD / oSHIFT",
+            "actual_mm": 6.492856,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
@@ -556,8 +556,8 @@
           },
           {
             "check": "reach",
-            "pair": "bFINE / oFOLDED",
-            "actual_mm": 3.0,
+            "pair": "kGUARD / oSHIFT",
+            "actual_mm": 3.492856,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
@@ -814,13 +814,13 @@
       },
       {
         "hp": 5,
-        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). sFLOOR FLOOR / oFOLDED FOLD fails label.",
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). bFINE / neighbour fails adjacent.",
         "limit": {
-          "check": "label",
-          "pair": "sFLOOR FLOOR / oFOLDED FOLD",
-          "actual_mm": -1.3212,
+          "check": "adjacent",
+          "pair": "bFINE / neighbour",
+          "actual_mm": -1.1667,
           "required_mm": 0.05,
-          "basis": "separate label boxes"
+          "basis": "continuous obstacle flush to either module seam"
         }
       }
     ],
@@ -5932,7 +5932,7 @@
     "hold": true,
     "tests": "NOT RUN",
     "circuit_sha256": "42e792548cba3b3700a6327d1e6a3a447a661c7b308d5e049f08d1914b0baa63",
-    "gesture": "Patch three 2 V demands and bring the weights to full, send OA, OB and OC to a mixer’s controls and scope FREE. Set RELAX short and LIMIT near 3 V. Apply a 0–1 V envelope to CAP. Sweep DEPTH through its click. The settled sum at the peak should move from about 2 V through 3 V to 4 V.",
+    "gesture": "Patch three 2 V demands. Send OA, OB and OC to a mixer’s controls, scope FREE and raise the weights fully. Set RELAX short and LIMIT near 3 V. Apply a 0–1 V envelope to CAP. Sweep DEPTH through its click. The settled sum at the peak should move from about 2 V through 3 V to 4 V.",
     "reject_test": "Fit all eight leads. Brace LIMIT while raising BWT, then reverse DEPTH. Reject cable contact with BWT, movement at RELAX or envelope feedthrough at the click.",
     "selection_reason": "Compact at 9 HP saves 8 HP against Play and 3 HP against the earlier 12 HP sketch. Every voice reads straight down. Play separates the input fan from the outputs when frequent repatching matters.",
     "selected": "Compact",

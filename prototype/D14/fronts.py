@@ -47,7 +47,11 @@ def arrange(key, play):
             if a:
                 add("tWIDE", 32, 80, "Boundary")
         else:
-            column(ports, 5.6, 36 if a else 18, 28 if a else 25)
+            if a:
+                for port, y in zip(ports, (36, 60, 92)):
+                    add(port, 5.6, y, "Patch", 7 if y > 36 else 0)
+            else:
+                column(ports, 5.6, 18, 25)
             add("sFLOOR", 20.6, 36, "Window")
             add("bFINE", 20.6, 72, "Window")
             add("kGUARD", 20.6, 101, "Boundary")

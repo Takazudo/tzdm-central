@@ -5,7 +5,7 @@ Bold widths are preferred for these proposals. Savings compare with the earlier 
 | Version | Front | Compact HP | Play HP | Saved HP | Compact grip | Play grip | Narrower failure |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [P066-Core](P066-Core/README.md) | 6 | **6** | 9 | 2 | bFINE / oSHIFT · 1.52418 / 0.1 | bFINE / sFLOOR · 5.5 / 0.1 | 5 HP · bFINE / neighbour · -1.1667 / 0.05 |
-| [P066-A](P066-A/README.md) | 7 | **6** | 9 | 4 | bFINE / oFOLDED · 3 / 0.1 | bFINE / sFLOOR · 5.5 / 0.1 | 5 HP · sFLOOR FLOOR / oFOLDED FOLD · -1.3212 / 0.05 |
+| [P066-A](P066-A/README.md) | 7 | **6** | 9 | 4 | kGUARD / oSHIFT · 3.49286 / 0.1 | bFINE / sFLOOR · 5.5 / 0.1 | 5 HP · bFINE / neighbour · -1.1667 / 0.05 |
 | [P066-B](P066-B/README.md) | 7 | **6** | 9 | 2 | bFINE / oSHIFT · 1.52418 / 0.1 | oFOLDED / oSHIFT · 1.106 / 0.1 | 5 HP · bFINE / neighbour · -1.1667 / 0.05 |
 | [P067-Core](P067-Core/README.md) | 7 | **7** | 11 | 3 | sCATCH / sEXTRA · 0.2 / 0.1 | iMATE / oVOICE · 3.826 / 0.1 | 6 HP · sCATCH / sEXTRA · -1.4437 / 0.1 |
 | [P067-A](P067-A/README.md) | 8 | **7** | 11 | 3 | sCATCH / sEXTRA · 0.2 / 0.1 | iMATE / oVOICE · 3.826 / 0.1 | 6 HP · sCATCH / sEXTRA · -1.4437 / 0.1 |
