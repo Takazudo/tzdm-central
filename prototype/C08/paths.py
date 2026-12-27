@@ -13,7 +13,7 @@ def harmonic(d):
             'SOIC four quadrant pair. Buffered negative x divider 130 kΩ over 30 kΩ feeds the second Z.')
     d.block('draw','Extract and sum partials','E = 2.5 − 2S and O = −10C. OUT is one third of the three drawbars.',
             'Each tap precedes its level. Invert the sum twice, first through a divider-equivalent 30 kΩ input per voice.')
-    d.front('iIN','drive','Sine, mark 5 V peak at unity','±5 V nominal')
+    d.front('iIN','drive','Sine, mark 5 V peak at unity','5 V peak with X empty, reduce x to 2 V peak before patching X' if d.b else '±5 V nominal')
     d.front('kDRIVE','drive','Raise amplitude to trade cancellation for root leakage','0–5 V, unity at 2.5 V without CV')
     d.front('iD-CV','drive','Positive opens drive','±1 V')
     d.flow('rack','drive','-REF')
@@ -38,7 +38,7 @@ def harmonic(d):
     d.flow('drive','multiply','x negativex')
     d.flow('drive','draw','x')
     if d.b:
-        d.front('iX','multiply','Replace the second factor only. A grounded plug kills both products.','±5 V',normal='x through 1.5 kΩ')
+        d.front('iX','multiply','Replace the second factor only. A grounded plug kills both products.','±5 V input, use 4 V peak with x at 2 V peak',normal='x through 1.5 kΩ')
         d.part('drive','normalLimit','f','x to X jack normal via protected feed',24)
         d.flow('drive','face','xNormal')
     product(d,'multiply','x','X' if d.b else 'x','ground','S')
@@ -53,7 +53,7 @@ def harmonic(d):
     d.invert('draw','negativeMix',{x:'ba' for x in ['ROOT','H2','H3']},'a')
     d.invert('draw','OUT',{'negativeMix':'r'})
     d.front('oEVEN','draw','E direct, including DC','2.5 V peak at calibration')
-    d.front('oODD','draw','O direct, including leakage','3.125 V peak ideal')
+    d.front('oODD','draw','O direct, including leakage','3.125 V peak calibrated with X empty, up to 5.35 V peak in the reduced patch (ideal)' if d.b else '3.125 V peak ideal')
     d.front('oOUT','draw','Scaled sum of partials','≤3.55 V peak at calibration')
 
 def pole(d,p,x,ec):
@@ -111,7 +111,10 @@ def vowel(d):
             'EC = base − 0.1 F − 0.02 SIZE − 0.2 SCALE. WIDTH sets damping independently.')
     d.block('tract','Three parallel state-variable bands','Integrate inverted high then inverted band, feed both back',
             'H = −0.1 source − L − D, B = −kH/s, L = −kB/s, D = −dB. Keep each triplet in a separate quad.')
-    d.block('voice','Preserve a high solo','Average the three B voltages for VOICE','One inverting average then polarity restoration. Independent high tap.')
+    solo,tap=('Isolate the F3 band on HIGH','Feed HIGH from B3 even when F2 is higher.') if d.key=='P038-Core' else (
+              'Preserve a high solo','Independent high tap.')
+    d.block('voice',solo,'Average the three B voltages for VOICE',
+            'One inverting average then polarity restoration. '+tap)
     d.flow('rack','source','5V','power')
     d.flow('rack','pitch','-REF')
     d.front('iIN','source','Saw or external noise','±4 V')
