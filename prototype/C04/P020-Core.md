@@ -8,12 +8,12 @@ Record an uneven three-hit bar and leave a hole at the end of its reversed answe
 
 | Condition | Behavior |
 | --- | --- |
-| Timing | First BAR opens capture. Later BAR closes [0,T), swaps lists and starts a reply while capturing into the spare list. For each recorded time t schedule T−t in ascending reply order. TRIM x retains due times ≤ xT, with x=0 mute. Sample the window and W = 1 + 9w ms at BAR. FIRST accompanies the first emitted REPLY only. Merge attacks closer than W + 1 ms by keeping the first and count suppressed requests. Accept 50 ms…8 s frames. Require ≥1 ms high and low for inputs. Two lists of 64 × 32-bit timestamps take 512 bytes. FULL goes high on hit 65 and drops at BAR. Keep the first 64. Playback uses the prior bar length, even when the incoming frame is shorter. A frozen list can be windowed again at each restart. |
+| Timing | First BAR opens capture. Later BAR closes [0,T), swaps lists and starts a reply while capturing into the spare list. For each recorded time t schedule T−t in ascending reply order. TRIM x retains due times ≤ xT, with x=0 mute. Sample the window and W = 1 + 9w ms at BAR. FIRST accompanies the first emitted REPLY only. Merge attacks closer than W + 1 ms by keeping the first and count suppressed requests. Accept 50 ms…8 s frames. Require ≥1 ms high and low for inputs. Two lists of 64 × 32-bit timestamps take 512 bytes. Latch overflow and assert FULL on hit 65, holding until BAR subject to minimum high. Keep the first 64. BAR resets capture overflow independently of the FULL tip pulse. Count every rejected hit and separately tally merged, windowed, guard-delayed and boundary-cancelled playback requests. Playback uses the prior bar length, even when the incoming frame is shorter. A frozen list can be windowed again at each restart. |
 | Startup | Both buffers invalid, no reply until a complete frame. Require low inputs before arming. Ignore initial outputs for at least 500 ms. |
-| Reset | CLEAR high flushes lists, overflow, playback, freeze history and every output. Resume at a fresh BAR. A gap over 8 s invalidates capture and waits for BAR. |
-| Simultaneous | CLEAR wins, then BAR cancels scheduled events and gates, then IN is at time zero of the new recording. A reverse event at exactly T loses to a new BAR. Invalid short bars discard partial capture. A held FREEZE keeps the last valid playback list and original duration, discarding incoming hits. On release repeat that list once while recording resumes. |
-| Clipping | Limit scaled reply duration to 16 s. An early BAR always wins, even during an output high. Enforce 1 ms low before reusing a high line, delaying an immediate new attack to that guard. |
-| Inactive | Before the first BAR ignore hits. Freeze without a valid playback list gives silence. No pending events means all attack gates low. |
+| Reset | CLEAR high immediately flushes lists, overflow, pending playback and freeze history. Finish only the minimum high of a pulse already launched, then hold outputs low. Resume at a fresh BAR. A gap over 8 s invalidates capture and waits for BAR. |
+| Simultaneous | CLEAR wins, then BAR cancels every unlaunched old event including a due event in the same 10 µs bin, then IN is at time zero of the new recording. A pulse launched even one bin earlier is committed. A reverse event at exactly T loses to a new BAR. Invalid short bars discard partial capture. A held FREEZE keeps the last valid playback list and original duration, discarding incoming hits. On release repeat that list once while recording resumes. |
+| Clipping | Limit scaled reply duration to 16 s. REPLY, FIRST, FULL and any SYNC have minimum high 1000 µs from actual launch. At BAR or CLEAR shorten an active pulse only to the later of that boundary and its minimum end. Require 1 ms low before reusing a line. Defer a new attack through that guard in its own frame only. FIRST follows the first actual REPLY onset, never a cancellation. FULL may finish its old minimum into the next frame without flagging a new overflow. |
+| Inactive | Before the first BAR ignore hits. Freeze without a valid playback list gives silence. After any committed pulse finishes, idle outputs are low. |
 | Failure | An early boundary may leak the last scheduled event into the next phrase. Disregard output on rail loss, overload or timing violation. |
 | Recovery | Remove the fault, discharge supplies, restore both rails and verify idle and the first new transition before repatching. |
 | Impedance | Wipers and input protection stay on front. Sensitive timing nodes and summing junctions stay on engine. Cross buffered controls and logic. Check common return at peak lamp current. |
@@ -31,10 +31,10 @@ Legends preserve the source labels. Toggle captions run from open to grounded se
 | sWIDTH | WIDTH | unipolar fader | secondary | Pulse length | 1…10 ms | As set, upward increases | Buffered wiper | Integral red follows wiper, L open | PTL30-10R0-103B2 | sWIDTH.panel |
 | iBAR | BAR | input | patch | Close capture and restart playback | 0…5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ receiver leg | — | HYCW-PJ301CM-146B | iBAR.panel |
 | iIN | IN | input | patch | Record one attack | 0…5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ receiver leg | — | HYCW-PJ301CM-146B | iIN.panel |
-| iCLEAR | CLEAR | input | patch | Erase both lists and flags | 0…5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ receiver leg | — | HYCW-PJ301CM-146B | iCLEAR.panel |
+| iCLEAR | CLEAR | input | patch | Erase lists and flags, finish committed minimum highs | 0…5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ receiver leg | — | HYCW-PJ301CM-146B | iCLEAR.panel |
 | oREPLY | REPLY | output | patch | Play retained attacks | 0/3.2 V source | Low until asserted | ≥100 kΩ with ≤10 nF | — | HYCW-PJ301CM-146B | oREPLY.panel |
 | oFIRST | FIRST | output | patch | Mark first audible attack | 0/3.2 V source | Low until asserted | ≥100 kΩ with ≤10 nF | — | HYCW-PJ301CM-146B | oFIRST.panel |
-| oFULL | FULL | output | patch | Overflow latch until next BAR | 0/3.2 V source | Low until asserted | ≥100 kΩ with ≤10 nF | — | HYCW-PJ301CM-146B | oFULL.panel |
+| oFULL | FULL | output | patch | Overflow on hit 65, minimum 1 ms high even across BAR | 0/3.2 V source | Low until asserted | ≥100 kΩ with ≤10 nF | — | HYCW-PJ301CM-146B | oFULL.panel |
 
 ## Signal flow
 
@@ -92,9 +92,9 @@ flowchart LR
 
 An early boundary may leak the last scheduled event into the next phrase.
 
-In a 1 s bar strike at 100, 350 and 700 ms. Play full window, then force BAR at 750 ms on a repeat. Try 65 capture events.
+In a 1 s bar strike at 100, 350 and 700 ms. Play full window, then force BAR at 750 ms on a repeat. Try 65 capture events. In unity reverse mode record only 250.010 ms in a 1 s bar. Force BAR at 750 ms, then repeat at 749.990 ms. Also put input 65 one bin before BAR. Load each tip with 100 kΩ and 10 nF.
 
-Pass condition. Observe 300, 650 and 900 ms with FIRST only at 300. A 750 ms boundary cancels 900. FULL rises only on the excess hit.
+Pass condition. Observe 300, 650 and 900 ms with FIRST only at 300. A 750 ms boundary cancels 900. FULL rises only on the excess hit. At 750 ms both REPLY and FIRST launched at 749.990 ms stay driven to 750.990 ms and cross 2.2 V. At the same-bin boundary neither launches. FULL lasts at least 1 ms on overflow with the new count clear. Check each loaded return below 0.8 V.
 
 ## Channel allocation
 

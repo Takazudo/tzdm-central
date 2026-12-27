@@ -89,6 +89,12 @@ def create(identity):
     s=int(key[1:4])
     patch,action,risk,procedure,criterion,witness=CASES[key]
     timing,startup,reset,tie,clip,idle=STUDIES[s]
+    if s==18:
+        procedure+=" With LEAK off, LINE at 2.5 V and LEVEL at 2.45 V, apply 0.5 ms RESET. After release and rearm send two 1.225 V A packets 20 ms apart. Repeat RESET during recovery and hold A high through release."
+        criterion+=" Require 5…8 ms of discharge after the last falling RESET, LEVEL within 10 mV of zero before rearm, no FIRE on the two steps and no held-high count."
+    if s==20:
+        procedure+=" In unity reverse mode record only 250.010 ms in a 1 s bar. Force BAR at 750 ms, then repeat at 749.990 ms. Also put input 65 one bin before BAR. Load each tip with 100 kΩ and 10 nF."
+        criterion+=" At 750 ms both REPLY and FIRST launched at 749.990 ms stay driven to 750.990 ms and cross 2.2 V. At the same-bin boundary neither launches. FULL lasts at least 1 ms on overflow with the new count clear. Check each loaded return below 0.8 V."
     for block in b.blocks:
         if block["id"]=="path":block["behavior"]=action
         if block["id"]=="time":block["behavior"]=timing
@@ -191,6 +197,7 @@ Run from the repository root. Omit `--check` to rebuild this directory. The gene
 ```sh
 python3 -B -m prototype.C04.build --check
 python3 -B -m prototype.C04.test
+python3 -B -m prototype.C04.boundaries
 python3 prototype/circuit-tools/test.py
 python3 prototype/shared/check.py --circuit C04
 ```

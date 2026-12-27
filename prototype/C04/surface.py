@@ -17,8 +17,8 @@ PORTS = dict(HIT="Launch the bounce", STOP="Cancel echoes and erase accent", BOO
     A="Deliver one A packet", B="Deliver one B packet", LEVEL="Buffered capacitor voltage", FIRE="Mark crossing and blank both lanes",
     NEAR="Announce entry into the warning band", EDIT="Modulate the silence threshold via DEPTH",
     GAP="First silence crossing", QUIET="Hold throughout a detected rest", BACK="First returning attack",
-    FILL="Repeated cues during quiet", BAR="Close capture and restart playback", IN="Record one attack", CLEAR="Erase both lists and flags",
-    REPLY="Play retained attacks", FIRST="Mark first audible attack", FULL="Overflow latch until next BAR",
+    FILL="Repeated cues during quiet", BAR="Close capture and restart playback", IN="Record one attack", CLEAR="Erase lists and flags, finish committed minimum highs",
+    REPLY="Play retained attacks", FIRST="Mark first audible attack", FULL="Overflow on hit 65, minimum 1 ms high even across BAR",
     SYNC="Playback restart including empty frames", STRCH="Scale reply length at the boundary")
 FIELDS = dict(GAP=("Set first interval","40…500 ms"),RATIO=("Multiply each gap","0.25…0.90"),
     LOSS=("Remove a fraction on transfer","0…100%"),FLOOR=("Shortest allowed interval","10…100 ms"),
@@ -54,7 +54,7 @@ def panel(b,s,v,ids):
             normal="0 V"
             priority="patch"
             fn=PORTS[n]
-            if s==18 and n=="RESET": fn="Discharge and inhibit counting"
+            if s==18 and n=="RESET": fn="Abort on 0.5 ms or longer, inhibit through release delay"
             if s==19: fn={"TRIG":"Restart silence timing and acknowledge QUIET","EDIT":PORTS[n]}[n]
             if n in CV:
                 recipe="input"

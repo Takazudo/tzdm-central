@@ -2,20 +2,25 @@
 def mirror(b,name):
     # A six-lead matched discrete pair, one package with both devices assigned.
     pins=f"1 and 4 +REF, 2/5/6 {name}base, 3 feeds {name} Iabc"
-    fields=dict(manufacturer="Nexperia",mpn="BCM857BS,115",suffix=",115",package="SOT-363 (SC-88)",
+    fields=dict(manufacturer="Nexperia",mpn="BCM857BS,115",suffix=",115",package="SOT363-3 (SC-88, TSSOP6)",
         value_spec="Matched PNP pair",tolerance="2 mV ΔVBE at −2 mA and −5 V only",
         rating="−45 V VCEO, −100 mA per transistor",supplier="JLCPCB",order_code="C105887",
         assembly="unresolved",rationale="Provide a floating bias current to the timing OTA",
-        gaps=[dict(field="manufacturer evidence",consequence="Latest SOT363-3 sheet does not prove the ,115 reel and low-current matching",
-                   resolve="Reconcile SOT-363 and TSSOP-6 supplier naming, pin order and reel suffix, characterize both collectors at 4.4 µA"),
+        gaps=[dict(field="low-current matching",consequence="The 2 mA match limit cannot bound timeout error at 4.4 µA",
+                   resolve="Characterize the mirror at 4.4 µA across temperature and unequal collector voltages"),
               dict(field="assembly",consequence="Pair cannot be released",resolve="Verify standard JLCPCB process first, then Global Sourcing or consignment")])
-    sources=[dict(id="pnp",authority="manufacturer",url="https://assets.nexperia.com/documents/data-sheet/BCM857BS.pdf",
-        revision="12 August 2026",date="2026-12-27",locator="Tables 1 and 2, quick reference and pinning",
-        conditions="BCM857BS family pin assignments and limiting values. Match at −2 mA cannot bound mirror at 4.4 µA",
-        verdict="NEEDS BENCH"),
+    identity=" · ".join(k+"="+fields[k] for k in "manufacturer mpn package suffix value_spec tolerance rating".split())
+    sources=[dict(id="pnp-ordering",authority="manufacturer",url="https://www.nexperia.com/chemical-content/BCM857BS.html",
+        revision="Live ordering table read 2026-12-27",date="2026-12-27",locator="BCM857BS,115 row, 12NC 934058729115",
+        conditions=identity+" · 934058729115 maps the ,115 suffix to SOT363-3 (SC-88). Electrical limits from companion data sheet",
+        verdict="PASS - primary-source confirmed"),
+        dict(id="pnp",authority="manufacturer",url="https://assets.nexperia.com/documents/data-sheet/BCM857BS.pdf",
+        revision="12 August 2026",date="2026-12-27",locator="Tables 1–3, quick reference, pinning and package",
+        conditions=identity+" · E/B/C 1/2/6 and 4/5/3. TSSOP6 is SOT363-3. Match at −2 mA, −5 V, 25 °C only. Suffix from 12NC table",
+        verdict="PASS - primary-source confirmed"),
         dict(id="order-pnp",authority="supplier",url="https://jlcpcb.com/partdetail/C105887",
         revision="Owner capture 2026-12-23",date="2026-12-23",locator="rec-bcm857bs-115, src-bcm857bs-115-jlcpcb, model and brand",
-        conditions=" · ".join(k+"="+fields[k] for k in "manufacturer mpn package supplier order_code".split())+" · Supplier says TSSOP-6, cross-reference pending",
+        conditions=" · ".join(k+"="+fields[k] for k in "manufacturer mpn package supplier order_code".split())+" · Supplier TSSOP-6 corresponds to Nexperia table 3 TSSOP6",
         verdict="CONFIRMED - distributor identity only")]
     key=name+"pair"
     b.plan["local"].append(dict(id=key,need=dict(id=key,block="path",role=name+" mirror",terminals=pins,kind="discrete"),
@@ -68,7 +73,19 @@ def inhibit(b,reset=None):
 
 
 def beats(b,v):
-    inhibit(b,"RESET")
+    # The input acts immediately. The switch refreshes the delay on every high,
+    # including a second reset while the release node is still charging.
+    b.rc("resetLimit","R1","GND to resetSink")
+    b.mux("resetSink","RESET","release")
+    b.rc("releaseR","R1M","+REF to release")
+    b.rc("releaseC","C10","release to GND")
+    b.rc("midTop","R100","+REF to mid")
+    b.rc("midFoot","R100","mid to GND")
+    b.comparator("ready","release","mid")
+    b.gate(b.neg("RESET"),"ready","resetHold")
+    inhibit(b,"resetHold")
+    b.edge("time","path","RESET","5 V discharge command")
+    b.edge("path","time","ready","5 V release comparator")
     b.inv["FIRE"]="notFIRE"  # complementary timer output
     blank=b.either("STOP","FIRE")
     blend(b,"tripDrive","LINE","+REF")

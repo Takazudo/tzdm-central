@@ -65,7 +65,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | WAIT to waitLevelNode | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | waitLevel0 | assembly |
 | engine | DEPTH to waitLevelNode | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | waitLevel1 | assembly |
 | engine | floorRef to waitLevelNode | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | waitLevel2 | assembly |
-| engine | silence mirror | Matched PNP pair | 2 mV ΔVBE at −2 mA and −5 V only | −45 V VCEO, −100 mA per transistor | Nexperia | BCM857BS,115 | SOT-363 (SC-88) | C105887 | unresolved | 1 | silencepair | manufacturer evidence, assembly |
+| engine | silence mirror | Matched PNP pair | 2 mV ΔVBE at −2 mA and −5 V only | −45 V VCEO, −100 mA per transistor | Nexperia | BCM857BS,115 | SOT363-3 (SC-88, TSSOP6) | C105887 | unresolved | 1 | silencepair | low-current matching, assembly |
 | engine | silencebase to GND | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | silencebaseR | assembly |
 | engine | +REF to silenceminus | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | silencedrive | assembly |
 | engine | silenceminus to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | silencediv | assembly |
@@ -98,7 +98,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | LONG to extraTimeNode | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | extraTime0 | assembly |
 | engine | floorRef to extraTimeNode | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | extraTime1 | assembly |
 | engine | GND to extraTimeNode | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | extraTime2 | assembly |
-| engine | extra mirror | Matched PNP pair | 2 mV ΔVBE at −2 mA and −5 V only | −45 V VCEO, −100 mA per transistor | Nexperia | BCM857BS,115 | SOT-363 (SC-88) | C105887 | unresolved | 1 | extrapair | manufacturer evidence, assembly |
+| engine | extra mirror | Matched PNP pair | 2 mV ΔVBE at −2 mA and −5 V only | −45 V VCEO, −100 mA per transistor | Nexperia | BCM857BS,115 | SOT363-3 (SC-88, TSSOP6) | C105887 | unresolved | 1 | extrapair | low-current matching, assembly |
 | engine | extrabase to GND | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | extrabaseR | assembly |
 | engine | +REF to extraminus | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | extradrive | assembly |
 | engine | extraminus to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | extradiv | assembly |

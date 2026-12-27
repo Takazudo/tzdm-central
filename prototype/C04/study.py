@@ -17,7 +17,7 @@ STUDIES={
 18: (
 "Each fresh rising edge starts a nominal 700 µs current packet. Equal timing values on two independent sections allow overlap. A and B add at a virtual ground. LEVEL rises until the buffered mean of LINE and +5 V is crossed. FIRE then runs about 7 ms, dumps both currents and discharges the common store. Require ≥10 ms between hits on one lane, low ≥0.5 ms. No queued hits.",
 "RC power-on clear holds LEVEL near zero. Wait for both inputs low before testing. A high through clear cannot clock an edge register.",
-"RESET holds clear and discharge. New requests stay blocked through FIRE. Clear any packet already started on external reset.",
+"RESET high for ≥0.5 ms aborts current packets immediately. Keep both lanes inhibited and LEVEL discharging while high and until ready rises about 6.93 ms after release (require 5…8 ms). A repeated RESET restarts the extension. Ignore hits during blanking and require a fresh edge afterward. FIRE has its own blank.",
 "RESET wins over FIRE, then active discharge wins over new edges. Otherwise add currents algebraically. Coincidence inside propagation delay can deliver a partial packet. Measure overshoot.",
 "At zero LEAK only parasitics remain. At full LEAK the LEVEL follower drives 1 MΩ back to virtual ground. A comparator fault can rail the integrator. Reset before reuse.",
 "With no inputs LEVEL decays or holds. An already high lane cannot fire twice."),
@@ -29,12 +29,12 @@ STUDIES={
 "Continuous WAIT and EDIT move the threshold during a rest, even across the current ramp. A latched rest persists if the threshold rises. Outside ±1 V EDIT the minimum threshold can vanish.",
 "No trigger since power-up means no quiet output. Open EDIT leaves the signed control ineffective."),
 20: (
-"First BAR opens capture. Later BAR closes [0,T), swaps lists and starts a reply while capturing into the spare list. For each recorded time t schedule T−t in ascending reply order. TRIM x retains due times ≤ xT, with x=0 mute. Sample the window and W = 1 + 9w ms at BAR. FIRST accompanies the first emitted REPLY only. Merge attacks closer than W + 1 ms by keeping the first and count suppressed requests. Accept 50 ms…8 s frames. Require ≥1 ms high and low for inputs. Two lists of 64 × 32-bit timestamps take 512 bytes. FULL goes high on hit 65 and drops at BAR. Keep the first 64.",
+"First BAR opens capture. Later BAR closes [0,T), swaps lists and starts a reply while capturing into the spare list. For each recorded time t schedule T−t in ascending reply order. TRIM x retains due times ≤ xT, with x=0 mute. Sample the window and W = 1 + 9w ms at BAR. FIRST accompanies the first emitted REPLY only. Merge attacks closer than W + 1 ms by keeping the first and count suppressed requests. Accept 50 ms…8 s frames. Require ≥1 ms high and low for inputs. Two lists of 64 × 32-bit timestamps take 512 bytes. Latch overflow and assert FULL on hit 65, holding until BAR subject to minimum high. Keep the first 64. BAR resets capture overflow independently of the FULL tip pulse. Count every rejected hit and separately tally merged, windowed, guard-delayed and boundary-cancelled playback requests.",
 "Both buffers invalid, no reply until a complete frame. Require low inputs before arming.",
-"CLEAR high flushes lists, overflow, playback, freeze history and every output. Resume at a fresh BAR. A gap over 8 s invalidates capture and waits for BAR.",
-"CLEAR wins, then BAR cancels scheduled events and gates, then IN is at time zero of the new recording. A reverse event at exactly T loses to a new BAR. Invalid short bars discard partial capture. A held FREEZE keeps the last valid playback list and original duration, discarding incoming hits. On release repeat that list once while recording resumes.",
-"Limit scaled reply duration to 16 s. An early BAR always wins, even during an output high. Enforce 1 ms low before reusing a high line, delaying an immediate new attack to that guard.",
-"Before the first BAR ignore hits. Freeze without a valid playback list gives silence. No pending events means all attack gates low.")
+"CLEAR high immediately flushes lists, overflow, pending playback and freeze history. Finish only the minimum high of a pulse already launched, then hold outputs low. Resume at a fresh BAR. A gap over 8 s invalidates capture and waits for BAR.",
+"CLEAR wins, then BAR cancels every unlaunched old event including a due event in the same 10 µs bin, then IN is at time zero of the new recording. A pulse launched even one bin earlier is committed. A reverse event at exactly T loses to a new BAR. Invalid short bars discard partial capture. A held FREEZE keeps the last valid playback list and original duration, discarding incoming hits. On release repeat that list once while recording resumes.",
+"Limit scaled reply duration to 16 s. REPLY, FIRST, FULL and any SYNC have minimum high 1000 µs from actual launch. At BAR or CLEAR shorten an active pulse only to the later of that boundary and its minimum end. Require 1 ms low before reusing a line. Defer a new attack through that guard in its own frame only. FIRST follows the first actual REPLY onset, never a cancellation. FULL may finish its old minimum into the next frame without flagging a new overflow.",
+"Before the first BAR ignore hits. Freeze without a valid playback list gives silence. After any committed pulse finishes, idle outputs are low.")
 }
 
 # Patch, change in operation, critical failure, stimulus, pass condition, calculation.
@@ -102,9 +102,9 @@ CASES={
 "P019-A":("Send the repeated FILL to a shaker while QUIET holds open a return effect.",
 "QUIET releases a second ramp. RATE reverses its threshold direction. Each crossing restarts that ramp through reload and starts FILL. A returning attack holds the ramp at zero. Let the last launched pulse finish.",
 "Returning near a reload could leak an extra cue.",
-"Set WAIT to 200 ms and calibrate FILL to 100 ms. Return at 455 ms and again within 50 µs of a scheduled fill.",
-"Two cues near 300 and 400 ms within 5 ms each. No new FILL after QUIET drops. One BACK. Check the near-tie for a runt.",
-("Fast repeat period","7 + 1000 × 0.4 × 1 / 4.4",97.91,"ms","µF, V and µA. First cycle omits reload")),
+"Set WAIT to 200 ms and calibrate successive FILL rises to 100 ms. Measure reload separately (nominal 7 ms). Return at 455 ms and again within 50 µs of a scheduled fill.",
+"At nominal reload expect two cues at 293 and 393 ms within 5 ms each. Subtract the measured reload from WAIT plus one and two measured repeat periods for calibrated targets. No new FILL after QUIET drops. One BACK. Check the near-tie for a runt.",
+("First cue after last hit","200 + 100 − 7",293,"ms","93 ms ramp at 1.023 V, 0.4 µF and 4.4 µA. Only subsequent cycles add reload")),
 "P019-B":("Route STOP to cut a sustained voice only after a second, longer pause. Keep GAP patched for shorter rests.",
 "QUIET releases the extra ramp. At its crossing a second latch issues STOP once and diverts that current. The next hit clears both. STOPCUE in the channel table drives STOP. Internal STOP is the power inhibit.",
 "A stale long timer could fire over a new phrase.",
