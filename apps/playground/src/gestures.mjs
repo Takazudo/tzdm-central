@@ -74,7 +74,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       return
     }
     if (e.key === '[' || e.key === ']') {
-      const faces = [...stage.querySelectorAll('.face')]
+      const faces = [...stage.querySelectorAll('#world .face')]
       const i = faces.indexOf(e.target.closest('.face'))
       faces.at((i + (e.key === '[' ? -1 : 1)) % faces.length)?.querySelector('.hit')?.focus({ preventScroll: true })
       return

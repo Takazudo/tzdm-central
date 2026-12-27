@@ -79,16 +79,24 @@ export function projections(session, index) {
     if (changed) {
       current.world.querySelector('.selected')?.classList.remove('selected')
       next.world.classList.toggle('hide-cables', current.world.classList.contains('hide-cables'))
+      // Retain each visited world's layout and paint resources. Reattaching
+      // the SVG panels and all controls on every key press competes with audio.
+      current.world.inert = true
+      current.world.removeAttribute('id')
       current = next
-      stage.replaceChildren(next.world)
+      if (!next.world.isConnected) stage.append(next.world)
+      next.world.id = 'world'
+      next.world.inert = false
       stage.ariaLabel = (current === rack ? 'Rack' : 'Diagram') + '. Arrows pan, plus and minus zoom, F fits all.'
     }
-    current.render(state)
+    // remember() already applied the last acknowledged revision to every
+    // visited layer. Only a first visit or an edit needs a fresh projection.
+    if (!changed || current.revision !== state.revision) current.render(state)
     if (changed) current.resize()
   }
   function remember(state) {
     for (const layer of Object.values(layers)) {
-      if (layer !== current && layer.initialized) layer.render(state)
+      if (layer !== current && layer.initialized && layer.revision !== state.revision) layer.render(state)
       if (layer.initialized) layer.remember(state)
     }
   }
@@ -113,11 +121,13 @@ export function projections(session, index) {
   new ResizeObserver(() => current.resize()).observe(stage)
   return {
     render, remember, prepare,
+    // A processor reply can arrive after this layer has left the stage.
+    restore: (saved, persist) => layers[saved.name].restore(saved, persist),
     get items() { return current.items },
     get ports() { return current.ports },
     get wire() { return current.wire },
     ...Object.fromEntries(['slot', 'onStage', 'previewLayout', 'navigate', 'fit', 'reveal', 'edgeScroll',
-      'snapshot', 'restore', 'saveCamera', 'actual', 'offset', 'highlight'].map(key =>
+      'snapshot', 'saveCamera', 'actual', 'offset', 'highlight', 'face'].map(key =>
       [key, (...args) => current[key](...args)])),
   }
 }
@@ -128,7 +138,7 @@ function projection(session, index, name, world) {
   const stage = byId('stage')
   const diagram = name === 'diagram'
   const unit = diagram ? 1 : 4.5
-  world.id = 'world'
+  world.classList.add('world')
   world.classList.toggle('diagram', diagram)
   const items = new Map(), ports = new Map()
   // The editor retains the source object across history. Fit follows the
@@ -198,10 +208,10 @@ function projection(session, index, name, world) {
     const manual = saved ?? prior?.camera
     if (!fitted && manual) return set(manual)
     fit()
-    if (saved && world.isConnected) {
+    if (saved && !world.inert) {
       const measured = camera
       queueMicrotask(() => {
-        if (camera === measured && world.isConnected) session.camera(name, measured)
+        if (camera === measured && !world.inert) session.camera(name, measured)
       })
     }
   }
@@ -367,8 +377,12 @@ function projection(session, index, name, world) {
     const scale = camera.zoom * unit
     const x = cx + (camera.panX - width / 2) * scale, y = cy + (camera.panY - height / 2) * scale
     world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale / (diagram ? 1 : 10) + ')'
-    if (world.isConnected) byId('scale').textContent = Math.round(camera.zoom * 100) + '%'
-    if (persist && session.state.mode === 'physical') session.camera(name, camera)
+    if (!world.inert) byId('scale').textContent = Math.round(camera.zoom * 100) + '%'
+    if (persist && session.state.mode === 'physical') {
+      const saved = session.state.active.layout.cameras[name]
+      if (saved.zoom !== camera.zoom || saved.panX !== camera.panX || saved.panY !== camera.panY)
+        session.camera(name, camera)
+    }
   }
   function fittedCamera(bounds) {
     const v = viewport()
@@ -479,9 +493,11 @@ function projection(session, index, name, world) {
   }
   return { items, ports, world, render, remember, prepare, resize, highlight, offset, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
     get initialized() { return !!frame },
+    get revision() { return revision },
     get wire() { return wire },
-    snapshot: () => views.get(source),
-    restore: saved => saved.fitted ? fit() : set(saved.camera),
+    face: id => faces.get(id)?.node,
+    snapshot: () => ({ name, ...views.get(source) }),
+    restore: (saved, persist) => saved.fitted ? fit(persist) : set(saved.camera, false, persist),
     saveCamera: () => session.camera(name, camera),
     actual: () => set({ ...camera, zoom: 1 }, false, true) }
 }

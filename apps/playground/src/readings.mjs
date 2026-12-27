@@ -18,7 +18,11 @@ export function readings(session, view, error) {
     const running = mode === 'physical' && audio.phase === 'running' && !audio.muted
     if (!running) requested = null
     const diagram = name === 'diagram'
-    if (!diagram && !requested && !inspector) return
+    // The selected route is still the same on the panel. Keep its bounded
+    // probe set instead of clearing and restarting the processor window on
+    // every switch. A new selection, generation or inspector supersedes it.
+    if (!diagram && !inspector && (!requested ||
+      (requested.generation === audio.generation && requested.first === selection))) return
     const ids = new Set()
     if (inspector) ids.add(inspector.id)
     if (diagram) {
@@ -34,9 +38,9 @@ export function readings(session, view, error) {
     }
     const probes = [...ids].slice(0, 8)
     const token = audio.generation + '/' + probes.join('/')
-    if (running && !pending && !busy && requested !== token && (probes.length || requested)) {
+    if (running && !pending && !busy && requested?.token !== token && (probes.length || requested)) {
       busy = true
-      requested = probes.length ? token : null
+      requested = probes.length ? { token, generation: audio.generation, first: probes[0] } : null
       session.observe(probes).catch(error).finally(() => { busy = false })
     }
     if (inspector) display(inspector.node, inspector.id)

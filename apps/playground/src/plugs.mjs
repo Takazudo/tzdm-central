@@ -130,7 +130,7 @@ export function plugs(session, view, { say, error, dismiss }) {
       if (changed) say(end === 'unplug' ? 'Unplugged' : 'Connected · ' + end)
       else say(invalid || 'Cancelled')
     } catch (reason) {
-      if (pan) { view.restore(pan); view.saveCamera() }
+      if (pan) view.restore(pan, true)
       if (original()?.isConnected && byId('sheet').hidden) original().focus({ preventScroll: true })
       error(reason)
     }

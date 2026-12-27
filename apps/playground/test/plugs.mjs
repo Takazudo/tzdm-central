@@ -4,9 +4,9 @@ import { compilePhysicalRack } from '@tzdm/engine/compile-v3'
 import { observe, initial, voice } from './audio.mjs'
 import { geometry } from './geometry.mjs'
 
-const port = (p, id) => p.locator('[data-port="' + id + '"]')
+const port = (p, id) => p.locator('#world [data-port="' + id + '"]')
 const action = (p, name) => p.locator('#items').getByRole('button', { name, exact: true })
-const cables = p => p.evaluate(() => [...document.querySelectorAll('.wire [data-cable]')].map(group => {
+const cables = p => p.evaluate(() => [...document.querySelectorAll('#world .wire [data-cable]')].map(group => {
   const [from, to] = Array.from(group.querySelectorAll('[data-plug]'), e => e.dataset.plug)
   return { id: group.dataset.cable, from, to }
 }))
@@ -50,7 +50,7 @@ export async function lifecycle(p, capture) {
     ['0 to undo · 0 to redo', null, 1, 1, 0])
   const source = 'tone.fold-cv', bias = 'tone.bias-cv'
   const a = await centre(port(p, source)), b = await centre(port(p, bias))
-  const lead = p.locator('[data-cable=cable-2] path').first()
+  const lead = p.locator('#world [data-cable=cable-2] path').first()
   // Measure along the rendered curve from its IN, including a point just
   // outside the 1x socket. The latter cannot pass via the button hit area.
   for (const offset of [0, 8, 25]) {
@@ -319,7 +319,7 @@ export async function plugTests(browser, url, wasm, capture) {
 // Instrument the existing observed port only in this browser context. The
 // refusal goes through the actual processor's physical validator. Hold one
 // genuine receipt to inspect the editor while a successful edit is pending.
-export function faultInjection() {
+export function faultInjection(delayRefusal = false) {
   window.AudioWorkletNode = class extends AudioWorkletNode {
     constructor(...args) {
       super(...args)
@@ -333,7 +333,13 @@ export function faultInjection() {
       }
       this.port.addEventListener('message', event => {
         const { data } = event
-        if (data.type === 'rejected') window.refusal = data
+        if (data.type === 'rejected') {
+          window.refusal = data
+          if (delayRefusal) {
+            event.stopImmediatePropagation()
+            window.rejectEdit = () => this.port.onmessage(event)
+          }
+        }
         if (data.type === 'applied' && data.generation === 3) {
           event.stopImmediatePropagation()
           window.acknowledge = () => this.port.onmessage(event)

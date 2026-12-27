@@ -28,6 +28,7 @@ const keys = notes(session, error)
 const stage = byId('stage'), sheet = byId('sheet'), items = byId('items')
 const power = byId('power'), canvas = byId('strip').querySelector('canvas')
 const ctx = canvas.getContext('2d')
+let scopeFrame, scopeSamples
 const fine = () => byId('fine').ariaPressed === 'true'
 const wiring = plugs(session, view, { say, error, dismiss })
 const modulesUI = moduleMenu(session, PANEL_INDEX, { show, el, button, actions, command, partList, otherView })
@@ -53,6 +54,10 @@ function say(text) {
   feedback()
 }
 
+function updateText(node, text) {
+  if (node.textContent !== text) node.textContent = text
+}
+
 function feedback() {
   const s = state()
   const status = s.mode === 'legacy' ? 'Legacy playback · read only'
@@ -62,16 +67,18 @@ function feedback() {
   else if (selected?.part.spec?.direction) value = selected.part.address + ' · ' + selected.reason
   else if (selected) value = selected.part.name + ' · ' + selected.reason
   const detail = s.pending ? 'Applying…' : message || value
-  byId('message').textContent = [status, detail !== status && detail].filter(Boolean).join(' · ')
+  updateText(byId('message'), [status, detail !== status && detail].filter(Boolean).join(' · '))
   byId('inspect').hidden = !selected || s.gesture?.kind === 'plug'
   byId('cancel').hidden = !s.gesture
   byId('feedback').hidden = !byId('message').textContent && !selected && !s.gesture
 }
 
 function select(item, module) {
-  selected?.hit.classList.remove('selected')
-  selected = item
-  item?.hit.classList.add('selected')
+  if (item !== selected) {
+    selected?.hit.classList.remove('selected')
+    selected = item
+    item?.hit.classList.add('selected')
+  }
   view.highlight(item?.part.address ?? null)
   const key = item?.part.address ?? item?.module ?? module ?? null
   if (state().mode === 'physical' && state().selection !== key) session.select(key)
@@ -79,8 +86,10 @@ function select(item, module) {
 }
 
 function focusPart(item, centre = false) {
+  const focused = document.activeElement === item.hit
   item.hit.focus({ preventScroll: true })
-  view.reveal(item.hit, centre)
+  // A fresh focus already reveals the control in the shared focusin handler.
+  if (centre || focused) view.reveal(item.hit, centre)
 }
 
 async function switchView(name, module, centre = false) {
@@ -92,7 +101,7 @@ async function switchView(name, module, centre = false) {
   try {
     await session.switchView(name)
     const id = module ?? (!selected && state().selection)
-    const face = id && [...stage.querySelectorAll('.face')].find(n => n.dataset.instance === id)
+    const face = view.face(id)
     if (face) {
       // Keep the module selected. Its first control has a different identity
       // and zooming in on it would overwrite the other view's camera.
@@ -122,7 +131,10 @@ function dismiss(restore = true) {
   if (wiring.picking) wiring.pick(null)
   meters.close()
   if (restore) {
-    const target = returnTo?.isConnected ? returnTo : stage
+    // A placement rebuilds the layout while the sheet still owns focus.
+    // Follow the invoking instance, including when its old title is detached.
+    const id = returnTo?.matches('button.node-head') && returnTo.closest('.face')?.dataset.instance
+    const target = returnTo?.isConnected ? returnTo : view.face(id)?.querySelector('.node-head') ?? stage
     target.focus({ preventScroll: true })
     if (view.items.has(target)) view.reveal(target)
   }
@@ -448,14 +460,16 @@ function render(s) {
     if (!running) {
       meters.clear()
       input.clear()
+      cancelAnimationFrame(scopeFrame)
+      scopeFrame = null
       ctx.clearRect(0, 0, canvas.width, canvas.height)
     }
     previousPhase = phase
     message = phase === 'error' ? 'Audio unavailable · Retry' : ''
   }
-  power.textContent = running || phase === 'starting' ? 'Stop' : phase === 'error' ? 'Retry' : 'Start'
-  byId('panic').textContent = muted && running ? 'Resume' : 'Panic'
-  byId('audio').textContent = running ? muted ? 'Muted' : sampleRate + ' Hz' : phase
+  updateText(power, running || phase === 'starting' ? 'Stop' : phase === 'error' ? 'Retry' : 'Start')
+  updateText(byId('panic'), muted && running ? 'Resume' : 'Panic')
+  updateText(byId('audio'), running ? muted ? 'Muted' : sampleRate + ' Hz' : phase)
   if (muted) meters.clear()
   keys.render(s)
   byId('add').hidden = s.mode !== 'physical'
@@ -473,13 +487,13 @@ function render(s) {
     const prior = selected
     const focused = prior && document.activeElement === prior.hit
     view.render(s)
-    if (prior && !prior.hit.isConnected) {
+    if (prior && (switched || !prior.hit.isConnected)) {
       selected = previousSource !== s.source ? null : [...view.items.values()].find(item =>
         item.module === prior.module && (prior.part.address ? item.part.address === prior.part.address : item.part.ref === prior.part.ref))
       if (selected) {
         selected.hit.classList.add('selected')
         view.highlight(selected.part.address)
-        if (focused) focusPart(selected)
+        if (focused && !switched) focusPart(selected)
       }
     }
     previousSource = s.source
@@ -509,14 +523,22 @@ function render(s) {
   feedback()
 }
 
+// Let the host return scope credit before a style read or a canvas paint.
+// Only the latest waveform is visible in a frame, even on a busy display.
 session.onScope(({ samples }) => {
+  scopeSamples = samples
+  scopeFrame ??= requestAnimationFrame(paintScope)
+})
+function paintScope() {
+  scopeFrame = null
+  const samples = scopeSamples
   ctx.clearRect(0, 0, canvas.width, canvas.height)
   ctx.beginPath()
   ctx.strokeStyle = getComputedStyle(canvas).color
   ctx.lineWidth = 2
   for (let i = 0; i < samples.length; i++) ctx.lineTo(i / samples.length * canvas.width, (.5 - samples[i] * 1.95) * canvas.height)
   ctx.stroke()
-})
+}
 session.subscribe(render)
 render(state())
 
@@ -551,19 +573,19 @@ byId('in').onclick = () => view.navigate(0, 0, 1.25)
 byId('out').onclick = () => view.navigate(0, 0, .8)
 byId('fit').onclick = () => view.fit(true)
 byId('scale').onclick = view.actual
-// One press can replace the entire sheet or send focus back to the
-// opener. Track the physical Enter before activation, across all actions.
-const menuKeys = new Set()
+// A held note can move focus onto a jack or an action. Repeats still
+// belong to the original press, even across a projection switch.
+const activationKeys = new Set()
 window.addEventListener('keydown', e => {
-  if (e.key !== 'Enter') return
-  const action = sheet.contains(e.target) || e.target === byId('menu') || e.target === byId('undo') || byId('views').contains(e.target)
+  if (e.key !== 'Enter' && e.key !== ' ') return
+  const action = e.target.closest('button') || (e.key === 'Enter' && sheet.contains(e.target))
   if (!e.repeat) {
-    if (action) menuKeys.add(e.code)
-    else menuKeys.delete(e.code)
-  } else if (action || menuKeys.has(e.code)) e.preventDefault()
+    if (action) activationKeys.add(e.code)
+    else activationKeys.delete(e.code)
+  } else if (action || activationKeys.has(e.code)) e.preventDefault()
 }, true)
-window.addEventListener('keyup', e => menuKeys.delete(e.code), true)
-window.addEventListener('blur', () => menuKeys.clear())
+window.addEventListener('keyup', e => activationKeys.delete(e.code), true)
+window.addEventListener('blur', () => activationKeys.clear())
 
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape') { input.cancel(); dismiss(); return }

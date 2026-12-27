@@ -5,8 +5,8 @@ import { initial, voice, observe, replay } from './audio.mjs'
 import { faultInjection, lifecycle } from './plugs.mjs'
 import { capacityRack, paintTiming } from './placement.mjs'
 
-const port = (p, id) => p.locator('[data-port="' + id + '"]')
-const param = (p, id) => p.locator('[data-param="' + id + '"]')
+const port = (p, id) => p.locator('#world [data-port="' + id + '"]')
+const param = (p, id) => p.locator('#world [data-param="' + id + '"]')
 const key = (p, n) => p.locator('[data-note="' + n + '"]')
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('tzdm.playground.v3')))
 const writes = (p, n) => p.waitForFunction(n => window.writes === n, n)
@@ -31,7 +31,7 @@ async function drag(p, from, to) {
 async function lesson2(p) {
   await p.click('#lessons')
   await action(p, /^02/).click()
-  await p.locator('[data-instance=mix]').waitFor()
+  await p.locator('#world [data-instance=mix]').waitFor()
 }
 async function hold(p) {
   await p.click('#power')
@@ -43,7 +43,8 @@ async function hold(p) {
 
 // The browser runs the production worklet. Replay only its actual note
 // receipts at their original frames in a second engine with no view changes.
-function compare(wasm, { rate, events, windows, edits }) {
+function compare(wasm, { rate, events, windows, edits }, blocks) {
+  const expected = new Float32Array(windows.at(-1).frame + windows.at(-1).samples.length)
   assert.equal(edits, 1)
   assert.deepEqual(events.map(e => [e.type, e.note, e.generation]), [
     ['applied', undefined, 1], ['noteOn', 60, 1], ['noteOn', 72, 1], ['noteOff', 72, 1], ['noteOff', 60, 1],
@@ -68,6 +69,7 @@ function compare(wasm, { rate, events, windows, edits }) {
       const n = Math.min(2048, end - frame, (events[event]?.frame ?? Infinity) - frame)
       assert(n > 0)
       assert.equal(api.tzdm_render(h, n), 0)
+      expected.set(monitor.subarray(0, n), frame)
       if (packet) for (let i = 0; i < n; i++) {
         const at = frame + i - packet.frame
         assert.equal(packet.raw[at], raw[i])
@@ -78,6 +80,8 @@ function compare(wasm, { rate, events, windows, edits }) {
     }
   }
   for (const w of windows) {
+    assert.equal(w.raw.length, w.samples.length)
+    assert(w.frame >= frame && (w.frame - frame) % w.samples.length === 0)
     gaps += (w.frame - frame) / w.samples.length
     render(w.frame)
     render(w.frame + w.samples.length, w)
@@ -85,7 +89,58 @@ function compare(wasm, { rate, events, windows, edits }) {
   api.tzdm_destroy(h)
   assert.equal(event, events.length)
   assert(frame > events.at(-1).frame + rate / 10)
-  console.log('V 100 switches · no-switch replay', { rate, pairs, gaps, frames: events.map(e => e.frame) })
+  const monitorFrames = verifyMonitor(blocks, expected)
+  assert.equal(monitorFrames, pairs + gaps * windows[0].samples.length)
+  return { rate, pairs, scopeGaps: gaps, monitorFrames, frames: events.map(e => e.frame) }
+}
+
+// Read Chromium's unconnected analyser output in the test process. The
+// production node still connects directly to its original destination.
+// Snapshot overlapping buffers against the context clock. A single origin
+// must align every sample with the no-switch render, even when the UI drops
+// a scope packet. Never trim, stitch by waveform, or re-align a later block.
+function captureMonitor() {
+  window.AudioWorkletNode = class extends AudioWorkletNode {
+    constructor(context, ...args) {
+      super(context, ...args)
+      const tap = context.createAnalyser()
+      tap.fftSize = 32768
+      this.connect(tap)
+      const blocks = []
+      function sample() {
+        const data = new Float32Array(tap.fftSize)
+        const time = context.currentTime
+        tap.getFloatTimeDomainData(data)
+        if (context.currentTime === time)
+          blocks.push({ end: Math.round(time * context.sampleRate), data })
+      }
+      const timer = setInterval(sample, 250 * tap.fftSize / context.sampleRate)
+      window.finishMonitor = () => {
+        clearInterval(timer)
+        sample()
+        return blocks
+      }
+    }
+  }
+}
+
+function verifyMonitor(blocks, expected) {
+  const first = expected.findIndex(v => v !== 0)
+  assert(first > 0)
+  const onset = blocks.find(b => b.data.some(v => v !== 0))
+  assert(onset, 'No browser monitor signal')
+  const origin = onset.end - onset.data.length + onset.data.findIndex(v => v !== 0) - first
+  let observed = 0
+  for (const { end, data } of blocks) {
+    const start = end - origin - data.length
+    assert(start <= observed, 'Missing analyser samples at ' + observed)
+    for (let i = Math.max(0, -start); i < data.length && start + i < expected.length; i++) {
+      assert.equal(data[i], expected[start + i], 'monitor frame ' + (start + i))
+      observed = Math.max(observed, start + i + 1)
+    }
+  }
+  assert.equal(observed, expected.length)
+  return observed
 }
 
 function countAudio() {
@@ -99,8 +154,10 @@ function countAudio() {
       super(...args)
       ++window.worklets
       window.probeDrops = 0
+      window.selections = 0
       this.port.addEventListener('message', ({ data }) => {
         if (data.type === 'probes') window.probeDrops = data.dropped
+        if (data.type === 'selectProbes') ++window.selections
       })
     }
   }
@@ -115,25 +172,20 @@ async function continuity(p, wasm, capture) {
   const selected = port(p, 'split.a-out-2')
   await selected.locator('.live').waitFor()
   assert.match(await selected.innerText(), /J3[\s\S]*mix.cv1[\s\S]*\+8\.000 V · \d+ ms/)
-  assert.equal(await p.locator('.traced').getAttribute('data-cable'), 'cable-5')
-  assert.equal(await p.locator('.counterpart').getAttribute('data-port'), 'mix.cv1')
+  assert.equal(await p.locator('#world .traced').getAttribute('data-cable'), 'cable-5')
+  assert.equal(await p.locator('#world .counterpart').getAttribute('data-port'), 'mix.cv1')
   await capture(p, 'V-held-diagram')
+  const jack = await selected.elementHandle()
   await p.click('#rack')
-  for (let i = 0; i < 100; i++) {
-    if (i === 28) { await key(p, 72).focus(); await p.keyboard.down('Enter') }
-    if (i === 65) await p.keyboard.up('Enter')
-    await p.keyboard.press('v')
-    assert.equal(await p.locator('#views [aria-pressed=true]').getAttribute('id'), i % 2 ? 'rack' : 'diagram')
-    assert.equal(await p.locator(':focus').getAttribute('data-port'), 'split.a-out-2')
-    assert.equal(await key(p, 60).getAttribute('aria-pressed'), 'true')
-  }
-  await p.keyboard.up('Space')
-  await p.waitForFunction(() => trace.events.at(-1)?.type === 'noteOff' && !trace.peak &&
-    trace.windows.at(-1).frame > trace.events.at(-1).frame + trace.rate / 10)
-  assert.deepEqual(await p.evaluate(() => [contexts.length, worklets, writes, trace.edits]), [1, 1, 0, 1])
-  compare(wasm, await p.evaluate(() => trace))
-  console.log('V held playback underruns', await p.evaluate(() => contexts[0].playbackStats?.underrunEvents))
+  await playSequence(p, wasm, '100 switches', true)
+  assert(await jack.evaluate(n => {
+    n.focus()
+    return n.isConnected && n.closest('[inert]') !== null && document.activeElement !== n
+  }), 'Retained Diagram must be inert when Rack owns the stage')
+  assert.equal(await p.evaluate(() => selections), 1, 'view changes restarted the selected probes')
   await p.click('#diagram')
+  assert(await jack.evaluate(n => n === document.activeElement))
+  await jack.dispose()
   await selected.press('Shift+F10')
   await action(p, 'Follow mix.cv1').click()
   assert.equal(await p.locator(':focus').getAttribute('data-port'), 'mix.cv1')
@@ -144,6 +196,160 @@ async function continuity(p, wasm, capture) {
   await p.waitForFunction(() => contexts[0].state === 'closed')
 }
 
+async function playSequence(p, wasm, label, switching, interval = 0) {
+  const start = performance.now()
+  for (let i = 0; i < 100; i++) {
+    if (i === 28) { await key(p, 72).focus(); await p.keyboard.down('Enter') }
+    if (i === 65) await p.keyboard.up('Enter')
+    if (!switching && i === 28) await port(p, 'split.a-out-2').focus()
+    await p.keyboard.press(switching ? 'v' : 'q')
+    const expected = switching && i % 2 === 0 ? 'diagram' : 'rack'
+    assert.equal(await p.locator('#views [aria-pressed=true]').getAttribute('id'), expected)
+    assert.equal(await p.locator(':focus').getAttribute('data-port'), 'split.a-out-2')
+    assert.equal(await key(p, 60).getAttribute('aria-pressed'), 'true')
+    const remaining = start + (i + 1) * interval - performance.now()
+    if (remaining > 0) await p.waitForTimeout(remaining)
+  }
+  await p.keyboard.up('Space')
+  await p.waitForFunction(() => trace.events.at(-1)?.type === 'noteOff' && !trace.peak &&
+    trace.windows.at(-1).frame > trace.events.at(-1).frame + trace.rate / 10)
+  assert.deepEqual(await p.evaluate(() => [contexts.length, worklets, writes, trace.edits]), [1, 1, 0, 1])
+  const { recording, blocks, stats } = await p.evaluate(() => ({
+    recording: trace, blocks: finishMonitor(),
+    stats: { underruns: contexts[0].playbackStats?.underrunEvents, probeDrops },
+  }))
+  const result = compare(wasm, recording, blocks)
+  console.log('V', label, '· offline replay', { ...result, ...stats })
+  // The analyser must account for every output frame, including all gaps
+  // in the single-credit scope stream. Also reject any device underrun.
+  assert.equal(stats.underruns, 0, label + ' playback underruns')
+}
+
+async function paced(p, wasm) {
+  // Matching input cadence and note ownership in fresh documents.
+  // The control sends an unbound key. The original unpaced run stays above.
+  for (const switching of [false, true]) {
+    if (switching) await p.reload()
+    await lesson2(p)
+    await hold(p)
+    await port(p, 'split.a-out-2').focus()
+    await playSequence(p, wasm, switching ? 'paced 100 switches' : 'paced no-switch control', switching, 38)
+    await p.click('#power')
+    await p.waitForFunction(() => contexts[0].state === 'closed')
+  }
+}
+
+async function heldActivation(p) {
+  await lesson2(p)
+  await p.click('#power')
+  await p.waitForFunction(() => !document.querySelector('[data-note="60"]').disabled)
+  const j3 = port(p, 'split.a-out-2'), j4 = port(p, 'split.a-out-3')
+  for (const keyName of ['Enter', 'Space']) {
+    await j3.press('Enter')
+    await p.locator('#sheet.choosing').waitFor()
+    await p.click('#close')
+    await p.keyboard.press('f')
+    await key(p, 72).focus()
+    await p.keyboard.press('Shift+Tab')
+    assert.equal(await p.locator(':focus').getAttribute('data-note'), '60')
+    await p.keyboard.down(keyName)
+    await p.waitForFunction(() => trace.peak > 0)
+    await p.click('#diagram')
+    assert.equal(await p.locator(':focus').getAttribute('data-port'), 'split.a-out-2')
+    await p.keyboard.down(keyName)
+    const armed = await p.isVisible('#sheet')
+    await p.keyboard.up(keyName)
+    await p.waitForFunction(() => trace.events.at(-1)?.type === 'noteOff')
+    await j4.tap()
+    await p.waitForFunction(() => !document.querySelector('#sheet').hidden || window.writes)
+    assert.deepEqual([armed, await p.isVisible('#sheet.choosing'), ...await p.evaluate(() => [writes, trace.edits])],
+      [false, true, 0, 1], keyName + ' must not lift the previous end')
+    await p.click('#close')
+    await p.click('#rack')
+  }
+  // A fresh, intentional activation must still arm the original end.
+  await j3.press('Enter')
+  await action(p, 'Choose jack').press('Enter')
+  await action(p, /split.a-out-3/).press('Enter')
+  await writes(p, 1)
+  assert.equal((await saved(p)).sound.cables.find(c => c.id === 'cable-5').from, 'split.a-out-3')
+  assert.deepEqual(await p.evaluate(() => trace.events.map(e => e.type)),
+    ['applied', 'noteOn', 'noteOff', 'noteOn', 'noteOff', 'applied'])
+  await p.click('#power')
+  console.log('V held Enter and Space across note → view → jack, then deliberate keyboard reroute')
+}
+
+async function rejectedPan(p, from) {
+  const to = from === 'rack' ? 'diagram' : 'rack'
+  await p.evaluate(faultInjection, true)
+  await lesson2(p)
+  const transform = () => p.locator('#world').evaluate(n => n.style.transform)
+  await p.click('#' + to)
+  await p.click('#fit')
+  await p.click('#out')
+  const other = await transform()
+  await p.click('#' + from)
+  await p.click('#scale')
+  await p.click('#in')
+  await p.click('#in')
+  await hold(p)
+  await port(p, 'source.tri').focus()
+  const original = await transform()
+  const undo = await p.getAttribute('#undo', 'title')
+  await down(p, port(p, 'source.tri'))
+  await p.mouse.move(1438, 330, { steps: 4 })
+  await p.waitForFunction(previous => document.querySelector('#world').style.transform !== previous, original)
+  const b = await centre(port(p, 'source.saw'))
+  await p.mouse.move(b.x, b.y)
+  await p.mouse.up()
+  await p.waitForFunction(() => !!window.rejectEdit)
+  assert.notEqual(await transform(), original)
+  await p.click('#' + to)
+  assert.equal(await transform(), other)
+  assert.match(await p.innerText('#message'), /Applying/)
+  await p.evaluate(() => rejectEdit())
+  await p.waitForFunction(() => document.querySelector('#message').textContent.includes('Graph refused'))
+  const after = await transform()
+  await p.click('#' + from)
+  assert.deepEqual([after, await transform()], [other, original], from + ' edge-scroll rollback')
+  assert.equal(await p.getAttribute('#undo', 'title'), undo)
+  assert.equal(await saved(p), null)
+  assert.equal(await p.locator(':focus').getAttribute('data-port'), 'source.tri')
+  assert.equal(await key(p, 60).getAttribute('aria-pressed'), 'true')
+  await p.keyboard.up('Space')
+  await p.waitForFunction(() => trace.events.at(-1)?.type === 'noteOff')
+  assert.deepEqual(await p.evaluate(() => [refusal.generation, refusal.code, writes, trace.edits, trace.events.map(e => e.generation)]),
+    [2, 1, 0, 2, [1, 1, 1]])
+  await p.click('#power')
+  console.log('V delayed generation 2 refusal restored ' + from + ' only')
+}
+async function rackRefusal(p) { await rejectedPan(p, 'rack') }
+async function diagramRefusal(p) { await rejectedPan(p, 'diagram') }
+
+async function titleFocus(p) {
+  await p.click('#diagram')
+  for (const [width, height] of [[1440, 990], [320, 640], [844, 390]]) {
+    await p.setViewportSize({ width, height })
+    await p.click('#fit')
+    await p.focus('#stage')
+    const head = p.locator('#world [data-instance=source] .node-head')
+    for (let i = 0; i < 5; i++) await p.keyboard.press('Tab')
+    assert(await head.evaluate(n => n === document.activeElement))
+    for (const k of ['Enter', 'Enter', 'ArrowRight', 'Enter']) await p.keyboard.press(k)
+    await p.locator('#sheet').waitFor({ state: 'hidden' })
+    assert(await head.evaluate(n => {
+      const r = n.getBoundingClientRect()
+      return n === document.activeElement && n.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+    }), 'Lost node title at ' + width)
+    await p.keyboard.press('Enter')
+    await action(p, 'Move').waitFor()
+    await p.keyboard.press('Escape')
+    assert(await head.evaluate(n => n === document.activeElement))
+  }
+  assert.equal(await p.evaluate(() => writes), 3)
+  console.log('V Tab, keyboard move, reopen and dismiss retain node focus at all three sizes')
+}
+
 async function pending(p, wasm, capture) {
   await p.evaluate(faultInjection)
   await lesson2(p)
@@ -151,7 +357,7 @@ async function pending(p, wasm, capture) {
   assert.match(await port(p, 'split.b-in').innerText(), /normal a-in/)
   await drag(p, 'split.b-out-2', 'split.b-in')
   await writes(p, 1)
-  assert.equal(await p.locator('.cycle').count(), 1)
+  assert.equal(await p.locator('#world .cycle').count(), 1)
   assert.doesNotMatch(await port(p, 'split.b-in').innerText(), /normal/)
   const old = await saved(p)
   await hold(p)
@@ -164,7 +370,7 @@ async function pending(p, wasm, capture) {
   await drag(p, 'split.b-out-2', 'split.b-out-3')
   await p.waitForFunction(() => !!window.acknowledge)
   await p.click('#diagram')
-  assert.equal(await p.locator('[data-cable=cable-9] [data-plug]').first().getAttribute('data-plug'), 'split.b-out-2')
+  assert.equal(await p.locator('#world [data-cable=cable-9] [data-plug]').first().getAttribute('data-plug'), 'split.b-out-2')
   assert.match(await p.innerText('#message'), /Applying/)
   assert.deepEqual(await saved(p), old)
   await capture(p, 'V-pending')
@@ -249,7 +455,7 @@ async function layouts(p, wasm, capture) {
   const original = await transform()
   await p.click('#diagram')
   await p.click('#scale')
-  const head = p.locator('[data-instance=tone] .node-head')
+  const head = p.locator('#world [data-instance=tone] .node-head')
   const origin = await down(p, head)
   await p.mouse.move(origin.x - 24, origin.y + 30, { steps: 7 })
   assert.equal(await p.locator('.ghost').count(), 1)
@@ -276,10 +482,10 @@ async function layouts(p, wasm, capture) {
   await p.click('#out')
   const diagram = await transform()
   await p.click('#rack')
-  await p.locator('[data-instance=tone]:focus').waitFor()
+  await p.locator('#world [data-instance=tone]:focus').waitFor()
   assert.equal(await transform(), original)
   await p.click('#diagram')
-  await p.locator('[data-instance=tone] .node-head:focus').waitFor()
+  await p.locator('#world [data-instance=tone] .node-head:focus').waitFor()
   assert.equal(await transform(), diagram)
   await p.keyboard.up('Space')
   await p.click('#power')
@@ -328,7 +534,7 @@ async function layouts(p, wasm, capture) {
   await action(p, /tzdm-fold/).click()
   await p.keyboard.press('Enter')
   await writes(p, 1)
-  const node = p.locator('[data-instance=module-1] .node-head')
+  const node = p.locator('#world [data-instance=module-1] .node-head')
   await node.press('Enter')
   await action(p, 'Duplicate').click()
   await p.keyboard.press('Enter')
@@ -349,12 +555,12 @@ async function layouts(p, wasm, capture) {
 async function capacity(p, wasm, capture) {
   await menu(p, 'Open JSON')
   await p.setInputFiles('#file', { name: 'full.json', buffer: Buffer.from(JSON.stringify(capacityRack())), mimeType: 'application/json' })
-  await p.locator('[data-instance=unit-31]').waitFor()
+  await p.locator('#world [data-instance=unit-31]').waitFor()
   await p.click('#diagram')
   await p.click('#fit')
-  assert.equal(await p.locator('.face').count(), 32)
-  assert.equal(await p.locator('[data-cable]').count(), 64)
-  assert(await p.evaluate(() => [...document.querySelectorAll('.face')].every(n => {
+  assert.equal(await p.locator('#world .face').count(), 32)
+  assert.equal(await p.locator('#world [data-cable]').count(), 64)
+  assert(await p.evaluate(() => [...document.querySelectorAll('#world .face')].every(n => {
     const r = n.getBoundingClientRect()
     return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight
   })))
@@ -365,7 +571,7 @@ async function capacity(p, wasm, capture) {
     await p.click('#power')
     await p.waitForFunction(i => contexts.length === i + 1 && window.trace?.windows.length >= 2, i)
     if (!i) {
-      const head = p.locator('[data-instance=unit-14] .node-head')
+      const head = p.locator('#world [data-instance=unit-14] .node-head')
       const a = await down(p, head)
       await p.mouse.move(a.x - 12, a.y)
       await p.waitForSelector('.ghost')
@@ -403,12 +609,12 @@ async function matrix(p, wasm, capture) {
       return n.contains(hit) && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight
     }
     return root.scrollWidth <= innerWidth && root.scrollHeight <= innerHeight &&
-      [...document.querySelectorAll('#panic,#power,#menu,#views button,[data-port],[data-param]')].every(visible)
+      [...document.querySelectorAll('#panic,#power,#menu,#views button,#world [data-port],#world [data-param]')].every(visible)
   })
   for (const second of [false, true]) {
     if (second) await lesson2(p)
     await p.click('#rack')
-    const references = () => p.evaluate(() => [...document.querySelectorAll('.face [data-ref]')].map(n =>
+    const references = () => p.evaluate(() => [...document.querySelectorAll('#world .face [data-ref]')].map(n =>
       [n.closest('.face').dataset.instance, n.dataset.ref, n.dataset.state, n.dataset.port, n.dataset.param]).sort())
     const rackParts = await references()
     await p.click('#diagram')
@@ -419,7 +625,7 @@ async function matrix(p, wasm, capture) {
       await p.click('#fit')
       assert(await compare(), label)
       await capture(p, label)
-      await p.focus('[data-param="source.hz"]')
+      await p.focus('#world [data-param="source.hz"]')
       await p.keyboard.press('Shift+F10')
       assert.equal(await p.getAttribute('#items input', 'aria-label'), 'TUNE in Hz')
       await p.click('#close')
@@ -469,7 +675,7 @@ async function matrix(p, wasm, capture) {
   await p.tap('#rack')
   assert.deepEqual((await saved(p)).sound, voice.sound)
   await p.tap('#diagram')
-  const head = p.locator('[data-instance=mix] .node-head')
+  const head = p.locator('#world [data-instance=mix] .node-head')
   const h = await centre(head)
   await send('touchStart', h)
   await send('touchMove', { x: h.x - 20, y: h.y + 38 })
@@ -527,7 +733,7 @@ async function recovery(p, wasm, capture) {
 
 export async function diagramTests(browser, url, wasm, capture) {
   const errors = []
-  const cases = [lifecycle, continuity, pending, audition, layouts, recovery, capacity, matrix]
+  const cases = [lifecycle, continuity, paced, heldActivation, rackRefusal, diagramRefusal, titleFocus, pending, audition, layouts, recovery, capacity, matrix]
   for (const [run, dark] of [...cases.map(run => [run, false]), [matrix, true]]) {
     const p = await browser.newPage({ viewport: { width: 1440, height: 990 }, hasTouch: true, locale: 'en-US',
       colorScheme: dark ? 'dark' : 'light', deviceScaleFactor: dark ? 2 : 1 })
@@ -535,6 +741,7 @@ export async function diagramTests(browser, url, wasm, capture) {
     p.on('pageerror', e => errors.push(e.message))
     await p.addInitScript(observe)
     await p.addInitScript(countAudio)
+    if (run === continuity || run === paced) await p.addInitScript(captureMonitor)
     await p.goto(url)
     if (run === lifecycle) {
       await p.click('#diagram')
