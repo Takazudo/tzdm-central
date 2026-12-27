@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme-pack="graphite">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3U comparison</title>
+<!--styles-->
+<style>
+body{padding:1rem;background:var(--zd-bg);color:var(--zd-fg)}
+h1{font-size:1.5rem} header,form{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:.75rem}
+select,a{color:inherit;background:var(--zd-bg);text-decoration:underline;padding:.35rem}
+select{border:1px solid var(--zd-muted)} :focus-visible{outline:2px solid var(--zd-accent)}
+.pv-stage{padding:1rem;--pv-mm:4px;display:flex;gap:1rem;overflow-x:auto}
+figure{flex:none;margin:0} figcaption{font-weight:600;margin-bottom:.5rem;font-size:.9rem}
+figure img{display:block;max-width:none;width:auto;height:calc(128.5 * var(--pv-mm))}
+#panels[data-view=print] .candidate img{height:calc(150 * var(--pv-mm))}
+#panels[data-view=print] .reference{padding-top:calc(5 * var(--pv-mm))}
+#panels[data-view=print] .candidate{background:white}
+@media print{
+@page{size:A4 portrait;margin:10mm}
+body,.pv-stage{background:white;color:black;padding:0}
+header,form,.reference,p{display:none}
+.pv-stage{display:block;overflow:visible;--pv-mm:1mm}
+figure{break-inside:avoid;break-after:page}
+}
+</style>
+<header><h1>3U comparison</h1><span><!--scope--> · Physical hold</span>
+<a href="/docs/panels/">Panel viewer</a><a href="/docs/project/">Module index</a></header>
+<form>
+<label>Instrument <select id="instrument"><!--options--></select></label>
+<label>View <select id="view"><option value="visual_evidence">Bare</option>
+<option value="cut">Cutouts</option><option value="plugged">Plugged</option>
+<option value="print">Scale print</option></select></label>
+<button type="button" id="paper">Print both at 100%</button>
+</form>
+<p id="hint">All panels at 4 px/mm. Scroll right for the 15 bare references.</p>
+<div id="panels" class="pv-stage" role="region" aria-label="Equal scale comparison" tabindex="0">
+<figure class="candidate"><figcaption>Compact</figcaption><img alt="Compact"></figure>
+<figure class="candidate"><figcaption>Play</figcaption><img alt="Play"></figure>
+<!--references-->
+</div>
+<script>
+const key=document.querySelector('#instrument'),mode=document.querySelector('#view'),stage=document.querySelector('#panels');
+for(const el of document.querySelectorAll('figure:not(.candidate)'))el.className='reference';
+function draw(){
+  const params=new URLSearchParams(location.hash.slice(1));
+  for(const [select,id] of [[key,'key'],[mode,'view']]){
+    select.value=params.get(id)||'';
+    if(select.selectedIndex<0)select.selectedIndex=0;
+  }
+  stage.dataset.view=mode.value;
+  for(const img of document.querySelectorAll('.candidate img'))img.src=key.value+'-'+img.alt+'-'+mode.value+'.svg';
+  stage.scrollLeft=0;
+  document.querySelector('#hint').textContent=({
+    plugged:'Amber shows fingers, cyan shows bodies and grey shows cables. Red nuts mark outputs. ',
+    print:'Disable fit and measure each 50 mm bar before judging reach. '
+  }[mode.value]||'')+'4 px/mm. Scroll right for the 15 bare references.';
+}
+window.onhashchange=draw;
+document.querySelector('form').onchange=()=>location.hash=new URLSearchParams({key:key.value,view:mode.value});
+document.querySelector('#paper').onclick=async()=>{
+  mode.value='print';
+  history.replaceState(null,'','#'+new URLSearchParams({key:key.value,view:mode.value}));
+  draw();
+  await Promise.all(Array.from(document.querySelectorAll('.candidate img'),img=>img.decode()));
+  window.print();
+};
+draw();
+</script>
+</html>
