@@ -7,8 +7,8 @@ Play a speed accent, split two voices, scan a chord, erase a modulation or turn 
 | Version | Instrument | Front | Fitted | ICs | Used | Parked | Pairs | Groups | Open | +12 | −12 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [P061-Core](P061-Core.md) | Fader Velocity | 7 | 131 | 10 | 30 | 7 | 8 | 100 | 6 | 71.604 | 68.88 |
-| [P061-A](P061-A.md) | Fader Velocity | 9 | 196 | 19 | 54 | 10 | 11 | 153 | 8 | 92.104 | 74.98 |
-| [P061-B](P061-B.md) | Fader Velocity | 9 | 178 | 16 | 47 | 9 | 10 | 138 | 6 | 89.968 | 74.98 |
+| [P061-A](P061-A.md) | Fader Velocity | 9 | 213 | 20 | 60 | 8 | 11 | 170 | 7 | 92.104 | 74.98 |
+| [P061-B](P061-B.md) | Fader Velocity | 9 | 185 | 16 | 48 | 8 | 10 | 145 | 6 | 89.968 | 74.98 |
 | [P062-Core](P062-Core.md) | Two-finger Spread | 7 | 116 | 10 | 23 | 9 | 7 | 86 | 7 | 70.544 | 55.62 |
 | [P062-A](P062-A.md) | Two-finger Spread | 8 | 120 | 10 | 24 | 8 | 7 | 90 | 8 | 70.544 | 55.62 |
 | [P062-B](P062-B.md) | Two-finger Spread | 9 | 136 | 11 | 28 | 8 | 8 | 100 | 7 | 77.804 | 62.88 |

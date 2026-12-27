@@ -10,9 +10,9 @@ ACTIONS={
 "UP":"Positive envelope of an ascent.",
 "DOWN":"Positive envelope of a descent.",
 "CLEAR":"High cancels both peak memories. Movement outputs stay live.",
-"LAST":"Peak of the last completed movement, independent of the tail.",
+"LAST":"Peak speed of the last completed stroke, either direction. Hold through the next stroke and update on release.",
 "DWELL":"Increase the fraction of the rest ramp required for stillness.",
-"STILL":"High only after a quiet interval. Motion forces low.",
+"STILL":"Low on either stroke after detection. Go high only after a fresh DWELL interval below the release threshold.",
 "LEFT":"First finger position.","RIGHT":"Second finger position before remote adjustment.",
 "WIDTH":"Scale the gap alone.","SHIFT":"Add a common transpose to MID.",
 "MID":"Average the effective finger positions and add SHIFT.",
@@ -89,6 +89,12 @@ def panel(b,s,v,ids):
         prefix,name=c[0],c[1:]
         role=ROLES[prefix]
         action=ACTIONS.get(name)
+        if s==61 and v!="Core":
+            event="LAST" if v=="A" else "STILL"
+            if name=="PLAY":
+                action+=f" Raw speed drives {event} at every SENSE setting."
+            if name in ("SENSE","BIAS"):
+                action+=f" UP and DOWN only. {event} reads speed before this control."
         lamp=None
         states=[]
         block="hands"

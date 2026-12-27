@@ -49,11 +49,11 @@ class Gesture(Build):
         self.part(name+"C","path","laneStore","passive","Low-loss storage",
                   name+" memory to GND",limits={"V":50},stress=12)
 
-    def matched_arm(self, name, terminals):
+    def matched_arm(self, name, terminals, *, peak=False):
         mpn="RT0603BRD0710KL"
         fields=dict(manufacturer="YAGEO",mpn=mpn,suffix=mpn,package="0603",value_spec="10 kΩ",
                     tolerance="±0.1%",rating="100 mW at 70 °C, 75 V maximum",assembly="unresolved",
-                    supplier="JLCPCB",order_code="C95204",rationale="Bound lead threshold imbalance",
+                    supplier="JLCPCB",order_code="C95204",rationale="Limit peak comparison error" if peak else "Bound lead threshold imbalance",
                     gaps=[dict(field="assembly",consequence="Process not confirmed",
                                resolve="Confirm C95204 for JLCPCB assembly, then Global Sourcing or consignment")])
         root=Path(__file__).resolve().parents[2]
@@ -69,9 +69,9 @@ class Gesture(Build):
                 url=source["authoritative_url"],revision=source["revision"],locator=source["locator"],
                 date=source["retrieval_date"],conditions=" · ".join(k+"="+fields[k] for k in keys.split()),
                 verdict="PASS - primary-source confirmed" if primary else "CONFIRMED - distributor identity only"))
-        self.plan["local"].append(dict(id=name,reason="Keep lead hysteresis larger than divider imbalance",
+        self.plan["local"].append(dict(id=name,reason="Keep both peak thresholds above equality" if peak else "Keep lead hysteresis larger than divider imbalance",
             test="Check equal-voltage crossing from both directions over common-mode range",
-            need=dict(id=name,block="path",role="Lead comparison arm",kind="passive",terminals=terminals),
+            need=dict(id=name,block="path",role="Peak comparison arm" if peak else "Lead comparison arm",kind="passive",terminals=terminals),
             selection=fields,sources=refs,limits=dict(ohm=10000,pct=.1,V=75,W=.1),stress=12))
 
     def mult(self, x, y):
@@ -130,28 +130,43 @@ def velocity(b, v):
     b.amp("POS","PLAY")
     if v=="Core":
         return
-    b.invsum("minusMotion","UPFast","DOWNFast")
+    # Measure hand motion before attenuating the accent path. The precision
+    # bus sees only the two 100k summing arms (same load as the P063 cells).
+    rise=b.half("rise","slope",isolate=False)
+    b.invsum("minusMotion","slope",rise,rise)
     b.invsum("motion","minusMotion")
     b.rc("senseR","R10","motion to active+",12)
     b.rc("sensePad","R10","active+ to GND",6)
     b.rc("senseH","R1M","active collector to active+",6)
-    b.comparator("active","active+","floor")
+    b.rc("tripTop","R10","floor to trip")
+    b.rc("tripFoot","R10","trip to GND")
+    b.comparator("active","active+","trip")
     b.edge("path","time","active","collector 0/5 V")
     if v=="A":
         b.run("CLEAR")
         b.timer("copy",b.neg("active"),"R37","C100")
         b.timer("erase","notcopy","R37","C100")
         erase=b.either("STOP","erase")
+        # A passive catch would spend much of the slow stroke in diode drop.
+        # Use the second comparator to stop tracking just before equality.
+        for node,source in (("higherPlus","motion"),("higherMinus","peak")):
+            b.matched_arm(node+"in",source+" to "+node,peak=True)
+            b.matched_arm(node+"pad",node+" to GND",peak=True)
+        b.rc("higherH","R1M","higher collector to higherPlus",6)
+        b.rc("higherBalance","R1M","higherPlus to GND",6)
+        for j in (1,2):
+            b.rc("higherRef"+str(j),"R1M","+REF to higherMinus",6)
+        b.comparator("higher","higherPlus","higherMinus")
+        b.edge("path","time","higher","peak comparison 0/5 V")
+        tracking=b.both(b.both("active","higher"),b.both(b.neg(erase),"notcopy"))
         b.rc("topR","R15","motion to protected feed",12)
-        b.mux("protected feed",b.both("active",b.neg(erase)),"peak feed")
-        b.part("topD","path","C155248","discrete","Peak catch",
-               "1 peak feed, 3 peak memory, 2 open. Verify pin numbering")
+        b.mux("protected feed",tracking,"peak memory")
         b.cap("peak")
         b.amp("peak","peak memory")
         b.rc("eraseLimit","R15","GND to erase source",12)
         b.mux("erase source",erase,"peak memory")
         b.store("LAST","peak",b.both("copy","RUN"),"STOP")
-        b.edge("time","path","active qualified by no erase, copy qualified by RUN, erase OR STOP, STOP","SPST logic")
+        b.edge("time","path","track while active AND higher outside copy and erase, copy AND RUN, erase OR STOP, STOP","SPST logic")
     else:
         b.run()
         b.rc("restR","R1M","+REF to rest")

@@ -7,9 +7,10 @@ from copy import deepcopy
 from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
 from .build import API, ROOT
+from .velocity_test import exercise
 
 COUNTS={
-    61:[131,196,178],62:[116,120,136],63:[181,195,192],
+    61:[131,213,185],62:[116,120,136],63:[181,195,192],
     64:[105,113,118],65:[93,127,111]
 }
 
@@ -75,6 +76,7 @@ def main():
         return json.loads((ROOT/(name+".json")).read_text())
     rows=read("records")
     plans=read("recipes")
+    exercise(plans)
     manifest=read("interfaces")
     identities=catalog()[1]
     keys=[f"P0{s}-{v}" for s in COUNTS for v in ("Core","A","B")]

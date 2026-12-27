@@ -21,6 +21,10 @@ def create(identity):
     ids=identity["controls"]
     patch,change,risk,procedure,criterion,subject,formula,result,units=TESTS[key]
     purpose,topology,detail,timing,simultaneous,clipping,inactive=STORY[s]
+    if s==61 and v!="Core":
+        topology+=", independent full-wave slope detector and "+("gated peak store" if v=="A" else "rest ramp")
+        timing+=" Detect both full throws within 60 ms of starting. Allow 100 ms after stopping for the speed decision to fall."
+        inactive+=" Below about 2.03 V/s sustained, the detector releases. Subthreshold creep can look stationary."
     triggered=key in ("P061-A","P065-A")
     timed=triggered or key=="P061-B"
     logic=timed or s==62
@@ -87,6 +91,11 @@ def budget(row):
         count[line["mpn"]]+=line["qty"]
     def add(subject,formula,val,assume,unit="mA"):
         row["calculations"].append(dict(subject=subject,formula=formula,result=round(val,4),units=unit,assumptions=assume))
+    if row["key"] in ("P061-A","P061-B"):
+        add("Motion onset","(2.01 × 5/22) / 0.2",2.01*5/22/.2,"Raw speed, collector low, independent of SENSE and BIAS","V/s")
+        add("Motion release","(2.01 × 5/22 − 0.05) / 0.2",(2.01*5/22-.05)/.2,"Collector high at 5 V","V/s")
+        add("Slow throw margin","0.2 × 5 − 2.01 × 5/22",1-2.01*5/22,"Nominal plateau after quiet, either sign","V")
+        add("Fast throw margin","0.2 × 20 − 2.01 × 5/22",4-2.01*5/22,"Nominal plateau before end of 250 ms travel","V")
     controls=Counter(c["id"][0] for c in row["controls"])
     lights=controls["s"]*2.31
     tracks=controls["s"] - (4 if row["key"]=="P063-B" else 0)
