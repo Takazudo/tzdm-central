@@ -10,7 +10,7 @@ Set DESC to UP and start on FDR. Feed CV1–3 with 3, 1 and 4 V. Leave CV4 empty
 
 Prepare the four faders during the external lap. Read their red lamps as a preview of the local bank. Reach for SOURCE with NOTE1 held steady, then cross NOTE2 and NOTE3 before returning to FDR.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 5 HP against Play and 4 HP against the earlier 14 HP sketch. A contiguous input row wins space with only 0.1 mm of grip clearance between plugs. Play makes substitution by column easier to trace.
 
@@ -19,25 +19,27 @@ Compact saves 5 HP against Play and 4 HP against the earlier 14 HP sketch. A con
 | Compact | 10 HP · 50.5 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 15 HP · 75.8 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-SOURCE separates SPAN from DESC. Four neighbouring chord sockets follow CLK at the bottom. RESET and all three outputs rise one tier. Patch CLK and CV1–4 first. Bring RESET, HIT, CV and TOP forward of the lower plugs. Trace the single red CV lead separately from the four black inputs.
+SOURCE separates SPAN from DESC. Four neighbouring chord sockets follow CLK at the bottom. RESET and all three outputs rise one tier.
+
+Check CLK and CV1 together. Their calculated grip gap is 0.1 mm against a 0.1 mm minimum.
+
+Patch CLK and CV1–4 first. Bring RESET, HIT, CV and TOP forward of the lower plugs. Trace the single red CV lead separately from the four black inputs. Compact’s closest lower plugs are CLK and CV1. At 10.1 mm pitch, Ø10 mm bodies leave 0.1 mm in projection. A Ø4 mm cord would need another 3.9 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-Each external tone sits directly below its own local alternative. Clock and reset clear the left edge of the bank. Keep the timing pair at the left seam. Bring CV1–4 forward of the output plugs before gathering the chord leads.
+Each external tone sits directly below its own local alternative. Clock and reset clear the left edge of the bank.
 
-**Cable trial for both fronts**
+Check SPAN and SOURCE together. Their calculated grip gap is 1.5 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are CLK and CV1. At 10.1 mm pitch, Ø10 mm bodies leave 0.1 mm in projection. A Ø4 mm cord would need another 3.9 mm to pass through that gap.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Keep the timing pair at the left seam. Bring CV1–4 forward of the output plugs before gathering the chord leads. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Fit a grounded lead to CV4 for the full-cable trial. Reject a shared throw of SOURCE and DESC, any missing zero-note HIT or a change before the next capture. An unsettled lever can defer the change a lap.
-
-## What to reach for
 
 Both arrangements use the same 16 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

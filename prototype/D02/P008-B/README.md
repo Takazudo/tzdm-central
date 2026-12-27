@@ -10,7 +10,7 @@ Patch HOME to a second envelope and LEAP to a short click. Use low PATH for four
 
 Leave CUT1, CUT3 and CUT4 fixed. Work CUT2 and the glowing V2 together, then cue RETURN from the other hand. The lamp shows the local level even while the return forces V1.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 7 HP against Play and 3 HP against the earlier 14 HP sketch. The two rightmost ports mark the forced return and its report with a short eye movement. Play moves their sockets to opposite sides.
 
@@ -19,25 +19,27 @@ Compact saves 7 HP against Play and 3 HP against the earlier 14 HP sketch. The t
 | Compact | 11 HP · 55.48 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 18 HP · 91.3 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-RETURN ends the upper request row. HOME ends the staggered lower row. The dial above each fader belongs to the departure. Patch HOME first. Bring the request leads forward of the four lower plugs. Trace the black RETURN lead above and to the left of red HOME.
+RETURN ends the upper request row. HOME ends the staggered lower row. The dial above each fader belongs to the departure.
+
+Check CUT1 and CUT2 together. Their calculated grip gap is 0.715138 mm against a 0.1 mm minimum.
+
+Patch HOME first. Bring the request leads forward of the four lower plugs. Trace the black RETURN lead above and to the left of red HOME. Compact’s closest lower plugs are CV and HIT. At 12.7 mm pitch, Ø10 mm bodies leave 2.7 mm in projection. A Ø4 mm cord would need another 1.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-RETURN ends the left stack below RESET. HOME finishes a low output strip beyond the straight row of four stage pairs. Route all requests down the left seam and follow HOME to the opposite corner.
+RETURN ends the left stack below RESET. HOME finishes a low output strip beyond the straight row of four stage pairs.
 
-**Cable trial for both fronts**
+Check CUT1 and CUT2 together. Their calculated grip gap is 1 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are CV and HIT. At 12.7 mm pitch, Ø10 mm bodies leave 2.7 mm in projection. A Ø4 mm cord would need another 1.3 mm to pass through that gap.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Route all requests down the left seam and follow HOME to the opposite corner. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Trace RETURN to HOME with eight plugs fitted and reach across to V1. Reject a mistaken RESET connection, a leap on forced return or duplicate HIT. Test coincident CLK and RETURN inside the proposed 5 µs priority window separately.
-
-## What to reach for
 
 Both arrangements use the same 16 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

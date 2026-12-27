@@ -10,7 +10,7 @@ Set BIT0–3 to HI, HI, LO, HI for 1101 and put MIN near 3.125 V, between two an
 
 Set the threshold once, then work BIT2 and AGE2. The lamp follows weight while SCORE reacts to target switches immediately. Glance at a gate monitor for NEAR, which updates at the next judgement.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 5 HP against Play and 8 HP against the earlier 18 HP sketch. The continuous threshold occupies the old-age side away from NOW. Play puts SCORE beside NEAR to make the two partial-match signals easy to trace.
 
@@ -19,25 +19,27 @@ Compact saves 5 HP against Play and 8 HP against the earlier 18 HP sketch. The c
 | Compact | 10 HP · 50.5 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 15 HP · 75.8 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-MIN sits at the right of the three incoming sockets. NEAR and MATCH sit between the two voltage outputs. Start with NEAR and MATCH. Bring DATA, CLK and CLEAR forward of the lower plugs, keeping the bundle to the left of MIN.
+MIN sits at the right of the three incoming sockets. NEAR and MATCH sit between the two voltage outputs.
+
+Check CLK and DATA together. Their calculated grip gap is 0.15 mm against a 0.1 mm minimum.
+
+Start with NEAR and MATCH. Bring DATA, CLK and CLEAR forward of the lower plugs, keeping the bundle to the left of MIN. Compact’s closest lower plugs are CV and NEAR. At 10.6 mm pitch, Ø10 mm bodies leave 0.6 mm in projection. A Ø4 mm cord would need another 3.4 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-The lever row moves below the weights. MIN stands just above the output end nearest NEAR. Run the three incoming leads at left. Follow SCORE then NEAR along the output row.
+The lever row moves below the weights. MIN stands just above the output end nearest NEAR.
 
-**Cable trial for both fronts**
+Check MIN and BIT3 together. Their calculated grip gap is 1.79706 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are CV and NEAR. At 10.6 mm pitch, Ø10 mm bodies leave 0.6 mm in projection. A Ø4 mm cord would need another 3.4 mm to pass through that gap.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Run the three incoming leads at left. Follow SCORE then NEAR along the output row. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Patch DATA, MATCH and NEAR. Flip BIT2 at either AGE2 stop and reach for MIN. Reject a bumped BIT1 or an immediate NEAR change between clocks. Measure the actual logic rail before setting a close threshold.
-
-## What to reach for
 
 Both arrangements use the same 16 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

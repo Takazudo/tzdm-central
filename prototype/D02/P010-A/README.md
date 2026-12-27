@@ -10,7 +10,7 @@ Set full RANGE with rows 0, 2, 4 V and columns 1, 3, 5 V. From reset, pulse DIAG
 
 Hold ROW3 as a landmark and reach for COL1. Follow each lamp as an offset meter. Use MOVE for the diagonal accent and check the two axis outputs after a wrap.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 4 HP against Play and 4 HP against the earlier 18 HP sketch. Separate request and report tiers retain the distinction at nine cables. Play keeps an entire socket pair under each axis.
 
@@ -19,25 +19,27 @@ Compact saves 4 HP against Play and 4 HP against the earlier 18 HP sketch. Separ
 | Compact | 14 HP · 70.8 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 18 HP · 91.3 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-DIAG joins the timing tier next to RESET. MOVE centres the five outputs below the lowered melody bank. Start at MOVE and patch the other four outputs. Bring all four incoming leads forward of the five plugs, keeping DIAG identifiable beside RESET.
+DIAG joins the timing tier next to RESET. MOVE centres the five outputs below the lowered melody bank.
+
+Check COL1 and COL2 together. Their calculated grip gap is 0.2 mm against a 0.1 mm minimum.
+
+Start at MOVE and patch the other four outputs. Bring all four incoming leads forward of the five plugs, keeping DIAG identifiable beside RESET. Compact’s closest lower plugs are HOME and MOVE. At 12 mm pitch, Ø10 mm bodies leave 2 mm in projection. A Ø4 mm cord would need another 2 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-The axis pairs stand above a common row with DIAG left of SUM and MOVE to its right. RANGE divides the banks. Patch the five lower sockets first. Bring each upper axis pair forward of the lower plugs and out to its side. Keep the diagonal loop below SUM.
+The axis pairs stand above a common row with DIAG left of SUM and MOVE to its right. RANGE divides the banks.
 
-**Cable trial for both fronts**
+Check RANGE and COL1 together. Their calculated grip gap is 0.7 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are HOME and MOVE. At 12 mm pitch, Ø10 mm bodies leave 2 mm in projection. A Ø4 mm cord would need another 2 mm to pass through that gap.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Patch the five lower sockets first. Bring each upper axis pair forward of the lower plugs and out to its side. Keep the diagonal loop below SUM. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Patch all nine ports. Trace DIAG to MOVE, then nudge COL1 alone near the wrap. Reject a disturbed ROW3, two advances or a MOVE pulse on coincident ordinary clocks.
-
-## What to reach for
 
 Both arrangements use the same 16 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

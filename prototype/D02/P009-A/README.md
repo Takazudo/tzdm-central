@@ -10,7 +10,7 @@ Set BIT0–3 to HI, HI, LO, HI for 1101. Turn INVERT to ON and raise all four we
 
 Use the fourth age to locate BIT3, then reach for INVERT. Ride AGE2 and compare its red weight lamp with the actual gated CV. The oldest bit participates in the match even as it is about to leave.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. A separate tier makes INVERT hard to count as a fifth bit. Play gives the fill hand its own corner.
 
@@ -19,25 +19,27 @@ Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. A sep
 | Compact | 9 HP · 45.32 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 14 HP · 70.8 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-INVERT sits below the oldest lane, deliberately outside the four targets. MATCH lies on the same side. Take MATCH straight down so INVERT remains free above it. Bring the input cords forward of CV and MATCH, then left.
+INVERT sits below the oldest lane, deliberately outside the four targets. MATCH lies on the same side.
+
+Check CLEAR and CLK together. Their calculated grip gap is 0.2 mm against a 0.1 mm minimum.
+
+Take MATCH straight down so INVERT remains free above it. Bring the input cords forward of CV and MATCH, then left. Compact’s closest lower plugs are CV and MATCH. At 23.7 mm pitch, Ø10 mm bodies leave 13.7 mm in projection. That spacing alone cannot establish a cable route. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-The word sits below the weight bank. INVERT drops another tier beyond the two output jacks. Route the left input stack and keep the bottom right free for the fill lever.
+The word sits below the weight bank. INVERT drops another tier beyond the two output jacks.
 
-**Cable trial for both fronts**
+Check AGE1 and AGE2 together. Their calculated grip gap is 1.8 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are CV and MATCH. At 23.7 mm pitch, Ø10 mm bodies leave 13.7 mm in projection. That spacing alone cannot establish a cable route.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Route the left input stack and keep the bottom right free for the fill lever. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Flip BIT2 at both ends of AGE2 with DATA and MATCH patched. Reject a neighbouring throw. After a match has armed the change, edit the target and allow it to settle. Verify that the pending change still occurs exactly once.
-
-## What to reach for
 
 Both arrangements use the same 14 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

@@ -10,7 +10,7 @@ Set CUT1–4 to 2.5 V and tune four recognisably different levels. Patch CV to p
 
 Hold PATH just below CUT2 and move V2 under the sounding note. Turn CUT2 below PATH before the edge to skip V3. The red lamps show live levels, so follow the output to identify the active stage.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 7 HP against Play and 3 HP against the earlier 14 HP sketch. Vertical ownership survives the 14 mm dial stagger. Use the straight Play row to test whether the alternating heights slow a four-stage edit.
 
@@ -19,25 +19,27 @@ Compact saves 7 HP against Play and 3 HP against the earlier 14 HP sketch. Verti
 | Compact | 11 HP · 55.48 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 18 HP · 91.3 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-Higher odd dials and lower even dials leave room for a pinch. Every CUT remains directly above the V it leaves. Take the three output leads down first. Let CLK hang left and bring RESET and PATH forward of the output plugs.
+Higher odd dials and lower even dials leave room for a pinch. Every CUT remains directly above the V it leaves.
+
+Check CUT1 and CUT2 together. Their calculated grip gap is 0.715138 mm against a 0.1 mm minimum.
+
+Take the three output leads down first. Let CLK hang left and bring RESET and PATH forward of the output plugs. Compact’s closest lower plugs are CV and HIT. At 12.7 mm pitch, Ø10 mm bodies leave 2.7 mm in projection. A Ø4 mm cord would need another 1.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-All four thresholds line up at one height on 19 mm centres. The vertical input stack takes PATH first. Route the PATH lead down the seam and collect HIT and LEAP below the bank.
+All four thresholds line up at one height on 19 mm centres. The vertical input stack takes PATH first.
 
-**Cable trial for both fronts**
+Check CUT1 and CUT2 together. Their calculated grip gap is 1 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are CV and HIT. At 12.7 mm pitch, Ø10 mm bodies leave 2.7 mm in projection. A Ø4 mm cord would need another 1.3 mm to pass through that gap.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Route the PATH lead down the seam and collect HIT and LEAP below the bank. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Reach down the second column while turning its dial. Reject any disturbance of CUT1 or CUT3 or a double HIT. Settle PATH and CUT2 at least 0.5 ms either side of CLK and repeat away from comparator ambiguity.
-
-## What to reach for
 
 Both arrangements use the same 14 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

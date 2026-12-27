@@ -10,7 +10,7 @@ Patch ENV from a drum envelope, ACC to a level control and BAR to an accent moni
 
 Rest a finger at the upper GAIN4 stop and reach for HOLD. Follow the BEAT pulses and watch the last red lamp dim as you trim the stored voltage. Leave the first three untouched.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. Top access to HOLD suits a player riding high gains. Play avoids reaching over the bank to catch a low fourth accent.
 
@@ -19,25 +19,27 @@ Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. Top a
 | Compact | 9 HP · 45.32 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 14 HP · 70.8 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-HOLD is just above GAIN4. Three inputs and three outputs interleave below the four trims. Patch ACC, BEAT and BAR first. Take ENV left and carry CLK and RESET forward of the output plugs. Reach over GAIN4 from above.
+HOLD is just above GAIN4. Three inputs and three outputs interleave below the four trims.
+
+Check GAIN1 and GAIN2 together. Their calculated grip gap is 0.3 mm against a 0.1 mm minimum.
+
+Patch ACC, BEAT and BAR first. Take ENV left and carry CLK and RESET forward of the output plugs. Reach over GAIN4 from above. Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-The lever sits under the last trim for a thumb catch after a downward stroke. The input stack clears the full width beneath the hand. Gather the three left leads away from GAIN1. Fan the three outputs down under the lever.
+The lever sits under the last trim for a thumb catch after a downward stroke. The input stack clears the full width beneath the hand.
 
-**Cable trial for both fronts**
+Check GAIN1 and GAIN2 together. Their calculated grip gap is 1.2 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Gather the three left leads away from GAIN1. Fan the three outputs down under the lever. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Try a fast throw at BAR with ENV still connected. Reject any cap movement. An unsettled throw should keep the old state, so repeat with a settled throw. Plot the fourth accent for ten laps to expose droop.
-
-## What to reach for
 
 Both arrangements use the same 11 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

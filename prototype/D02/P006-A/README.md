@@ -10,7 +10,7 @@ Patch CV and OPP to separate voices, sharing HIT. With SPAN full set 4, 1, 3, 2 
 
 Park SPAN and move NOTE2 past NOTE3 while listening to both lines. Reach from NOTE4 to DESC between captures. The red lamps show the chord under your hand, even when the two readers visit different notes.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 5 HP against Play and 3 HP against the earlier 12 HP sketch. The short voice pair leaves room to reverse direction above NOTE4. Play separates the trigger leads from the clock hand.
 
@@ -19,25 +19,27 @@ Compact saves 5 HP against Play and 3 HP against the earlier 12 HP sketch. The s
 | Compact | 9 HP · 45.32 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 14 HP · 70.8 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-The answer sits beside CV below the transport. HIT shares the upper jack row so the bottom three can be read as a pair and its accent. Connect CV and OPP as a pair, then TOP. Let CLK fall left. Bring RESET and HIT forward of the voice and accent plugs.
+The answer sits beside CV below the transport. HIT shares the upper jack row so the bottom three can be read as a pair and its accent.
+
+Check NOTE1 and NOTE2 together. Their calculated grip gap is 0.2 mm against a 0.1 mm minimum.
+
+Connect CV and OPP as a pair, then TOP. Let CLK fall left. Bring RESET and HIT forward of the voice and accent plugs. Compact’s closest lower plugs are CV and OPP. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-The two voices lead one continuous output row, then HIT and TOP. Direction stays over the high-numbered end of the bank. Route incoming clocks left. Follow the two leftmost bottom leads to the two oscillators.
+The two voices lead one continuous output row, then HIT and TOP. Direction stays over the high-numbered end of the bank.
 
-**Cable trial for both fronts**
+Check NOTE1 and NOTE2 together. Their calculated grip gap is 3.6 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are CV and OPP. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Route incoming clocks left. Follow the two leftmost bottom leads to the two oscillators. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Hold two pitches equal. Check both outputs on all four clocks and the reversed index through the tie. Reject if touching DESC moves NOTE4, if a voice drops a hit or if TOP follows OPP.
-
-## What to reach for
 
 Both arrangements use the same 12 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

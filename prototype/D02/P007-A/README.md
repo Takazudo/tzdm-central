@@ -10,7 +10,7 @@ Choose DUR before recording. Use 200 ms beats and a steady 2 V THRESH. Send 4 V 
 
 Turn THRESH while reaching for WIDTH, then let both settle. Move HOLD to FRZ before BAR and lower only GAIN4. Read the lamps as trimmed stored voltages. WIDTH applies to a newly opened interval and THRESH remains live in DUR.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. The top row lets a player set duration once and freeze independently. Play puts threshold sweeps nearer the bottom of a trim stroke.
 
@@ -19,25 +19,27 @@ Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. The t
 | Compact | 9 HP · 45.32 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 14 HP · 70.8 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-The capture dial starts the upper row. WIDTH sits between it and the bar lever above GAIN4. Keep the top settings clear. Bring the input bundle forward of the three output plugs and check that BEAT and BAR stay readable from above.
+The capture dial starts the upper row. WIDTH sits between it and the bar lever above GAIN4.
+
+Check GAIN1 and GAIN2 together. Their calculated grip gap is 0.3 mm against a 0.1 mm minimum.
+
+Keep the top settings clear. Bring the input bundle forward of the three output plugs and check that BEAT and BAR stay readable from above. Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-The same three actions move below the trims, with the measurement pair inside the right-hand freeze lever. Take incoming triggers down the left edge. Bring BAR down below HOLD without looping over WIDTH.
+The same three actions move below the trims, with the measurement pair inside the right-hand freeze lever.
 
-**Cable trial for both fronts**
+Check GAIN1 and GAIN2 together. Their calculated grip gap is 1.2 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Take incoming triggers down the left edge. Bring BAR down below HOLD without looping over WIDTH. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Patch ENV and BAR. Throw HOLD over the raised fourth trim. Reject an unintended WIDTH change or GAIN4 movement. Sweep THRESH near a noisy plateau and count false crossings before trusting the duration.
-
-## What to reach for
 
 Both arrangements use the same 13 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from prototype.shared.contract import catalog, decode, digest, require
 from prototype.shared.designs import check_design
+from prototype.site.compiler import guide as viewer_notes
 from .fronts import adapter, panel, widths
 from .playing import NOTES
 
@@ -86,8 +87,15 @@ def study(c):
         inspect(c, hp, points, intent)
         history[name] = intent
         layout = dict(id=name, hp=hp, width_mm=widths.WIDTHS[hp], height_mm=128.5,
-                      width_source=widths.source(hp), parts=points, grouping=group, cable_path=leads,
-                      reach=group+" "+note.reject, generator_errors=[])
+                      width_source=widths.source(hp), parts=points, grouping=group,
+                      cable_path=leads, generator_errors=[])
+        if name == "Compact":
+            layout["cable_path"] += " " + cable_trial(layout)
+        elif "forward" not in leads:
+            layout["cable_path"] += " Carry upper leads forward of any plugs below."
+        layout["cable_path"] += (
+            " The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion "
+            "access with all leads fitted. Reject a blocked release or a hidden control name.")
         lower, trials = evidence.ladder(c, layout, intent)
         ladders[name] = trials
         history["lower_hp"] = lower
@@ -95,6 +103,11 @@ def study(c):
         for kind in VIEWS:
             layout[kind] = f"{key}/{name}-{kind}.svg"
             files[layout[kind]] = views[kind]
+        grip, = [m for m in margins if m["check"] == "reach"]
+        labels = {q["id"]: q["label"] for q in c["controls"]}
+        first, second = [labels[ref] for ref in grip["pair"].split(" / ")]
+        layout["reach"] = (f"Check {first} and {second} together. Their calculated grip gap is "
+                           f"{grip['actual_mm']:g} mm against a {grip['required_mm']:g} mm minimum.")
         layout.update({"pass": True, "margins": margins})
         layouts.append(layout)
     small, large = [x["hp"] for x in layouts]
@@ -159,19 +172,15 @@ def guide(c, data, lower, ladders):
     note = NOTES[key]
     lines = [f"# {NAMES[key[:4]]} · {key}", "", "**Physical hold · Hardware tests NOT RUN**",
              "", note.choose, "", "## Try this phrase", "", note.patch, "", note.gesture,
-             "", "## Choose a front", "", data["selection_reason"], "",
+             "", "## Compare fronts", "", data["selection_reason"], "",
              "| Arrangement | Width | Equal scale views |", "| --- | --- | --- |"]
     for side in data["layouts"]:
         links = " · ".join(f"[{title}]({Path(side[kind]).name})" for kind, title in VIEWS.items())
         lines.append(f"| {side['id']} | {side['hp']} HP · {side['width_mm']} mm | {links} |")
+    lines += ["", "## What to reach for"]
     for side in data["layouts"]:
-        lines += ["", f"**{side['id']}**  ", side["grouping"] + " " + side["cable_path"]]
-    lines += ["", "**Cable trial for both fronts**", "", cable_trial(data["layouts"][0]),
-              "", "Carry upper leads forward of any plugs below. The straight drape overlay checks visibility "
-              "but skips cable contact with plugs. Test bend radius, strain relief and insertion access "
-              "with all leads fitted. Reject a blocked release or a hidden control name.",
-              "", "**Proposed rejection test**  ", note.reject, "",
-              "## What to reach for", "",
+        lines += ["", f"**{side['id']}**", "", side["grouping"], "", side["reach"], "", side["cable_path"]]
+    lines += ["", "**Proposed rejection test**", "", note.reject, "",
               f"Both arrangements use the same {len(c['controls'])} controls. Read switch positions from top to bottom. "
               "The percentages and voltages in the patch are proposed settings or ideal results.", "",
               "| Group in Compact | Printed control | Function | Group in Play |", "| --- | --- | --- |"]
@@ -229,6 +238,9 @@ def main():
         records.append(data)
         for path, text in files.items():
             save(path, text)
+        note = NOTES[c["key"]]
+        require(viewer_notes(ROOT / data["comparison"]) == [note.choose, note.patch, note.gesture],
+                c["key"] + " playing guide must contain only recommendation, patch and gesture")
         print(c["key"], len(c["controls"]), "assignments and eight views", flush=True)
     require(len(records) == 15 and {r["key"] for r in records} == set(NOTES), "version coverage")
     save("records.json", encode(records))

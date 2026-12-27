@@ -10,7 +10,7 @@ Drive an oscillator from CV and its envelope from HIT. Set SPAN full and DESC to
 
 Leave the two settings alone. Slide NOTE2 above NOTE3 near the upper stops, then glance at their red lamps. They follow the live settings while the sounding chord stays captured.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 5 HP against Play and 3 HP against the earlier 12 HP sketch. The 11.2 mm middle pitch keeps the crossing within a short slide. Try Play first if two fingers brush at the top.
 
@@ -19,25 +19,27 @@ Compact saves 5 HP against Play and 3 HP against the earlier 12 HP sketch. The 1
 | Compact | 9 HP · 45.32 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 14 HP · 70.8 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-The four pitches form one row. SPAN and DESC occupy opposite corners above it. Clock and reset sit on a separate tier above the three outputs. Fit CV, HIT and TOP first. Bring CLK and RESET forward of the three plug bodies, then down.
+The four pitches form one row. SPAN and DESC occupy opposite corners above it. Clock and reset sit on a separate tier above the three outputs.
+
+Check NOTE1 and NOTE2 together. Their calculated grip gap is 0.2 mm against a 0.1 mm minimum.
+
+Fit CV, HIT and TOP first. Bring CLK and RESET forward of the three plug bodies, then down. Compact’s closest lower plugs are CV and HIT. At 16.8 mm pitch, Ø10 mm bodies leave 6.8 mm in projection. That spacing alone cannot establish a cable route. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-The timing pair moves to the left. A 14.6 mm pitch opens the crossing between NOTE2 and NOTE3. Keep the clock bundle left of NOTE1. Take the outer TOP lead down beside the oscillator lead group.
+The timing pair moves to the left. A 14.6 mm pitch opens the crossing between NOTE2 and NOTE3.
 
-**Cable trial for both fronts**
+Check NOTE1 and NOTE2 together. Their calculated grip gap is 3.6 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are CV and HIT. At 16.8 mm pitch, Ø10 mm bodies leave 6.8 mm in projection. That spacing alone cannot establish a cable route.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Keep the clock bundle left of NOTE1. Take the outer TOP lead down beside the oscillator lead group. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Cross the middle pair with all five leads fitted. Reject a nudged DESC or a mid-lap pitch substitution. Repeat with equal notes and count four HIT pulses. Noise can swap near ties, so check the captured values too.
-
-## What to reach for
 
 Both arrangements use the same 11 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

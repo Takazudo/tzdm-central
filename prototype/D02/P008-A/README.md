@@ -10,7 +10,7 @@ Select CV on SELF with BIAS at its centre click. Each departure compares the sel
 
 Move V2 with one finger and turn BIAS positive with the other. Check CUT2 immediately above V2. Its red slider lamp tracks the note, so use LEAP to hear the decision and the signed centre mark to find nominal zero.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 7 HP against Play and 2 HP against the earlier 16 HP sketch. A distinct side control preserves signed steering while the main bank stays aligned. Play buys a level dial row and isolates the input cords.
 
@@ -19,25 +19,27 @@ Compact saves 7 HP against Play and 2 HP against the earlier 16 HP sketch. A dis
 | Compact | 14 HP · 70.8 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 21 HP · 106.3 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-A right-hand column reserves SELF and the only signed dial. The staggered four CUTs still face their own four levels. The extra side width lets all six sockets share one bottom row with the three inputs first.
+A right-hand column reserves SELF and the only signed dial. The staggered four CUTs still face their own four levels.
+
+Check CUT1 and CUT2 together. Their calculated grip gap is 0.715138 mm against a 0.1 mm minimum.
+
+The extra side width lets all six sockets share one bottom row with the three inputs first. The Compact sockets share a single tier. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-The thresholds share a horizontal line, leaving the source selector and bias adjustment beside the last stage. Bring PATH down the left stack and route LEAP beneath the BIAS side. Keep the adjustment clear of returning loops.
+The thresholds share a horizontal line, leaving the source selector and bias adjustment beside the last stage.
 
-**Cable trial for both fronts**
+Check CUT1 and CUT2 together. Their calculated grip gap is 1 mm against a 0.1 mm minimum.
 
-The Compact sockets share a single tier.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Bring PATH down the left stack and route LEAP beneath the BIAS side. Keep the adjustment clear of returning loops. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 With all leads hanging, reach to the right-hand click while riding V2. Reject if V4 follows the pinch, either sign disappears or SELF moves. Measure the residual bias at the detent before judging marginal forks.
-
-## What to reach for
 
 Both arrangements use the same 16 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

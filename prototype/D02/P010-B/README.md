@@ -10,7 +10,7 @@ Use full RANGE, rows 0, 2, 4 V and columns 1, 3, 5 V. Set LIMIT to 3 V. Clock on
 
 Set RANGE first. Ride ROW2 against LIMIT and watch the local lamp while monitoring HIGH. RANGE changes both banks and leaves the absolute comparison setting alone.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 4 HP against Play and 4 HP against the earlier 18 HP sketch. Separate top dials keep the threshold hand away from HIGH. Play gives a broader tactile break between the two banks.
 
@@ -19,25 +19,27 @@ Compact saves 4 HP against Play and 4 HP against the earlier 18 HP sketch. Separ
 | Compact | 14 HP · 70.8 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 18 HP · 91.3 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-RANGE and LIMIT sit above the staggered banks. HIGH sits in the middle of the lower row between HOME and SUM. Fit HIGH first. Take RESET down to its left and XCLK near XCV, with all three upper leads forward of the lower plugs.
+RANGE and LIMIT sit above the staggered banks. HIGH sits in the middle of the lower row between HOME and SUM.
+
+Check COL1 and COL2 together. Their calculated grip gap is 0.2 mm against a 0.1 mm minimum.
+
+Fit HIGH first. Take RESET down to its left and XCLK near XCV, with all three upper leads forward of the lower plugs. Compact’s closest lower plugs are HIGH and SUM. At 12 mm pitch, Ø10 mm bodies leave 2 mm in projection. A Ø4 mm cord would need another 2 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-RANGE and LIMIT form a vertical divider, with LIMIT nearer the HIGH lead. Each axis has a separate socket pair. Fan the four combined connections down below the two dial grips. Bring the axis pairs forward of those plugs and outward.
+RANGE and LIMIT form a vertical divider, with LIMIT nearer the HIGH lead. Each axis has a separate socket pair.
 
-**Cable trial for both fronts**
+Check RANGE and COL1 together. Their calculated grip gap is 0.7 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are HIGH and SUM. At 12 mm pitch, Ø10 mm bodies leave 2 mm in projection. A Ø4 mm cord would need another 2 mm to pass through that gap.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Fan the four combined connections down below the two dial grips. Bring the axis pairs forward of those plugs and outward. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Patch HIGH and SUM, drive the axes at different rates and find COL1 from ROW3. Reject a moved neighbour or a gate transition caused by a threshold sweep alone. Repeat clear of equality to separate comparator error from a false update.
-
-## What to reach for
 
 Both arrangements use the same 16 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

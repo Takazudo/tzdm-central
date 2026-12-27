@@ -10,7 +10,7 @@ Read BIT0 through BIT3 from newest to oldest. Set HI, HI, LO, HI for 1101. The u
 
 Set the word first. As the pattern shifts, slide AGE2 in the same column as BIT2. The lamp follows its weight even when the bit is zero. Changing BIT2 alone cannot shift history.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. The fixed left-to-right reading order keeps finger travel short. Play tests whether the lower levers help players who trim from the bottom.
 
@@ -19,25 +19,27 @@ Compact saves 5 HP against Play and 5 HP against the earlier 14 HP sketch. The f
 | Compact | 9 HP · 45.32 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 14 HP · 70.8 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-The target word sits above four age weights, with NOW always first. Input sockets gather under the newest end. Separate the CV and MATCH leads. Bring DATA, CLK and CLEAR forward of both plugs and gather them to the left.
+The target word sits above four age weights, with NOW always first. Input sockets gather under the newest end.
+
+Check CLEAR and CLK together. Their calculated grip gap is 0.2 mm against a 0.1 mm minimum.
+
+Separate the CV and MATCH leads. Bring DATA, CLK and CLEAR forward of both plugs and gather them to the left. Compact’s closest lower plugs are CV and MATCH. At 23.7 mm pitch, Ø10 mm bodies leave 13.7 mm in projection. That spacing alone cannot establish a cable route. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-Each switch drops below its weight. The oldest pair stays at right while all inputs move left. Hang CLEAR below CLK at left and take MATCH down from the far right.
+Each switch drops below its weight. The oldest pair stays at right while all inputs move left.
 
-**Cable trial for both fronts**
+Check AGE1 and AGE2 together. Their calculated grip gap is 1.8 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are CV and MATCH. At 23.7 mm pitch, Ø10 mm bodies leave 13.7 mm in projection. That spacing alone cannot establish a cable route.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Hang CLEAR below CLK at left and take MATCH down from the far right. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Patch DATA and MATCH and flip BIT2 at both AGE2 stops. Reject if BIT1 moves or the switch itself fires MATCH. Hold levers stable for 50 ms before the next clock to separate contact bounce from a shifted word.
-
-## What to reach for
 
 Both arrangements use the same 13 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

@@ -10,7 +10,7 @@ Freeze a 1 V replay and feed a 5 V plateau into ENV. Monitor RAW and take ACC to
 
 Set HOLD before BAR, brace GAIN4 and ride LIVE with the next finger. The four trim lamps follow stored contributions. The fifth follows the actual blend and can dim even on an upward stroke.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 3 HP against Play and 2 HP against the earlier 14 HP sketch. The raised fifth stroke separates blending from beat editing. Five simultaneous 11 mm finger envelopes with four 0.1 mm gaps and two 0.05 mm edge reserves need 55.5 mm, just beyond the 55.48 mm trial.
 
@@ -19,25 +19,27 @@ Compact saves 3 HP against Play and 2 HP against the earlier 14 HP sketch. The r
 | Compact | 12 HP · 60.6 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 15 HP · 75.8 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-LIVE starts 10 mm higher than the four gains. RAW marks its own lane at the far right of the upper socket tier. Lead RAW down outside BAR. Patch the lower trio before bringing ENV, CLK and RESET forward of those plugs.
+LIVE starts 10 mm higher than the four gains. RAW marks its own lane at the far right of the upper socket tier.
+
+Check GAIN1 and GAIN2 together. Their calculated grip gap is 0.3 mm against a 0.1 mm minimum.
+
+Lead RAW down outside BAR. Patch the lower trio before bringing ENV, CLK and RESET forward of those plugs. Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-The freeze lever moves below GAIN4 and RAW joins the far end of the output row beneath LIVE. Take ENV around the left edge and RAW down the opposite edge. Keep ACC well left of the dry return.
+The freeze lever moves below GAIN4 and RAW joins the far end of the output row beneath LIVE.
 
-**Cable trial for both fronts**
+Check GAIN1 and GAIN2 together. Their calculated grip gap is 1.2 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Take ENV around the left edge and RAW down the opposite edge. Keep ACC well left of the dry return. Carry upper leads forward of any plugs below. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 With RAW and BAR connected, throw HOLD above a full GAIN4 and sweep LIVE the opposite way. Reject coupled caps or a RAW dip. Check for replay drift when fading back after ten laps.
-
-## What to reach for
 
 Both arrangements use the same 13 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 

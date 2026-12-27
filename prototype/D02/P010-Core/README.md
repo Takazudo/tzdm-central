@@ -10,7 +10,7 @@ Drive XCLK fast and YCLK slowly. With RANGE full set ROW1–3 to 0, 2, 4 V and C
 
 Set RANGE once. Ride ROW2 against COL2 and glance at the two red lamps. They meter their individual offsets. Check XCV for melody and YCV for transposition before listening to the half-sum.
 
-## Choose a front
+## Compare fronts
 
 Compact saves 4 HP against Play and 4 HP against the earlier 18 HP sketch. The vertical step distinguishes the two adjacent middle tracks. Play trades that cue for a physical gap and explicit axis pairs.
 
@@ -19,25 +19,27 @@ Compact saves 4 HP against Play and 4 HP against the earlier 18 HP sketch. The v
 | Compact | 14 HP · 70.8 mm | [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 18 HP · 91.3 mm | [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
+## What to reach for
+
 **Compact**
 
-The melody bank begins 11 mm lower than the row bank. The two outside clocks face the corresponding voltage outputs a little farther out. Connect both outside axis voltages first. Bring the clocks and RESET forward of the four output plugs and keep RESET central.
+The melody bank begins 11 mm lower than the row bank. The two outside clocks face the corresponding voltage outputs a little farther out.
+
+Check COL1 and COL2 together. Their calculated grip gap is 0.2 mm against a 0.1 mm minimum.
+
+Connect both outside axis voltages first. Bring the clocks and RESET forward of the four output plugs and keep RESET central. Compact’s closest lower plugs are HOME and SUM. At 16 mm pitch, Ø10 mm bodies leave 6 mm in projection. That spacing alone cannot establish a cable route. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Play**
 
-RANGE occupies the clear strip between level banks. YCLK and YCV pair on the left, XCLK and XCV on the right. Bring the two axis pairs forward of the centre row, then out toward their respective sides. Keep the combined trio central.
+RANGE occupies the clear strip between level banks. YCLK and YCV pair on the left, XCLK and XCV on the right.
 
-**Cable trial for both fronts**
+Check RANGE and COL1 together. Their calculated grip gap is 0.7 mm against a 0.1 mm minimum.
 
-Compact’s closest lower plugs are HOME and SUM. At 16 mm pitch, Ø10 mm bodies leave 6 mm in projection. That spacing alone cannot establish a cable route.
-
-Carry upper leads forward of any plugs below. The straight drape overlay checks visibility but skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+Bring the two axis pairs forward of the centre row, then out toward their respective sides. Keep the combined trio central. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
 
 **Proposed rejection test**
 
 Find COL1 from ROW3 with both clocks running. Move only COL1. Reject any shift of YCV, a touched ROW3 or an extra HOME during simultaneous wrapping.
-
-## What to reach for
 
 Both arrangements use the same 14 controls. Read switch positions from top to bottom. The percentages and voltages in the patch are proposed settings or ideal results.
 
