@@ -12,17 +12,17 @@ Glance at RATEA, RATEB, OVER. Each red lever lamp brightens with its own setting
 
 ## Compare at equal height
 
-Compact at 8 HP saves 6 HP against Play and saves 4 HP over the earlier 12 HP sketch. The step distinguishes the overlap within one short sweep. Prefer Play when the third track still reads as speed.
+Compact at 7 HP saves 7 HP against Play and saves 5 HP over the earlier 12 HP sketch. The step distinguishes the overlap within one short sweep. Prefer Play when the third track still reads as speed. Moving RATEB right by 0.35 mm separates the grips. The A mark still meets the 0.05 mm lever threshold exactly.
 
 **Hand trial on both fronts.** Pair RATEA + RATEB, OVER + ROUND. Watch PASS with both outputs fitted. Compare both starting orders with the rate pair untouched, then increase OVER beside ROUND. Reject a hidden A or B switch mark, a rate bump or a live flip that issues a pulse.
 
-### Compact · 8 HP
+### Compact · 7 HP
 
 Match the first two stops as a pair. OVER starts higher on the right above ROUND. LEAD sits left of ROUND above RESET.
 
-Read each row left to right. Inputs RESET → PLAY sit above outputs A → B → PASS. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+Read left to right. Inputs RESET → PLAY sit above outputs A → B → PASS. Fit B before PLAY. Approach LEAD from the left, check A above the lever and B below it, then reset.
 
-40.3 × 128.5 mm · architecture/dimensions.mdx · project panel table
+35.16 × 128.5 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [Bare](Compact-visual_evidence.svg) · [Cut](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale sheet](Compact-print.svg)
 
@@ -59,22 +59,22 @@ Actual / required in mm. Span is room left within 105 mm. Feature is the generat
 
 | Check | Compact | Play |
 | --- | --- | --- |
-| adjacent | sOVER / neighbour · 0.9 / 0.05 | iPLAY / neighbour · 1.5 / 0.05 |
-| body | sOVER / support · 0.9 / 0.05 | iPLAY / support · 1.65 / 0.05 |
+| adjacent | sOVER / neighbour · 0.0837 / 0.05 | iPLAY / neighbour · 1.5 / 0.05 |
+| body | oA / support · 0.3847 / 0.05 | iPLAY / support · 1.65 / 0.05 |
 | column | iPLAY / oB · 18 / 13.68 | iPLAY / iRESET · 21 / 13.68 |
-| drape | iPLAY / kROUND · 10.0749 / 0.1 | iPLAY / sRATEA · 12 / 0.1 |
+| drape | iPLAY / kROUND · 10.057 / 0.1 | iPLAY / sRATEA · 12 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | tLEAD A / tLEAD LEAD · 0.562 / 0.05 | tLEAD A / tLEAD LEAD · 0.562 / 0.05 |
 | legend | tLEAD A / tLEAD · 0.05 / 0.05 | tLEAD A / tLEAD · 0.05 / 0.05 |
-| motion | sRATEA / sRATEB · 5.8 / 0.1 | sRATEA / sRATEB · 9.3 / 0.1 |
-| pitch | sRATEA / sRATEB · 12.5 / 9.7 | sRATEA / sRATEB · 16 / 9.7 |
-| plug | iPLAY / iRESET · 4.15 / 0.1 | iPLAY / iRESET · 11 / 0.1 |
+| motion | sRATEA / sRATEB · 4.5557 / 0.1 | sRATEA / sRATEB · 9.3 / 0.1 |
+| pitch | sRATEA / sRATEB · 11.2557 / 9.7 | sRATEA / sRATEB · 16 / 9.7 |
+| plug | iPLAY / iRESET · 2.3452 / 0.1 | iPLAY / iRESET · 11 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | sRATEA / sRATEB · 1.5 / 0.1 | kROUND / tLEAD · 4.05677 / 0.1 |
+| reach | sRATEA / sRATEB · 0.2557 / 0.1 | kROUND / tLEAD · 4.05677 / 0.1 |
 | screw | sOVER / M3-1 · 6.25 / 0.05 | oPASS / M3-2 · 11.5 / 0.05 |
-| span | sOVER / kROUND · 51.525 / 0 | sOVER / kROUND · 56.0147 / 0 |
-| strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.515 / 0 |
-| support | jack shoulders · 28.3 / 12 | jack shoulders · 87 / 12 |
+| span | sOVER / kROUND · 51.5787 / 0 | sOVER / kROUND · 56.0147 / 0 |
+| strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.515 / 0 |
+| support | jack shoulders · 25.8247 / 12 | jack shoulders · 87 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
 
 ## Width history
@@ -82,6 +82,16 @@ Actual / required in mm. Span is room left within 105 mm. Feature is the generat
 The body area alone needs at least 4 HP. Below, only x positions contract. See the [width method](../README.md).
 
 | HP | Limiting test | Actual / required (mm) |
+| --- | --- | --- |
+| 4 | same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iPLAY / iRESET fails column. | iPLAY / iRESET · 0 / 13.68 |
+| 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iPLAY / iRESET fails column. | iPLAY / iRESET · 0 / 13.68 |
+| 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). sRATEA / sRATEB fails reach. | sRATEA / sRATEB · -1.3961 / 0.1 |
+
+### Earlier bank
+
+Reducing the original 8 HP arrangement proportionally failed even at 7 HP. The [first trials](../initial-trials.json) retain those coordinates and limits. The revised bank above changes the relationships at that same width.
+
+| HP | Earlier limiting test | Actual / required (mm) |
 | --- | --- | --- |
 | 4 | same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iPLAY / iRESET fails column. | iPLAY / iRESET · 0 / 13.68 |
 | 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iPLAY / iRESET fails column. | iPLAY / iRESET · 0 / 13.68 |

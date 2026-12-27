@@ -2932,75 +2932,75 @@
     "circuit_sha256": "a7e41a6943f4217aa21ccbdeffae8ef32f48a28090cdb0ee79d67ab883408659",
     "gesture": "Send A and B to separate filter cutoffs and PASS to a pulse display. With PLAY high, reset, set unequal RATEA and RATEB and leave ROUND low. A rises first. B leaves the top when A arrives. At B’s trough A starts down.",
     "reject_test": "Set both rates together, then leave them fixed. With both outputs patched, sweep OVER while touching ROUND. At minimum count a single PASS per exchange and check A visits the trough before handing over at another crest. Reject a bumped rate or repeated pass.",
-    "selection_reason": "Compact at 8 HP saves 6 HP against Play and saves 4 HP over the earlier 12 HP sketch. The step distinguishes the overlap within one short sweep. Prefer Play when the third track still reads as speed.",
+    "selection_reason": "Compact at 7 HP saves 7 HP against Play and saves 5 HP over the earlier 12 HP sketch. The step distinguishes the overlap within one short sweep. Prefer Play when the third track still reads as speed. Moving RATEB right by 0.35 mm preserves the common stop and the higher OVER stop.",
     "selected": "Compact",
     "layouts": [
       {
         "id": "Compact",
-        "hp": 8,
-        "width_mm": 40.3,
-        "width_source": "architecture/dimensions.mdx · project panel table",
+        "hp": 7,
+        "width_mm": 35.16,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
         "height_mm": 128.5,
         "parts": [
           {
             "control": "iRESET",
-            "x": 13.075,
+            "x": 11.4074,
             "y": 92,
             "group": "Sources",
             "rotation": 0
           },
           {
             "control": "iPLAY",
-            "x": 27.225,
+            "x": 23.7526,
             "y": 92,
             "group": "Sources",
             "rotation": 0
           },
           {
             "control": "oA",
-            "x": 6,
+            "x": 5.2347,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "oB",
-            "x": 20.15,
+            "x": 17.58,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "oPASS",
-            "x": 34.3,
+            "x": 29.9253,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "sRATEA",
-            "x": 6.6,
+            "x": 5.7582,
             "y": 37,
             "group": "Rates",
             "rotation": 0
           },
           {
             "control": "sRATEB",
-            "x": 19.1,
+            "x": 17.0139,
             "y": 37,
             "group": "Rates",
             "rotation": 180
           },
           {
             "control": "sOVER",
-            "x": 33.9,
+            "x": 29.5763,
             "y": 33,
             "group": "Transfer",
             "rotation": 0
           },
           {
             "control": "kROUND",
-            "x": 29,
+            "x": 25.3012,
             "y": 71,
             "group": "Corners",
             "rotation": 0
@@ -3011,14 +3011,14 @@
           {
             "check": "adjacent",
             "pair": "sOVER / neighbour",
-            "actual_mm": 0.9,
+            "actual_mm": 0.0837,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
           {
             "check": "body",
-            "pair": "sOVER / support",
-            "actual_mm": 0.9,
+            "pair": "oA / support",
+            "actual_mm": 0.3847,
             "required_mm": 0.05,
             "basis": "109.8 high support inset 0.1 per side"
           },
@@ -3032,7 +3032,7 @@
           {
             "check": "drape",
             "pair": "iPLAY / kROUND",
-            "actual_mm": 10.074881,
+            "actual_mm": 10.057022,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -3046,7 +3046,7 @@
           {
             "check": "label",
             "pair": "sRATEB RATEB / sRATEA RATEA",
-            "actual_mm": 3.926,
+            "actual_mm": 2.6817,
             "required_mm": 0.05,
             "basis": "separate label boxes"
           },
@@ -3060,21 +3060,21 @@
           {
             "check": "motion",
             "pair": "sRATEA / sRATEB",
-            "actual_mm": 5.8,
+            "actual_mm": 4.5557,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
           {
             "check": "pitch",
             "pair": "sRATEA / sRATEB",
-            "actual_mm": 12.5,
+            "actual_mm": 11.2557,
             "required_mm": 9.7,
             "basis": "no zero-room MIX4 exception"
           },
           {
             "check": "plug",
             "pair": "iPLAY / iRESET",
-            "actual_mm": 4.15,
+            "actual_mm": 2.3452,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
@@ -3088,7 +3088,7 @@
           {
             "check": "reach",
             "pair": "sRATEA / sRATEB",
-            "actual_mm": 1.5,
+            "actual_mm": 0.2557,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
@@ -3102,21 +3102,21 @@
           {
             "check": "span",
             "pair": "sOVER / kROUND",
-            "actual_mm": 51.525029,
+            "actual_mm": 51.578665,
             "required_mm": 0,
             "basis": "remaining two-finger span at opposite stops"
           },
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.505,
+            "actual_mm": 2.475,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 28.3,
+            "actual_mm": 25.824651,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -3128,7 +3128,7 @@
             "basis": "metal from opening to edge"
           }
         ],
-        "cable_path": "Read each row left to right. Inputs RESET → PLAY sit above outputs A → B → PASS. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.",
+        "cable_path": "Read left to right. Inputs RESET → PLAY sit above outputs A → B → PASS. The PLAY lead clears the PASS lettering by 0.861 mm. Lift the upper leads forward when exchanging B.",
         "generator_errors": [],
         "reach": "Pair RATEA + RATEB, OVER + ROUND. Match the first two stops as a pair. OVER starts higher on the right above ROUND. Set both rates together, then leave them fixed. With both outputs patched, sweep OVER while touching ROUND. At minimum count a single PASS per exchange and check A visits the trough before handing over at another crest. Reject a bumped rate or repeated pass.",
         "pass": true,
@@ -3369,18 +3369,7 @@
         "limit": {
           "check": "reach",
           "pair": "sRATEA / sRATEB",
-          "actual_mm": -1.6948,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
-        }
-      },
-      {
-        "hp": 7,
-        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sRATEA / sRATEB fails reach.",
-        "limit": {
-          "check": "reach",
-          "pair": "sRATEA / sRATEB",
-          "actual_mm": -0.0943,
+          "actual_mm": -1.3961,
           "required_mm": 0.1,
           "basis": "simultaneous grip across both strokes"
         }
@@ -3399,82 +3388,82 @@
     "circuit_sha256": "e3b803c3ae7e7d94982ae7eca4a434bac28b1f218a165bda9485bb9176ca7c3c",
     "gesture": "Send A to pan and B to a resonant filter. With PLAY high, set LEAD down to B at least 50 ms before releasing RESET. Listen for the filter to descend first. Repeat with LEAD up to A and hear pan move first.",
     "reject_test": "Watch PASS with both outputs fitted. Compare both starting orders with the rate pair untouched, then increase OVER beside ROUND. Reject a hidden A or B switch mark, a rate bump or a live flip that issues a pulse.",
-    "selection_reason": "Compact at 8 HP saves 6 HP against Play and saves 4 HP over the earlier 12 HP sketch. The step distinguishes the overlap within one short sweep. Prefer Play when the third track still reads as speed.",
+    "selection_reason": "Compact at 7 HP saves 7 HP against Play and saves 5 HP over the earlier 12 HP sketch. The step distinguishes the overlap within one short sweep. Prefer Play when the third track still reads as speed. Moving RATEB right by 0.35 mm separates the grips. The A mark still meets the 0.05 mm lever threshold exactly.",
     "selected": "Compact",
     "layouts": [
       {
         "id": "Compact",
-        "hp": 8,
-        "width_mm": 40.3,
-        "width_source": "architecture/dimensions.mdx · project panel table",
+        "hp": 7,
+        "width_mm": 35.16,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
         "height_mm": 128.5,
         "parts": [
           {
             "control": "iRESET",
-            "x": 13.075,
+            "x": 11.4074,
             "y": 92,
             "group": "Sources",
             "rotation": 0
           },
           {
             "control": "iPLAY",
-            "x": 27.225,
+            "x": 23.7526,
             "y": 92,
             "group": "Sources",
             "rotation": 0
           },
           {
             "control": "oA",
-            "x": 6,
+            "x": 5.2347,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "oB",
-            "x": 20.15,
+            "x": 17.58,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "oPASS",
-            "x": 34.3,
+            "x": 29.9253,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "sRATEA",
-            "x": 6.6,
+            "x": 5.7582,
             "y": 37,
             "group": "Rates",
             "rotation": 0
           },
           {
             "control": "sRATEB",
-            "x": 19.1,
+            "x": 17.0139,
             "y": 37,
             "group": "Rates",
             "rotation": 180
           },
           {
             "control": "sOVER",
-            "x": 33.9,
+            "x": 29.5763,
             "y": 33,
             "group": "Transfer",
             "rotation": 0
           },
           {
             "control": "kROUND",
-            "x": 29,
+            "x": 25.3012,
             "y": 71,
             "group": "Corners",
             "rotation": 0
           },
           {
             "control": "tLEAD",
-            "x": 10,
+            "x": 8.7246,
             "y": 71,
             "group": "Reset owner",
             "rotation": 0
@@ -3485,14 +3474,14 @@
           {
             "check": "adjacent",
             "pair": "sOVER / neighbour",
-            "actual_mm": 0.9,
+            "actual_mm": 0.0837,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
           {
             "check": "body",
-            "pair": "sOVER / support",
-            "actual_mm": 0.9,
+            "pair": "oA / support",
+            "actual_mm": 0.3847,
             "required_mm": 0.05,
             "basis": "109.8 high support inset 0.1 per side"
           },
@@ -3506,7 +3495,7 @@
           {
             "check": "drape",
             "pair": "iPLAY / kROUND",
-            "actual_mm": 10.074881,
+            "actual_mm": 10.057022,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -3534,21 +3523,21 @@
           {
             "check": "motion",
             "pair": "sRATEA / sRATEB",
-            "actual_mm": 5.8,
+            "actual_mm": 4.5557,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
           {
             "check": "pitch",
             "pair": "sRATEA / sRATEB",
-            "actual_mm": 12.5,
+            "actual_mm": 11.2557,
             "required_mm": 9.7,
             "basis": "no zero-room MIX4 exception"
           },
           {
             "check": "plug",
             "pair": "iPLAY / iRESET",
-            "actual_mm": 4.15,
+            "actual_mm": 2.3452,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
@@ -3562,7 +3551,7 @@
           {
             "check": "reach",
             "pair": "sRATEA / sRATEB",
-            "actual_mm": 1.5,
+            "actual_mm": 0.2557,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
@@ -3576,21 +3565,21 @@
           {
             "check": "span",
             "pair": "sOVER / kROUND",
-            "actual_mm": 51.525029,
+            "actual_mm": 51.578665,
             "required_mm": 0,
             "basis": "remaining two-finger span at opposite stops"
           },
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.505,
+            "actual_mm": 2.475,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 28.3,
+            "actual_mm": 25.824651,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -3602,7 +3591,7 @@
             "basis": "metal from opening to edge"
           }
         ],
-        "cable_path": "Read each row left to right. Inputs RESET → PLAY sit above outputs A → B → PASS. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.",
+        "cable_path": "Read left to right. Inputs RESET → PLAY sit above outputs A → B → PASS. Fit B before PLAY. Approach LEAD from the left, check A above the lever and B below it, then reset.",
         "generator_errors": [],
         "reach": "Pair RATEA + RATEB, OVER + ROUND. Match the first two stops as a pair. OVER starts higher on the right above ROUND. LEAD sits left of ROUND above RESET. Watch PASS with both outputs fitted. Compare both starting orders with the rate pair untouched, then increase OVER beside ROUND. Reject a hidden A or B switch mark, a rate bump or a live flip that issues a pulse.",
         "pass": true,
@@ -3850,18 +3839,7 @@
         "limit": {
           "check": "reach",
           "pair": "sRATEA / sRATEB",
-          "actual_mm": -1.6948,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
-        }
-      },
-      {
-        "hp": 7,
-        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sRATEA / sRATEB fails reach.",
-        "limit": {
-          "check": "reach",
-          "pair": "sRATEA / sRATEB",
-          "actual_mm": -0.0943,
+          "actual_mm": -1.3961,
           "required_mm": 0.1,
           "basis": "simultaneous grip across both strokes"
         }
@@ -3878,84 +3856,84 @@
     "tests": "NOT RUN",
     "hold": true,
     "circuit_sha256": "9de32820fef20862e57635335322bd3af7bb62e3ca829e08702807c280179372",
-    "gesture": "Patch A and B to matched scope channels and PASS to a counter. Hold PLAY high and reset. At B’s parked trough raise OPPOSE. The B trace should jump toward the same high resting level as A without a new transfer.",
-    "reject_test": "Fit all six leads. Identify OPPOSE by sight, set both rates and vary OVER beside ROUND. With B parked, toggle the gate twice. Reject a disturbed rate, an extra PASS or two settled readings that fail to sum to about 5 V.",
-    "selection_reason": "Compact at 8 HP saves 6 HP against Play and saves 4 HP over the earlier 12 HP sketch. The step distinguishes the overlap within one short sweep. Prefer Play when the third track still reads as speed.",
+    "gesture": "Patch A and B to matched scope channels and PASS to a counter. Set OVER and ROUND low. Hold PLAY high and reset. At the first transfer mark A’s resting crest. At the next transfer B parks at its trough and A starts down. Raise OPPOSE during B’s rest. Compare the new B level with the earlier A crest.",
+    "reject_test": "Fit all six leads. Find OPPOSE, set both rates and ride OVER beside ROUND. Return OVER to minimum. Count one normal PASS per handover. Between handovers, toggle OPPOSE twice while B remains parked. Reject a rate bump, any additional PASS caused by OPPOSE or a pair of settled B readings with the gate low and high that fail to sum to about 5 V.",
+    "selection_reason": "Compact at 7 HP saves 7 HP against Play and saves 5 HP over the earlier 12 HP sketch. The step distinguishes the overlap within one short sweep. Prefer Play when the third track still reads as speed. RATEB moves right by 0.35 mm. Restaggering all six sockets puts 0.12 mm between the closest plug bodies. Moving the PASS name right by 0.85 mm leaves 0.298 mm to the OPPOSE shadow.",
     "selected": "Compact",
     "layouts": [
       {
         "id": "Compact",
-        "hp": 8,
-        "width_mm": 40.3,
-        "width_source": "architecture/dimensions.mdx · project panel table",
+        "hp": 7,
+        "width_mm": 35.16,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
         "height_mm": 128.5,
         "parts": [
           {
             "control": "iRESET",
-            "x": 5.6,
+            "x": 5.08,
             "y": 92,
             "group": "Sources",
             "rotation": 0
           },
           {
             "control": "iPLAY",
-            "x": 17.2,
+            "x": 15.2,
             "y": 92,
             "group": "Sources",
             "rotation": 0
           },
           {
             "control": "iOPPOSE",
-            "x": 28.8,
+            "x": 25.32,
             "y": 92,
             "group": "Sources",
             "rotation": 0
           },
           {
             "control": "oA",
-            "x": 11.4,
+            "x": 9.8,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "oB",
-            "x": 23,
+            "x": 19.93,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "oPASS",
-            "x": 34.6,
+            "x": 30.08,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "sRATEA",
-            "x": 6.6,
+            "x": 5.7582,
             "y": 37,
             "group": "Rates",
             "rotation": 0
           },
           {
             "control": "sRATEB",
-            "x": 19.1,
+            "x": 17.0139,
             "y": 37,
             "group": "Rates",
             "rotation": 180
           },
           {
             "control": "sOVER",
-            "x": 33.9,
+            "x": 29.5763,
             "y": 33,
             "group": "Transfer",
             "rotation": 0
           },
           {
             "control": "kROUND",
-            "x": 29,
+            "x": 25.3012,
             "y": 71,
             "group": "Corners",
             "rotation": 0
@@ -3966,14 +3944,14 @@
           {
             "check": "adjacent",
             "pair": "iRESET / neighbour",
-            "actual_mm": 0.6,
+            "actual_mm": 0.08,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
           {
             "check": "body",
             "pair": "iRESET / support",
-            "actual_mm": 0.75,
+            "actual_mm": 0.23,
             "required_mm": 0.05,
             "basis": "109.8 high support inset 0.1 per side"
           },
@@ -3987,7 +3965,7 @@
           {
             "check": "drape",
             "pair": "iOPPOSE / kROUND",
-            "actual_mm": 10.000952,
+            "actual_mm": 10.000008,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -4001,7 +3979,7 @@
           {
             "check": "label",
             "pair": "iPLAY PLAY / iOPPOSE OPPOSE",
-            "actual_mm": 2.7248,
+            "actual_mm": 1.2448,
             "required_mm": 0.05,
             "basis": "separate label boxes"
           },
@@ -4015,21 +3993,21 @@
           {
             "check": "motion",
             "pair": "sRATEA / sRATEB",
-            "actual_mm": 5.8,
+            "actual_mm": 4.5557,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
           {
             "check": "pitch",
             "pair": "sRATEA / sRATEB",
-            "actual_mm": 12.5,
+            "actual_mm": 11.2557,
             "required_mm": 9.7,
             "basis": "no zero-room MIX4 exception"
           },
           {
             "check": "plug",
             "pair": "iOPPOSE / iPLAY",
-            "actual_mm": 1.6,
+            "actual_mm": 0.12,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
@@ -4042,8 +4020,8 @@
           },
           {
             "check": "reach",
-            "pair": "sRATEA / sRATEB",
-            "actual_mm": 1.5,
+            "pair": "iOPPOSE / iPLAY",
+            "actual_mm": 0.12,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
@@ -4057,21 +4035,21 @@
           {
             "check": "span",
             "pair": "sOVER / kROUND",
-            "actual_mm": 51.525029,
+            "actual_mm": 51.578665,
             "required_mm": 0,
             "basis": "remaining two-finger span at opposite stops"
           },
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.505,
+            "actual_mm": 2.475,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 34.132096,
+            "actual_mm": 30.805844,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -4083,9 +4061,9 @@
             "basis": "metal from opening to edge"
           }
         ],
-        "cable_path": "Read each row left to right. Inputs RESET → PLAY → OPPOSE sit above outputs A → B → PASS. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.",
+        "cable_path": "Read left to right. Inputs RESET → PLAY → OPPOSE sit above outputs A → B → PASS. Fit A, B and PASS before RESET, PLAY and OPPOSE. Bring the upper cords forward over the plug bodies. With all six fitted, follow PASS just right of OPPOSE. Choose Play if the lower plugs need frequent changes.",
         "generator_errors": [],
-        "reach": "Pair RATEA + RATEB, OVER + ROUND. Match the first two stops as a pair. OVER starts higher on the right above ROUND. OPPOSE is third along the upper row. Fit all six leads. Identify OPPOSE by sight, set both rates and vary OVER beside ROUND. With B parked, toggle the gate twice. Reject a disturbed rate, an extra PASS or two settled readings that fail to sum to about 5 V.",
+        "reach": "Pair RATEA + RATEB, OVER + ROUND. Match the first two stops as a pair. OVER starts higher on the right above ROUND. OPPOSE is third along the upper row. Fit all six leads. Find OPPOSE, set both rates and ride OVER beside ROUND. Return OVER to minimum. Count one normal PASS per handover. Between handovers, toggle OPPOSE twice while B remains parked. Reject a rate bump, any additional PASS caused by OPPOSE or a pair of settled B readings with the gate low and high that fail to sum to about 5 V.",
         "pass": true,
         "visual_evidence": "P058-B/Compact-visual_evidence.svg",
         "cut": "P058-B/Compact-cut.svg",
@@ -4294,7 +4272,7 @@
         ],
         "cable_path": "Patch down the left edge, inputs RESET → PLAY → OPPOSE, then outputs A → B → PASS. Dress the bundle left and down before reaching right.",
         "generator_errors": [],
-        "reach": "Pair RATEA + RATEB, OVER + ROUND. Find the rate pair at the top. OVER starts 26 mm lower at the outer right, across from ROUND. OPPOSE is the last black socket above A. Fit all six leads. Identify OPPOSE by sight, set both rates and vary OVER beside ROUND. With B parked, toggle the gate twice. Reject a disturbed rate, an extra PASS or two settled readings that fail to sum to about 5 V.",
+        "reach": "Pair RATEA + RATEB, OVER + ROUND. Find the rate pair at the top. OVER starts 26 mm lower at the outer right, across from ROUND. OPPOSE is the last black socket above A. Fit all six leads. Find OPPOSE, set both rates and ride OVER beside ROUND. Return OVER to minimum. Count one normal PASS per handover. Between handovers, toggle OPPOSE twice while B remains parked. Reject a rate bump, any additional PASS caused by OPPOSE or a pair of settled B readings with the gate low and high that fail to sum to about 5 V.",
         "pass": true,
         "visual_evidence": "P058-B/Play-visual_evidence.svg",
         "cut": "P058-B/Play-cut.svg",
@@ -4323,17 +4301,6 @@
           "actual_mm": 0.0,
           "required_mm": 13.68,
           "basis": "jack column pitch"
-        }
-      },
-      {
-        "hp": 7,
-        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sRATEA / sRATEB fails reach.",
-        "limit": {
-          "check": "reach",
-          "pair": "sRATEA / sRATEB",
-          "actual_mm": -0.0943,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
         }
       }
     ],
@@ -6391,27 +6358,27 @@
     "circuit_sha256": "028d6edafafd463ed92131e9f10d0bd51afb9bc8d83bd9091968398e1cdd0653",
     "gesture": "Patch POS horizontally and SHAPE vertically on a scope. Hold MOVE at zero, set KNEE high and BACK low and start at HOME. Advance with DRIVE, pause near mid travel, then reverse. Look for the return to take a lower shoulder.",
     "reject_test": "Keep BRAKE fixed through centre. Match BACK to KNEE with two hands, then separate them. Reject a change of shoulder while parked, a clipped centre mark or a return that still tracks KNEE when the settings differ.",
-    "selection_reason": "Compact at 10 HP saves 6 HP against Play and retains the earlier width to separate the returning shoulder from the two live grips. The low DRIVE is close to MOVE for setting cancellation. Play keeps the whole signed sweep above the shape settings.",
+    "selection_reason": "Compact at 9 HP saves 7 HP against Play and saves 1 HP over the earlier 10 HP sketch. The low DRIVE is close to MOVE for setting cancellation. Play keeps the whole signed sweep above the shape settings. Dropping BACK to 80.4 mm and the input pair to 95 mm lets DRIVE turn clear of BACK. HOME and BACK have 0.45 mm body separation.",
     "selected": "Compact",
     "layouts": [
       {
         "id": "Compact",
-        "hp": 10,
-        "width_mm": 50.5,
-        "width_source": "architecture/dimensions.mdx · project panel table",
+        "hp": 9,
+        "width_mm": 45.32,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
         "height_mm": 128.5,
         "parts": [
           {
             "control": "iHOME",
-            "x": 15.625,
-            "y": 92,
+            "x": 13.5,
+            "y": 95,
             "group": "Sources",
             "rotation": 0
           },
           {
             "control": "iMOVE",
-            "x": 34.875,
-            "y": 92,
+            "x": 31.82,
+            "y": 95,
             "group": "Sources",
             "rotation": 0
           },
@@ -6424,28 +6391,28 @@
           },
           {
             "control": "oPOS",
-            "x": 25.25,
+            "x": 22.66,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "oEND",
-            "x": 44.5,
+            "x": 39.32,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "kBRAKE",
-            "x": 9.6,
+            "x": 9.2,
             "y": 68,
             "group": "Stationary band",
             "rotation": 0
           },
           {
             "control": "bDRIVE",
-            "x": 40.9,
+            "x": 36.12,
             "y": 68,
             "group": "Demand",
             "rotation": 0
@@ -6459,22 +6426,22 @@
           },
           {
             "control": "sKNEE",
-            "x": 31.5,
+            "x": 26.32,
             "y": 35,
             "group": "Shoulder",
             "rotation": 180
           },
           {
             "control": "sPEAK",
-            "x": 44.0,
+            "x": 38.82,
             "y": 35,
             "group": "Shoulder",
             "rotation": 0
           },
           {
             "control": "kBACK",
-            "x": 25.25,
-            "y": 77.7,
+            "x": 22.66,
+            "y": 80.4,
             "group": "Return",
             "rotation": 0
           }
@@ -6484,14 +6451,14 @@
           {
             "check": "adjacent",
             "pair": "bDRIVE / neighbour",
-            "actual_mm": 0.6,
+            "actual_mm": 0.2,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
           {
             "check": "body",
             "pair": "iHOME / kBACK",
-            "actual_mm": 0.15,
+            "actual_mm": 0.45,
             "required_mm": 0.1,
             "basis": "asymmetric rear envelopes"
           },
@@ -6503,9 +6470,16 @@
             "basis": "clearance from exposed centre tick to name and title masks"
           },
           {
+            "check": "column",
+            "pair": "iHOME / oPOS",
+            "actual_mm": 15.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
             "check": "drape",
             "pair": "iHOME / kBACK",
-            "actual_mm": 6.237477,
+            "actual_mm": 6.235591,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -6547,7 +6521,7 @@
           {
             "check": "plug",
             "pair": "iHOME / kBACK",
-            "actual_mm": 6.237477,
+            "actual_mm": 6.235591,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
@@ -6561,7 +6535,7 @@
           {
             "check": "reach",
             "pair": "bDRIVE / kBACK",
-            "actual_mm": 0.412292,
+            "actual_mm": 0.301137,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
@@ -6575,21 +6549,21 @@
           {
             "check": "span",
             "pair": "sKNEE / kBACK",
-            "actual_mm": 46.713938,
+            "actual_mm": 44.239667,
             "required_mm": 0,
             "basis": "remaining two-finger span at opposite stops"
           },
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.525,
+            "actual_mm": 2.475,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 38.5,
+            "actual_mm": 33.32,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -6601,7 +6575,7 @@
             "basis": "metal from opening to edge"
           }
         ],
-        "cable_path": "Read each row left to right. Inputs HOME → MOVE sit above outputs SHAPE → POS → END. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.",
+        "cable_path": "Read left to right. Inputs HOME → MOVE sit above outputs SHAPE → POS → END. Use the gap between HOME and MOVE to locate BACK. Leave the dial still while inserting MOVE and watch the DRIVE tick.",
         "generator_errors": [],
         "reach": "Pair DRIVE + BRAKE, KNEE + BACK. Set SPEED first and shape the KNEE and PEAK pair. Below them BRAKE and DRIVE share a baseline, with the click on the right. BACK sits in a dip between the main grips. Keep BRAKE fixed through centre. Match BACK to KNEE with two hands, then separate them. Reject a change of shoulder while parked, a clipped centre mark or a return that still tracks KNEE when the settings differ.",
         "pass": true,
@@ -6837,57 +6811,46 @@
     "rejections": [
       {
         "hp": 5,
-        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). bDRIVE / kBACK fails reach.",
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). oEND / oPOS fails column.",
         "limit": {
-          "check": "reach",
-          "pair": "bDRIVE / kBACK",
-          "actual_mm": -5.585744,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
+          "check": "column",
+          "pair": "oEND / oPOS",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
         }
       },
       {
         "hp": 6,
-        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). bDRIVE / kBACK fails reach.",
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). bDRIVE / neighbour fails adjacent.",
         "limit": {
-          "check": "reach",
-          "pair": "bDRIVE / kBACK",
-          "actual_mm": -4.56407,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
+          "check": "adjacent",
+          "pair": "bDRIVE / neighbour",
+          "actual_mm": -2.91,
+          "required_mm": 0.05,
+          "basis": "continuous obstacle flush to either module seam"
         }
       },
       {
         "hp": 7,
-        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). bDRIVE / kBACK fails reach.",
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). bDRIVE / neighbour fails adjacent.",
         "limit": {
-          "check": "reach",
-          "pair": "bDRIVE / kBACK",
-          "actual_mm": -3.41182,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
+          "check": "adjacent",
+          "pair": "bDRIVE / neighbour",
+          "actual_mm": -1.8625,
+          "required_mm": 0.05,
+          "basis": "continuous obstacle flush to either module seam"
         }
       },
       {
         "hp": 8,
-        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). bDRIVE / kBACK fails reach.",
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). bDRIVE / neighbour fails adjacent.",
         "limit": {
-          "check": "reach",
-          "pair": "bDRIVE / kBACK",
-          "actual_mm": -2.186553,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
-        }
-      },
-      {
-        "hp": 9,
-        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). bDRIVE / kBACK fails reach.",
-        "limit": {
-          "check": "reach",
-          "pair": "bDRIVE / kBACK",
-          "actual_mm": -0.93121,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
+          "check": "adjacent",
+          "pair": "bDRIVE / neighbour",
+          "actual_mm": -0.8191,
+          "required_mm": 0.05,
+          "basis": "continuous obstacle flush to either module seam"
         }
       }
     ],
@@ -6904,27 +6867,27 @@
     "circuit_sha256": "47f82bb9d3df6685189a187961ac4545e3e7be2c4f95dd24d765fe01d9f26d88",
     "gesture": "Send SHAPE to a folder, POS to a scope and END to a counter. HOME, raise SPEED and put TURN down to AUTO. Hold a positive MOVE. Ease DRIVE toward cancellation while keeping BRAKE fixed, pause, then increase demand.",
     "reject_test": "With all leads fitted, first cross centre in MAN with MOVE at zero. Repeat in AUTO, reversing the source and watching END. Reject an accidental BRAKE change, two turns at a boundary or a mid-course reversal caused by sign alone.",
-    "selection_reason": "Compact at 9 HP saves 7 HP against Play and saves 1 HP over the earlier 10 HP sketch. The low DRIVE is close to MOVE for setting cancellation. Play keeps the whole signed sweep above the shape settings.",
+    "selection_reason": "Compact at 8 HP saves 8 HP against Play and saves 2 HP over the earlier 10 HP sketch. The low DRIVE is close to MOVE for setting cancellation. Play keeps the whole signed sweep above the shape settings. Moving TURN down to 79.5 mm clears both grips. At 95 mm the input row stays 15 mm above the sends.",
     "selected": "Compact",
     "layouts": [
       {
         "id": "Compact",
-        "hp": 9,
-        "width_mm": 45.32,
-        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "hp": 8,
+        "width_mm": 40.3,
+        "width_source": "architecture/dimensions.mdx · project panel table",
         "height_mm": 128.5,
         "parts": [
           {
             "control": "iHOME",
-            "x": 14.33,
-            "y": 92,
+            "x": 13.0,
+            "y": 95,
             "group": "Sources",
             "rotation": 0
           },
           {
             "control": "iMOVE",
-            "x": 30.99,
-            "y": 92,
+            "x": 27.3,
+            "y": 95,
             "group": "Sources",
             "rotation": 0
           },
@@ -6937,28 +6900,28 @@
           },
           {
             "control": "oPOS",
-            "x": 22.66,
+            "x": 20.15,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "oEND",
-            "x": 39.32,
+            "x": 34.3,
             "y": 110,
             "group": "Sends",
             "rotation": 0
           },
           {
             "control": "kBRAKE",
-            "x": 9.6,
+            "x": 9.2,
             "y": 68,
             "group": "Stationary band",
             "rotation": 0
           },
           {
             "control": "bDRIVE",
-            "x": 35.72,
+            "x": 31.1,
             "y": 68,
             "group": "Demand",
             "rotation": 0
@@ -6972,22 +6935,22 @@
           },
           {
             "control": "sKNEE",
-            "x": 26.32,
+            "x": 21.3,
             "y": 35,
             "group": "Shoulder",
             "rotation": 180
           },
           {
             "control": "sPEAK",
-            "x": 38.82,
+            "x": 33.8,
             "y": 35,
             "group": "Shoulder",
             "rotation": 0
           },
           {
             "control": "tTURN",
-            "x": 22.66,
-            "y": 76,
+            "x": 20.15,
+            "y": 79.5,
             "group": "Reflection",
             "rotation": 0
           }
@@ -6997,7 +6960,7 @@
           {
             "check": "adjacent",
             "pair": "bDRIVE / neighbour",
-            "actual_mm": 0.6,
+            "actual_mm": 0.2,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
@@ -7018,14 +6981,14 @@
           {
             "check": "column",
             "pair": "iHOME / oPOS",
-            "actual_mm": 18.0,
+            "actual_mm": 15.0,
             "required_mm": 13.68,
             "basis": "jack column pitch"
           },
           {
             "check": "drape",
             "pair": "iHOME / tTURN",
-            "actual_mm": 8.771834,
+            "actual_mm": 7.727175,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -7066,8 +7029,8 @@
           },
           {
             "check": "plug",
-            "pair": "iHOME / iMOVE",
-            "actual_mm": 6.66,
+            "pair": "oEND / oPOS",
+            "actual_mm": 4.15,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
@@ -7081,7 +7044,7 @@
           {
             "check": "reach",
             "pair": "bDRIVE / tTURN",
-            "actual_mm": 0.414151,
+            "actual_mm": 0.240178,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
@@ -7095,21 +7058,21 @@
           {
             "check": "span",
             "pair": "bDRIVE / kBRAKE",
-            "actual_mm": 78.88,
+            "actual_mm": 83.1,
             "required_mm": 0,
             "basis": "remaining two-finger span at opposite stops"
           },
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.475,
+            "actual_mm": 2.505,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 33.32,
+            "actual_mm": 28.3,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -7121,7 +7084,7 @@
             "basis": "metal from opening to edge"
           }
         ],
-        "cable_path": "Read each row left to right. Inputs HOME → MOVE sit above outputs SHAPE → POS → END. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.",
+        "cable_path": "Read left to right. Inputs HOME → MOVE sit above outputs SHAPE → POS → END. The outer cords are tangent to the lower plugs in projection. Bring them forward before pulling SHAPE or END. Check both TURN positions with MOVE fitted.",
         "generator_errors": [],
         "reach": "Pair DRIVE + BRAKE. Set SPEED first and shape the KNEE and PEAK pair. Below them BRAKE and DRIVE share a baseline, with the click on the right. TURN sits lower between the two grips. With all leads fitted, first cross centre in MAN with MOVE at zero. Repeat in AUTO, reversing the source and watching END. Reject an accidental BRAKE change, two turns at a boundary or a mid-course reversal caused by sign alone.",
         "pass": true,
@@ -7368,35 +7331,24 @@
       },
       {
         "hp": 6,
-        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). bDRIVE / tTURN fails reach.",
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). bDRIVE / neighbour fails adjacent.",
         "limit": {
-          "check": "reach",
-          "pair": "bDRIVE / tTURN",
-          "actual_mm": -3.611649,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
+          "check": "adjacent",
+          "pair": "bDRIVE / neighbour",
+          "actual_mm": -2.1514,
+          "required_mm": 0.05,
+          "basis": "continuous obstacle flush to either module seam"
         }
       },
       {
         "hp": 7,
-        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). bDRIVE / tTURN fails reach.",
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). bDRIVE / neighbour fails adjacent.",
         "limit": {
-          "check": "reach",
-          "pair": "bDRIVE / tTURN",
-          "actual_mm": -2.288333,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
-        }
-      },
-      {
-        "hp": 8,
-        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). bDRIVE / tTURN fails reach.",
-        "limit": {
-          "check": "reach",
-          "pair": "bDRIVE / tTURN",
-          "actual_mm": -0.933733,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
+          "check": "adjacent",
+          "pair": "bDRIVE / neighbour",
+          "actual_mm": -0.9734,
+          "required_mm": 0.05,
+          "basis": "continuous obstacle flush to either module seam"
         }
       }
     ],
