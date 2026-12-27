@@ -21,7 +21,30 @@ function initialSet(query: URLSearchParams) {
   }
 }
 
+function followPanel(rail: HTMLElement, active: Element) {
+  // Center a front that fits. Keep the start of a wider front and its caption visible.
+  function align() {
+    const panel = active.getBoundingClientRect();
+    const clip = rail.getBoundingClientRect();
+    rail.scrollLeft += panel.left - clip.left + Math.min(0, (panel.width - clip.width) / 2);
+    return rail.scrollLeft;
+  }
+  let width = rail.clientWidth;
+  let offset = align();
+  const observer = new ResizeObserver(() => {
+    if (rail.clientWidth === width) return;
+    width = rail.clientWidth;
+    // Widening the rail can clamp scrollLeft. Any other movement belongs to
+    // the reader, who may be comparing a neighbour with the selected report.
+    const clamped = Math.min(offset, rail.scrollWidth - width);
+    if (Math.abs(rail.scrollLeft - clamped) <= 1) offset = align();
+  });
+  observer.observe(rail);
+  return observer;
+}
+
 function activate(root: HTMLElement, index: Index) {
+  let comparison: ResizeObserver | undefined;
   const query = new URLSearchParams(location.search);
   const rows = index.versions;
   const versions = rows.filter(r => r.path === location.pathname);
@@ -249,9 +272,8 @@ function activate(root: HTMLElement, index: Index) {
     // Only move the horizontal rail. Keep the page and its controls in place.
     const active = rail.children[items.findIndex(i => code(i) === code(item))];
     active.querySelector("a")!.setAttribute("aria-current", "true");
-    const panel = active.getBoundingClientRect();
-    const clip = rail.getBoundingClientRect();
-    rail.scrollLeft = panel.left - clip.left + Math.min(0, (panel.width - clip.width) / 2);
+    comparison?.disconnect();
+    comparison = followPanel(rail, active);
     void showDetail(report, item, query);
   }
   function draw() {
@@ -264,6 +286,7 @@ function activate(root: HTMLElement, index: Index) {
   updateSet();
   if (!isDetail) searchForm();
   draw();
+  return () => comparison?.disconnect();
 }
 
 export default function PrototypeViewer() {
@@ -271,7 +294,13 @@ export default function PrototypeViewer() {
   getScope().onActivate(() => {
     const target = root.current!;
     const loaded = get<Index>(data + "index.json");
-    const render = () => loaded.then(index => activate(target, index)).catch(() => {
+    let disposed = false;
+    let stop: (() => void) | undefined;
+    const render = () => loaded.then(index => {
+      if (disposed) return;
+      stop?.();
+      stop = activate(target, index);
+    }).catch(() => {
       target.replaceChildren(p("Viewer unavailable. Open the plain guide below for all links and downloads."));
     });
     void render();
@@ -279,7 +308,11 @@ export default function PrototypeViewer() {
       if (event.persisted) void render();
     };
     window.addEventListener("pageshow", restore);
-    return () => window.removeEventListener("pageshow", restore);
+    return () => {
+      disposed = true;
+      stop?.();
+      window.removeEventListener("pageshow", restore);
+    };
   });
   return <section class="proto-view" ref={root} aria-label="Prototype viewer"></section>;
 }

@@ -22,7 +22,7 @@ node scripts/prototype-ui.mjs --pilots --dist NEW_DIRECTORY/doc/dist --regressio
 python3 -m prototype.site.mutations NEW_DIRECTORY/doc/dist
 ```
 
-The browser measures the selected front, keyboard focus, history and a failed drawing request at 390, 800, 801 and 1440 px in both themes. The Python test changes individual fields in a temporary copy. The checker compares each CSV instance with its circuit need and line, verifies architecture and recommendations against the authored documents, and checks the drawings against the original files, millimetre dimensions and print ruler.
+The browser measures the selected front, keyboard focus, history and a failed drawing request at 390, 800, 801 and 1440 px in both themes. It also resizes live comparisons across the 800 px breakpoint in both directions, narrows them to phone width and checks that browsing back to Core keeps the chosen report. The Python test changes individual fields in a temporary copy. The checker compares each CSV instance with its circuit need and line, verifies architecture and recommendations against the authored documents, and checks the drawings against the original files, millimetre dimensions and print ruler.
 
 ## Integration contract
 

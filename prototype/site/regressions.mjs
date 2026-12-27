@@ -1,7 +1,64 @@
-// Measure the selected panel before any Playwright action can auto-scroll it into view.
 import assert from "node:assert/strict";
 
+// A live resize can change the column count while the same comparison stays mounted.
+async function resizeComparisons(browser, origin, base, inspect) {
+  const failures = [];
+  for (const colorScheme of ["light","dark"]) {
+    const page = await browser.newPage({ viewport:{ width:800, height:900 }, colorScheme });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    const viewer = page.locator(".proto-view");
+    const rail = viewer.locator(".pt-stage");
+    const settle = () => page.evaluate(() => new Promise(done =>
+      requestAnimationFrame(() => requestAnimationFrame(() => done(true)))));
+    const resize = async width => {
+      await page.setViewportSize({width, height:width === 390 ? 844 : 900});
+      await settle();
+    };
+    for (const study of ["P106","P001","P107"]) {
+      const id = study + "-B";
+      const route = origin + base + study.toLowerCase() + "/?variant=B&layout=Play&compare=variants";
+      assert((await page.goto(route)).ok());
+      await viewer.locator(".pt-report").filter({hasText:id}).waitFor();
+      await rail.evaluate(s => s.scrollIntoView({block:"center"}));
+      await rail.locator("img").last().evaluate(img => img.decode());
+      for (const [step, width] of [800,801,800,390,800].entries()) {
+        await resize(width);
+        const name = [width,colorScheme,id,"resize",step].join("-");
+        const result = await rail.evaluate(s => {
+          const active = s.querySelector('a[aria-current="true"]').closest("figure");
+          const panel = active.querySelector("img").getBoundingClientRect();
+          const clip = s.getBoundingClientRect();
+          return {caption:active.querySelector("a").textContent, left:panel.left - clip.left,
+            visible:Math.max(0, Math.min(panel.right,clip.right) - Math.max(panel.left,clip.left)),
+            expected:Math.min(panel.width,clip.width)};
+        });
+        console.log(name, result.caption, result.visible, "of", result.expected);
+        assert(result.caption.startsWith(id + " · Play"));
+        assert.equal(await viewer.getByRole("combobox",{name:"Version"}).inputValue(), "B");
+        assert.equal(page.url(), route);
+        if (result.left < -1 || result.visible < result.expected - 1) failures.push(name);
+        // Center the rail vertically only after measuring the unassisted result.
+        await rail.evaluate(s => s.scrollIntoView({block:"center"}));
+        await inspect(page, name);
+      }
+
+      // A musician can browse back to Core without changing the selected report.
+      await rail.evaluate(s => { s.scrollLeft = 0; });
+      await settle();
+      for (const width of [801,800]) {
+        await resize(width);
+        assert.equal(await rail.evaluate(s => s.scrollLeft), 0, id + " lost manual scroll");
+      }
+    }
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+  assert.deepEqual(failures, [], "The selected drawing left the comparison viewport");
+}
+
 export async function regressions(browser, origin, base, inspect) {
+  await resizeComparisons(browser, origin, base, inspect);
   const failures = [];
   async function exercise(width, colorScheme) {
     const page = await browser.newPage({ viewport:{ width, height:width === 390 ? 844 : 900 }, colorScheme });
