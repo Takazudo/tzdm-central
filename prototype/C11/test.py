@@ -8,7 +8,7 @@ from math import exp, log
 from collections import Counter
 from prototype.shared.circuits import check_circuit
 from prototype.shared.contract import catalog
-from .parts import API,ROOT
+from .parts import API,ROOT,check_passives
 
 
 def read(name):
@@ -28,6 +28,7 @@ def audit(row,identity,manifest,plan):
     p=row["population"]
     check_circuit(row,identity)
     API["reconcile"](row,plan)
+    check_passives(p["needs"])
     needs={n["id"]:n for n in p["needs"]}
     ledger={i:l for l in p["lines"] for i in l["instances"]}
     assert set(ledger)==set(needs)
@@ -58,9 +59,11 @@ def audit(row,identity,manifest,plan):
     }[key[:4]][["Core","A","B"].index(key[5:])]
     for a in p["channels"]:
         assert len(a["bypass"])==(2 if ledger[a["instance"]]["mpn"].startswith(("OPA","LM13700","AD633","SSI","TMUX","UA78")) else 1)
-    for kind in ("lost","repeat","channel","link","role","quantity","swap"):
+    for kind in ("lost","repeat","channel","link","role","quantity","swap","bypass","supplier"):
         bad=deepcopy(row)
         q=bad["population"]
+        if kind=="bypass": q["channels"][0]["bypass"].pop()
+        if kind=="supplier": q["lines"][0]["order_code"]="wrong"
         if kind=="lost": q["needs"].pop()
         if kind=="repeat": q["needs"].append(q["needs"][0])
         if kind=="channel": q["channels"][-1]["capacity"]+=1
@@ -198,7 +201,137 @@ def exercise(row):
         assert not m.value("FLAT")
 
 
+def steering(row,plan):
+    parts={p["id"]:p for p in plan["local"]}
+    tags="XY" if row["key"]=="P051-B" else "X"
+    voltages={}
+    for t in tags:
+        def resistance(name,a,b):
+            part=parts[t+name]
+            assert part["need"]["terminals"]==a+" to "+b
+            return part["limits"]["ohm"]
+
+        def ratio(node,source):
+            top=resistance(node+"in",source,t+node)
+            bottom=resistance(node+"foot",t+node,"GND")
+            return bottom/(top+bottom)
+
+        goal=ratio("goal",t+"target")
+        sense=ratio("sense",t)
+        high=resistance("targetleg0","+REF",t+"targetleg0")
+        park=resistance("targetbleed",t+"targettap","GND")
+        selected=5*park/(high+350+park)
+        assert goal==sense==.5 and selected*goal<2.5
+        voltages[t]=selected*goal/sense
+        assert 4.99<voltages[t]<5
+        broken=dict(parts[t+"goalin"]["need"],terminals=t+"goal to "+t+"goal")
+        expect_failure(lambda: check_passives([broken]))
+
+    # Exercise the actual switch decisions against an ideal bounded large-error slew.
+    # 1 ms clock, 20 ms key-up interval or longer, full key and interrupted transfer.
+    for duration,rate in product((50,2000),(6.25,52.08)):
+        m=State(row)
+        live=dict.fromkeys(tags,0.)
+        held=live.copy()
+        for i in range(duration+32):
+            m.step(1,GATE=i<duration,SHAPED=i>=4,TAKE=i>=6,READY=i>=510)
+            for t in tags:
+                high=m.closed(t+"targetleg0",t+"targettap")
+                assert high!=m.closed(t+"targetleg1",t+"targettap")
+                target=voltages[t] if high else 0.
+                live[t]+=max(-rate/1000,min(rate/1000,target-live[t]))
+                if m.closed(t+"dump","GND"):
+                    live[t]*=exp(-1/(1.865*1.05))
+                if m.closed(t+"Held source",t+"Held memory"):
+                    held[t]=live[t]
+                assert 0<=held[t]<=voltages[t]+1e-10 and 0<=live[t]<=voltages[t]+1e-10
+            if i==duration+2:
+                frozen=held.copy()
+        assert held==frozen and max(live.values())<.001
+        if duration==2000:
+            assert all(abs(held[t]-voltages[t])<1e-8 for t in tags)
+        elif "Y" in tags:
+            assert held["X"]>0 and held["Y"]==0
+
+
+def wait_edges(row):
+    # Entry is the tick on which LOW first rises, so LOW was still false at that sample.
+    def falling():
+        m=State(row)
+        m.step(GATE=True,peak=True,WAIT=True)
+        assert m.value("fall") and not m.value("LOW")
+        return m
+    ref=falling()
+    entry=0
+    while not ref.value("LOW"):
+        ref.step(1,peak=False,below=True)
+        entry+=1
+        assert entry<=6
+    assert entry==3
+    for offset,release in product(range(-3,5),(False,True)):
+        m=falling()
+        edge=entry+offset
+        for i in range(14):
+            m.step(1,peak=False,below=i>=1,LIFT=i>=edge,GATE=not (release and i>=edge))
+            if release or offset<=0:
+                assert not m.value("returnMode") and not m.value("recover")
+            elif i<edge+2:
+                assert not m.value("returnMode")
+        if release:
+            assert m.value("released") and not m.value("LOW")
+        elif offset<=0:
+            assert m.value("LOW")
+            m.step(6,LIFT=False)
+            assert m.value("LOW")
+            m.step(3,LIFT=True)
+            assert m.value("returnMode")
+        else:
+            assert m.value("returnMode")
+    m=falling()
+    m.step(1,peak=False,below=True,LIFT=False)
+    m.step(8,LIFT=True)
+    assert m.value("LOW")
+    m.step(3,WAIT=False)
+    assert m.value("returnMode")
+
+
+def reset_wave(row):
+    for initial in ("rising","highRest","falling","lowRest"):
+        m=State(row)
+        for event in ("high","highDone","low"):
+            if m.value(initial):
+                break
+            m.step(**{event:True})
+        assert m.value(initial)
+        m.step(1,RESET=True)
+        assert m.closed("waveCoredump","GND") and m.closed("WAVEleg3","WAVEtap")
+        assert not m.closed("aimleg0","aimtap") and m.closed("aimleg1","aimtap")
+        assert not m.closed("rateleg0","ratetap") and m.closed("rateleg1","ratetap")
+        assert not m.value("FLAT")
+        m.step(20,high=False,highDone=False,low=False)
+        m.step(1,RESET=False)
+        assert not m.closed("waveCoredump","GND") and m.closed("aimleg0","aimtap")
+        assert m.closed("rateleg0","ratetap") and m.value("rising")
+    residual=5*exp(-.020/(1865*1.05e-6))
+    assert residual<.0002 and residual/8.33<25e-6
+
+
+def event_ranges(row):
+    for c in row["controls"]:
+        if c["id"] not in ("iGATE","iRESET","iTAKE","iLIFT","iNEXT","iTRIG","iSUB","iCLEAR"):
+            continue
+        timing=c["range"]
+        assert "detection target ≥5 ms each level." in timing
+        if c["id"]=="iRESET":
+            assert "≥20 ms" in timing
+        if c["id"]=="iGATE" and row["key"][:4] in ("P051","P053"):
+            assert "≥20 ms low" in timing
+            if row["key"].startswith("P053"):
+                assert "≥40 ms high" in timing
+
+
 def limits():
+    assert .098<.30*25e-6*.002618/200e-9<.099
     assert 6.91*1350*105e-9<.001
     assert 5*exp(-.014/(1865*1.05e-6))<.005
     assert 5*exp(-.005/(1865*210e-9))<.00002
@@ -228,8 +361,12 @@ def main():
         k=row["key"]
         audit(row,identities[k],manifest[k],plans[k])
         exercise(row)
+        event_ranges(row)
+        if k.startswith("P051"): steering(row,plans[k])
+        if k=="P054-B": wait_edges(row)
+        if k.startswith("P055"): reset_wave(row)
     limits()
-    print("PASS 15 populations, 153 controls, 105 rejected mutations, 192 charge and age cases, clocked paths and calculated limits. Hardware NOT RUN.")
+    print("PASS 15 populations, 153 controls, 135 rejected ledger mutations, four passive self-connections rejected, 192 charge and age cases, 12 steering traces, 16 LIFT boundary cases, 12 reset entries and calculated limits. Hardware NOT RUN.")
 
 
 if __name__=="__main__":

@@ -107,7 +107,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Allow ≥20 ms low to clear steering before the next key",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -377,9 +377,9 @@
       "SHAPEDpull",
       "movementtop",
       "movementfoot",
-      "Xgoalleg0",
-      "Xgoalleg1",
-      "Xgoalbleed",
+      "Xtargetleg0",
+      "Xtargetleg1",
+      "Xtargetbleed",
       "Xcmd0",
       "Xcmd1",
       "Xcmd2",
@@ -1569,25 +1569,25 @@
      "terminals": "movementtap to GND · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
-     "id": "Xgoalleg0",
+     "id": "Xtargetleg0",
      "block": "path",
      "kind": "passive",
-     "role": "+REF to Xgoalleg0",
-     "terminals": "+REF to Xgoalleg0 · screened at 12 V, 0.0969697 W at Rmin"
+     "role": "+REF to Xtargetleg0",
+     "terminals": "+REF to Xtargetleg0 · screened at 12 V, 0.0969697 W at Rmin"
     },
     {
-     "id": "Xgoalleg1",
+     "id": "Xtargetleg1",
      "block": "path",
      "kind": "passive",
-     "role": "GND to Xgoalleg1",
-     "terminals": "GND to Xgoalleg1 · screened at 12 V, 0.0969697 W at Rmin"
+     "role": "GND to Xtargetleg1",
+     "terminals": "GND to Xtargetleg1 · screened at 12 V, 0.0969697 W at Rmin"
     },
     {
-     "id": "Xgoalbleed",
+     "id": "Xtargetbleed",
      "block": "path",
      "kind": "passive",
-     "role": "Xgoaltap to GND",
-     "terminals": "Xgoaltap to GND · screened at 12 V, 0.000145455 W at Rmin"
+     "role": "Xtargettap to GND",
+     "terminals": "Xtargettap to GND · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
      "id": "Xcmd0",
@@ -1635,8 +1635,8 @@
      "id": "Xgoalin",
      "block": "path",
      "kind": "passive",
-     "role": "Xgoal to Xgoal",
-     "terminals": "Xgoal to Xgoal · screened at 12 V, 0.0145455 W at Rmin"
+     "role": "Xtarget to Xgoal",
+     "terminals": "Xtarget to Xgoal · screened at 12 V, 0.0145455 W at Rmin"
     },
     {
      "id": "Xgoalfoot",
@@ -2501,7 +2501,7 @@
       },
       {
        "slot": "14/13/12",
-       "function": "Xgoal from + Xgoaltap and − Xgoal unity feedback"
+       "function": "Xtarget from + Xtargettap and − Xtarget unity feedback"
       }
      ],
      "unused": [],
@@ -2818,11 +2818,11 @@
       },
       {
        "slot": "14/16/15",
-       "function": "Xgoalleg0 through switch high on START to Xgoaltap"
+       "function": "Xtargetleg0 through switch high on START to Xtargettap"
       },
       {
        "slot": "11/9/10",
-       "function": "Xgoalleg1 through switch high on notSTART to Xgoaltap"
+       "function": "Xtargetleg1 through switch high on notSTART to Xtargettap"
       },
       {
        "slot": "6/8/7",
@@ -6142,9 +6142,9 @@
     {
      "id": "L0090",
      "board_role": "engine",
-     "description": "+REF to Xgoalleg0",
+     "description": "+REF to Xtargetleg0",
      "instances": [
-      "Xgoalleg0"
+      "Xtargetleg0"
      ],
      "controls": [],
      "qty": 1,
@@ -6175,9 +6175,9 @@
     {
      "id": "L0091",
      "board_role": "engine",
-     "description": "GND to Xgoalleg1",
+     "description": "GND to Xtargetleg1",
      "instances": [
-      "Xgoalleg1"
+      "Xtargetleg1"
      ],
      "controls": [],
      "qty": 1,
@@ -6208,9 +6208,9 @@
     {
      "id": "L0092",
      "board_role": "engine",
-     "description": "Xgoaltap to GND",
+     "description": "Xtargettap to GND",
      "instances": [
-      "Xgoalbleed"
+      "Xtargetbleed"
      ],
      "controls": [],
      "qty": 1,
@@ -6439,7 +6439,7 @@
     {
      "id": "L0099",
      "board_role": "engine",
-     "description": "Xgoal to Xgoal",
+     "description": "Xtarget to Xgoal",
      "instances": [
       "Xgoalin"
      ],
@@ -11167,6 +11167,13 @@
     "assumptions": "Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature"
    },
    {
+    "subject": "Steering equilibrium",
+    "formula": "5 × 1000 / (1000 + 1.5 + 0.35) × 0.5 / 0.5",
+    "result": 4.99077,
+    "units": "V",
+    "assumptions": "Equal 10 kΩ input and feedback dividers, 350 Ω assumed switch. Ideal track and hold before leakage"
+   },
+   {
     "subject": "HIT",
     "formula": "4 × (1 − 3/5)",
     "result": 1.6,
@@ -11383,7 +11390,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Allow ≥20 ms low to clear steering before the next key",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -11468,7 +11475,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Fresh rise while keyed",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -11682,9 +11689,9 @@
       "SHAPEDpull",
       "movementtop",
       "movementfoot",
-      "Xgoalleg0",
-      "Xgoalleg1",
-      "Xgoalbleed",
+      "Xtargetleg0",
+      "Xtargetleg1",
+      "Xtargetbleed",
       "Xcmd0",
       "Xcmd1",
       "Xcmd2",
@@ -12925,25 +12932,25 @@
      "terminals": "movementtap to GND · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
-     "id": "Xgoalleg0",
+     "id": "Xtargetleg0",
      "block": "path",
      "kind": "passive",
-     "role": "+REF to Xgoalleg0",
-     "terminals": "+REF to Xgoalleg0 · screened at 12 V, 0.0969697 W at Rmin"
+     "role": "+REF to Xtargetleg0",
+     "terminals": "+REF to Xtargetleg0 · screened at 12 V, 0.0969697 W at Rmin"
     },
     {
-     "id": "Xgoalleg1",
+     "id": "Xtargetleg1",
      "block": "path",
      "kind": "passive",
-     "role": "GND to Xgoalleg1",
-     "terminals": "GND to Xgoalleg1 · screened at 12 V, 0.0969697 W at Rmin"
+     "role": "GND to Xtargetleg1",
+     "terminals": "GND to Xtargetleg1 · screened at 12 V, 0.0969697 W at Rmin"
     },
     {
-     "id": "Xgoalbleed",
+     "id": "Xtargetbleed",
      "block": "path",
      "kind": "passive",
-     "role": "Xgoaltap to GND",
-     "terminals": "Xgoaltap to GND · screened at 12 V, 0.000145455 W at Rmin"
+     "role": "Xtargettap to GND",
+     "terminals": "Xtargettap to GND · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
      "id": "Xcmd0",
@@ -12991,8 +12998,8 @@
      "id": "Xgoalin",
      "block": "path",
      "kind": "passive",
-     "role": "Xgoal to Xgoal",
-     "terminals": "Xgoal to Xgoal · screened at 12 V, 0.0145455 W at Rmin"
+     "role": "Xtarget to Xgoal",
+     "terminals": "Xtarget to Xgoal · screened at 12 V, 0.0145455 W at Rmin"
     },
     {
      "id": "Xgoalfoot",
@@ -13898,7 +13905,7 @@
       },
       {
        "slot": "14/13/12",
-       "function": "Xgoal from + Xgoaltap and − Xgoal unity feedback"
+       "function": "Xtarget from + Xtargettap and − Xtarget unity feedback"
       }
      ],
      "unused": [],
@@ -14276,11 +14283,11 @@
       },
       {
        "slot": "14/16/15",
-       "function": "Xgoalleg0 through switch high on START to Xgoaltap"
+       "function": "Xtargetleg0 through switch high on START to Xtargettap"
       },
       {
        "slot": "11/9/10",
-       "function": "Xgoalleg1 through switch high on notSTART to Xgoaltap"
+       "function": "Xtargetleg1 through switch high on notSTART to Xtargettap"
       },
       {
        "slot": "6/8/7",
@@ -17608,9 +17615,9 @@
     {
      "id": "L0090",
      "board_role": "engine",
-     "description": "+REF to Xgoalleg0",
+     "description": "+REF to Xtargetleg0",
      "instances": [
-      "Xgoalleg0"
+      "Xtargetleg0"
      ],
      "controls": [],
      "qty": 1,
@@ -17641,9 +17648,9 @@
     {
      "id": "L0091",
      "board_role": "engine",
-     "description": "GND to Xgoalleg1",
+     "description": "GND to Xtargetleg1",
      "instances": [
-      "Xgoalleg1"
+      "Xtargetleg1"
      ],
      "controls": [],
      "qty": 1,
@@ -17674,9 +17681,9 @@
     {
      "id": "L0092",
      "board_role": "engine",
-     "description": "Xgoaltap to GND",
+     "description": "Xtargettap to GND",
      "instances": [
-      "Xgoalbleed"
+      "Xtargetbleed"
      ],
      "controls": [],
      "qty": 1,
@@ -17905,7 +17912,7 @@
     {
      "id": "L0099",
      "board_role": "engine",
-     "description": "Xgoal to Xgoal",
+     "description": "Xtarget to Xgoal",
      "instances": [
       "Xgoalin"
      ],
@@ -22830,6 +22837,13 @@
     "assumptions": "Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature"
    },
    {
+    "subject": "Steering equilibrium",
+    "formula": "5 × 1000 / (1000 + 1.5 + 0.35) × 0.5 / 0.5",
+    "result": 4.99077,
+    "units": "V",
+    "assumptions": "Equal 10 kΩ input and feedback dividers, 350 Ω assumed switch. Ideal track and hold before leakage"
+   },
+   {
     "subject": "HIT",
     "formula": "4 × (1 − 3/5)",
     "result": 1.6,
@@ -23046,7 +23060,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Allow ≥20 ms low to clear steering before the next key",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -23341,9 +23355,9 @@
       "SHAPEDpull",
       "movementtop",
       "movementfoot",
-      "Xgoalleg0",
-      "Xgoalleg1",
-      "Xgoalbleed",
+      "Xtargetleg0",
+      "Xtargetleg1",
+      "Xtargetbleed",
       "Xcmd0",
       "Xcmd1",
       "Xcmd2",
@@ -23387,9 +23401,9 @@
       "READYBsrc",
       "READYBlift",
       "READYpull",
-      "Ygoalleg0",
-      "Ygoalleg1",
-      "Ygoalbleed",
+      "Ytargetleg0",
+      "Ytargetleg1",
+      "Ytargetbleed",
       "Ycmd0",
       "Ycmd1",
       "Ycmd2",
@@ -24656,25 +24670,25 @@
      "terminals": "movementtap to GND · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
-     "id": "Xgoalleg0",
+     "id": "Xtargetleg0",
      "block": "path",
      "kind": "passive",
-     "role": "+REF to Xgoalleg0",
-     "terminals": "+REF to Xgoalleg0 · screened at 12 V, 0.0969697 W at Rmin"
+     "role": "+REF to Xtargetleg0",
+     "terminals": "+REF to Xtargetleg0 · screened at 12 V, 0.0969697 W at Rmin"
     },
     {
-     "id": "Xgoalleg1",
+     "id": "Xtargetleg1",
      "block": "path",
      "kind": "passive",
-     "role": "GND to Xgoalleg1",
-     "terminals": "GND to Xgoalleg1 · screened at 12 V, 0.0969697 W at Rmin"
+     "role": "GND to Xtargetleg1",
+     "terminals": "GND to Xtargetleg1 · screened at 12 V, 0.0969697 W at Rmin"
     },
     {
-     "id": "Xgoalbleed",
+     "id": "Xtargetbleed",
      "block": "path",
      "kind": "passive",
-     "role": "Xgoaltap to GND",
-     "terminals": "Xgoaltap to GND · screened at 12 V, 0.000145455 W at Rmin"
+     "role": "Xtargettap to GND",
+     "terminals": "Xtargettap to GND · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
      "id": "Xcmd0",
@@ -24722,8 +24736,8 @@
      "id": "Xgoalin",
      "block": "path",
      "kind": "passive",
-     "role": "Xgoal to Xgoal",
-     "terminals": "Xgoal to Xgoal · screened at 12 V, 0.0145455 W at Rmin"
+     "role": "Xtarget to Xgoal",
+     "terminals": "Xtarget to Xgoal · screened at 12 V, 0.0145455 W at Rmin"
     },
     {
      "id": "Xgoalfoot",
@@ -24978,25 +24992,25 @@
      "terminals": "5V to READY · screened at 5.3 V, 0.00283737 W at Rmin"
     },
     {
-     "id": "Ygoalleg0",
+     "id": "Ytargetleg0",
      "block": "path",
      "kind": "passive",
-     "role": "+REF to Ygoalleg0",
-     "terminals": "+REF to Ygoalleg0 · screened at 12 V, 0.0969697 W at Rmin"
+     "role": "+REF to Ytargetleg0",
+     "terminals": "+REF to Ytargetleg0 · screened at 12 V, 0.0969697 W at Rmin"
     },
     {
-     "id": "Ygoalleg1",
+     "id": "Ytargetleg1",
      "block": "path",
      "kind": "passive",
-     "role": "GND to Ygoalleg1",
-     "terminals": "GND to Ygoalleg1 · screened at 12 V, 0.0969697 W at Rmin"
+     "role": "GND to Ytargetleg1",
+     "terminals": "GND to Ytargetleg1 · screened at 12 V, 0.0969697 W at Rmin"
     },
     {
-     "id": "Ygoalbleed",
+     "id": "Ytargetbleed",
      "block": "path",
      "kind": "passive",
-     "role": "Ygoaltap to GND",
-     "terminals": "Ygoaltap to GND · screened at 12 V, 0.000145455 W at Rmin"
+     "role": "Ytargettap to GND",
+     "terminals": "Ytargettap to GND · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
      "id": "Ycmd0",
@@ -25044,8 +25058,8 @@
      "id": "Ygoalin",
      "block": "path",
      "kind": "passive",
-     "role": "Ygoal to Ygoal",
-     "terminals": "Ygoal to Ygoal · screened at 12 V, 0.0145455 W at Rmin"
+     "role": "Ytarget to Ygoal",
+     "terminals": "Ytarget to Ygoal · screened at 12 V, 0.0145455 W at Rmin"
     },
     {
      "id": "Ygoalfoot",
@@ -26134,7 +26148,7 @@
       },
       {
        "slot": "14/13/12",
-       "function": "Xgoal from + Xgoaltap and − Xgoal unity feedback"
+       "function": "Xtarget from + Xtargettap and − Xtarget unity feedback"
       }
      ],
      "unused": [],
@@ -26184,7 +26198,7 @@
       },
       {
        "slot": "8/9/10",
-       "function": "Ygoal from + Ygoaltap and − Ygoal unity feedback"
+       "function": "Ytarget from + Ytargettap and − Ytarget unity feedback"
       },
       {
        "slot": "14/13/12",
@@ -26493,11 +26507,11 @@
       },
       {
        "slot": "14/16/15",
-       "function": "Xgoalleg0 through switch high on START to Xgoaltap"
+       "function": "Xtargetleg0 through switch high on START to Xtargettap"
       },
       {
        "slot": "11/9/10",
-       "function": "Xgoalleg1 through switch high on notSTART to Xgoaltap"
+       "function": "Xtargetleg1 through switch high on notSTART to Xtargettap"
       },
       {
        "slot": "6/8/7",
@@ -26528,7 +26542,7 @@
       },
       {
        "slot": "6/8/7",
-       "function": "Ygoalleg0 through switch high on DELAYED to Ygoaltap"
+       "function": "Ytargetleg0 through switch high on DELAYED to Ytargettap"
       }
      ],
      "unused": [],
@@ -26543,7 +26557,7 @@
      "used": [
       {
        "slot": "3/1/2",
-       "function": "Ygoalleg1 through switch high on notDELAYED to Ygoaltap"
+       "function": "Ytargetleg1 through switch high on notDELAYED to Ytargettap"
       },
       {
        "slot": "14/16/15",
@@ -29868,9 +29882,9 @@
     {
      "id": "L0090",
      "board_role": "engine",
-     "description": "+REF to Xgoalleg0",
+     "description": "+REF to Xtargetleg0",
      "instances": [
-      "Xgoalleg0"
+      "Xtargetleg0"
      ],
      "controls": [],
      "qty": 1,
@@ -29901,9 +29915,9 @@
     {
      "id": "L0091",
      "board_role": "engine",
-     "description": "GND to Xgoalleg1",
+     "description": "GND to Xtargetleg1",
      "instances": [
-      "Xgoalleg1"
+      "Xtargetleg1"
      ],
      "controls": [],
      "qty": 1,
@@ -29934,9 +29948,9 @@
     {
      "id": "L0092",
      "board_role": "engine",
-     "description": "Xgoaltap to GND",
+     "description": "Xtargettap to GND",
      "instances": [
-      "Xgoalbleed"
+      "Xtargetbleed"
      ],
      "controls": [],
      "qty": 1,
@@ -30165,7 +30179,7 @@
     {
      "id": "L0099",
      "board_role": "engine",
-     "description": "Xgoal to Xgoal",
+     "description": "Xtarget to Xgoal",
      "instances": [
       "Xgoalin"
      ],
@@ -31470,9 +31484,9 @@
     {
      "id": "L0136",
      "board_role": "engine",
-     "description": "+REF to Ygoalleg0",
+     "description": "+REF to Ytargetleg0",
      "instances": [
-      "Ygoalleg0"
+      "Ytargetleg0"
      ],
      "controls": [],
      "qty": 1,
@@ -31503,9 +31517,9 @@
     {
      "id": "L0137",
      "board_role": "engine",
-     "description": "GND to Ygoalleg1",
+     "description": "GND to Ytargetleg1",
      "instances": [
-      "Ygoalleg1"
+      "Ytargetleg1"
      ],
      "controls": [],
      "qty": 1,
@@ -31536,9 +31550,9 @@
     {
      "id": "L0138",
      "board_role": "engine",
-     "description": "Ygoaltap to GND",
+     "description": "Ytargettap to GND",
      "instances": [
-      "Ygoalbleed"
+      "Ytargetbleed"
      ],
      "controls": [],
      "qty": 1,
@@ -31767,7 +31781,7 @@
     {
      "id": "L0145",
      "board_role": "engine",
-     "description": "Ygoal to Ygoal",
+     "description": "Ytarget to Ygoal",
      "instances": [
       "Ygoalin"
      ],
@@ -37431,6 +37445,13 @@
     "assumptions": "Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature"
    },
    {
+    "subject": "Steering equilibrium",
+    "formula": "5 × 1000 / (1000 + 1.5 + 0.35) × 0.5 / 0.5",
+    "result": 4.99077,
+    "units": "V",
+    "assumptions": "Equal 10 kΩ input and feedback dividers, 350 Ω assumed switch. Ideal track and hold before leakage"
+   },
+   {
     "subject": "Bow delay",
     "formula": "−1 s × ln(1 − 2/5)",
     "result": 0.51083,
@@ -37635,7 +37656,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Space successive rises ≥10 ms, low when CLEAR lifts",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -37652,7 +37673,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold high ≥5 ms to drain the bucket",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -45650,7 +45671,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Space successive rises ≥10 ms, low when CLEAR lifts",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -45667,7 +45688,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold high ≥5 ms to drain the bucket",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -45718,7 +45739,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Space successive rises ≥10 ms, low when CLEAR lifts",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -46217,8 +46238,8 @@
   },
   "experiment": {
    "risk": "Unequal pulse lengths turn coincident taps into unwanted accents.",
-   "procedure": "At 1.5 V compare separate positive and negative steps, then simultaneous taps and repeated SUB at silence. Subtract the no-pulse decay.",
-   "criterion": "Opposite step sizes within 20% in midrange. Paired residue below 80 mV and no undershoot below −30 mV."
+   "procedure": "Set STEP to 2.5 V. At 1.5 V compare separate positive and negative steps, then simultaneous taps and repeated SUB at silence. Subtract the no-pulse decay.",
+   "criterion": "Opposite step sizes within 20% in midrange. Paired residue below 80 mV and no undershoot below −30 mV. Opposite ±15% shot errors would fail the residue limit."
   },
   "population": {
    "needs": [
@@ -54302,6 +54323,13 @@
   "analysis": "P052-A.md",
   "calculations": [
    {
+    "subject": "Coincident mismatch",
+    "formula": "25 µA × 2.618 ms × 0.30 / 200 nF",
+    "result": 98.175,
+    "units": "mV",
+    "assumptions": "Opposite ±15% width errors exceed the proposed 80 mV limit. Qualification held"
+   },
+   {
     "subject": "Subtraction",
     "formula": "1.50 − 25 µA × 2.618 ms / 0.2 µF",
     "result": 1.17275,
@@ -54488,7 +54516,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Space successive rises ≥10 ms, low when CLEAR lifts",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -54505,7 +54533,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold high ≥5 ms to drain the bucket",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -63448,7 +63476,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Allow ≥40 ms high and ≥20 ms low to measure each note",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -63465,7 +63493,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold high ≥20 ms, release with GATE low",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -72120,7 +72148,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Allow ≥40 ms high and ≥20 ms low to measure each note",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -72137,7 +72165,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold high ≥20 ms, release with GATE low",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -81471,7 +81499,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Allow ≥40 ms high and ≥20 ms low to measure each note",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -81488,7 +81516,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold high ≥20 ms, release with GATE low",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -91236,7 +91264,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold through the descent to reach LOW",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -103485,7 +103513,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold through the descent to reach LOW",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -116341,7 +116369,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold through the descent to reach LOW",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -116409,7 +116437,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Fresh rise sampled with LOW already high and still active at acceptance",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -116621,6 +116649,8 @@
       "timenand17",
       "timenand185V",
       "timenand18",
+      "timenand195V",
+      "timenand19",
       "timeff15V",
       "timeff1",
       "timeff25V",
@@ -116640,7 +116670,9 @@
       "timeff95V",
       "timeff9",
       "timeff105V",
-      "timeff10"
+      "timeff10",
+      "timeff115V",
+      "timeff11"
      ]
     },
     {
@@ -116648,7 +116680,7 @@
      "board": "engine",
      "domain": "mixed",
      "purpose": "Guide a key through five phases",
-     "behavior": "Reach the crest, descend toward REST minus the DIP contribution, recover to REST and stay there. A released key chooses TAIL immediately after synchronization. AUTO returns after LOW. WAIT accepts a fresh synchronized LIFT only while LOW is active. Opening WAIT releases the hold.",
+     "behavior": "Reach the crest, descend toward REST minus the DIP contribution, recover to REST and stay there. A released key chooses TAIL immediately after synchronization. AUTO returns after LOW. WAIT accepts a fresh LIFT only if LOW was already high at sampling and remains high at the decision. Opening WAIT releases the hold.",
      "topology": "Two-bit sequencer and registered arrival tests switch target and duration independently. BEND scales speed through a four-quadrant product.",
      "instances": [
       "mate12.socket",
@@ -117020,8 +117052,8 @@
   },
   "experiment": {
    "risk": "A pre-held LIFT could silently bypass WAIT.",
-   "procedure": "Keep LIFT high before LOW, wait 500 ms, send a fresh pulse and repeat with key release instead.",
-   "criterion": "No recovery from the earlier level. Begin recovery within 5 ms of the fresh pulse. Key release starts TAIL without a rebound."
+   "procedure": "Sweep LIFT one tick at a time across LOW entry. Hold each early cue for 500 ms, rearm low and pulse again. Repeat with simultaneous key release.",
+   "criterion": "Reject a cue sampled before or on LOW entry. Begin recovery within 5 ms of a later fresh pulse. Coincident release starts TAIL without a rebound."
   },
   "population": {
    "needs": [
@@ -118622,6 +118654,20 @@
      "terminals": "14 5V 7 GND. A/B/Y"
     },
     {
+     "id": "timenand195V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timenand19 5V bypass to GND",
+     "terminals": "timenand19 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timenand19",
+     "block": "time",
+     "kind": "ic",
+     "role": "nand sections",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    {
      "id": "timeff15V",
      "block": "time",
      "kind": "passive",
@@ -118756,6 +118802,20 @@
     },
     {
      "id": "timeff10",
+     "block": "time",
+     "kind": "ic",
+     "role": "ff sections",
+     "terminals": "14 5V 7 GND. /CLR/D/CLK//PRE/Q//Q"
+    },
+    {
+     "id": "timeff115V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timeff11 5V bypass to GND",
+     "terminals": "timeff11 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timeff11",
      "block": "time",
      "kind": "ic",
      "role": "ff sections",
@@ -119409,15 +119469,15 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N30 = NAND(WAIT, N27)"
+       "function": "N30 = NAND(notN27, lowAtCue)"
       },
       {
        "slot": "9/10/8",
-       "function": "N31 = NAND(atLow, N30)"
+       "function": "notN30 = NAND(N30, N30)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN31 = NAND(N31, N31)"
+       "function": "N32 = NAND(WAIT, N30)"
       }
      ],
      "unused": [],
@@ -119431,7 +119491,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N33 = NAND(fall, notN31)"
+       "function": "N33 = NAND(LOW, N32)"
       },
       {
        "slot": "4/5/6",
@@ -119439,11 +119499,11 @@
       },
       {
        "slot": "9/10/8",
-       "function": "setM = NAND(N33, 5V)"
+       "function": "N35 = NAND(fall, notN33)"
       },
       {
        "slot": "12/13/11",
-       "function": "notGND = NAND(GND, GND)"
+       "function": "notN35 = NAND(N35, N35)"
       }
      ],
      "unused": [],
@@ -119457,19 +119517,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N37 = NAND(resting, notGND)"
+       "function": "setM = NAND(N35, 5V)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN37 = NAND(N37, N37)"
+       "function": "notGND = NAND(GND, GND)"
       },
       {
        "slot": "9/10/8",
-       "function": "keepM = NAND(N37, 5V)"
+       "function": "N39 = NAND(resting, notGND)"
       },
       {
        "slot": "12/13/11",
-       "function": "N40 = NAND(recover, recoverOld)"
+       "function": "notN39 = NAND(N39, N39)"
       }
      ],
      "unused": [],
@@ -119483,11 +119543,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN40 = NAND(N40, N40)"
+       "function": "keepM = NAND(N39, 5V)"
       },
       {
        "slot": "4/5/6",
-       "function": "N42 = NAND(notN40, back)"
+       "function": "N42 = NAND(recover, recoverOld)"
       },
       {
        "slot": "9/10/8",
@@ -119495,7 +119555,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "N44 = NAND(recover, N42)"
+       "function": "N44 = NAND(notN42, back)"
       }
      ],
      "unused": [],
@@ -119513,15 +119573,15 @@
       },
       {
        "slot": "4/5/6",
-       "function": "notkeepM = NAND(keepM, keepM)"
+       "function": "N46 = NAND(recover, N44)"
       },
       {
        "slot": "9/10/8",
-       "function": "notrecover = NAND(recover, recover)"
+       "function": "notN46 = NAND(N46, N46)"
       },
       {
        "slot": "12/13/11",
-       "function": "N48 = NAND(notkeepM, notrecover)"
+       "function": "notkeepM = NAND(keepM, keepM)"
       }
      ],
      "unused": [],
@@ -119535,19 +119595,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notsetM = NAND(setM, setM)"
+       "function": "notrecover = NAND(recover, recover)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN48 = NAND(N48, N48)"
+       "function": "N50 = NAND(notkeepM, notrecover)"
       },
       {
        "slot": "9/10/8",
-       "function": "N51 = NAND(notsetM, notN48)"
+       "function": "notsetM = NAND(setM, setM)"
       },
       {
        "slot": "12/13/11",
-       "function": "N52 = NAND(attack, crest)"
+       "function": "notN50 = NAND(N50, N50)"
       }
      ],
      "unused": [],
@@ -119561,19 +119621,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN52 = NAND(N52, N52)"
+       "function": "N53 = NAND(notsetM, notN50)"
       },
       {
        "slot": "4/5/6",
-       "function": "notfall = NAND(fall, fall)"
+       "function": "N54 = NAND(attack, crest)"
       },
       {
        "slot": "9/10/8",
-       "function": "N55 = NAND(N52, notfall)"
+       "function": "notN54 = NAND(N54, N54)"
       },
       {
        "slot": "12/13/11",
-       "function": "N56 = NAND(N44, notGND)"
+       "function": "notfall = NAND(fall, fall)"
       }
      ],
      "unused": [],
@@ -119587,19 +119647,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN55 = NAND(N55, N55)"
+       "function": "N57 = NAND(N54, notfall)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN56 = NAND(N56, N56)"
+       "function": "N58 = NAND(N46, notGND)"
       },
       {
        "slot": "9/10/8",
-       "function": "N59 = NAND(notN55, notN56)"
+       "function": "notN57 = NAND(N57, N57)"
       },
       {
        "slot": "12/13/11",
-       "function": "released = NAND(held, 5V)"
+       "function": "notN58 = NAND(N58, N58)"
       }
      ],
      "unused": [],
@@ -119613,19 +119673,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N61 = NAND(held, attack)"
+       "function": "N61 = NAND(notN57, notN58)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN61 = NAND(N61, N61)"
+       "function": "released = NAND(held, 5V)"
       },
       {
        "slot": "9/10/8",
-       "function": "climb = NAND(N61, 5V)"
+       "function": "N63 = NAND(held, attack)"
       },
       {
        "slot": "12/13/11",
-       "function": "N64 = NAND(held, fall)"
+       "function": "notN63 = NAND(N63, N63)"
       }
      ],
      "unused": [],
@@ -119639,19 +119699,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN64 = NAND(N64, N64)"
+       "function": "climb = NAND(N63, 5V)"
       },
       {
        "slot": "4/5/6",
-       "function": "descend = NAND(N64, 5V)"
+       "function": "N66 = NAND(held, fall)"
       },
       {
        "slot": "9/10/8",
-       "function": "N67 = NAND(held, recover)"
+       "function": "notN66 = NAND(N66, N66)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN67 = NAND(N67, N67)"
+       "function": "descend = NAND(N66, 5V)"
       }
      ],
      "unused": [],
@@ -119665,24 +119725,51 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "returnMode = NAND(N67, 5V)"
+       "function": "N69 = NAND(held, recover)"
       },
       {
        "slot": "4/5/6",
-       "function": "N70 = NAND(held, resting)"
+       "function": "notN69 = NAND(N69, N69)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN70 = NAND(N70, N70)"
+       "function": "returnMode = NAND(N69, 5V)"
       },
       {
        "slot": "12/13/11",
-       "function": "sustain = NAND(N70, 5V)"
+       "function": "N72 = NAND(held, resting)"
       }
      ],
      "unused": [],
      "bypass": [
       "timenand185V"
+     ]
+    },
+    {
+     "instance": "timenand19",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN72 = NAND(N72, N72)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "sustain = NAND(N72, 5V)"
+      }
+     ],
+     "unused": [
+      {
+       "slot": "9/10/8",
+       "function": "Both inputs grounded, Y open"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "Both inputs grounded, Y open"
+      }
+     ],
+     "bypass": [
+      "timenand195V"
      ]
     },
     {
@@ -119835,11 +119922,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "recoverPrev samples recover on tick rise. /CLR RUN, /PRE high, complement notrecoverPrev"
+       "function": "lowAtCueMeta samples LOW on tick rise. /CLR RUN, /PRE high, complement notlowAtCueMeta"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "recoverOld samples recoverPrev on tick rise. /CLR RUN, /PRE high, complement notrecoverOld"
+       "function": "lowAtCue samples lowAtCueMeta on tick rise. /CLR RUN, /PRE high, complement notlowAtCue"
       }
      ],
      "unused": [],
@@ -119853,16 +119940,34 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "M samples N51 on tick rise. /CLR held, /PRE high, complement notM"
+       "function": "recoverPrev samples recover on tick rise. /CLR RUN, /PRE high, complement notrecoverPrev"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "N samples N59 on tick rise. /CLR held, /PRE high, complement notN"
+       "function": "recoverOld samples recoverPrev on tick rise. /CLR RUN, /PRE high, complement notrecoverOld"
       }
      ],
      "unused": [],
      "bypass": [
       "timeff105V"
+     ]
+    },
+    {
+     "instance": "timeff11",
+     "capacity": 2,
+     "used": [
+      {
+       "slot": "1/2/3/4/5/6",
+       "function": "M samples N53 on tick rise. /CLR held, /PRE high, complement notM"
+      },
+      {
+       "slot": "13/12/11/10/9/8",
+       "function": "N samples N61 on tick rise. /CLR held, /PRE high, complement notN"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timeff115V"
      ]
     },
     {
@@ -126359,9 +126464,9 @@
     {
      "id": "L0184",
      "board_role": "engine",
-     "description": "timeff1 5V bypass to GND",
+     "description": "timenand19 5V bypass to GND",
      "instances": [
-      "timeff15V"
+      "timenand195V"
      ],
      "controls": [],
      "qty": 1,
@@ -126392,41 +126497,41 @@
     {
      "id": "L0185",
      "board_role": "engine",
-     "description": "ff sections",
+     "description": "nand sections",
      "instances": [
-      "timeff1"
+      "timenand19"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "ti-ff",
-      "order-ff"
+      "ti-nand",
+      "order-nand"
      ],
      "manufacturer": "Texas Instruments",
-     "mpn": "SN74HC74PWR",
+     "mpn": "SN74HC132PWR",
      "package": "TSSOP-14 (PW)",
-     "suffix": "SN74HC74PWR",
-     "value_spec": "Dual positive-edge D register",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
      "rating": "2 to 6 V",
      "tolerance": "IC limits by parameter",
      "supplier": "LCSC",
-     "order_code": "C6761",
+     "order_code": "C132995",
      "assembly": "unresolved",
      "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
      "gaps": [
       {
        "field": "assembly",
        "consequence": "No demonstrated assembly route",
-       "resolve": "Verify process acceptance and full order suffix for SN74HC74PWR"
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
       }
      ]
     },
     {
      "id": "L0186",
      "board_role": "engine",
-     "description": "timeff2 5V bypass to GND",
+     "description": "timeff1 5V bypass to GND",
      "instances": [
-      "timeff25V"
+      "timeff15V"
      ],
      "controls": [],
      "qty": 1,
@@ -126459,7 +126564,7 @@
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
-      "timeff2"
+      "timeff1"
      ],
      "controls": [],
      "qty": 1,
@@ -126489,9 +126594,9 @@
     {
      "id": "L0188",
      "board_role": "engine",
-     "description": "timeff3 5V bypass to GND",
+     "description": "timeff2 5V bypass to GND",
      "instances": [
-      "timeff35V"
+      "timeff25V"
      ],
      "controls": [],
      "qty": 1,
@@ -126524,7 +126629,7 @@
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
-      "timeff3"
+      "timeff2"
      ],
      "controls": [],
      "qty": 1,
@@ -126554,9 +126659,9 @@
     {
      "id": "L0190",
      "board_role": "engine",
-     "description": "timeff4 5V bypass to GND",
+     "description": "timeff3 5V bypass to GND",
      "instances": [
-      "timeff45V"
+      "timeff35V"
      ],
      "controls": [],
      "qty": 1,
@@ -126589,7 +126694,7 @@
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
-      "timeff4"
+      "timeff3"
      ],
      "controls": [],
      "qty": 1,
@@ -126619,9 +126724,9 @@
     {
      "id": "L0192",
      "board_role": "engine",
-     "description": "timeff5 5V bypass to GND",
+     "description": "timeff4 5V bypass to GND",
      "instances": [
-      "timeff55V"
+      "timeff45V"
      ],
      "controls": [],
      "qty": 1,
@@ -126654,7 +126759,7 @@
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
-      "timeff5"
+      "timeff4"
      ],
      "controls": [],
      "qty": 1,
@@ -126684,9 +126789,9 @@
     {
      "id": "L0194",
      "board_role": "engine",
-     "description": "timeff6 5V bypass to GND",
+     "description": "timeff5 5V bypass to GND",
      "instances": [
-      "timeff65V"
+      "timeff55V"
      ],
      "controls": [],
      "qty": 1,
@@ -126719,7 +126824,7 @@
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
-      "timeff6"
+      "timeff5"
      ],
      "controls": [],
      "qty": 1,
@@ -126749,9 +126854,9 @@
     {
      "id": "L0196",
      "board_role": "engine",
-     "description": "timeff7 5V bypass to GND",
+     "description": "timeff6 5V bypass to GND",
      "instances": [
-      "timeff75V"
+      "timeff65V"
      ],
      "controls": [],
      "qty": 1,
@@ -126784,7 +126889,7 @@
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
-      "timeff7"
+      "timeff6"
      ],
      "controls": [],
      "qty": 1,
@@ -126814,9 +126919,9 @@
     {
      "id": "L0198",
      "board_role": "engine",
-     "description": "timeff8 5V bypass to GND",
+     "description": "timeff7 5V bypass to GND",
      "instances": [
-      "timeff85V"
+      "timeff75V"
      ],
      "controls": [],
      "qty": 1,
@@ -126849,7 +126954,7 @@
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
-      "timeff8"
+      "timeff7"
      ],
      "controls": [],
      "qty": 1,
@@ -126879,9 +126984,9 @@
     {
      "id": "L0200",
      "board_role": "engine",
-     "description": "timeff9 5V bypass to GND",
+     "description": "timeff8 5V bypass to GND",
      "instances": [
-      "timeff95V"
+      "timeff85V"
      ],
      "controls": [],
      "qty": 1,
@@ -126914,7 +127019,7 @@
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
-      "timeff9"
+      "timeff8"
      ],
      "controls": [],
      "qty": 1,
@@ -126944,9 +127049,9 @@
     {
      "id": "L0202",
      "board_role": "engine",
-     "description": "timeff10 5V bypass to GND",
+     "description": "timeff9 5V bypass to GND",
      "instances": [
-      "timeff105V"
+      "timeff95V"
      ],
      "controls": [],
      "qty": 1,
@@ -126979,7 +127084,7 @@
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
-      "timeff10"
+      "timeff9"
      ],
      "controls": [],
      "qty": 1,
@@ -127008,6 +127113,136 @@
     },
     {
      "id": "L0204",
+     "board_role": "engine",
+     "description": "timeff10 5V bypass to GND",
+     "instances": [
+      "timeff105V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0205",
+     "board_role": "engine",
+     "description": "ff sections",
+     "instances": [
+      "timeff10"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-ff",
+      "order-ff"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC74PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC74PWR",
+     "value_spec": "Dual positive-edge D register",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C6761",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC74PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0206",
+     "board_role": "engine",
+     "description": "timeff11 5V bypass to GND",
+     "instances": [
+      "timeff115V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0207",
+     "board_role": "engine",
+     "description": "ff sections",
+     "instances": [
+      "timeff11"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-ff",
+      "order-ff"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC74PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC74PWR",
+     "value_spec": "Dual positive-edge D register",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C6761",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC74PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0208",
      "board_role": "engine",
      "description": "pathcmp1 VCC bypass to GND",
      "instances": [
@@ -127040,7 +127275,7 @@
      ]
     },
     {
-     "id": "L0205",
+     "id": "L0209",
      "board_role": "engine",
      "description": "cmp sections",
      "instances": [
@@ -127073,7 +127308,7 @@
      ]
     },
     {
-     "id": "L0206",
+     "id": "L0210",
      "board_role": "engine",
      "description": "pathcmp2 VCC bypass to GND",
      "instances": [
@@ -127106,7 +127341,7 @@
      ]
     },
     {
-     "id": "L0207",
+     "id": "L0211",
      "board_role": "engine",
      "description": "cmp sections",
      "instances": [
@@ -127139,7 +127374,7 @@
      ]
     },
     {
-     "id": "L0208",
+     "id": "L0212",
      "board_role": "engine",
      "description": "pathmux1 VCC bypass to GND",
      "instances": [
@@ -127172,7 +127407,7 @@
      ]
     },
     {
-     "id": "L0209",
+     "id": "L0213",
      "board_role": "engine",
      "description": "pathmux1 VEE bypass to GND",
      "instances": [
@@ -127205,7 +127440,7 @@
      ]
     },
     {
-     "id": "L0210",
+     "id": "L0214",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -127237,7 +127472,7 @@
      ]
     },
     {
-     "id": "L0211",
+     "id": "L0215",
      "board_role": "engine",
      "description": "pathmux2 VCC bypass to GND",
      "instances": [
@@ -127270,7 +127505,7 @@
      ]
     },
     {
-     "id": "L0212",
+     "id": "L0216",
      "board_role": "engine",
      "description": "pathmux2 VEE bypass to GND",
      "instances": [
@@ -127303,7 +127538,7 @@
      ]
     },
     {
-     "id": "L0213",
+     "id": "L0217",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -127335,7 +127570,7 @@
      ]
     },
     {
-     "id": "L0214",
+     "id": "L0218",
      "board_role": "engine",
      "description": "pathmux3 VCC bypass to GND",
      "instances": [
@@ -127368,7 +127603,7 @@
      ]
     },
     {
-     "id": "L0215",
+     "id": "L0219",
      "board_role": "engine",
      "description": "pathmux3 VEE bypass to GND",
      "instances": [
@@ -127401,7 +127636,7 @@
      ]
     },
     {
-     "id": "L0216",
+     "id": "L0220",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -127433,7 +127668,7 @@
      ]
     },
     {
-     "id": "L0217",
+     "id": "L0221",
      "board_role": "engine",
      "description": "pathota1 VCC bypass to GND",
      "instances": [
@@ -127466,7 +127701,7 @@
      ]
     },
     {
-     "id": "L0218",
+     "id": "L0222",
      "board_role": "engine",
      "description": "pathota1 VEE bypass to GND",
      "instances": [
@@ -127499,7 +127734,7 @@
      ]
     },
     {
-     "id": "L0219",
+     "id": "L0223",
      "board_role": "engine",
      "description": "ota sections",
      "instances": [
@@ -127531,7 +127766,7 @@
      ]
     },
     {
-     "id": "L0220",
+     "id": "L0224",
      "board_role": "engine",
      "description": "product1 VCC bypass to GND",
      "instances": [
@@ -127564,7 +127799,7 @@
      ]
     },
     {
-     "id": "L0221",
+     "id": "L0225",
      "board_role": "engine",
      "description": "product1 VEE bypass to GND",
      "instances": [
@@ -127597,7 +127832,7 @@
      ]
     },
     {
-     "id": "L0222",
+     "id": "L0226",
      "board_role": "engine",
      "description": "Analog product",
      "instances": [
@@ -127634,7 +127869,7 @@
      ]
     }
    ],
-   "fitted": 267,
+   "fitted": 271,
    "extras": [
     {
      "id": "knobs",
@@ -129055,6 +129290,13 @@
     "assumptions": "LIFT after 500 ms at the low point, RETURN halfway"
    },
    {
+    "subject": "Controller packages",
+    "formula": "HC132 plus HC74",
+    "result": 31,
+    "units": "IC",
+    "assumptions": "22 clock pins. Allow another 0.1 mA per package beyond the initial 29 within this option"
+   },
+   {
     "subject": "Mid-travel envelope current",
     "formula": "(5 − 10 × 2.5 / 12) / 100 kΩ",
     "result": 29.16667,
@@ -129091,15 +129333,15 @@
    },
    {
     "subject": "Logic feed",
-    "formula": "7 + 3 + 1.13 × 2 + 0.54 × 5",
-    "result": 14.96,
+    "formula": "7 + 3 + 1.13 × 2 + 0.54 × 5 + 0.2",
+    "result": 15.16,
     "units": "mA",
     "assumptions": "Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls"
    },
    {
     "subject": "Regulator input",
     "formula": "11.3 − 0.101 × feed",
-    "result": 9.78904,
+    "result": 9.76884,
     "units": "V",
     "assumptions": "100 Ω +1%, steady state"
    },
@@ -129112,8 +129354,8 @@
    },
    {
     "subject": "Positive rail",
-    "formula": "40.15 + 3 + 11.55 + 6.038 + 1.2 + 14.96 + 6",
-    "result": 82.898,
+    "formula": "40.15 + 3 + 11.55 + 6.038 + 1.2 + 15.16 + 6",
+    "result": 83.098,
     "units": "mA",
     "assumptions": "Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve"
    },
@@ -129127,7 +129369,7 @@
    {
     "subject": "Continuous margin",
     "formula": "96 − higher rail",
-    "result": 13.102,
+    "result": 12.902,
     "units": "mA",
     "assumptions": "50 °C fuse screen, excludes faults and inrush"
    }
@@ -129258,7 +129500,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold high ≥20 ms before restarting the climb",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -129848,9 +130090,9 @@
    ]
   },
   "behavior": {
-   "timing": "Free running. Reset discharges both timers and the wave store. Allow 20 ms for full discharge. Each transition consumes one clock decision.",
+   "timing": "Free running. Hold RESET ≥20 ms. The target goes to ground while the wave store and both timers drain. Check the first climb for a step. Each transition consumes one clock decision.",
    "startup": "Hold inputs low until both rails settle and RUN rises. STOP clears the stores. Allow 300 ms before playing.",
-   "reset": "RESET forces climb code 00, clears both dwell stores and mutes the tips.",
+   "reset": "RESET forces code 00, grounds the slew target, drains the wave store and both timers, and mutes the tips.",
    "simultaneous": "RESET dominates. Only the timer for the current plateau counts. Lowering its threshold past elapsed time ends that rest.",
    "clipping": "An excessive time CV can put the threshold above the ramp asymptote. Remove CV and reset. Negative excess shortens the rest to the decision latency.",
    "inactive": "Both ramp states suppress FLAT. During reset WAVE and FLAT are low.",
@@ -132103,7 +132345,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "notFLAT = NAND(FLAT, FLAT)"
+       "function": "N24 = NAND(RUN, notM)"
       }
      ],
      "unused": [],
@@ -132117,19 +132359,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N25 = NAND(RUN, notFLAT)"
+       "function": "notN24 = NAND(N24, N24)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN25 = NAND(N25, N25)"
+       "function": "notFLAT = NAND(FLAT, FLAT)"
       },
       {
        "slot": "9/10/8",
-       "function": "N27 = NAND(RUN, highRest)"
+       "function": "N27 = NAND(RUN, notFLAT)"
       },
       {
        "slot": "12/13/11",
-       "function": "N28 = NAND(highRest, highElapsed)"
+       "function": "notN27 = NAND(N27, N27)"
       }
      ],
      "unused": [],
@@ -132143,19 +132385,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN28 = NAND(N28, N28)"
+       "function": "N29 = NAND(RUN, highRest)"
       },
       {
        "slot": "4/5/6",
-       "function": "N30 = NAND(RUN, lowRest)"
+       "function": "N30 = NAND(highRest, highElapsed)"
       },
       {
        "slot": "9/10/8",
-       "function": "N31 = NAND(lowRest, lowElapsed)"
+       "function": "notN30 = NAND(N30, N30)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN31 = NAND(N31, N31)"
+       "function": "N32 = NAND(RUN, lowRest)"
       }
      ],
      "unused": [],
@@ -132169,7 +132411,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N33 = NAND(lowRest, N31)"
+       "function": "N33 = NAND(lowRest, lowElapsed)"
       },
       {
        "slot": "4/5/6",
@@ -132177,11 +132419,11 @@
       },
       {
        "slot": "9/10/8",
-       "function": "notfalling = NAND(falling, falling)"
+       "function": "N35 = NAND(lowRest, N33)"
       },
       {
        "slot": "12/13/11",
-       "function": "N36 = NAND(notfalling, N33)"
+       "function": "notN35 = NAND(N35, N35)"
       }
      ],
      "unused": [],
@@ -132195,19 +132437,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN36 = NAND(N36, N36)"
+       "function": "notfalling = NAND(falling, falling)"
       },
       {
        "slot": "4/5/6",
-       "function": "N38 = NAND(N28, notN36)"
+       "function": "N38 = NAND(notfalling, N35)"
       },
       {
        "slot": "9/10/8",
-       "function": "N39 = NAND(rising, atTop)"
+       "function": "notN38 = NAND(N38, N38)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN39 = NAND(N39, N39)"
+       "function": "N40 = NAND(N30, notN38)"
       }
      ],
      "unused": [],
@@ -132221,7 +132463,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N41 = NAND(falling, notatFloor)"
+       "function": "N41 = NAND(rising, atTop)"
       },
       {
        "slot": "4/5/6",
@@ -132229,7 +132471,7 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N43 = NAND(nothighRest, N41)"
+       "function": "N43 = NAND(falling, notatFloor)"
       },
       {
        "slot": "12/13/11",
@@ -132247,18 +132489,18 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N45 = NAND(N39, notN43)"
-      }
-     ],
-     "unused": [
+       "function": "N45 = NAND(nothighRest, N43)"
+      },
       {
        "slot": "4/5/6",
-       "function": "Both inputs grounded, Y open"
+       "function": "notN45 = NAND(N45, N45)"
       },
       {
        "slot": "9/10/8",
-       "function": "Both inputs grounded, Y open"
-      },
+       "function": "N47 = NAND(N41, notN45)"
+      }
+     ],
+     "unused": [
       {
        "slot": "12/13/11",
        "function": "Both inputs grounded, Y open"
@@ -132274,19 +132516,19 @@
      "used": [
       {
        "slot": "3/1/2",
-       "function": "aimleg0 through switch high on notM to aimtap"
+       "function": "aimleg0 through switch high on notN24 to aimtap"
       },
       {
        "slot": "14/16/15",
-       "function": "aimleg1 through switch high on M to aimtap"
+       "function": "aimleg1 through switch high on N24 to aimtap"
       },
       {
        "slot": "11/9/10",
-       "function": "rateleg0 through switch high on notM to ratetap"
+       "function": "rateleg0 through switch high on notN24 to ratetap"
       },
       {
        "slot": "6/8/7",
-       "function": "rateleg1 through switch high on M to ratetap"
+       "function": "rateleg1 through switch high on N24 to ratetap"
       }
      ],
      "unused": [],
@@ -132305,7 +132547,7 @@
       },
       {
        "slot": "14/16/15",
-       "function": "WAVEleg0 through switch high on notN25 to WAVEtap"
+       "function": "WAVEleg0 through switch high on notN27 to WAVEtap"
       },
       {
        "slot": "11/9/10",
@@ -132332,11 +132574,11 @@
       },
       {
        "slot": "14/16/15",
-       "function": "highTimerdump through switch high on N27 to GND"
+       "function": "highTimerdump through switch high on N29 to GND"
       },
       {
        "slot": "11/9/10",
-       "function": "lowTimerdump through switch high on N30 to GND"
+       "function": "lowTimerdump through switch high on N32 to GND"
       }
      ],
      "unused": [
@@ -132484,11 +132726,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "M samples N38 on tick rise. /CLR RUN, /PRE high, complement notM"
+       "function": "M samples N40 on tick rise. /CLR RUN, /PRE high, complement notM"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "N samples N45 on tick rise. /CLR RUN, /PRE high, complement notN"
+       "function": "N samples N47 on tick rise. /CLR RUN, /PRE high, complement notN"
       }
      ],
      "unused": [],
@@ -141332,6 +141574,13 @@
     "assumptions": "Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature"
    },
    {
+    "subject": "Wave reset residual",
+    "formula": "5000 × exp(−20 / (1.865 × 1.05))",
+    "result": 0.18341,
+    "units": "mV",
+    "assumptions": "20 ms STOP from 5 V, ground target. Passive decay bound excluding offsets and injection"
+   },
+   {
     "subject": "High dwell",
     "formula": "−ln(1 − (3 × 2.5 + 2.5 + 5)/35)",
     "result": 0.55962,
@@ -141351,6 +141600,13 @@
     "result": 9.40148,
     "units": "mV",
     "assumptions": "Compare with minimum threshold 357 mV. Check switch and track tolerances"
+   },
+   {
+    "subject": "Controller packages",
+    "formula": "HC132 plus HC74",
+    "result": 17,
+    "units": "IC",
+    "assumptions": "10 clock pins. Allow another 0.1 mA per package beyond the initial 17 within this option"
    },
    {
     "subject": "Mid-travel envelope current",
@@ -141558,7 +141814,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold high ≥20 ms before restarting the climb",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -141626,7 +141882,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Fresh rise sampled during the current rest",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -141796,6 +142052,8 @@
       "timenand12",
       "timenand135V",
       "timenand13",
+      "timenand145V",
+      "timenand14",
       "timeff15V",
       "timeff1",
       "timeff25V",
@@ -142188,9 +142446,9 @@
    ]
   },
   "behavior": {
-   "timing": "Free running. Reset discharges both timers and the wave store. Allow 20 ms for full discharge. Each transition consumes one clock decision.",
+   "timing": "Free running. Hold RESET ≥20 ms. The target goes to ground while the wave store and both timers drain. Check the first climb for a step. Each transition consumes one clock decision.",
    "startup": "Hold inputs low until both rails settle and RUN rises. STOP clears the stores. Allow 300 ms before playing.",
-   "reset": "RESET forces climb code 00, clears both dwell stores and mutes the tips.",
+   "reset": "RESET forces code 00, grounds the slew target, drains the wave store and both timers, and mutes the tips.",
    "simultaneous": "RESET dominates. Only the timer for the current plateau counts. Lowering its threshold past elapsed time ends that rest.",
    "clipping": "An excessive time CV can put the threshold above the ramp asymptote. Remove CV and reset. Negative excess shortens the rest to the decision latency.",
    "inactive": "Both ramp states suppress FLAT. During reset WAVE and FLAT are low.",
@@ -143853,6 +144111,20 @@
      "terminals": "14 5V 7 GND. A/B/Y"
     },
     {
+     "id": "timenand145V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timenand14 5V bypass to GND",
+     "terminals": "timenand14 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timenand14",
+     "block": "time",
+     "kind": "ic",
+     "role": "nand sections",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    {
      "id": "pathmux1VCC",
      "block": "path",
      "kind": "passive",
@@ -144540,7 +144812,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "notFLAT = NAND(FLAT, FLAT)"
+       "function": "N24 = NAND(RUN, notM)"
       }
      ],
      "unused": [],
@@ -144554,15 +144826,15 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N25 = NAND(RUN, notFLAT)"
+       "function": "notN24 = NAND(N24, N24)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN25 = NAND(N25, N25)"
+       "function": "notFLAT = NAND(FLAT, FLAT)"
       },
       {
        "slot": "9/10/8",
-       "function": "N27 = NAND(request, notprevious)"
+       "function": "N27 = NAND(RUN, notFLAT)"
       },
       {
        "slot": "12/13/11",
@@ -144580,7 +144852,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N29 = NAND(notN27, eligible)"
+       "function": "N29 = NAND(request, notprevious)"
       },
       {
        "slot": "4/5/6",
@@ -144588,11 +144860,11 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N31 = NAND(RUN, highRest)"
+       "function": "N31 = NAND(notN29, eligible)"
       },
       {
        "slot": "12/13/11",
-       "function": "N32 = NAND(nothighElapsed, N29)"
+       "function": "notN31 = NAND(N31, N31)"
       }
      ],
      "unused": [],
@@ -144606,19 +144878,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N33 = NAND(highRest, N32)"
+       "function": "N33 = NAND(RUN, highRest)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN33 = NAND(N33, N33)"
+       "function": "N34 = NAND(nothighElapsed, N31)"
       },
       {
        "slot": "9/10/8",
-       "function": "N35 = NAND(RUN, lowRest)"
+       "function": "N35 = NAND(highRest, N34)"
       },
       {
        "slot": "12/13/11",
-       "function": "N36 = NAND(notlowElapsed, N29)"
+       "function": "notN35 = NAND(N35, N35)"
       }
      ],
      "unused": [],
@@ -144632,15 +144904,15 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N37 = NAND(lowRest, N36)"
+       "function": "N37 = NAND(RUN, lowRest)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN37 = NAND(N37, N37)"
+       "function": "N38 = NAND(notlowElapsed, N31)"
       },
       {
        "slot": "9/10/8",
-       "function": "N39 = NAND(lowRest, N37)"
+       "function": "N39 = NAND(lowRest, N38)"
       },
       {
        "slot": "12/13/11",
@@ -144658,19 +144930,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notfalling = NAND(falling, falling)"
+       "function": "N41 = NAND(lowRest, N39)"
       },
       {
        "slot": "4/5/6",
-       "function": "N42 = NAND(notfalling, N39)"
+       "function": "notN41 = NAND(N41, N41)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN42 = NAND(N42, N42)"
+       "function": "notfalling = NAND(falling, falling)"
       },
       {
        "slot": "12/13/11",
-       "function": "N44 = NAND(N33, notN42)"
+       "function": "N44 = NAND(notfalling, N41)"
       }
      ],
      "unused": [],
@@ -144684,15 +144956,15 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N45 = NAND(rising, atTop)"
+       "function": "notN44 = NAND(N44, N44)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN45 = NAND(N45, N45)"
+       "function": "N46 = NAND(N35, notN44)"
       },
       {
        "slot": "9/10/8",
-       "function": "N47 = NAND(falling, notatFloor)"
+       "function": "N47 = NAND(rising, atTop)"
       },
       {
        "slot": "12/13/11",
@@ -144710,7 +144982,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N49 = NAND(nothighRest, N47)"
+       "function": "N49 = NAND(falling, notatFloor)"
       },
       {
        "slot": "4/5/6",
@@ -144718,17 +144990,43 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N51 = NAND(N45, notN49)"
+       "function": "N51 = NAND(nothighRest, N49)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "notN51 = NAND(N51, N51)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand135V"
+     ]
+    },
+    {
+     "instance": "timenand14",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "N53 = NAND(N47, notN51)"
       }
      ],
      "unused": [
+      {
+       "slot": "4/5/6",
+       "function": "Both inputs grounded, Y open"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "Both inputs grounded, Y open"
+      },
       {
        "slot": "12/13/11",
        "function": "Both inputs grounded, Y open"
       }
      ],
      "bypass": [
-      "timenand135V"
+      "timenand145V"
      ]
     },
     {
@@ -144737,19 +145035,19 @@
      "used": [
       {
        "slot": "3/1/2",
-       "function": "aimleg0 through switch high on notM to aimtap"
+       "function": "aimleg0 through switch high on notN24 to aimtap"
       },
       {
        "slot": "14/16/15",
-       "function": "aimleg1 through switch high on M to aimtap"
+       "function": "aimleg1 through switch high on N24 to aimtap"
       },
       {
        "slot": "11/9/10",
-       "function": "rateleg0 through switch high on notM to ratetap"
+       "function": "rateleg0 through switch high on notN24 to ratetap"
       },
       {
        "slot": "6/8/7",
-       "function": "rateleg1 through switch high on M to ratetap"
+       "function": "rateleg1 through switch high on N24 to ratetap"
       }
      ],
      "unused": [],
@@ -144768,7 +145066,7 @@
       },
       {
        "slot": "14/16/15",
-       "function": "WAVEleg0 through switch high on notN25 to WAVEtap"
+       "function": "WAVEleg0 through switch high on notN27 to WAVEtap"
       },
       {
        "slot": "11/9/10",
@@ -144795,11 +145093,11 @@
       },
       {
        "slot": "14/16/15",
-       "function": "highTimerdump through switch high on N31 to GND"
+       "function": "highTimerdump through switch high on N33 to GND"
       },
       {
        "slot": "11/9/10",
-       "function": "lowTimerdump through switch high on N35 to GND"
+       "function": "lowTimerdump through switch high on N37 to GND"
       }
      ],
      "unused": [
@@ -144987,7 +145285,7 @@
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "M samples N44 on tick rise. /CLR RUN, /PRE high, complement notM"
+       "function": "M samples N46 on tick rise. /CLR RUN, /PRE high, complement notM"
       }
      ],
      "unused": [],
@@ -145001,7 +145299,7 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "N samples N51 on tick rise. /CLR RUN, /PRE high, complement notN"
+       "function": "N samples N53 on tick rise. /CLR RUN, /PRE high, complement notN"
       }
      ],
      "unused": [
@@ -151659,6 +151957,71 @@
     {
      "id": "L0191",
      "board_role": "engine",
+     "description": "timenand14 5V bypass to GND",
+     "instances": [
+      "timenand145V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0192",
+     "board_role": "engine",
+     "description": "nand sections",
+     "instances": [
+      "timenand14"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-nand",
+      "order-nand"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0193",
+     "board_role": "engine",
      "description": "pathmux1 VCC bypass to GND",
      "instances": [
       "pathmux1VCC"
@@ -151690,7 +152053,7 @@
      ]
     },
     {
-     "id": "L0192",
+     "id": "L0194",
      "board_role": "engine",
      "description": "pathmux1 VEE bypass to GND",
      "instances": [
@@ -151723,7 +152086,7 @@
      ]
     },
     {
-     "id": "L0193",
+     "id": "L0195",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -151755,7 +152118,7 @@
      ]
     },
     {
-     "id": "L0194",
+     "id": "L0196",
      "board_role": "engine",
      "description": "pathmux2 VCC bypass to GND",
      "instances": [
@@ -151788,7 +152151,7 @@
      ]
     },
     {
-     "id": "L0195",
+     "id": "L0197",
      "board_role": "engine",
      "description": "pathmux2 VEE bypass to GND",
      "instances": [
@@ -151821,7 +152184,7 @@
      ]
     },
     {
-     "id": "L0196",
+     "id": "L0198",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -151853,7 +152216,7 @@
      ]
     },
     {
-     "id": "L0197",
+     "id": "L0199",
      "board_role": "engine",
      "description": "pathmux3 VCC bypass to GND",
      "instances": [
@@ -151886,7 +152249,7 @@
      ]
     },
     {
-     "id": "L0198",
+     "id": "L0200",
      "board_role": "engine",
      "description": "pathmux3 VEE bypass to GND",
      "instances": [
@@ -151919,7 +152282,7 @@
      ]
     },
     {
-     "id": "L0199",
+     "id": "L0201",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -151951,7 +152314,7 @@
      ]
     },
     {
-     "id": "L0200",
+     "id": "L0202",
      "board_role": "engine",
      "description": "pathota1 VCC bypass to GND",
      "instances": [
@@ -151984,7 +152347,7 @@
      ]
     },
     {
-     "id": "L0201",
+     "id": "L0203",
      "board_role": "engine",
      "description": "pathota1 VEE bypass to GND",
      "instances": [
@@ -152017,7 +152380,7 @@
      ]
     },
     {
-     "id": "L0202",
+     "id": "L0204",
      "board_role": "engine",
      "description": "ota sections",
      "instances": [
@@ -152049,7 +152412,7 @@
      ]
     },
     {
-     "id": "L0203",
+     "id": "L0205",
      "board_role": "engine",
      "description": "pathcmp1 VCC bypass to GND",
      "instances": [
@@ -152082,7 +152445,7 @@
      ]
     },
     {
-     "id": "L0204",
+     "id": "L0206",
      "board_role": "engine",
      "description": "cmp sections",
      "instances": [
@@ -152115,7 +152478,7 @@
      ]
     },
     {
-     "id": "L0205",
+     "id": "L0207",
      "board_role": "engine",
      "description": "pathcmp2 VCC bypass to GND",
      "instances": [
@@ -152148,7 +152511,7 @@
      ]
     },
     {
-     "id": "L0206",
+     "id": "L0208",
      "board_role": "engine",
      "description": "cmp sections",
      "instances": [
@@ -152181,7 +152544,7 @@
      ]
     },
     {
-     "id": "L0207",
+     "id": "L0209",
      "board_role": "engine",
      "description": "timeff1 5V bypass to GND",
      "instances": [
@@ -152214,7 +152577,7 @@
      ]
     },
     {
-     "id": "L0208",
+     "id": "L0210",
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
@@ -152246,7 +152609,7 @@
      ]
     },
     {
-     "id": "L0209",
+     "id": "L0211",
      "board_role": "engine",
      "description": "timeff2 5V bypass to GND",
      "instances": [
@@ -152279,7 +152642,7 @@
      ]
     },
     {
-     "id": "L0210",
+     "id": "L0212",
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
@@ -152311,7 +152674,7 @@
      ]
     },
     {
-     "id": "L0211",
+     "id": "L0213",
      "board_role": "engine",
      "description": "timeff3 5V bypass to GND",
      "instances": [
@@ -152344,7 +152707,7 @@
      ]
     },
     {
-     "id": "L0212",
+     "id": "L0214",
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
@@ -152376,7 +152739,7 @@
      ]
     },
     {
-     "id": "L0213",
+     "id": "L0215",
      "board_role": "engine",
      "description": "timeff4 5V bypass to GND",
      "instances": [
@@ -152409,7 +152772,7 @@
      ]
     },
     {
-     "id": "L0214",
+     "id": "L0216",
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
@@ -152441,7 +152804,7 @@
      ]
     },
     {
-     "id": "L0215",
+     "id": "L0217",
      "board_role": "engine",
      "description": "timeff5 5V bypass to GND",
      "instances": [
@@ -152474,7 +152837,7 @@
      ]
     },
     {
-     "id": "L0216",
+     "id": "L0218",
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
@@ -152506,7 +152869,7 @@
      ]
     },
     {
-     "id": "L0217",
+     "id": "L0219",
      "board_role": "engine",
      "description": "timeff6 5V bypass to GND",
      "instances": [
@@ -152539,7 +152902,7 @@
      ]
     },
     {
-     "id": "L0218",
+     "id": "L0220",
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
@@ -152571,7 +152934,7 @@
      ]
     },
     {
-     "id": "L0219",
+     "id": "L0221",
      "board_role": "engine",
      "description": "timeff7 5V bypass to GND",
      "instances": [
@@ -152604,7 +152967,7 @@
      ]
     },
     {
-     "id": "L0220",
+     "id": "L0222",
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
@@ -152636,7 +152999,7 @@
      ]
     },
     {
-     "id": "L0221",
+     "id": "L0223",
      "board_role": "engine",
      "description": "timeff8 5V bypass to GND",
      "instances": [
@@ -152669,7 +153032,7 @@
      ]
     },
     {
-     "id": "L0222",
+     "id": "L0224",
      "board_role": "engine",
      "description": "ff sections",
      "instances": [
@@ -152701,7 +153064,7 @@
      ]
     },
     {
-     "id": "L0223",
+     "id": "L0225",
      "board_role": "engine",
      "description": "product1 VCC bypass to GND",
      "instances": [
@@ -152734,7 +153097,7 @@
      ]
     },
     {
-     "id": "L0224",
+     "id": "L0226",
      "board_role": "engine",
      "description": "product1 VEE bypass to GND",
      "instances": [
@@ -152767,7 +153130,7 @@
      ]
     },
     {
-     "id": "L0225",
+     "id": "L0227",
      "board_role": "engine",
      "description": "Analog product",
      "instances": [
@@ -152804,7 +153167,7 @@
      ]
     }
    ],
-   "fitted": 270,
+   "fitted": 272,
    "extras": [
     {
      "id": "knobs",
@@ -154120,6 +154483,13 @@
     "assumptions": "Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature"
    },
    {
+    "subject": "Wave reset residual",
+    "formula": "5000 × exp(−20 / (1.865 × 1.05))",
+    "result": 0.18341,
+    "units": "mV",
+    "assumptions": "20 ms STOP from 5 V, ground target. Passive decay bound excluding offsets and injection"
+   },
+   {
     "subject": "High dwell",
     "formula": "−ln(1 − (3 × 2.5 + 2.5 + 5)/35)",
     "result": 0.55962,
@@ -154146,6 +154516,13 @@
     "result": 103,
     "units": "ms",
     "assumptions": "NEXT at 100 ms, 1 kHz lower clock screen and three ticks to leave"
+   },
+   {
+    "subject": "Controller packages",
+    "formula": "HC132 plus HC74",
+    "result": 22,
+    "units": "IC",
+    "assumptions": "15 clock pins. Allow another 0.1 mA per package beyond the initial 21 within this option"
    },
    {
     "subject": "Mid-travel envelope current",
@@ -154184,15 +154561,15 @@
    },
    {
     "subject": "Logic feed",
-    "formula": "7 + 3 + 1.13 × 2 + 0.54 × 4",
-    "result": 14.42,
+    "formula": "7 + 3 + 1.13 × 2 + 0.54 × 4 + 0.1",
+    "result": 14.52,
     "units": "mA",
     "assumptions": "Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls"
    },
    {
     "subject": "Regulator input",
     "formula": "11.3 − 0.101 × feed",
-    "result": 9.84358,
+    "result": 9.83348,
     "units": "V",
     "assumptions": "100 Ω +1%, steady state"
    },
@@ -154205,8 +154582,8 @@
    },
    {
     "subject": "Positive rail",
-    "formula": "40.15 + 3 + 9.24 + 5.413 + 1.2 + 14.42 + 6",
-    "result": 79.423,
+    "formula": "40.15 + 3 + 9.24 + 5.413 + 1.2 + 14.52 + 6",
+    "result": 79.523,
     "units": "mA",
     "assumptions": "Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve"
    },
@@ -154220,7 +154597,7 @@
    {
     "subject": "Continuous margin",
     "formula": "96 − higher rail",
-    "result": 16.577,
+    "result": 16.477,
     "units": "mA",
     "assumptions": "50 °C fuse screen, excludes faults and inrush"
    }
@@ -154356,7 +154733,7 @@
     "priority": "patch",
     "normal": "0 V",
     "load": "100 kΩ tip, 100 kΩ sense",
-    "range": "0/5 V, ≥5 ms each level",
+    "range": "0/5 V detection target ≥5 ms each level. Hold high ≥20 ms before restarting the climb",
     "states": [],
     "lamp": null,
     "centre_zero": false,
@@ -154979,9 +155356,9 @@
    ]
   },
   "behavior": {
-   "timing": "Free running. Reset discharges both timers and the wave store. Allow 20 ms for full discharge. Each transition consumes one clock decision.",
+   "timing": "Free running. Hold RESET ≥20 ms. The target goes to ground while the wave store and both timers drain. Check the first climb for a step. Each transition consumes one clock decision.",
    "startup": "Hold inputs low until both rails settle and RUN rises. STOP clears the stores. Allow 300 ms before playing.",
-   "reset": "RESET forces climb code 00, clears both dwell stores and mutes the tips.",
+   "reset": "RESET forces code 00, grounds the slew target, drains the wave store and both timers, and mutes the tips.",
    "simultaneous": "RESET dominates. Only the timer for the current plateau counts. Lowering its threshold past elapsed time ends that rest.",
    "clipping": "An excessive time CV can put the threshold above the ramp asymptote. Remove CV and reset. Negative excess shortens the rest to the decision latency.",
    "inactive": "Both ramp states suppress FLAT. During reset WAVE and FLAT are low.",
@@ -157283,7 +157660,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "notFLAT = NAND(FLAT, FLAT)"
+       "function": "N24 = NAND(RUN, notM)"
       }
      ],
      "unused": [],
@@ -157297,19 +157674,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N25 = NAND(RUN, notFLAT)"
+       "function": "notN24 = NAND(N24, N24)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN25 = NAND(N25, N25)"
+       "function": "notFLAT = NAND(FLAT, FLAT)"
       },
       {
        "slot": "9/10/8",
-       "function": "N27 = NAND(RUN, highRest)"
+       "function": "N27 = NAND(RUN, notFLAT)"
       },
       {
        "slot": "12/13/11",
-       "function": "N28 = NAND(highRest, highElapsed)"
+       "function": "notN27 = NAND(N27, N27)"
       }
      ],
      "unused": [],
@@ -157323,19 +157700,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN28 = NAND(N28, N28)"
+       "function": "N29 = NAND(RUN, highRest)"
       },
       {
        "slot": "4/5/6",
-       "function": "N30 = NAND(RUN, lowRest)"
+       "function": "N30 = NAND(highRest, highElapsed)"
       },
       {
        "slot": "9/10/8",
-       "function": "N31 = NAND(lowRest, lowElapsed)"
+       "function": "notN30 = NAND(N30, N30)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN31 = NAND(N31, N31)"
+       "function": "N32 = NAND(RUN, lowRest)"
       }
      ],
      "unused": [],
@@ -157349,7 +157726,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N33 = NAND(lowRest, N31)"
+       "function": "N33 = NAND(lowRest, lowElapsed)"
       },
       {
        "slot": "4/5/6",
@@ -157357,11 +157734,11 @@
       },
       {
        "slot": "9/10/8",
-       "function": "notfalling = NAND(falling, falling)"
+       "function": "N35 = NAND(lowRest, N33)"
       },
       {
        "slot": "12/13/11",
-       "function": "N36 = NAND(notfalling, N33)"
+       "function": "notN35 = NAND(N35, N35)"
       }
      ],
      "unused": [],
@@ -157375,19 +157752,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN36 = NAND(N36, N36)"
+       "function": "notfalling = NAND(falling, falling)"
       },
       {
        "slot": "4/5/6",
-       "function": "N38 = NAND(N28, notN36)"
+       "function": "N38 = NAND(notfalling, N35)"
       },
       {
        "slot": "9/10/8",
-       "function": "N39 = NAND(rising, atTop)"
+       "function": "notN38 = NAND(N38, N38)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN39 = NAND(N39, N39)"
+       "function": "N40 = NAND(N30, notN38)"
       }
      ],
      "unused": [],
@@ -157401,7 +157778,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N41 = NAND(falling, notatFloor)"
+       "function": "N41 = NAND(rising, atTop)"
       },
       {
        "slot": "4/5/6",
@@ -157409,7 +157786,7 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N43 = NAND(nothighRest, N41)"
+       "function": "N43 = NAND(falling, notatFloor)"
       },
       {
        "slot": "12/13/11",
@@ -157427,18 +157804,18 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N45 = NAND(N39, notN43)"
-      }
-     ],
-     "unused": [
+       "function": "N45 = NAND(nothighRest, N43)"
+      },
       {
        "slot": "4/5/6",
-       "function": "Both inputs grounded, Y open"
+       "function": "notN45 = NAND(N45, N45)"
       },
       {
        "slot": "9/10/8",
-       "function": "Both inputs grounded, Y open"
-      },
+       "function": "N47 = NAND(N41, notN45)"
+      }
+     ],
+     "unused": [
       {
        "slot": "12/13/11",
        "function": "Both inputs grounded, Y open"
@@ -157454,19 +157831,19 @@
      "used": [
       {
        "slot": "3/1/2",
-       "function": "aimleg0 through switch high on notM to aimtap"
+       "function": "aimleg0 through switch high on notN24 to aimtap"
       },
       {
        "slot": "14/16/15",
-       "function": "aimleg1 through switch high on M to aimtap"
+       "function": "aimleg1 through switch high on N24 to aimtap"
       },
       {
        "slot": "11/9/10",
-       "function": "rateleg0 through switch high on notM to ratetap"
+       "function": "rateleg0 through switch high on notN24 to ratetap"
       },
       {
        "slot": "6/8/7",
-       "function": "rateleg1 through switch high on M to ratetap"
+       "function": "rateleg1 through switch high on N24 to ratetap"
       }
      ],
      "unused": [],
@@ -157485,7 +157862,7 @@
       },
       {
        "slot": "14/16/15",
-       "function": "WAVEleg0 through switch high on notN25 to WAVEtap"
+       "function": "WAVEleg0 through switch high on notN27 to WAVEtap"
       },
       {
        "slot": "11/9/10",
@@ -157512,11 +157889,11 @@
       },
       {
        "slot": "14/16/15",
-       "function": "highTimerdump through switch high on N27 to GND"
+       "function": "highTimerdump through switch high on N29 to GND"
       },
       {
        "slot": "11/9/10",
-       "function": "lowTimerdump through switch high on N30 to GND"
+       "function": "lowTimerdump through switch high on N32 to GND"
       }
      ],
      "unused": [
@@ -157664,11 +158041,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "M samples N38 on tick rise. /CLR RUN, /PRE high, complement notM"
+       "function": "M samples N40 on tick rise. /CLR RUN, /PRE high, complement notM"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "N samples N45 on tick rise. /CLR RUN, /PRE high, complement notN"
+       "function": "N samples N47 on tick rise. /CLR RUN, /PRE high, complement notN"
       }
      ],
      "unused": [],
@@ -166638,6 +167015,13 @@
     "assumptions": "Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature"
    },
    {
+    "subject": "Wave reset residual",
+    "formula": "5000 × exp(−20 / (1.865 × 1.05))",
+    "result": 0.18341,
+    "units": "mV",
+    "assumptions": "20 ms STOP from 5 V, ground target. Passive decay bound excluding offsets and injection"
+   },
+   {
     "subject": "High dwell",
     "formula": "−ln(1 − (3 × 2.5 + 2.5 + 5)/35)",
     "result": 0.55962,
@@ -166664,6 +167048,13 @@
     "result": 0.69315,
     "units": "s",
     "assumptions": "HI +5 V, AMT full, TOP halfway. LO at zero keeps the other 559.6 ms dwell"
+   },
+   {
+    "subject": "Controller packages",
+    "formula": "HC132 plus HC74",
+    "result": 17,
+    "units": "IC",
+    "assumptions": "10 clock pins. Allow another 0.1 mA per package beyond the initial 17 within this option"
    },
    {
     "subject": "Mid-travel envelope current",

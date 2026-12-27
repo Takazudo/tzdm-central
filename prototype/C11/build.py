@@ -4,7 +4,7 @@ import json
 import sys
 from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
-from .parts import Contour, API, ROOT
+from .parts import Contour, API, ROOT, check_passives
 from .front import surface
 from .engines import transfer, accent, age, breath, dwell
 from .studies import FAMILY, CASES
@@ -23,6 +23,15 @@ def budget(b,pop):
     ref=.625*n+.063*count["PTV09A-4025F-B104"]+1.25*count["PTV09A-4225F-B103"]+1.6
     light=n*2.31
     logic=7+3+1.13*gates+.54*(collectors+toggles)
+    extra=0
+    if b.idx==55 or (b.idx==54 and b.v=="B"):
+        # Additional package allowance beyond the original controller screen.
+        original={(54,"B"):29,(55,"Core"):17,(55,"A"):21,(55,"B"):17}
+        packages=count["SN74HC132PWR"]+count["SN74HC74PWR"]
+        extra=.1*max(0,packages-original[b.idx,b.v])
+        logic+=extra
+        b.number("Controller packages","HC132 plus HC74",packages,"IC",
+                 f"{len(b.jobs['time','ff'])} clock pins. Allow another 0.1 mA per package beyond the initial {original[b.idx,b.v]} within this option")
     units={"OPA4197IPWR":6,"OPA4191IPWR":1,"LM13700MX/NOPB":5,"TMUX6112PWR":.05,
            "SSI2164S-TU":8,"AD633ARZ":6}
     dual=sum(count[mpn]*iq for mpn,iq in units.items())
@@ -39,7 +48,7 @@ def budget(b,pop):
     b.number("Track and reference screen",f"{n} × 0.625 + {count['PTV09A-4025F-B104']} × 0.063 + {count['PTV09A-4225F-B103']} × 1.25 + 1.6",ref,"mA",
              "Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter")
     b.number("Red lamps",f"{n} × 2.31",light,"mA","5.01 V on minimum 2.178 kΩ, all tracks high")
-    b.number("Logic feed",f"7 + 3 + 1.13 × {gates} + 0.54 × {collectors+toggles}",logic,"mA",
+    b.number("Logic feed",f"7 + 3 + 1.13 × {gates} + 0.54 × {collectors+toggles}"+(f" + {extra:g}" if extra else ""),logic,"mA",
              "Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls")
     b.number("Regulator input","11.3 − 0.101 × feed",11.3-.101*logic,"V","100 Ω +1%, steady state")
     b.number("Driver headroom","11.3 − 5 × (1 + 1.515/100)",6.22425,"V","100 kΩ destination. Check actual swing and stability")
@@ -61,6 +70,7 @@ def record(identity):
     b.pack()
     out=API["expand"](b.plan,{a["id"]:a["board"] for a in b.blocks},key+".csv")
     pop=out["population"]
+    check_passives(pop["needs"])
     for block in b.blocks:
         block["instances"]=[n["id"] for n in pop["needs"] if n["block"]==block["id"]]
     for c in b.controls:
@@ -70,7 +80,7 @@ def record(identity):
            52:"CLEAR pulls down the bucket and aborts active shots.",
            53:"RESET drains the envelope and all age stores.",
            54:"Release returns the sequencer to attack-ready with a tail toward zero.",
-           55:"RESET forces climb code 00, clears both dwell stores and mutes the tips."}
+           55:"RESET forces code 00, grounds the slew target, drains the wave store and both timers, and mutes the tips."}
     states=dict(timing=timing,startup="Hold inputs low until both rails settle and RUN rises. STOP clears the stores. Allow 300 ms before playing.",
         reset=reset[b.idx],simultaneous=simultaneous,clipping=clipping,inactive=inactive,failure=risk,
         recovery="Unpatch a fault, mute downstream, remove power and allow complete discharge. Check both rails, RUN and the initial state on restart.",

@@ -30,9 +30,11 @@ def transfer(b):
     b.reg("START",b.both(key,b.either("START",ready)),"tick")
     b.scale("movement","DEPTH",51,51)
     def split(tag,en):
-        b.select(tag+"goal",[("+REF",en),("GND",b.neg(en))])
-        b.ramp(tag,tag+"goal","HAND",b.neg(key),"movement")
+        b.select(tag+"target",[("+REF",en),("GND",b.neg(en))])
+        b.ramp(tag,tag+"target","HAND",b.neg(key),"movement")
         return b.hold(tag+"Held",tag,active,lane=True)
+    b.number("Steering equilibrium","5 × 1000 / (1000 + 1.5 + 0.35) × 0.5 / 0.5",5/1.00185,"V",
+             "Equal 10 kΩ input and feedback dividers, 350 Ω assumed switch. Ideal track and hold before leakage")
     first=split("X","START")
     second=first
     if gap:
@@ -95,6 +97,8 @@ def accent(b):
         b.job("ota","reverseI, diode open, + GND, − halfENV, I to sink, buffer input grounded, output open")
         b.scale("halfENV","ENV",51,51)
         route("sink",b.both("RUN",b.both(down,b.neg("zero"))))
+        b.number("Coincident mismatch","25 µA × 2.618 ms × 0.30 / 200 nF",98.175,"mV",
+                 "Opposite ±15% width errors exceed the proposed 80 mV limit. Qualification held")
         b.number("Subtraction","1.50 − 25 µA × 2.618 ms / 0.2 µF",1.17275,"V","One full negative packet away from ground, neglect bleed")
     b.storecap("bucket","bucket",2)
     b.amp("ENV","bucket")
@@ -204,7 +208,9 @@ def breath(b):
     if wait:
         lift=b.sync("request","LIFT")
         fresh=b.both(lift,b.neg(b.reg("before",lift,"tick")))
-        permit=b.both(atlow,b.either(b.neg("WAIT"),fresh))
+        # Sample LOW alongside the asynchronous cue. A stale high must fall before it can rearm.
+        eligible=b.sync("lowAtCue","LOW")
+        permit=b.both("LOW",b.either(b.neg("WAIT"),b.both(fresh,eligible)))
     out=b.both("fall",permit)
     again=b.both(settled("resting"),b.both("REPEAT",sep)) if repeat else "GND"
     b.alias("setM",out)
@@ -241,8 +247,13 @@ def dwell(b):
     b.scale("topRef","+REF",2,100)
     b.scale("bottomRef","+REF",100,2)
     b.diff("slow","+REF","SPEED")
-    b.select("aim",[("+REF","notM"),("GND","M")])
-    b.select("rate",[("UP","notM"),("DOWN","M")])
+    # During reset the dump and the slew servo both drive toward ground.
+    climb=b.both("RUN","notM")
+    b.select("aim",[("+REF",climb),("GND",b.neg(climb))])
+    b.select("rate",[("UP",climb),("DOWN",b.neg(climb))])
+    b.number("Wave reset residual","5000 × exp(−20 / (1.865 × 1.05))",5000*exp(-20/(1.865*1.05)),"mV",
+             "20 ms STOP from 5 V, ground target. Passive decay bound excluding offsets and injection")
+
     b.ramp("waveCore","aim","rate")
     # Lock the visible plateau to a fixed reference while the internal OTA settles.
     b.select("WAVE",[("waveCore",b.both("RUN",b.neg("FLAT"))),("+REF","highRest"),("GND","lowRest"),("GND","STOP")])

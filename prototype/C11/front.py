@@ -30,6 +30,21 @@ DESCRIPTIONS = {
 CV = {"MOVE","PACE","HI","LO","BEND"}
 
 
+EVENT_TIMING={
+    (51,"GATE"):"Allow ≥20 ms low to clear steering before the next key",
+    (51,"TAKE"):"Fresh rise while keyed",
+    (52,"TRIG"):"Space successive rises ≥10 ms, low when CLEAR lifts",
+    (52,"SUB"):"Space successive rises ≥10 ms, low when CLEAR lifts",
+    (52,"CLEAR"):"Hold high ≥5 ms to drain the bucket",
+    (53,"GATE"):"Allow ≥40 ms high and ≥20 ms low to measure each note",
+    (53,"RESET"):"Hold high ≥20 ms, release with GATE low",
+    (54,"GATE"):"Hold through the descent to reach LOW",
+    (54,"LIFT"):"Fresh rise sampled with LOW already high and still active at acceptance",
+    (55,"RESET"):"Hold high ≥20 ms before restarting the climb",
+    (55,"NEXT"):"Fresh rise sampled during the current rest"
+}
+
+
 def surface(b):
     ids=b.ident["controls"]
     outbound,events,returns,sends=[],[],[],[]
@@ -55,7 +70,8 @@ def surface(b):
                 else:
                     outbound.append(n)
             else:
-                op,span,load="gate","0/5 V, ≥5 ms each level","100 kΩ tip, 100 kΩ sense"
+                op,load="gate","100 kΩ tip, 100 kΩ sense"
+                span="0/5 V detection target ≥5 ms each level. "+EVENT_TIMING[b.idx,n]
                 events.append(n)
         elif k=="o":
             block,priority="send","patch"

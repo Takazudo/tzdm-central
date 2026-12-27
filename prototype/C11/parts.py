@@ -7,6 +7,17 @@ from .bias import bias_source
 ROOT = Path(__file__).resolve().parent
 
 
+def check_passives(needs):
+    """Reject named two-terminal passives with the same node on both sides."""
+    for item in needs:
+        if item["kind"]!="passive":
+            continue
+        ends=item["terminals"].partition(" · ")[0]
+        left,sep,right=ends.partition(" to ")
+        if sep and left.strip()==right.strip():
+            raise ValueError(f"{item['id']} has identical terminals at {left}")
+
+
 class Contour(Circuit):
     def __init__(self, identity):
         Build.__init__(self)
