@@ -33,15 +33,19 @@ def budget(b,pop):
     dual = sum(count[part]*unit for part,unit in (
         ("OPA4197IPWR",6),("OPA4191IPWR",1),("AD633ARZ",6),("SSI2164S-TU",8),("TMUX6112PWR",.05),("LM13700MX/NOPB",5)))
     cmp = count["LM393BIPWR"]
-    plus = dual + light + ref + 1.2 + logic + cmp + 6
+    lift = 2 if b.idx==44 else 0
+    if lift:
+        b.number("Comparator dividers","8 × 12 V / 50.949 kΩ",8*12/50.949,"mA",
+                 "Round up to 2 mA for eight VCC arms, ignoring the positive sense voltages")
+    plus = dual + light + ref + 1.2 + logic + cmp + 6 + lift
     minus = dual + 8
     b.number("Positive reference",f"{n} × .625 + {count['PTV09A-4025F-B104']} × .063 + {count['PTV09A-4225F-B103']} × 1.25 + 1.1",
              ref,"mA","Pessimistic full track loads including signal pots, inverter and 1 mA local allocation")
     b.number("Integral lamps",f"{n} × 2.31"+(" + 0.46" if b.idx==45 else ""),light,"mA","5.01 V on 2.178 kΩ, allow 6 V on RASP")
     b.number("5 V feed",f"9 + {len(b.jobs['path','cmp'])} × .53 + gate allowance" if b.logic else "No regulator",
              logic,"mA","7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate")
-    b.number("Positive rail",f"{dual:g} + {light:g} + {ref:g} + 1.2 + {logic:g} + {cmp} + 6",plus,"mA",
-             "Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve")
+    b.number("Positive rail",f"{dual:g} + {light:g} + {ref:g} + 1.2 + {logic:g} + {cmp} + 6"+(" + 2" if lift else ""),plus,"mA",
+             "Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages" + (", drive reserve and sense arms" if lift else " and drive reserve"))
     b.number("Negative rail",f"{dual:g} + 8",minus,"mA","Dual supply packages and sink reserve")
     return plus,minus
 
@@ -52,6 +56,18 @@ def record(identity):
     b,out = construct(identity)
     purpose, behavior, topology, timing, startup, simultaneous, clipping, inactive = PATH[b.idx]
     patch, change, risk, test, criterion = CASES[key]
+    if b.idx==41:
+        test += (" At 80 and 250 Hz interrupt the timing waveform after a valid edge with WIDTH full, "
+                 "W-CV at +5 V and each SOFT extreme. Keep B distinct from the resting A voltage. "
+                 "Restore each frequency after 100 ms of silence on the timing input.")
+        criterion += (" By 19 ms from the last READ, require WINDOW low and JOIN within 1% of loaded A "
+                      "for a 3 V test level. Require no extra EDGE while idle and valid edits on the third restored arrival.")
+    if b.idx==44:
+        test += (" Repeat on all four bands with negative, zero and positive excursions. Scope both comparator pins, "
+                 "STOP, charge enable and the live store from startup through five release constants.")
+        criterion += (" Require a minimum 15 ms STOP, less than 0.1% residual initial charge, no attack on "
+                      "negative or zero input, reliable opening at 0.30 V above the store and monotone release. "
+                      "Keep both sensed pins between ground and VCC minus 2 V on valid rails.")
     b.block("path","engine","mixed" if b.logic else "analog",purpose,behavior+" "+change,topology)
     pop = out["population"]
     for block in b.blocks:
@@ -62,7 +78,7 @@ def record(identity):
     assert max(plus,minus)<96 and b.math[-5]["result"]<10 and b.math[-3]["result"]<20
     b.number("Hot rail margin","96 − max(positive, negative)",96-max(plus,minus),"mA",
              "Continuous screen only. Recheck hot PTC resistance and combined faults")
-    states=dict(timing=timing,startup=startup,reset="Power cycle only. "+change,
+    states=dict(timing=timing,startup=startup,reset=("Loss clears the timing registers. STOP clears the stores. " if b.idx==41 else "Power cycle only. ")+change,
         simultaneous=simultaneous, clipping=clipping,inactive=inactive,failure=risk,
         recovery="Remove fault, discharge both reservoirs, reapply both rails and repeat startup with outputs muted. Verify steady state before patching.",
         impedance="Keep timing, storage and summing nodes on the engine. Raw wipers terminate on the front. Only driven signals cross with their listed returns.",

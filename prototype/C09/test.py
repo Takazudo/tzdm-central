@@ -8,6 +8,7 @@ import json
 from prototype.shared.circuits import check_circuit
 from prototype.shared.contract import catalog
 from .parts import ROOT, API
+from .review_checks import check_interface, imprint, splice
 
 
 def reject(call):
@@ -24,6 +25,7 @@ def accounting():
     manifest = json.loads((ROOT/"interfaces.json").read_text())
     identities = catalog()[1]
     assert len(rows) == len(plans) == len(manifest) == 15
+    assert set(plans) == set(manifest) == {row["key"] for row in rows}
     assert sum(map(len, manifest.values())) == 158
     for row in rows:
         key = row["key"]
@@ -39,6 +41,25 @@ def accounting():
             assert (c["mpn"], c["code"]) == (part["mpn"],part["order_code"])
         with (ROOT/(key+".csv")).open() as file:
             records = list(csv.DictReader(file))
+        check_interface(row,manifest[key],records)
+        if key.startswith("P041"):
+            splice(row)
+            # Same part, two handles. Reject duplicates and a unique but swapped mapping.
+            for duplicate in (False,True):
+                altered=deepcopy(manifest[key])
+                by_id={c["id"]:c for c in altered}
+                width,soft=by_id["sWIDTH"],by_id["sSOFT"]
+                assert width["mpn"]==soft["mpn"]
+                original=soft["instance"]
+                soft["instance"]=width["instance"]
+                if not duplicate:
+                    width["instance"]=original
+                reject(lambda: check_interface(row,altered,records))
+                csv_bad=deepcopy(records)
+                for r in csv_bad:
+                    if r["control"]:
+                        r["instance"]=by_id[r["control"]]["instance"]
+                reject(lambda: check_interface(row,manifest[key],csv_bad))
         assert Counter(r["instance"] for r in records) == Counter(lines.keys())
         assert sum(l["qty"] for l in pop["lines"]) == len(lines) == pop["fitted"]
         assert sum(x["kind"]=="mate" for x in pop["needs"]) == 2*len(pop["links"])
@@ -53,7 +74,8 @@ def accounting():
         assert chips["PTL30-10R0-103B2"] == sum(x.startswith("s") for x in ids)
         assert chips["CGA5L2C0G1H104J160AA"] == (4 if key=="P044-B" else {"P042":2,"P045":1}.get(key[:4],0))
         if key.startswith("P044"):
-            assert used("TMUX6112PWR") == (24 if key.endswith("Core") else 32)
+            assert used("TMUX6112PWR") == (36 if key.endswith("Core") else 44)
+            imprint(row)
         for fault in ("omit","duplicate","orphan","capacity","mate","role","rating"):
             bad = deepcopy(row)
             p = bad["population"]
@@ -74,7 +96,8 @@ def accounting():
                 reject(lambda: API["reconcile"](bad,plans[key]))
             else:
                 reject(lambda: check_circuit(bad,identity))
-    print("PASS 15 populations and interfaces, 105 rejected mutations")
+    print("PASS 15 populations, 158 exact interface joins, 105 ledger and 12 same-part assignment mutations rejected")
+    print("PASS 108 loss/restoration cases at 80/250 Hz and 12 band startup, polarity, threshold and release screens")
 
 
 def transfers():

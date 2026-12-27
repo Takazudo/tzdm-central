@@ -6,8 +6,8 @@ def splice(b):
     b.block("time","engine","logic","Capture before clearing","READ then ZERO. Qualify the next arrival after clear.",
             "Schmitt power reset, non-retriggerable monostables and validity register")
     b.edge("rack","time","5V GND","supply")
-    b.edge("path","time","RISE INSIDE WIDE","5 V collector")
-    b.edge("time","path","READ ZERO VALID STOP WINDOW EDGE","5 V switches")
+    b.edge("path","time","RISE INSIDE WIDE FRESH","5 V collector")
+    b.edge("time","path","READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE","5 V switches")
     b.run()
     source = "TRIG" if b.v=="A" else "A"
     # Common positive offset keeps the comparator inputs away from ground.
@@ -20,15 +20,21 @@ def splice(b):
     fresh = b.both("RISE",b.neg(b.delay("RISE","late")))
     b.timer("READ",b.both(fresh,"notZERO"),"R37","C1")
     b.timer("ZERO","notREAD","R10","C10")
-    b.reg("ARMED","5V","READ")
-    b.reg("VALID","ARMED","READ")
+    # Elapsed time has its own ceiling. Neither command nor the held period can mask it.
+    b.scale("deadline","+REF",10,37)
+    b.comparator("FRESH","deadline","halfRamp")
+    b.reg("LOST","5V",b.neg("FRESH"),b.both("RUN","notZERO"))
+    permit = b.both("RUN","notLOST")
+    b.reg("ARMED","5V","READ",permit)
+    b.reg("VALID","ARMED","READ",permit)
+    b.gate(b.gate("READ","notLOST"),"5V","SAMPLE")
     b.resistor("rampFeed","1M","-REF","rampNull")
     b.rc("rampC","C10","rampNull to ramp",12)
     b.amp("ramp","GND","rampNull")
     b.resistor("rampLimit",15,"ramp","dump",12)
     b.mux("dump",b.either("ZERO","STOP"),"rampNull")
     b.resistor("readLimit",15,"ramp","sample",12)
-    b.mux("sample","READ","memory")
+    b.mux("sample","SAMPLE","memory")
     b.rc("periodC","C1","memory to GND",12)
     b.resistor("emptyLimit",15,"GND","clearIn",12)
     b.mux("clearIn","STOP","memory")
@@ -60,14 +66,25 @@ def splice(b):
     b.linear("keep","A","dry","negJoinsum")
     b.linear("add","LEVEL","wet","negJoinsum")
     b.transimpedance("negJoin")
-    b.invert("JOIN",[("negJoin","R51")],"R51")
+    b.invert("edited",[("negJoin","R51")],"R51")
+    # Hard return keeps multiplier offset and the long SOFT tail out of the idle output.
+    for source,enable in [("edited","VALID"),("A","notVALID")]:
+        b.resistor(source+"isolate",15,source,source+"safe",12)
+        b.mux(source+"safe",enable,"selected")
+    b.resistor("joinPark","1M","selected","GND")
+    b.amp("JOIN","selected")
     if b.v=="B":
-        b.invert("negativeSwap",[(x,"R51") for x in ("A","LEVEL","negJoin")],"R51")
+        b.invert("removed",[("JOIN","R51")],"R51")
+        b.invert("negativeSwap",[(x,"R51") for x in ("A","LEVEL","removed")],"R51")
         b.invert("SWAP",[("negativeSwap","R51")],"R51")
     if b.v=="A":
         b.number("Timing override","200 Hz A / 100 Hz TRIG",2,"A cycles per arrival","Both inputs running, TN open")
     elif b.v=="B":
         b.number("Recovered source","1 + 2 − (0.75 × 1 + 0.25 × 2)",1.75,"V","Quarter wet instantaneous mix, A = 1 V and scaled B = 2 V")
+    b.number("Independent expiry","2 × 5 × 37.4 / 47.4",10*37.4/47.4,"V ramp",
+             "FRESH falls at half-ramp = deadline. Even full WIDTH + 5 V cannot veto this event")
+    b.number("Latest nominal bypass","0.096 + 2 × 5 × 37.4 / 47.4 / 0.5",.096+20*37.4/47.4,"ms",
+             "Zero reset pedestal, from last READ. Test 19 ms limit including logic and switch delays")
     b.number("Arrival period","5 V × 10 ms / (1 MΩ × 10 nF)",5,"V","Ideal full cycle before timing overhead")
     b.number("Quarter insert","0.25 × (10 − 0.096) + 0.070",2.546,"ms","After settling, nominal READ 26 µs and ZERO 70 µs")
     b.number("Double pitch","0.25 × (5 − 0.096) + 0.070",1.296,"ms","One earlier cycle after each pitch step")
@@ -187,8 +204,8 @@ def imprint(b):
             "Choose a single adjacent destination. Unfilled outer band stays closed.",
             "Schmitt NAND decoder and hold release")
     b.edge("rack","time","5V GND","supply")
-    b.edge("path","time","UPPER LOWER"+(" HOLD" if b.v=="B" else " FLIP" if b.v=="A" else ""),"5 V logic")
-    b.edge("time","path","DIRECT"+(" TRACK" if b.v=="B" else " notFLIP" if b.v=="A" else ""),"switch commands")
+    b.edge("path","time","UPPER LOWER rising1…4"+(" HOLD" if b.v=="B" else " FLIP" if b.v=="A" else ""),"5 V logic")
+    b.edge("time","path","RUN STOP allow1…4 DIRECT"+(" TRACK" if b.v=="B" else " notFLIP" if b.v=="A" else ""),"switch commands")
     # Comparator relaxation oscillator and two independent PWM thresholds.
     for k,s in enumerate(["+REF","GND","CLOCK"]):
         b.resistor("oscH"+str(k),100,s,"hyst")
@@ -211,8 +228,8 @@ def imprint(b):
     b.comparator("LOWER","loPlus","shifted")
     moving = b.either("UPPER","LOWER")
     b.gate(moving,moving,"DIRECT")
+    b.run()
     if b.v=="B":
-        b.run()
         b.gate("RUN",b.neg("HOLD"),"blank")
         b.gate("blank","blank","TRACK")
     names = ["BASS","LOWMID","HIMID","AIR"]
@@ -237,8 +254,24 @@ def imprint(b):
         b.rc(k+"comp","C22p",k+"drive to "+k+"minus",12)
         b.resistor(k+"bleed","1M",k,"GND")
         node="env"+t
-        b.comparator("rising"+t,k,node)
-        b.mux(k,"rising"+t,"charge"+t)
+        # Compare the driven band to a buffered live store, never the standby diode node.
+        live = b.amp(("live" if b.v=="B" else "contour")+t,node)
+        for side,source in [("voice","VOICE"+t),("follow",live)]:
+            sense=side+"Sense"+t
+            b.mux(source,"RUN",sense+"in")
+            b.resistor(sense+"feed",100,sense+"in",sense,24)
+            b.resistor(sense+"high",51,"VCC",sense)
+            b.resistor(sense+"low",51,sense,"GND")
+        # Lower the + input slightly. Zero and negative voice must leave the attack open.
+        last="voiceSense"+t
+        for j,dest in enumerate(["deadA"+t,"deadB"+t,"GND"]):
+            b.resistor("guard"+t+str(j),"1M",last,dest)
+            last=dest
+        b.comparator("rising"+t,"voiceSense"+t,"followSense"+t)
+        b.gate(b.gate("RUN","rising"+t),"5V","allow"+t)
+        b.mux(k,"allow"+t,"charge"+t)
+        b.resistor("discharge"+t,15,"GND","reset"+t,12)
+        b.mux("reset"+t,"STOP",node)
         for control, fast, slow, src in [("ATTACK",2,100,"charge"+t),("DECAY",20,"1M","GND")]:
             key=control+t
             b.resistor(key+"slow",slow,src,node)
@@ -246,15 +279,13 @@ def imprint(b):
             b.mux(key+"port",control+"fast",node)
         b.rc(node+"store","C1u",node+" to GND",8)
         if b.v=="B":
-            b.amp("live"+t,node)
             b.resistor("holdR"+t,1,"live"+t,"sample"+t,8)
             b.mux("sample"+t,"TRACK","held"+t)
             b.part("memory"+t,"path","laneStore","passive","Frozen envelope","held"+t+" to GND",
                    limits={"V":50},stress=8)
             b.resistor("startup"+t,1,"GND","zero"+t,8)
             b.mux("zero"+t,"STOP","held"+t)
-            node="held"+t
-        b.amp("contour"+t,node)
+            b.amp("contour"+t,"held"+t)
         if b.v=="A":
             b.resistor("safe"+t,1,label,label+"safe",8)
             b.mux(label+"safe",b.neg("FLIP"),"route"+t)
@@ -273,6 +304,12 @@ def imprint(b):
     b.invert("ENV",[("negativeEnv","R51")],"R51")
     if b.v=="A":
         b.number("Reversed bass","5 − 1",4,"carrier band","Direct SHIFT, FLIP held and lowest envelope alone")
+    b.number("Negative half-cycle","(11.3/51 − 3/100)/(2/51 + 1/100 + 1/3000)",
+             (11.3/51-.03)/(2/51+.01+1/3000),"V at +","Each band at −3 V, nominal resistors, ideal enabled switch")
+    b.number("Zero-store turn-on","(11.3/51)/(2/51 + 1/100) × 100/3000",
+             (11.3/51)/(2/51+.01)/30,"V voice","Deliberate input threshold above silence. Weak attacks can be missed")
+    b.number("Startup discharge","6.91 × 1.865 kΩ × 1.1 µF",6.91*1.865*1.1,"ms",
+             "0.1% at 350 Ω assumed switch resistance, qualify STOP width separately")
     b.number("Isolated band corners","1/(2π × 100 kΩ × 10 nF)",159.155,"Hz","Other isolated poles 723 and 3386 Hz, buffered middle poles")
     b.number("Fast charge","(350 Ω + 2.55 kΩ ∥ 100 kΩ) × 1 µF",2.8366,"ms","350 Ω assumed switch, continuously enabled, ignore concurrent bleed")
     b.number("Low band injection","3 × (3/5) × 20/51",.70588,"V peak","3 V held peak and 3 V corresponding carrier before overlap or loading")

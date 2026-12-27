@@ -2,13 +2,13 @@
 
 PATH = {
 41: ("Choose which source occupies each part of a cycle",
-    "Lift the crossing detector above ground. Store the old ramp, compare the next ramp to its scaled copy and slew a complementary gain command.",
-    "LM393B → READ → TMUX sample → ZERO → ramp comparator → AD633 error integrator → paired 2164 servos → JOIN",
+    "Lift the crossing detector above ground. Store the old ramp, compare the next ramp to its scaled copy and slew a complementary gain command. An independent ramp deadline switches JOIN to buffered A on loss.",
+    "LM393B → READ → TMUX sample → ZERO → ramp comparator → AD633 error integrator → paired 2164 servos → VALID selector → JOIN",
     "Allow two complete arrivals after reset. READ ≈26 µs, ZERO ≈70 µs. Use 80…250 Hz with single clean crossings. Ignore transitions in the strobes.",
     "STOP discharges ramp and memory. Allow the 100 ms nominal POR and discard the first interval. Before VALID the insert is shut.",
     "Source motion continues through both strobes. WIDTH plus W-CV is live, so fast modulation can split a window. SHIFT moves the trigger independently.",
-    "Overwidth reaches the next crossing. A lost clock leaves a rising ramp that eventually rails. Return to a valid period for three cycles.",
-    "Zero width inhibits the window apart from comparator and product errors. Without arrivals expect A after the stored window expires."),
+    "Overwidth can span the entire period. FRESH falls near 7.89 V ramp, before saturation. LOST clears VALID and ARMED. The first returning READ skips acquisition, ZERO clears LOST, the second arrival arms and the third edits.",
+    "Zero width inhibits the window apart from comparator and product errors. With no arrivals the independent bypass returns A within the proposed 19 ms limit, even if the threshold remains high."),
 42: ("Resolve upward and downward shifts",
     "Delay the audio branches unequally. Multiply the leading branch by cosine and the lagging branch by sine. Subtract for UP and add for DOWN.",
     "Four first-order all-pass cells → two AD633 products with OTA quadrature → sum and difference → two-ended BLEND",
@@ -27,10 +27,10 @@ PATH = {
     "Closed returns remove that tap from both sums without breaking the phase chain. DRY alone remains available on MIX."),
 44: ("Transfer four contours onto an independent carrier",
     "Separate voice and carrier with corresponding filters. Detect positive peaks, smooth each, scale with the fader, map to a destination and servo its gain.",
-    "Two four-band filter banks → four precision rectifiers and attack/release stores → faders → adjacent switch matrix → four linear 2164 pairs",
+    "Two four-band filter banks → four precision rectifiers with level-shifted comparison and attack/release stores → faders → adjacent switch matrix → four linear 2164 pairs",
     "Nominal clock about 13 kHz. Charge only above the stored voltage. Discharge continuously through the selected resistance.",
-    "Allow at least five release constants after power-up. Lower all four faders during reference startup.",
-    "A new peak charges as decay continues. SHIFT moves all destinations together and drops any contour that falls outside the bank.",
+    "STOP isolates eight sense inputs, inhibits all attack switches and discharges the live envelopes. Require at least 15 ms of STOP after valid rails. Lower faders until references settle.",
+    "A positive band exceeding its buffered live store by about 0.15 V enables charge as decay continues. Negative and zero crossings leave the decay path alone. SHIFT moves all destinations together and drops any contour that falls outside the bank.",
     "Overlapping bands can add in phase. Reduce CARR first. A silent voice should release all channels.",
     "Closed faders suppress their contour. Silence on CARR still permits a positive ENV."),
 45: ("Extract edges the tracking capacitor cannot follow",
@@ -56,7 +56,7 @@ CASES = {
     "With A at 200 Hz and B at 1 V, apply 100 Hz to TRIG, then ground TRIG and finally unplug it.",
     "At quarter width require 100 inserts/s of 2.5 ±0.35 ms, none after grounding and settling, then 200/s after unplugging."),
 "P041-B": ("Pan JOIN and SWAP apart and move the seam across a pair of sustained sounds.",
-    "SWAP restores A plus the level-scaled B less the actual intermediate join. No independent second window can drift.",
+    "SWAP restores A plus the level-scaled B less the selected JOIN, including bypass. No independent second window can drift.",
     "Unequal output phase spoils the reconstruction around a soft edge.",
     "Drive A at 100 Hz and B at 310 Hz, 2 V peak each. Sum both loaded outputs while changing SOFT with WIDTH halfway.",
     "After accounting for 100/101.5 output attenuation require sum error under 0.15 V peak against A + LEVEL × B and one EDGE per cycle."),
@@ -133,7 +133,8 @@ def path_view(key):
             "READ → store ramp → ZERO → restart ramp",
             "period × (WIDTH + W-CV) → threshold vs half ramp → WINDOW",
             "WINDOW − wet → product with reversed SOFT → integrator → wet",
-            "A × (1 − wet) + LEVEL(B) × wet → JOIN",
+            "A × (1 − wet) + LEVEL(B) × wet → edited",
+            "half ramp > deadline → LOST → clear VALID → select A instead of edited → JOIN",
         ]
         if b:
             lines.append("A + LEVEL(B) − JOIN → SWAP")
@@ -157,7 +158,9 @@ def path_view(key):
     elif family=="P044":
         lines = [
             "ATTACK, DECAY vs CLOCK ramp → fast charge and discharge duty",
-            "VOICE → four filters → four peak detectors → four RC followers",
+            "VOICE → four filters → four peak detectors → gated charge → four RC followers",
+            "band vs live store → isolated, lifted comparison → RUN-qualified charge gate",
+            "STOP → isolate comparator paths and discharge all four live stores",
             ("HOLD → four track switches and stores → " if b else "live followers → ")+"BASS, LOWMID, HIMID, AIR",
             "scaled envelopes → 0.22 × sum → ENV",
             "scaled envelopes → "+("FLIP order → " if a else "")+"SHIFT destination → four servo commands",
