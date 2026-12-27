@@ -132,6 +132,40 @@ def storage_cases(r,s,v,parts):
         if v=="B": assert .5*2+.5*4==3
 
 
+def interface_contract(row):
+    controls={c["id"]:c for c in row["controls"]}
+    if row["key"]=="P006-B":
+        patch=row["patch"]
+        assert not re.search(r"\brests?\b",patch,re.I), "empty EXT socket still plays"
+        assert all(word in patch for word in ("EXT","0 V","HIT"))
+        assert controls["tSOURCE"]["states"]==["FDR","EXT"]
+        assert controls["oHIT"]["function"]=="Pulse per rank"
+        assert [controls[f"iCV{i}"]["normal"] for i in range(1,5)]==["0 V"]*4
+    elif row["key"]=="P009-B":
+        knob=controls["kMIN"]
+        assert (knob["label"],knob["role"],knob["range"])==("MIN","continuous","0…5 V")
+        assert not knob["centre_zero"] and not knob["states"]
+        action=knob["function"]
+        assert not re.search(r"\b(ticks?|detents?|steps?|marks?)\b",action,re.I), "plain MIN legend"
+        assert "SCORE exceeds MIN" in action and "NEAR" in action
+
+
+def interface_mutations(rows):
+    for key in ("P006-B","P009-B"):
+        row=deepcopy(next(r for r in rows if r["key"]==key))
+        if key=="P006-B":
+            row["patch"]+=" The empty socket introduces a bass rest."
+        else:
+            knob=next(c for c in row["controls"] if c["id"]=="kMIN")
+            knob["function"]+=", ticks at 0 to 4 agreements"
+        try:
+            interface_contract(row)
+        except AssertionError:
+            continue
+        raise AssertionError("accepted contradictory interface for "+key)
+    print("PASS rejected a silent EXT rank and a five-tick MIN scale")
+
+
 def check():
     main(True)
     rows=json.loads((ROOT/"records.json").read_text())
@@ -158,6 +192,7 @@ def check():
         assert sum(parts.values())==len(needs)==p["fitted"]
         assert max(a["result"] for a in row["calculations"][-2:])<96
         with (ROOT/p["csv"]).open() as f: assert len(list(csv.DictReader(f)))==len(needs)
+        interface_contract(row)
         drivers+=edge_tests.output_paths(row)
         if s==6: edge_tests.held_paths(row)
         if key=="P008-B": edge_tests.fork_reset(row,logic_graph)
@@ -166,6 +201,7 @@ def check():
         if s<=7: storage_cases(row,s,v,parts)
         else: logic_cases(row,s,v)
         print("PASS",key,len(needs),"obligations")
+    interface_mutations(rows)
     assert drivers==52
     edge_tests.mutations(logic_graph)
     print("PASS 52 driver paths, arrival reset skew, MATCH timing, held banks, counter edges and two generator mutations")

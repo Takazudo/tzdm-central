@@ -19,7 +19,7 @@ ACTION = {
     "CUT":"Decision threshold while departing stage ", "V":"Level for stage ",
     "BIAS":"Add signed voltage in SELF only, centre tick at nominal zero",
     "NOW":"Weight newest sample", "AGE":"Weight sample of age ",
-    "MIN":"Set continuous agreement floor in score volts, ticks at 0 to 4 agreements",
+    "MIN":"Set a continuous threshold between SCORE levels. At JUDGE, NEAR goes high if SCORE exceeds MIN.",
     "ROW":"Set Y offset ", "COL":"Set X melody ", "RANGE":"Set ceiling for both banks",
     "LIMIT":"Sample SUM against this threshold on moves",
     "RESET":"Priority reset while high", "CLEAR":"Asynchronous history and result clear",
