@@ -53,13 +53,13 @@ flowchart LR
 
 Drive all eight tracks from the buffered input. At 5 V and 8 kΩ minimum per track the follower supplies 5 mA. Each selected wiper feeds a 1 MΩ discharge and unity tap. At center and +20% track the loading loss is at most 3210/1003210 = 0.32% in the switch scenario. An idle 100 pF tap decays to 0.1% in 691 µs. Verify actual capacitance and listening clicks. The eight 51 kΩ feeds meet at virtual ground. The first inverting sum gives −Σtap and the second gives WET. Bias the final difference amplifier at IN/2 to obtain DRY = IN − WET. Since the taps are one-hot, full scale stays at the source peak in steady state. Brief residuals can overlap. Reject clipping and assess charge spikes.
 
-Eight equal 10 kΩ sections span +REF. Select taps 0–7, so position = 5(i−1)/8 V. At midscale the 20 kΩ Thevenin resistance into 1 MΩ costs 49.5 mV including 210 Ω. With opposing 1% halves add 25 mV. Require an external decoder with thresholds halfway between nominal addresses and delay reading for 1 ms after CLK. No position sample during a break. A shared attentuator after the selection would lose the independent levels.
+Eight equal 10 kΩ sections span +REF. Select taps 0–7, so position = 5(i−1)/8 V. At midscale the 20 kΩ Thevenin resistance into 1 MΩ costs 49.5 mV including 210 Ω. With opposing 1% halves add 25 mV. Require an external decoder with thresholds halfway between nominal addresses and delay reading for 1 ms after CLK. No position sample during a break. A shared attenuator after the selection would lose the independent levels.
 
 ## Controls and ports
 
-Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch directions are proposals pending a continuity check.
+Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch legends are shown up then down. Verify the throw mapping by continuity.
 
-| Stable ID | Legend | Gesture or signal | Range | Default or inactive | Interface | Lamp or switch positions |
+| Stable ID | Legend | Gesture or signal | Range | Default or inactive | Interface | Lamp or up / down |
 | --- | --- | --- | --- | --- | --- | --- |
 | iCLK | CLK | Rising step request | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
 | iRST | RST | High resets and wins over clock | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |

@@ -56,13 +56,13 @@ flowchart LR
 
 At slot one sort the last complete six-way frame. Walk the ascending list in groups anchored to each smallest remaining code. Treat offsets through 32 codes as tied, then order that group numerically by column. This avoids a non-transitive pairwise comparator. Quantize each wiper by retaining the last accepted reading until movement exceeds 12 codes. At the tie boundary, exact ties are deterministic but noise can still shift group membership. Compare fresh startup against prior near-ties. Store the permutation and heights together. The snapshot is immutable until the next lap.
 
-GPIO12–17 enable the six isolated inputs and 18–23 drive G1–6. GPIO24 drives LAP. Disable the old bank for 10 µs, select the new column, light it and schedule its 2 ms G pulse 1 ms later for BUS settling. LAP coincides with the first G. A same-column repeat still retriggers. BUS uses a 1 MΩ bleed and split feedback driver. With 100 pF stray the driven node settles in roughly 7 × 1.21 kΩ × 100 pF = 0.85 µs. The split feedback dominates. Reject mapping the sorted index directly to G instead of the original column.
+GPIO12–17 enable the six isolated inputs and 18–23 drive G1–6. GPIO24 drives LAP. Disable the old bank for 10 µs, select the new column, light it and schedule its 2 ms G pulse 1 ms later for BUS settling. LAP coincides with the first G. A same-column repeat still retriggers. Suppress a manual reset transition until all accepted input levels are stable. BUS uses a 1 MΩ bleed and split feedback driver. With 100 pF stray the driven node settles in roughly 7 × 1.21 kΩ × 100 pF = 0.85 µs. The split feedback dominates. With 210 Ω switching and 1 kΩ isolation the 5 V DC loading error is 6.04 mV before the input load and offset. The 20 mV test target includes both. Reject mapping the sorted index directly to G instead of the original column.
 
 ## Controls and ports
 
-Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch directions are proposals pending a continuity check.
+Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch legends are shown up then down. Verify the throw mapping by continuity.
 
-| Stable ID | Legend | Gesture or signal | Range | Default or inactive | Interface | Lamp or switch positions |
+| Stable ID | Legend | Gesture or signal | Range | Default or inactive | Interface | Lamp or up / down |
 | --- | --- | --- | --- | --- | --- | --- |
 | iCLK | CLK | Rising step request | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
 | iRST | RST | High resets and wins over clock | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |

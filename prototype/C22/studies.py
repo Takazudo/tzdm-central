@@ -261,11 +261,11 @@ CELL = """Use SSI2164S-TU in AB mode. Each used current input has a 51 kΩ feed 
 NOTES = {
     106: """At slot one sort the last complete six-way frame. Walk the ascending list in groups anchored to each smallest remaining code. Treat offsets through 32 codes as tied, then order that group numerically by column. This avoids a non-transitive pairwise comparator. Quantize each wiper by retaining the last accepted reading until movement exceeds 12 codes. At the tie boundary, exact ties are deterministic but noise can still shift group membership. Compare fresh startup against prior near-ties. Store the permutation and heights together. The snapshot is immutable until the next lap.
 
-GPIO12–17 enable the six isolated inputs and 18–23 drive G1–6. GPIO24 drives LAP. Disable the old bank for 10 µs, select the new column, light it and schedule its 2 ms G pulse 1 ms later for BUS settling. LAP coincides with the first G. A same-column repeat still retriggers. BUS uses a 1 MΩ bleed and split feedback driver. With 100 pF stray the driven node settles in roughly 7 × 1.21 kΩ × 100 pF = 0.85 µs. The split feedback dominates. Reject mapping the sorted index directly to G instead of the original column.""",
+GPIO12–17 enable the six isolated inputs and 18–23 drive G1–6. GPIO24 drives LAP. Disable the old bank for 10 µs, select the new column, light it and schedule its 2 ms G pulse 1 ms later for BUS settling. LAP coincides with the first G. A same-column repeat still retriggers. Suppress a manual reset transition until all accepted input levels are stable. BUS uses a 1 MΩ bleed and split feedback driver. With 100 pF stray the driven node settles in roughly 7 × 1.21 kΩ × 100 pF = 0.85 µs. The split feedback dominates. With 210 Ω switching and 1 kΩ isolation the 5 V DC loading error is 6.04 mV before the input load and offset. The 20 mV test target includes both. Reject mapping the sorted index directly to G instead of the original column.""",
     107: """Drive all eight tracks from the buffered input. At 5 V and 8 kΩ minimum per track the follower supplies 5 mA. Each selected wiper feeds a 1 MΩ discharge and unity tap. At center and +20% track the loading loss is at most 3210/1003210 = 0.32% in the switch scenario. An idle 100 pF tap decays to 0.1% in 691 µs. Verify actual capacitance and listening clicks. The eight 51 kΩ feeds meet at virtual ground. The first inverting sum gives −Σtap and the second gives WET. Bias the final difference amplifier at IN/2 to obtain DRY = IN − WET. Since the taps are one-hot, full scale stays at the source peak in steady state. Brief residuals can overlap. Reject clipping and assess charge spikes.
 
-Eight equal 10 kΩ sections span +REF. Select taps 0–7, so position = 5(i−1)/8 V. At midscale the 20 kΩ Thevenin resistance into 1 MΩ costs 49.5 mV including 210 Ω. With opposing 1% halves add 25 mV. Require an external decoder with thresholds halfway between nominal addresses and delay reading for 1 ms after CLK. No position sample during a break. A shared attentuator after the selection would lose the independent levels.""",
-    108: """Generate HALF with equal 51 kΩ legs and a buffer. Each buffered wiper X also drives a unity inverter referred to HALF, hence M = 2 HALF − X. The lever chooses X or M. After selection W is the chosen voltage and D = 2 HALF − W. The open lever and selector break discharge toward direct low. Check contact bounce under audio and reject a reversed throw.
+Eight equal 10 kΩ sections span +REF. Select taps 0–7, so position = 5(i−1)/8 V. At midscale the 20 kΩ Thevenin resistance into 1 MΩ costs 49.5 mV including 210 Ω. With opposing 1% halves add 25 mV. Require an external decoder with thresholds halfway between nominal addresses and delay reading for 1 ms after CLK. No position sample during a break. A shared attenuator after the selection would lose the independent levels.""",
+    108: """Generate HALF with equal 51 kΩ legs and a buffer. Each buffered wiper X also drives a unity inverter referred to HALF, hence M = 2 HALF − X. The lever chooses X or M. After selection W is the chosen voltage and D = 2 HALF − W. For the unfiltered path the selected target is W. The open lever and selector break discharge toward direct low. Check contact bounce under audio and reject a reversed throw.
 
 Give each polarity its own reference cell with −5 V through 51 kΩ. The companion demand W or D enters the servo minus node through another 51 kΩ. When reference current exceeds demand the amplifier drives the shared VC upward through a positive diode and 4.7 kΩ. The cell currents fall until gain ≈ demand/5. Clamp the summing node with back-to-back paths through BAV99 and integrate with 100 pF. Three VC inputs at 9 kΩ minimum appear as 3 kΩ. To reach 3.3 V control requires about 3.3 × (1+4.7/3) + 0.8 = 9.27 V. Check output swing, loop stability and recovery from exact zero. Resistor ratios alone contribute up to 0.20% per pair. A simple linear voltage into the exponential gain pins would give a deep hole at center.
 
@@ -275,9 +275,9 @@ With w = W/5, L = (1−w)A + wB and R = wA + (1−w)B. Sum like-side currents fr
 Drive each track between the buffered input and its own buffered return. A second bank selects one isolated wiper. Its fraction f gives BLEND = (1−f)IN + fR. Even at opposite ±5 V ends, 10 V / 8 kΩ = 1.25 mA per track, ≤5 mA common drive and 12.5 mW per track. Check actual track derating. At mid travel the 1 MΩ load with 3 kΩ source, 1 kΩ isolation and 210 Ω switch loses 0.42%. This passive interpolation replaces a switched control and OTA pair to avoid transconductance scale and bias matching errors. It trades those errors for wiper noise. Compare this candidate during electrical review.
 
 A valid TICK qualified by RUN fires the non-retriggerable CD74HC221 at true Q pin 13. Duration estimate 0.7 × 37.4 kΩ × 10 nF = 262 µs. Check actual width, since the retained guaranteed timing example uses different components. HIT leads the settled send by the decoder delay. Reject an edge during reset, including clear release into a high clock.""",
-    110: """Start on source one at unity without NEXT. No prediction exists until the second accepted edge, which cuts to two and pulses NEXT. Thereafter use the preceding complete interval T. Snapshot outgoing f and arm onset T(1−f). Within the fade u = elapsed since onset / (Tf), clipped to [0,1]. For f = 0 cut only on the edge. An early edge completes outstanding gain or forces a cut if onset has not fired. A late edge leaves the incoming signal alone at unity until the logical advance. The lamp follows clock ownership. Use an issued flag per outgoing step. Emit NEXT at onset once, never again on completion. At an exact deadline tie, process the edge first. A second onset within 3 ms of a pulse is serialized after 2 ms high and 1 ms low, keeping pulse count with bounded timing error. Reject timing if exact coincident onsets must be represented independently on one wire.
+    110: """Start on source one at unity without NEXT. No prediction exists until the second accepted edge, which cuts to two and pulses NEXT. Thereafter use the preceding complete interval T. Snapshot outgoing f and arm onset T(1−f). Within the fade u = elapsed since onset / (Tf), clipped to [0,1]. For f = 0 cut only on the edge. If the nonzero time setting spans less than two 50 µs updates, quantize the onset to one tick before the edge or use an immediate cut at zero. An early edge completes outstanding gain or forces a cut if onset has not fired. A late edge leaves the incoming signal alone at unity until the logical advance. The lamp follows clock ownership. Use an issued flag per outgoing step. Emit NEXT at onset once, never again on completion. At an exact deadline tie, process the edge first. A second onset within 3 ms of a pulse is serialized after 2 ms high and 1 ms low, keeping pulse count with bounded timing error. Reject timing if exact coincident onsets must be represented independently on one wire.
 
-GPIO12–17 and 18–23 select X and Y, 24 drives NEXT. Keep the incoming bank selected through the swap. Mute the outgoing side, open it for 10 µs and preload the following source before increasing its gain. Each bank spans six inputs. Sharing the middle package across banks fits 12 channels in three packages. Servo-free control uses VC = min(2.499, −0.660 log10(g)) V for gain g, with 2.499 V for zero. A half gain needs 0.199 V. Nominal floor 10^(−2.499/0.660) ≈ 0.000164. At 9 kΩ control input the DAC supplies 0.278 mA. Gain law and temperature errors can spoil the sum. For a 25 °C change a 3300 ppm/°C slope variation implies about 8.25% change in dB scaling. Check equal signals for a midpoint dip and calibrate both cells before considering use. A switch-only handoff cannot create the requested overlap.""",
+GPIO12–17 and 18–23 select X and Y, 24 drives NEXT. Keep the incoming bank selected through the swap. At full travel the first incoming increment waits for the bank change. Set a 100 µs transition latency ceiling. Mute the outgoing side, open it for 10 µs and preload the following source before increasing its gain. Each bank spans six inputs. Sharing the middle package across banks fits 12 channels in three packages. Servo-free control uses VC = min(2.499, −0.660 log10(g)) V for gain g, with 2.499 V for zero. A half gain needs 0.199 V. Nominal floor 10^(−2.499/0.660) ≈ 0.000164. At 9 kΩ control input the DAC supplies 0.278 mA. Gain law and temperature errors can spoil the sum. For a 25 °C change a 3300 ppm/°C slope variation implies about 8.25% change in dB scaling. Check equal signals for a midpoint dip and calibrate both cells before considering use. A switch-only handoff cannot create the requested overlap.""",
 }
 
 CHANGE = {
@@ -288,13 +288,13 @@ CHANGE = {
     ],
     107: [
         "Raw followers feed all eight OUT drivers directly. Inactive jacks tend to zero.",
-        "With TAIL down or INIT active, all eight sampling switches track raw followers, clearing idle memories. Up admits only the selected track. HOLD and /L feed a NAND per memory. Hold through the break. Keep two 10 nF C0G capacitors at each local driver input. With a 1.5 kΩ limiter and 210 Ω switch, 0.1% settling takes 6.91 × 1725 Ω × 21 nF ≈ 250 µs including resistor tolerance. Charge injection of 4.4 pC would step 19 nF by 0.23 mV. Total leakage above 0.54 nA fails 20 mV over 700 ms. Measure contamination, switch and buffer contribution. Live subtraction excludes all held outputs. At rest a held value drifts. Require reset or TAIL down to clear it.",
+        "With TAIL down or INIT active, all eight sampling switches track raw followers, clearing idle memories. Up admits only the selected track. HOLD and /L feed a NAND per memory. Hold through the break. Keep two 10 nF C0G capacitors at each local driver input. With a 1.5 kΩ limiter and 210 Ω switch, 0.1% settling takes 6.91 × 1725 Ω × 21 nF ≈ 250 µs including resistor tolerance. Charge injection of 4.4 pC would step 19 nF by 0.23 mV. Total leakage above 0.54 nA fails 20 mV over 700 ms. Measure contamination, switch and buffer contribution. The active hold path has a nominal 4.65 kHz corner at 20 nF and 1.71 kΩ, even with TAIL down. Use this option for CV and check high-frequency loss before sending audio. Live subtraction excludes all held outputs. At rest a held value drifts. Require reset or TAIL down to clear it.",
         "Take the common wet signal after polarity restoration, before individual drivers. WET remains independent of patch jack loads.",
     ],
     108: [
         "Take target directly as W. Level changes track the selected control during the beat.",
         "A separate difference amplifier uses L/2 at plus, R at minus and equal 51 kΩ feedback to form 2(L/2)−R. Center sends equal audio to the stereo pair and ideally none to DIFF.",
-        "Filter only the selected target with 1 kΩ plus the 100 kΩ rheostat into 1 µF, followed by a follower. Nominal τ spans 1–101 ms. A 10 ms step at maximum reaches only 9.43% of the change. Reset changes the target immediately and leaves the capacitor to follow it. Verify bias loss and end contact continuity.",
+        "Filter only the selected target with 1 kΩ plus the 100 kΩ rheostat into 1 µF, followed by a follower. Nominal τ spans 1–101 ms. At the 20% high track case and a 1.1 µF capacitor, τ rises to 133.1 ms. A 10 ms step at maximum reaches only 9.43% of the change. Reset changes the target immediately and leaves the capacitor to follow it. Verify bias loss and end contact continuity.",
     ],
     109: [
         "BLEND feeds OUT directly. Empty active R uses the local dry normal.",
@@ -446,7 +446,7 @@ def report(row, b):
             "Range",
             "Default or inactive",
             "Interface",
-            "Lamp or switch positions",
+            "Lamp or up / down",
         ],
         [
             [
@@ -545,7 +545,7 @@ def report(row, b):
 
 ## Controls and ports
 
-Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch directions are proposals pending a continuity check.
+Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch legends are shown up then down. Verify the throw mapping by continuity.
 
 {front}
 
@@ -639,6 +639,8 @@ def summary(rows):
 
 [Electrical review and sourcing](evidence.md) · [15 circuit and control manifests](records.json) · [Independent obligations](recipes.json)
 
+[Panel interface manifest](interfaces.csv) · 286 rows with source keys, editable legends, priorities, normals, switch captions, lamp behavior and part identity. Regenerate after any change to the authoring data. Switch captions are in up then down order. For a fader at 0° use 3 high and 1 low, reversing the terminals for 180° to keep the gesture upward.
+
 For panel comparison take each record’s controls, including priority, role, label, states, normal and instance. Join instance to population.lines for the proposed part. The two arrangements share that complete set. Preserve the stable ID if shortening a legend. Never combine A and B. Only the panel varies between Compact and Play.
 
 Run from the repository root with Python 3.10 or newer.
@@ -649,6 +651,8 @@ python3 -B prototype/C22/test.py
 python3 prototype/circuit-tools/test.py
 python3 prototype/shared/check.py --circuit C22
 ```
+
+With the [panel dependencies](../panel-tools/README.md) installed, add `--panel` to the local test for direct adapter profile and signal direction checks.
 
 Omit --check to regenerate only this directory from the candidate register, version specifications and shared recipes. The CSV has one row per physical obligation. Group quantities repeat and must never be summed. IC capacity includes fixed devices as one service slot. Connector pairs are separate from bypass and IC counts. Evidence dates belong to their own sources. Table calculations and structural tests do not simulate or measure a circuit.
 """

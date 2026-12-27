@@ -1,5 +1,6 @@
 """Independent event and population checks. No sampled audio or firmware."""
 
+import csv
 import json
 import math
 from collections import Counter
@@ -95,6 +96,42 @@ def witnesses():
     assert (4 * 0.5, 4 * 0.5 + 2 * 0.5) == (2, 3)
 
 
+def panel_contract(rows):
+    # Use only the panel consumer's electrical profile and directed path checks.
+    from importlib import import_module
+    import sys
+
+    adapter = import_module("prototype.panel-tools.adapter") if "--panel" in sys.argv else None
+    with (HERE / "interfaces.csv").open(newline="") as source:
+        entries = list(csv.DictReader(source))
+    interfaces = {(e["version"], e["source"]): e for e in entries}
+    assert len(interfaces) == len(entries) == 286
+    paths = {
+        106: ["sR1", "time", "route", "oBUS"],
+        107: ["iIN", "sLV5", "route", "oOUT5"],
+        108: ["iA", "route", "oL"],
+        109: ["iR3", "sSEND3", "route", "oOUT"],
+        110: ["sFADE6", "time", "route", "oOUT"],
+    }
+    for row in rows:
+        k = row["key"]
+        controls = {c["id"]: c for c in row["controls"]}
+        if adapter:
+            adapter.signal_paths(row, controls, [paths[int(k[1:4])]])
+        for key, c in controls.items():
+            line = interfaces[k, key]
+            assert line["label"] == c["label"] and line["instance"] == c["instance"]
+            if adapter:
+                adapter.check_profile(key, adapter.KINDS[c["role"]], line["mpn"], c["centre_zero"])
+            if key.startswith("t"):
+                assert (
+                    [line["up"], line["down"]]
+                    == c["states"]
+                    == (["HOLD", "CLEAR"] if key == "tTAIL" else ["MIRROR", "DIRECT"])
+                )
+                assert all(len(s) <= 7 for s in c["states"])
+
+
 def check(row, plan):
     key = row["key"]
     check_circuit(row, catalog()[1][key])
@@ -165,6 +202,7 @@ if __name__ == "__main__":
     plans = json.loads((HERE / "recipes.json").read_text())
     rows = json.loads((HERE / "records.json").read_text())
     assert len(rows) == len(plans) == 15
+    panel_contract(rows)
     for row in rows:
         k = row["key"]
         used = check(row, plans[k])

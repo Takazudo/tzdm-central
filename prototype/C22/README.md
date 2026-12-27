@@ -22,6 +22,8 @@
 
 [Electrical review and sourcing](evidence.md) · [15 circuit and control manifests](records.json) · [Independent obligations](recipes.json)
 
+[Panel interface manifest](interfaces.csv) · 286 rows with source keys, editable legends, priorities, normals, switch captions, lamp behavior and part identity. Regenerate after any change to the authoring data. Switch captions are in up then down order. For a fader at 0° use 3 high and 1 low, reversing the terminals for 180° to keep the gesture upward.
+
 For panel comparison take each record’s controls, including priority, role, label, states, normal and instance. Join instance to population.lines for the proposed part. The two arrangements share that complete set. Preserve the stable ID if shortening a legend. Never combine A and B. Only the panel varies between Compact and Play.
 
 Run from the repository root with Python 3.10 or newer.
@@ -32,5 +34,7 @@ python3 -B prototype/C22/test.py
 python3 prototype/circuit-tools/test.py
 python3 prototype/shared/check.py --circuit C22
 ```
+
+With the [panel dependencies](../panel-tools/README.md) installed, add `--panel` to the local test for direct adapter profile and signal direction checks.
 
 Omit --check to regenerate only this directory from the candidate register, version specifications and shared recipes. The CSV has one row per physical obligation. Group quantities repeat and must never be summed. IC capacity includes fixed devices as one service slot. Connector pairs are separate from bypass and IC counts. Evidence dates belong to their own sources. Table calculations and structural tests do not simulate or measure a circuit.

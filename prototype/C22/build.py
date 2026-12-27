@@ -1,7 +1,8 @@
 """Expand fifteen independent functional requests into the v1 evidence format."""
 
 import json
-import math
+import csv
+import io
 import sys
 from pathlib import Path
 from runpy import run_path
@@ -325,7 +326,13 @@ class Build:
     def switch(self, label, action, states, wiring):
         cid = "t" + label
         self.control(
-            cid, "hand", action, "maintained ON–ON", states[0], "contact at signal level", states
+            cid,
+            "hand",
+            action,
+            "maintained ON–ON",
+            states[1] + " suggested, physical position retained",
+            "contact at signal level",
+            states,
         )
         self.local(cid, "hand", "C908280", "front", ROLES["t"], wiring, control=cid)
 
@@ -576,7 +583,7 @@ class Build:
             self.switch(
                 "TAIL",
                 "Choose refresh behavior",
-                ["down · clear idle sends", "up · keep last sample"],
+                ["HOLD", "CLEAR"],
                 "2 TAIL, 1 ground, 3 +5 V via 1k",
             )
             self.rc("tailDrive", "hand", R1, "contact limit", "5V to throw 3")
@@ -668,7 +675,7 @@ class Build:
             self.switch(
                 "SWP" + k,
                 "Reflect only weight " + k,
-                ["down · direct", "up · mirror"],
+                ["MIRROR", "DIRECT"],
                 "2 W" + k + ", 1 buffered X" + k + ", 3 mirror M" + k,
             )
             self.rc("protect" + k, "hand", R1, "switch isolation", "W" + k + " to select " + k)
@@ -969,6 +976,55 @@ class Build:
         return row, text + "\n" + api["table"](row)
 
 
+def interfaces(rows):
+    buffer = io.StringIO(newline="")
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(
+        [
+            "version",
+            "source",
+            "label",
+            "role",
+            "priority",
+            "function",
+            "range",
+            "normal",
+            "load",
+            "up",
+            "down",
+            "lamp",
+            "block",
+            "instance",
+            "mpn",
+            "order_code",
+        ]
+    )
+    for key, row in rows.items():
+        by_id = {instance: line for line in row["population"]["lines"] for instance in line["instances"]}
+        for c in row["controls"]:
+            line = by_id[c["instance"]]
+            writer.writerow(
+                [
+                    key,
+                    c["id"],
+                    c["label"],
+                    c["role"],
+                    c["priority"],
+                    c["function"],
+                    c["range"],
+                    c["normal"],
+                    c["load"],
+                    *(c["states"] or ["", ""]),
+                    c["lamp"],
+                    c["block"],
+                    c["instance"],
+                    line["mpn"],
+                    line["order_code"],
+                ]
+            )
+    return buffer.getvalue()
+
+
 def files():
     rows, plans = {}, {}
     for key, expected in catalog()[1].items():
@@ -981,6 +1037,7 @@ def files():
         yield row["analysis"], md
         yield row["population"]["csv"], api["expanded_csv"](row)
     assert len(rows) == 15
+    yield "interfaces.csv", interfaces(rows)
     yield "README.md", summary(list(rows.values()))
     for name, data in [("records", list(rows.values())), ("recipes", plans)]:
         yield name + ".json", json.dumps(data, ensure_ascii=False, indent=2) + "\n"

@@ -51,7 +51,7 @@ flowchart LR
 | Impedance | Keep high impedance wipers, storage, feedback and sense nodes on Front. Cross only supplies, conditioned logic. |
 | Depth with cable | Two boards. Allow about 43.3 mm through the rear plug and 53 mm including bend by 3U precedent. Cable and mating tolerances unverified. |
 
-Generate HALF with equal 51 kΩ legs and a buffer. Each buffered wiper X also drives a unity inverter referred to HALF, hence M = 2 HALF − X. The lever chooses X or M. After selection W is the chosen voltage and D = 2 HALF − W. The open lever and selector break discharge toward direct low. Check contact bounce under audio and reject a reversed throw.
+Generate HALF with equal 51 kΩ legs and a buffer. Each buffered wiper X also drives a unity inverter referred to HALF, hence M = 2 HALF − X. The lever chooses X or M. After selection W is the chosen voltage and D = 2 HALF − W. For the unfiltered path the selected target is W. The open lever and selector break discharge toward direct low. Check contact bounce under audio and reject a reversed throw.
 
 Give each polarity its own reference cell with −5 V through 51 kΩ. The companion demand W or D enters the servo minus node through another 51 kΩ. When reference current exceeds demand the amplifier drives the shared VC upward through a positive diode and 4.7 kΩ. The cell currents fall until gain ≈ demand/5. Clamp the summing node with back-to-back paths through BAV99 and integrate with 100 pF. Three VC inputs at 9 kΩ minimum appear as 3 kΩ. To reach 3.3 V control requires about 3.3 × (1+4.7/3) + 0.8 = 9.27 V. Check output swing, loop stability and recovery from exact zero. Resistor ratios alone contribute up to 0.20% per pair. A simple linear voltage into the exponential gain pins would give a deep hole at center.
 
@@ -59,24 +59,24 @@ With w = W/5, L = (1−w)A + wB and R = wA + (1−w)B. Sum like-side currents fr
 
 ## Controls and ports
 
-Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch directions are proposals pending a continuity check.
+Stable IDs keep the original legends. All faders move upward for more. Lamp drive follows the logical address. Switch legends are shown up then down. Verify the throw mapping by continuity.
 
-| Stable ID | Legend | Gesture or signal | Range | Default or inactive | Interface | Lamp or switch positions |
+| Stable ID | Legend | Gesture or signal | Range | Default or inactive | Interface | Lamp or up / down |
 | --- | --- | --- | --- | --- | --- | --- |
 | iCLK | CLK | Rising step request | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
 | iRST | RST | High resets and wins over clock | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path | — |
 | iA | A | Left at low direct weight | ±4 V | 0 V | 1 MΩ shunt, source ≤100 Ω | — |
 | iB | B | Right at low direct weight | ±4 V | 0 V | 1 MΩ shunt, source ≤100 Ω | — |
 | sPAN1 | PAN1 | Raise to exchange A and B when direct | up increases weight 0–1 | physical position, no detent | 10 kΩ linear | Lit while lane 1 owns the beat, independent of level |
-| tSWP1 | SWP1 | Reflect only weight 1 | maintained ON–ON | down · direct | contact at signal level | down · direct / up · mirror |
+| tSWP1 | SWP1 | Reflect only weight 1 | maintained ON–ON | DIRECT suggested, physical position retained | contact at signal level | MIRROR / DIRECT |
 | sPAN2 | PAN2 | Raise to exchange A and B when direct | up increases weight 0–1 | physical position, no detent | 10 kΩ linear | Lit while lane 2 owns the beat, independent of level |
-| tSWP2 | SWP2 | Reflect only weight 2 | maintained ON–ON | down · direct | contact at signal level | down · direct / up · mirror |
+| tSWP2 | SWP2 | Reflect only weight 2 | maintained ON–ON | DIRECT suggested, physical position retained | contact at signal level | MIRROR / DIRECT |
 | sPAN3 | PAN3 | Raise to exchange A and B when direct | up increases weight 0–1 | physical position, no detent | 10 kΩ linear | Lit while lane 3 owns the beat, independent of level |
-| tSWP3 | SWP3 | Reflect only weight 3 | maintained ON–ON | down · direct | contact at signal level | down · direct / up · mirror |
+| tSWP3 | SWP3 | Reflect only weight 3 | maintained ON–ON | DIRECT suggested, physical position retained | contact at signal level | MIRROR / DIRECT |
 | sPAN4 | PAN4 | Raise to exchange A and B when direct | up increases weight 0–1 | physical position, no detent | 10 kΩ linear | Lit while lane 4 owns the beat, independent of level |
-| tSWP4 | SWP4 | Reflect only weight 4 | maintained ON–ON | down · direct | contact at signal level | down · direct / up · mirror |
+| tSWP4 | SWP4 | Reflect only weight 4 | maintained ON–ON | DIRECT suggested, physical position retained | contact at signal level | MIRROR / DIRECT |
 | sPAN5 | PAN5 | Raise to exchange A and B when direct | up increases weight 0–1 | physical position, no detent | 10 kΩ linear | Lit while lane 5 owns the beat, independent of level |
-| tSWP5 | SWP5 | Reflect only weight 5 | maintained ON–ON | down · direct | contact at signal level | down · direct / up · mirror |
+| tSWP5 | SWP5 | Reflect only weight 5 | maintained ON–ON | DIRECT suggested, physical position retained | contact at signal level | MIRROR / DIRECT |
 | oL | L | left speaker feed | ±4 V | continues with step one on reset | ≥100 kΩ, ≤500 pF including cable, one destination | — |
 | oR | R | right speaker feed | ±4 V | continues with step one on reset | ≥100 kΩ, ≤500 pF including cable, one destination | — |
 
