@@ -8,7 +8,7 @@ The stronger peaks should exchange outputs on polarity reversal. Each socket bre
 
 BLEND lights on positive excursions of the crossfade. DEPTH needs a positive scaled R-CV. A dark stem can mean a negative input. DEPTH can light while the internal carrier is disconnected.
 
-**Choose by ear.** Choose A when another instrument owns the shift. Core cannot reverse handedness this way. A single replaced phase or a drifting pair may destroy rejection.
+**Curation.** Choose A when another instrument owns the shift. Core cannot reverse handedness this way. A single replaced phase or a drifting pair may destroy rejection.
 
 ## Compare the same patch
 

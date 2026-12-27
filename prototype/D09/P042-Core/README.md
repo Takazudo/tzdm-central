@@ -8,7 +8,7 @@ At a measured 100 Hz shift, seek 1100 and 900 Hz. BLEND should take BOTH from DO
 
 BLEND lights on positive excursions of the crossfade. DEPTH needs a positive scaled R-CV. A dark stem can mean a negative input.
 
-**Choose by ear.** Use Core for two independent destinations without an external carrier pair. Defer precise interval work if the oscillator falls short of 100 Hz or the opposite image leaks.
+**Curation.** Use Core for two independent destinations without an external carrier pair. Defer precise interval work if the oscillator falls short of 100 Hz or the opposite image leaks.
 
 ## Compare the same patch
 

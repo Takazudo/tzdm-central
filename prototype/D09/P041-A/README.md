@@ -8,7 +8,7 @@ Expect two A cycles per EDGE. Pull TRIG and the switched tip should restore one 
 
 Read the two red stems as manual positions. Neither shows the W-CV sum, the actual window nor an accepted arrival. Watch EDGE for timing.
 
-**Choose by ear.** Choose A over Core when accents must stay put through a pitch bend. Avoid noisy timing sources until extra crossings and recovery have been checked.
+**Curation.** Choose A over Core when accents must stay put through a pitch bend. Avoid noisy timing sources until extra crossings and recovery have been checked.
 
 ## Compare the same patch
 

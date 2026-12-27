@@ -8,7 +8,7 @@ The long ramp should change sides. Compare 25 and 50 Hz at equal height. Look fo
 
 UP and DOWN lamps show manual requests alone. RASP lights on positive returned signal. A dark return can still carry negative edges.
 
-**Choose by ear.** Start with Core for independent slopes and a continuous residual. Unlike LOCK it never windows the rasp. Check centring and ringing near the target.
+**Curation.** Start with Core for independent slopes and a continuous residual. Unlike LOCK it never windows the rasp. Check centring and ringing near the target.
 
 ## Compare the same patch
 

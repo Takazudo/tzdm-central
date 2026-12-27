@@ -8,7 +8,7 @@ The former dip should fill. Test each wet tap against DRY. Only the second and s
 
 DRY and the numbered lamps show positive contributions. SWEEP alone displays its manual setting. It cannot show F-CV or SPREAD. Inversion precedes the return tracks, so check the positive half of the new polarity.
 
-**Choose by ear.** Keep A for changing emphasis at a fixed corner, which Core cannot do in one throw. Check clicks before treating FLIP as a rhythmic switch.
+**Curation.** Keep A for changing emphasis at a fixed corner, which Core cannot do in one throw. Check clicks before treating FLIP as a rhythmic switch.
 
 ## Compare the same patch
 
@@ -50,7 +50,7 @@ Both drawings retain the same printed names. Positions below run from up to down
 | TAP6 | unipolar fader | Raise the buffered stage 6 return |
 | SWEEP | unipolar fader | Raise all six corners together |
 | SPREAD | continuous | Lower the last four corners in two steps |
-| IN | input | Excite all six sections unless split |
+| IN | input | Excite all six sections |
 | F-CV | input | Raise the common corner |
 | MIX | output | Sum dry and active taps |
 | WET | output | Sum the three numbered returns alone |

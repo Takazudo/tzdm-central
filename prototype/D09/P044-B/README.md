@@ -8,7 +8,7 @@ The captured shape should remain editable. Its lamps and ENV still follow the fo
 
 The lamps show positive weighted source contours before destination changes. Read them from bass to air even when OUT has moved elsewhere. ENV sums them at 0.22 each. HOLD captures before the faders. A held light can still dim under the hand.
 
-**Choose by ear.** Choose B for carving a still frame. Core loses the sound as the voice decays. Hold duration remains conditional on leakage and acquisition.
+**Curation.** Choose B for carving a still frame. Core loses the sound as the voice decays. Hold duration remains conditional on leakage and acquisition.
 
 ## Compare the same patch
 

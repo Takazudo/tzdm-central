@@ -8,7 +8,7 @@ TAP2 keeps the first player. TAP4 and TAP6 now hear one and three sections of th
 
 DRY and the numbered lamps show positive contributions. SWEEP alone displays its manual setting. It cannot show F-CV or SPREAD.
 
-**Choose by ear.** Choose B for independent material under a shared sweep. Core keeps the longer phase history. Check for a transient when the switched normal opens.
+**Curation.** Choose B for independent material under a shared sweep. Core keeps the longer phase history. Check for a transient when the switched normal opens.
 
 ## Compare the same patch
 

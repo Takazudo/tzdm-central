@@ -8,7 +8,7 @@ Look beyond the first 1100 Hz peak for a weaker 1200 Hz return. Pull LOOP to rem
 
 BLEND lights on positive excursions of the crossfade. DEPTH needs a positive scaled R-CV. A dark stem can mean a negative input. LOOP responds to the positive part of the scaled UP return.
 
-**Choose by ear.** Keep B for a faint climbing echo in frequency. Prefer Core for clean separation. The bounded return still needs a transient stability check.
+**Curation.** Keep B for a faint climbing echo in frequency. Prefer Core for clean separation. The bounded return still needs a transient stability check.
 
 ## Compare the same patch
 

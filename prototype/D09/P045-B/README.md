@@ -8,7 +8,7 @@ Look for high only near positive current limiting. A falling limit, a gentle in-
 
 UP and DOWN lamps show manual requests alone. RASP lights on positive returned signal. A dark return can still carry negative edges.
 
-**Choose by ear.** Keep B when the attack should cue another voice. Core offers no event. The threshold senses steering voltage and may miss real limiting or fire on idle offset.
+**Curation.** Keep B when the attack should cue another voice. Core offers no event. The threshold senses steering voltage and may miss real limiting or fire on idle offset.
 
 ## Compare the same patch
 

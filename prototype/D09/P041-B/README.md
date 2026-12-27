@@ -8,7 +8,7 @@ A should recede from JOIN and emerge on SWAP. Sum the two at matched gain and co
 
 Read the two red stems as manual positions. Neither shows the W-CV sum, the actual window nor an accepted arrival. Watch EDGE for timing.
 
-**Choose by ear.** Keep B for parallel processing of the discarded fragment. Core offers only the edit and its timing pulse. Gain and phase errors can defeat recovery.
+**Curation.** Keep B for parallel processing of the discarded fragment. Core offers only the edit and its timing pulse. Gain and phase errors can defeat recovery.
 
 ## Compare the same patch
 
@@ -48,7 +48,7 @@ Both drawings retain the same printed names. Positions below run from up to down
 | SOFT | unipolar fader | Lengthen both seam transitions |
 | LEVEL | continuous | Raise insert gain from silence to unity |
 | SHIFT | centre click | Move the rising threshold through zero |
-| A | input | Listen between windows. Also time the edits unless TRIG replaces that duty |
+| A | input | Listen between windows. Also time the edits |
 | B | input | Supply the insert before LEVEL |
 | W-CV | input | Add to WIDTH before the period product |
 | JOIN | output | Emit the splice |

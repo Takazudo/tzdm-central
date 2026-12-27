@@ -61,6 +61,14 @@ def test():
         history = json.loads((ROOT / d["width_history"]).read_text())
         text = (ROOT / d["comparison"]).read_text()
         assert all(f"| {label[1:]}" in text for label in ids)
+        assert f"**Curation.** {TAKES[key].choice}" in text
+        table = text.split("## Read the controls", 1)[1].split("## Calculated limits", 1)[0]
+        for item in c["controls"]:
+            assert f"| {item['role']} | {item['function']} |" in table
+        if key.startswith("P041"):
+            assert ("TRIG" in table) == ("iTRIG" in ids)
+        if key.startswith("P043"):
+            assert ("split" in table.lower()) == ("iSPLIT" in ids)
         compact, play = d["layouts"]
         assert d["selected"] == compact["id"] == "Compact" and compact["hp"] < play["hp"]
         assert [r["hp"] for r in d["rejections"]] == list(range(history["lower_hp"], compact["hp"]))

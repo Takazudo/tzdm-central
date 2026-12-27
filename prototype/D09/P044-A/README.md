@@ -8,7 +8,7 @@ Expect a high hiss in FLIP. The two middle destinations exchange too. Reversal p
 
 The lamps show positive weighted source contours before destination changes. Read them from bass to air even when OUT has moved elsewhere. ENV sums them at 0.22 each.
 
-**Choose by ear.** Keep A for contrary motion across the whole spectrum. Core’s adjacent shift cannot send the first band to the fourth. Check switching clicks and destination bleed.
+**Curation.** Keep A for contrary motion across the whole spectrum. Core’s adjacent shift cannot send the first band to the fourth. Check switching clicks and destination bleed.
 
 ## Compare the same patch
 

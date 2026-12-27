@@ -8,7 +8,7 @@ UP now sets both limits. DOWN and D-CV raise the release threshold, cutting the 
 
 UP and DOWN lamps show manual requests alone. RASP lights on positive returned signal. A dark return can still carry negative edges. In LOCK, DOWN still shows its setting even though it now controls release.
 
-**Choose by ear.** Choose A over Core for a gated texture on a symmetric ramp. Avoid slow threshold rides until chatter and release clicks are checked.
+**Curation.** Choose A over Core for a gated texture on a symmetric ramp. Avoid slow threshold rides until chatter and release clicks are checked.
 
 ## Compare the same patch
 

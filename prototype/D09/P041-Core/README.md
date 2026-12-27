@@ -8,7 +8,7 @@ Look for a short shelf at each rising crossing. Its nominal length is 2.5 ms, fa
 
 Read the two red stems as manual positions. Neither shows the W-CV sum, the actual window nor an accepted arrival. Watch EDGE for timing.
 
-**Choose by ear.** Start here for pitch-following edits. A supplies its own clock, saving a timing patch over the independent trigger version. Keep the quarter mark approximate until ramp residue and multiplier offset are measured.
+**Curation.** Start here for pitch-following edits. A supplies its own clock, saving a timing patch over the independent trigger version. Keep the quarter mark approximate until ramp residue and multiplier offset are measured.
 
 ## Compare the same patch
 
@@ -48,7 +48,7 @@ Both drawings retain the same printed names. Positions below run from up to down
 | SOFT | unipolar fader | Lengthen both seam transitions |
 | LEVEL | continuous | Raise insert gain from silence to unity |
 | SHIFT | centre click | Move the rising threshold through zero |
-| A | input | Listen between windows. Also time the edits unless TRIG replaces that duty |
+| A | input | Listen between windows. Also time the edits |
 | B | input | Supply the insert before LEVEL |
 | W-CV | input | Add to WIDTH before the period product |
 | JOIN | output | Emit the splice |

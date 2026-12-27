@@ -8,7 +8,7 @@ The noise should follow the brighter consonants. Compare ENV decay against four 
 
 The lamps show positive weighted source contours before destination changes. Read them from bass to air even when OUT has moved elsewhere. ENV sums them at 0.22 each.
 
-**Choose by ear.** Use Core for a live articulation transfer. Unlike HOLD it always follows the speaker. Broad overlap and the attack threshold can bury quiet consonants.
+**Curation.** Use Core for a live articulation transfer. Unlike HOLD it always follows the speaker. Broad overlap and the attack threshold can bury quiet consonants.
 
 ## Compare the same patch
 

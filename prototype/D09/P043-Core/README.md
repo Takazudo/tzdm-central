@@ -8,7 +8,7 @@ TAP4 by itself should stay roughly level. Equal DRY and TAP2 should lose a movin
 
 DRY and the numbered lamps show positive contributions. SWEEP alone displays its manual setting. It cannot show F-CV or SPREAD.
 
-**Choose by ear.** Choose Core for a single continuous source through six stages. SPLIT adds no new gesture here. Check offsets and cumulative gain error before trusting a deep cancellation.
+**Curation.** Choose Core for a single continuous source through six stages. SPLIT adds no new gesture here. Check offsets and cumulative gain error before trusting a deep cancellation.
 
 ## Compare the same patch
 
@@ -50,7 +50,7 @@ Both drawings retain the same printed names. Positions below run from up to down
 | TAP6 | unipolar fader | Raise the buffered stage 6 return |
 | SWEEP | unipolar fader | Raise all six corners together |
 | SPREAD | continuous | Lower the last four corners in two steps |
-| IN | input | Excite all six sections unless split |
+| IN | input | Excite all six sections |
 | F-CV | input | Raise the common corner |
 | MIX | output | Sum dry and active taps |
 | WET | output | Sum the three numbered returns alone |

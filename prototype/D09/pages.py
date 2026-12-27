@@ -114,7 +114,7 @@ def publish(circuits, records):
         lines = [f"# {name} · {v} · {take.title}", "",
                  "**Proposal on physical hold. Listening, paper and hardware tests have yet to run.**", "",
                  take.action, "", take.listen, "", (lamp+" "+NOTES.get(key, "")).strip(),
-                 "", f"**Choose by ear.** {take.choice}", "", "## Compare the same patch", "",
+                 "", f"**Curation.** {take.choice}", "", "## Compare the same patch", "",
                  decision, "", f"**Try on both fronts.** {take.reject}", ""]
         limits = []
         for j, layout in enumerate(row["layouts"]):
