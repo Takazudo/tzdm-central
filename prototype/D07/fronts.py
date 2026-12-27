@@ -51,9 +51,9 @@ def panel(key, play):
             else:
                 sockets(ports, [6, 17, 28, 39, 50] if a else [7, 19, 39, 52], 108)
             tune(13, 35, 74, 74)
-            put("sDRY", 54.6, 36 if b else 46, "Source")
+            put("sDRY", 54.6, 40 if b else 46, "Source")
             if b:
-                put("sCHOP", 54.6, 88, "Lower gate")
+                put("sCHOP", 54.6, 90, "Lower gate")
         for i, d in enumerate("2357"):
             ref = "sDIV"+d
             put(ref, 23+13*i if play else 6+11.5*i, 45 if play else 35, "Registers", i % 2)
@@ -115,8 +115,8 @@ def panel(key, play):
             if b:
                 put("kPAIR", 10, 71, "Second burst")
             if a:
-                sockets("iS-CV iR-CV iSOURCE", [5.15, 17.2, 30], 91)
-                sockets("oTICKS oGRAIN", [11.2, 23.6], 110)
+                sockets("iS-CV iR-CV iSOURCE", [5.08, 17.16, 30.08], 91)
+                sockets("oTICKS oGRAIN", [11.12, 23.62], 110)
             else:
                 sockets("iS-CV iR-CV", [6, 23], 91)
                 sockets("oTICKS oGRAIN", [13.5, 30], 110)
@@ -140,7 +140,7 @@ def panel(key, play):
         else:
             put("kBASE", 10, 18, "Carriers")
             put("kGAP", 30.3, 18, "Carriers")
-            put("bTRIM", 20.15, 70, "Null")
+            put("bTRIM", 20.15, 72, "Null")
             put("sLEAK", 6, 51, "Spill")
             put("sDRIVE", 34.3, 51, "Multiplier")
             if a:
