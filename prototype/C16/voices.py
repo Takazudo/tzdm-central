@@ -77,7 +77,8 @@ def heel(b):
              1/(2*pi*.001)*10**(-(.47-.047*(2.5+.982*age))/.66),"Hz","BASE halfway, SPAN full, 350 Ω on resistance estimate")
     d=5/6-(.982*5*4.7/104.7 if b.v=="B" else 0)
     b.number("Decay time",f"100 / (1 + 10 × 10^(−{d:.5f}/.66))",100/(1+10*10**(-d/.66)),"ms",
-             "FALL full, DAMP full when fitted. 1 MΩ leakage parallel to variable conductance")
+             ("FALL and DAMP full during the reply." if "sDAMP" in b.ids else "FALL full.")+
+             " 1 MΩ leakage parallel to variable conductance")
     b.number("Age reset residue","2.25 + (5000 − 2.25) exp(−7/.45)",2.25+(5000-2.25)*exp(-7/.45),"mV",
              "Three separate 1 kΩ + 350 Ω dump paths. Includes the 5 µA bias during reset")
     b.number("Worst previous-note contribution","5250 exp(−6/((1.001+.5) × 1.1/3))",
@@ -171,11 +172,14 @@ def grains(b):
     b.number("Carrier rejection","20 log10(1 + (2π × 375000 × 10 µs)²)",20*log(1+(2*pi*3.75)**2,10),"dB",
              "Two independent 10 kΩ × 1 nF poles. Check AM sidebands and aliases")
     factor=.85 if b.v=="A" else .8
-    b.number("Third collision energy",f"{factor}²",factor**2,"relative","EMPTY halfway, first energy unity. CUP enabled when fitted")
+    b.number("Third collision energy",f"{factor}²",factor**2,"relative",
+             "EMPTY halfway, first energy unity."+(" CUP enabled." if "tCUP" in b.ids else ""))
     b.number("Busy frame","96 MHz / 31.25 kHz − 8 × 240 − 640",512,"cycles",
              "Reserve 240 cycles per active slot and 640 for I/O and clipping. Deadline must survive all simultaneous events")
     b.number("Click duration","(8 + 48 × "+("0.75" if b.v=="B" else "0.25")+") / 31250",
-             (44 if b.v=="B" else 20)/31250*1000,"ms","GRAIN quarter, SIZE +2.5 V when fitted. No change in timer intervals")
+             (44 if b.v=="B" else 20)/31250*1000,"ms",
+             ("GRAIN at one quarter with SIZE at +2.5 V." if "iSIZE" in b.ids else "GRAIN at one quarter.")+
+             " No change in timer intervals")
 
 
 def twin(b,n,r,src):

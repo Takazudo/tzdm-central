@@ -73,57 +73,61 @@ def audit(row,i,front):
     print(key,len(front),p["fitted"],len(channels),len(p["links"]),row["calculations"][-1]["result"])
 
 
-def check_guidance(key,inputs,notes,page):
-    for jack,owner in (("SKIN","P077-A"),("RETURN","P079-B"),("FLAM","P080-A")):
-        fitted="i"+jack in inputs
+# Each entry pairs the fitted control with its worked examples and prior bad wording.
+GUIDANCE={
+    "sDAMP":("P076-B",{"Decay time":"FALL full, DAMP full when fitted."}),
+    "iSKIN":("P077-A",{"Clipping":"Too much SKIN or ACC flattens the detector or shell.",
+                       "Comparator low excursion":"SKIN at −3 V has still more margin",
+                       "Tail window":"For SKIN use an external copy of this decay"}),
+    "tCUP":("P078-A",{"Third collision energy":"EMPTY halfway, first energy unity. CUP enabled when fitted"}),
+    "iSIZE":("P078-B",{"Click duration":"GRAIN quarter, SIZE +2.5 V when fitted."}),
+    "iRETURN":("P079-B",{"Clipping":"Use ±3 V maximum on RETURN.",
+                         "Delayed weight":"In B a patched return bypasses this weight"}),
+    "iFLAM":("P080-A",{"Clipping":"Excess FLAM can violate recovery time.",
+                       "Tap spacing":"Mid GAP, full FLAM when fitted"})
+}
+
+
+def check_guidance(key,controls,notes,page):
+    for control,(owner,examples) in GUIDANCE.items():
+        label=control[1:]
+        fitted=control in controls
         assert fitted==(key==owner)
         for field,text in notes.items():
             # A feedback return is legitimate. A patched return requires the jack.
-            if not fitted and (jack in text or (jack=="RETURN" and "patched return" in text.lower())):
-                raise ValueError((key,field,jack))
+            if not fitted and (label in text or (label=="RETURN" and "patched return" in text.lower())):
+                raise ValueError((key,field,label))
         if fitted:
-            assert jack in notes["Clipping"]
-            assert any(jack in text for field,text in notes.items() if field!="Clipping")
-        assert (jack in page)==fitted,(key,jack)
+            assert controls[control]=={"s":"unipolar fader","t":"two-state toggle","i":"input"}[control[0]]
+            assert all(label in notes[field] for field in examples)
+        assert (label in page)==fitted,(key,label)
     assert all(text in page for text in notes.values())
 
 
 def guidance(rows):
     # Inject each obsolete instruction separately into both affected versions.
-    faults={
-        "P077":("SKIN",{"Clipping":"Too much SKIN or ACC flattens the detector or shell.",
-                        "Comparator low excursion":"SKIN at −3 V has still more margin",
-                        "Tail window":"For SKIN use an external copy of this decay"}),
-        "P079":("RETURN",{"Clipping":"Use ±3 V maximum on RETURN.",
-                          "Delayed weight":"In B a patched return bypasses this weight"}),
-        "P080":("FLAM",{"Clipping":"Excess FLAM can violate recovery time.",
-                        "Tap spacing":"Mid GAP, full FLAM when fitted"})
-    }
-    rejected=0
+    rejected=Counter()
     for row in rows:
         key=row["key"]
-        inputs={c["id"] for c in row["controls"] if c["role"]=="input"}
+        controls={c["id"]:c["role"] for c in row["controls"]}
         page=(ROOT/row["analysis"]).read_text()
         notes={c["subject"]:c["assumptions"] for c in row["calculations"]}
         notes["Clipping"]=row["behavior"]["clipping"]
-        check_guidance(key,inputs,notes,page)
-        if key[:4] not in faults:
-            continue
-        jack,examples=faults[key[:4]]
-        if "i"+jack in inputs:
-            assert all(jack in notes[field] for field in examples)
-            continue
-        for field,old in examples.items():
-            wrong={**notes,field:old}
-            try:
-                check_guidance(key,inputs,wrong,page.replace(notes[field],old))
-            except ValueError as error:
-                assert error.args[0]==(key,field,jack)
-                rejected+=1
+        check_guidance(key,controls,notes,page)
+        for control,(owner,examples) in GUIDANCE.items():
+            if key[:4]!=owner[:4] or control in controls:
                 continue
-            raise AssertionError((key,field,"accepted absent jack"))
-    assert rejected==14
-    print("PASS · three optional inputs, six fronts without them, fourteen stray jack references rejected")
+            for field,old in examples.items():
+                wrong={**notes,field:old}
+                try:
+                    check_guidance(key,controls,wrong,page.replace(notes[field],old))
+                except ValueError as error:
+                    assert error.args[0]==(key,field,control[1:])
+                    rejected[control]+=1
+                    continue
+                raise AssertionError((key,field,"accepted absent control"))
+    assert rejected=={"iSKIN":6,"iRETURN":4,"iFLAM":4,"sDAMP":2,"tCUP":2,"iSIZE":2}
+    print("PASS · six optional controls, twenty stray control references rejected")
 
 
 def arithmetic():
