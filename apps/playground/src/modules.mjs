@@ -2,6 +2,15 @@ import { descriptor, limits } from '@tzdm/contracts/rack-v3'
 import { reduce } from '@tzdm/editor/commands'
 
 export function moduleMenu(session, index, { show, el, button, actions, command, partList }) {
+  // Commit returns focus to the menu while Enter can still be down.
+  // Keep its repeats from activating the newly focused button.
+  const held = new Set()
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.repeat && held.has(e.code)) e.preventDefault()
+  }, true)
+  window.addEventListener('keyup', e => held.delete(e.code), true)
+  window.addEventListener('blur', () => held.clear())
+
   const rack = () => session.state.active
   const layout = () => rack().layout.rack
   const module = id => rack().sound.modules.find(m => m.id === id)
@@ -121,10 +130,16 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
     }
     row.onchange = reset
     hp.oninput = preview
+    commit.onkeydown = e => {
+      if (e.key === 'Enter' && !e.repeat) held.add(e.code)
+    }
     hp.onkeydown = e => {
       if (e.key === 'Enter') {
         e.preventDefault()
-        if (!e.repeat) commit.click()
+        if (!e.repeat && !commit.disabled) {
+          held.add(e.code)
+          commit.click()
+        }
       }
       if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
         e.preventDefault()

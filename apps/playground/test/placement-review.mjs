@@ -104,6 +104,82 @@ async function keyboard(page) {
   assert(await page.isHidden('#sheet'))
   assert(await page.locator('#menu:focus').count())
 }
+async function heldEnter(page, second) {
+  if (second) {
+    await page.click('#lessons')
+    await page.locator('#items button').last().click()
+    await page.waitForSelector('[data-instance=mix]')
+  }
+  await page.click('#power')
+  await page.waitForFunction(() => window.trace?.events.some(e => e.type === 'applied'))
+  const note = page.locator('[data-note="60"]')
+  if (second) {
+    await note.focus()
+    await page.keyboard.down('Space')
+    await page.waitForFunction(() => trace.peak > 0 && trace.events.some(e => e.type === 'noteOn'))
+  }
+  const fold = page.locator('[data-param="tone.fold"]')
+  const value = rack => rack.sound.modules.find(m => m.id === 'tone').params.fold
+  const left = rack => rack.layout.rack.placements.find(p => p.id === 'tone').left
+  await fold.press('ArrowRight')
+  await page.waitForFunction(() => writes === 1 && trace.events.filter(e => e.type === 'applied').length === 2)
+  const adjusted = await saved(page)
+  assert(Math.abs(value(adjusted) - (second ? .46 : .29)) < 1e-9)
+  await page.press('#menu', 'Enter')
+  for (const name of ['Modules', /· tone ·/, 'Move']) await action(page, name).press('Enter')
+  await hp(page).press('ArrowRight')
+  await page.keyboard.down('Enter')
+  await page.waitForFunction(() => writes === 2)
+  const placed = await saved(page)
+  assert.equal(left(placed), second ? 17 : 15)
+  assert.deepEqual(placed.sound, adjusted.sound)
+  const focus = await page.evaluate(() => document.activeElement.id)
+  assert.equal(focus, 'menu')
+  const history = await page.getAttribute('#undo', 'title')
+  for (let i = 0; i < 4; i++) {
+    if (i === 2) await page.keyboard.press('Shift')
+    await page.waitForTimeout(i ? 65 : 400)
+    await page.keyboard.down('Enter')
+  }
+  await page.keyboard.up('Enter')
+  await page.waitForTimeout(100)
+  const stats = await page.evaluate(() => ({
+    writes, plans: trace.edits, events: trace.events.map(e => e.type),
+    focus: document.activeElement.id, hidden: document.querySelector('#sheet').hidden,
+    history: document.querySelector('#undo').title,
+  }))
+  // Release must immediately allow another deliberate activation, even
+  // before any blur or power change can clear keyboard state.
+  await page.keyboard.press('Enter')
+  assert(await action(page, 'Undo').evaluate(b => document.activeElement === b))
+  await page.click('#close')
+  if (second) {
+    assert.equal(await note.getAttribute('aria-pressed'), 'true')
+    await page.keyboard.up('Space')
+    await page.waitForFunction(() => trace.events.some(e => e.type === 'noteOff'))
+  }
+  await page.click('#power')
+  const reopened = await page.context().newPage()
+  await reopened.goto(page.url())
+  const restored = await saved(reopened)
+  const displayed = Number(await reopened.getAttribute('[data-param="tone.fold"]', 'aria-valuenow'))
+  console.log('Held Enter · lesson', second ? 2 : 1, stats, 'reloaded HP and FOLD', left(restored), displayed)
+  assert.deepEqual(stats, { writes: 2, plans: 2,
+    events: second ? ['applied', 'noteOn', 'applied'] : ['applied', 'applied'], focus, hidden: true, history })
+  assert.deepEqual(restored, placed)
+  assert.equal(displayed, value(placed))
+  await reopened.close()
+  await page.bringToFront()
+  await page.focus('#menu')
+  // A fresh press must activate the restored menu and a deliberate Undo.
+  await page.keyboard.press('Enter')
+  assert(await action(page, 'Undo').evaluate(b => document.activeElement === b))
+  await page.keyboard.press('Enter')
+  await page.waitForFunction(() => writes === 3)
+  assert.deepEqual(await saved(page), adjusted)
+  assert.equal(await page.evaluate(() => trace.edits), 2)
+}
+
 async function removal(page) {
   const rack = structuredClone(voice)
   rack.sound.monitor = 'split.b-out-2'
@@ -129,7 +205,8 @@ async function removal(page) {
 
 export async function placementReview(browser, url) {
   const failures = []
-  for (const check of [p => edge(p, false), p => edge(p, true), fit, keyboard, removal]) {
+  for (const check of [p => edge(p, false), p => edge(p, true), fit, keyboard, removal,
+    p => heldEnter(p, false), p => heldEnter(p, true)]) {
     const viewport = check === removal ? { width: 844, height: 390 } : { width: 390, height: 844 }
     const context = await browser.newContext({ viewport, hasTouch: true })
     const page = await context.newPage()
