@@ -51,7 +51,7 @@ def guide(c, design, history, old):
     trial = TRIALS[key]
     out = [f"# {key} · {c['name']}",
            "**Proposed 3U front · Physical hold · Hardware and hand tests NOT RUN**",
-           trial.patch, trial.gesture, "Curation. " + trial.recommendation,
+           trial.patch, trial.gesture, "**Curation.** " + trial.recommendation,
            "Red light follows each manual fader setting from dark to a proposed 2.3 mA. "
            "Read the cap position for the setting and the outputs for events and external offsets.",
            "Reject trial. " + trial.reject,

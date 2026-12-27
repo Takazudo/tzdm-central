@@ -6,7 +6,7 @@ Send HIT every quarter second at constant VEL. Monitor PAIR and LATE separately.
 
 Set TAIL once. Balance WOOD against TUNE, mark the pointer, then trim GAP and sweep PLACE. Stop moving before comparing each pair of onsets.
 
-Curation. Choose Core for a fixed rim lead and continuous control of the follow-up. A adds order reversal. Close spacing risks partial cancellation.
+**Curation.** Choose Core for a fixed rim lead and continuous control of the follow-up. A adds order reversal. Close spacing risks partial cancellation.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

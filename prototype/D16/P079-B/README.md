@@ -6,7 +6,7 @@ Start with empty RETURN, HIT at 4 Hz and VEL fixed. Compare LATE with PAIR. Mute
 
 Mark TUNE and WOOD while the internal body is audible. Trim GAP and sweep PLACE with the tone inserted. Mute, unplug, then compare the restored body against the marks.
 
-Curation. Choose B to put an outside voice on the delayed stroke. Core retains its resonator. WOOD and TUNE lose influence while patched, so test contact switching and listen for a closing click.
+**Curation.** Choose B to put an outside voice on the delayed stroke. Core retains its resonator. WOOD and TUNE lose influence while patched, so test contact switching and listen for a closing click.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

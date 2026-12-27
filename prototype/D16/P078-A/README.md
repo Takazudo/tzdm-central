@@ -6,7 +6,7 @@ Clock equal handfuls into HIT three seconds apart. Compare RAIN and TICK at half
 
 Fix TONE and WIDTH, check the CUP legend and hold GRAIN low. Move LOAD and EMPTY in opposition, settle LOAD before the hit and add a brief SHAKE as the tail thins.
 
-Curation. Use A for a fuller scatter at a fixed loss setting. Core dissipates the entire decrement. The hard time limit may cut off the contrast when loss is already low.
+**Curation.** Use A for a fuller scatter at a fixed loss setting. Core dissipates the entire decrement. The hard time limit may cut off the contrast when loss is already low.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

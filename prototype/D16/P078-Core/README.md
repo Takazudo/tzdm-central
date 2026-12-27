@@ -6,7 +6,7 @@ Monitor RAIN and TICK while pulsing HIT every three seconds. Start with one grai
 
 Set TONE and WIDTH once. Pin GRAIN low with one finger while LOAD rises and EMPTY falls. Reverse EMPTY after the next HIT. LOAD is read at entry, EMPTY at subsequent bounces.
 
-Curation. Keep Core for learning how population and loss differ before adding CUP. At high density a single TICK can cover coincident events. Listen for a buzz in RAIN instead of counting grains by pulses.
+**Curation.** Keep Core for learning how population and loss differ before adding CUP. At high density a single TICK can cover coincident events. Listen for a buzz in RAIN instead of counting grains by pulses.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

@@ -6,7 +6,7 @@ At mid GAP patch a slow 0–5 V envelope to FLAM. Feed HIT, keep CUT low and mon
 
 Keep AIR and TAIL fixed. Rake the four caps up, lower only TWO and compare two held FLAM levels. Mute FOUR as well and listen for two attacks on a mid-burst restart.
 
-Curation. Choose A for a clap that closes under an envelope while the hand shapes accents. Core requires a GAP turn. Check recovery at the shortest spacing before trusting the last tap.
+**Curation.** Choose A for a clap that closes under an envelope while the hand shapes accents. Core requires a GAP turn. Check recovery at the shortest spacing before trusting the last tap.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

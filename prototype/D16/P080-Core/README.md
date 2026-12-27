@@ -6,7 +6,7 @@ Send periodic HIT with CUT low. Monitor BURST against CLAP. Raise ONE and THREE,
 
 Set GAP wide, trim AIR and TAIL, then rake all four caps high. Drop only TWO. Watch the second lamp fall and compare the gap left by the missing attack. Retrigger during a burst.
 
-Curation. Keep Core for carving holes in a mono clap. A also moves intervals under voltage. Silent taps still take time, so listen for the delayed room before blaming a missed trigger.
+**Curation.** Keep Core for carving holes in a mono clap. A also moves intervals under voltage. Silent taps still take time, so listen for the delayed room before blaming a missed trigger.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

@@ -6,7 +6,7 @@ Loop HIT at fixed ACC. Take SHELL and SNARE to separate channels. Set a long RIN
 
 Choose TUNE and HIGH by ear. Hold SNAP steady beside WIRE and run the threshold end to end. Look at BEND before comparing the isolated shell length.
 
-Curation. Start with Core to hear a shell gate its own wires. A can disconnect that detector feed. Check for chatter on the last crest before choosing the threshold.
+**Curation.** Start with Core to hear a shell gate its own wires. A can disconnect that detector feed. Check for chatter on the last crest before choosing the threshold.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

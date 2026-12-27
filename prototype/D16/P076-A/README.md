@@ -6,7 +6,7 @@ Set LIFT to ON, send a 100 ms GATE and delay TOE by 800 ms from the rise. Listen
 
 Balance THUMP against CLICK, mark BASE and SPAN, then throw LIFT during a held note. On fresh enabled notes shorten the wait to TOE while opening SPAN. Compare the two influences on reply pitch.
 
-Curation. Choose A when a second rhythm should answer a short heel. Core binds that rhythm to the gate fall. Separate TOE by at least 20 ms from either rise to avoid the reset interval.
+**Curation.** Choose A when a second rhythm should answer a short heel. Core binds that rhythm to the gate fall. Separate TOE by at least 20 ms from either rise to avoid the reset interval.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

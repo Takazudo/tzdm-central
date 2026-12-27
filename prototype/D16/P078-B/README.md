@@ -6,7 +6,7 @@ Repeat a fixed HIT pattern into RAIN and record TICK. Leave SHAKE steady, GRAIN 
 
 Set WIDTH and TONE, lower GRAIN and hold it down. Counter-move LOAD and EMPTY, then settle both and compare two SIZE values. Watch the GRAIN lamp stay at its manual setting.
 
-Curation. Choose B to animate the grain length over a steady pattern. A changes the energy history. Merged clicks could sound like an increased population even with identical timestamps.
+**Curation.** Choose B to animate the grain length over a steady pattern. A changes the energy history. Merged clicks could sound like an increased population even with identical timestamps.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

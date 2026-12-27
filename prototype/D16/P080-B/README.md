@@ -6,7 +6,7 @@ Patch L and R to separate channels and BURST to a mono monitor. Drive HIT with C
 
 Set GAP wide and AIR modest. Rake ONE through FOUR up, drop only TWO, then raise PAN. Watch the lamp at TWO and listen for a missing right attack. Mute FOUR as well and retrigger.
 
-Curation. Choose B for alternating reflections around a shared centre tail. Core has a single CLAP output. Check that opposite-side bleed falls as PAN rises without pulling the room sideways.
+**Curation.** Choose B for alternating reflections around a shared centre tail. Core has a single CLAP output. Check that opposite-side bleed falls as PAN rises without pulling the room sideways.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

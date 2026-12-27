@@ -6,7 +6,7 @@ Run 350 ms gates with ACC fixed, LIFT on and FALL high. Monitor DRUM against UP.
 
 Set the pitch interval, weigh THUMP and CLICK together, then straddle FALL and DAMP. Keep FALL high as the outside finger rides DAMP. Check the two pitch marks after a held-note LIFT change.
 
-Curation. Prefer B for choking a long answer by hand while keeping a resonant heel. Core has one shared decay. Check that late damping cannot leak into the following attack.
+**Curation.** Prefer B for choking a long answer by hand while keeping a resonant heel. Core has one shared decay. Check that late damping cannot leak into the following attack.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

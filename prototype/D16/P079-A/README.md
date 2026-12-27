@@ -6,7 +6,7 @@ Loop HIT into PAIR and listen to LATE alone on alternate bars. Start with PLACE 
 
 Mark TUNE and fix VEL. Throw SWAP during one pair, wait for the next HIT, then bring GAP close and sweep PLACE. Read the lever before attributing the second sound to WOOD.
 
-Curation. Select A when the accent must change feet without repatching LATE. Core always leads with the rim. Check the order at wide spacing first because a tight pair can hide a missed change.
+**Curation.** Select A when the accent must change feet without repatching LATE. Core always leads with the rim. Check the order at wide spacing first because a tight pair can hide a missed change.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

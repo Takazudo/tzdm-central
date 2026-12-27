@@ -6,7 +6,7 @@ Set a slow HIT loop, steady ACC and short RING. Listen to SNARE separately from 
 
 Fix TUNE and HIGH, then compare SNAP against RASP. Hold the RASP setting while sweeping WIRE through silence. Check BEND by eye and wait for the old wash to die before counting new bursts.
 
-Curation. Keep B for a lingering wire sound without lengthening the shell. Core cannot mix that slow cell. RASP sets its return level, so a long wash can mask the threshold.
+**Curation.** Keep B for a lingering wire sound without lengthening the shell. Core cannot mix that slow cell. RASP sets its return level, so a long wash can mask the threshold.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

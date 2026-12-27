@@ -6,7 +6,7 @@ Feed an offbeat drum within ±3 V peak to SKIN. Loop HIT and compare SNARE again
 
 Set BEND to DROP and wait for it to settle. Raise WIRE until only the external accents pass. Support SNAP with the next finger. Mute before removing SKIN and compare the restored shell rhythm.
 
-Curation. Choose A for two independent rhythms in one snare. Core follows only the local shell. A poor normal contact could leave the detector silent after unplugging.
+**Curation.** Choose A for two independent rhythms in one snare. Core follows only the local shell. A poor normal contact could leave the detector silent after unplugging.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 

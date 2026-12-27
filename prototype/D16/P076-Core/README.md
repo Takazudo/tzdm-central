@@ -6,7 +6,7 @@ Send alternating 100 and 500 ms gates to GATE. Monitor DRUM and count UP pulses.
 
 Set BASE once and bring THUMP above CLICK. Hold the next gate, throw LIFT up to OFF and read both pitch pointers. The current note keeps its answer. Re-arm before a fresh rise and open SPAN.
 
-Curation. Keep Core for accenting finger lifts with one gate. A needs a separate edge for the answer. Compare durations below the pitch stop before judging the interval.
+**Curation.** Keep Core for accenting finger lifts with one gate. A needs a separate edge for the answer. Compare durations below the pitch stop before judging the interval.
 
 Red light follows each manual fader setting from dark to a proposed 2.3 mA. Read the cap position for the setting and the outputs for events and external offsets.
 
