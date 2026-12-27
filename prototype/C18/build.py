@@ -27,7 +27,8 @@ def budget(b,pop):
         count[line["mpn"]] += line["qty"]
     n = count["PTL30-10R0-103B2"]
     signed = count["PTV09A-4225F-B103"]
-    ref = .625*n + .063*count["PTV09A-4025F-B104"] + 1.25*signed + 1.1
+    overhead = 1.1 + (.12 if b.idx==87 else .03 if b.idx==88 and b.v=="B" else 0)
+    ref = .625*n + .063*count["PTV09A-4025F-B104"] + 1.25*signed + overhead
     light = n*2.45
     logic = 0 if not b.logic else 9 + .54*len(b.jobs["path","cmp"]) + 1.35*b.gated
     loads = [count[x] for x in ("OPA4197IPWR","OPA4191IPWR","SSI2164S-TU","TMUX6112PWR")]
@@ -35,13 +36,18 @@ def budget(b,pop):
     cmp = count["LM393BIPWR"]
     # Cover detector pull-downs, comparator level translation, dividers, VCA drive and cable loads.
     drive = {86:13,87:9,88:11,89:14,90:11}[b.idx]
+    if b.idx==87:
+        # Sink the TIA feedback and return currents, servo excess and VC load.
+        drive += 1.4
+    if b.idx==88 and b.v=="B":
+        drive += 1
     plus = dual + light + ref + 1.2 + logic + cmp + drive
     minus = dual + drive + 1.25*signed + light
     b.number("Cable divider","100 / (100 + 1.5)",100/101.5,"ratio","100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip")
     b.number("Opposed fault","24²/1485",576/1485,"W","1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model")
     b.number("Dual rail packages"," + ".join(f"{n} × {i}" for n,i in zip(loads,[6,1,8,.05])),dual,"mA per rail",
              "OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included")
-    b.number("Reference upper estimate",f"{n} × 0.625 + {count['PTV09A-4025F-B104']} × .063 + {signed} × 1.25 + 1.1",ref,
+    b.number("Reference upper estimate",f"{n} × 0.625 + {count['PTV09A-4025F-B104']} × .063 + {signed} × 1.25 + {overhead:g}",ref,
              "mA","Count every pot as a load even on audio, add inverter and 1 mA reserve. Target <10 mA")
     b.number("Lamp allowance",f"{n} × 2.45",light,"mA","5.3 V / 2.178 kΩ rounded up. Reserve reverse current too")
     b.number("Logic feed",f"9 + {len(b.jobs['path','cmp'])} × .54 + {int(b.gated)} × 1.35" if b.logic else "No 5 V logic",logic,"mA",
@@ -61,6 +67,17 @@ def record(identity):
     b,out = construct(identity)
     purpose, behavior, topology, timing, startup, simultaneous, clipping, inactive = PATH[b.idx]
     patch, change, risk, test, criterion = CASES[key]
+    if key=="P086-A":
+        inactive=("With valid width, BAND mutes outside the interval and OUT mutes inside it. "
+                  "OUT admits a quiet key including zero. Invalid or crossed width mutes both modes after the release tail. "
+                  "Unplugged IN supplies no program audio.")
+    if key=="P088-B":
+        clipping+=" The common winner is limited to 2.924 V nominal before SQUASH. FAST and SLOW can exceed this level internally."
+    if b.idx==87:
+        test+=(" Also test 2 V detector steps and a sustained 3.5 V command for 10 ms followed by zero. "
+               "Measure refNull, drive, VC and the two audio paths. For reconstruction divide each measured TIP, REST and SUM spectrum separately by H(f) = 1/(1 + Rs/RL + j2πf Rs C) before summing or comparing with buffered IN. Use measured Rs, 100 kΩ load and 0 then 1 nF including probe, with a common 0…5 kHz passband.")
+        criterion+=(" Keep |refNull| below 100 mV throughout and require gain below 1% within 1 ms after command removal. "
+                    "At full trims require the corrected peak residual below 2% of IN peak for both TIP + REST and SUM.")
     b.block("path","engine","mixed" if b.logic else "analog",purpose,behavior+" "+change,topology)
     pop = out["population"]
     for block in b.blocks:
@@ -114,6 +131,12 @@ def report(row,title):
             [c["lamp"] or " → ".join(c["states"]) or "—",c["instance"]] for c in row["controls"]]),
         "## Transfer and limits",
         table(["Quantity","Expression","Result","Conditions"],[(m["subject"],m["formula"],str(m["result"])+" "+m["units"],m["assumptions"]) for m in row["calculations"]]),
+        *(["### Reconstruction reference",
+           "Measure IN at its buffered node. Load TIP, REST and SUM separately with 100 kΩ and 0…1 nF including probe. "
+           "For each channel use measured Rs, RL and C to compute H(f) = 1/(1 + Rs/RL + j2πf Rs C). "
+           "Divide each complex spectrum by its own H before addition or comparison. Use simultaneous samples, "
+           "the same 0…5 kHz passband and inverse transform for every waveform. Subtract IN without aligning away internal delay. "
+           "Repeat at 0 and 1 nF with 2 V band-limited impulses and 100 Hz, 1 kHz and 5 kHz tones."] if k.startswith("P087-") else []),
         "## Rejection experiment",e["risk"],e["procedure"],"Proposed pass condition. "+e["criterion"],
         "## Package audit",
         f'{p["fitted"]} proposed fitted instances across {len(p["lines"])} groups for one instrument with either panel. Assembly remains open for every group. Use the CSV for terminal assignments, evidence locators and route checks.',

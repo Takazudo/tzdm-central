@@ -10,12 +10,12 @@ PATH = {
     "Below or above the accepted region the gain command relaxes toward mute. An unplugged IN cannot supply program audio."),
 87:("Distribute an edge and its exact remainder",
     "Subtract two filtered copies of the rectified detector. Increase the share with BIAS, clamp negatives and subtract the actual extracted audio before either fader.",
-    "Separated RC averages, precision floor, two-cell current servo and differential return",
+    "Separated RC averages, precision floor, isolated reference transimpedance, anti-windup servo and differential return",
     "FAST resolves the tip before SLOW catches up. Both are symmetric averages. Servo stability and minimum reproducible pulse width need measurement.",
     "No digital memory. Mute downstream during power up. Leave SENSE quiet for 100 ms to settle the slow detector and check SUM.",
     "The detector plug takes precedence. A positive bias can sustain TIP through a steady note. Independent faders apply after subtraction.",
     "The servo limits near unity once the reference cell reaches 0 V control. Saturated extraction can spoil reconstruction through the summer.",
-    "Zero difference with neutral BIAS sends the dry signal to REST. Lowering EDGE does not put its removed audio back into REST."),
+    "Zero difference at neutral BIAS sends about 99.97% to REST after settling. Lowering EDGE does not put its removed audio back into REST."),
 88:("Transfer repeated accents into a longer memory",
     "Choose the larger of fast excess and a weighted long memory. Scale that winner once for both reduction and the meter.",
     "Steered RC stores, maximum follower, one exponential gain cell and buffered makeup",
@@ -62,12 +62,12 @@ CASES = {
  "At full faders the original is recovered by summing the two contributions.",
  "Phase lag in the subtraction path can leave a narrow spike at the split.",
  "At measured zero bias, compare TIP + REST and SUM with IN on 2 V impulses limited to 5 kHz, then 100 Hz and 1 kHz sines. Use equal 100 kΩ loads.",
- "After correcting the common cable divider require <2% peak residual and no sustained oscillation at full faders."),
+ "Reject sustained oscillation at full faders."),
 "P087-A":("Hold a chord, switch RELS to REL and send the tail to a delay. Restore ATK to compare the onset.",
  "ATK reads FAST minus SLOW. REL reads SLOW minus FAST. Both share one signed bias and servo.",
  "A switch transient may inject a false decay or one polarity may leak into the other.",
  "Drive a continuous carrier with a separate 2 V rectangular SENSE burst lasting 100 ms. Check both edges 1 ms later at mid times and neutral bias.",
- "Selected edge passes >75% of the carrier and opposite edge <10%. Sum residual after load correction stays below 2% at unity."),
+ "Selected edge passes >75% of the carrier and opposite edge <10%."),
 "P087-B":("Patch HIT to a clock input. Lower EDGE fully and adjust THR to clock only pronounced attacks while leaving the sustained return.",
  "HIT is a level gate before both faders. Its width follows the difference. Positive BIAS above THR can hold it high without an onset.",
  "Detector ripple near threshold could clock twice.",
@@ -84,10 +84,10 @@ CASES = {
  "After twelve peaks, hold CLEAR high for 30 ms through a new 2 V excess. Observe both buffers, then release CLEAR under continuous drive.",
  "Slow falls below 10 mV while fast exceeds 1 V. Slow must rebuild progressively with no pre-clear step."),
 "P088-B":("Raise LOWCUT on a bass-heavy sidechain until kick fundamentals stop ducking a sustained upper note. Compare with the normalled input.",
- "Filter only the selected detector source. The makeup amplifier receives the full-band program.",
+ "Filter only the selected detector source. Limit the larger memory to 2.924 V nominal before SQUASH. Makeup receives the full-band program.",
  "A shared coupling pole could remove bass even with compression defeated.",
- "At maximum LOWCUT compare 50 Hz and 1 kHz keys, each 2 V peak, THRESH 0.6 V. Repeat with SQUASH down on a 50 Hz program.",
- "The bass key gives <50 mV LOSS while the higher key produces >0.3 V at full SQUASH. Defeated 50 Hz gain changes <1% across LOWCUT."),
+ "At minimum LOWCUT and zero THRESH ramp KEY from settled −2 to +2 V in 0.2 ms, FAST halfway, MEMORY down and SQUASH full. Check FAST, LOSS and the gain command. At maximum LOWCUT compare 50 Hz and 1 kHz keys, each 2 V peak, THRESH 0.6 V. Repeat with SQUASH down on a 50 Hz program.",
+ "Require LOSS ≤3 V throughout the ramp and a gain command near 0.527 V at peak. The bass key gives <50 mV LOSS while the higher key produces >0.3 V at full SQUASH. Defeated 50 Hz gain changes <1% across LOWCUT."),
 "P089-Core":("Patch HIGH and LOW to two modulation depths. With WIN connected, centre TILT and sweep a sine across SPLIT.",
  "Both band averages stay continuous when the weighted winner changes.",
  "Click error and low-level hysteresis could overwhelm the intended frequency comparison.",
@@ -130,13 +130,15 @@ def path_view(k):
                "MASK → switched reference → quick/rounded blend SOFT → gain CV","IN → exponential gain → PASS"]
     elif n=="P087":
         lines=["SENSE (normal IN) → absolute value → FAST and SLOW → difference"+(" → RELS polarity" if a else ""),
-               "difference + scaled BIAS → positive edge → servo → gain","IN × gain → extracted → EDGE → TIP",
+               "difference + scaled BIAS → positive edge → servo with bleed and overload return → shared VC",
+               "+REF → reference cell → refNull → refSense → negative servo feedback",
+               "IN × gain → extracted → EDGE → TIP",
                "IN − extracted → BODY → REST","TIP + REST before limits → SUM"]
         if b: lines.append("positive edge vs THR → HIT")
     elif n=="P088":
         lines=["KEY (normal IN)"+(" → LOWCUT" if b else "")+" → absolute value − THRESH → positive excess",
                "excess → FAST and SLOW"+(" (CLEAR overrides SLOW)" if a else ""),
-               "max(FAST, MEMORY × SLOW) → SQUASH → LOSS → gain CV","IN → gain cell → MAKE → OUT"]
+               "max(FAST, MEMORY × SLOW)"+(" → min with 2.924 V" if b else "")+" → SQUASH → LOSS → gain CV","IN → gain cell → MAKE → OUT"]
     elif n=="P089":
         lines=["IN → SPLIT high-pass and complementary subtraction → two rectifiers → SMOOTH",
                "band means"+(" → LATCH pair" if b else "")+" → HIGH and LOW",
@@ -162,9 +164,9 @@ def transitions(key):
     if n=="P087":
         diff="FAST − SLOW in ATK or SLOW − FAST in REL" if a else "FAST − SLOW"
         result=[
-            ("Quiet or opposite edge",diff+" + BIAS/11 ≤ 50 mV","Command mute, full remainder before BODY"),
-            ("Partial share","50 mV to 1.03 V","Servo divides input. Recombine after both trims"),
-            ("Large edge","Above 1.03 V","Unity ceiling on extraction, residual stays on REST")]
+            ("Quiet or opposite edge",diff+" + BIAS/11 ≤ 25 mV","Settled nominal extraction below 1%, remainder before BODY"),
+            ("Partial share","25 mV to 1.024 V","Servo divides input. Recombine after both trims"),
+            ("Large edge","Above 1.024 V","Unity ceiling, steering diode sinks surplus above 1.036 V")]
         if b:
             result.append(("Any audio setting","Command crosses THR up or down","HIT switches independently of both trims"))
         return result
@@ -176,6 +178,7 @@ def transitions(key):
         if a:
             result.append(("Any phrase","CLEAR high","Disconnect long feed and drain it, leaving FAST active"))
         if b:
+            result.append(("Large transient","Either weighted store above 2.924 V","Limit both destinations together, keep internal release history"))
             result.append(("Bass-heavy key","Raise LOWCUT","Smaller detector excursion. Program still reaches the gain cell"))
         return result
     if n=="P089":

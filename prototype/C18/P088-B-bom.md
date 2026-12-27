@@ -96,15 +96,27 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | front | SLOWcap to GND | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | SLOWC2 | assembly |
 | front | SLOWcap to SLOWtail | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | SLOWbase | assembly |
 | front | continuous | 100k linear | 20% | 50 mW 20 V DC | Bourns | PTV09A-4025F-B104 | 9 mm potentiometer, rear mount, 25 mm flat shaft (THT) | C5830005 | unresolved | 1 | partkSLOW | assembly |
-| front | Precision steering | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | winnerApair | assembly, manufacturer evidence |
+| front | Precision steering | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | rawWinnerApair | assembly, manufacturer evidence |
+| front | rawWinnerbus to rawWinnerAsense | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | rawWinnerAreturn | assembly |
+| front | rawWinnerA to rawWinnerAsense | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | rawWinnerAcomp1 | assembly |
+| front | rawWinnerA to rawWinnerAsense | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | rawWinnerAcomp2 | assembly |
+| front | Precision steering | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | rawWinnerBpair | assembly, manufacturer evidence |
+| front | rawWinnerbus to rawWinnerBsense | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | rawWinnerBreturn | assembly |
+| front | rawWinnerB to rawWinnerBsense | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | rawWinnerBcomp1 | assembly |
+| front | rawWinnerB to rawWinnerBsense | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | rawWinnerBcomp2 | assembly |
+| front | rawWinnerbus to VEE | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | rawWinnerpull | assembly |
+| front | +REF to capJoin | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | capUpper | assembly |
+| front | capJoin to capTap | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | capSeries | assembly |
+| front | capTap to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | capFoot | assembly |
+| front | Precision minimum | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | winnerApair | assembly, manufacturer evidence |
 | front | winnerbus to winnerAsense | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | winnerAreturn | assembly |
 | front | winnerA to winnerAsense | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | winnerAcomp1 | assembly |
 | front | winnerA to winnerAsense | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | winnerAcomp2 | assembly |
-| front | Precision steering | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | winnerBpair | assembly, manufacturer evidence |
+| front | Precision minimum | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | winnerBpair | assembly, manufacturer evidence |
 | front | winnerbus to winnerBsense | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | winnerBreturn | assembly |
 | front | winnerB to winnerBsense | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | winnerBcomp1 | assembly |
 | front | winnerB to winnerBsense | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | winnerBcomp2 | assembly |
-| front | winnerbus to VEE | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | winnerpull | assembly |
+| front | winnerbus to VCC | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | winnerpull | assembly |
 | engine | SQUASH to commandtap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | commandtop | assembly |
 | engine | commandtap to GND | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | commandfoot | assembly |
 | engine | IN to reducedinvnull | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | reducedinvrin | assembly |
@@ -131,6 +143,9 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | front | handsslow5 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsslow5VCC | assembly |
 | front | handsslow5 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsslow5VEE | assembly |
 | front | Local followers and processing | Quad low-current amplifier | 250 µA/channel maximum unloaded | 4.5…36 V total | Texas Instruments | OPA4191IPWR | TSSOP-14 PW | C5214822 | unresolved | 1 | handsslow5 | assembly, loop stability |
+| front | handsslow6 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsslow6VCC | assembly |
+| front | handsslow6 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsslow6VEE | assembly |
+| front | Local followers and processing | Quad low-current amplifier | 250 µA/channel maximum unloaded | 4.5…36 V total | Texas Instruments | OPA4191IPWR | TSSOP-14 PW | C5214822 | unresolved | 1 | handsslow6 | assembly, loop stability |
 | engine | pathamp1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathamp1VCC | assembly |
 | engine | pathamp1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathamp1VEE | assembly |
 | engine | amp sections | OPA4197IPWR | See limits, no nominal passive tolerance | dual ±2.25 to ±18 V recommended | Texas Instruments | OPA4197IPWR | TSSOP-14 (PW) | C2057327 | unresolved | 1 | pathamp1 | assembly |
@@ -144,7 +159,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | cell1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | cell1VEE | assembly |
 | engine | Gain control | Quad exponential VCA | −33 mV/dB nominal | ±4…18 V | Sound Semiconductor | SSI2164S-TU | SOP-16 tube | Ecomp_Chip_SSI_2164_Red | unresolved | 1 | cell1 | assembly, order_code |
 
-Proposed fitted total 159
+Proposed fitted total 174
 
 - Separate finish · 5 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

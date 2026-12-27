@@ -72,14 +72,21 @@ def share(b):
     b.negative("minusBias","offset")
     b.diff("biased",d,"minusBias")
     b.maximum("edge","biased","GND")
-    # Scale the reference servo in current. The audio cell tracks its gain.
+    # Terminate the reference output independently of the servo's ability to follow.
+    # Positive cell input makes the TIA return negative, opposing edgeDrive.
+    b.cell("reference","+REF","vc","refNull")
+    b.amp("refSense","GND","refNull")
+    b.resistor("refFeedback",10,"refSense","refNull")
+    for n in "123":
+        b.rc("refPole"+n,"C22p","refSense to refNull",12)
+    b.resistor("refReturn",10,"refSense","servoNull")
     b.resistor("edgeDrive",10,"edge","servoNull",6)
     b.resistor("dead","1M","-REF","servoNull")
-    b.cell("reference","-REF","vc","servoNull")
     b.amp("drive","GND","servoNull")
     b.rc("servoC","C1","drive to servoNull",12)
-    b.diode("limit","GND","servoNull","GND")
-    b.diode("floor","drive","push","open")
+    b.resistor("bleed","1M","drive","servoNull")
+    # First half returns surplus to the op amp, second half drives both VC pins.
+    b.diode("steer","servoNull","drive","push")
     b.resistor("feed",4,"push","vc")
     b.line("extracted","vc")
     b.diff("remainder","IN","extracted")
@@ -100,9 +107,16 @@ def share(b):
         b.compare("HIT","edge","trip")
         b.cross("path","send","5 V gate",["HIT"])
         b.number("HIT midpoint","(2.5/51+5/1000)/(1/51+1/10+1/1000)",(2.5/51+.005)/(1/51+.1+.001),"V","Before ±11.75 mV hysteresis, independent of EDGE")
-    b.number("Peak select","10 × (5/51 + 5/1000)",10*(5/51+.005),"V","Servo reaches unity here. 1 ms into a 2 V step gives about 1.45 V at mid times")
-    b.number("Half split","(0.54/10 − 5/1000) × 51/5",.049*51/5,"ratio","0.54 V selected difference. 2 V in gives 1.00 V TIP and 1.00 V REST before the cables")
-    b.number("Reconstruction","3 × (1 − 100/101.5)",3*(1-100/101.5),"V peak","Ideal internal sum is IN. Residual against unloaded 3 V includes both identical output dividers")
+    b.number("Reference termination","−5 × 10/51", -50/51,"V","Independent 10 kΩ transimpedance at nominal unity. The 66 pF feedback pole has τ = 0.66 µs")
+    b.number("Peak select","10 × (5/51 + 5/1000 − 0.60/1000)",10*(5/51+.005-.0006),"V",
+             "Nominal unity onset at +0.60 V drive, 0.60 V model. A 2 V step reaches 1.452 V in 1 ms")
+    b.number("Overload return","1.45226 × 100 − 5000/51 − 5 − 0.6",145.226-5000/51-5-.6,"µA",
+             "At −0.6 V drive the first diode returns surplus from servoNull into drive, away from refNull")
+    b.number("Half split","(0.54/10 − 5/1000 + 0.975/1000) × 51/5",(.049+.000975)*51/5,"ratio",
+             "Approximate settled drive 0.975 V including the bleed. 2 V in gives 1.019 V TIP and 0.981 V REST")
+    b.number("Cable phase error","100 × x / √(1+x²), x = 2π × 5 kHz × (1.5 kΩ ∥ 100 kΩ) × 1 nF",
+             100*(x:=2*pi*5000*1500e-9/1.015)/(1+x*x)**.5,"%","Residual with DC correction only. Divide each measured complex spectrum by its own H(f)")
+    b.number("Reconstruction","3 × (1 − 100/101.5)",3*(1-100/101.5),"V peak","DC example only. Internal sum is IN. See the frequency-dependent test below")
     b.number("Timing separation","20 × .99 × .09 − (1.001+120) × .0105",20*.99*.09-121.001*.0105,"ms","Assume 90 nF effective or more, ±20% pot and 5% FAST cap. Recheck bias")
 
 
@@ -118,7 +132,22 @@ def tide(b):
     b.maximum("excess","over","GND")
     b.decay("FAST","excess",1,10,1)
     b.decay("SLOW","excess",51,100,3,b.v=="A")
-    b.maximum("winner","FAST","MEMORY","hands")
+    if b.v=="B":
+        b.maximum("rawWinner","FAST","MEMORY","hands")
+        # Bound the common feed, leaving the stores free to follow a filtered step.
+        b.resistor("capUpper",51,"+REF","capJoin",6,"hands")
+        b.resistor("capSeries",20,"capJoin","capTap",6,"hands")
+        b.resistor("capFoot",100,"capTap","GND",6,"hands")
+        b.amp("ceiling","capTap",block="hands")
+        b.minimum_front("winner","rawWinner","ceiling")
+        b.number("Reduction ceiling","5 × 100/(51+20+100)",500/171,"V",
+                 "SQUASH full. FAST can reach 3.078 V on the −2 to +2 V ramp. Limit before both LOSS and gain")
+        b.number("Upper reference corner","5.01 × 100.1/(50.949+19.8+100.1)",5.01*100.1/170.849,"V",
+                 "Assume +REF ≤5.01 V. Allow 50 mV total downstream error including overshoot. Reject any excursion above 3 V")
+        b.number("Maximum nominal reduction","500/171 × 22/122 / 0.033",500/171*22/122/.033,"dB",
+                 "0.527 V nominal cell command. A peak above the ceiling may extend the plateau without increasing its depth")
+    else:
+        b.maximum("winner","FAST","MEMORY","hands")
     b.scale("command","SQUASH",100,22)
     b.line("reduced","command")
     b.amp("LOSS","SQUASH",block="hands")

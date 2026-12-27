@@ -82,6 +82,19 @@ class Circuit(Analog):
         self.resistor(key+"pull",22,key+"bus","VEE",20,block)
         return self.amp(key,key+"bus",block=block)
 
+    def minimum_front(self,key,a,b):
+        """Dual of the maximum. The lower input sinks the positive pull current."""
+        for suffix,src in zip("AB",[a,b]):
+            n=key+suffix
+            self.amp(n,src,n+"sense","hands")
+            self.part(n+"pair","hands","C2500","discrete","Precision minimum",
+                      f"1 {key}bus, 3 {n}, 2 {n}sense")
+            self.resistor(n+"return",22,key+"bus",n+"sense",12,"hands")
+            for i in "12":
+                self.rc(n+"comp"+i,"C22p",n+" to "+n+"sense",12,"hands")
+        self.resistor(key+"pull",22,key+"bus","VCC",12,"hands")
+        return self.amp(key,key+"bus",block="hands")
+
     def absolute(self,key,src):
         return self.maximum(key,src,self.negative(key+"inv",src))
 

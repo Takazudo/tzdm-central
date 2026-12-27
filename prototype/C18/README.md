@@ -9,12 +9,12 @@ Follow a version to its playing states, signal path, controls, limiting calculat
 | [P086-Core](P086-Core.md) | Ghost Window | 8 | 166 | 18 | 46 | 16 | 8 | 11 | 166 | 89.26 | 72.4 |
 | [P086-A](P086-A.md) | Ghost Window | 9 | 174 | 18 | 48 | 14 | 10 | 12 | 174 | 89.26 | 72.4 |
 | [P086-B](P086-B.md) | Ghost Window | 9 | 178 | 18 | 49 | 13 | 9 | 11 | 178 | 89.26 | 72.4 |
-| [P087-Core](P087-Core.md) | Attack Share | 10 | 142 | 12 | 34 | 11 | 5 | 11 | 142 | 71.83 | 68.15 |
-| [P087-A](P087-A.md) | Attack Share | 11 | 152 | 12 | 36 | 9 | 7 | 12 | 152 | 71.83 | 68.15 |
-| [P087-B](P087-B.md) | Attack Share | 12 | 170 | 15 | 41 | 11 | 7 | 12 | 170 | 88.43 | 74.15 |
+| [P087-Core](P087-Core.md) | Attack Share | 10 | 147 | 12 | 35 | 10 | 5 | 11 | 147 | 73.35 | 69.55 |
+| [P087-A](P087-A.md) | Attack Share | 11 | 160 | 13 | 37 | 12 | 7 | 12 | 160 | 79.35 | 75.55 |
+| [P087-B](P087-B.md) | Attack Share | 12 | 175 | 15 | 42 | 10 | 7 | 12 | 175 | 89.95 | 75.55 |
 | [P088-Core](P088-Core.md) | Tide Compressor | 10 | 156 | 13 | 37 | 12 | 5 | 10 | 156 | 68.7 | 64.9 |
 | [P088-A](P088-A.md) | Tide Compressor | 11 | 179 | 17 | 42 | 18 | 6 | 11 | 179 | 80.1 | 64.95 |
-| [P088-B](P088-B.md) | Tide Compressor | 11 | 159 | 13 | 38 | 11 | 5 | 10 | 159 | 68.77 | 64.9 |
+| [P088-B](P088-B.md) | Tide Compressor | 11 | 174 | 14 | 42 | 11 | 5 | 10 | 174 | 70.8 | 66.9 |
 | [P089-Core](P089-Core.md) | Spectral Balance | 8 | 186 | 17 | 48 | 10 | 7 | 10 | 186 | 81.97 | 65.2 |
 | [P089-A](P089-A.md) | Spectral Balance | 10 | 221 | 20 | 58 | 12 | 8 | 10 | 221 | 89.09 | 72.25 |
 | [P089-B](P089-B.md) | Spectral Balance | 9 | 211 | 20 | 54 | 14 | 9 | 12 | 211 | 85.37 | 66.25 |

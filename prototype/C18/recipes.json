@@ -27404,157 +27404,15 @@
     }
    },
    {
-    "id": "edgeDrive",
-    "reason": "edge to servoNull requires edge to servoNull",
-    "test": "Verify edgeDrive terminal function and stress during the stated transition and reset",
-    "need": {
-     "id": "edgeDrive",
-     "block": "path",
-     "role": "edge to servoNull",
-     "kind": "passive",
-     "terminals": "edge to servoNull"
-    },
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
-     "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
-     "supplier": "JLCPCB",
-     "order_code": "C98220",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
-      }
-     ]
-    },
-    "sources": [
-     {
-      "id": "src-rc0603fr-0710kl-ds",
-      "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C98220",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "stress": 6,
-    "limits": {
-     "ohm": 10000,
-     "pct": 1,
-     "W": 0.1,
-     "V": 75
-    }
-   },
-   {
-    "id": "dead",
-    "reason": "-REF to servoNull requires -REF to servoNull",
-    "test": "Verify dead terminal function and stress during the stated transition and reset",
-    "need": {
-     "id": "dead",
-     "block": "path",
-     "role": "-REF to servoNull",
-     "kind": "passive",
-     "terminals": "-REF to servoNull"
-    },
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-071ML",
-     "package": "0603",
-     "value_spec": "1M 1%",
-     "tolerance": "1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-071ML",
-     "supplier": "JLCPCB",
-     "order_code": "C105578",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-071ML",
-       "resolve": "Confirm exact package, process and service for C105578 before route selection"
-      }
-     ]
-    },
-    "sources": [
-     {
-      "id": "src-rc0603fr-071ml-ds",
-      "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-rc0603fr-071ml-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C105578",
-      "revision": "C105578 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C105578",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R2 / RC0603FR-071ML / C105578",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "stress": 12,
-    "limits": {
-     "ohm": 1000000,
-     "pct": 1,
-     "W": 0.1,
-     "V": 75
-    }
-   },
-   {
     "id": "referencefeed",
-    "reason": "-REF to referenceI requires -REF to referenceI",
+    "reason": "+REF to referenceI requires +REF to referenceI",
     "test": "Verify referencefeed terminal function and stress during the stated transition and reset",
     "need": {
      "id": "referencefeed",
      "block": "path",
-     "role": "-REF to referenceI",
+     "role": "+REF to referenceI",
      "kind": "passive",
-     "terminals": "-REF to referenceI"
+     "terminals": "+REF to referenceI"
     },
     "selection": {
      "manufacturer": "YAGEO",
@@ -27736,6 +27594,494 @@
     "stress": 12
    },
    {
+    "id": "refFeedback",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refFeedback terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refFeedback",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "refPole1",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refPole1 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refPole1",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "refPole2",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refPole2 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refPole2",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "refPole3",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refPole3 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refPole3",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "refReturn",
+    "reason": "refSense to servoNull requires refSense to servoNull",
+    "test": "Verify refReturn terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refReturn",
+     "block": "path",
+     "role": "refSense to servoNull",
+     "kind": "passive",
+     "terminals": "refSense to servoNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "edgeDrive",
+    "reason": "edge to servoNull requires edge to servoNull",
+    "test": "Verify edgeDrive terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "edgeDrive",
+     "block": "path",
+     "role": "edge to servoNull",
+     "kind": "passive",
+     "terminals": "edge to servoNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 6,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "dead",
+    "reason": "-REF to servoNull requires -REF to servoNull",
+    "test": "Verify dead terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "dead",
+     "block": "path",
+     "role": "-REF to servoNull",
+     "kind": "passive",
+     "terminals": "-REF to servoNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-071ml-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-071ml-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105578",
+      "revision": "C105578 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105578",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R2 / RC0603FR-071ML / C105578",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 1000000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
     "id": "servoC",
     "reason": "drive to servoNull requires drive to servoNull",
     "test": "Verify servoC terminal function and stress during the stated transition and reset",
@@ -27804,84 +28150,86 @@
     }
    },
    {
-    "id": "limit",
-    "reason": "Diode steering requires 1 anode GND, 3 junction servoNull, 2 cathode GND",
-    "test": "Verify limit terminal function and stress during the stated transition and reset",
+    "id": "bleed",
+    "reason": "drive to servoNull requires drive to servoNull",
+    "test": "Verify bleed terminal function and stress during the stated transition and reset",
     "need": {
-     "id": "limit",
+     "id": "bleed",
      "block": "path",
-     "role": "Diode steering",
-     "kind": "discrete",
-     "terminals": "1 anode GND, 3 junction servoNull, 2 cathode GND"
+     "role": "drive to servoNull",
+     "kind": "passive",
+     "terminals": "drive to servoNull"
     },
     "selection": {
-     "manufacturer": "Nexperia",
-     "mpn": "BAV99,215",
-     "package": "SOT23",
-     "value_spec": "BAV99,215",
-     "tolerance": "See limits, no nominal passive tolerance",
-     "rating": "100 V reverse (mirror)",
-     "suffix": "BAV99,215",
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
      "supplier": "JLCPCB",
-     "order_code": "C2500",
+     "order_code": "C105578",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for BAV99,215",
-       "resolve": "Confirm exact package, process and service for C2500 before route selection"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Mirror or family limits cannot qualify this role",
-       "resolve": "Obtain exact manufacturer drawing and limits for BAV99,215"
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-bav99-215-ds",
-      "authority": "project",
-      "url": "https://assets.nexperia.com/documents/data-sheet/BAV99.pdf",
-      "revision": "BAV99 v.9",
-      "date": "2026-12-23",
-      "locator": "index 0, label 1 / 10 · Table 2 pinning (index 0); limiting values and characteristics (index 1 to 3); Figure 1 forward current (index 3)",
-      "conditions": "MANUFACTURER_MIRROR / AVAILABLE · BAV99,215 · C2500 · fact-bav99-215-manufacturer, fact-bav99-215-type-identity, fact-bav99-215-pinout, fact-bav99-215-limits, fact-bav99-215-forward-voltage, fact-bav99-215-forward-curve, fact-bav99-215-reverse",
-      "verdict": "UNSOURCED"
+      "id": "src-rc0603fr-071ml-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-bav99-215-jlcpcb",
+      "id": "src-rc0603fr-071ml-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C2500",
-      "revision": "C2500 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C105578",
+      "revision": "C105578 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C2500 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · BAV99,215 · C2500 · fact-bav99-215-lcsc-identity",
+      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C2500",
+      "id": "design-C105578",
       "authority": "project",
-      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
-      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
-      "locator": "D11 / BAV99,215 / C2500",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R2 / RC0603FR-071ML / C105578",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-nexperia-bav99-215 / rec-bav99-215",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
       "verdict": "NEEDS BENCH"
      }
-    ]
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 1000000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
    },
    {
-    "id": "floor",
-    "reason": "Diode steering requires 1 anode drive, 3 junction push, 2 cathode open",
-    "test": "Verify floor terminal function and stress during the stated transition and reset",
+    "id": "steer",
+    "reason": "Diode steering requires 1 anode servoNull, 3 junction drive, 2 cathode push",
+    "test": "Verify steer terminal function and stress during the stated transition and reset",
     "need": {
-     "id": "floor",
+     "id": "steer",
      "block": "path",
      "role": "Diode steering",
      "kind": "discrete",
-     "terminals": "1 anode drive, 3 junction push, 2 cathode open"
+     "terminals": "1 anode servoNull, 3 junction drive, 2 cathode push"
     },
     "selection": {
      "manufacturer": "Nexperia",
@@ -30414,7 +30762,7 @@
       },
       {
        "slot": "14/13/12",
-       "function": "drive from + GND and − servoNull"
+       "function": "refSense from + GND and − refNull"
       }
      ],
      "unused": [],
@@ -30634,23 +30982,22 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "extractedinv from + GND and − extractedinvnull"
+       "function": "drive from + GND and − servoNull"
       },
       {
        "slot": "7/6/5",
-       "function": "extracted from + GND and − extractedsum"
+       "function": "extractedinv from + GND and − extractedinvnull"
       },
       {
        "slot": "8/9/10",
+       "function": "extracted from + GND and − extractedsum"
+      },
+      {
+       "slot": "14/13/12",
        "function": "remainder from + remainderhalf and − remaindersense"
       }
      ],
-     "unused": [
-      {
-       "slot": "14/13/12",
-       "function": "Ground plus, feedback minus, output isolated"
-      }
-     ],
+     "unused": [],
      "bypass": [
       "pathamp4VCC",
       "pathamp4VEE"
@@ -30867,7 +31214,7 @@
      "used": [
       {
        "slot": "2/3/4",
-       "function": "referenceI, control vc, current into servoNull"
+       "function": "referenceI, control vc, current into refNull"
       },
       {
        "slot": "7/6/5",
@@ -34695,157 +35042,15 @@
     }
    },
    {
-    "id": "edgeDrive",
-    "reason": "edge to servoNull requires edge to servoNull",
-    "test": "Verify edgeDrive terminal function and stress during the stated transition and reset",
-    "need": {
-     "id": "edgeDrive",
-     "block": "path",
-     "role": "edge to servoNull",
-     "kind": "passive",
-     "terminals": "edge to servoNull"
-    },
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
-     "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
-     "supplier": "JLCPCB",
-     "order_code": "C98220",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
-      }
-     ]
-    },
-    "sources": [
-     {
-      "id": "src-rc0603fr-0710kl-ds",
-      "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C98220",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "stress": 6,
-    "limits": {
-     "ohm": 10000,
-     "pct": 1,
-     "W": 0.1,
-     "V": 75
-    }
-   },
-   {
-    "id": "dead",
-    "reason": "-REF to servoNull requires -REF to servoNull",
-    "test": "Verify dead terminal function and stress during the stated transition and reset",
-    "need": {
-     "id": "dead",
-     "block": "path",
-     "role": "-REF to servoNull",
-     "kind": "passive",
-     "terminals": "-REF to servoNull"
-    },
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-071ML",
-     "package": "0603",
-     "value_spec": "1M 1%",
-     "tolerance": "1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-071ML",
-     "supplier": "JLCPCB",
-     "order_code": "C105578",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-071ML",
-       "resolve": "Confirm exact package, process and service for C105578 before route selection"
-      }
-     ]
-    },
-    "sources": [
-     {
-      "id": "src-rc0603fr-071ml-ds",
-      "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-rc0603fr-071ml-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C105578",
-      "revision": "C105578 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C105578",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R2 / RC0603FR-071ML / C105578",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "stress": 12,
-    "limits": {
-     "ohm": 1000000,
-     "pct": 1,
-     "W": 0.1,
-     "V": 75
-    }
-   },
-   {
     "id": "referencefeed",
-    "reason": "-REF to referenceI requires -REF to referenceI",
+    "reason": "+REF to referenceI requires +REF to referenceI",
     "test": "Verify referencefeed terminal function and stress during the stated transition and reset",
     "need": {
      "id": "referencefeed",
      "block": "path",
-     "role": "-REF to referenceI",
+     "role": "+REF to referenceI",
      "kind": "passive",
-     "terminals": "-REF to referenceI"
+     "terminals": "+REF to referenceI"
     },
     "selection": {
      "manufacturer": "YAGEO",
@@ -35027,6 +35232,494 @@
     "stress": 12
    },
    {
+    "id": "refFeedback",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refFeedback terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refFeedback",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "refPole1",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refPole1 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refPole1",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "refPole2",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refPole2 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refPole2",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "refPole3",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refPole3 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refPole3",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "refReturn",
+    "reason": "refSense to servoNull requires refSense to servoNull",
+    "test": "Verify refReturn terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refReturn",
+     "block": "path",
+     "role": "refSense to servoNull",
+     "kind": "passive",
+     "terminals": "refSense to servoNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "edgeDrive",
+    "reason": "edge to servoNull requires edge to servoNull",
+    "test": "Verify edgeDrive terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "edgeDrive",
+     "block": "path",
+     "role": "edge to servoNull",
+     "kind": "passive",
+     "terminals": "edge to servoNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 6,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "dead",
+    "reason": "-REF to servoNull requires -REF to servoNull",
+    "test": "Verify dead terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "dead",
+     "block": "path",
+     "role": "-REF to servoNull",
+     "kind": "passive",
+     "terminals": "-REF to servoNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-071ml-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-071ml-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105578",
+      "revision": "C105578 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105578",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R2 / RC0603FR-071ML / C105578",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 1000000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
     "id": "servoC",
     "reason": "drive to servoNull requires drive to servoNull",
     "test": "Verify servoC terminal function and stress during the stated transition and reset",
@@ -35095,84 +35788,86 @@
     }
    },
    {
-    "id": "limit",
-    "reason": "Diode steering requires 1 anode GND, 3 junction servoNull, 2 cathode GND",
-    "test": "Verify limit terminal function and stress during the stated transition and reset",
+    "id": "bleed",
+    "reason": "drive to servoNull requires drive to servoNull",
+    "test": "Verify bleed terminal function and stress during the stated transition and reset",
     "need": {
-     "id": "limit",
+     "id": "bleed",
      "block": "path",
-     "role": "Diode steering",
-     "kind": "discrete",
-     "terminals": "1 anode GND, 3 junction servoNull, 2 cathode GND"
+     "role": "drive to servoNull",
+     "kind": "passive",
+     "terminals": "drive to servoNull"
     },
     "selection": {
-     "manufacturer": "Nexperia",
-     "mpn": "BAV99,215",
-     "package": "SOT23",
-     "value_spec": "BAV99,215",
-     "tolerance": "See limits, no nominal passive tolerance",
-     "rating": "100 V reverse (mirror)",
-     "suffix": "BAV99,215",
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
      "supplier": "JLCPCB",
-     "order_code": "C2500",
+     "order_code": "C105578",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for BAV99,215",
-       "resolve": "Confirm exact package, process and service for C2500 before route selection"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Mirror or family limits cannot qualify this role",
-       "resolve": "Obtain exact manufacturer drawing and limits for BAV99,215"
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-bav99-215-ds",
-      "authority": "project",
-      "url": "https://assets.nexperia.com/documents/data-sheet/BAV99.pdf",
-      "revision": "BAV99 v.9",
-      "date": "2026-12-23",
-      "locator": "index 0, label 1 / 10 · Table 2 pinning (index 0); limiting values and characteristics (index 1 to 3); Figure 1 forward current (index 3)",
-      "conditions": "MANUFACTURER_MIRROR / AVAILABLE · BAV99,215 · C2500 · fact-bav99-215-manufacturer, fact-bav99-215-type-identity, fact-bav99-215-pinout, fact-bav99-215-limits, fact-bav99-215-forward-voltage, fact-bav99-215-forward-curve, fact-bav99-215-reverse",
-      "verdict": "UNSOURCED"
+      "id": "src-rc0603fr-071ml-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-bav99-215-jlcpcb",
+      "id": "src-rc0603fr-071ml-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C2500",
-      "revision": "C2500 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C105578",
+      "revision": "C105578 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C2500 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · BAV99,215 · C2500 · fact-bav99-215-lcsc-identity",
+      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C2500",
+      "id": "design-C105578",
       "authority": "project",
-      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
-      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
-      "locator": "D11 / BAV99,215 / C2500",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R2 / RC0603FR-071ML / C105578",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-nexperia-bav99-215 / rec-bav99-215",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
       "verdict": "NEEDS BENCH"
      }
-    ]
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 1000000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
    },
    {
-    "id": "floor",
-    "reason": "Diode steering requires 1 anode drive, 3 junction push, 2 cathode open",
-    "test": "Verify floor terminal function and stress during the stated transition and reset",
+    "id": "steer",
+    "reason": "Diode steering requires 1 anode servoNull, 3 junction drive, 2 cathode push",
+    "test": "Verify steer terminal function and stress during the stated transition and reset",
     "need": {
-     "id": "floor",
+     "id": "steer",
      "block": "path",
      "role": "Diode steering",
      "kind": "discrete",
-     "terminals": "1 anode drive, 3 junction push, 2 cathode open"
+     "terminals": "1 anode servoNull, 3 junction drive, 2 cathode push"
     },
     "selection": {
      "manufacturer": "Nexperia",
@@ -37925,19 +38620,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "drive from + GND and − servoNull"
+       "function": "refSense from + GND and − refNull"
       },
       {
        "slot": "7/6/5",
-       "function": "extractedinv from + GND and − extractedinvnull"
+       "function": "drive from + GND and − servoNull"
       },
       {
        "slot": "8/9/10",
-       "function": "extracted from + GND and − extractedsum"
+       "function": "extractedinv from + GND and − extractedinvnull"
       },
       {
        "slot": "14/13/12",
-       "function": "remainder from + remainderhalf and − remaindersense"
+       "function": "extracted from + GND and − extractedsum"
       }
      ],
      "unused": [],
@@ -37949,6 +38644,239 @@
     "rails": {
      "VCC": "pathamp4VCC",
      "VEE": "pathamp4VEE"
+    },
+    "programming": null
+   },
+   {
+    "id": "pathamp5VCC",
+    "reason": "pathamp5 VCC bypass to GND requires pathamp5 VCC bypass to GND",
+    "test": "Verify pathamp5VCC terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "pathamp5VCC",
+     "block": "path",
+     "role": "pathamp5 VCC bypass to GND",
+     "kind": "passive",
+     "terminals": "pathamp5 VCC bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "pathamp5VEE",
+    "reason": "pathamp5 VEE bypass to GND requires pathamp5 VEE bypass to GND",
+    "test": "Verify pathamp5VEE terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "pathamp5VEE",
+     "block": "path",
+     "role": "pathamp5 VEE bypass to GND",
+     "kind": "passive",
+     "terminals": "pathamp5 VEE bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "pathamp5",
+    "reason": "amp sections requires 4 VCC 11 VEE. OUT/−/+",
+    "test": "Verify pathamp5 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "pathamp5",
+     "block": "path",
+     "role": "amp sections",
+     "kind": "ic",
+     "terminals": "4 VCC 11 VEE. OUT/−/+"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "OPA4197IPWR",
+     "package": "TSSOP-14 (PW)",
+     "value_spec": "OPA4197IPWR",
+     "tolerance": "See limits, no nominal passive tolerance",
+     "rating": "dual ±2.25 to ±18 V recommended",
+     "suffix": "OPA4197IPWR",
+     "supplier": "JLCPCB",
+     "order_code": "C2057327",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for OPA4197IPWR",
+       "resolve": "Confirm exact package, process and service for C2057327 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-opa4197ipwr-ds",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/opa4197.pdf",
+      "revision": "SBOS737C C",
+      "date": "2026-12-17",
+      "locator": "index 3, label 4 · Section 5 Pin Configuration and Functions, table Pin Functions: OPA2197 and OPA4197, PW (TSSOP) column",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · OPA4197IPWR · C2057327 · fact-opa4197ipwr-manufacturer, fact-opa4197ipwr-orderable-identity, fact-opa4197ipwr-pinout, fact-opa4197ipwr-supply-absolute, fact-opa4197ipwr-input-absolute, fact-opa4197ipwr-supply-recommended, fact-opa4197ipwr-offset-voltage, fact-opa4197ipwr-bias-current, fact-opa4197ipwr-common-mode-range, fact-opa4197ipwr-output-swing, fact-opa4197ipwr-quiescent-current, fact-opa4197ipwr-thermal-pw, fact-opa4197ipwr-package-land",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-opa4197ipwr-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C2057327",
+      "revision": "C2057327 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C2057327 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · OPA4197IPWR · C2057327 · fact-opa4197ipwr-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C2057327",
+      "authority": "project",
+      "revision": "855633fca7ed7482081aec8048e0c6250c60bbce",
+      "url": "https://github.com/Takazudo/tzdm-b-mult/blob/855633fca7ed7482081aec8048e0c6250c60bbce/hardware/tzdm-b-mult-1u/cad/fab/tzdm-b-mult-1u-bom.csv",
+      "locator": "U1 / OPA4197IPWR / C2057327",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-ti-opa4197ipwr / rec-opa4197ipwr",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "allocation": {
+     "instance": "pathamp5",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "remainder from + remainderhalf and − remaindersense"
+      }
+     ],
+     "unused": [
+      {
+       "slot": "7/6/5",
+       "function": "Ground plus, feedback minus, output isolated"
+      },
+      {
+       "slot": "8/9/10",
+       "function": "Ground plus, feedback minus, output isolated"
+      },
+      {
+       "slot": "14/13/12",
+       "function": "Ground plus, feedback minus, output isolated"
+      }
+     ],
+     "bypass": [
+      "pathamp5VCC",
+      "pathamp5VEE"
+     ]
+    },
+    "rails": {
+     "VCC": "pathamp5VCC",
+     "VEE": "pathamp5VEE"
     },
     "programming": null
    },
@@ -38157,7 +39085,7 @@
      "used": [
       {
        "slot": "2/3/4",
-       "function": "referenceI, control vc, current into servoNull"
+       "function": "referenceI, control vc, current into refNull"
       },
       {
        "slot": "7/6/5",
@@ -41578,157 +42506,15 @@
     }
    },
    {
-    "id": "edgeDrive",
-    "reason": "edge to servoNull requires edge to servoNull",
-    "test": "Verify edgeDrive terminal function and stress during the stated transition and reset",
-    "need": {
-     "id": "edgeDrive",
-     "block": "path",
-     "role": "edge to servoNull",
-     "kind": "passive",
-     "terminals": "edge to servoNull"
-    },
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
-     "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
-     "supplier": "JLCPCB",
-     "order_code": "C98220",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
-      }
-     ]
-    },
-    "sources": [
-     {
-      "id": "src-rc0603fr-0710kl-ds",
-      "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C98220",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "stress": 6,
-    "limits": {
-     "ohm": 10000,
-     "pct": 1,
-     "W": 0.1,
-     "V": 75
-    }
-   },
-   {
-    "id": "dead",
-    "reason": "-REF to servoNull requires -REF to servoNull",
-    "test": "Verify dead terminal function and stress during the stated transition and reset",
-    "need": {
-     "id": "dead",
-     "block": "path",
-     "role": "-REF to servoNull",
-     "kind": "passive",
-     "terminals": "-REF to servoNull"
-    },
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-071ML",
-     "package": "0603",
-     "value_spec": "1M 1%",
-     "tolerance": "1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-071ML",
-     "supplier": "JLCPCB",
-     "order_code": "C105578",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-071ML",
-       "resolve": "Confirm exact package, process and service for C105578 before route selection"
-      }
-     ]
-    },
-    "sources": [
-     {
-      "id": "src-rc0603fr-071ml-ds",
-      "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-rc0603fr-071ml-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C105578",
-      "revision": "C105578 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C105578",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R2 / RC0603FR-071ML / C105578",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "stress": 12,
-    "limits": {
-     "ohm": 1000000,
-     "pct": 1,
-     "W": 0.1,
-     "V": 75
-    }
-   },
-   {
     "id": "referencefeed",
-    "reason": "-REF to referenceI requires -REF to referenceI",
+    "reason": "+REF to referenceI requires +REF to referenceI",
     "test": "Verify referencefeed terminal function and stress during the stated transition and reset",
     "need": {
      "id": "referencefeed",
      "block": "path",
-     "role": "-REF to referenceI",
+     "role": "+REF to referenceI",
      "kind": "passive",
-     "terminals": "-REF to referenceI"
+     "terminals": "+REF to referenceI"
     },
     "selection": {
      "manufacturer": "YAGEO",
@@ -41910,6 +42696,494 @@
     "stress": 12
    },
    {
+    "id": "refFeedback",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refFeedback terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refFeedback",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "refPole1",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refPole1 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refPole1",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "refPole2",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refPole2 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refPole2",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "refPole3",
+    "reason": "refSense to refNull requires refSense to refNull",
+    "test": "Verify refPole3 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refPole3",
+     "block": "path",
+     "role": "refSense to refNull",
+     "kind": "passive",
+     "terminals": "refSense to refNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "refReturn",
+    "reason": "refSense to servoNull requires refSense to servoNull",
+    "test": "Verify refReturn terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "refReturn",
+     "block": "path",
+     "role": "refSense to servoNull",
+     "kind": "passive",
+     "terminals": "refSense to servoNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "edgeDrive",
+    "reason": "edge to servoNull requires edge to servoNull",
+    "test": "Verify edgeDrive terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "edgeDrive",
+     "block": "path",
+     "role": "edge to servoNull",
+     "kind": "passive",
+     "terminals": "edge to servoNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0710kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "revision": "C98220 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C98220",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 6,
+    "limits": {
+     "ohm": 10000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "dead",
+    "reason": "-REF to servoNull requires -REF to servoNull",
+    "test": "Verify dead terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "dead",
+     "block": "path",
+     "role": "-REF to servoNull",
+     "kind": "passive",
+     "terminals": "-REF to servoNull"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-071ml-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-071ml-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105578",
+      "revision": "C105578 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105578",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R2 / RC0603FR-071ML / C105578",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 1000000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
     "id": "servoC",
     "reason": "drive to servoNull requires drive to servoNull",
     "test": "Verify servoC terminal function and stress during the stated transition and reset",
@@ -41978,84 +43252,86 @@
     }
    },
    {
-    "id": "limit",
-    "reason": "Diode steering requires 1 anode GND, 3 junction servoNull, 2 cathode GND",
-    "test": "Verify limit terminal function and stress during the stated transition and reset",
+    "id": "bleed",
+    "reason": "drive to servoNull requires drive to servoNull",
+    "test": "Verify bleed terminal function and stress during the stated transition and reset",
     "need": {
-     "id": "limit",
+     "id": "bleed",
      "block": "path",
-     "role": "Diode steering",
-     "kind": "discrete",
-     "terminals": "1 anode GND, 3 junction servoNull, 2 cathode GND"
+     "role": "drive to servoNull",
+     "kind": "passive",
+     "terminals": "drive to servoNull"
     },
     "selection": {
-     "manufacturer": "Nexperia",
-     "mpn": "BAV99,215",
-     "package": "SOT23",
-     "value_spec": "BAV99,215",
-     "tolerance": "See limits, no nominal passive tolerance",
-     "rating": "100 V reverse (mirror)",
-     "suffix": "BAV99,215",
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
      "supplier": "JLCPCB",
-     "order_code": "C2500",
+     "order_code": "C105578",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for BAV99,215",
-       "resolve": "Confirm exact package, process and service for C2500 before route selection"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Mirror or family limits cannot qualify this role",
-       "resolve": "Obtain exact manufacturer drawing and limits for BAV99,215"
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-bav99-215-ds",
-      "authority": "project",
-      "url": "https://assets.nexperia.com/documents/data-sheet/BAV99.pdf",
-      "revision": "BAV99 v.9",
-      "date": "2026-12-23",
-      "locator": "index 0, label 1 / 10 · Table 2 pinning (index 0); limiting values and characteristics (index 1 to 3); Figure 1 forward current (index 3)",
-      "conditions": "MANUFACTURER_MIRROR / AVAILABLE · BAV99,215 · C2500 · fact-bav99-215-manufacturer, fact-bav99-215-type-identity, fact-bav99-215-pinout, fact-bav99-215-limits, fact-bav99-215-forward-voltage, fact-bav99-215-forward-curve, fact-bav99-215-reverse",
-      "verdict": "UNSOURCED"
+      "id": "src-rc0603fr-071ml-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-manufacturer, fact-rc0603fr-071ml-code, fact-rc0603fr-071ml-resistance, fact-rc0603fr-071ml-tolerance, fact-rc0603fr-071ml-tcr, fact-rc0603fr-071ml-power, fact-rc0603fr-071ml-working-voltage, fact-rc0603fr-071ml-dimensions, fact-rc0603fr-071ml-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-bav99-215-jlcpcb",
+      "id": "src-rc0603fr-071ml-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C2500",
-      "revision": "C2500 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C105578",
+      "revision": "C105578 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C2500 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · BAV99,215 · C2500 · fact-bav99-215-lcsc-identity",
+      "locator": "index 0, label web listing · Section: public parts search row of C105578, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-071ML · C105578 · fact-rc0603fr-071ml-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C2500",
+      "id": "design-C105578",
       "authority": "project",
-      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
-      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
-      "locator": "D11 / BAV99,215 / C2500",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R2 / RC0603FR-071ML / C105578",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-nexperia-bav99-215 / rec-bav99-215",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-071ml",
       "verdict": "NEEDS BENCH"
      }
-    ]
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 1000000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
    },
    {
-    "id": "floor",
-    "reason": "Diode steering requires 1 anode drive, 3 junction push, 2 cathode open",
-    "test": "Verify floor terminal function and stress during the stated transition and reset",
+    "id": "steer",
+    "reason": "Diode steering requires 1 anode servoNull, 3 junction drive, 2 cathode push",
+    "test": "Verify steer terminal function and stress during the stated transition and reset",
     "need": {
-     "id": "floor",
+     "id": "steer",
      "block": "path",
      "role": "Diode steering",
      "kind": "discrete",
-     "terminals": "1 anode drive, 3 junction push, 2 cathode open"
+     "terminals": "1 anode servoNull, 3 junction drive, 2 cathode push"
     },
     "selection": {
      "manufacturer": "Nexperia",
@@ -45460,7 +46736,7 @@
       },
       {
        "slot": "14/13/12",
-       "function": "drive from + GND and − servoNull"
+       "function": "refSense from + GND and − refNull"
       }
      ],
      "unused": [],
@@ -45680,19 +46956,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "extractedinv from + GND and − extractedinvnull"
+       "function": "drive from + GND and − servoNull"
       },
       {
        "slot": "7/6/5",
-       "function": "extracted from + GND and − extractedsum"
+       "function": "extractedinv from + GND and − extractedinvnull"
       },
       {
        "slot": "8/9/10",
-       "function": "remainder from + remainderhalf and − remaindersense"
+       "function": "extracted from + GND and − extractedsum"
       },
       {
        "slot": "14/13/12",
-       "function": "lift from + +REF and − lift unity feedback"
+       "function": "remainder from + remainderhalf and − remaindersense"
       }
      ],
      "unused": [],
@@ -45912,18 +47188,18 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "half from + halftap and − half unity feedback"
+       "function": "lift from + +REF and − lift unity feedback"
       },
       {
        "slot": "7/6/5",
+       "function": "half from + halftap and − half unity feedback"
+      },
+      {
+       "slot": "8/9/10",
        "function": "trip from + threshold and − trip unity feedback"
       }
      ],
      "unused": [
-      {
-       "slot": "8/9/10",
-       "function": "Ground plus, feedback minus, output isolated"
-      },
       {
        "slot": "14/13/12",
        "function": "Ground plus, feedback minus, output isolated"
@@ -46300,7 +47576,7 @@
      "used": [
       {
        "slot": "2/3/4",
-       "function": "referenceI, control vc, current into servoNull"
+       "function": "referenceI, control vc, current into refNull"
       },
       {
        "slot": "7/6/5",
@@ -66912,15 +68188,851 @@
     "control": "kSLOW"
    },
    {
+    "id": "rawWinnerApair",
+    "reason": "Precision steering requires 1 rawWinnerAsense, 3 rawWinnerA, 2 rawWinnerbus",
+    "test": "Verify rawWinnerApair terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "rawWinnerApair",
+     "block": "hands",
+     "role": "Precision steering",
+     "kind": "discrete",
+     "terminals": "1 rawWinnerAsense, 3 rawWinnerA, 2 rawWinnerbus"
+    },
+    "selection": {
+     "manufacturer": "Nexperia",
+     "mpn": "BAV99,215",
+     "package": "SOT23",
+     "value_spec": "BAV99,215",
+     "tolerance": "See limits, no nominal passive tolerance",
+     "rating": "100 V reverse (mirror)",
+     "suffix": "BAV99,215",
+     "supplier": "JLCPCB",
+     "order_code": "C2500",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for BAV99,215",
+       "resolve": "Confirm exact package, process and service for C2500 before route selection"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Mirror or family limits cannot qualify this role",
+       "resolve": "Obtain exact manufacturer drawing and limits for BAV99,215"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-bav99-215-ds",
+      "authority": "project",
+      "url": "https://assets.nexperia.com/documents/data-sheet/BAV99.pdf",
+      "revision": "BAV99 v.9",
+      "date": "2026-12-23",
+      "locator": "index 0, label 1 / 10 · Table 2 pinning (index 0); limiting values and characteristics (index 1 to 3); Figure 1 forward current (index 3)",
+      "conditions": "MANUFACTURER_MIRROR / AVAILABLE · BAV99,215 · C2500 · fact-bav99-215-manufacturer, fact-bav99-215-type-identity, fact-bav99-215-pinout, fact-bav99-215-limits, fact-bav99-215-forward-voltage, fact-bav99-215-forward-curve, fact-bav99-215-reverse",
+      "verdict": "UNSOURCED"
+     },
+     {
+      "id": "src-bav99-215-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C2500",
+      "revision": "C2500 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C2500 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · BAV99,215 · C2500 · fact-bav99-215-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C2500",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "D11 / BAV99,215 / C2500",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-nexperia-bav99-215 / rec-bav99-215",
+      "verdict": "NEEDS BENCH"
+     }
+    ]
+   },
+   {
+    "id": "rawWinnerAreturn",
+    "reason": "rawWinnerbus to rawWinnerAsense requires rawWinnerbus to rawWinnerAsense",
+    "test": "Verify rawWinnerAreturn terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "rawWinnerAreturn",
+     "block": "hands",
+     "role": "rawWinnerbus to rawWinnerAsense",
+     "kind": "passive",
+     "terminals": "rawWinnerbus to rawWinnerAsense"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0722KL",
+     "package": "0603",
+     "value_spec": "22k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0722KL",
+     "supplier": "JLCPCB",
+     "order_code": "C114065",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0722KL",
+       "resolve": "Confirm exact package, process and service for C114065 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0722kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0722KL · C114065 · fact-rc0603fr-0722kl-manufacturer, fact-rc0603fr-0722kl-code, fact-rc0603fr-0722kl-resistance, fact-rc0603fr-0722kl-tolerance, fact-rc0603fr-0722kl-tcr, fact-rc0603fr-0722kl-power, fact-rc0603fr-0722kl-working-voltage, fact-rc0603fr-0722kl-dimensions, fact-rc0603fr-0722kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0722kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114065",
+      "revision": "C114065 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114065, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0722KL · C114065 · fact-rc0603fr-0722kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114065",
+      "authority": "project",
+      "revision": "304419a3587ee3b50678c59cdf14b3cecc79dafb",
+      "url": "https://github.com/Takazudo/tzdm-scopes/blob/304419a3587ee3b50678c59cdf14b3cecc79dafb/hardware/tzdm-scopes-3u/cad/fab/tzdm-scopes-3u-bom.csv",
+      "locator": "R2 / RC0603FR-0722KL / C114065",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0722kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 22000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "rawWinnerAcomp1",
+    "reason": "rawWinnerA to rawWinnerAsense requires rawWinnerA to rawWinnerAsense",
+    "test": "Verify rawWinnerAcomp1 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "rawWinnerAcomp1",
+     "block": "hands",
+     "role": "rawWinnerA to rawWinnerAsense",
+     "kind": "passive",
+     "terminals": "rawWinnerA to rawWinnerAsense"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "rawWinnerAcomp2",
+    "reason": "rawWinnerA to rawWinnerAsense requires rawWinnerA to rawWinnerAsense",
+    "test": "Verify rawWinnerAcomp2 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "rawWinnerAcomp2",
+     "block": "hands",
+     "role": "rawWinnerA to rawWinnerAsense",
+     "kind": "passive",
+     "terminals": "rawWinnerA to rawWinnerAsense"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "rawWinnerBpair",
+    "reason": "Precision steering requires 1 rawWinnerBsense, 3 rawWinnerB, 2 rawWinnerbus",
+    "test": "Verify rawWinnerBpair terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "rawWinnerBpair",
+     "block": "hands",
+     "role": "Precision steering",
+     "kind": "discrete",
+     "terminals": "1 rawWinnerBsense, 3 rawWinnerB, 2 rawWinnerbus"
+    },
+    "selection": {
+     "manufacturer": "Nexperia",
+     "mpn": "BAV99,215",
+     "package": "SOT23",
+     "value_spec": "BAV99,215",
+     "tolerance": "See limits, no nominal passive tolerance",
+     "rating": "100 V reverse (mirror)",
+     "suffix": "BAV99,215",
+     "supplier": "JLCPCB",
+     "order_code": "C2500",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for BAV99,215",
+       "resolve": "Confirm exact package, process and service for C2500 before route selection"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Mirror or family limits cannot qualify this role",
+       "resolve": "Obtain exact manufacturer drawing and limits for BAV99,215"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-bav99-215-ds",
+      "authority": "project",
+      "url": "https://assets.nexperia.com/documents/data-sheet/BAV99.pdf",
+      "revision": "BAV99 v.9",
+      "date": "2026-12-23",
+      "locator": "index 0, label 1 / 10 · Table 2 pinning (index 0); limiting values and characteristics (index 1 to 3); Figure 1 forward current (index 3)",
+      "conditions": "MANUFACTURER_MIRROR / AVAILABLE · BAV99,215 · C2500 · fact-bav99-215-manufacturer, fact-bav99-215-type-identity, fact-bav99-215-pinout, fact-bav99-215-limits, fact-bav99-215-forward-voltage, fact-bav99-215-forward-curve, fact-bav99-215-reverse",
+      "verdict": "UNSOURCED"
+     },
+     {
+      "id": "src-bav99-215-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C2500",
+      "revision": "C2500 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C2500 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · BAV99,215 · C2500 · fact-bav99-215-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C2500",
+      "authority": "project",
+      "revision": "b596fdf611a311e560cc1772e1f7b0b1bd314581",
+      "url": "https://github.com/Takazudo/tzdm-fold/blob/b596fdf611a311e560cc1772e1f7b0b1bd314581/hardware/tzdm-fold-3u/cad/fab/tzdm-fold-3u-bom.csv",
+      "locator": "D11 / BAV99,215 / C2500",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-nexperia-bav99-215 / rec-bav99-215",
+      "verdict": "NEEDS BENCH"
+     }
+    ]
+   },
+   {
+    "id": "rawWinnerBreturn",
+    "reason": "rawWinnerbus to rawWinnerBsense requires rawWinnerbus to rawWinnerBsense",
+    "test": "Verify rawWinnerBreturn terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "rawWinnerBreturn",
+     "block": "hands",
+     "role": "rawWinnerbus to rawWinnerBsense",
+     "kind": "passive",
+     "terminals": "rawWinnerbus to rawWinnerBsense"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0722KL",
+     "package": "0603",
+     "value_spec": "22k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0722KL",
+     "supplier": "JLCPCB",
+     "order_code": "C114065",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0722KL",
+       "resolve": "Confirm exact package, process and service for C114065 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0722kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0722KL · C114065 · fact-rc0603fr-0722kl-manufacturer, fact-rc0603fr-0722kl-code, fact-rc0603fr-0722kl-resistance, fact-rc0603fr-0722kl-tolerance, fact-rc0603fr-0722kl-tcr, fact-rc0603fr-0722kl-power, fact-rc0603fr-0722kl-working-voltage, fact-rc0603fr-0722kl-dimensions, fact-rc0603fr-0722kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0722kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114065",
+      "revision": "C114065 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114065, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0722KL · C114065 · fact-rc0603fr-0722kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114065",
+      "authority": "project",
+      "revision": "304419a3587ee3b50678c59cdf14b3cecc79dafb",
+      "url": "https://github.com/Takazudo/tzdm-scopes/blob/304419a3587ee3b50678c59cdf14b3cecc79dafb/hardware/tzdm-scopes-3u/cad/fab/tzdm-scopes-3u-bom.csv",
+      "locator": "R2 / RC0603FR-0722KL / C114065",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0722kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "ohm": 22000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "rawWinnerBcomp1",
+    "reason": "rawWinnerB to rawWinnerBsense requires rawWinnerB to rawWinnerBsense",
+    "test": "Verify rawWinnerBcomp1 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "rawWinnerBcomp1",
+     "block": "hands",
+     "role": "rawWinnerB to rawWinnerBsense",
+     "kind": "passive",
+     "terminals": "rawWinnerB to rawWinnerBsense"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "rawWinnerBcomp2",
+    "reason": "rawWinnerB to rawWinnerBsense requires rawWinnerB to rawWinnerBsense",
+    "test": "Verify rawWinnerBcomp2 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "rawWinnerBcomp2",
+     "block": "hands",
+     "role": "rawWinnerB to rawWinnerBsense",
+     "kind": "passive",
+     "terminals": "rawWinnerB to rawWinnerBsense"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603jrnpo9bn220-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+      "date": "2026-12-17",
+      "locator": "index 0, label not printed (page 1 of 4) · Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-manufacturer, fact-cc0603jrnpo9bn220-identity, fact-cc0603jrnpo9bn220-capacitance, fact-cc0603jrnpo9bn220-tolerance, fact-cc0603jrnpo9bn220-voltage, fact-cc0603jrnpo9bn220-dielectric, fact-cc0603jrnpo9bn220-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603jrnpo9bn220-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "revision": "C105620 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C105620 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603JRNPO9BN220 · C105620 · fact-cc0603jrnpo9bn220-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105620",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "C6 / CC0603JRNPO9BN220 / C105620",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603jrnpo9bn220",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "rawWinnerpull",
+    "reason": "rawWinnerbus to VEE requires rawWinnerbus to VEE",
+    "test": "Verify rawWinnerpull terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "rawWinnerpull",
+     "block": "hands",
+     "role": "rawWinnerbus to VEE",
+     "kind": "passive",
+     "terminals": "rawWinnerbus to VEE"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0722KL",
+     "package": "0603",
+     "value_spec": "22k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0722KL",
+     "supplier": "JLCPCB",
+     "order_code": "C114065",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0722KL",
+       "resolve": "Confirm exact package, process and service for C114065 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0722kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0722KL · C114065 · fact-rc0603fr-0722kl-manufacturer, fact-rc0603fr-0722kl-code, fact-rc0603fr-0722kl-resistance, fact-rc0603fr-0722kl-tolerance, fact-rc0603fr-0722kl-tcr, fact-rc0603fr-0722kl-power, fact-rc0603fr-0722kl-working-voltage, fact-rc0603fr-0722kl-dimensions, fact-rc0603fr-0722kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0722kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C114065",
+      "revision": "C114065 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C114065, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0722KL · C114065 · fact-rc0603fr-0722kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C114065",
+      "authority": "project",
+      "revision": "304419a3587ee3b50678c59cdf14b3cecc79dafb",
+      "url": "https://github.com/Takazudo/tzdm-scopes/blob/304419a3587ee3b50678c59cdf14b3cecc79dafb/hardware/tzdm-scopes-3u/cad/fab/tzdm-scopes-3u-bom.csv",
+      "locator": "R2 / RC0603FR-0722KL / C114065",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0722kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 20,
+    "limits": {
+     "ohm": 22000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "capUpper",
+    "reason": "+REF to capJoin requires +REF to capJoin",
+    "test": "Verify capUpper terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "capUpper",
+     "block": "hands",
+     "role": "+REF to capJoin",
+     "kind": "passive",
+     "terminals": "+REF to capJoin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 6,
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "capSeries",
+    "reason": "capJoin to capTap requires capJoin to capTap",
+    "test": "Verify capSeries terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "capSeries",
+     "block": "hands",
+     "role": "capJoin to capTap",
+     "kind": "passive",
+     "terminals": "capJoin to capTap"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0720KL",
+     "package": "0603",
+     "value_spec": "20k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0720KL",
+     "supplier": "JLCPCB",
+     "order_code": "C105575",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0720KL",
+       "resolve": "Confirm exact package, process and service for C105575 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-0720kl-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0720KL · C105575 · fact-rc0603fr-0720kl-manufacturer, fact-rc0603fr-0720kl-code, fact-rc0603fr-0720kl-resistance, fact-rc0603fr-0720kl-tolerance, fact-rc0603fr-0720kl-tcr, fact-rc0603fr-0720kl-power, fact-rc0603fr-0720kl-working-voltage, fact-rc0603fr-0720kl-dimensions, fact-rc0603fr-0720kl-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-0720kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C105575",
+      "revision": "C105575 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C105575, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0720KL · C105575 · fact-rc0603fr-0720kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C105575",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R12 / RC0603FR-0720KL / C105575",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0720kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 6,
+    "limits": {
+     "ohm": 20000,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "capFoot",
+    "reason": "capTap to GND requires capTap to GND",
+    "test": "Verify capFoot terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "capFoot",
+     "block": "hands",
+     "role": "capTap to GND",
+     "kind": "passive",
+     "terminals": "capTap to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD07100KL",
+     "package": "0603",
+     "value_spec": "100k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD07100KL",
+     "supplier": "JLCPCB",
+     "order_code": "C122538",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD07100KL",
+       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd07100kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD07100KL · C122538 · fact-rt0603brd07100kl-manufacturer, fact-rt0603brd07100kl-orderable-identity, fact-rt0603brd07100kl-ratings, fact-rt0603brd07100kl-tolerance-tcr, fact-rt0603brd07100kl-stability, fact-rt0603brd07100kl-dimensions, fact-rt0603brd07100kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd07100kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C122538",
+      "revision": "C122538 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C122538, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD07100KL · C122538 · fact-rt0603brd07100kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C122538",
+      "authority": "project",
+      "revision": "924f8f98da7cef77defb708403d6263d37a05cd1",
+      "url": "https://github.com/Takazudo/tzdm-sel-v/blob/924f8f98da7cef77defb708403d6263d37a05cd1/hardware/tzdm-sel-v-3u/cad/fab/tzdm-sel-v-3u-bom.csv",
+      "locator": "R101 / RT0603BRD07100KL / C122538",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd07100kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 6,
+    "limits": {
+     "ohm": 100000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
     "id": "winnerApair",
-    "reason": "Precision steering requires 1 winnerAsense, 3 winnerA, 2 winnerbus",
+    "reason": "Precision minimum requires 1 winnerbus, 3 winnerA, 2 winnerAsense",
     "test": "Verify winnerApair terminal function and stress during the stated transition and reset",
     "need": {
      "id": "winnerApair",
      "block": "hands",
-     "role": "Precision steering",
+     "role": "Precision minimum",
      "kind": "discrete",
-     "terminals": "1 winnerAsense, 3 winnerA, 2 winnerbus"
+     "terminals": "1 winnerbus, 3 winnerA, 2 winnerAsense"
     },
     "selection": {
      "manufacturer": "Nexperia",
@@ -67189,14 +69301,14 @@
    },
    {
     "id": "winnerBpair",
-    "reason": "Precision steering requires 1 winnerBsense, 3 winnerB, 2 winnerbus",
+    "reason": "Precision minimum requires 1 winnerbus, 3 winnerB, 2 winnerBsense",
     "test": "Verify winnerBpair terminal function and stress during the stated transition and reset",
     "need": {
      "id": "winnerBpair",
      "block": "hands",
-     "role": "Precision steering",
+     "role": "Precision minimum",
      "kind": "discrete",
-     "terminals": "1 winnerBsense, 3 winnerB, 2 winnerbus"
+     "terminals": "1 winnerbus, 3 winnerB, 2 winnerBsense"
     },
     "selection": {
      "manufacturer": "Nexperia",
@@ -67465,14 +69577,14 @@
    },
    {
     "id": "winnerpull",
-    "reason": "winnerbus to VEE requires winnerbus to VEE",
+    "reason": "winnerbus to VCC requires winnerbus to VCC",
     "test": "Verify winnerpull terminal function and stress during the stated transition and reset",
     "need": {
      "id": "winnerpull",
      "block": "hands",
-     "role": "winnerbus to VEE",
+     "role": "winnerbus to VCC",
      "kind": "passive",
-     "terminals": "winnerbus to VEE"
+     "terminals": "winnerbus to VCC"
     },
     "selection": {
      "manufacturer": "YAGEO",
@@ -67526,7 +69638,7 @@
       "verdict": "NEEDS BENCH"
      }
     ],
-    "stress": 20,
+    "stress": 12,
     "limits": {
      "ohm": 22000,
      "pct": 1,
@@ -69183,11 +71295,11 @@
       },
       {
        "slot": "8/9/10",
-       "function": "winnerA from + FAST and − winnerAsense"
+       "function": "rawWinnerA from + FAST and − rawWinnerAsense"
       },
       {
        "slot": "14/13/12",
-       "function": "winnerB from + MEMORY and − winnerBsense"
+       "function": "rawWinnerB from + MEMORY and − rawWinnerBsense"
       }
      ],
      "unused": [],
@@ -69402,6 +71514,233 @@
      "used": [
       {
        "slot": "1/2/3",
+       "function": "rawWinner from + rawWinnerbus and − rawWinner unity feedback"
+      },
+      {
+       "slot": "7/6/5",
+       "function": "ceiling from + capTap and − ceiling unity feedback"
+      },
+      {
+       "slot": "8/9/10",
+       "function": "winnerA from + rawWinner and − winnerAsense"
+      },
+      {
+       "slot": "14/13/12",
+       "function": "winnerB from + ceiling and − winnerBsense"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "handsslow5VCC",
+      "handsslow5VEE"
+     ]
+    }
+   },
+   {
+    "id": "handsslow6VCC",
+    "reason": "handsslow6 VCC bypass to GND requires handsslow6 VCC bypass to GND",
+    "test": "Verify handsslow6VCC terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "handsslow6VCC",
+     "block": "hands",
+     "role": "handsslow6 VCC bypass to GND",
+     "kind": "passive",
+     "terminals": "handsslow6 VCC bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "handsslow6VEE",
+    "reason": "handsslow6 VEE bypass to GND requires handsslow6 VEE bypass to GND",
+    "test": "Verify handsslow6VEE terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "handsslow6VEE",
+     "block": "hands",
+     "role": "handsslow6 VEE bypass to GND",
+     "kind": "passive",
+     "terminals": "handsslow6 VEE bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 12,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "handsslow6",
+    "reason": "Local followers and processing needs OUT/−/+, 4 VCC 11 VEE",
+    "test": "Verify transfer, load and stability at the limits for handsslow6",
+    "need": {
+     "id": "handsslow6",
+     "block": "hands",
+     "kind": "ic",
+     "role": "Local followers and processing",
+     "terminals": "OUT/−/+, 4 VCC 11 VEE"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "OPA4191IPWR",
+     "suffix": "OPA4191IPWR",
+     "package": "TSSOP-14 PW",
+     "value_spec": "Quad low-current amplifier",
+     "rating": "4.5…36 V total",
+     "tolerance": "250 µA/channel maximum unloaded",
+     "supplier": "LCSC",
+     "order_code": "C5214822",
+     "assembly": "unresolved",
+     "rationale": "Exact operating role pending assembly review",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No qualified process or delivery",
+       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for OPA4191IPWR"
+      },
+      {
+       "field": "loop stability",
+       "consequence": "2.5 MHz typical bandwidth changes loop phase",
+       "resolve": "Measure settling and peaking at maximum pole frequency and cable capacitance"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "band-quietmanufacturer",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/opa191.pdf",
+      "revision": "SBOS701D",
+      "locator": "PW pin table pp4–5, recommended supply and IQ at full temperature, ordering addendum",
+      "date": "2026-12-27",
+      "verdict": "PASS - primary-source confirmed",
+      "conditions": "manufacturer=Texas Instruments · mpn=OPA4191IPWR · package=TSSOP-14 PW · suffix=OPA4191IPWR · value_spec=Quad low-current amplifier · tolerance=250 µA/channel maximum unloaded · rating=4.5…36 V total"
+     },
+     {
+      "id": "band-quietsupplier",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/es/product-detail/Precision-Op-Amps_Texas-Instruments-OPA4191IPWR_C5214822.html",
+      "revision": "Catalog view 2026-12-27",
+      "locator": "Model and order code, TSSOP-14",
+      "date": "2026-12-27",
+      "verdict": "CONFIRMED - distributor identity only",
+      "conditions": "manufacturer=Texas Instruments · mpn=OPA4191IPWR · package=TSSOP-14 PW · supplier=LCSC · order_code=C5214822"
+     }
+    ],
+    "rails": {
+     "VCC": "handsslow6VCC",
+     "VEE": "handsslow6VEE"
+    },
+    "programming": null,
+    "allocation": {
+     "instance": "handsslow6",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
        "function": "winner from + winnerbus and − winner unity feedback"
       },
       {
@@ -69420,8 +71759,8 @@
       }
      ],
      "bypass": [
-      "handsslow5VCC",
-      "handsslow5VEE"
+      "handsslow6VCC",
+      "handsslow6VEE"
      ]
     }
    },

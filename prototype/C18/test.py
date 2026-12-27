@@ -9,6 +9,7 @@ from prototype.shared.circuits import check_circuit
 from prototype.shared.contract import catalog
 from .parts import ROOT, API
 from .build import main
+from . import limits
 
 CHANGES = {
     86:("tOUTER","iFOLLOW"), 87:("tRELS","oHIT kTHR"), 88:("iCLEAR","kLOWCUT"),
@@ -68,7 +69,25 @@ def audit(key,r):
         for side in ("Pin","Pup","Min","Mup"):
             assert any(x["instance"]==comparator+side and "divider ratio" in x["gaps"] for x in rows)
     if i==87:
-        assert "referenceI" in selected and "extractedvcaI" in selected
+        assert "referenceI, control vc, current into refNull" in selected
+        assert "extractedvcaI, control vc, current into extractedsum" in selected
+        assert "refSense from + GND and − refNull" in selected
+        assert "drive from + GND and − servoNull" in selected
+        for part,term in {"referencefeed":"+REF to referenceI","refFeedback":"refSense to refNull",
+                          "refReturn":"refSense to servoNull","bleed":"drive to servoNull",
+                          "steer":"1 anode servoNull, 3 junction drive, 2 cathode push",
+                          **{"refPole"+n:"refSense to refNull" for n in "123"}}.items():
+            assert needs[part]["terminals"].startswith(term)
+        assert "j2πf Rs C" in r["experiment"]["procedure"]
+    if key=="P088-B":
+        assert "winnerA from + rawWinner" in selected and "winnerB from + ceiling" in selected
+        assert "LOSS from + SQUASH" in selected and "3 winnerA" in needs["winnerApair"]["terminals"]
+        assert "winner" in needs["partsSQUASH"]["terminals"]
+        assert {"capUpper","capSeries","capFoot","winnerpull","winnerBpair"} <= ids.keys()
+        assert mapped["oLOSS"]["instance"] and next(x for x in interfaces[key] if x["id"]=="oLOSS")["range"]=="0…3 V"
+    if key=="P086-A":
+        message=r["behavior"]["inactive"]
+        assert all(phrase in message for phrase in ("BAND mutes outside","OUT mutes inside","crossed width mutes both"))
     if i==90:
         assert "occupied samples BUSY" in selected and "seen samples ACTIVE" in selected
         assert "DUMP = NAND(notCLEAN, RUN)" in selected
@@ -116,9 +135,9 @@ def events():
         assert step>0
         for sign in (1,-1):
             d=max(0,sign*step)
-            g=max(0,min(1,(d/10-.005)*51/5))
+            g=limits.settled(d)
             assert abs((g*x+(x-g*x))-x)<1e-10
-            assert sign>0 or g==0
+            assert sign>0 or g<.001
     assert .3<.44789<2*(exp(-1/7)-exp(-1/.51))
 
     def pulse_train(n,charge,leak,c):
@@ -180,4 +199,5 @@ if __name__=="__main__":
         audit(key,r)
     counterexamples()
     events()
+    limits.run()
     print("15 expanded populations and 5 rejected corruptions. Hardware NOT RUN")

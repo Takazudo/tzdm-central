@@ -8797,7 +8797,7 @@
    "reset": "STOP suppresses admission until RUN returns. Full reset requires both rails off and capacitors discharged.",
    "simultaneous": "KEY plug replaces the IN normal. A closing width veto wins over either comparator and leaves only the release tail.",
    "clipping": "Above 3 V peak the mean can exceed the set range. Guard and gate do not guarantee silence during rail faults.",
-   "inactive": "Below or above the accepted region the gain command relaxes toward mute. An unplugged IN cannot supply program audio.",
+   "inactive": "With valid width, BAND mutes outside the interval and OUT mutes inside it. OUT admits a quiet key including zero. Invalid or crossed width mutes both modes after the release tail. Unplugged IN supplies no program audio.",
    "failure": "An inverted veto could admit everything when the window collapses.",
    "recovery": "Remove fault and mute the downstream patch. Verify both rails, then repeat startup and the rejection test before use.",
    "impedance": "Raw track ends and knob timing capacitors stay on the front. Summing, gain and sample nodes stay on their own board. Only buffered signals, logic and rails cross.",
@@ -25522,7 +25522,7 @@
      "domain": "analog",
      "purpose": "Distribute an edge and its exact remainder",
      "behavior": "Subtract two filtered copies of the rectified detector. Increase the share with BIAS, clamp negatives and subtract the actual extracted audio before either fader. At full faders the original is recovered by summing the two contributions.",
-     "topology": "Separated RC averages, precision floor, two-cell current servo and differential return",
+     "topology": "Separated RC averages, precision floor, isolated reference transimpedance, anti-windup servo and differential return",
      "instances": [
       "mate11.socket",
       "mate14.socket",
@@ -25559,14 +25559,19 @@
       "edgeBcomp1",
       "edgeBcomp2",
       "edgepull",
-      "edgeDrive",
-      "dead",
       "referencefeed",
       "referencedamp",
       "referencestable",
+      "refFeedback",
+      "refPole1",
+      "refPole2",
+      "refPole3",
+      "refReturn",
+      "edgeDrive",
+      "dead",
       "servoC",
-      "limit",
-      "floor",
+      "bleed",
+      "steer",
       "feed",
       "extractedinvrin",
       "extractedinvrf",
@@ -25777,7 +25782,7 @@
    "reset": "Passive decay restores both contours. No reset jack. Full reset requires both rails off and capacitors discharged.",
    "simultaneous": "The detector plug takes precedence. A positive bias can sustain TIP through a steady note. Independent faders apply after subtraction.",
    "clipping": "The servo limits near unity once the reference cell reaches 0 V control. Saturated extraction can spoil reconstruction through the summer.",
-   "inactive": "Zero difference with neutral BIAS sends the dry signal to REST. Lowering EDGE does not put its removed audio back into REST.",
+   "inactive": "Zero difference at neutral BIAS sends about 99.97% to REST after settling. Lowering EDGE does not put its removed audio back into REST.",
    "failure": "Phase lag in the subtraction path can leave a narrow spike at the split.",
    "recovery": "Remove fault and mute the downstream patch. Verify both rails, then repeat startup and the rejection test before use.",
    "impedance": "Raw track ends and knob timing capacitors stay on the front. Summing, gain and sample nodes stay on their own board. Only buffered signals, logic and rails cross.",
@@ -25786,8 +25791,8 @@
   },
   "experiment": {
    "risk": "Phase lag in the subtraction path can leave a narrow spike at the split.",
-   "procedure": "At measured zero bias, compare TIP + REST and SUM with IN on 2 V impulses limited to 5 kHz, then 100 Hz and 1 kHz sines. Use equal 100 kΩ loads.",
-   "criterion": "After correcting the common cable divider require <2% peak residual and no sustained oscillation at full faders."
+   "procedure": "At measured zero bias, compare TIP + REST and SUM with IN on 2 V impulses limited to 5 kHz, then 100 Hz and 1 kHz sines. Use equal 100 kΩ loads. Also test 2 V detector steps and a sustained 3.5 V command for 10 ms followed by zero. Measure refNull, drive, VC and the two audio paths. For reconstruction divide each measured TIP, REST and SUM spectrum separately by H(f) = 1/(1 + Rs/RL + j2πf Rs C) before summing or comparing with buffered IN. Use measured Rs, 100 kΩ load and 0 then 1 nF including probe, with a common 0…5 kHz passband.",
+   "criterion": "Reject sustained oscillation at full faders. Keep |refNull| below 100 mV throughout and require gain below 1% within 1 ms after command removal. At full trims require the corrected peak residual below 2% of IN peak for both TIP + REST and SUM."
   },
   "population": {
    "needs": [
@@ -26450,25 +26455,11 @@
      "terminals": "edgebus to VEE · screened at 20 V, 0.0183655 W at Rmin"
     },
     {
-     "id": "edgeDrive",
-     "block": "path",
-     "kind": "passive",
-     "role": "edge to servoNull",
-     "terminals": "edge to servoNull · screened at 6 V, 0.00363636 W at Rmin"
-    },
-    {
-     "id": "dead",
-     "block": "path",
-     "kind": "passive",
-     "role": "-REF to servoNull",
-     "terminals": "-REF to servoNull · screened at 12 V, 0.000145455 W at Rmin"
-    },
-    {
      "id": "referencefeed",
      "block": "path",
      "kind": "passive",
-     "role": "-REF to referenceI",
-     "terminals": "-REF to referenceI · screened at 12 V, 0.00282636 W at Rmin"
+     "role": "+REF to referenceI",
+     "terminals": "+REF to referenceI · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "referencedamp",
@@ -26485,6 +26476,55 @@
      "terminals": "referenceZ to GND · screened at 12 V"
     },
     {
+     "id": "refFeedback",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V, 0.0145455 W at Rmin"
+    },
+    {
+     "id": "refPole1",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V"
+    },
+    {
+     "id": "refPole2",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V"
+    },
+    {
+     "id": "refPole3",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V"
+    },
+    {
+     "id": "refReturn",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to servoNull",
+     "terminals": "refSense to servoNull · screened at 12 V, 0.0145455 W at Rmin"
+    },
+    {
+     "id": "edgeDrive",
+     "block": "path",
+     "kind": "passive",
+     "role": "edge to servoNull",
+     "terminals": "edge to servoNull · screened at 6 V, 0.00363636 W at Rmin"
+    },
+    {
+     "id": "dead",
+     "block": "path",
+     "kind": "passive",
+     "role": "-REF to servoNull",
+     "terminals": "-REF to servoNull · screened at 12 V, 0.000145455 W at Rmin"
+    },
+    {
      "id": "servoC",
      "block": "path",
      "kind": "passive",
@@ -26492,18 +26532,18 @@
      "terminals": "drive to servoNull · screened at 12 V"
     },
     {
-     "id": "limit",
+     "id": "bleed",
      "block": "path",
-     "kind": "discrete",
-     "role": "Diode steering",
-     "terminals": "1 anode GND, 3 junction servoNull, 2 cathode GND"
+     "kind": "passive",
+     "role": "drive to servoNull",
+     "terminals": "drive to servoNull · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
-     "id": "floor",
+     "id": "steer",
      "block": "path",
      "kind": "discrete",
      "role": "Diode steering",
-     "terminals": "1 anode drive, 3 junction push, 2 cathode open"
+     "terminals": "1 anode servoNull, 3 junction drive, 2 cathode push"
     },
     {
      "id": "feed",
@@ -27038,7 +27078,7 @@
       },
       {
        "slot": "14/13/12",
-       "function": "drive from + GND and − servoNull"
+       "function": "refSense from + GND and − refNull"
       }
      ],
      "unused": [],
@@ -27053,23 +27093,22 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "extractedinv from + GND and − extractedinvnull"
+       "function": "drive from + GND and − servoNull"
       },
       {
        "slot": "7/6/5",
-       "function": "extracted from + GND and − extractedsum"
+       "function": "extractedinv from + GND and − extractedinvnull"
       },
       {
        "slot": "8/9/10",
+       "function": "extracted from + GND and − extractedsum"
+      },
+      {
+       "slot": "14/13/12",
        "function": "remainder from + remainderhalf and − remaindersense"
       }
      ],
-     "unused": [
-      {
-       "slot": "14/13/12",
-       "function": "Ground plus, feedback minus, output isolated"
-      }
-     ],
+     "unused": [],
      "bypass": [
       "pathamp4VCC",
       "pathamp4VEE"
@@ -27081,7 +27120,7 @@
      "used": [
       {
        "slot": "2/3/4",
-       "function": "referenceI, control vc, current into servoNull"
+       "function": "referenceI, control vc, current into refNull"
       },
       {
        "slot": "7/6/5",
@@ -29683,6 +29722,268 @@
     {
      "id": "L0073",
      "board_role": "engine",
+     "description": "+REF to referenceI",
+     "instances": [
+      "referencefeed"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0074",
+     "board_role": "engine",
+     "description": "VCA input damping",
+     "instances": [
+      "referencedamp"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "band-snubmanufacturer",
+      "band-snubsupplier"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07499RL",
+     "suffix": "RC0603FR-07499RL",
+     "package": "0603",
+     "value_spec": "499 Ω",
+     "rating": "75 V 0.1 W",
+     "tolerance": "±1%",
+     "supplier": "JLCPCB",
+     "order_code": "C137714",
+     "assembly": "unresolved",
+     "rationale": "Exact operating role pending assembly review",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No qualified process or delivery",
+       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for RC0603FR-07499RL"
+      }
+     ]
+    },
+    {
+     "id": "L0075",
+     "board_role": "engine",
+     "description": "VCA stabilization",
+     "instances": [
+      "referencestable"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "band-shuntmanufacturer",
+      "band-shuntsupplier"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN561",
+     "suffix": "CC0603JRNPO9BN561",
+     "package": "0603",
+     "value_spec": "560 pF C0G",
+     "rating": "50 V",
+     "tolerance": "±5%",
+     "supplier": "JLCPCB",
+     "order_code": "C107054",
+     "assembly": "unresolved",
+     "rationale": "Exact operating role pending assembly review",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No qualified process or delivery",
+       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for CC0603JRNPO9BN561"
+      }
+     ]
+    },
+    {
+     "id": "L0076",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refFeedback"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-0710kl-ds",
+      "src-rc0603fr-0710kl-jlcpcb",
+      "design-C98220"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0077",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refPole1"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0078",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refPole2"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0079",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refPole3"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0080",
+     "board_role": "engine",
+     "description": "refSense to servoNull",
+     "instances": [
+      "refReturn"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-0710kl-ds",
+      "src-rc0603fr-0710kl-jlcpcb",
+      "design-C98220"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0081",
+     "board_role": "engine",
      "description": "edge to servoNull",
      "instances": [
       "edgeDrive"
@@ -29714,7 +30015,7 @@
      ]
     },
     {
-     "id": "L0074",
+     "id": "L0082",
      "board_role": "engine",
      "description": "-REF to servoNull",
      "instances": [
@@ -29747,104 +30048,7 @@
      ]
     },
     {
-     "id": "L0075",
-     "board_role": "engine",
-     "description": "-REF to referenceI",
-     "instances": [
-      "referencefeed"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd0751kl-ds",
-      "src-rt0603brd0751kl-jlcpcb",
-      "design-C861458"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD0751KL",
-     "package": "0603",
-     "value_spec": "51k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD0751KL",
-     "supplier": "JLCPCB",
-     "order_code": "C861458",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD0751KL",
-       "resolve": "Confirm exact package, process and service for C861458 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0076",
-     "board_role": "engine",
-     "description": "VCA input damping",
-     "instances": [
-      "referencedamp"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "band-snubmanufacturer",
-      "band-snubsupplier"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-07499RL",
-     "suffix": "RC0603FR-07499RL",
-     "package": "0603",
-     "value_spec": "499 Ω",
-     "rating": "75 V 0.1 W",
-     "tolerance": "±1%",
-     "supplier": "JLCPCB",
-     "order_code": "C137714",
-     "assembly": "unresolved",
-     "rationale": "Exact operating role pending assembly review",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No qualified process or delivery",
-       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for RC0603FR-07499RL"
-      }
-     ]
-    },
-    {
-     "id": "L0077",
-     "board_role": "engine",
-     "description": "VCA stabilization",
-     "instances": [
-      "referencestable"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "band-shuntmanufacturer",
-      "band-shuntsupplier"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN561",
-     "suffix": "CC0603JRNPO9BN561",
-     "package": "0603",
-     "value_spec": "560 pF C0G",
-     "rating": "50 V",
-     "tolerance": "±5%",
-     "supplier": "JLCPCB",
-     "order_code": "C107054",
-     "assembly": "unresolved",
-     "rationale": "Exact operating role pending assembly review",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No qualified process or delivery",
-       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for CC0603JRNPO9BN561"
-      }
-     ]
-    },
-    {
-     "id": "L0078",
+     "id": "L0083",
      "board_role": "engine",
      "description": "drive to servoNull",
      "instances": [
@@ -29877,11 +30081,44 @@
      ]
     },
     {
-     "id": "L0079",
+     "id": "L0084",
+     "board_role": "engine",
+     "description": "drive to servoNull",
+     "instances": [
+      "bleed"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-071ml-ds",
+      "src-rc0603fr-071ml-jlcpcb",
+      "design-C105578"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0085",
      "board_role": "engine",
      "description": "Diode steering",
      "instances": [
-      "limit"
+      "steer"
      ],
      "controls": [],
      "qty": 1,
@@ -29915,45 +30152,7 @@
      ]
     },
     {
-     "id": "L0080",
-     "board_role": "engine",
-     "description": "Diode steering",
-     "instances": [
-      "floor"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-bav99-215-ds",
-      "src-bav99-215-jlcpcb",
-      "design-C2500"
-     ],
-     "manufacturer": "Nexperia",
-     "mpn": "BAV99,215",
-     "package": "SOT23",
-     "value_spec": "BAV99,215",
-     "tolerance": "See limits, no nominal passive tolerance",
-     "rating": "100 V reverse (mirror)",
-     "suffix": "BAV99,215",
-     "supplier": "JLCPCB",
-     "order_code": "C2500",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for BAV99,215",
-       "resolve": "Confirm exact package, process and service for C2500 before route selection"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Mirror or family limits cannot qualify this role",
-       "resolve": "Obtain exact manufacturer drawing and limits for BAV99,215"
-      }
-     ]
-    },
-    {
-     "id": "L0081",
+     "id": "L0086",
      "board_role": "engine",
      "description": "push to vc",
      "instances": [
@@ -29986,7 +30185,7 @@
      ]
     },
     {
-     "id": "L0082",
+     "id": "L0087",
      "board_role": "engine",
      "description": "IN to extractedinvnull",
      "instances": [
@@ -30019,7 +30218,7 @@
      ]
     },
     {
-     "id": "L0083",
+     "id": "L0088",
      "board_role": "engine",
      "description": "extractedinv to extractedinvnull",
      "instances": [
@@ -30052,7 +30251,7 @@
      ]
     },
     {
-     "id": "L0084",
+     "id": "L0089",
      "board_role": "engine",
      "description": "extractedinv to extractedvcaI",
      "instances": [
@@ -30085,7 +30284,7 @@
      ]
     },
     {
-     "id": "L0085",
+     "id": "L0090",
      "board_role": "engine",
      "description": "VCA input damping",
      "instances": [
@@ -30117,7 +30316,7 @@
      ]
     },
     {
-     "id": "L0086",
+     "id": "L0091",
      "board_role": "engine",
      "description": "VCA stabilization",
      "instances": [
@@ -30149,7 +30348,7 @@
      ]
     },
     {
-     "id": "L0087",
+     "id": "L0092",
      "board_role": "engine",
      "description": "extracted to extractedsum",
      "instances": [
@@ -30182,7 +30381,7 @@
      ]
     },
     {
-     "id": "L0088",
+     "id": "L0093",
      "board_role": "engine",
      "description": "extracted to extractedsum",
      "instances": [
@@ -30215,7 +30414,7 @@
      ]
     },
     {
-     "id": "L0089",
+     "id": "L0094",
      "board_role": "engine",
      "description": "IN to remainderhalf",
      "instances": [
@@ -30248,7 +30447,7 @@
      ]
     },
     {
-     "id": "L0090",
+     "id": "L0095",
      "board_role": "engine",
      "description": "remainderhalf to GND",
      "instances": [
@@ -30281,7 +30480,7 @@
      ]
     },
     {
-     "id": "L0091",
+     "id": "L0096",
      "board_role": "engine",
      "description": "extracted to remaindersense",
      "instances": [
@@ -30314,7 +30513,7 @@
      ]
     },
     {
-     "id": "L0092",
+     "id": "L0097",
      "board_role": "engine",
      "description": "remainder to remaindersense",
      "instances": [
@@ -30347,7 +30546,7 @@
      ]
     },
     {
-     "id": "L0093",
+     "id": "L0098",
      "board_role": "front",
      "description": "EDGE to mix",
      "instances": [
@@ -30380,7 +30579,7 @@
      ]
     },
     {
-     "id": "L0094",
+     "id": "L0099",
      "board_role": "front",
      "description": "BODY to mix",
      "instances": [
@@ -30413,7 +30612,7 @@
      ]
     },
     {
-     "id": "L0095",
+     "id": "L0100",
      "board_role": "front",
      "description": "SUM to sumHalf",
      "instances": [
@@ -30446,7 +30645,7 @@
      ]
     },
     {
-     "id": "L0096",
+     "id": "L0101",
      "board_role": "front",
      "description": "sumHalf to GND",
      "instances": [
@@ -30479,7 +30678,7 @@
      ]
     },
     {
-     "id": "L0097",
+     "id": "L0102",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -30512,7 +30711,7 @@
      ]
     },
     {
-     "id": "L0098",
+     "id": "L0103",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -30545,7 +30744,7 @@
      ]
     },
     {
-     "id": "L0099",
+     "id": "L0104",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -30582,7 +30781,7 @@
      ]
     },
     {
-     "id": "L0100",
+     "id": "L0105",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -30615,7 +30814,7 @@
      ]
     },
     {
-     "id": "L0101",
+     "id": "L0106",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -30648,7 +30847,7 @@
      ]
     },
     {
-     "id": "L0102",
+     "id": "L0107",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -30685,7 +30884,7 @@
      ]
     },
     {
-     "id": "L0103",
+     "id": "L0108",
      "board_role": "front",
      "description": "handsslow3 VCC bypass to GND",
      "instances": [
@@ -30718,7 +30917,7 @@
      ]
     },
     {
-     "id": "L0104",
+     "id": "L0109",
      "board_role": "front",
      "description": "handsslow3 VEE bypass to GND",
      "instances": [
@@ -30751,7 +30950,7 @@
      ]
     },
     {
-     "id": "L0105",
+     "id": "L0110",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -30788,7 +30987,7 @@
      ]
     },
     {
-     "id": "L0106",
+     "id": "L0111",
      "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
@@ -30821,7 +31020,7 @@
      ]
     },
     {
-     "id": "L0107",
+     "id": "L0112",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -30854,7 +31053,7 @@
      ]
     },
     {
-     "id": "L0108",
+     "id": "L0113",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -30887,7 +31086,7 @@
      ]
     },
     {
-     "id": "L0109",
+     "id": "L0114",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -30920,7 +31119,7 @@
      ]
     },
     {
-     "id": "L0110",
+     "id": "L0115",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -30953,7 +31152,7 @@
      ]
     },
     {
-     "id": "L0111",
+     "id": "L0116",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -30986,7 +31185,7 @@
      ]
     },
     {
-     "id": "L0112",
+     "id": "L0117",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -31019,7 +31218,7 @@
      ]
     },
     {
-     "id": "L0113",
+     "id": "L0118",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -31052,7 +31251,7 @@
      ]
     },
     {
-     "id": "L0114",
+     "id": "L0119",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -31085,7 +31284,7 @@
      ]
     },
     {
-     "id": "L0115",
+     "id": "L0120",
      "board_role": "engine",
      "description": "pathamp4 VCC bypass to GND",
      "instances": [
@@ -31118,7 +31317,7 @@
      ]
     },
     {
-     "id": "L0116",
+     "id": "L0121",
      "board_role": "engine",
      "description": "pathamp4 VEE bypass to GND",
      "instances": [
@@ -31151,7 +31350,7 @@
      ]
     },
     {
-     "id": "L0117",
+     "id": "L0122",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -31184,7 +31383,7 @@
      ]
     },
     {
-     "id": "L0118",
+     "id": "L0123",
      "board_role": "engine",
      "description": "cell1 VCC bypass to GND",
      "instances": [
@@ -31217,7 +31416,7 @@
      ]
     },
     {
-     "id": "L0119",
+     "id": "L0124",
      "board_role": "engine",
      "description": "cell1 VEE bypass to GND",
      "instances": [
@@ -31250,7 +31449,7 @@
      ]
     },
     {
-     "id": "L0120",
+     "id": "L0125",
      "board_role": "engine",
      "description": "Gain control",
      "instances": [
@@ -31287,7 +31486,7 @@
      ]
     }
    ],
-   "fitted": 142,
+   "fitted": 147,
    "extras": [
     {
      "id": "knobs",
@@ -32387,25 +32586,46 @@
   "analysis": "P087-Core.md",
   "calculations": [
    {
-    "subject": "Peak select",
-    "formula": "10 × (5/51 + 5/1000)",
-    "result": 1.03039,
+    "subject": "Reference termination",
+    "formula": "−5 × 10/51",
+    "result": -0.98039,
     "units": "V",
-    "assumptions": "Servo reaches unity here. 1 ms into a 2 V step gives about 1.45 V at mid times"
+    "assumptions": "Independent 10 kΩ transimpedance at nominal unity. The 66 pF feedback pole has τ = 0.66 µs"
+   },
+   {
+    "subject": "Peak select",
+    "formula": "10 × (5/51 + 5/1000 − 0.60/1000)",
+    "result": 1.02439,
+    "units": "V",
+    "assumptions": "Nominal unity onset at +0.60 V drive, 0.60 V model. A 2 V step reaches 1.452 V in 1 ms"
+   },
+   {
+    "subject": "Overload return",
+    "formula": "1.45226 × 100 − 5000/51 − 5 − 0.6",
+    "result": 41.58678,
+    "units": "µA",
+    "assumptions": "At −0.6 V drive the first diode returns surplus from servoNull into drive, away from refNull"
    },
    {
     "subject": "Half split",
-    "formula": "(0.54/10 − 5/1000) × 51/5",
-    "result": 0.4998,
+    "formula": "(0.54/10 − 5/1000 + 0.975/1000) × 51/5",
+    "result": 0.50975,
     "units": "ratio",
-    "assumptions": "0.54 V selected difference. 2 V in gives 1.00 V TIP and 1.00 V REST before the cables"
+    "assumptions": "Approximate settled drive 0.975 V including the bleed. 2 V in gives 1.019 V TIP and 0.981 V REST"
+   },
+   {
+    "subject": "Cable phase error",
+    "formula": "100 × x / √(1+x²), x = 2π × 5 kHz × (1.5 kΩ ∥ 100 kΩ) × 1 nF",
+    "result": 4.63775,
+    "units": "%",
+    "assumptions": "Residual with DC correction only. Divide each measured complex spectrum by its own H(f)"
    },
    {
     "subject": "Reconstruction",
     "formula": "3 × (1 − 100/101.5)",
     "result": 0.04433,
     "units": "V peak",
-    "assumptions": "Ideal internal sum is IN. Residual against unloaded 3 V includes both identical output dividers"
+    "assumptions": "DC example only. Internal sum is IN. See the frequency-dependent test below"
    },
    {
     "subject": "Timing separation",
@@ -32437,8 +32657,8 @@
    },
    {
     "subject": "Reference upper estimate",
-    "formula": "2 × 0.625 + 2 × .063 + 1 × 1.25 + 1.1",
-    "result": 3.726,
+    "formula": "2 × 0.625 + 2 × .063 + 1 × 1.25 + 1.22",
+    "result": 3.846,
     "units": "mA",
     "assumptions": "Count every pot as a load even on audio, add inverter and 1 mA reserve. Target <10 mA"
    },
@@ -32458,22 +32678,22 @@
    },
    {
     "subject": "Positive rail",
-    "formula": "53.0 + 4.9 + 3.726 + 1.2 + 0 + 0 + 9",
-    "result": 71.826,
+    "formula": "53.0 + 4.9 + 3.846 + 1.2 + 0 + 0 + 10.4",
+    "result": 73.346,
     "units": "mA",
     "assumptions": "Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve"
    },
    {
     "subject": "Negative rail",
-    "formula": "53.0 + 9 + 1.25 × 1 + 4.9",
-    "result": 68.15,
+    "formula": "53.0 + 10.4 + 1.25 × 1 + 4.9",
+    "result": 69.55,
     "units": "mA",
     "assumptions": "Dual packages, sink reserve, signed track and lamps"
    },
    {
     "subject": "Hot rail margin",
     "formula": "96 − max(positive, negative)",
-    "result": 24.174,
+    "result": 22.654,
     "units": "mA",
     "assumptions": "80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling"
    }
@@ -32803,7 +33023,7 @@
      "domain": "analog",
      "purpose": "Distribute an edge and its exact remainder",
      "behavior": "Subtract two filtered copies of the rectified detector. Increase the share with BIAS, clamp negatives and subtract the actual extracted audio before either fader. ATK reads FAST minus SLOW. REL reads SLOW minus FAST. Both share one signed bias and servo.",
-     "topology": "Separated RC averages, precision floor, two-cell current servo and differential return",
+     "topology": "Separated RC averages, precision floor, isolated reference transimpedance, anti-windup servo and differential return",
      "instances": [
       "mate11.socket",
       "mate14.socket",
@@ -32844,14 +33064,19 @@
       "edgeBcomp1",
       "edgeBcomp2",
       "edgepull",
-      "edgeDrive",
-      "dead",
       "referencefeed",
       "referencedamp",
       "referencestable",
+      "refFeedback",
+      "refPole1",
+      "refPole2",
+      "refPole3",
+      "refReturn",
+      "edgeDrive",
+      "dead",
       "servoC",
-      "limit",
-      "floor",
+      "bleed",
+      "steer",
       "feed",
       "extractedinvrin",
       "extractedinvrf",
@@ -32876,6 +33101,9 @@
       "pathamp4VCC",
       "pathamp4VEE",
       "pathamp4",
+      "pathamp5VCC",
+      "pathamp5VEE",
+      "pathamp5",
       "cell1VCC",
       "cell1VEE",
       "cell1"
@@ -33089,7 +33317,7 @@
    "reset": "Passive decay restores both contours. No reset jack. Full reset requires both rails off and capacitors discharged.",
    "simultaneous": "The detector plug takes precedence. A positive bias can sustain TIP through a steady note. Independent faders apply after subtraction.",
    "clipping": "The servo limits near unity once the reference cell reaches 0 V control. Saturated extraction can spoil reconstruction through the summer.",
-   "inactive": "Zero difference with neutral BIAS sends the dry signal to REST. Lowering EDGE does not put its removed audio back into REST.",
+   "inactive": "Zero difference at neutral BIAS sends about 99.97% to REST after settling. Lowering EDGE does not put its removed audio back into REST.",
    "failure": "A switch transient may inject a false decay or one polarity may leak into the other.",
    "recovery": "Remove fault and mute the downstream patch. Verify both rails, then repeat startup and the rejection test before use.",
    "impedance": "Raw track ends and knob timing capacitors stay on the front. Summing, gain and sample nodes stay on their own board. Only buffered signals, logic and rails cross.",
@@ -33098,8 +33326,8 @@
   },
   "experiment": {
    "risk": "A switch transient may inject a false decay or one polarity may leak into the other.",
-   "procedure": "Drive a continuous carrier with a separate 2 V rectangular SENSE burst lasting 100 ms. Check both edges 1 ms later at mid times and neutral bias.",
-   "criterion": "Selected edge passes >75% of the carrier and opposite edge <10%. Sum residual after load correction stays below 2% at unity."
+   "procedure": "Drive a continuous carrier with a separate 2 V rectangular SENSE burst lasting 100 ms. Check both edges 1 ms later at mid times and neutral bias. Also test 2 V detector steps and a sustained 3.5 V command for 10 ms followed by zero. Measure refNull, drive, VC and the two audio paths. For reconstruction divide each measured TIP, REST and SUM spectrum separately by H(f) = 1/(1 + Rs/RL + j2πf Rs C) before summing or comparing with buffered IN. Use measured Rs, 100 kΩ load and 0 then 1 nF including probe, with a common 0…5 kHz passband.",
+   "criterion": "Selected edge passes >75% of the carrier and opposite edge <10%. Keep |refNull| below 100 mV throughout and require gain below 1% within 1 ms after command removal. At full trims require the corrected peak residual below 2% of IN peak for both TIP + REST and SUM."
   },
   "population": {
    "needs": [
@@ -33832,25 +34060,11 @@
      "terminals": "edgebus to VEE · screened at 20 V, 0.0183655 W at Rmin"
     },
     {
-     "id": "edgeDrive",
-     "block": "path",
-     "kind": "passive",
-     "role": "edge to servoNull",
-     "terminals": "edge to servoNull · screened at 6 V, 0.00363636 W at Rmin"
-    },
-    {
-     "id": "dead",
-     "block": "path",
-     "kind": "passive",
-     "role": "-REF to servoNull",
-     "terminals": "-REF to servoNull · screened at 12 V, 0.000145455 W at Rmin"
-    },
-    {
      "id": "referencefeed",
      "block": "path",
      "kind": "passive",
-     "role": "-REF to referenceI",
-     "terminals": "-REF to referenceI · screened at 12 V, 0.00282636 W at Rmin"
+     "role": "+REF to referenceI",
+     "terminals": "+REF to referenceI · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "referencedamp",
@@ -33867,6 +34081,55 @@
      "terminals": "referenceZ to GND · screened at 12 V"
     },
     {
+     "id": "refFeedback",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V, 0.0145455 W at Rmin"
+    },
+    {
+     "id": "refPole1",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V"
+    },
+    {
+     "id": "refPole2",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V"
+    },
+    {
+     "id": "refPole3",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V"
+    },
+    {
+     "id": "refReturn",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to servoNull",
+     "terminals": "refSense to servoNull · screened at 12 V, 0.0145455 W at Rmin"
+    },
+    {
+     "id": "edgeDrive",
+     "block": "path",
+     "kind": "passive",
+     "role": "edge to servoNull",
+     "terminals": "edge to servoNull · screened at 6 V, 0.00363636 W at Rmin"
+    },
+    {
+     "id": "dead",
+     "block": "path",
+     "kind": "passive",
+     "role": "-REF to servoNull",
+     "terminals": "-REF to servoNull · screened at 12 V, 0.000145455 W at Rmin"
+    },
+    {
      "id": "servoC",
      "block": "path",
      "kind": "passive",
@@ -33874,18 +34137,18 @@
      "terminals": "drive to servoNull · screened at 12 V"
     },
     {
-     "id": "limit",
+     "id": "bleed",
      "block": "path",
-     "kind": "discrete",
-     "role": "Diode steering",
-     "terminals": "1 anode GND, 3 junction servoNull, 2 cathode GND"
+     "kind": "passive",
+     "role": "drive to servoNull",
+     "terminals": "drive to servoNull · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
-     "id": "floor",
+     "id": "steer",
      "block": "path",
      "kind": "discrete",
      "role": "Diode steering",
-     "terminals": "1 anode drive, 3 junction push, 2 cathode open"
+     "terminals": "1 anode servoNull, 3 junction drive, 2 cathode push"
     },
     {
      "id": "feed",
@@ -34141,6 +34404,27 @@
     },
     {
      "id": "pathamp4",
+     "block": "path",
+     "kind": "ic",
+     "role": "amp sections",
+     "terminals": "4 VCC 11 VEE. OUT/−/+"
+    },
+    {
+     "id": "pathamp5VCC",
+     "block": "path",
+     "kind": "passive",
+     "role": "pathamp5 VCC bypass to GND",
+     "terminals": "pathamp5 VCC bypass to GND · screened at 12 V"
+    },
+    {
+     "id": "pathamp5VEE",
+     "block": "path",
+     "kind": "passive",
+     "role": "pathamp5 VEE bypass to GND",
+     "terminals": "pathamp5 VEE bypass to GND · screened at 12 V"
+    },
+    {
+     "id": "pathamp5",
      "block": "path",
      "kind": "ic",
      "role": "amp sections",
@@ -34435,19 +34719,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "drive from + GND and − servoNull"
+       "function": "refSense from + GND and − refNull"
       },
       {
        "slot": "7/6/5",
-       "function": "extractedinv from + GND and − extractedinvnull"
+       "function": "drive from + GND and − servoNull"
       },
       {
        "slot": "8/9/10",
-       "function": "extracted from + GND and − extractedsum"
+       "function": "extractedinv from + GND and − extractedinvnull"
       },
       {
        "slot": "14/13/12",
-       "function": "remainder from + remainderhalf and − remaindersense"
+       "function": "extracted from + GND and − extractedsum"
       }
      ],
      "unused": [],
@@ -34457,12 +34741,40 @@
      ]
     },
     {
+     "instance": "pathamp5",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "remainder from + remainderhalf and − remaindersense"
+      }
+     ],
+     "unused": [
+      {
+       "slot": "7/6/5",
+       "function": "Ground plus, feedback minus, output isolated"
+      },
+      {
+       "slot": "8/9/10",
+       "function": "Ground plus, feedback minus, output isolated"
+      },
+      {
+       "slot": "14/13/12",
+       "function": "Ground plus, feedback minus, output isolated"
+      }
+     ],
+     "bypass": [
+      "pathamp5VCC",
+      "pathamp5VEE"
+     ]
+    },
+    {
      "instance": "cell1",
      "capacity": 4,
      "used": [
       {
        "slot": "2/3/4",
-       "function": "referenceI, control vc, current into servoNull"
+       "function": "referenceI, control vc, current into refNull"
       },
       {
        "slot": "7/6/5",
@@ -37297,6 +37609,268 @@
     {
      "id": "L0079",
      "board_role": "engine",
+     "description": "+REF to referenceI",
+     "instances": [
+      "referencefeed"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0080",
+     "board_role": "engine",
+     "description": "VCA input damping",
+     "instances": [
+      "referencedamp"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "band-snubmanufacturer",
+      "band-snubsupplier"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07499RL",
+     "suffix": "RC0603FR-07499RL",
+     "package": "0603",
+     "value_spec": "499 Ω",
+     "rating": "75 V 0.1 W",
+     "tolerance": "±1%",
+     "supplier": "JLCPCB",
+     "order_code": "C137714",
+     "assembly": "unresolved",
+     "rationale": "Exact operating role pending assembly review",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No qualified process or delivery",
+       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for RC0603FR-07499RL"
+      }
+     ]
+    },
+    {
+     "id": "L0081",
+     "board_role": "engine",
+     "description": "VCA stabilization",
+     "instances": [
+      "referencestable"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "band-shuntmanufacturer",
+      "band-shuntsupplier"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN561",
+     "suffix": "CC0603JRNPO9BN561",
+     "package": "0603",
+     "value_spec": "560 pF C0G",
+     "rating": "50 V",
+     "tolerance": "±5%",
+     "supplier": "JLCPCB",
+     "order_code": "C107054",
+     "assembly": "unresolved",
+     "rationale": "Exact operating role pending assembly review",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No qualified process or delivery",
+       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for CC0603JRNPO9BN561"
+      }
+     ]
+    },
+    {
+     "id": "L0082",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refFeedback"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-0710kl-ds",
+      "src-rc0603fr-0710kl-jlcpcb",
+      "design-C98220"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0083",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refPole1"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0084",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refPole2"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0085",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refPole3"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0086",
+     "board_role": "engine",
+     "description": "refSense to servoNull",
+     "instances": [
+      "refReturn"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-0710kl-ds",
+      "src-rc0603fr-0710kl-jlcpcb",
+      "design-C98220"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0087",
+     "board_role": "engine",
      "description": "edge to servoNull",
      "instances": [
       "edgeDrive"
@@ -37328,7 +37902,7 @@
      ]
     },
     {
-     "id": "L0080",
+     "id": "L0088",
      "board_role": "engine",
      "description": "-REF to servoNull",
      "instances": [
@@ -37361,104 +37935,7 @@
      ]
     },
     {
-     "id": "L0081",
-     "board_role": "engine",
-     "description": "-REF to referenceI",
-     "instances": [
-      "referencefeed"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd0751kl-ds",
-      "src-rt0603brd0751kl-jlcpcb",
-      "design-C861458"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD0751KL",
-     "package": "0603",
-     "value_spec": "51k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD0751KL",
-     "supplier": "JLCPCB",
-     "order_code": "C861458",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD0751KL",
-       "resolve": "Confirm exact package, process and service for C861458 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0082",
-     "board_role": "engine",
-     "description": "VCA input damping",
-     "instances": [
-      "referencedamp"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "band-snubmanufacturer",
-      "band-snubsupplier"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-07499RL",
-     "suffix": "RC0603FR-07499RL",
-     "package": "0603",
-     "value_spec": "499 Ω",
-     "rating": "75 V 0.1 W",
-     "tolerance": "±1%",
-     "supplier": "JLCPCB",
-     "order_code": "C137714",
-     "assembly": "unresolved",
-     "rationale": "Exact operating role pending assembly review",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No qualified process or delivery",
-       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for RC0603FR-07499RL"
-      }
-     ]
-    },
-    {
-     "id": "L0083",
-     "board_role": "engine",
-     "description": "VCA stabilization",
-     "instances": [
-      "referencestable"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "band-shuntmanufacturer",
-      "band-shuntsupplier"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN561",
-     "suffix": "CC0603JRNPO9BN561",
-     "package": "0603",
-     "value_spec": "560 pF C0G",
-     "rating": "50 V",
-     "tolerance": "±5%",
-     "supplier": "JLCPCB",
-     "order_code": "C107054",
-     "assembly": "unresolved",
-     "rationale": "Exact operating role pending assembly review",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No qualified process or delivery",
-       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for CC0603JRNPO9BN561"
-      }
-     ]
-    },
-    {
-     "id": "L0084",
+     "id": "L0089",
      "board_role": "engine",
      "description": "drive to servoNull",
      "instances": [
@@ -37491,11 +37968,44 @@
      ]
     },
     {
-     "id": "L0085",
+     "id": "L0090",
+     "board_role": "engine",
+     "description": "drive to servoNull",
+     "instances": [
+      "bleed"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-071ml-ds",
+      "src-rc0603fr-071ml-jlcpcb",
+      "design-C105578"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0091",
      "board_role": "engine",
      "description": "Diode steering",
      "instances": [
-      "limit"
+      "steer"
      ],
      "controls": [],
      "qty": 1,
@@ -37529,45 +38039,7 @@
      ]
     },
     {
-     "id": "L0086",
-     "board_role": "engine",
-     "description": "Diode steering",
-     "instances": [
-      "floor"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-bav99-215-ds",
-      "src-bav99-215-jlcpcb",
-      "design-C2500"
-     ],
-     "manufacturer": "Nexperia",
-     "mpn": "BAV99,215",
-     "package": "SOT23",
-     "value_spec": "BAV99,215",
-     "tolerance": "See limits, no nominal passive tolerance",
-     "rating": "100 V reverse (mirror)",
-     "suffix": "BAV99,215",
-     "supplier": "JLCPCB",
-     "order_code": "C2500",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for BAV99,215",
-       "resolve": "Confirm exact package, process and service for C2500 before route selection"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Mirror or family limits cannot qualify this role",
-       "resolve": "Obtain exact manufacturer drawing and limits for BAV99,215"
-      }
-     ]
-    },
-    {
-     "id": "L0087",
+     "id": "L0092",
      "board_role": "engine",
      "description": "push to vc",
      "instances": [
@@ -37600,7 +38072,7 @@
      ]
     },
     {
-     "id": "L0088",
+     "id": "L0093",
      "board_role": "engine",
      "description": "IN to extractedinvnull",
      "instances": [
@@ -37633,7 +38105,7 @@
      ]
     },
     {
-     "id": "L0089",
+     "id": "L0094",
      "board_role": "engine",
      "description": "extractedinv to extractedinvnull",
      "instances": [
@@ -37666,7 +38138,7 @@
      ]
     },
     {
-     "id": "L0090",
+     "id": "L0095",
      "board_role": "engine",
      "description": "extractedinv to extractedvcaI",
      "instances": [
@@ -37699,7 +38171,7 @@
      ]
     },
     {
-     "id": "L0091",
+     "id": "L0096",
      "board_role": "engine",
      "description": "VCA input damping",
      "instances": [
@@ -37731,7 +38203,7 @@
      ]
     },
     {
-     "id": "L0092",
+     "id": "L0097",
      "board_role": "engine",
      "description": "VCA stabilization",
      "instances": [
@@ -37763,7 +38235,7 @@
      ]
     },
     {
-     "id": "L0093",
+     "id": "L0098",
      "board_role": "engine",
      "description": "extracted to extractedsum",
      "instances": [
@@ -37796,7 +38268,7 @@
      ]
     },
     {
-     "id": "L0094",
+     "id": "L0099",
      "board_role": "engine",
      "description": "extracted to extractedsum",
      "instances": [
@@ -37829,7 +38301,7 @@
      ]
     },
     {
-     "id": "L0095",
+     "id": "L0100",
      "board_role": "engine",
      "description": "IN to remainderhalf",
      "instances": [
@@ -37862,7 +38334,7 @@
      ]
     },
     {
-     "id": "L0096",
+     "id": "L0101",
      "board_role": "engine",
      "description": "remainderhalf to GND",
      "instances": [
@@ -37895,7 +38367,7 @@
      ]
     },
     {
-     "id": "L0097",
+     "id": "L0102",
      "board_role": "engine",
      "description": "extracted to remaindersense",
      "instances": [
@@ -37928,7 +38400,7 @@
      ]
     },
     {
-     "id": "L0098",
+     "id": "L0103",
      "board_role": "engine",
      "description": "remainder to remaindersense",
      "instances": [
@@ -37961,7 +38433,7 @@
      ]
     },
     {
-     "id": "L0099",
+     "id": "L0104",
      "board_role": "front",
      "description": "EDGE to mix",
      "instances": [
@@ -37994,7 +38466,7 @@
      ]
     },
     {
-     "id": "L0100",
+     "id": "L0105",
      "board_role": "front",
      "description": "BODY to mix",
      "instances": [
@@ -38027,7 +38499,7 @@
      ]
     },
     {
-     "id": "L0101",
+     "id": "L0106",
      "board_role": "front",
      "description": "SUM to sumHalf",
      "instances": [
@@ -38060,7 +38532,7 @@
      ]
     },
     {
-     "id": "L0102",
+     "id": "L0107",
      "board_role": "front",
      "description": "sumHalf to GND",
      "instances": [
@@ -38093,7 +38565,7 @@
      ]
     },
     {
-     "id": "L0103",
+     "id": "L0108",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -38126,7 +38598,7 @@
      ]
     },
     {
-     "id": "L0104",
+     "id": "L0109",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -38159,7 +38631,7 @@
      ]
     },
     {
-     "id": "L0105",
+     "id": "L0110",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -38196,7 +38668,7 @@
      ]
     },
     {
-     "id": "L0106",
+     "id": "L0111",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -38229,7 +38701,7 @@
      ]
     },
     {
-     "id": "L0107",
+     "id": "L0112",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -38262,7 +38734,7 @@
      ]
     },
     {
-     "id": "L0108",
+     "id": "L0113",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -38299,7 +38771,7 @@
      ]
     },
     {
-     "id": "L0109",
+     "id": "L0114",
      "board_role": "front",
      "description": "handsslow3 VCC bypass to GND",
      "instances": [
@@ -38332,7 +38804,7 @@
      ]
     },
     {
-     "id": "L0110",
+     "id": "L0115",
      "board_role": "front",
      "description": "handsslow3 VEE bypass to GND",
      "instances": [
@@ -38365,7 +38837,7 @@
      ]
     },
     {
-     "id": "L0111",
+     "id": "L0116",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -38402,7 +38874,7 @@
      ]
     },
     {
-     "id": "L0112",
+     "id": "L0117",
      "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
@@ -38435,7 +38907,7 @@
      ]
     },
     {
-     "id": "L0113",
+     "id": "L0118",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -38468,7 +38940,7 @@
      ]
     },
     {
-     "id": "L0114",
+     "id": "L0119",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -38501,7 +38973,7 @@
      ]
     },
     {
-     "id": "L0115",
+     "id": "L0120",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -38534,7 +39006,7 @@
      ]
     },
     {
-     "id": "L0116",
+     "id": "L0121",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -38567,7 +39039,7 @@
      ]
     },
     {
-     "id": "L0117",
+     "id": "L0122",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -38600,7 +39072,7 @@
      ]
     },
     {
-     "id": "L0118",
+     "id": "L0123",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -38633,7 +39105,7 @@
      ]
     },
     {
-     "id": "L0119",
+     "id": "L0124",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -38666,7 +39138,7 @@
      ]
     },
     {
-     "id": "L0120",
+     "id": "L0125",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -38699,7 +39171,7 @@
      ]
     },
     {
-     "id": "L0121",
+     "id": "L0126",
      "board_role": "engine",
      "description": "pathamp4 VCC bypass to GND",
      "instances": [
@@ -38732,7 +39204,7 @@
      ]
     },
     {
-     "id": "L0122",
+     "id": "L0127",
      "board_role": "engine",
      "description": "pathamp4 VEE bypass to GND",
      "instances": [
@@ -38765,7 +39237,7 @@
      ]
     },
     {
-     "id": "L0123",
+     "id": "L0128",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -38798,7 +39270,106 @@
      ]
     },
     {
-     "id": "L0124",
+     "id": "L0129",
+     "board_role": "engine",
+     "description": "pathamp5 VCC bypass to GND",
+     "instances": [
+      "pathamp5VCC"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0130",
+     "board_role": "engine",
+     "description": "pathamp5 VEE bypass to GND",
+     "instances": [
+      "pathamp5VEE"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0131",
+     "board_role": "engine",
+     "description": "amp sections",
+     "instances": [
+      "pathamp5"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-opa4197ipwr-ds",
+      "src-opa4197ipwr-jlcpcb",
+      "design-C2057327"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "OPA4197IPWR",
+     "package": "TSSOP-14 (PW)",
+     "value_spec": "OPA4197IPWR",
+     "tolerance": "See limits, no nominal passive tolerance",
+     "rating": "dual ±2.25 to ±18 V recommended",
+     "suffix": "OPA4197IPWR",
+     "supplier": "JLCPCB",
+     "order_code": "C2057327",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for OPA4197IPWR",
+       "resolve": "Confirm exact package, process and service for C2057327 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0132",
      "board_role": "engine",
      "description": "cell1 VCC bypass to GND",
      "instances": [
@@ -38831,7 +39402,7 @@
      ]
     },
     {
-     "id": "L0125",
+     "id": "L0133",
      "board_role": "engine",
      "description": "cell1 VEE bypass to GND",
      "instances": [
@@ -38864,7 +39435,7 @@
      ]
     },
     {
-     "id": "L0126",
+     "id": "L0134",
      "board_role": "engine",
      "description": "Gain control",
      "instances": [
@@ -38901,7 +39472,7 @@
      ]
     }
    ],
-   "fitted": 152,
+   "fitted": 160,
    "extras": [
     {
      "id": "knobs",
@@ -40085,25 +40656,46 @@
     "assumptions": "1 ms after dropping a 2 V plateau with REL selected, before contact loss"
    },
    {
-    "subject": "Peak select",
-    "formula": "10 × (5/51 + 5/1000)",
-    "result": 1.03039,
+    "subject": "Reference termination",
+    "formula": "−5 × 10/51",
+    "result": -0.98039,
     "units": "V",
-    "assumptions": "Servo reaches unity here. 1 ms into a 2 V step gives about 1.45 V at mid times"
+    "assumptions": "Independent 10 kΩ transimpedance at nominal unity. The 66 pF feedback pole has τ = 0.66 µs"
+   },
+   {
+    "subject": "Peak select",
+    "formula": "10 × (5/51 + 5/1000 − 0.60/1000)",
+    "result": 1.02439,
+    "units": "V",
+    "assumptions": "Nominal unity onset at +0.60 V drive, 0.60 V model. A 2 V step reaches 1.452 V in 1 ms"
+   },
+   {
+    "subject": "Overload return",
+    "formula": "1.45226 × 100 − 5000/51 − 5 − 0.6",
+    "result": 41.58678,
+    "units": "µA",
+    "assumptions": "At −0.6 V drive the first diode returns surplus from servoNull into drive, away from refNull"
    },
    {
     "subject": "Half split",
-    "formula": "(0.54/10 − 5/1000) × 51/5",
-    "result": 0.4998,
+    "formula": "(0.54/10 − 5/1000 + 0.975/1000) × 51/5",
+    "result": 0.50975,
     "units": "ratio",
-    "assumptions": "0.54 V selected difference. 2 V in gives 1.00 V TIP and 1.00 V REST before the cables"
+    "assumptions": "Approximate settled drive 0.975 V including the bleed. 2 V in gives 1.019 V TIP and 0.981 V REST"
+   },
+   {
+    "subject": "Cable phase error",
+    "formula": "100 × x / √(1+x²), x = 2π × 5 kHz × (1.5 kΩ ∥ 100 kΩ) × 1 nF",
+    "result": 4.63775,
+    "units": "%",
+    "assumptions": "Residual with DC correction only. Divide each measured complex spectrum by its own H(f)"
    },
    {
     "subject": "Reconstruction",
     "formula": "3 × (1 − 100/101.5)",
     "result": 0.04433,
     "units": "V peak",
-    "assumptions": "Ideal internal sum is IN. Residual against unloaded 3 V includes both identical output dividers"
+    "assumptions": "DC example only. Internal sum is IN. See the frequency-dependent test below"
    },
    {
     "subject": "Timing separation",
@@ -40128,15 +40720,15 @@
    },
    {
     "subject": "Dual rail packages",
-    "formula": "7 × 6 + 3 × 1 + 1 × 8 + 0 × 0.05",
-    "result": 53.0,
+    "formula": "8 × 6 + 3 × 1 + 1 × 8 + 0 × 0.05",
+    "result": 59.0,
     "units": "mA per rail",
     "assumptions": "OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included"
    },
    {
     "subject": "Reference upper estimate",
-    "formula": "2 × 0.625 + 2 × .063 + 1 × 1.25 + 1.1",
-    "result": 3.726,
+    "formula": "2 × 0.625 + 2 × .063 + 1 × 1.25 + 1.22",
+    "result": 3.846,
     "units": "mA",
     "assumptions": "Count every pot as a load even on audio, add inverter and 1 mA reserve. Target <10 mA"
    },
@@ -40156,22 +40748,22 @@
    },
    {
     "subject": "Positive rail",
-    "formula": "53.0 + 4.9 + 3.726 + 1.2 + 0 + 0 + 9",
-    "result": 71.826,
+    "formula": "59.0 + 4.9 + 3.846 + 1.2 + 0 + 0 + 10.4",
+    "result": 79.346,
     "units": "mA",
     "assumptions": "Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve"
    },
    {
     "subject": "Negative rail",
-    "formula": "53.0 + 9 + 1.25 × 1 + 4.9",
-    "result": 68.15,
+    "formula": "59.0 + 10.4 + 1.25 × 1 + 4.9",
+    "result": 75.55,
     "units": "mA",
     "assumptions": "Dual packages, sink reserve, signed track and lamps"
    },
    {
     "subject": "Hot rail margin",
     "formula": "96 − max(positive, negative)",
-    "result": 24.174,
+    "result": 16.654,
     "units": "mA",
     "assumptions": "80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling"
    }
@@ -40519,7 +41111,7 @@
      "domain": "mixed",
      "purpose": "Distribute an edge and its exact remainder",
      "behavior": "Subtract two filtered copies of the rectified detector. Increase the share with BIAS, clamp negatives and subtract the actual extracted audio before either fader. HIT is a level gate before both faders. Its width follows the difference. Positive BIAS above THR can hold it high without an onset.",
-     "topology": "Separated RC averages, precision floor, two-cell current servo and differential return",
+     "topology": "Separated RC averages, precision floor, isolated reference transimpedance, anti-windup servo and differential return",
      "instances": [
       "mate11.socket",
       "mate14.socket",
@@ -40558,14 +41150,19 @@
       "edgeBcomp1",
       "edgeBcomp2",
       "edgepull",
-      "edgeDrive",
-      "dead",
       "referencefeed",
       "referencedamp",
       "referencestable",
+      "refFeedback",
+      "refPole1",
+      "refPole2",
+      "refPole3",
+      "refReturn",
+      "edgeDrive",
+      "dead",
       "servoC",
-      "limit",
-      "floor",
+      "bleed",
+      "steer",
       "feed",
       "extractedinvrin",
       "extractedinvrf",
@@ -40811,7 +41408,7 @@
    "reset": "Passive decay restores both contours. No reset jack. Full reset requires both rails off and capacitors discharged.",
    "simultaneous": "The detector plug takes precedence. A positive bias can sustain TIP through a steady note. Independent faders apply after subtraction.",
    "clipping": "The servo limits near unity once the reference cell reaches 0 V control. Saturated extraction can spoil reconstruction through the summer.",
-   "inactive": "Zero difference with neutral BIAS sends the dry signal to REST. Lowering EDGE does not put its removed audio back into REST.",
+   "inactive": "Zero difference at neutral BIAS sends about 99.97% to REST after settling. Lowering EDGE does not put its removed audio back into REST.",
    "failure": "Detector ripple near threshold could clock twice.",
    "recovery": "Remove fault and mute the downstream patch. Verify both rails, then repeat startup and the rejection test before use.",
    "impedance": "Raw track ends and knob timing capacitors stay on the front. Summing, gain and sample nodes stay on their own board. Only buffered signals, logic and rails cross.",
@@ -40820,8 +41417,8 @@
   },
   "experiment": {
    "risk": "Detector ripple near threshold could clock twice.",
-   "procedure": "At midpoint THR and neutral bias apply single 0.3 and 2 V rectangular detector steps with 100 ms gaps and mid times. Sweep both faders.",
-   "criterion": "Only the large step creates a rise, exactly once, independent of fader levels. Verify below 0.4 V low and above 4 V high at the tip."
+   "procedure": "At midpoint THR and neutral bias apply single 0.3 and 2 V rectangular detector steps with 100 ms gaps and mid times. Sweep both faders. Also test 2 V detector steps and a sustained 3.5 V command for 10 ms followed by zero. Measure refNull, drive, VC and the two audio paths. For reconstruction divide each measured TIP, REST and SUM spectrum separately by H(f) = 1/(1 + Rs/RL + j2πf Rs C) before summing or comparing with buffered IN. Use measured Rs, 100 kΩ load and 0 then 1 nF including probe, with a common 0…5 kHz passband.",
+   "criterion": "Only the large step creates a rise, exactly once, independent of fader levels. Verify below 0.4 V low and above 4 V high at the tip. Keep |refNull| below 100 mV throughout and require gain below 1% within 1 ms after command removal. At full trims require the corrected peak residual below 2% of IN peak for both TIP + REST and SUM."
   },
   "population": {
    "needs": [
@@ -41561,25 +42158,11 @@
      "terminals": "edgebus to VEE · screened at 20 V, 0.0183655 W at Rmin"
     },
     {
-     "id": "edgeDrive",
-     "block": "path",
-     "kind": "passive",
-     "role": "edge to servoNull",
-     "terminals": "edge to servoNull · screened at 6 V, 0.00363636 W at Rmin"
-    },
-    {
-     "id": "dead",
-     "block": "path",
-     "kind": "passive",
-     "role": "-REF to servoNull",
-     "terminals": "-REF to servoNull · screened at 12 V, 0.000145455 W at Rmin"
-    },
-    {
      "id": "referencefeed",
      "block": "path",
      "kind": "passive",
-     "role": "-REF to referenceI",
-     "terminals": "-REF to referenceI · screened at 12 V, 0.00282636 W at Rmin"
+     "role": "+REF to referenceI",
+     "terminals": "+REF to referenceI · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "referencedamp",
@@ -41596,6 +42179,55 @@
      "terminals": "referenceZ to GND · screened at 12 V"
     },
     {
+     "id": "refFeedback",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V, 0.0145455 W at Rmin"
+    },
+    {
+     "id": "refPole1",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V"
+    },
+    {
+     "id": "refPole2",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V"
+    },
+    {
+     "id": "refPole3",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to refNull",
+     "terminals": "refSense to refNull · screened at 12 V"
+    },
+    {
+     "id": "refReturn",
+     "block": "path",
+     "kind": "passive",
+     "role": "refSense to servoNull",
+     "terminals": "refSense to servoNull · screened at 12 V, 0.0145455 W at Rmin"
+    },
+    {
+     "id": "edgeDrive",
+     "block": "path",
+     "kind": "passive",
+     "role": "edge to servoNull",
+     "terminals": "edge to servoNull · screened at 6 V, 0.00363636 W at Rmin"
+    },
+    {
+     "id": "dead",
+     "block": "path",
+     "kind": "passive",
+     "role": "-REF to servoNull",
+     "terminals": "-REF to servoNull · screened at 12 V, 0.000145455 W at Rmin"
+    },
+    {
      "id": "servoC",
      "block": "path",
      "kind": "passive",
@@ -41603,18 +42235,18 @@
      "terminals": "drive to servoNull · screened at 12 V"
     },
     {
-     "id": "limit",
+     "id": "bleed",
      "block": "path",
-     "kind": "discrete",
-     "role": "Diode steering",
-     "terminals": "1 anode GND, 3 junction servoNull, 2 cathode GND"
+     "kind": "passive",
+     "role": "drive to servoNull",
+     "terminals": "drive to servoNull · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
-     "id": "floor",
+     "id": "steer",
      "block": "path",
      "kind": "discrete",
      "role": "Diode steering",
-     "terminals": "1 anode drive, 3 junction push, 2 cathode open"
+     "terminals": "1 anode servoNull, 3 junction drive, 2 cathode push"
     },
     {
      "id": "feed",
@@ -42282,7 +42914,7 @@
       },
       {
        "slot": "14/13/12",
-       "function": "drive from + GND and − servoNull"
+       "function": "refSense from + GND and − refNull"
       }
      ],
      "unused": [],
@@ -42297,19 +42929,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "extractedinv from + GND and − extractedinvnull"
+       "function": "drive from + GND and − servoNull"
       },
       {
        "slot": "7/6/5",
-       "function": "extracted from + GND and − extractedsum"
+       "function": "extractedinv from + GND and − extractedinvnull"
       },
       {
        "slot": "8/9/10",
-       "function": "remainder from + remainderhalf and − remaindersense"
+       "function": "extracted from + GND and − extractedsum"
       },
       {
        "slot": "14/13/12",
-       "function": "lift from + +REF and − lift unity feedback"
+       "function": "remainder from + remainderhalf and − remaindersense"
       }
      ],
      "unused": [],
@@ -42324,18 +42956,18 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "half from + halftap and − half unity feedback"
+       "function": "lift from + +REF and − lift unity feedback"
       },
       {
        "slot": "7/6/5",
+       "function": "half from + halftap and − half unity feedback"
+      },
+      {
+       "slot": "8/9/10",
        "function": "trip from + threshold and − trip unity feedback"
       }
      ],
      "unused": [
-      {
-       "slot": "8/9/10",
-       "function": "Ground plus, feedback minus, output isolated"
-      },
       {
        "slot": "14/13/12",
        "function": "Ground plus, feedback minus, output isolated"
@@ -42371,7 +43003,7 @@
      "used": [
       {
        "slot": "2/3/4",
-       "function": "referenceI, control vc, current into servoNull"
+       "function": "referenceI, control vc, current into refNull"
       },
       {
        "slot": "7/6/5",
@@ -45131,6 +45763,268 @@
     {
      "id": "L0077",
      "board_role": "engine",
+     "description": "+REF to referenceI",
+     "instances": [
+      "referencefeed"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0078",
+     "board_role": "engine",
+     "description": "VCA input damping",
+     "instances": [
+      "referencedamp"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "band-snubmanufacturer",
+      "band-snubsupplier"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-07499RL",
+     "suffix": "RC0603FR-07499RL",
+     "package": "0603",
+     "value_spec": "499 Ω",
+     "rating": "75 V 0.1 W",
+     "tolerance": "±1%",
+     "supplier": "JLCPCB",
+     "order_code": "C137714",
+     "assembly": "unresolved",
+     "rationale": "Exact operating role pending assembly review",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No qualified process or delivery",
+       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for RC0603FR-07499RL"
+      }
+     ]
+    },
+    {
+     "id": "L0079",
+     "board_role": "engine",
+     "description": "VCA stabilization",
+     "instances": [
+      "referencestable"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "band-shuntmanufacturer",
+      "band-shuntsupplier"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN561",
+     "suffix": "CC0603JRNPO9BN561",
+     "package": "0603",
+     "value_spec": "560 pF C0G",
+     "rating": "50 V",
+     "tolerance": "±5%",
+     "supplier": "JLCPCB",
+     "order_code": "C107054",
+     "assembly": "unresolved",
+     "rationale": "Exact operating role pending assembly review",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No qualified process or delivery",
+       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for CC0603JRNPO9BN561"
+      }
+     ]
+    },
+    {
+     "id": "L0080",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refFeedback"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-0710kl-ds",
+      "src-rc0603fr-0710kl-jlcpcb",
+      "design-C98220"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0081",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refPole1"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0082",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refPole2"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0083",
+     "board_role": "engine",
+     "description": "refSense to refNull",
+     "instances": [
+      "refPole3"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0084",
+     "board_role": "engine",
+     "description": "refSense to servoNull",
+     "instances": [
+      "refReturn"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-0710kl-ds",
+      "src-rc0603fr-0710kl-jlcpcb",
+      "design-C98220"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0710KL",
+     "package": "0603",
+     "value_spec": "10k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0710KL",
+     "supplier": "JLCPCB",
+     "order_code": "C98220",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0710KL",
+       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0085",
+     "board_role": "engine",
      "description": "edge to servoNull",
      "instances": [
       "edgeDrive"
@@ -45162,7 +46056,7 @@
      ]
     },
     {
-     "id": "L0078",
+     "id": "L0086",
      "board_role": "engine",
      "description": "-REF to servoNull",
      "instances": [
@@ -45195,104 +46089,7 @@
      ]
     },
     {
-     "id": "L0079",
-     "board_role": "engine",
-     "description": "-REF to referenceI",
-     "instances": [
-      "referencefeed"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd0751kl-ds",
-      "src-rt0603brd0751kl-jlcpcb",
-      "design-C861458"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD0751KL",
-     "package": "0603",
-     "value_spec": "51k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD0751KL",
-     "supplier": "JLCPCB",
-     "order_code": "C861458",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD0751KL",
-       "resolve": "Confirm exact package, process and service for C861458 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0080",
-     "board_role": "engine",
-     "description": "VCA input damping",
-     "instances": [
-      "referencedamp"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "band-snubmanufacturer",
-      "band-snubsupplier"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-07499RL",
-     "suffix": "RC0603FR-07499RL",
-     "package": "0603",
-     "value_spec": "499 Ω",
-     "rating": "75 V 0.1 W",
-     "tolerance": "±1%",
-     "supplier": "JLCPCB",
-     "order_code": "C137714",
-     "assembly": "unresolved",
-     "rationale": "Exact operating role pending assembly review",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No qualified process or delivery",
-       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for RC0603FR-07499RL"
-      }
-     ]
-    },
-    {
-     "id": "L0081",
-     "board_role": "engine",
-     "description": "VCA stabilization",
-     "instances": [
-      "referencestable"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "band-shuntmanufacturer",
-      "band-shuntsupplier"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN561",
-     "suffix": "CC0603JRNPO9BN561",
-     "package": "0603",
-     "value_spec": "560 pF C0G",
-     "rating": "50 V",
-     "tolerance": "±5%",
-     "supplier": "JLCPCB",
-     "order_code": "C107054",
-     "assembly": "unresolved",
-     "rationale": "Exact operating role pending assembly review",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No qualified process or delivery",
-       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for CC0603JRNPO9BN561"
-      }
-     ]
-    },
-    {
-     "id": "L0082",
+     "id": "L0087",
      "board_role": "engine",
      "description": "drive to servoNull",
      "instances": [
@@ -45325,11 +46122,44 @@
      ]
     },
     {
-     "id": "L0083",
+     "id": "L0088",
+     "board_role": "engine",
+     "description": "drive to servoNull",
+     "instances": [
+      "bleed"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-071ml-ds",
+      "src-rc0603fr-071ml-jlcpcb",
+      "design-C105578"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-071ML",
+     "package": "0603",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-071ML",
+     "supplier": "JLCPCB",
+     "order_code": "C105578",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0089",
      "board_role": "engine",
      "description": "Diode steering",
      "instances": [
-      "limit"
+      "steer"
      ],
      "controls": [],
      "qty": 1,
@@ -45363,45 +46193,7 @@
      ]
     },
     {
-     "id": "L0084",
-     "board_role": "engine",
-     "description": "Diode steering",
-     "instances": [
-      "floor"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-bav99-215-ds",
-      "src-bav99-215-jlcpcb",
-      "design-C2500"
-     ],
-     "manufacturer": "Nexperia",
-     "mpn": "BAV99,215",
-     "package": "SOT23",
-     "value_spec": "BAV99,215",
-     "tolerance": "See limits, no nominal passive tolerance",
-     "rating": "100 V reverse (mirror)",
-     "suffix": "BAV99,215",
-     "supplier": "JLCPCB",
-     "order_code": "C2500",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for BAV99,215",
-       "resolve": "Confirm exact package, process and service for C2500 before route selection"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Mirror or family limits cannot qualify this role",
-       "resolve": "Obtain exact manufacturer drawing and limits for BAV99,215"
-      }
-     ]
-    },
-    {
-     "id": "L0085",
+     "id": "L0090",
      "board_role": "engine",
      "description": "push to vc",
      "instances": [
@@ -45434,7 +46226,7 @@
      ]
     },
     {
-     "id": "L0086",
+     "id": "L0091",
      "board_role": "engine",
      "description": "IN to extractedinvnull",
      "instances": [
@@ -45467,7 +46259,7 @@
      ]
     },
     {
-     "id": "L0087",
+     "id": "L0092",
      "board_role": "engine",
      "description": "extractedinv to extractedinvnull",
      "instances": [
@@ -45500,7 +46292,7 @@
      ]
     },
     {
-     "id": "L0088",
+     "id": "L0093",
      "board_role": "engine",
      "description": "extractedinv to extractedvcaI",
      "instances": [
@@ -45533,7 +46325,7 @@
      ]
     },
     {
-     "id": "L0089",
+     "id": "L0094",
      "board_role": "engine",
      "description": "VCA input damping",
      "instances": [
@@ -45565,7 +46357,7 @@
      ]
     },
     {
-     "id": "L0090",
+     "id": "L0095",
      "board_role": "engine",
      "description": "VCA stabilization",
      "instances": [
@@ -45597,7 +46389,7 @@
      ]
     },
     {
-     "id": "L0091",
+     "id": "L0096",
      "board_role": "engine",
      "description": "extracted to extractedsum",
      "instances": [
@@ -45630,7 +46422,7 @@
      ]
     },
     {
-     "id": "L0092",
+     "id": "L0097",
      "board_role": "engine",
      "description": "extracted to extractedsum",
      "instances": [
@@ -45663,7 +46455,7 @@
      ]
     },
     {
-     "id": "L0093",
+     "id": "L0098",
      "board_role": "engine",
      "description": "IN to remainderhalf",
      "instances": [
@@ -45696,7 +46488,7 @@
      ]
     },
     {
-     "id": "L0094",
+     "id": "L0099",
      "board_role": "engine",
      "description": "remainderhalf to GND",
      "instances": [
@@ -45729,7 +46521,7 @@
      ]
     },
     {
-     "id": "L0095",
+     "id": "L0100",
      "board_role": "engine",
      "description": "extracted to remaindersense",
      "instances": [
@@ -45762,7 +46554,7 @@
      ]
     },
     {
-     "id": "L0096",
+     "id": "L0101",
      "board_role": "engine",
      "description": "remainder to remaindersense",
      "instances": [
@@ -45795,7 +46587,7 @@
      ]
     },
     {
-     "id": "L0097",
+     "id": "L0102",
      "board_role": "front",
      "description": "EDGE to mix",
      "instances": [
@@ -45828,7 +46620,7 @@
      ]
     },
     {
-     "id": "L0098",
+     "id": "L0103",
      "board_role": "front",
      "description": "BODY to mix",
      "instances": [
@@ -45861,7 +46653,7 @@
      ]
     },
     {
-     "id": "L0099",
+     "id": "L0104",
      "board_role": "front",
      "description": "SUM to sumHalf",
      "instances": [
@@ -45894,7 +46686,7 @@
      ]
     },
     {
-     "id": "L0100",
+     "id": "L0105",
      "board_role": "front",
      "description": "sumHalf to GND",
      "instances": [
@@ -45927,7 +46719,7 @@
      ]
     },
     {
-     "id": "L0101",
+     "id": "L0106",
      "board_role": "engine",
      "description": "+REF to halftap",
      "instances": [
@@ -45960,7 +46752,7 @@
      ]
     },
     {
-     "id": "L0102",
+     "id": "L0107",
      "board_role": "engine",
      "description": "halftap to GND",
      "instances": [
@@ -45993,7 +46785,7 @@
      ]
     },
     {
-     "id": "L0103",
+     "id": "L0108",
      "board_role": "engine",
      "description": "THR to threshold",
      "instances": [
@@ -46026,7 +46818,7 @@
      ]
     },
     {
-     "id": "L0104",
+     "id": "L0109",
      "board_role": "engine",
      "description": "GND to threshold",
      "instances": [
@@ -46059,7 +46851,7 @@
      ]
     },
     {
-     "id": "L0105",
+     "id": "L0110",
      "board_role": "engine",
      "description": "+REF to threshold",
      "instances": [
@@ -46092,7 +46884,7 @@
      ]
     },
     {
-     "id": "L0106",
+     "id": "L0111",
      "board_role": "engine",
      "description": "edge to HITP",
      "instances": [
@@ -46130,7 +46922,7 @@
      ]
     },
     {
-     "id": "L0107",
+     "id": "L0112",
      "board_role": "engine",
      "description": "lift to HITP",
      "instances": [
@@ -46168,7 +46960,7 @@
      ]
     },
     {
-     "id": "L0108",
+     "id": "L0113",
      "board_role": "engine",
      "description": "trip to HITM",
      "instances": [
@@ -46206,7 +46998,7 @@
      ]
     },
     {
-     "id": "L0109",
+     "id": "L0114",
      "board_role": "engine",
      "description": "lift to HITM",
      "instances": [
@@ -46244,7 +47036,7 @@
      ]
     },
     {
-     "id": "L0110",
+     "id": "L0115",
      "board_role": "engine",
      "description": "HIT to HITP",
      "instances": [
@@ -46277,7 +47069,7 @@
      ]
     },
     {
-     "id": "L0111",
+     "id": "L0116",
      "board_role": "engine",
      "description": "half to HITM",
      "instances": [
@@ -46310,7 +47102,7 @@
      ]
     },
     {
-     "id": "L0112",
+     "id": "L0117",
      "board_role": "engine",
      "description": "5V to HIT",
      "instances": [
@@ -46343,7 +47135,7 @@
      ]
     },
     {
-     "id": "L0113",
+     "id": "L0118",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -46376,7 +47168,7 @@
      ]
     },
     {
-     "id": "L0114",
+     "id": "L0119",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -46409,7 +47201,7 @@
      ]
     },
     {
-     "id": "L0115",
+     "id": "L0120",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -46446,7 +47238,7 @@
      ]
     },
     {
-     "id": "L0116",
+     "id": "L0121",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -46479,7 +47271,7 @@
      ]
     },
     {
-     "id": "L0117",
+     "id": "L0122",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -46512,7 +47304,7 @@
      ]
     },
     {
-     "id": "L0118",
+     "id": "L0123",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -46549,7 +47341,7 @@
      ]
     },
     {
-     "id": "L0119",
+     "id": "L0124",
      "board_role": "front",
      "description": "handsslow3 VCC bypass to GND",
      "instances": [
@@ -46582,7 +47374,7 @@
      ]
     },
     {
-     "id": "L0120",
+     "id": "L0125",
      "board_role": "front",
      "description": "handsslow3 VEE bypass to GND",
      "instances": [
@@ -46615,7 +47407,7 @@
      ]
     },
     {
-     "id": "L0121",
+     "id": "L0126",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -46652,7 +47444,7 @@
      ]
     },
     {
-     "id": "L0122",
+     "id": "L0127",
      "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
@@ -46685,7 +47477,7 @@
      ]
     },
     {
-     "id": "L0123",
+     "id": "L0128",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -46718,7 +47510,7 @@
      ]
     },
     {
-     "id": "L0124",
+     "id": "L0129",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -46751,7 +47543,7 @@
      ]
     },
     {
-     "id": "L0125",
+     "id": "L0130",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -46784,7 +47576,7 @@
      ]
     },
     {
-     "id": "L0126",
+     "id": "L0131",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -46817,7 +47609,7 @@
      ]
     },
     {
-     "id": "L0127",
+     "id": "L0132",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -46850,7 +47642,7 @@
      ]
     },
     {
-     "id": "L0128",
+     "id": "L0133",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -46883,7 +47675,7 @@
      ]
     },
     {
-     "id": "L0129",
+     "id": "L0134",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -46916,7 +47708,7 @@
      ]
     },
     {
-     "id": "L0130",
+     "id": "L0135",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -46949,7 +47741,7 @@
      ]
     },
     {
-     "id": "L0131",
+     "id": "L0136",
      "board_role": "engine",
      "description": "pathamp4 VCC bypass to GND",
      "instances": [
@@ -46982,7 +47774,7 @@
      ]
     },
     {
-     "id": "L0132",
+     "id": "L0137",
      "board_role": "engine",
      "description": "pathamp4 VEE bypass to GND",
      "instances": [
@@ -47015,7 +47807,7 @@
      ]
     },
     {
-     "id": "L0133",
+     "id": "L0138",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -47048,7 +47840,7 @@
      ]
     },
     {
-     "id": "L0134",
+     "id": "L0139",
      "board_role": "engine",
      "description": "pathamp5 VCC bypass to GND",
      "instances": [
@@ -47081,7 +47873,7 @@
      ]
     },
     {
-     "id": "L0135",
+     "id": "L0140",
      "board_role": "engine",
      "description": "pathamp5 VEE bypass to GND",
      "instances": [
@@ -47114,7 +47906,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0141",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -47147,7 +47939,7 @@
      ]
     },
     {
-     "id": "L0137",
+     "id": "L0142",
      "board_role": "engine",
      "description": "pathcmp1 VCC bypass to GND",
      "instances": [
@@ -47180,7 +47972,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0143",
      "board_role": "engine",
      "description": "cmp sections",
      "instances": [
@@ -47213,7 +48005,7 @@
      ]
     },
     {
-     "id": "L0139",
+     "id": "L0144",
      "board_role": "engine",
      "description": "cell1 VCC bypass to GND",
      "instances": [
@@ -47246,7 +48038,7 @@
      ]
     },
     {
-     "id": "L0140",
+     "id": "L0145",
      "board_role": "engine",
      "description": "cell1 VEE bypass to GND",
      "instances": [
@@ -47279,7 +48071,7 @@
      ]
     },
     {
-     "id": "L0141",
+     "id": "L0146",
      "board_role": "engine",
      "description": "Gain control",
      "instances": [
@@ -47316,7 +48108,7 @@
      ]
     }
    ],
-   "fitted": 170,
+   "fitted": 175,
    "extras": [
     {
      "id": "knobs",
@@ -48516,25 +49308,46 @@
     "assumptions": "Before ±11.75 mV hysteresis, independent of EDGE"
    },
    {
-    "subject": "Peak select",
-    "formula": "10 × (5/51 + 5/1000)",
-    "result": 1.03039,
+    "subject": "Reference termination",
+    "formula": "−5 × 10/51",
+    "result": -0.98039,
     "units": "V",
-    "assumptions": "Servo reaches unity here. 1 ms into a 2 V step gives about 1.45 V at mid times"
+    "assumptions": "Independent 10 kΩ transimpedance at nominal unity. The 66 pF feedback pole has τ = 0.66 µs"
+   },
+   {
+    "subject": "Peak select",
+    "formula": "10 × (5/51 + 5/1000 − 0.60/1000)",
+    "result": 1.02439,
+    "units": "V",
+    "assumptions": "Nominal unity onset at +0.60 V drive, 0.60 V model. A 2 V step reaches 1.452 V in 1 ms"
+   },
+   {
+    "subject": "Overload return",
+    "formula": "1.45226 × 100 − 5000/51 − 5 − 0.6",
+    "result": 41.58678,
+    "units": "µA",
+    "assumptions": "At −0.6 V drive the first diode returns surplus from servoNull into drive, away from refNull"
    },
    {
     "subject": "Half split",
-    "formula": "(0.54/10 − 5/1000) × 51/5",
-    "result": 0.4998,
+    "formula": "(0.54/10 − 5/1000 + 0.975/1000) × 51/5",
+    "result": 0.50975,
     "units": "ratio",
-    "assumptions": "0.54 V selected difference. 2 V in gives 1.00 V TIP and 1.00 V REST before the cables"
+    "assumptions": "Approximate settled drive 0.975 V including the bleed. 2 V in gives 1.019 V TIP and 0.981 V REST"
+   },
+   {
+    "subject": "Cable phase error",
+    "formula": "100 × x / √(1+x²), x = 2π × 5 kHz × (1.5 kΩ ∥ 100 kΩ) × 1 nF",
+    "result": 4.63775,
+    "units": "%",
+    "assumptions": "Residual with DC correction only. Divide each measured complex spectrum by its own H(f)"
    },
    {
     "subject": "Reconstruction",
     "formula": "3 × (1 − 100/101.5)",
     "result": 0.04433,
     "units": "V peak",
-    "assumptions": "Ideal internal sum is IN. Residual against unloaded 3 V includes both identical output dividers"
+    "assumptions": "DC example only. Internal sum is IN. See the frequency-dependent test below"
    },
    {
     "subject": "Timing separation",
@@ -48566,8 +49379,8 @@
    },
    {
     "subject": "Reference upper estimate",
-    "formula": "2 × 0.625 + 3 × .063 + 1 × 1.25 + 1.1",
-    "result": 3.789,
+    "formula": "2 × 0.625 + 3 × .063 + 1 × 1.25 + 1.22",
+    "result": 3.909,
     "units": "mA",
     "assumptions": "Count every pot as a load even on audio, add inverter and 1 mA reserve. Target <10 mA"
    },
@@ -48587,22 +49400,22 @@
    },
    {
     "subject": "Positive rail",
-    "formula": "59.0 + 4.9 + 3.789 + 1.2 + 9.54 + 1 + 9",
-    "result": 88.429,
+    "formula": "59.0 + 4.9 + 3.909 + 1.2 + 9.54 + 1 + 10.4",
+    "result": 89.949,
     "units": "mA",
     "assumptions": "Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve"
    },
    {
     "subject": "Negative rail",
-    "formula": "59.0 + 9 + 1.25 × 1 + 4.9",
-    "result": 74.15,
+    "formula": "59.0 + 10.4 + 1.25 × 1 + 4.9",
+    "result": 75.55,
     "units": "mA",
     "assumptions": "Dual packages, sink reserve, signed track and lamps"
    },
    {
     "subject": "Hot rail margin",
     "formula": "96 − max(positive, negative)",
-    "result": 7.571,
+    "result": 6.051,
     "units": "mA",
     "assumptions": "80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling"
    }
@@ -65749,6 +66562,18 @@
       "SLOWC2",
       "SLOWbase",
       "partkSLOW",
+      "rawWinnerApair",
+      "rawWinnerAreturn",
+      "rawWinnerAcomp1",
+      "rawWinnerAcomp2",
+      "rawWinnerBpair",
+      "rawWinnerBreturn",
+      "rawWinnerBcomp1",
+      "rawWinnerBcomp2",
+      "rawWinnerpull",
+      "capUpper",
+      "capSeries",
+      "capFoot",
       "winnerApair",
       "winnerAreturn",
       "winnerAcomp1",
@@ -65774,7 +66599,10 @@
       "handsslow4",
       "handsslow5VCC",
       "handsslow5VEE",
-      "handsslow5"
+      "handsslow5",
+      "handsslow6VCC",
+      "handsslow6VEE",
+      "handsslow6"
      ]
     },
     {
@@ -65798,7 +66626,7 @@
      "board": "engine",
      "domain": "analog",
      "purpose": "Transfer repeated accents into a longer memory",
-     "behavior": "Choose the larger of fast excess and a weighted long memory. Scale that winner once for both reduction and the meter. Filter only the selected detector source. The makeup amplifier receives the full-band program.",
+     "behavior": "Choose the larger of fast excess and a weighted long memory. Scale that winner once for both reduction and the meter. Filter only the selected detector source. Limit the larger memory to 2.924 V nominal before SQUASH. Makeup receives the full-band program.",
      "topology": "Steered RC stores, maximum follower, one exponential gain cell and buffered makeup",
      "instances": [
       "mate10.socket",
@@ -66004,7 +66832,7 @@
    "startup": "Allow 4 s of silence with both rails valid before setting MAKE. Discharge depends on both timing tracks.",
    "reset": "Both memories discharge through their timing controls. Full reset requires both rails off and capacitors discharged.",
    "simultaneous": "A KEY plug takes over detection. Equal contours share the transition. SQUASH at zero wins over either stored level.",
-   "clipping": "A full-scale 3 V program can reach 6 V after makeup. Reduce MAKE after overload, then let both stores decay.",
+   "clipping": "A full-scale 3 V program can reach 6 V after makeup. Reduce MAKE after overload, then let both stores decay. The common winner is limited to 2.924 V nominal before SQUASH. FAST and SLOW can exceed this level internally.",
    "inactive": "MEMORY down suppresses the slow contribution while keeping it updated. LOSS measures the command before makeup.",
    "failure": "A shared coupling pole could remove bass even with compression defeated.",
    "recovery": "Remove fault and mute the downstream patch. Verify both rails, then repeat startup and the rejection test before use.",
@@ -66014,8 +66842,8 @@
   },
   "experiment": {
    "risk": "A shared coupling pole could remove bass even with compression defeated.",
-   "procedure": "At maximum LOWCUT compare 50 Hz and 1 kHz keys, each 2 V peak, THRESH 0.6 V. Repeat with SQUASH down on a 50 Hz program.",
-   "criterion": "The bass key gives <50 mV LOSS while the higher key produces >0.3 V at full SQUASH. Defeated 50 Hz gain changes <1% across LOWCUT."
+   "procedure": "At minimum LOWCUT and zero THRESH ramp KEY from settled −2 to +2 V in 0.2 ms, FAST halfway, MEMORY down and SQUASH full. Check FAST, LOSS and the gain command. At maximum LOWCUT compare 50 Hz and 1 kHz keys, each 2 V peak, THRESH 0.6 V. Repeat with SQUASH down on a 50 Hz program.",
+   "criterion": "Require LOSS ≤3 V throughout the ramp and a gain command near 0.527 V at peak. The bass key gives <50 mV LOSS while the higher key produces >0.3 V at full SQUASH. Defeated 50 Hz gain changes <1% across LOWCUT."
   },
   "population": {
    "needs": [
@@ -66804,11 +67632,95 @@
      "terminals": "1 SLOWtail, 2+3 ground"
     },
     {
-     "id": "winnerApair",
+     "id": "rawWinnerApair",
      "block": "hands",
      "kind": "discrete",
      "role": "Precision steering",
-     "terminals": "1 winnerAsense, 3 winnerA, 2 winnerbus"
+     "terminals": "1 rawWinnerAsense, 3 rawWinnerA, 2 rawWinnerbus"
+    },
+    {
+     "id": "rawWinnerAreturn",
+     "block": "hands",
+     "kind": "passive",
+     "role": "rawWinnerbus to rawWinnerAsense",
+     "terminals": "rawWinnerbus to rawWinnerAsense · screened at 12 V, 0.00661157 W at Rmin"
+    },
+    {
+     "id": "rawWinnerAcomp1",
+     "block": "hands",
+     "kind": "passive",
+     "role": "rawWinnerA to rawWinnerAsense",
+     "terminals": "rawWinnerA to rawWinnerAsense · screened at 12 V"
+    },
+    {
+     "id": "rawWinnerAcomp2",
+     "block": "hands",
+     "kind": "passive",
+     "role": "rawWinnerA to rawWinnerAsense",
+     "terminals": "rawWinnerA to rawWinnerAsense · screened at 12 V"
+    },
+    {
+     "id": "rawWinnerBpair",
+     "block": "hands",
+     "kind": "discrete",
+     "role": "Precision steering",
+     "terminals": "1 rawWinnerBsense, 3 rawWinnerB, 2 rawWinnerbus"
+    },
+    {
+     "id": "rawWinnerBreturn",
+     "block": "hands",
+     "kind": "passive",
+     "role": "rawWinnerbus to rawWinnerBsense",
+     "terminals": "rawWinnerbus to rawWinnerBsense · screened at 12 V, 0.00661157 W at Rmin"
+    },
+    {
+     "id": "rawWinnerBcomp1",
+     "block": "hands",
+     "kind": "passive",
+     "role": "rawWinnerB to rawWinnerBsense",
+     "terminals": "rawWinnerB to rawWinnerBsense · screened at 12 V"
+    },
+    {
+     "id": "rawWinnerBcomp2",
+     "block": "hands",
+     "kind": "passive",
+     "role": "rawWinnerB to rawWinnerBsense",
+     "terminals": "rawWinnerB to rawWinnerBsense · screened at 12 V"
+    },
+    {
+     "id": "rawWinnerpull",
+     "block": "hands",
+     "kind": "passive",
+     "role": "rawWinnerbus to VEE",
+     "terminals": "rawWinnerbus to VEE · screened at 20 V, 0.0183655 W at Rmin"
+    },
+    {
+     "id": "capUpper",
+     "block": "hands",
+     "kind": "passive",
+     "role": "+REF to capJoin",
+     "terminals": "+REF to capJoin · screened at 6 V, 0.000706589 W at Rmin"
+    },
+    {
+     "id": "capSeries",
+     "block": "hands",
+     "kind": "passive",
+     "role": "capJoin to capTap",
+     "terminals": "capJoin to capTap · screened at 6 V, 0.00181818 W at Rmin"
+    },
+    {
+     "id": "capFoot",
+     "block": "hands",
+     "kind": "passive",
+     "role": "capTap to GND",
+     "terminals": "capTap to GND · screened at 6 V, 0.00036036 W at Rmin"
+    },
+    {
+     "id": "winnerApair",
+     "block": "hands",
+     "kind": "discrete",
+     "role": "Precision minimum",
+     "terminals": "1 winnerbus, 3 winnerA, 2 winnerAsense"
     },
     {
      "id": "winnerAreturn",
@@ -66835,8 +67747,8 @@
      "id": "winnerBpair",
      "block": "hands",
      "kind": "discrete",
-     "role": "Precision steering",
-     "terminals": "1 winnerBsense, 3 winnerB, 2 winnerbus"
+     "role": "Precision minimum",
+     "terminals": "1 winnerbus, 3 winnerB, 2 winnerBsense"
     },
     {
      "id": "winnerBreturn",
@@ -66863,8 +67775,8 @@
      "id": "winnerpull",
      "block": "hands",
      "kind": "passive",
-     "role": "winnerbus to VEE",
-     "terminals": "winnerbus to VEE · screened at 20 V, 0.0183655 W at Rmin"
+     "role": "winnerbus to VCC",
+     "terminals": "winnerbus to VCC · screened at 12 V, 0.00661157 W at Rmin"
     },
     {
      "id": "commandtop",
@@ -67043,6 +67955,27 @@
     },
     {
      "id": "handsslow5",
+     "block": "hands",
+     "kind": "ic",
+     "role": "Local followers and processing",
+     "terminals": "OUT/−/+, 4 VCC 11 VEE"
+    },
+    {
+     "id": "handsslow6VCC",
+     "block": "hands",
+     "kind": "passive",
+     "role": "handsslow6 VCC bypass to GND",
+     "terminals": "handsslow6 VCC bypass to GND · screened at 12 V"
+    },
+    {
+     "id": "handsslow6VEE",
+     "block": "hands",
+     "kind": "passive",
+     "role": "handsslow6 VEE bypass to GND",
+     "terminals": "handsslow6 VEE bypass to GND · screened at 12 V"
+    },
+    {
+     "id": "handsslow6",
      "block": "hands",
      "kind": "ic",
      "role": "Local followers and processing",
@@ -67326,11 +68259,11 @@
       },
       {
        "slot": "8/9/10",
-       "function": "winnerA from + FAST and − winnerAsense"
+       "function": "rawWinnerA from + FAST and − rawWinnerAsense"
       },
       {
        "slot": "14/13/12",
-       "function": "winnerB from + MEMORY and − winnerBsense"
+       "function": "rawWinnerB from + MEMORY and − rawWinnerBsense"
       }
      ],
      "unused": [],
@@ -67341,6 +68274,33 @@
     },
     {
      "instance": "handsslow5",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "rawWinner from + rawWinnerbus and − rawWinner unity feedback"
+      },
+      {
+       "slot": "7/6/5",
+       "function": "ceiling from + capTap and − ceiling unity feedback"
+      },
+      {
+       "slot": "8/9/10",
+       "function": "winnerA from + rawWinner and − winnerAsense"
+      },
+      {
+       "slot": "14/13/12",
+       "function": "winnerB from + ceiling and − winnerBsense"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "handsslow5VCC",
+      "handsslow5VEE"
+     ]
+    },
+    {
+     "instance": "handsslow6",
      "capacity": 4,
      "used": [
       {
@@ -67363,8 +68323,8 @@
       }
      ],
      "bypass": [
-      "handsslow5VCC",
-      "handsslow5VEE"
+      "handsslow6VCC",
+      "handsslow6VEE"
      ]
     },
     {
@@ -70733,7 +71693,7 @@
      "board_role": "front",
      "description": "Precision steering",
      "instances": [
-      "winnerApair"
+      "rawWinnerApair"
      ],
      "controls": [],
      "qty": 1,
@@ -70769,9 +71729,9 @@
     {
      "id": "L0094",
      "board_role": "front",
-     "description": "winnerbus to winnerAsense",
+     "description": "rawWinnerbus to rawWinnerAsense",
      "instances": [
-      "winnerAreturn"
+      "rawWinnerAreturn"
      ],
      "controls": [],
      "qty": 1,
@@ -70802,9 +71762,9 @@
     {
      "id": "L0095",
      "board_role": "front",
-     "description": "winnerA to winnerAsense",
+     "description": "rawWinnerA to rawWinnerAsense",
      "instances": [
-      "winnerAcomp1"
+      "rawWinnerAcomp1"
      ],
      "controls": [],
      "qty": 1,
@@ -70835,9 +71795,9 @@
     {
      "id": "L0096",
      "board_role": "front",
-     "description": "winnerA to winnerAsense",
+     "description": "rawWinnerA to rawWinnerAsense",
      "instances": [
-      "winnerAcomp2"
+      "rawWinnerAcomp2"
      ],
      "controls": [],
      "qty": 1,
@@ -70870,7 +71830,7 @@
      "board_role": "front",
      "description": "Precision steering",
      "instances": [
-      "winnerBpair"
+      "rawWinnerBpair"
      ],
      "controls": [],
      "qty": 1,
@@ -70906,6 +71866,412 @@
     {
      "id": "L0098",
      "board_role": "front",
+     "description": "rawWinnerbus to rawWinnerBsense",
+     "instances": [
+      "rawWinnerBreturn"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-0722kl-ds",
+      "src-rc0603fr-0722kl-jlcpcb",
+      "design-C114065"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0722KL",
+     "package": "0603",
+     "value_spec": "22k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0722KL",
+     "supplier": "JLCPCB",
+     "order_code": "C114065",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0722KL",
+       "resolve": "Confirm exact package, process and service for C114065 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0099",
+     "board_role": "front",
+     "description": "rawWinnerB to rawWinnerBsense",
+     "instances": [
+      "rawWinnerBcomp1"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0100",
+     "board_role": "front",
+     "description": "rawWinnerB to rawWinnerBsense",
+     "instances": [
+      "rawWinnerBcomp2"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0101",
+     "board_role": "front",
+     "description": "rawWinnerbus to VEE",
+     "instances": [
+      "rawWinnerpull"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-0722kl-ds",
+      "src-rc0603fr-0722kl-jlcpcb",
+      "design-C114065"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0722KL",
+     "package": "0603",
+     "value_spec": "22k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0722KL",
+     "supplier": "JLCPCB",
+     "order_code": "C114065",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0722KL",
+       "resolve": "Confirm exact package, process and service for C114065 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0102",
+     "board_role": "front",
+     "description": "+REF to capJoin",
+     "instances": [
+      "capUpper"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0103",
+     "board_role": "front",
+     "description": "capJoin to capTap",
+     "instances": [
+      "capSeries"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-0720kl-ds",
+      "src-rc0603fr-0720kl-jlcpcb",
+      "design-C105575"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0720KL",
+     "package": "0603",
+     "value_spec": "20k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0720KL",
+     "supplier": "JLCPCB",
+     "order_code": "C105575",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0720KL",
+       "resolve": "Confirm exact package, process and service for C105575 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0104",
+     "board_role": "front",
+     "description": "capTap to GND",
+     "instances": [
+      "capFoot"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd07100kl-ds",
+      "src-rt0603brd07100kl-jlcpcb",
+      "design-C122538"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD07100KL",
+     "package": "0603",
+     "value_spec": "100k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD07100KL",
+     "supplier": "JLCPCB",
+     "order_code": "C122538",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD07100KL",
+       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0105",
+     "board_role": "front",
+     "description": "Precision minimum",
+     "instances": [
+      "winnerApair"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-bav99-215-ds",
+      "src-bav99-215-jlcpcb",
+      "design-C2500"
+     ],
+     "manufacturer": "Nexperia",
+     "mpn": "BAV99,215",
+     "package": "SOT23",
+     "value_spec": "BAV99,215",
+     "tolerance": "See limits, no nominal passive tolerance",
+     "rating": "100 V reverse (mirror)",
+     "suffix": "BAV99,215",
+     "supplier": "JLCPCB",
+     "order_code": "C2500",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for BAV99,215",
+       "resolve": "Confirm exact package, process and service for C2500 before route selection"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Mirror or family limits cannot qualify this role",
+       "resolve": "Obtain exact manufacturer drawing and limits for BAV99,215"
+      }
+     ]
+    },
+    {
+     "id": "L0106",
+     "board_role": "front",
+     "description": "winnerbus to winnerAsense",
+     "instances": [
+      "winnerAreturn"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rc0603fr-0722kl-ds",
+      "src-rc0603fr-0722kl-jlcpcb",
+      "design-C114065"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-0722KL",
+     "package": "0603",
+     "value_spec": "22k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-0722KL",
+     "supplier": "JLCPCB",
+     "order_code": "C114065",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-0722KL",
+       "resolve": "Confirm exact package, process and service for C114065 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0107",
+     "board_role": "front",
+     "description": "winnerA to winnerAsense",
+     "instances": [
+      "winnerAcomp1"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0108",
+     "board_role": "front",
+     "description": "winnerA to winnerAsense",
+     "instances": [
+      "winnerAcomp2"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0109",
+     "board_role": "front",
+     "description": "Precision minimum",
+     "instances": [
+      "winnerBpair"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-bav99-215-ds",
+      "src-bav99-215-jlcpcb",
+      "design-C2500"
+     ],
+     "manufacturer": "Nexperia",
+     "mpn": "BAV99,215",
+     "package": "SOT23",
+     "value_spec": "BAV99,215",
+     "tolerance": "See limits, no nominal passive tolerance",
+     "rating": "100 V reverse (mirror)",
+     "suffix": "BAV99,215",
+     "supplier": "JLCPCB",
+     "order_code": "C2500",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for BAV99,215",
+       "resolve": "Confirm exact package, process and service for C2500 before route selection"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Mirror or family limits cannot qualify this role",
+       "resolve": "Obtain exact manufacturer drawing and limits for BAV99,215"
+      }
+     ]
+    },
+    {
+     "id": "L0110",
+     "board_role": "front",
      "description": "winnerbus to winnerBsense",
      "instances": [
       "winnerBreturn"
@@ -70937,7 +72303,7 @@
      ]
     },
     {
-     "id": "L0099",
+     "id": "L0111",
      "board_role": "front",
      "description": "winnerB to winnerBsense",
      "instances": [
@@ -70970,7 +72336,7 @@
      ]
     },
     {
-     "id": "L0100",
+     "id": "L0112",
      "board_role": "front",
      "description": "winnerB to winnerBsense",
      "instances": [
@@ -71003,9 +72369,9 @@
      ]
     },
     {
-     "id": "L0101",
+     "id": "L0113",
      "board_role": "front",
-     "description": "winnerbus to VEE",
+     "description": "winnerbus to VCC",
      "instances": [
       "winnerpull"
      ],
@@ -71036,7 +72402,7 @@
      ]
     },
     {
-     "id": "L0102",
+     "id": "L0114",
      "board_role": "engine",
      "description": "SQUASH to commandtap",
      "instances": [
@@ -71069,7 +72435,7 @@
      ]
     },
     {
-     "id": "L0103",
+     "id": "L0115",
      "board_role": "engine",
      "description": "commandtap to GND",
      "instances": [
@@ -71102,7 +72468,7 @@
      ]
     },
     {
-     "id": "L0104",
+     "id": "L0116",
      "board_role": "engine",
      "description": "IN to reducedinvnull",
      "instances": [
@@ -71135,7 +72501,7 @@
      ]
     },
     {
-     "id": "L0105",
+     "id": "L0117",
      "board_role": "engine",
      "description": "reducedinv to reducedinvnull",
      "instances": [
@@ -71168,7 +72534,7 @@
      ]
     },
     {
-     "id": "L0106",
+     "id": "L0118",
      "board_role": "engine",
      "description": "reducedinv to reducedvcaI",
      "instances": [
@@ -71201,7 +72567,7 @@
      ]
     },
     {
-     "id": "L0107",
+     "id": "L0119",
      "board_role": "engine",
      "description": "VCA input damping",
      "instances": [
@@ -71233,7 +72599,7 @@
      ]
     },
     {
-     "id": "L0108",
+     "id": "L0120",
      "board_role": "engine",
      "description": "VCA stabilization",
      "instances": [
@@ -71265,7 +72631,7 @@
      ]
     },
     {
-     "id": "L0109",
+     "id": "L0121",
      "board_role": "engine",
      "description": "reduced to reducedsum",
      "instances": [
@@ -71298,7 +72664,7 @@
      ]
     },
     {
-     "id": "L0110",
+     "id": "L0122",
      "board_role": "engine",
      "description": "reduced to reducedsum",
      "instances": [
@@ -71331,7 +72697,7 @@
      ]
     },
     {
-     "id": "L0111",
+     "id": "L0123",
      "board_role": "front",
      "description": "OUT to makehalf",
      "instances": [
@@ -71364,7 +72730,7 @@
      ]
     },
     {
-     "id": "L0112",
+     "id": "L0124",
      "board_role": "front",
      "description": "makehalf to GND",
      "instances": [
@@ -71397,7 +72763,7 @@
      ]
     },
     {
-     "id": "L0113",
+     "id": "L0125",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -71430,7 +72796,7 @@
      ]
     },
     {
-     "id": "L0114",
+     "id": "L0126",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -71463,7 +72829,7 @@
      ]
     },
     {
-     "id": "L0115",
+     "id": "L0127",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -71500,7 +72866,7 @@
      ]
     },
     {
-     "id": "L0116",
+     "id": "L0128",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -71533,7 +72899,7 @@
      ]
     },
     {
-     "id": "L0117",
+     "id": "L0129",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -71566,7 +72932,7 @@
      ]
     },
     {
-     "id": "L0118",
+     "id": "L0130",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -71603,7 +72969,7 @@
      ]
     },
     {
-     "id": "L0119",
+     "id": "L0131",
      "board_role": "front",
      "description": "handsslow3 VCC bypass to GND",
      "instances": [
@@ -71636,7 +73002,7 @@
      ]
     },
     {
-     "id": "L0120",
+     "id": "L0132",
      "board_role": "front",
      "description": "handsslow3 VEE bypass to GND",
      "instances": [
@@ -71669,7 +73035,7 @@
      ]
     },
     {
-     "id": "L0121",
+     "id": "L0133",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -71706,7 +73072,7 @@
      ]
     },
     {
-     "id": "L0122",
+     "id": "L0134",
      "board_role": "front",
      "description": "handsslow4 VCC bypass to GND",
      "instances": [
@@ -71739,7 +73105,7 @@
      ]
     },
     {
-     "id": "L0123",
+     "id": "L0135",
      "board_role": "front",
      "description": "handsslow4 VEE bypass to GND",
      "instances": [
@@ -71772,7 +73138,7 @@
      ]
     },
     {
-     "id": "L0124",
+     "id": "L0136",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -71809,7 +73175,7 @@
      ]
     },
     {
-     "id": "L0125",
+     "id": "L0137",
      "board_role": "front",
      "description": "handsslow5 VCC bypass to GND",
      "instances": [
@@ -71842,7 +73208,7 @@
      ]
     },
     {
-     "id": "L0126",
+     "id": "L0138",
      "board_role": "front",
      "description": "handsslow5 VEE bypass to GND",
      "instances": [
@@ -71875,7 +73241,7 @@
      ]
     },
     {
-     "id": "L0127",
+     "id": "L0139",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -71912,7 +73278,110 @@
      ]
     },
     {
-     "id": "L0128",
+     "id": "L0140",
+     "board_role": "front",
+     "description": "handsslow6 VCC bypass to GND",
+     "instances": [
+      "handsslow6VCC"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0141",
+     "board_role": "front",
+     "description": "handsslow6 VEE bypass to GND",
+     "instances": [
+      "handsslow6VEE"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0142",
+     "board_role": "front",
+     "description": "Local followers and processing",
+     "instances": [
+      "handsslow6"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "band-quietmanufacturer",
+      "band-quietsupplier"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "OPA4191IPWR",
+     "suffix": "OPA4191IPWR",
+     "package": "TSSOP-14 PW",
+     "value_spec": "Quad low-current amplifier",
+     "rating": "4.5…36 V total",
+     "tolerance": "250 µA/channel maximum unloaded",
+     "supplier": "LCSC",
+     "order_code": "C5214822",
+     "assembly": "unresolved",
+     "rationale": "Exact operating role pending assembly review",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No qualified process or delivery",
+       "resolve": "Confirm JLCPCB assembly, then Global Sourcing, then consignment for OPA4191IPWR"
+      },
+      {
+       "field": "loop stability",
+       "consequence": "2.5 MHz typical bandwidth changes loop phase",
+       "resolve": "Measure settling and peaking at maximum pole frequency and cable capacitance"
+      }
+     ]
+    },
+    {
+     "id": "L0143",
      "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
@@ -71945,7 +73414,7 @@
      ]
     },
     {
-     "id": "L0129",
+     "id": "L0144",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -71978,7 +73447,7 @@
      ]
     },
     {
-     "id": "L0130",
+     "id": "L0145",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -72011,7 +73480,7 @@
      ]
     },
     {
-     "id": "L0131",
+     "id": "L0146",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -72044,7 +73513,7 @@
      ]
     },
     {
-     "id": "L0132",
+     "id": "L0147",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -72077,7 +73546,7 @@
      ]
     },
     {
-     "id": "L0133",
+     "id": "L0148",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -72110,7 +73579,7 @@
      ]
     },
     {
-     "id": "L0134",
+     "id": "L0149",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -72143,7 +73612,7 @@
      ]
     },
     {
-     "id": "L0135",
+     "id": "L0150",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -72176,7 +73645,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0151",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -72209,7 +73678,7 @@
      ]
     },
     {
-     "id": "L0137",
+     "id": "L0152",
      "board_role": "engine",
      "description": "cell1 VCC bypass to GND",
      "instances": [
@@ -72242,7 +73711,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0153",
      "board_role": "engine",
      "description": "cell1 VEE bypass to GND",
      "instances": [
@@ -72275,7 +73744,7 @@
      ]
     },
     {
-     "id": "L0139",
+     "id": "L0154",
      "board_role": "engine",
      "description": "Gain control",
      "instances": [
@@ -72312,7 +73781,7 @@
      ]
     }
    ],
-   "fitted": 159,
+   "fitted": 174,
    "extras": [
     {
      "id": "knobs",
@@ -73239,6 +74708,36 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "src-rc0603fr-0720kl-ds",
+    "authority": "manufacturer",
+    "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+    "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+    "date": "2026-12-17",
+    "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+    "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0720KL · C105575 · fact-rc0603fr-0720kl-manufacturer, fact-rc0603fr-0720kl-code, fact-rc0603fr-0720kl-resistance, fact-rc0603fr-0720kl-tolerance, fact-rc0603fr-0720kl-tcr, fact-rc0603fr-0720kl-power, fact-rc0603fr-0720kl-working-voltage, fact-rc0603fr-0720kl-dimensions, fact-rc0603fr-0720kl-rcwv-squared",
+    "verdict": "PASS - primary-source confirmed"
+   },
+   {
+    "id": "src-rc0603fr-0720kl-jlcpcb",
+    "authority": "supplier",
+    "url": "https://jlcpcb.com/partdetail/C105575",
+    "revision": "C105575 live listing read 2026-12-23",
+    "date": "2026-12-23",
+    "locator": "index 0, label web listing · Section: public parts search row of C105575, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+    "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0720KL · C105575 · fact-rc0603fr-0720kl-lcsc-identity",
+    "verdict": "CONFIRMED - distributor identity only"
+   },
+   {
+    "id": "design-C105575",
+    "authority": "project",
+    "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+    "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+    "locator": "R12 / RC0603FR-0720KL / C105575",
+    "date": "2026-12-26",
+    "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0720kl",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "band-snubmanufacturer",
     "authority": "manufacturer",
     "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
@@ -73329,6 +74828,27 @@
     "assumptions": "50 Hz sine with LOWCUT fully up. Audio bypasses this filter"
    },
    {
+    "subject": "Reduction ceiling",
+    "formula": "5 × 100/(51+20+100)",
+    "result": 2.92398,
+    "units": "V",
+    "assumptions": "SQUASH full. FAST can reach 3.078 V on the −2 to +2 V ramp. Limit before both LOSS and gain"
+   },
+   {
+    "subject": "Upper reference corner",
+    "formula": "5.01 × 100.1/(50.949+19.8+100.1)",
+    "result": 2.93535,
+    "units": "V",
+    "assumptions": "Assume +REF ≤5.01 V. Allow 50 mV total downstream error including overshoot. Reject any excursion above 3 V"
+   },
+   {
+    "subject": "Maximum nominal reduction",
+    "formula": "500/171 × 22/122 / 0.033",
+    "result": 15.97801,
+    "units": "dB",
+    "assumptions": "0.527 V nominal cell command. A peak above the ceiling may extend the plateau without increasing its depth"
+   },
+   {
     "subject": "FAST single",
     "formula": "2R/(R+Rc) × (1−exp(−10/τup))",
     "result": 1.96714,
@@ -73386,15 +74906,15 @@
    },
    {
     "subject": "Dual rail packages",
-    "formula": "6 × 6 + 5 × 1 + 1 × 8 + 0 × 0.05",
-    "result": 49.0,
+    "formula": "6 × 6 + 6 × 1 + 1 × 8 + 0 × 0.05",
+    "result": 50.0,
     "units": "mA per rail",
     "assumptions": "OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included"
    },
    {
     "subject": "Reference upper estimate",
-    "formula": "2 × 0.625 + 5 × .063 + 0 × 1.25 + 1.1",
-    "result": 2.665,
+    "formula": "2 × 0.625 + 5 × .063 + 0 × 1.25 + 1.13",
+    "result": 2.695,
     "units": "mA",
     "assumptions": "Count every pot as a load even on audio, add inverter and 1 mA reserve. Target <10 mA"
    },
@@ -73414,22 +74934,22 @@
    },
    {
     "subject": "Positive rail",
-    "formula": "49.0 + 4.9 + 2.665 + 1.2 + 0 + 0 + 11",
-    "result": 68.765,
+    "formula": "50.0 + 4.9 + 2.695 + 1.2 + 0 + 0 + 12",
+    "result": 70.795,
     "units": "mA",
     "assumptions": "Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve"
    },
    {
     "subject": "Negative rail",
-    "formula": "49.0 + 11 + 1.25 × 0 + 4.9",
-    "result": 64.9,
+    "formula": "50.0 + 12 + 1.25 × 0 + 4.9",
+    "result": 66.9,
     "units": "mA",
     "assumptions": "Dual packages, sink reserve, signed track and lamps"
    },
    {
     "subject": "Hot rail margin",
     "formula": "96 − max(positive, negative)",
-    "result": 27.235,
+    "result": 25.205,
     "units": "mA",
     "assumptions": "80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling"
    }
