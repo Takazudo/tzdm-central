@@ -15,7 +15,7 @@ Play the hat from HIT with ACC controlling level. Mute groups two and four and l
 | Deadline | Set ACC first. Only a still-current event may fire HIT. Assert END with the final HIT, including a singleton. |
 | Idle | Muted entries still advance. After the final group event wait without repeating and hold ACC until mute, reset or the next strike. |
 
-20 ms…4 s measured periods, high and low ≥1 ms. Start a frame at each deadline. HIT and final END rise 200 µs later for 500 µs unless cancelled. RST, new CLK, deadline, then scans. Entry sees last stable snapshot. A new clock may truncate an already high pulse.
+20 ms…4 s measured periods, high and low ≥1 ms. Request ACC at each deadline. Finish any active frame, commit the replacement within 24 µs and allow 150 µs to settle. HIT and final END target +200 µs (0…10 µs late, never early), width 500 µs unless cancelled. RST, new CLK, deadline, then scans. Entry sees last stable snapshot. A new clock may truncate an already high pulse. Finish any active 24-bit SPI frame. Discard unstarted writes and old triggers, then send the latest first accent or zero for mute or reset after ≥2 µs SYNC high.
 
 Clamp travel to 1…5 strikes and accent to 1.5…4.5 V on hits. Invalid periods lose prediction and restart as unmeasured. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — an obsolete hit escapes cancellation. Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.
 
@@ -69,13 +69,19 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | rack | Protect rack and set threshold | Filter both rails, derive +5 V and CREF | Keyed input, Schottkys, PTCs, reservoirs, linear supply and divider | 16 |
 | hands | Read REP1, REP2, REP3, REP4, REP5, ON1, ON2, ON3, ON4, ON5, CLK, RST | Isolate the tracks and condition incoming edges | Switched normals, reference, meter feedback and receivers | 72 |
-| time | Qualify events and prioritize reset | 20 ms…4 s measured periods, high and low ≥1 ms. Start a frame at each deadline. HIT and final END rise 200 µs later for 500 µs unless cancelled. | Controller, buck, LDO, crystal, ADC and SWD | 66 |
+| time | Qualify events and prioritize reset | 20 ms…4 s measured periods, high and low ≥1 ms. Request ACC at each deadline. Finish any active frame, commit the replacement within 24 µs and allow 150 µs to settle. HIT and final END target +200 µs (0…10 µs late, never early), width 500 µs unless cancelled. | Controller, buck, LDO, crystal, ADC and SWD | 66 |
 | path | Read counts and set accent before HIT | Latch sector levels and prepare one amplitude per event | Five filtered ADC inputs, dual SPI DAC with A at gain two | 35 |
 | send | Drive HIT, ACC, END | Isolate cables and feed back slow levels | Separate OPA4197 sections, series limits, remote sense for CV | 11 |
 
-Normalize calibrated endpoints, split travel at 20, 40, 60 and 80%, and retain the previous sector within ±32 ADC codes of each boundary. Require four matching ADC observations to cross a boundary. Keep updating each count while muted. Latch ON and REP at entry. For N>1 number strikes j from zero. Use ACC = 4.5 − 3j/(N−1) V, with a single stroke always at 4.5 V. Generation-tag every DAC start, trigger and clear. A new clock invalidates all three, including a preloaded strike. Reject free-running subdivisions because an accelerated beat would inherit them. Place deadlines at jT/N.
+Normalize calibrated endpoints, split travel at 20, 40, 60 and 80%, and retain the previous sector within ±32 ADC codes of each boundary. Require four matching ADC observations to cross a boundary. Keep updating each count while muted. Latch ON and REP at entry. For N>1 number strikes j from zero. Use ACC = 4.5 − 3j/(N−1) V, with a single stroke always at 4.5 V.
 
-Rack only. RP2354B GP4 CLK and GP5 RST, 12 MHz crystal, proposed 48 MHz system and 1 MHz timestamps. Allow 480 cycles per 10 µs event service and reject jitter over 10 µs. Reserve ≤256 KiB of 2 MB stacked flash and ≤16 KiB of 520 kB SRAM including 16 × 16-byte event records. Power via 4.49 V buck and 3.208 V LDO, filtered ADC and internal core supply. Scan 12-bit ADC at 24 ksamples/s aggregate, discard first after each change. Retain ≥2 kHz/channel. Sample contacts at 1 kHz, require eight matching scans. Unused inputs get defined pulls. RUN resets, BOOT held on reset enters recovery. Verify image over target-compatible SWD. No USB power or firmware here. GP40…44 REP1…5, GP8…12 ON1…5, GP6 HIT, GP7 END. GP18 SCLK, GP19 SDIN and GP17 SYNC. Use only five ADC inputs. DAC on 3V2, internal 2.5 V with REF-DIV and gain two, external gain two. At 4 MHz allow 6 µs per 24-bit frame plus settling. One update per strike, at most 625/s at minimum warped spacing.
+**Serial ownership.** Generation-tag each pending write, trigger and clear. RST or CLK cancels all unstarted old work, including the trigger for a preloaded strike. Before launching a frame or strobe check for newer captured CLK or RST through that tick. Clear old gates within the 10 µs service allowance. A single bus owner always finishes the active 24-bit frame, even during panel reset. Its obsolete voltage may briefly appear on ACC without a new strike. Replace the waiting command with the new first accent or zero on mute or reset. Reserve 2 µs SYNC high between back-to-back frames, including arbitration. When already idle, credit the elapsed high time. At 4 MHz use 125 ns setup to the first falling edge and 125 ns hold after the 24th before SYNC rises to commit.
+
+**Interruption check.** For a 100 ms five-hit group interrupted at 80.001 ms, finish 80.000…80.006 ms. With immediate service, replace at 80.008…80.014 ms, settle by 80.164 ms, suppress the old 80.200 ms strike and target 80.201 ms if enabled. Budget 150 µs from replacement commit through gain and cable. Require gain-two output before the limiter within 12 mV of command and tip within 100 mV into 100 kΩ and 1 nF. This settling limit needs measurement. Suppress HIT and END on scheduling overrun and restart.
+
+**Strike pattern.** Reject free-running subdivisions because an accelerated beat would inherit them. Place deadlines at jT/N.
+
+Rack only. RP2354B GP4 CLK and GP5 RST, 12 MHz crystal, proposed 48 MHz system and 1 MHz timestamps. Allow 480 cycles per 10 µs event service and reject jitter over 10 µs. Reserve ≤256 KiB of 2 MB stacked flash and ≤16 KiB of 520 kB SRAM including 16 × 16-byte event records. Power via 4.49 V buck and 3.208 V LDO, filtered ADC and internal core supply. Scan 12-bit ADC at 24 ksamples/s aggregate, discard first after each change. Retain ≥2 kHz/channel. Sample contacts at 1 kHz, require eight matching scans. Unused inputs get defined pulls. RUN resets, BOOT held on reset enters recovery. Verify image over target-compatible SWD. No USB power or firmware here. GP40…44 REP1…5, GP8…12 ON1…5, GP6 HIT, GP7 END. GP18 SCLK, GP19 SDIN and GP17 SYNC. Use only five ADC inputs. DAC on 3V2, internal 2.5 V with REF-DIV and gain two, external gain two. At 4 MHz allow 6 µs per 24-bit frame plus settling. At most one active frame and one replaceable pending command. Ordinary closest warped strokes are 1.6 ms apart. Allow an extra zero or replacement write on cancellation.
 
 ## Calculated checks
 
@@ -83,6 +89,9 @@ Rack only. RP2354B GP4 CLK and GP5 RST, 12 MHz crystal, proposed 48 MHz system a
 | --- | --- | --- | --- |
 | Played count | 1+0+3+0+5 | 9 hits/lap | Measured tempo, second and fourth muted |
 | Spacing floor | 20/5 | 4 ms | Shortest supported beat, five events |
+| Latest commit | 10 + 6 + 2 + 6 | 24 µs | Service, full outstanding frame, SYNC high, replacement frame. No other SPI users |
+| Lead remaining | 200 − 24 − 150 | 26 µs | Worst commit plus conditional loaded settling limit |
+| Loaded ACC | 4.5 × 100/101.5 | 4.433498 V | Nominal tip at strongest strike, 2.25 V DAC A into gain two |
 | Accent code | round(V × 65536/5) | 58982 codes | First of five, ordinary order, ideal gain two |
 | Lamp ceiling | 5 × 2.31 | 11.55 mA | All red meters, 5.01 V / 2178 Ω rounded up |
 | Reference load | 5 × 0.627 + 0 × 0.063 + 1.1 | 4.235 mA | −20% track tolerance, inverter and other loads. DEC driven by ENV |
@@ -92,7 +101,7 @@ Rack only. RP2354B GP4 CLK and GP5 RST, 12 MHz crystal, proposed 48 MHz system a
 
 ## Rejection test · NOT RUN
 
-An obsolete hit escapes cancellation. After warm-up use 1…5, mute 2 and 4, then halve the period during five. Nine HIT and three END per steady lap. No event of the cancelled generation after the new edge.
+An obsolete hit escapes cancellation. After warm-up use 1…5, mute 2 and 4, then halve the period during five. Nine HIT and three END per steady lap. No stale HIT or END after the new edge. An active frame may finish silently.
 
 ## Board crossings
 

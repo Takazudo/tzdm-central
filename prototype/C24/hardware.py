@@ -24,6 +24,11 @@ class Circuit(Build):
         self.inv[q], self.inv["not"+q] = "not"+q, q
         return q
 
+    def conditioned(self, signal):
+        # Preserve rising polarity and put only one Schmitt input on the collector.
+        inverse = self.gate(signal, "5V", signal+"Inv")
+        return self.gate(inverse, "5V", signal+"Edge")
+
     def qualify(self, q, clk, data="5V", long=False, clr="RUN", end=None):
         # B stays low on release of /CLR, even when the external gate is high.
         ack = self.delay(end or q, q+"Ack")
@@ -116,7 +121,7 @@ class Circuit(Build):
         self.mux("clear", "STOP", "ramp")
         self.amp("BOW", "ramp")
         if self.v == "A":
-            self.qualify("snapPulse", "SNAP", "5V", long=True)
+            self.qualify("snapPulse", self.conditioned("SNAP"), "5V", long=True)
             self.rc("snapR", "R1", "RAW to fast")
             self.mux("fast", self.both("visible", "snapPulse"), "ramp")
         allow = self.both("visible", "notsnapPulse") if self.v=="A" else "visible"
@@ -195,10 +200,12 @@ class Circuit(Build):
             self.mux("protected "+bank, read, "answerBus")
         self.rc("idleBus","R1M","answerBus to GND")
         self.amp("queued","answerBus")
-        self.reg("patched", "present", "fall")
+        present = self.conditioned("present")
+        pulse = self.conditioned("deferHigh")
+        self.reg("patched", present, "fall")
         self.reg("direct", "notpatched", "committed", self.both("RUN", self.neg("copyAck")))
-        self.reg("pending", "patched", "committed", self.both(self.both("RUN","present"), self.neg("consumed")))
-        self.reg("take", "pending", "deferHigh", self.both("RUN", self.neg("copyAck")))
+        self.reg("pending", "patched", "committed", self.both(self.both("RUN",present), self.neg("consumed")))
+        self.reg("take", "pending", pulse, self.both("RUN", self.neg("copyAck")))
         spent = self.delay("take","spent")
         self.gate(self.gate("take",self.neg(spent)), "5V", "consumed")
         request = self.either("direct","take")
@@ -259,7 +266,7 @@ class Circuit(Build):
                  conditions=fields("manufacturer mpn package supplier order_code"),
                  verdict="CONFIRMED - distributor identity only")]
         self.plan["local"].append(dict(id="dac",reason="Change ACC before striking HIT",
-            test="Confirm DAC A reaches 12 mV of target before HIT and B stays disabled",
+            test="Confirm A after gain two within 12 mV before limiter, ACC tip within 100 mV at HIT into 100 kΩ and 1 nF, B disabled",
             need=dict(id="dac",block="path",kind="ic",role="Accent level",
                       terminals="1 3V2, 2 A, 3 RSTSEL low, 4 AGND, 5 SPI2C low, 6 SCLK, 7 SYNC, 8 SDIN, 9 B open, 10 VREFIO"),
             selection=choice,sources=sources,programming=None,rails={"VDD":"supply"},

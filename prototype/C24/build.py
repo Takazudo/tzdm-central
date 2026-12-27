@@ -30,7 +30,9 @@ def power(row,s):
     sliders, knobs = codes["C17590043"], codes["C5830005"]
     extra = sum(x["id"].endswith("pull") and x["block"]=="path" for x in pop["needs"])
     switches = 0 if s in (117,119) else codes["C908280"]
-    logic = 7+gates*1.13+(switches+extra)*.54+3
+    conditioning = row["key"] in ("P118-A","P120-B")
+    reserve = 3.1 if conditioning else 3
+    logic = 7+gates*1.13+(switches+extra)*.54+reserve
     ref = (0 if s==116 else sliders*.627)+knobs*.063+1.1
     lamp = sliders*2.31
     amps = 6*codes["C2057327"]+.05*codes["C2673384"]+5*codes["C174050"]
@@ -41,7 +43,7 @@ def power(row,s):
     row["calculations"].extend([
         calc("Lamp ceiling",f"{sliders} × 2.31",lamp,"mA","All red meters, 5.01 V / 2178 Ω rounded up"),
         calc("Reference load",f"{0 if s==116 else sliders} × 0.627 + {knobs} × 0.063 + 1.1",ref,"mA","−20% track tolerance, inverter and other loads. DEC driven by ENV"),
-        calc("Logic feed",f"7 + {gates} × 1.13 + {switches+extra} × 0.54 + 3",logic,"mA","IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"),
+        calc("Logic feed",f"7 + {gates} × 1.13 + {switches+extra} × 0.54 + {reserve}",logic,"mA","IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"),
         calc("Positive rail",f"{amps:g} + {cmp} + {logic:g} + {ref:g} + {lamp:g} + {cpu} + 1.2 + 6",plus,"mA","Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads"),
         calc("Negative rail",f"{amps:g} + 8",minus,"mA","Amplifiers and switch allowance plus sinking reserve. Magnitude")])
     assert logic < 20 and ref < 10 and max(plus,minus)<96, (row["key"],plus,minus,logic)
@@ -60,9 +62,9 @@ def create(identity):
     start = "Wait 500 ms for both rails and reference, apply RST ≥10 ms and allow 5 ms low before a fresh clock. "
     start += ("Complete boot and eight stable scans first. Ignore held inputs until low." if b.cpu else
               "RC readiness, reset-dominant request registers and counter at Q0. Keep external gates low during power-up.")
-    ties = TIES[s]
+    ties = TIES[s][v] if s==116 else TIES[s]
     if key=="P120-B":
-        ties += " DEFER at a simultaneous CLK fall takes the previous completed word. New closure replaces any remaining word. Exclude the commit aperture."
+        ties += " DEFER at a simultaneous CLK fall takes the previous completed word. New commit replaces any remaining word. Exclude ±100 µs about actual commit."
     row = dict(scope="proposal",version=1,key=key,family=identity["family"],delta=identity["delta"],
         hold=True,tests="NOT RUN",patch=PATCH[s][j],controls=b.controls,supplemental=[],
         diagram=dict(drawing=key+".md",blocks=b.blocks,edges=b.edges),

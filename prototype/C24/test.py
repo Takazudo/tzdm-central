@@ -7,6 +7,7 @@ import csv
 import json
 
 from .build import ROOT, API
+from .studies import window_us
 from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
 
@@ -17,6 +18,26 @@ EXPECTED = {
     118: [(13,11,2,2), (14,12,2,2), (14,11,2,2)],
     119: [(11,0,0,0), (16,0,0,0), (12,0,0,0)],
     120: [(14,12,2,2), (18,12,2,2), (15,18,4,2)]}
+
+
+def rejects(check, *args):
+    try:
+        check(*args)
+    except AssertionError:
+        return
+    raise AssertionError(f"{check.__name__} accepted {args!r}")
+
+
+def control_names(version, text):
+    assert ("CUT" in text)==(version=="A")
+    assert ("PEAK" in text)==(version=="B")
+
+
+def check_chain(gates, registers, signal, request):
+    assert gates.count(f"{signal}Inv = NAND({signal}, 5V)")==1
+    assert gates.count(f"{signal}Edge = NAND({signal}Inv, 5V)")==1
+    assert sum(x.startswith(request+signal+"Edge ") for x in registers)==1
+    assert not any(f"on {signal} rise" in x for x in registers)
 
 
 def obligations(row):
@@ -48,11 +69,42 @@ def obligations(row):
             assert len(c["bypass"])==18 and "cpu.swd" in need
         if code[i] in ("C132995","C6761","C11349","C133954"):
             assert [code[x] for x in c["bypass"]]==["C14663"]
+    values = {x["subject"]:x["result"] for x in row["calculations"]}
     if s==116:
+        ties = row["behavior"]["simultaneous"]
+        control_names(v,ties)
+        control_names(v,(ROOT/row["analysis"]).read_text())
+        control_names(v,json.dumps(row))
+        for absent in ({"PEAK","CUT"}-{"A":{"CUT"},"B":{"PEAK"}}.get(v,set())):
+            rejects(control_names,v,ties+" "+absent)
+        assert 10.9<values["Loaded overwrite error"]<11.1
         for i in range(1,7):
             assert code[f"bleed{i}"]=="C105578" and code[f"mean{i}"]=="C122538"
             assert (f"sink{i}" in need)==(v=="A")
         assert ("peakStorecap" in need)==(v=="B")
+    if s==117:
+        assert values["Latest commit"]==24 and values["Lead remaining"]==26
+        assert isclose(values["Loaded ACC"],4.5/1.015,abs_tol=1e-6)
+    if s==119:
+        assert values["First interior opening"]==values["Last interior closure"]==50
+        assert values["Settled GATE margin"]==29.6
+    if key in ("P118-A","P120-B"):
+        def functions(order):
+            return [x["function"] for i,c in channel.items() if code[i]==order for x in c["used"]]
+        gates, registers = functions("C132995"), functions("C6761")
+        assert count["C132995"]==(14 if s==118 else 21)
+        chains = [("SNAP","snapPulseReq samples 5V on ")] if s==118 else [
+            ("deferHigh","take samples pending on "),("present","patched samples ")]
+        for signal,request in chains:
+            check_chain(gates,registers,signal,request)
+            direct = [x.replace(signal+"Edge",signal) for x in registers]
+            rejects(check_chain,gates,direct,signal,request)
+            rejects(check_chain,[x for x in gates if not x.startswith(signal+"Inv =")],registers,signal,request)
+        if s==120:
+            assert any("NAND(RUN, presentEdge)" in x for x in gates)
+        pull = 4700 if s==118 else 10000
+        assert isclose(values["Collector rise before Schmitt"],pull*1.01*1e-4*log(9),abs_tol=1e-6)
+        assert values["Logic feed"]<20 and values["Positive rail"]<96
     if s==117 or s==119:
         for j in range(1,6):
             base=("REP" if s==117 else "WIDTH")+str(j)
@@ -74,9 +126,10 @@ def tails():
         for j in range(12):
             i = j%6
             target = (1,4,0)[j%3] if v=="B" else 5
-            residual = exp(-1/(1.401*cap))
-            y[i] = target+(y[i]-target)*residual
-            assert abs(y[i]-target)<.006
+            scale = 990/(990+1.401)
+            residual = exp(-1.05/(1.401*scale*cap))
+            y[i] = target*scale+(y[i]-target*scale)*residual
+            assert abs(y[i]-target)<.0111
             if v=="A" and i==0:
                 y[-1] *= residual
                 assert y[-1]<.006
@@ -104,7 +157,63 @@ def bursts():
         if n==5 and lean==0:
             assert len(live)==3 and not any(end for _,end in live)
     assert sum(i for i in range(1,6) if i not in (2,4))==9
-    assert 24/4+10+5<200 and 5/2/3.2*4096==3200
+    assert 5/2/3.2*4096==3200
+
+
+def serial_contract(edge, old_end, start, stop, settled, hit, event="enabled", command=4.5):
+    # Nanoseconds. All assertions apply at the captured edge, including mute.
+    assert start>=max(edge,old_end+2000)
+    assert stop-start==6000 and stop-edge<=24000
+    assert settled-stop<=150000 and settled<=edge+174000
+    assert (hit is None)==(event in ("muted","reset"))
+    assert command==0 if hit is None else command in (1.5,4.5)
+    if hit is not None:
+        assert edge+200000<=hit<=edge+210000 and settled<hit
+
+
+def cancellation():
+    base = 80000000
+    falls = [base+125+i*250 for i in range(24)]
+    assert falls[0]-base>=13 and base+6000-falls[-1]>=10
+    assert 2000>=max(160,1000)
+    # Include the samples just before and after each falling edge and SYNC rise.
+    offsets = [1000,6000]+[t-base+d for t in falls for d in (-1,0,1)]
+    for offset,service,event in product(offsets,(0,10000),("enabled","muted","reset")):
+        edge = base+offset
+        old_end = base+6000
+        start = max(edge+service,old_end+2000)
+        stop = start+6000
+        command = 4.5 if event=="enabled" else 0
+        hit = edge+200000 if command else None
+        serial_contract(edge,old_end,start,stop,stop+150000,hit,event,command)
+        if offset==1000 and service==0:
+            assert (start,stop)==(80008000,80014000)
+            assert hit==(80201000 if event=="enabled" else None)
+    # A competing write already running at the end of the service allowance.
+    serial_contract(0,16000,18000,24000,174000,200000)
+    rejects(serial_contract,1000,6000,1000,7000,157000,201000)  # overlap
+    rejects(serial_contract,1000,6000,8000,14000,164000,200000)  # stale hit
+    rejects(serial_contract,0,16000,18000,24000,174001,200000)
+    rejects(serial_contract,0,16000,18000,23875,173875,200000)  # no hold
+    for reason in ("muted","reset"):
+        rejects(serial_contract,0,16000,18000,24000,174000,200000,reason,0)
+        rejects(serial_contract,0,16000,18000,24000,174000,None,reason,4.5)
+    serial_contract(0,16000,18000,24000,174000,200000,"enabled",1.5)
+    assert .078<4.5-4.488/1.01515<.080
+
+
+def clock_budget(collector_pf, inputs, stray_pf, transition_ns):
+    assert collector_pf<=100 and 10*inputs+stray_pf<=50
+    assert transition_ns<=100<400<=500
+
+
+def conditioning():
+    assert log(9)*10.1*22.5<500<log(9)*10.1*23
+    clock_budget(100,1,40,19)
+    clock_budget(100,2,30,100)
+    rejects(clock_budget,101,1,40,19)
+    rejects(clock_budget,100,2,31,19)
+    rejects(clock_budget,100,1,40,101)
 
 
 def arrivals():
@@ -120,8 +229,48 @@ def arrivals():
     assert 5-5*65/190>.5  # 5 ms cannot span the distant bend at 65 µA
 
 
+def interior(duration,period):
+    assert min(duration,period-duration)>=50
+    assert min(duration,period-duration)-10-10.4>=29.6
+
+
 def windows():
-    for width,back,swap in product((0,.25,1),(False,True),(False,True)):
+    for period in (20000,20001,400000,4000000):
+        spans = [window_us(code,period) for code in range(3201)]
+        assert spans==sorted(spans)
+        assert spans.count(0)==spans.count(period)==81
+        for code in range(81,3120):
+            interior(spans[code],period)
+            ideal = period*(code-80)/3040
+            assert abs(spans[code]-min(period-50,max(50,ideal)))<=.5
+    assert window_us(1600,20001)==10001
+    assert window_us(88,20000)==53 and window_us(3112,20000)==19947
+    rejects(interior,7,20000)
+    rejects(interior,19993,20000)
+    # Each test uses its own 200 µs TEXT pulse. BACK and SWAP are separate options.
+    for code,(back,swap) in product((81,3119),((False,False),(True,False),(False,True))):
+        duration = window_us(code,20000)
+        start = 20000-duration if back else 0
+        stop = start+duration
+        short_open = code==81
+        first = 0 if short_open!=back else 19950
+        for offset in (0,1,40,49):
+            rise = first+offset
+            route = (start<=rise<stop)^swap
+            assert route==(short_open^swap)
+            # Service can occur on the other side of the boundary.
+            if offset==49:
+                delayed = ((rise+10)%20000)
+                assert route!=((start<=delayed<stop)^swap)
+            # The same input held across the boundary retains its route.
+            owner = route
+            for tick in (rise+1,rise+10,rise+199,rise+200):
+                if tick==rise+200:
+                    owner = None
+                assert owner==((short_open^swap) if tick<rise+200 else None)
+        boundary = (first+50)%20000
+        assert (start<=boundary<stop)!=short_open
+    for width,(back,swap) in product((0,.25,1),((False,False),(True,False),(False,True))):
         start = 400*(1-width) if back else 0
         stop = start+400*width
         for rise in (0,60,100,260,300,360,400):
@@ -160,13 +309,15 @@ def answers():
         assert level=={(True,True):0,(True,False):0,(False,True):1,(False,False):2}[reset,mute]
     # A clock fall is not a completed answer. A coincident read must latch
     # the prior bank and stay there while the other bank finishes writing.
-    for old in (0,1):
-        for instant in (-50,0,500,1200,1600,2000):
+    for old,closure,delay in product((0,1),(1050,1400,1800),(3,20)):
+        commit = closure+delay
+        assert 953<=commit-100<commit+100<=1920
+        for instant in (-50,0,500,commit-101,commit+101,2000):
             words = [None,None]
             words[old]=2
-            bank = old if instant<1410 else 1-old
+            bank = old if instant+20<commit else 1-old
             words[1-old]=3
-            assert words[bank]==(2 if instant<1400 else 3)
+            assert words[bank]==(2 if instant<commit else 3)
             assert 2*20+1800<6000
     assert log(1000)*1.401*105<1020
     assert (5-5/1.01)/2<1<5/2.051
@@ -214,7 +365,7 @@ def main():
         total+=fitted
         assert {x["id"] for x in front if x["key"]==key}==set(versions[key]["controls"])
         print(key,n,"controls",fitted,"instances")
-    for action in (tails,bursts,arrivals,windows,answers,addressing):
+    for action in (tails,bursts,cancellation,conditioning,arrivals,windows,answers,addressing):
         action()
     for kind in ("missing","duplicate","capacity","front","pair","bypass","unallocated"):
         row=deepcopy(records[0])
@@ -232,7 +383,7 @@ def main():
         except ValueError:
             continue
         raise AssertionError(kind)
-    print(total,"instances across separate alternatives. Six calculation suites and seven rejection tests passed.")
+    print(total,"instances across separate alternatives. Eight calculation suites including timing and control rejections plus seven population rejection tests passed.")
 
 
 if __name__=="__main__":

@@ -36925,7 +36925,7 @@
    {
     "id": "dac",
     "reason": "Change ACC before striking HIT",
-    "test": "Confirm DAC A reaches 12 mV of target before HIT and B stays disabled",
+    "test": "Confirm A after gain two within 12 mV before limiter, ACC tip within 100 mV at HIT into 100 kΩ and 1 nF, B disabled",
     "need": {
      "id": "dac",
      "block": "path",
@@ -40837,7 +40837,7 @@
    {
     "id": "dac",
     "reason": "Change ACC before striking HIT",
-    "test": "Confirm DAC A reaches 12 mV of target before HIT and B stays disabled",
+    "test": "Confirm A after gain two within 12 mV before limiter, ACC tip within 100 mV at HIT into 100 kΩ and 1 nF, B disabled",
     "need": {
      "id": "dac",
      "block": "path",
@@ -44523,7 +44523,7 @@
    {
     "id": "dac",
     "reason": "Change ACC before striking HIT",
-    "test": "Confirm DAC A reaches 12 mV of target before HIT and B stays disabled",
+    "test": "Confirm A after gain two within 12 mV before limiter, ACC tip within 100 mV at HIT into 100 kΩ and 1 nF, B disabled",
     "need": {
      "id": "dac",
      "block": "path",
@@ -58907,7 +58907,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "notsnapPulseAckRC = NAND(snapPulseAckRC, snapPulseAckRC)"
+       "function": "SNAPInv = NAND(SNAP, 5V)"
       }
      ],
      "unused": [],
@@ -59047,19 +59047,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "snapPulseAck = NAND(notsnapPulseAckRC, notsnapPulseAckRC)"
+       "function": "SNAPEdge = NAND(SNAPInv, 5V)"
       },
       {
        "slot": "4/5/6",
-       "function": "notsnapPulseAck = NAND(snapPulseAck, snapPulseAck)"
+       "function": "notsnapPulseAckRC = NAND(snapPulseAckRC, snapPulseAckRC)"
       },
       {
        "slot": "9/10/8",
-       "function": "N31 = NAND(RUN, notsnapPulseAck)"
+       "function": "snapPulseAck = NAND(notsnapPulseAckRC, notsnapPulseAckRC)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN31 = NAND(N31, N31)"
+       "function": "notsnapPulseAck = NAND(snapPulseAck, snapPulseAck)"
       }
      ],
      "unused": [],
@@ -59199,7 +59199,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N33 = NAND(visible, snapPulse)"
+       "function": "N33 = NAND(RUN, notsnapPulseAck)"
       },
       {
        "slot": "4/5/6",
@@ -59207,7 +59207,7 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N35 = NAND(visible, notsnapPulse)"
+       "function": "N35 = NAND(visible, snapPulse)"
       },
       {
        "slot": "12/13/11",
@@ -59351,19 +59351,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "operate = NAND(N35, N35)"
+       "function": "N37 = NAND(visible, notsnapPulse)"
       },
       {
        "slot": "4/5/6",
-       "function": "notlateRC = NAND(lateRC, lateRC)"
+       "function": "notN37 = NAND(N37, N37)"
       },
       {
        "slot": "9/10/8",
-       "function": "late = NAND(notlateRC, notlateRC)"
+       "function": "operate = NAND(N37, N37)"
       },
       {
        "slot": "12/13/11",
-       "function": "N40 = NAND(late, notguard)"
+       "function": "notlateRC = NAND(lateRC, lateRC)"
       }
      ],
      "unused": [],
@@ -59503,11 +59503,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN40 = NAND(N40, N40)"
+       "function": "late = NAND(notlateRC, notlateRC)"
       },
       {
        "slot": "4/5/6",
-       "function": "N42 = NAND(active, notN40)"
+       "function": "N42 = NAND(late, notguard)"
       },
       {
        "slot": "9/10/8",
@@ -59515,7 +59515,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "N44 = NAND(above, below)"
+       "function": "N44 = NAND(active, notN42)"
       }
      ],
      "unused": [],
@@ -59659,7 +59659,7 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N46 = NAND(notN42, notN44)"
+       "function": "N46 = NAND(above, below)"
       },
       {
        "slot": "9/10/8",
@@ -59667,7 +59667,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "N48 = NAND(RUN, notguard)"
+       "function": "N48 = NAND(notN44, notN46)"
       }
      ],
      "unused": [],
@@ -59816,20 +59816,172 @@
       {
        "slot": "9/10/8",
        "function": "notN50 = NAND(N50, N50)"
-      }
-     ],
-     "unused": [
+      },
       {
        "slot": "12/13/11",
-       "function": "Both inputs grounded, Y open"
+       "function": "N52 = NAND(RUN, notguard)"
       }
      ],
+     "unused": [],
      "bypass": [
       "timenand135V"
      ]
     },
     "rails": {
      "5V": "timenand135V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand145V",
+    "reason": "timenand14 5V bypass to GND requires timenand14 5V bypass to GND",
+    "test": "Verify timenand145V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand145V",
+     "block": "time",
+     "role": "timenand14 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand14 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand14",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand14 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand14",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand14",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN52 = NAND(N52, N52)"
+      }
+     ],
+     "unused": [
+      {
+       "slot": "4/5/6",
+       "function": "Both inputs grounded, Y open"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "Both inputs grounded, Y open"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "Both inputs grounded, Y open"
+      }
+     ],
+     "bypass": [
+      "timenand145V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand145V"
     },
     "programming": null
    },
@@ -60248,11 +60400,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "snapPulseReq samples 5V on SNAP rise. /CLR notN31, /PRE high, complement notsnapPulseReq"
+       "function": "snapPulseReq samples 5V on SNAPEdge rise. /CLR notN33, /PRE high, complement notsnapPulseReq"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "arrived samples 5V on notN46 rise. /CLR notN48, /PRE high, complement notarrived"
+       "function": "arrived samples 5V on notN48 rise. /CLR notN50, /PRE high, complement notarrived"
       }
      ],
      "unused": [],
@@ -60560,7 +60712,7 @@
       },
       {
        "slot": "5/9/10/11/6/7",
-       "function": "NEAR on arrived rise at B, A grounded, /CLR notN50, inverse isolated"
+       "function": "NEAR on arrived rise at B, A grounded, /CLR notN52, inverse isolated"
       }
      ],
      "unused": [],
@@ -61364,7 +61516,7 @@
       },
       {
        "slot": "6/8/7",
-       "function": "fast through switch high on notN33 to ramp"
+       "function": "fast through switch high on notN35 to ramp"
       }
      ],
      "unused": [],
@@ -101675,14 +101827,14 @@
    },
    {
     "id": "bankClockR",
-    "reason": "N67 to bankClockRC requires N67 to bankClockRC",
+    "reason": "N71 to bankClockRC requires N71 to bankClockRC",
     "test": "Verify bankClockR terminal function and stress during the stated transition and reset",
     "need": {
      "id": "bankClockR",
      "block": "time",
-     "role": "N67 to bankClockRC",
+     "role": "N71 to bankClockRC",
      "kind": "passive",
-     "terminals": "N67 to bankClockRC"
+     "terminals": "N71 to bankClockRC"
     },
     "selection": {
      "manufacturer": "YAGEO",
@@ -104978,7 +105130,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "notcopyAck = NAND(copyAck, copyAck)"
+       "function": "presentInv = NAND(present, 5V)"
       }
      ],
      "unused": [],
@@ -105118,19 +105270,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N53 = NAND(RUN, notcopyAck)"
+       "function": "presentEdge = NAND(presentInv, 5V)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN53 = NAND(N53, N53)"
+       "function": "deferHighInv = NAND(deferHigh, 5V)"
       },
       {
        "slot": "9/10/8",
-       "function": "N55 = NAND(RUN, present)"
+       "function": "deferHighEdge = NAND(deferHighInv, 5V)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN55 = NAND(N55, N55)"
+       "function": "notcopyAck = NAND(copyAck, copyAck)"
       }
      ],
      "unused": [],
@@ -105270,19 +105422,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notconsumed = NAND(consumed, consumed)"
+       "function": "N57 = NAND(RUN, notcopyAck)"
       },
       {
        "slot": "4/5/6",
-       "function": "N58 = NAND(notN55, notconsumed)"
+       "function": "notN57 = NAND(N57, N57)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN58 = NAND(N58, N58)"
+       "function": "N59 = NAND(RUN, presentEdge)"
       },
       {
        "slot": "12/13/11",
-       "function": "N60 = NAND(RUN, notcopyAck)"
+       "function": "notN59 = NAND(N59, N59)"
       }
      ],
      "unused": [],
@@ -105422,19 +105574,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN60 = NAND(N60, N60)"
+       "function": "notconsumed = NAND(consumed, consumed)"
       },
       {
        "slot": "4/5/6",
-       "function": "notspentRC = NAND(spentRC, spentRC)"
+       "function": "N62 = NAND(notN59, notconsumed)"
       },
       {
        "slot": "9/10/8",
-       "function": "spent = NAND(notspentRC, notspentRC)"
+       "function": "notN62 = NAND(N62, N62)"
       },
       {
        "slot": "12/13/11",
-       "function": "notspent = NAND(spent, spent)"
+       "function": "N64 = NAND(RUN, notcopyAck)"
       }
      ],
      "unused": [],
@@ -105574,19 +105726,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N65 = NAND(take, notspent)"
+       "function": "notN64 = NAND(N64, N64)"
       },
       {
        "slot": "4/5/6",
-       "function": "consumed = NAND(N65, 5V)"
+       "function": "notspentRC = NAND(spentRC, spentRC)"
       },
       {
        "slot": "9/10/8",
-       "function": "N67 = NAND(notdirect, nottake)"
+       "function": "spent = NAND(notspentRC, notspentRC)"
       },
       {
        "slot": "12/13/11",
-       "function": "notbankClockRC = NAND(bankClockRC, bankClockRC)"
+       "function": "notspent = NAND(spent, spent)"
       }
      ],
      "unused": [],
@@ -105726,19 +105878,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "bankClock = NAND(notbankClockRC, notbankClockRC)"
+       "function": "N69 = NAND(take, notspent)"
       },
       {
        "slot": "4/5/6",
-       "function": "notreadReadyRC = NAND(readReadyRC, readReadyRC)"
+       "function": "consumed = NAND(N69, 5V)"
       },
       {
        "slot": "9/10/8",
-       "function": "readReady = NAND(notreadReadyRC, notreadReadyRC)"
+       "function": "N71 = NAND(notdirect, nottake)"
       },
       {
        "slot": "12/13/11",
-       "function": "notcopyAckRC = NAND(copyAckRC, copyAckRC)"
+       "function": "notbankClockRC = NAND(bankClockRC, bankClockRC)"
       }
      ],
      "unused": [],
@@ -105878,19 +106030,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "copyAck = NAND(notcopyAckRC, notcopyAckRC)"
+       "function": "bankClock = NAND(notbankClockRC, notbankClockRC)"
       },
       {
        "slot": "4/5/6",
-       "function": "notUPAckRC = NAND(UPAckRC, UPAckRC)"
+       "function": "notreadReadyRC = NAND(readReadyRC, readReadyRC)"
       },
       {
        "slot": "9/10/8",
-       "function": "UPAck = NAND(notUPAckRC, notUPAckRC)"
+       "function": "readReady = NAND(notreadReadyRC, notreadReadyRC)"
       },
       {
        "slot": "12/13/11",
-       "function": "notUPAck = NAND(UPAck, UPAck)"
+       "function": "notcopyAckRC = NAND(copyAckRC, copyAckRC)"
       }
      ],
      "unused": [],
@@ -106030,11 +106182,163 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N77 = NAND(RUN, notUPAck)"
+       "function": "copyAck = NAND(notcopyAckRC, notcopyAckRC)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN77 = NAND(N77, N77)"
+       "function": "notUPAckRC = NAND(UPAckRC, UPAckRC)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "UPAck = NAND(notUPAckRC, notUPAckRC)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "notUPAck = NAND(UPAck, UPAck)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand205V"
+     ]
+    },
+    "rails": {
+     "5V": "timenand205V"
+    },
+    "programming": null
+   },
+   {
+    "id": "timenand215V",
+    "reason": "timenand21 5V bypass to GND requires timenand21 5V bypass to GND",
+    "test": "Verify timenand215V terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand215V",
+     "block": "time",
+     "role": "timenand21 5V bypass to GND",
+     "kind": "passive",
+     "terminals": "timenand21 5V bypass to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-cc0603krx7r9bb104-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+      "date": "2026-12-20",
+      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "revision": "C14663 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C14663",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 5.3,
+    "limits": {
+     "V": 50
+    }
+   },
+   {
+    "id": "timenand21",
+    "reason": "nand sections requires 14 5V 7 GND. A/B/Y",
+    "test": "Verify timenand21 terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "timenand21",
+     "block": "time",
+     "role": "nand sections",
+     "kind": "ic",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    "selection": {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "ti-nand",
+      "authority": "manufacturer",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "revision": "SCLS034H",
+      "locator": "Pin functions, recommended conditions and truth table and package option addendum",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · suffix=SN74HC132PWR · value_spec=Quad Schmitt NAND · tolerance=IC limits by parameter · rating=2 to 6 V · Device identity and stated range only",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "order-nand",
+      "authority": "supplier",
+      "url": "https://www.lcsc.com/product-detail/C132995.html",
+      "revision": "Listing dated 2026-12-27",
+      "locator": "Product model, brand, package and code",
+      "date": "2026-12-27",
+      "conditions": "manufacturer=Texas Instruments · mpn=SN74HC132PWR · package=TSSOP-14 (PW) · supplier=LCSC · order_code=C132995 · Ordering identity only",
+      "verdict": "CONFIRMED - distributor identity only"
+     }
+    ],
+    "allocation": {
+     "instance": "timenand21",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "N81 = NAND(RUN, notUPAck)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "notN81 = NAND(N81, N81)"
       }
      ],
      "unused": [
@@ -106048,11 +106352,11 @@
       }
      ],
      "bypass": [
-      "timenand205V"
+      "timenand215V"
      ]
     },
     "rails": {
-     "5V": "timenand205V"
+     "5V": "timenand215V"
     },
     "programming": null
    },
@@ -106763,7 +107067,7 @@
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "patched samples present on fall rise. /CLR RUN, /PRE high, complement notpatched"
+       "function": "patched samples presentEdge on fall rise. /CLR RUN, /PRE high, complement notpatched"
       }
      ],
      "unused": [],
@@ -106903,11 +107207,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "direct samples notpatched on committed rise. /CLR notN53, /PRE high, complement notdirect"
+       "function": "direct samples notpatched on committed rise. /CLR notN57, /PRE high, complement notdirect"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "pending samples patched on committed rise. /CLR notN58, /PRE high, complement notpending"
+       "function": "pending samples patched on committed rise. /CLR notN62, /PRE high, complement notpending"
       }
      ],
      "unused": [],
@@ -107047,7 +107351,7 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "take samples pending on deferHigh rise. /CLR notN60, /PRE high, complement nottake"
+       "function": "take samples pending on deferHighEdge rise. /CLR notN64, /PRE high, complement nottake"
       },
       {
        "slot": "13/12/11/10/9/8",
@@ -107191,7 +107495,7 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "UPReq samples 5V on notcopy rise. /CLR notN77, /PRE high, complement notUPReq"
+       "function": "UPReq samples 5V on notcopy rise. /CLR notN81, /PRE high, complement notUPReq"
       }
      ],
      "unused": [
