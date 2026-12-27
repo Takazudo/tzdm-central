@@ -1,5 +1,6 @@
 """Build the public circuit records and their human-readable projections."""
 import json
+from math import ceil
 import sys
 from collections import Counter
 from prototype.shared.contract import catalog
@@ -17,7 +18,7 @@ CHANGES={
     "P032-B":"FOLLOW affects only PROD. At the grounded normal the ideal product is zero. TURN remains free-running.",
     "P033-A":"SOURCE takes over the detector only. A sustained high triggers once and must fall before rearming.",
     "P033-B":"First falling edge starts the 10 ms RC gap. Gap falling starts a second independent window. Only its falling edge starts quiet. PAIR spans about 1.54…19.46 ms.",
-    "P034-A":"ALT opens the right normal. The right core continues internally. GAP, TRIM and G-CV become inaudible until unplugged. ALT feeds both drive and spill.",
+    "P034-A":"ALT opens the right normal. The right core continues internally. GAP, TRIM and G-CV become inaudible until unplugged. The input follower feeds the right DC block for both drive and spill, including when normalled.",
     "P034-B":"Take SUM directly from RAW through two buffered 10 nF series, 4.7 kΩ shunt poles. LEAK does not reach this branch.",
     "P035-A":"BAL adds REV × BAL / 10 V before depth. Set BAL to centre before startup. The loop is open in forward travel except for residual feedthrough.",
     "P035-B":"STOP clears the guarded store even with FREEZE high. Freeze captures the post-AC value, leaving INDEX, BIAS and pitch live. Releasing reacquires the present input."
@@ -119,6 +120,8 @@ def budget(row):
          "In order of fitted types only. "+", ".join(m for m in analog if counts[m]))
     if counts["LM13700MX/NOPB"]:
         # Reserve both sides for bias supplied through the drive amplifiers.
+        calc("Loaded carrier feed","40 nA × 51.051 kΩ + 0.25 mV + 55 µA × 10 Ω + 0.005 mV",
+             ceil(1000*(40e-6*51051+.25+.55+.005))/1000,"Rounded-up conditional limit after 100 ms. Verify each feed ≤10 mV with loads attached","mV")
         calc("OTA bias reserve","4 × 1.1",4.4,"Four bias arms, each below 1.1 mA at the proposed drive limit")
         shared+=4.4
     logic=0

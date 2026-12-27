@@ -1,5 +1,5 @@
 """Design-stage sensitivity checks. No device model, playback or measured data."""
-from math import atan2, ceil, copysign, cos, degrees, expm1, hypot, log, pi, sin, sqrt
+from math import atan2, ceil, copysign, cos, degrees, exp, expm1, hypot, log, pi, sin, sqrt
 from random import Random
 
 
@@ -116,9 +116,77 @@ def offsets():
     # Low rail, high injection resistance, low shunt, differential loading.
     trim=4.99*999/(503990+999)*10000/12010
     assert trim>.008 and .0001*denominator<.061
-    assert 1/(2*pi*50e3*100e-9)<32
     # Example ideal product, each blocking capacitor has settled.
     assert abs(.05*4*.01-.002)<1e-9 and .05*4*4<1.25
+
+
+def feed_error(ib=15e-9, leakage=25e-9, offset=.00025, resistance=10,
+               load=55e-6, return_r=51051):
+    # Absolute bounds. Worst signs include the downstream bias flowing back
+    # into the follower output, even though its DC direction is unspecified.
+    return (ib+leakage)*return_r + offset + resistance*load
+
+
+def coupling_limits():
+    # Before isolation: equal bias currents through both returns cancel the
+    # spill link current. A's ALT follower anchors the far end of the link.
+    for ib in (.8e-6,2e-6):
+        common=ib/(1/100e3+1/10e6)
+        opposite=ib/(1/100e3+1/10e6+2/200e3)
+        alt=ib/(1/100e3+1/10e6+1/200e3)
+        assert min(common,opposite,alt)>.010
+        print("P034 former common / opposite / A left, mV",common*1e3,opposite*1e3,alt*1e3)
+    # Magnitude of a single-pole high pass, including up to 10 ohms source.
+    lo,hi=51000*.999,51000*1.001
+    tau_min,tau_max=lo*90e-9,(hi+10)*110e-9
+    gain=lo/hypot(lo+10,1/(2*pi*3500*90e-9))
+    assert gain**2>.9994 and 1/(2*pi*tau_min)<35
+    # After 100 ms, a 10 V step plus a second simultaneous step, allowing
+    # unequal poles. Convolution integral <= t/tau_min * exp(-t/tau_max).
+    t=.1
+    tail=10*(2+t/tau_min)*exp(-t/tau_max)
+    assert tail<.00001
+    load=2e-6+5/10e6+10/199800+15e-9
+    assert load<55e-6
+    feed=feed_error()+tail
+    spill=feed+15e-9*50050+.00025+10*3e-6
+    assert feed<.00286 and spill<.004 and feed<.010
+    print("P034 minimum two-stage gain, tail V, feed / spill bounds V",gain**2,tail,feed,spill)
+    # Conditional planning screen at measured 4 V peaks. A multiplier error
+    # budget here must include internal offset, feedthrough and nonlinearity.
+    scaled=4*.5+.2
+    raw=4*scaled/10+.2
+    diff=raw*51051/19800+scaled*51051/99900
+    assert raw<1.25 and diff<4.5
+    # Three RC returns, three loaded followers, and summer arms. Add this
+    # gross contribution inside the existing signal allowance, not to the rail.
+    load_ma=1e3*(3*5/lo+3*55e-6+2*10/99900+4*10/494010+2*10/990000)
+    assert load_ma<.8
+    # Vary leakage, input bias and load impedance separately. Losing isolation
+    # must break the electrical target, not just the exact part-number checks.
+    for fault in (dict(ib=.8e-6),dict(leakage=200e-9),dict(resistance=200)):
+        assert feed_error(**fault)>.010
+    assert .8+4*.45+.4+.55+.25+.6+.6<=5.001
+    assert 5<8 and 118.526+1.474<=120.0001
+    print("P034 RAW / DIFF V and local mA",raw,diff,load_ma)
+    # Bound the new right driver at resistor corners and all control extremes.
+    from itertools import product
+    nominal=(100000,499000,499000,1000000)
+    limits=(.001,.01,.01,.01)
+    def right(values,errors):
+        g=[1/(r*(1+a*b)) for r,a,b in zip(nominal*2,limits*2,errors)]
+        return sum(v*w for v,w in zip(values,g))/sum(g[:4])*sum(g[4:])/g[4]
+    corners=list(product((-1,1),repeat=8))
+    drift=0
+    for inputs in product((0,5),(0,5),(0,5),(-5,5)):
+        left,gap,cv,trim=inputs
+        target=left+100/499*(gap+cv)+trim/10
+        assert abs(right(inputs,[0]*8)-target)<1e-12
+        drift=max(drift,max(abs(right(inputs,e)-target) for e in corners))
+    print("P034 right drive maximum resistor error V",drift)
+    assert drift<.06
+    # Reserve 10 mV for driver offset and bias beyond the resistor sweep.
+    assert (7.505+drift+.010+9.9)*(1/19800+1/99900)<.0011
 
 
 def direction():
@@ -149,6 +217,7 @@ def direction():
 def check():
     clocks()
     offsets()
+    coupling_limits()
     direction()
     before=oscillator(2)
     assert before[2]>9

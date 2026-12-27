@@ -79171,7 +79171,7 @@
      "board": "engine",
      "domain": "analog",
      "purpose": "Separate the two frequency products",
-     "behavior": "Block internal carrier DC before both branches. With measured 4 V peaks at the product path and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band.",
+     "behavior": "Buffer each 51 kΩ carrier return before splitting to DRIVE or RAW and spill. Block and buffer the scaled product again before RAW. With measured 4 V peaks at the product path and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band.",
      "topology": "Two OTA quadrature loops, drive multiplier and product multiplier, three buffered low-pass sections and an independent leak feed.",
      "instances": [
       "mate7.socket",
@@ -79179,23 +79179,18 @@
       "mate13.socket",
       "mate16.socket",
       "mate19.socket",
-      "basetop",
-      "basefoot",
-      "negBasein0",
-      "negBasefb",
-      "negBasecomp",
-      "driveLeftin0",
-      "driveLeftfb",
-      "driveLeftcomp",
-      "negGapin0",
-      "negGapin1",
-      "negGapin2",
-      "negGapfb",
-      "negGapcomp",
-      "driveRightin0",
-      "driveRightin1",
-      "driveRightfb",
-      "driveRightcomp",
+      "driveLefttop",
+      "driveLeftfoot",
+      "baseweight",
+      "baseratio",
+      "gapweight",
+      "gapratio",
+      "cvweight",
+      "cvratio",
+      "trimweight",
+      "trimratio",
+      "baseLead",
+      "baseComp",
       "leftIatt",
       "leftIfoot",
       "leftImatch",
@@ -79264,6 +79259,8 @@
       "leftreturn",
       "rightblock",
       "rightreturn",
+      "scaledblock",
+      "scaledreturn",
       "pole1series",
       "pole1return",
       "pole2series",
@@ -79523,7 +79520,7 @@
    "timing": "Continuous. Tune the carriers to 3.5…5 kHz and keep their difference below 500 Hz for useful separation.",
    "startup": "Bring up both rails together. Discard the first second and wait for stable outputs.",
    "reset": "Null all four OTA inputs at service, checking both axis centres throughout the sweep. Allow startup and warmup before tuning by ear or counter. No retrigger or stored phase.",
-   "simultaneous": "BASE and B-CV set both bias currents. Right adds 100/499 × (GAP + G-CV) and 0.1 × TRIM volts. DRIVE scales the product only.",
+   "simultaneous": "BASE and B-CV set both bias currents. A matched noninverting summer adds 100/499 × (GAP + G-CV) and 0.1 × TRIM volts to the right drive. DRIVE scales the product only.",
    "clipping": "Excessive difference rolls off. Excess input or leakage can clip the product path.",
    "inactive": "At zero DRIVE the ideal product disappears but LEAK still passes both carriers. Exact unison can produce DC.",
    "failure": "Two warm carriers can drift through the apparent null. Discard output on rail loss or a sustained short.",
@@ -79981,123 +79978,88 @@
      "terminals": "BASE buffer to B-CV normal · screened at 6 V, 0.036036 W at Rmin"
     },
     {
-     "id": "basetop",
+     "id": "driveLefttop",
      "block": "path",
      "kind": "passive",
-     "role": "BASE to base tap",
-     "terminals": "BASE to base tap · screened at 10 V, 0.001001 W at Rmin"
+     "role": "BASE to driveLeft tap",
+     "terminals": "BASE to driveLeft tap · screened at 10 V, 0.001001 W at Rmin"
     },
     {
-     "id": "basefoot",
+     "id": "driveLeftfoot",
      "block": "path",
      "kind": "passive",
-     "role": "base tap to B-CV",
-     "terminals": "base tap to B-CV · screened at 6 V, 0.00036036 W at Rmin"
+     "role": "driveLeft tap to B-CV",
+     "terminals": "driveLeft tap to B-CV · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
-     "id": "negBasein0",
+     "id": "baseweight",
      "block": "path",
      "kind": "passive",
-     "role": "base to negBase virtual ground",
-     "terminals": "base to negBase virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "driveLeft to right plus",
+     "terminals": "driveLeft to right plus · screened at 12 V, 0.00144144 W at Rmin"
     },
     {
-     "id": "negBasefb",
+     "id": "baseratio",
      "block": "path",
      "kind": "passive",
-     "role": "negBase to virtual ground",
-     "terminals": "negBase to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "driveRight to right minus",
+     "terminals": "driveRight to right minus · screened at 12 V, 0.00144144 W at Rmin"
     },
     {
-     "id": "negBasecomp",
+     "id": "gapweight",
      "block": "path",
      "kind": "passive",
-     "role": "negBase across feedback",
-     "terminals": "negBase across feedback · screened at 12 V"
+     "role": "GAP to right plus",
+     "terminals": "GAP to right plus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "driveLeftin0",
+     "id": "gapratio",
      "block": "path",
      "kind": "passive",
-     "role": "negBase to driveLeft virtual ground",
-     "terminals": "negBase to driveLeft virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "GND to right minus",
+     "terminals": "GND to right minus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "driveLeftfb",
+     "id": "cvweight",
      "block": "path",
      "kind": "passive",
-     "role": "driveLeft to virtual ground",
-     "terminals": "driveLeft to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "G-CV to right plus",
+     "terminals": "G-CV to right plus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "driveLeftcomp",
+     "id": "cvratio",
      "block": "path",
      "kind": "passive",
-     "role": "driveLeft across feedback",
-     "terminals": "driveLeft across feedback · screened at 12 V"
+     "role": "GND to right minus",
+     "terminals": "GND to right minus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "negGapin0",
+     "id": "trimweight",
      "block": "path",
      "kind": "passive",
-     "role": "GAP to negGap virtual ground",
-     "terminals": "GAP to negGap virtual ground · screened at 12 V, 0.000291492 W at Rmin"
+     "role": "TRIM to right plus",
+     "terminals": "TRIM to right plus · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
-     "id": "negGapin1",
+     "id": "trimratio",
      "block": "path",
      "kind": "passive",
-     "role": "G-CV to negGap virtual ground",
-     "terminals": "G-CV to negGap virtual ground · screened at 12 V, 0.000291492 W at Rmin"
+     "role": "GND to right minus",
+     "terminals": "GND to right minus · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
-     "id": "negGapin2",
+     "id": "baseLead",
      "block": "path",
      "kind": "passive",
-     "role": "TRIM to negGap virtual ground",
-     "terminals": "TRIM to negGap virtual ground · screened at 12 V, 0.000145455 W at Rmin"
+     "role": "driveLeft to right plus",
+     "terminals": "driveLeft to right plus · screened at 12 V"
     },
     {
-     "id": "negGapfb",
+     "id": "baseComp",
      "block": "path",
      "kind": "passive",
-     "role": "negGap to virtual ground",
-     "terminals": "negGap to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "negGapcomp",
-     "block": "path",
-     "kind": "passive",
-     "role": "negGap across feedback",
-     "terminals": "negGap across feedback · screened at 12 V"
-    },
-    {
-     "id": "driveRightin0",
-     "block": "path",
-     "kind": "passive",
-     "role": "negBase to driveRight virtual ground",
-     "terminals": "negBase to driveRight virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "driveRightin1",
-     "block": "path",
-     "kind": "passive",
-     "role": "negGap to driveRight virtual ground",
-     "terminals": "negGap to driveRight virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "driveRightfb",
-     "block": "path",
-     "kind": "passive",
-     "role": "driveRight to virtual ground",
-     "terminals": "driveRight to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "driveRightcomp",
-     "block": "path",
-     "kind": "passive",
-     "role": "driveRight across feedback",
-     "terminals": "driveRight across feedback · screened at 12 V"
+     "role": "driveRight to right minus",
+     "terminals": "driveRight to right minus · screened at 12 V"
     },
     {
      "id": "leftIatt",
@@ -80552,28 +80514,42 @@
      "block": "path",
      "kind": "passive",
      "role": "leftI to leftAC",
-     "terminals": "leftI to leftAC · screened at 10 V"
+     "terminals": "leftI to leftAC · screened at 12 V"
     },
     {
      "id": "leftreturn",
      "block": "path",
      "kind": "passive",
      "role": "leftAC to GND",
-     "terminals": "leftAC to GND · screened at 10 V, 0.001001 W at Rmin"
+     "terminals": "leftAC to GND · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "rightblock",
      "block": "path",
      "kind": "passive",
      "role": "rightI to rightAC",
-     "terminals": "rightI to rightAC · screened at 10 V"
+     "terminals": "rightI to rightAC · screened at 12 V"
     },
     {
      "id": "rightreturn",
      "block": "path",
      "kind": "passive",
      "role": "rightAC to GND",
-     "terminals": "rightAC to GND · screened at 10 V, 0.001001 W at Rmin"
+     "terminals": "rightAC to GND · screened at 12 V, 0.00282636 W at Rmin"
+    },
+    {
+     "id": "scaledblock",
+     "block": "path",
+     "kind": "passive",
+     "role": "scaled to scaledAC",
+     "terminals": "scaled to scaledAC · screened at 12 V"
+    },
+    {
+     "id": "scaledreturn",
+     "block": "path",
+     "kind": "passive",
+     "role": "scaledAC to GND",
+     "terminals": "scaledAC to GND · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "pole1series",
@@ -80621,15 +80597,15 @@
      "id": "spilltop",
      "block": "path",
      "kind": "passive",
-     "role": "leftAC to spill tap",
-     "terminals": "leftAC to spill tap · screened at 10 V, 0.001001 W at Rmin"
+     "role": "leftFeed to spill tap",
+     "terminals": "leftFeed to spill tap · screened at 10 V, 0.001001 W at Rmin"
     },
     {
      "id": "spillfoot",
      "block": "path",
      "kind": "passive",
-     "role": "spill tap to rightAC",
-     "terminals": "spill tap to rightAC · screened at 6 V, 0.00036036 W at Rmin"
+     "role": "spill tap to rightFeed",
+     "terminals": "spill tap to rightFeed · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
      "id": "DIFFin0",
@@ -81071,19 +81047,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "base from + base tap and − base unity feedback"
+       "function": "driveLeft from + driveLeft tap and − driveLeft unity feedback"
       },
       {
        "slot": "7/6/5",
-       "function": "negBase from + GND and − negBase virtual ground"
+       "function": "driveRight from + right plus and − right minus"
       },
       {
        "slot": "8/9/10",
-       "function": "driveLeft from + GND and − driveLeft virtual ground"
+       "function": "leftI from + GND and − leftI summing node"
       },
       {
        "slot": "14/13/12",
-       "function": "negGap from + GND and − negGap virtual ground"
+       "function": "negleftI from + GND and − negleftI virtual ground"
       }
      ],
      "unused": [],
@@ -81098,19 +81074,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "driveRight from + GND and − driveRight virtual ground"
+       "function": "leftIsixth from + leftIsixth tap and − leftIsixth unity feedback"
       },
       {
        "slot": "7/6/5",
-       "function": "leftI from + GND and − leftI summing node"
+       "function": "leftQ from + GND and − leftQ summing node"
       },
       {
        "slot": "8/9/10",
-       "function": "negleftI from + GND and − negleftI virtual ground"
+       "function": "negleftQ from + GND and − negleftQ virtual ground"
       },
       {
        "slot": "14/13/12",
-       "function": "leftIsixth from + leftIsixth tap and − leftIsixth unity feedback"
+       "function": "leftQsixth from + leftQsixth tap and − leftQsixth unity feedback"
       }
      ],
      "unused": [],
@@ -81125,19 +81101,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "leftQ from + GND and − leftQ summing node"
+       "function": "rightI from + GND and − rightI summing node"
       },
       {
        "slot": "7/6/5",
-       "function": "negleftQ from + GND and − negleftQ virtual ground"
+       "function": "negrightI from + GND and − negrightI virtual ground"
       },
       {
        "slot": "8/9/10",
-       "function": "leftQsixth from + leftQsixth tap and − leftQsixth unity feedback"
+       "function": "rightIsixth from + rightIsixth tap and − rightIsixth unity feedback"
       },
       {
        "slot": "14/13/12",
-       "function": "rightI from + GND and − rightI summing node"
+       "function": "rightQ from + GND and − rightQ summing node"
       }
      ],
      "unused": [],
@@ -81152,19 +81128,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "negrightI from + GND and − negrightI virtual ground"
+       "function": "negrightQ from + GND and − negrightQ virtual ground"
       },
       {
        "slot": "7/6/5",
-       "function": "rightIsixth from + rightIsixth tap and − rightIsixth unity feedback"
+       "function": "rightQsixth from + rightQsixth tap and − rightQsixth unity feedback"
       },
       {
        "slot": "8/9/10",
-       "function": "rightQ from + GND and − rightQ summing node"
+       "function": "leftFeed from + leftAC and − leftFeed unity feedback"
       },
       {
        "slot": "14/13/12",
-       "function": "negrightQ from + GND and − negrightQ virtual ground"
+       "function": "rightFeed from + rightAC and − rightFeed unity feedback"
       }
      ],
      "unused": [],
@@ -81179,7 +81155,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "rightQsixth from + rightQsixth tap and − rightQsixth unity feedback"
+       "function": "scaledFeed from + scaledAC and − scaledFeed unity feedback"
       },
       {
        "slot": "7/6/5",
@@ -81272,7 +81248,7 @@
      "used": [
       {
        "slot": "product",
-       "function": "scaled = (rightAC − GND) × (DRIVE − GND) / 10 V + GND"
+       "function": "scaled = (rightFeed − GND) × (DRIVE − GND) / 10 V + GND"
       }
      ],
      "unused": [],
@@ -81287,7 +81263,7 @@
      "used": [
       {
        "slot": "product",
-       "function": "RAW = (leftAC − GND) × (scaled − GND) / 10 V + GND"
+       "function": "RAW = (leftFeed − GND) × (scaledFeed − GND) / 10 V + GND"
       }
      ],
      "unused": [],
@@ -82561,9 +82537,9 @@
     {
      "id": "L0033",
      "board_role": "engine",
-     "description": "BASE to base tap",
+     "description": "BASE to driveLeft tap",
      "instances": [
-      "basetop"
+      "driveLefttop"
      ],
      "controls": [],
      "qty": 1,
@@ -82594,9 +82570,9 @@
     {
      "id": "L0034",
      "board_role": "engine",
-     "description": "base tap to B-CV",
+     "description": "driveLeft tap to B-CV",
      "instances": [
-      "basefoot"
+      "driveLeftfoot"
      ],
      "controls": [],
      "qty": 1,
@@ -82627,9 +82603,9 @@
     {
      "id": "L0035",
      "board_role": "engine",
-     "description": "base to negBase virtual ground",
+     "description": "driveLeft to right plus",
      "instances": [
-      "negBasein0"
+      "baseweight"
      ],
      "controls": [],
      "qty": 1,
@@ -82660,9 +82636,9 @@
     {
      "id": "L0036",
      "board_role": "engine",
-     "description": "negBase to virtual ground",
+     "description": "driveRight to right minus",
      "instances": [
-      "negBasefb"
+      "baseratio"
      ],
      "controls": [],
      "qty": 1,
@@ -82693,215 +82669,157 @@
     {
      "id": "L0037",
      "board_role": "engine",
-     "description": "negBase across feedback",
+     "description": "GAP to right plus",
      "instances": [
-      "negBasecomp"
+      "gapweight"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0038",
      "board_role": "engine",
-     "description": "negBase to driveLeft virtual ground",
+     "description": "GND to right minus",
      "instances": [
-      "driveLeftin0"
+      "gapratio"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0039",
      "board_role": "engine",
-     "description": "driveLeft to virtual ground",
+     "description": "G-CV to right plus",
      "instances": [
-      "driveLeftfb"
+      "cvweight"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0040",
      "board_role": "engine",
-     "description": "driveLeft across feedback",
+     "description": "GND to right minus",
      "instances": [
-      "driveLeftcomp"
+      "cvratio"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0041",
      "board_role": "engine",
-     "description": "GAP to negGap virtual ground",
+     "description": "TRIM to right plus",
      "instances": [
-      "negGapin0"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "voice-R499kuse",
-      "voice-R499korder"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-07499KL",
-     "suffix": "RC0603FR-07499KL",
-     "package": "0603",
-     "supplier": "LCSC",
-     "order_code": "C131054",
-     "value_spec": "499000 Ω",
-     "tolerance": "±1%",
-     "rating": "100 mW, 75 V",
-     "assembly": "unresolved",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "Process unqualified",
-       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Package or stress approval outstanding",
-       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
-      }
-     ],
-     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
-    },
-    {
-     "id": "L0042",
-     "board_role": "engine",
-     "description": "G-CV to negGap virtual ground",
-     "instances": [
-      "negGapin1"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "voice-R499kuse",
-      "voice-R499korder"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-07499KL",
-     "suffix": "RC0603FR-07499KL",
-     "package": "0603",
-     "supplier": "LCSC",
-     "order_code": "C131054",
-     "value_spec": "499000 Ω",
-     "tolerance": "±1%",
-     "rating": "100 mW, 75 V",
-     "assembly": "unresolved",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "Process unqualified",
-       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Package or stress approval outstanding",
-       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
-      }
-     ],
-     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
-    },
-    {
-     "id": "L0043",
-     "board_role": "engine",
-     "description": "TRIM to negGap virtual ground",
-     "instances": [
-      "negGapin2"
+      "trimweight"
      ],
      "controls": [],
      "qty": 1,
@@ -82930,205 +82848,106 @@
      ]
     },
     {
-     "id": "L0044",
+     "id": "L0042",
      "board_role": "engine",
-     "description": "negGap to virtual ground",
+     "description": "GND to right minus",
      "instances": [
-      "negGapfb"
+      "trimratio"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "src-rc0603fr-071ml-ds",
+      "src-rc0603fr-071ml-jlcpcb",
+      "design-C105578"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-071ML",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RC0603FR-071ML",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C105578",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0043",
+     "board_role": "engine",
+     "description": "driveLeft to right plus",
+     "instances": [
+      "baseLead"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0044",
+     "board_role": "engine",
+     "description": "driveRight to right minus",
+     "instances": [
+      "baseComp"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
       }
      ]
     },
     {
      "id": "L0045",
-     "board_role": "engine",
-     "description": "negGap across feedback",
-     "instances": [
-      "negGapcomp"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
-     "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0046",
-     "board_role": "engine",
-     "description": "negBase to driveRight virtual ground",
-     "instances": [
-      "driveRightin0"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0047",
-     "board_role": "engine",
-     "description": "negGap to driveRight virtual ground",
-     "instances": [
-      "driveRightin1"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0048",
-     "board_role": "engine",
-     "description": "driveRight to virtual ground",
-     "instances": [
-      "driveRightfb"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0049",
-     "board_role": "engine",
-     "description": "driveRight across feedback",
-     "instances": [
-      "driveRightcomp"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
-     "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0050",
      "board_role": "engine",
      "description": "leftQ to leftI differential tap",
      "instances": [
@@ -83165,7 +82984,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0051",
+     "id": "L0046",
      "board_role": "engine",
      "description": "leftI differential tap to GND",
      "instances": [
@@ -83198,7 +83017,7 @@
      ]
     },
     {
-     "id": "L0052",
+     "id": "L0047",
      "board_role": "engine",
      "description": "leftI reference to GND",
      "instances": [
@@ -83231,7 +83050,7 @@
      ]
     },
     {
-     "id": "L0053",
+     "id": "L0048",
      "board_role": "engine",
      "description": "−REF to +REF, wiper leftI trim",
      "instances": [
@@ -83274,7 +83093,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0054",
+     "id": "L0049",
      "board_role": "engine",
      "description": "leftI trim to leftI reference",
      "instances": [
@@ -83311,7 +83130,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0055",
+     "id": "L0050",
      "board_role": "engine",
      "description": "driveLeft to leftI Iabc",
      "instances": [
@@ -83344,7 +83163,7 @@
      ]
     },
     {
-     "id": "L0056",
+     "id": "L0051",
      "board_role": "engine",
      "description": "driveLeft to leftI Iabc, parallel bias correction",
      "instances": [
@@ -83377,7 +83196,7 @@
      ]
     },
     {
-     "id": "L0057",
+     "id": "L0052",
      "board_role": "engine",
      "description": "leftI to leftI summing node, select four matched",
      "instances": [
@@ -83410,7 +83229,7 @@
      ]
     },
     {
-     "id": "L0058",
+     "id": "L0053",
      "board_role": "engine",
      "description": "leftI to negleftI virtual ground",
      "instances": [
@@ -83443,7 +83262,7 @@
      ]
     },
     {
-     "id": "L0059",
+     "id": "L0054",
      "board_role": "engine",
      "description": "negleftI to virtual ground",
      "instances": [
@@ -83476,7 +83295,7 @@
      ]
     },
     {
-     "id": "L0060",
+     "id": "L0055",
      "board_role": "engine",
      "description": "negleftI across feedback",
      "instances": [
@@ -83509,7 +83328,7 @@
      ]
     },
     {
-     "id": "L0061",
+     "id": "L0056",
      "board_role": "engine",
      "description": "negleftI to leftI summing node",
      "instances": [
@@ -83542,7 +83361,7 @@
      ]
     },
     {
-     "id": "L0062",
+     "id": "L0057",
      "board_role": "engine",
      "description": "leftI to leftIsixth tap",
      "instances": [
@@ -83575,7 +83394,7 @@
      ]
     },
     {
-     "id": "L0063",
+     "id": "L0058",
      "board_role": "engine",
      "description": "leftIsixth tap to GND",
      "instances": [
@@ -83608,7 +83427,7 @@
      ]
     },
     {
-     "id": "L0064",
+     "id": "L0059",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -83646,7 +83465,7 @@
      ]
     },
     {
-     "id": "L0065",
+     "id": "L0060",
      "board_role": "engine",
      "description": "leftI loss to leftI summing node",
      "instances": [
@@ -83679,7 +83498,7 @@
      ]
     },
     {
-     "id": "L0066",
+     "id": "L0061",
      "board_role": "engine",
      "description": "leftI to leftQ differential tap",
      "instances": [
@@ -83716,7 +83535,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0067",
+     "id": "L0062",
      "board_role": "engine",
      "description": "leftQ differential tap to GND",
      "instances": [
@@ -83749,7 +83568,7 @@
      ]
     },
     {
-     "id": "L0068",
+     "id": "L0063",
      "board_role": "engine",
      "description": "leftQ reference to GND",
      "instances": [
@@ -83782,7 +83601,7 @@
      ]
     },
     {
-     "id": "L0069",
+     "id": "L0064",
      "board_role": "engine",
      "description": "−REF to +REF, wiper leftQ trim",
      "instances": [
@@ -83825,7 +83644,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0070",
+     "id": "L0065",
      "board_role": "engine",
      "description": "leftQ trim to leftQ reference",
      "instances": [
@@ -83862,7 +83681,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0071",
+     "id": "L0066",
      "board_role": "engine",
      "description": "driveLeft to leftQ Iabc",
      "instances": [
@@ -83895,7 +83714,7 @@
      ]
     },
     {
-     "id": "L0072",
+     "id": "L0067",
      "board_role": "engine",
      "description": "driveLeft to leftQ Iabc, parallel bias correction",
      "instances": [
@@ -83928,7 +83747,7 @@
      ]
     },
     {
-     "id": "L0073",
+     "id": "L0068",
      "board_role": "engine",
      "description": "leftQ to leftQ summing node, select four matched",
      "instances": [
@@ -83961,7 +83780,7 @@
      ]
     },
     {
-     "id": "L0074",
+     "id": "L0069",
      "board_role": "engine",
      "description": "leftQ to negleftQ virtual ground",
      "instances": [
@@ -83994,7 +83813,7 @@
      ]
     },
     {
-     "id": "L0075",
+     "id": "L0070",
      "board_role": "engine",
      "description": "negleftQ to virtual ground",
      "instances": [
@@ -84027,7 +83846,7 @@
      ]
     },
     {
-     "id": "L0076",
+     "id": "L0071",
      "board_role": "engine",
      "description": "negleftQ across feedback",
      "instances": [
@@ -84060,7 +83879,7 @@
      ]
     },
     {
-     "id": "L0077",
+     "id": "L0072",
      "board_role": "engine",
      "description": "negleftQ to leftQ summing node",
      "instances": [
@@ -84093,7 +83912,7 @@
      ]
     },
     {
-     "id": "L0078",
+     "id": "L0073",
      "board_role": "engine",
      "description": "leftQ to leftQsixth tap",
      "instances": [
@@ -84126,7 +83945,7 @@
      ]
     },
     {
-     "id": "L0079",
+     "id": "L0074",
      "board_role": "engine",
      "description": "leftQsixth tap to GND",
      "instances": [
@@ -84159,7 +83978,7 @@
      ]
     },
     {
-     "id": "L0080",
+     "id": "L0075",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -84197,7 +84016,7 @@
      ]
     },
     {
-     "id": "L0081",
+     "id": "L0076",
      "board_role": "engine",
      "description": "leftQ loss to leftQ summing node",
      "instances": [
@@ -84230,7 +84049,7 @@
      ]
     },
     {
-     "id": "L0082",
+     "id": "L0077",
      "board_role": "engine",
      "description": "rightQ to rightI differential tap",
      "instances": [
@@ -84267,7 +84086,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0083",
+     "id": "L0078",
      "board_role": "engine",
      "description": "rightI differential tap to GND",
      "instances": [
@@ -84300,7 +84119,7 @@
      ]
     },
     {
-     "id": "L0084",
+     "id": "L0079",
      "board_role": "engine",
      "description": "rightI reference to GND",
      "instances": [
@@ -84333,7 +84152,7 @@
      ]
     },
     {
-     "id": "L0085",
+     "id": "L0080",
      "board_role": "engine",
      "description": "−REF to +REF, wiper rightI trim",
      "instances": [
@@ -84376,7 +84195,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0086",
+     "id": "L0081",
      "board_role": "engine",
      "description": "rightI trim to rightI reference",
      "instances": [
@@ -84413,7 +84232,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0087",
+     "id": "L0082",
      "board_role": "engine",
      "description": "driveRight to rightI Iabc",
      "instances": [
@@ -84446,7 +84265,7 @@
      ]
     },
     {
-     "id": "L0088",
+     "id": "L0083",
      "board_role": "engine",
      "description": "driveRight to rightI Iabc, parallel bias correction",
      "instances": [
@@ -84479,7 +84298,7 @@
      ]
     },
     {
-     "id": "L0089",
+     "id": "L0084",
      "board_role": "engine",
      "description": "rightI to rightI summing node, select four matched",
      "instances": [
@@ -84512,7 +84331,7 @@
      ]
     },
     {
-     "id": "L0090",
+     "id": "L0085",
      "board_role": "engine",
      "description": "rightI to negrightI virtual ground",
      "instances": [
@@ -84545,7 +84364,7 @@
      ]
     },
     {
-     "id": "L0091",
+     "id": "L0086",
      "board_role": "engine",
      "description": "negrightI to virtual ground",
      "instances": [
@@ -84578,7 +84397,7 @@
      ]
     },
     {
-     "id": "L0092",
+     "id": "L0087",
      "board_role": "engine",
      "description": "negrightI across feedback",
      "instances": [
@@ -84611,7 +84430,7 @@
      ]
     },
     {
-     "id": "L0093",
+     "id": "L0088",
      "board_role": "engine",
      "description": "negrightI to rightI summing node",
      "instances": [
@@ -84644,7 +84463,7 @@
      ]
     },
     {
-     "id": "L0094",
+     "id": "L0089",
      "board_role": "engine",
      "description": "rightI to rightIsixth tap",
      "instances": [
@@ -84677,7 +84496,7 @@
      ]
     },
     {
-     "id": "L0095",
+     "id": "L0090",
      "board_role": "engine",
      "description": "rightIsixth tap to GND",
      "instances": [
@@ -84710,7 +84529,7 @@
      ]
     },
     {
-     "id": "L0096",
+     "id": "L0091",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -84748,7 +84567,7 @@
      ]
     },
     {
-     "id": "L0097",
+     "id": "L0092",
      "board_role": "engine",
      "description": "rightI loss to rightI summing node",
      "instances": [
@@ -84781,7 +84600,7 @@
      ]
     },
     {
-     "id": "L0098",
+     "id": "L0093",
      "board_role": "engine",
      "description": "rightI to rightQ differential tap",
      "instances": [
@@ -84818,7 +84637,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0099",
+     "id": "L0094",
      "board_role": "engine",
      "description": "rightQ differential tap to GND",
      "instances": [
@@ -84851,7 +84670,7 @@
      ]
     },
     {
-     "id": "L0100",
+     "id": "L0095",
      "board_role": "engine",
      "description": "rightQ reference to GND",
      "instances": [
@@ -84884,7 +84703,7 @@
      ]
     },
     {
-     "id": "L0101",
+     "id": "L0096",
      "board_role": "engine",
      "description": "−REF to +REF, wiper rightQ trim",
      "instances": [
@@ -84927,7 +84746,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0102",
+     "id": "L0097",
      "board_role": "engine",
      "description": "rightQ trim to rightQ reference",
      "instances": [
@@ -84964,7 +84783,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0103",
+     "id": "L0098",
      "board_role": "engine",
      "description": "driveRight to rightQ Iabc",
      "instances": [
@@ -84997,7 +84816,7 @@
      ]
     },
     {
-     "id": "L0104",
+     "id": "L0099",
      "board_role": "engine",
      "description": "driveRight to rightQ Iabc, parallel bias correction",
      "instances": [
@@ -85030,7 +84849,7 @@
      ]
     },
     {
-     "id": "L0105",
+     "id": "L0100",
      "board_role": "engine",
      "description": "rightQ to rightQ summing node, select four matched",
      "instances": [
@@ -85063,7 +84882,7 @@
      ]
     },
     {
-     "id": "L0106",
+     "id": "L0101",
      "board_role": "engine",
      "description": "rightQ to negrightQ virtual ground",
      "instances": [
@@ -85096,7 +84915,7 @@
      ]
     },
     {
-     "id": "L0107",
+     "id": "L0102",
      "board_role": "engine",
      "description": "negrightQ to virtual ground",
      "instances": [
@@ -85129,7 +84948,7 @@
      ]
     },
     {
-     "id": "L0108",
+     "id": "L0103",
      "board_role": "engine",
      "description": "negrightQ across feedback",
      "instances": [
@@ -85162,7 +84981,7 @@
      ]
     },
     {
-     "id": "L0109",
+     "id": "L0104",
      "board_role": "engine",
      "description": "negrightQ to rightQ summing node",
      "instances": [
@@ -85195,7 +85014,7 @@
      ]
     },
     {
-     "id": "L0110",
+     "id": "L0105",
      "board_role": "engine",
      "description": "rightQ to rightQsixth tap",
      "instances": [
@@ -85228,7 +85047,7 @@
      ]
     },
     {
-     "id": "L0111",
+     "id": "L0106",
      "board_role": "engine",
      "description": "rightQsixth tap to GND",
      "instances": [
@@ -85261,7 +85080,7 @@
      ]
     },
     {
-     "id": "L0112",
+     "id": "L0107",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -85299,7 +85118,7 @@
      ]
     },
     {
-     "id": "L0113",
+     "id": "L0108",
      "board_role": "engine",
      "description": "rightQ loss to rightQ summing node",
      "instances": [
@@ -85332,7 +85151,7 @@
      ]
     },
     {
-     "id": "L0114",
+     "id": "L0109",
      "board_role": "engine",
      "description": "leftI to leftAC",
      "instances": [
@@ -85365,7 +85184,7 @@
      ]
     },
     {
-     "id": "L0115",
+     "id": "L0110",
      "board_role": "engine",
      "description": "leftAC to GND",
      "instances": [
@@ -85374,31 +85193,31 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
+     "value_spec": "51k 0.1%",
      "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     {
-     "id": "L0116",
+     "id": "L0111",
      "board_role": "engine",
      "description": "rightI to rightAC",
      "instances": [
@@ -85431,7 +85250,7 @@
      ]
     },
     {
-     "id": "L0117",
+     "id": "L0112",
      "board_role": "engine",
      "description": "rightAC to GND",
      "instances": [
@@ -85440,31 +85259,97 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
+     "value_spec": "51k 0.1%",
      "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     {
-     "id": "L0118",
+     "id": "L0113",
+     "board_role": "engine",
+     "description": "scaled to scaledAC",
+     "instances": [
+      "scaledblock"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0114",
+     "board_role": "engine",
+     "description": "scaledAC to GND",
+     "instances": [
+      "scaledreturn"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0115",
      "board_role": "engine",
      "description": "RAW to pole1 tap",
      "instances": [
@@ -85497,7 +85382,7 @@
      ]
     },
     {
-     "id": "L0119",
+     "id": "L0116",
      "board_role": "engine",
      "description": "pole1 tap to GND",
      "instances": [
@@ -85530,7 +85415,7 @@
      ]
     },
     {
-     "id": "L0120",
+     "id": "L0117",
      "board_role": "engine",
      "description": "pole1 to pole2 tap",
      "instances": [
@@ -85563,7 +85448,7 @@
      ]
     },
     {
-     "id": "L0121",
+     "id": "L0118",
      "board_role": "engine",
      "description": "pole2 tap to GND",
      "instances": [
@@ -85596,7 +85481,7 @@
      ]
     },
     {
-     "id": "L0122",
+     "id": "L0119",
      "board_role": "engine",
      "description": "pole2 to pole3 tap",
      "instances": [
@@ -85629,7 +85514,7 @@
      ]
     },
     {
-     "id": "L0123",
+     "id": "L0120",
      "board_role": "engine",
      "description": "pole3 tap to GND",
      "instances": [
@@ -85662,9 +85547,9 @@
      ]
     },
     {
-     "id": "L0124",
+     "id": "L0121",
      "board_role": "engine",
-     "description": "leftAC to spill tap",
+     "description": "leftFeed to spill tap",
      "instances": [
       "spilltop"
      ],
@@ -85695,9 +85580,9 @@
      ]
     },
     {
-     "id": "L0125",
+     "id": "L0122",
      "board_role": "engine",
-     "description": "spill tap to rightAC",
+     "description": "spill tap to rightFeed",
      "instances": [
       "spillfoot"
      ],
@@ -85728,7 +85613,7 @@
      ]
     },
     {
-     "id": "L0126",
+     "id": "L0123",
      "board_role": "engine",
      "description": "pole3 to DIFF virtual ground",
      "instances": [
@@ -85761,7 +85646,7 @@
      ]
     },
     {
-     "id": "L0127",
+     "id": "L0124",
      "board_role": "engine",
      "description": "leak to DIFF virtual ground",
      "instances": [
@@ -85794,7 +85679,7 @@
      ]
     },
     {
-     "id": "L0128",
+     "id": "L0125",
      "board_role": "engine",
      "description": "DIFF to virtual ground",
      "instances": [
@@ -85827,7 +85712,7 @@
      ]
     },
     {
-     "id": "L0129",
+     "id": "L0126",
      "board_role": "engine",
      "description": "DIFF across feedback",
      "instances": [
@@ -85860,7 +85745,7 @@
      ]
     },
     {
-     "id": "L0130",
+     "id": "L0127",
      "board_role": "front",
      "description": "handsamp1 VCC bypass to GND",
      "instances": [
@@ -85893,7 +85778,7 @@
      ]
     },
     {
-     "id": "L0131",
+     "id": "L0128",
      "board_role": "front",
      "description": "handsamp1 VEE bypass to GND",
      "instances": [
@@ -85926,7 +85811,7 @@
      ]
     },
     {
-     "id": "L0132",
+     "id": "L0129",
      "board_role": "front",
      "description": "amp function",
      "instances": [
@@ -85959,7 +85844,7 @@
      ]
     },
     {
-     "id": "L0133",
+     "id": "L0130",
      "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
@@ -85992,7 +85877,7 @@
      ]
     },
     {
-     "id": "L0134",
+     "id": "L0131",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -86025,7 +85910,7 @@
      ]
     },
     {
-     "id": "L0135",
+     "id": "L0132",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -86058,7 +85943,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0133",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -86091,7 +85976,7 @@
      ]
     },
     {
-     "id": "L0137",
+     "id": "L0134",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -86124,7 +86009,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0135",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -86157,7 +86042,7 @@
      ]
     },
     {
-     "id": "L0139",
+     "id": "L0136",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -86190,7 +86075,7 @@
      ]
     },
     {
-     "id": "L0140",
+     "id": "L0137",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -86223,7 +86108,7 @@
      ]
     },
     {
-     "id": "L0141",
+     "id": "L0138",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -86256,7 +86141,7 @@
      ]
     },
     {
-     "id": "L0142",
+     "id": "L0139",
      "board_role": "engine",
      "description": "pathamp4 VCC bypass to GND",
      "instances": [
@@ -86289,7 +86174,7 @@
      ]
     },
     {
-     "id": "L0143",
+     "id": "L0140",
      "board_role": "engine",
      "description": "pathamp4 VEE bypass to GND",
      "instances": [
@@ -86322,7 +86207,7 @@
      ]
     },
     {
-     "id": "L0144",
+     "id": "L0141",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -86355,7 +86240,7 @@
      ]
     },
     {
-     "id": "L0145",
+     "id": "L0142",
      "board_role": "engine",
      "description": "pathamp5 VCC bypass to GND",
      "instances": [
@@ -86388,7 +86273,7 @@
      ]
     },
     {
-     "id": "L0146",
+     "id": "L0143",
      "board_role": "engine",
      "description": "pathamp5 VEE bypass to GND",
      "instances": [
@@ -86421,7 +86306,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0144",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -86454,7 +86339,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0145",
      "board_role": "engine",
      "description": "pathamp6 VCC bypass to GND",
      "instances": [
@@ -86487,7 +86372,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0146",
      "board_role": "engine",
      "description": "pathamp6 VEE bypass to GND",
      "instances": [
@@ -86520,7 +86405,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0147",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -86553,7 +86438,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0148",
      "board_role": "engine",
      "description": "pathota1 VCC bypass to GND",
      "instances": [
@@ -86586,7 +86471,7 @@
      ]
     },
     {
-     "id": "L0152",
+     "id": "L0149",
      "board_role": "engine",
      "description": "pathota1 VEE bypass to GND",
      "instances": [
@@ -86619,7 +86504,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0150",
      "board_role": "engine",
      "description": "ota function",
      "instances": [
@@ -86651,7 +86536,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0151",
      "board_role": "engine",
      "description": "pathota2 VCC bypass to GND",
      "instances": [
@@ -86684,7 +86569,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0152",
      "board_role": "engine",
      "description": "pathota2 VEE bypass to GND",
      "instances": [
@@ -86717,7 +86602,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0153",
      "board_role": "engine",
      "description": "ota function",
      "instances": [
@@ -86749,7 +86634,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0154",
      "board_role": "engine",
      "description": "pathmul1 VCC bypass to GND",
      "instances": [
@@ -86782,7 +86667,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0155",
      "board_role": "engine",
      "description": "pathmul1 VEE bypass to GND",
      "instances": [
@@ -86815,7 +86700,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0156",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -86847,7 +86732,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0160",
+     "id": "L0157",
      "board_role": "engine",
      "description": "pathmul2 VCC bypass to GND",
      "instances": [
@@ -86880,7 +86765,7 @@
      ]
     },
     {
-     "id": "L0161",
+     "id": "L0158",
      "board_role": "engine",
      "description": "pathmul2 VEE bypass to GND",
      "instances": [
@@ -86913,7 +86798,7 @@
      ]
     },
     {
-     "id": "L0162",
+     "id": "L0159",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -86945,7 +86830,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0163",
+     "id": "L0160",
      "board_role": "engine",
      "description": "pathmul3 VCC bypass to GND",
      "instances": [
@@ -86978,7 +86863,7 @@
      ]
     },
     {
-     "id": "L0164",
+     "id": "L0161",
      "board_role": "engine",
      "description": "pathmul3 VEE bypass to GND",
      "instances": [
@@ -87011,7 +86896,7 @@
      ]
     },
     {
-     "id": "L0165",
+     "id": "L0162",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -87043,7 +86928,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     }
    ],
-   "fitted": 196,
+   "fitted": 193,
    "extras": [
     {
      "id": "knobs",
@@ -88149,6 +88034,13 @@
     "assumptions": "In order of fitted types only. OPA4197IPWR, LM13700MX/NOPB, AD633ARZ-R7"
    },
    {
+    "subject": "Loaded carrier feed",
+    "formula": "40 nA × 51.051 kΩ + 0.25 mV + 55 µA × 10 Ω + 0.005 mV",
+    "result": 2.848,
+    "units": "mV",
+    "assumptions": "Rounded-up conditional limit after 100 ms. Verify each feed ≤10 mV with loads attached"
+   },
+   {
     "subject": "OTA bias reserve",
     "formula": "4 × 1.1",
     "result": 4.4,
@@ -88448,7 +88340,7 @@
      "board": "engine",
      "domain": "analog",
      "purpose": "Separate the two frequency products",
-     "behavior": "Block internal carrier DC before both branches. With measured 4 V peaks at the product path and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band. ALT opens the right normal. The right core continues internally. GAP, TRIM and G-CV become inaudible until unplugged. ALT feeds both drive and spill.",
+     "behavior": "Buffer each 51 kΩ carrier return before splitting to DRIVE or RAW and spill. Block and buffer the scaled product again before RAW. With measured 4 V peaks at the product path and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band. ALT opens the right normal. The right core continues internally. GAP, TRIM and G-CV become inaudible until unplugged. The input follower feeds the right DC block for both drive and spill, including when normalled.",
      "topology": "Two OTA quadrature loops, drive multiplier and product multiplier, three buffered low-pass sections and an independent leak feed.",
      "instances": [
       "mate7.socket",
@@ -88458,23 +88350,18 @@
       "mate18.socket",
       "mate21.socket",
       "mate23.plug",
-      "basetop",
-      "basefoot",
-      "negBasein0",
-      "negBasefb",
-      "negBasecomp",
-      "driveLeftin0",
-      "driveLeftfb",
-      "driveLeftcomp",
-      "negGapin0",
-      "negGapin1",
-      "negGapin2",
-      "negGapfb",
-      "negGapcomp",
-      "driveRightin0",
-      "driveRightin1",
-      "driveRightfb",
-      "driveRightcomp",
+      "driveLefttop",
+      "driveLeftfoot",
+      "baseweight",
+      "baseratio",
+      "gapweight",
+      "gapratio",
+      "cvweight",
+      "cvratio",
+      "trimweight",
+      "trimratio",
+      "baseLead",
+      "baseComp",
       "leftIatt",
       "leftIfoot",
       "leftImatch",
@@ -88539,11 +88426,13 @@
       "rightQsixthfoot",
       "rightQlim",
       "rightQloss",
+      "normalLimit",
       "leftblock",
       "leftreturn",
       "rightblock",
       "rightreturn",
-      "normalLimit",
+      "scaledblock",
+      "scaledreturn",
       "pole1series",
       "pole1return",
       "pole2series",
@@ -88839,7 +88728,7 @@
    "timing": "Continuous. Tune the carriers to 3.5…5 kHz and keep their difference below 500 Hz for useful separation.",
    "startup": "Bring up both rails together. Discard the first second and wait for stable outputs.",
    "reset": "Null all four OTA inputs at service, checking both axis centres throughout the sweep. Allow startup and warmup before tuning by ear or counter. No retrigger or stored phase.",
-   "simultaneous": "BASE and B-CV set both bias currents. Right adds 100/499 × (GAP + G-CV) and 0.1 × TRIM volts. DRIVE scales the product only. ALT opens the right normal. The right core continues internally. GAP, TRIM and G-CV become inaudible until unplugged. ALT feeds both drive and spill.",
+   "simultaneous": "BASE and B-CV set both bias currents. A matched noninverting summer adds 100/499 × (GAP + G-CV) and 0.1 × TRIM volts to the right drive. DRIVE scales the product only. ALT opens the right normal. The right core continues internally. GAP, TRIM and G-CV become inaudible until unplugged. The input follower feeds the right DC block for both drive and spill, including when normalled.",
    "clipping": "Excessive difference rolls off. Excess input or leakage can clip the product path.",
    "inactive": "At zero DRIVE the ideal product disappears but LEAK still passes both carriers. Exact unison can produce DC.",
    "failure": "A normal contact leak can leave two right carriers. Discard output on rail loss or a sustained short.",
@@ -89353,123 +89242,88 @@
      "terminals": "BASE buffer to B-CV normal · screened at 6 V, 0.036036 W at Rmin"
     },
     {
-     "id": "basetop",
+     "id": "driveLefttop",
      "block": "path",
      "kind": "passive",
-     "role": "BASE to base tap",
-     "terminals": "BASE to base tap · screened at 10 V, 0.001001 W at Rmin"
+     "role": "BASE to driveLeft tap",
+     "terminals": "BASE to driveLeft tap · screened at 10 V, 0.001001 W at Rmin"
     },
     {
-     "id": "basefoot",
+     "id": "driveLeftfoot",
      "block": "path",
      "kind": "passive",
-     "role": "base tap to B-CV",
-     "terminals": "base tap to B-CV · screened at 6 V, 0.00036036 W at Rmin"
+     "role": "driveLeft tap to B-CV",
+     "terminals": "driveLeft tap to B-CV · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
-     "id": "negBasein0",
+     "id": "baseweight",
      "block": "path",
      "kind": "passive",
-     "role": "base to negBase virtual ground",
-     "terminals": "base to negBase virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "driveLeft to right plus",
+     "terminals": "driveLeft to right plus · screened at 12 V, 0.00144144 W at Rmin"
     },
     {
-     "id": "negBasefb",
+     "id": "baseratio",
      "block": "path",
      "kind": "passive",
-     "role": "negBase to virtual ground",
-     "terminals": "negBase to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "driveRight to right minus",
+     "terminals": "driveRight to right minus · screened at 12 V, 0.00144144 W at Rmin"
     },
     {
-     "id": "negBasecomp",
+     "id": "gapweight",
      "block": "path",
      "kind": "passive",
-     "role": "negBase across feedback",
-     "terminals": "negBase across feedback · screened at 12 V"
+     "role": "GAP to right plus",
+     "terminals": "GAP to right plus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "driveLeftin0",
+     "id": "gapratio",
      "block": "path",
      "kind": "passive",
-     "role": "negBase to driveLeft virtual ground",
-     "terminals": "negBase to driveLeft virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "GND to right minus",
+     "terminals": "GND to right minus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "driveLeftfb",
+     "id": "cvweight",
      "block": "path",
      "kind": "passive",
-     "role": "driveLeft to virtual ground",
-     "terminals": "driveLeft to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "G-CV to right plus",
+     "terminals": "G-CV to right plus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "driveLeftcomp",
+     "id": "cvratio",
      "block": "path",
      "kind": "passive",
-     "role": "driveLeft across feedback",
-     "terminals": "driveLeft across feedback · screened at 12 V"
+     "role": "GND to right minus",
+     "terminals": "GND to right minus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "negGapin0",
+     "id": "trimweight",
      "block": "path",
      "kind": "passive",
-     "role": "GAP to negGap virtual ground",
-     "terminals": "GAP to negGap virtual ground · screened at 12 V, 0.000291492 W at Rmin"
+     "role": "TRIM to right plus",
+     "terminals": "TRIM to right plus · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
-     "id": "negGapin1",
+     "id": "trimratio",
      "block": "path",
      "kind": "passive",
-     "role": "G-CV to negGap virtual ground",
-     "terminals": "G-CV to negGap virtual ground · screened at 12 V, 0.000291492 W at Rmin"
+     "role": "GND to right minus",
+     "terminals": "GND to right minus · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
-     "id": "negGapin2",
+     "id": "baseLead",
      "block": "path",
      "kind": "passive",
-     "role": "TRIM to negGap virtual ground",
-     "terminals": "TRIM to negGap virtual ground · screened at 12 V, 0.000145455 W at Rmin"
+     "role": "driveLeft to right plus",
+     "terminals": "driveLeft to right plus · screened at 12 V"
     },
     {
-     "id": "negGapfb",
+     "id": "baseComp",
      "block": "path",
      "kind": "passive",
-     "role": "negGap to virtual ground",
-     "terminals": "negGap to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "negGapcomp",
-     "block": "path",
-     "kind": "passive",
-     "role": "negGap across feedback",
-     "terminals": "negGap across feedback · screened at 12 V"
-    },
-    {
-     "id": "driveRightin0",
-     "block": "path",
-     "kind": "passive",
-     "role": "negBase to driveRight virtual ground",
-     "terminals": "negBase to driveRight virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "driveRightin1",
-     "block": "path",
-     "kind": "passive",
-     "role": "negGap to driveRight virtual ground",
-     "terminals": "negGap to driveRight virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "driveRightfb",
-     "block": "path",
-     "kind": "passive",
-     "role": "driveRight to virtual ground",
-     "terminals": "driveRight to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "driveRightcomp",
-     "block": "path",
-     "kind": "passive",
-     "role": "driveRight across feedback",
-     "terminals": "driveRight across feedback · screened at 12 V"
+     "role": "driveRight to right minus",
+     "terminals": "driveRight to right minus · screened at 12 V"
     },
     {
      "id": "leftIatt",
@@ -89920,39 +89774,53 @@
      "terminals": "rightQ loss to rightQ summing node · screened at 5 V, 0.00252525 W at Rmin"
     },
     {
+     "id": "normalLimit",
+     "block": "path",
+     "kind": "passive",
+     "role": "rightNormal to RIGHT normal",
+     "terminals": "rightNormal to RIGHT normal · screened at 6 V, 0.036036 W at Rmin"
+    },
+    {
      "id": "leftblock",
      "block": "path",
      "kind": "passive",
      "role": "leftI to leftAC",
-     "terminals": "leftI to leftAC · screened at 10 V"
+     "terminals": "leftI to leftAC · screened at 12 V"
     },
     {
      "id": "leftreturn",
      "block": "path",
      "kind": "passive",
      "role": "leftAC to GND",
-     "terminals": "leftAC to GND · screened at 10 V, 0.001001 W at Rmin"
+     "terminals": "leftAC to GND · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "rightblock",
      "block": "path",
      "kind": "passive",
-     "role": "rightI to rightAC",
-     "terminals": "rightI to rightAC · screened at 10 V"
+     "role": "ALT to rightAC",
+     "terminals": "ALT to rightAC · screened at 12 V"
     },
     {
      "id": "rightreturn",
      "block": "path",
      "kind": "passive",
      "role": "rightAC to GND",
-     "terminals": "rightAC to GND · screened at 10 V, 0.001001 W at Rmin"
+     "terminals": "rightAC to GND · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
-     "id": "normalLimit",
+     "id": "scaledblock",
      "block": "path",
      "kind": "passive",
-     "role": "rightNormal to RIGHT normal",
-     "terminals": "rightNormal to RIGHT normal · screened at 6 V, 0.036036 W at Rmin"
+     "role": "scaled to scaledAC",
+     "terminals": "scaled to scaledAC · screened at 12 V"
+    },
+    {
+     "id": "scaledreturn",
+     "block": "path",
+     "kind": "passive",
+     "role": "scaledAC to GND",
+     "terminals": "scaledAC to GND · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "pole1series",
@@ -90000,15 +89868,15 @@
      "id": "spilltop",
      "block": "path",
      "kind": "passive",
-     "role": "leftAC to spill tap",
-     "terminals": "leftAC to spill tap · screened at 10 V, 0.001001 W at Rmin"
+     "role": "leftFeed to spill tap",
+     "terminals": "leftFeed to spill tap · screened at 10 V, 0.001001 W at Rmin"
     },
     {
      "id": "spillfoot",
      "block": "path",
      "kind": "passive",
-     "role": "spill tap to ALT",
-     "terminals": "spill tap to ALT · screened at 6 V, 0.00036036 W at Rmin"
+     "role": "spill tap to rightFeed",
+     "terminals": "spill tap to rightFeed · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
      "id": "DIFFin0",
@@ -90450,19 +90318,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "base from + base tap and − base unity feedback"
+       "function": "driveLeft from + driveLeft tap and − driveLeft unity feedback"
       },
       {
        "slot": "7/6/5",
-       "function": "negBase from + GND and − negBase virtual ground"
+       "function": "driveRight from + right plus and − right minus"
       },
       {
        "slot": "8/9/10",
-       "function": "driveLeft from + GND and − driveLeft virtual ground"
+       "function": "leftI from + GND and − leftI summing node"
       },
       {
        "slot": "14/13/12",
-       "function": "negGap from + GND and − negGap virtual ground"
+       "function": "negleftI from + GND and − negleftI virtual ground"
       }
      ],
      "unused": [],
@@ -90477,19 +90345,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "driveRight from + GND and − driveRight virtual ground"
+       "function": "leftIsixth from + leftIsixth tap and − leftIsixth unity feedback"
       },
       {
        "slot": "7/6/5",
-       "function": "leftI from + GND and − leftI summing node"
+       "function": "leftQ from + GND and − leftQ summing node"
       },
       {
        "slot": "8/9/10",
-       "function": "negleftI from + GND and − negleftI virtual ground"
+       "function": "negleftQ from + GND and − negleftQ virtual ground"
       },
       {
        "slot": "14/13/12",
-       "function": "leftIsixth from + leftIsixth tap and − leftIsixth unity feedback"
+       "function": "leftQsixth from + leftQsixth tap and − leftQsixth unity feedback"
       }
      ],
      "unused": [],
@@ -90504,19 +90372,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "leftQ from + GND and − leftQ summing node"
+       "function": "rightI from + GND and − rightI summing node"
       },
       {
        "slot": "7/6/5",
-       "function": "negleftQ from + GND and − negleftQ virtual ground"
+       "function": "negrightI from + GND and − negrightI virtual ground"
       },
       {
        "slot": "8/9/10",
-       "function": "leftQsixth from + leftQsixth tap and − leftQsixth unity feedback"
+       "function": "rightIsixth from + rightIsixth tap and − rightIsixth unity feedback"
       },
       {
        "slot": "14/13/12",
-       "function": "rightI from + GND and − rightI summing node"
+       "function": "rightQ from + GND and − rightQ summing node"
       }
      ],
      "unused": [],
@@ -90531,19 +90399,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "negrightI from + GND and − negrightI virtual ground"
+       "function": "negrightQ from + GND and − negrightQ virtual ground"
       },
       {
        "slot": "7/6/5",
-       "function": "rightIsixth from + rightIsixth tap and − rightIsixth unity feedback"
+       "function": "rightQsixth from + rightQsixth tap and − rightQsixth unity feedback"
       },
       {
        "slot": "8/9/10",
-       "function": "rightQ from + GND and − rightQ summing node"
+       "function": "rightNormal from + rightI and − rightNormal unity feedback"
       },
       {
        "slot": "14/13/12",
-       "function": "negrightQ from + GND and − negrightQ virtual ground"
+       "function": "leftFeed from + leftAC and − leftFeed unity feedback"
       }
      ],
      "unused": [],
@@ -90558,11 +90426,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "rightQsixth from + rightQsixth tap and − rightQsixth unity feedback"
+       "function": "rightFeed from + rightAC and − rightFeed unity feedback"
       },
       {
        "slot": "7/6/5",
-       "function": "rightNormal from + rightAC and − rightNormal unity feedback"
+       "function": "scaledFeed from + scaledAC and − scaledFeed unity feedback"
       },
       {
        "slot": "8/9/10",
@@ -90651,7 +90519,7 @@
      "used": [
       {
        "slot": "product",
-       "function": "scaled = (ALT − GND) × (DRIVE − GND) / 10 V + GND"
+       "function": "scaled = (rightFeed − GND) × (DRIVE − GND) / 10 V + GND"
       }
      ],
      "unused": [],
@@ -90666,7 +90534,7 @@
      "used": [
       {
        "slot": "product",
-       "function": "RAW = (leftAC − GND) × (scaled − GND) / 10 V + GND"
+       "function": "RAW = (leftFeed − GND) × (scaledFeed − GND) / 10 V + GND"
       }
      ],
      "unused": [],
@@ -91967,9 +91835,9 @@
     {
      "id": "L0033",
      "board_role": "engine",
-     "description": "BASE to base tap",
+     "description": "BASE to driveLeft tap",
      "instances": [
-      "basetop"
+      "driveLefttop"
      ],
      "controls": [],
      "qty": 1,
@@ -92000,9 +91868,9 @@
     {
      "id": "L0034",
      "board_role": "engine",
-     "description": "base tap to B-CV",
+     "description": "driveLeft tap to B-CV",
      "instances": [
-      "basefoot"
+      "driveLeftfoot"
      ],
      "controls": [],
      "qty": 1,
@@ -92033,9 +91901,9 @@
     {
      "id": "L0035",
      "board_role": "engine",
-     "description": "base to negBase virtual ground",
+     "description": "driveLeft to right plus",
      "instances": [
-      "negBasein0"
+      "baseweight"
      ],
      "controls": [],
      "qty": 1,
@@ -92066,9 +91934,9 @@
     {
      "id": "L0036",
      "board_role": "engine",
-     "description": "negBase to virtual ground",
+     "description": "driveRight to right minus",
      "instances": [
-      "negBasefb"
+      "baseratio"
      ],
      "controls": [],
      "qty": 1,
@@ -92099,215 +91967,157 @@
     {
      "id": "L0037",
      "board_role": "engine",
-     "description": "negBase across feedback",
+     "description": "GAP to right plus",
      "instances": [
-      "negBasecomp"
+      "gapweight"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0038",
      "board_role": "engine",
-     "description": "negBase to driveLeft virtual ground",
+     "description": "GND to right minus",
      "instances": [
-      "driveLeftin0"
+      "gapratio"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0039",
      "board_role": "engine",
-     "description": "driveLeft to virtual ground",
+     "description": "G-CV to right plus",
      "instances": [
-      "driveLeftfb"
+      "cvweight"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0040",
      "board_role": "engine",
-     "description": "driveLeft across feedback",
+     "description": "GND to right minus",
      "instances": [
-      "driveLeftcomp"
+      "cvratio"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0041",
      "board_role": "engine",
-     "description": "GAP to negGap virtual ground",
+     "description": "TRIM to right plus",
      "instances": [
-      "negGapin0"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "voice-R499kuse",
-      "voice-R499korder"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-07499KL",
-     "suffix": "RC0603FR-07499KL",
-     "package": "0603",
-     "supplier": "LCSC",
-     "order_code": "C131054",
-     "value_spec": "499000 Ω",
-     "tolerance": "±1%",
-     "rating": "100 mW, 75 V",
-     "assembly": "unresolved",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "Process unqualified",
-       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Package or stress approval outstanding",
-       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
-      }
-     ],
-     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
-    },
-    {
-     "id": "L0042",
-     "board_role": "engine",
-     "description": "G-CV to negGap virtual ground",
-     "instances": [
-      "negGapin1"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "voice-R499kuse",
-      "voice-R499korder"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-07499KL",
-     "suffix": "RC0603FR-07499KL",
-     "package": "0603",
-     "supplier": "LCSC",
-     "order_code": "C131054",
-     "value_spec": "499000 Ω",
-     "tolerance": "±1%",
-     "rating": "100 mW, 75 V",
-     "assembly": "unresolved",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "Process unqualified",
-       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Package or stress approval outstanding",
-       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
-      }
-     ],
-     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
-    },
-    {
-     "id": "L0043",
-     "board_role": "engine",
-     "description": "TRIM to negGap virtual ground",
-     "instances": [
-      "negGapin2"
+      "trimweight"
      ],
      "controls": [],
      "qty": 1,
@@ -92336,205 +92146,106 @@
      ]
     },
     {
-     "id": "L0044",
+     "id": "L0042",
      "board_role": "engine",
-     "description": "negGap to virtual ground",
+     "description": "GND to right minus",
      "instances": [
-      "negGapfb"
+      "trimratio"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "src-rc0603fr-071ml-ds",
+      "src-rc0603fr-071ml-jlcpcb",
+      "design-C105578"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-071ML",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RC0603FR-071ML",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C105578",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0043",
+     "board_role": "engine",
+     "description": "driveLeft to right plus",
+     "instances": [
+      "baseLead"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0044",
+     "board_role": "engine",
+     "description": "driveRight to right minus",
+     "instances": [
+      "baseComp"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
       }
      ]
     },
     {
      "id": "L0045",
-     "board_role": "engine",
-     "description": "negGap across feedback",
-     "instances": [
-      "negGapcomp"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
-     "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0046",
-     "board_role": "engine",
-     "description": "negBase to driveRight virtual ground",
-     "instances": [
-      "driveRightin0"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0047",
-     "board_role": "engine",
-     "description": "negGap to driveRight virtual ground",
-     "instances": [
-      "driveRightin1"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0048",
-     "board_role": "engine",
-     "description": "driveRight to virtual ground",
-     "instances": [
-      "driveRightfb"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0049",
-     "board_role": "engine",
-     "description": "driveRight across feedback",
-     "instances": [
-      "driveRightcomp"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
-     "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0050",
      "board_role": "engine",
      "description": "leftQ to leftI differential tap",
      "instances": [
@@ -92571,7 +92282,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0051",
+     "id": "L0046",
      "board_role": "engine",
      "description": "leftI differential tap to GND",
      "instances": [
@@ -92604,7 +92315,7 @@
      ]
     },
     {
-     "id": "L0052",
+     "id": "L0047",
      "board_role": "engine",
      "description": "leftI reference to GND",
      "instances": [
@@ -92637,7 +92348,7 @@
      ]
     },
     {
-     "id": "L0053",
+     "id": "L0048",
      "board_role": "engine",
      "description": "−REF to +REF, wiper leftI trim",
      "instances": [
@@ -92680,7 +92391,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0054",
+     "id": "L0049",
      "board_role": "engine",
      "description": "leftI trim to leftI reference",
      "instances": [
@@ -92717,7 +92428,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0055",
+     "id": "L0050",
      "board_role": "engine",
      "description": "driveLeft to leftI Iabc",
      "instances": [
@@ -92750,7 +92461,7 @@
      ]
     },
     {
-     "id": "L0056",
+     "id": "L0051",
      "board_role": "engine",
      "description": "driveLeft to leftI Iabc, parallel bias correction",
      "instances": [
@@ -92783,7 +92494,7 @@
      ]
     },
     {
-     "id": "L0057",
+     "id": "L0052",
      "board_role": "engine",
      "description": "leftI to leftI summing node, select four matched",
      "instances": [
@@ -92816,7 +92527,7 @@
      ]
     },
     {
-     "id": "L0058",
+     "id": "L0053",
      "board_role": "engine",
      "description": "leftI to negleftI virtual ground",
      "instances": [
@@ -92849,7 +92560,7 @@
      ]
     },
     {
-     "id": "L0059",
+     "id": "L0054",
      "board_role": "engine",
      "description": "negleftI to virtual ground",
      "instances": [
@@ -92882,7 +92593,7 @@
      ]
     },
     {
-     "id": "L0060",
+     "id": "L0055",
      "board_role": "engine",
      "description": "negleftI across feedback",
      "instances": [
@@ -92915,7 +92626,7 @@
      ]
     },
     {
-     "id": "L0061",
+     "id": "L0056",
      "board_role": "engine",
      "description": "negleftI to leftI summing node",
      "instances": [
@@ -92948,7 +92659,7 @@
      ]
     },
     {
-     "id": "L0062",
+     "id": "L0057",
      "board_role": "engine",
      "description": "leftI to leftIsixth tap",
      "instances": [
@@ -92981,7 +92692,7 @@
      ]
     },
     {
-     "id": "L0063",
+     "id": "L0058",
      "board_role": "engine",
      "description": "leftIsixth tap to GND",
      "instances": [
@@ -93014,7 +92725,7 @@
      ]
     },
     {
-     "id": "L0064",
+     "id": "L0059",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -93052,7 +92763,7 @@
      ]
     },
     {
-     "id": "L0065",
+     "id": "L0060",
      "board_role": "engine",
      "description": "leftI loss to leftI summing node",
      "instances": [
@@ -93085,7 +92796,7 @@
      ]
     },
     {
-     "id": "L0066",
+     "id": "L0061",
      "board_role": "engine",
      "description": "leftI to leftQ differential tap",
      "instances": [
@@ -93122,7 +92833,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0067",
+     "id": "L0062",
      "board_role": "engine",
      "description": "leftQ differential tap to GND",
      "instances": [
@@ -93155,7 +92866,7 @@
      ]
     },
     {
-     "id": "L0068",
+     "id": "L0063",
      "board_role": "engine",
      "description": "leftQ reference to GND",
      "instances": [
@@ -93188,7 +92899,7 @@
      ]
     },
     {
-     "id": "L0069",
+     "id": "L0064",
      "board_role": "engine",
      "description": "−REF to +REF, wiper leftQ trim",
      "instances": [
@@ -93231,7 +92942,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0070",
+     "id": "L0065",
      "board_role": "engine",
      "description": "leftQ trim to leftQ reference",
      "instances": [
@@ -93268,7 +92979,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0071",
+     "id": "L0066",
      "board_role": "engine",
      "description": "driveLeft to leftQ Iabc",
      "instances": [
@@ -93301,7 +93012,7 @@
      ]
     },
     {
-     "id": "L0072",
+     "id": "L0067",
      "board_role": "engine",
      "description": "driveLeft to leftQ Iabc, parallel bias correction",
      "instances": [
@@ -93334,7 +93045,7 @@
      ]
     },
     {
-     "id": "L0073",
+     "id": "L0068",
      "board_role": "engine",
      "description": "leftQ to leftQ summing node, select four matched",
      "instances": [
@@ -93367,7 +93078,7 @@
      ]
     },
     {
-     "id": "L0074",
+     "id": "L0069",
      "board_role": "engine",
      "description": "leftQ to negleftQ virtual ground",
      "instances": [
@@ -93400,7 +93111,7 @@
      ]
     },
     {
-     "id": "L0075",
+     "id": "L0070",
      "board_role": "engine",
      "description": "negleftQ to virtual ground",
      "instances": [
@@ -93433,7 +93144,7 @@
      ]
     },
     {
-     "id": "L0076",
+     "id": "L0071",
      "board_role": "engine",
      "description": "negleftQ across feedback",
      "instances": [
@@ -93466,7 +93177,7 @@
      ]
     },
     {
-     "id": "L0077",
+     "id": "L0072",
      "board_role": "engine",
      "description": "negleftQ to leftQ summing node",
      "instances": [
@@ -93499,7 +93210,7 @@
      ]
     },
     {
-     "id": "L0078",
+     "id": "L0073",
      "board_role": "engine",
      "description": "leftQ to leftQsixth tap",
      "instances": [
@@ -93532,7 +93243,7 @@
      ]
     },
     {
-     "id": "L0079",
+     "id": "L0074",
      "board_role": "engine",
      "description": "leftQsixth tap to GND",
      "instances": [
@@ -93565,7 +93276,7 @@
      ]
     },
     {
-     "id": "L0080",
+     "id": "L0075",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -93603,7 +93314,7 @@
      ]
     },
     {
-     "id": "L0081",
+     "id": "L0076",
      "board_role": "engine",
      "description": "leftQ loss to leftQ summing node",
      "instances": [
@@ -93636,7 +93347,7 @@
      ]
     },
     {
-     "id": "L0082",
+     "id": "L0077",
      "board_role": "engine",
      "description": "rightQ to rightI differential tap",
      "instances": [
@@ -93673,7 +93384,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0083",
+     "id": "L0078",
      "board_role": "engine",
      "description": "rightI differential tap to GND",
      "instances": [
@@ -93706,7 +93417,7 @@
      ]
     },
     {
-     "id": "L0084",
+     "id": "L0079",
      "board_role": "engine",
      "description": "rightI reference to GND",
      "instances": [
@@ -93739,7 +93450,7 @@
      ]
     },
     {
-     "id": "L0085",
+     "id": "L0080",
      "board_role": "engine",
      "description": "−REF to +REF, wiper rightI trim",
      "instances": [
@@ -93782,7 +93493,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0086",
+     "id": "L0081",
      "board_role": "engine",
      "description": "rightI trim to rightI reference",
      "instances": [
@@ -93819,7 +93530,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0087",
+     "id": "L0082",
      "board_role": "engine",
      "description": "driveRight to rightI Iabc",
      "instances": [
@@ -93852,7 +93563,7 @@
      ]
     },
     {
-     "id": "L0088",
+     "id": "L0083",
      "board_role": "engine",
      "description": "driveRight to rightI Iabc, parallel bias correction",
      "instances": [
@@ -93885,7 +93596,7 @@
      ]
     },
     {
-     "id": "L0089",
+     "id": "L0084",
      "board_role": "engine",
      "description": "rightI to rightI summing node, select four matched",
      "instances": [
@@ -93918,7 +93629,7 @@
      ]
     },
     {
-     "id": "L0090",
+     "id": "L0085",
      "board_role": "engine",
      "description": "rightI to negrightI virtual ground",
      "instances": [
@@ -93951,7 +93662,7 @@
      ]
     },
     {
-     "id": "L0091",
+     "id": "L0086",
      "board_role": "engine",
      "description": "negrightI to virtual ground",
      "instances": [
@@ -93984,7 +93695,7 @@
      ]
     },
     {
-     "id": "L0092",
+     "id": "L0087",
      "board_role": "engine",
      "description": "negrightI across feedback",
      "instances": [
@@ -94017,7 +93728,7 @@
      ]
     },
     {
-     "id": "L0093",
+     "id": "L0088",
      "board_role": "engine",
      "description": "negrightI to rightI summing node",
      "instances": [
@@ -94050,7 +93761,7 @@
      ]
     },
     {
-     "id": "L0094",
+     "id": "L0089",
      "board_role": "engine",
      "description": "rightI to rightIsixth tap",
      "instances": [
@@ -94083,7 +93794,7 @@
      ]
     },
     {
-     "id": "L0095",
+     "id": "L0090",
      "board_role": "engine",
      "description": "rightIsixth tap to GND",
      "instances": [
@@ -94116,7 +93827,7 @@
      ]
     },
     {
-     "id": "L0096",
+     "id": "L0091",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -94154,7 +93865,7 @@
      ]
     },
     {
-     "id": "L0097",
+     "id": "L0092",
      "board_role": "engine",
      "description": "rightI loss to rightI summing node",
      "instances": [
@@ -94187,7 +93898,7 @@
      ]
     },
     {
-     "id": "L0098",
+     "id": "L0093",
      "board_role": "engine",
      "description": "rightI to rightQ differential tap",
      "instances": [
@@ -94224,7 +93935,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0099",
+     "id": "L0094",
      "board_role": "engine",
      "description": "rightQ differential tap to GND",
      "instances": [
@@ -94257,7 +93968,7 @@
      ]
     },
     {
-     "id": "L0100",
+     "id": "L0095",
      "board_role": "engine",
      "description": "rightQ reference to GND",
      "instances": [
@@ -94290,7 +94001,7 @@
      ]
     },
     {
-     "id": "L0101",
+     "id": "L0096",
      "board_role": "engine",
      "description": "−REF to +REF, wiper rightQ trim",
      "instances": [
@@ -94333,7 +94044,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0102",
+     "id": "L0097",
      "board_role": "engine",
      "description": "rightQ trim to rightQ reference",
      "instances": [
@@ -94370,7 +94081,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0103",
+     "id": "L0098",
      "board_role": "engine",
      "description": "driveRight to rightQ Iabc",
      "instances": [
@@ -94403,7 +94114,7 @@
      ]
     },
     {
-     "id": "L0104",
+     "id": "L0099",
      "board_role": "engine",
      "description": "driveRight to rightQ Iabc, parallel bias correction",
      "instances": [
@@ -94436,7 +94147,7 @@
      ]
     },
     {
-     "id": "L0105",
+     "id": "L0100",
      "board_role": "engine",
      "description": "rightQ to rightQ summing node, select four matched",
      "instances": [
@@ -94469,7 +94180,7 @@
      ]
     },
     {
-     "id": "L0106",
+     "id": "L0101",
      "board_role": "engine",
      "description": "rightQ to negrightQ virtual ground",
      "instances": [
@@ -94502,7 +94213,7 @@
      ]
     },
     {
-     "id": "L0107",
+     "id": "L0102",
      "board_role": "engine",
      "description": "negrightQ to virtual ground",
      "instances": [
@@ -94535,7 +94246,7 @@
      ]
     },
     {
-     "id": "L0108",
+     "id": "L0103",
      "board_role": "engine",
      "description": "negrightQ across feedback",
      "instances": [
@@ -94568,7 +94279,7 @@
      ]
     },
     {
-     "id": "L0109",
+     "id": "L0104",
      "board_role": "engine",
      "description": "negrightQ to rightQ summing node",
      "instances": [
@@ -94601,7 +94312,7 @@
      ]
     },
     {
-     "id": "L0110",
+     "id": "L0105",
      "board_role": "engine",
      "description": "rightQ to rightQsixth tap",
      "instances": [
@@ -94634,7 +94345,7 @@
      ]
     },
     {
-     "id": "L0111",
+     "id": "L0106",
      "board_role": "engine",
      "description": "rightQsixth tap to GND",
      "instances": [
@@ -94667,7 +94378,7 @@
      ]
     },
     {
-     "id": "L0112",
+     "id": "L0107",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -94705,7 +94416,7 @@
      ]
     },
     {
-     "id": "L0113",
+     "id": "L0108",
      "board_role": "engine",
      "description": "rightQ loss to rightQ summing node",
      "instances": [
@@ -94738,139 +94449,7 @@
      ]
     },
     {
-     "id": "L0114",
-     "board_role": "engine",
-     "description": "leftI to leftAC",
-     "instances": [
-      "leftblock"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-cc0603krx7r9bb104-ds",
-      "src-cc0603krx7r9bb104-jlcpcb",
-      "design-C14663"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603KRX7R9BB104",
-     "package": "0603",
-     "value_spec": "100n 50V X7R",
-     "tolerance": "10%",
-     "rating": "50 V",
-     "suffix": "CC0603KRX7R9BB104",
-     "supplier": "JLCPCB",
-     "order_code": "C14663",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
-       "resolve": "Confirm exact package, process and service for C14663 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0115",
-     "board_role": "engine",
-     "description": "leftAC to GND",
-     "instances": [
-      "leftreturn"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0116",
-     "board_role": "engine",
-     "description": "rightI to rightAC",
-     "instances": [
-      "rightblock"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-cc0603krx7r9bb104-ds",
-      "src-cc0603krx7r9bb104-jlcpcb",
-      "design-C14663"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603KRX7R9BB104",
-     "package": "0603",
-     "value_spec": "100n 50V X7R",
-     "tolerance": "10%",
-     "rating": "50 V",
-     "suffix": "CC0603KRX7R9BB104",
-     "supplier": "JLCPCB",
-     "order_code": "C14663",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
-       "resolve": "Confirm exact package, process and service for C14663 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0117",
-     "board_role": "engine",
-     "description": "rightAC to GND",
-     "instances": [
-      "rightreturn"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0118",
+     "id": "L0109",
      "board_role": "engine",
      "description": "rightNormal to RIGHT normal",
      "instances": [
@@ -94903,7 +94482,205 @@
      ]
     },
     {
-     "id": "L0119",
+     "id": "L0110",
+     "board_role": "engine",
+     "description": "leftI to leftAC",
+     "instances": [
+      "leftblock"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0111",
+     "board_role": "engine",
+     "description": "leftAC to GND",
+     "instances": [
+      "leftreturn"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0112",
+     "board_role": "engine",
+     "description": "ALT to rightAC",
+     "instances": [
+      "rightblock"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0113",
+     "board_role": "engine",
+     "description": "rightAC to GND",
+     "instances": [
+      "rightreturn"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0114",
+     "board_role": "engine",
+     "description": "scaled to scaledAC",
+     "instances": [
+      "scaledblock"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0115",
+     "board_role": "engine",
+     "description": "scaledAC to GND",
+     "instances": [
+      "scaledreturn"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0116",
      "board_role": "engine",
      "description": "RAW to pole1 tap",
      "instances": [
@@ -94936,7 +94713,7 @@
      ]
     },
     {
-     "id": "L0120",
+     "id": "L0117",
      "board_role": "engine",
      "description": "pole1 tap to GND",
      "instances": [
@@ -94969,7 +94746,7 @@
      ]
     },
     {
-     "id": "L0121",
+     "id": "L0118",
      "board_role": "engine",
      "description": "pole1 to pole2 tap",
      "instances": [
@@ -95002,7 +94779,7 @@
      ]
     },
     {
-     "id": "L0122",
+     "id": "L0119",
      "board_role": "engine",
      "description": "pole2 tap to GND",
      "instances": [
@@ -95035,7 +94812,7 @@
      ]
     },
     {
-     "id": "L0123",
+     "id": "L0120",
      "board_role": "engine",
      "description": "pole2 to pole3 tap",
      "instances": [
@@ -95068,7 +94845,7 @@
      ]
     },
     {
-     "id": "L0124",
+     "id": "L0121",
      "board_role": "engine",
      "description": "pole3 tap to GND",
      "instances": [
@@ -95101,9 +94878,9 @@
      ]
     },
     {
-     "id": "L0125",
+     "id": "L0122",
      "board_role": "engine",
-     "description": "leftAC to spill tap",
+     "description": "leftFeed to spill tap",
      "instances": [
       "spilltop"
      ],
@@ -95134,9 +94911,9 @@
      ]
     },
     {
-     "id": "L0126",
+     "id": "L0123",
      "board_role": "engine",
-     "description": "spill tap to ALT",
+     "description": "spill tap to rightFeed",
      "instances": [
       "spillfoot"
      ],
@@ -95167,7 +94944,7 @@
      ]
     },
     {
-     "id": "L0127",
+     "id": "L0124",
      "board_role": "engine",
      "description": "pole3 to DIFF virtual ground",
      "instances": [
@@ -95200,7 +94977,7 @@
      ]
     },
     {
-     "id": "L0128",
+     "id": "L0125",
      "board_role": "engine",
      "description": "leak to DIFF virtual ground",
      "instances": [
@@ -95233,7 +95010,7 @@
      ]
     },
     {
-     "id": "L0129",
+     "id": "L0126",
      "board_role": "engine",
      "description": "DIFF to virtual ground",
      "instances": [
@@ -95266,7 +95043,7 @@
      ]
     },
     {
-     "id": "L0130",
+     "id": "L0127",
      "board_role": "engine",
      "description": "DIFF across feedback",
      "instances": [
@@ -95299,7 +95076,7 @@
      ]
     },
     {
-     "id": "L0131",
+     "id": "L0128",
      "board_role": "front",
      "description": "handsamp1 VCC bypass to GND",
      "instances": [
@@ -95332,7 +95109,7 @@
      ]
     },
     {
-     "id": "L0132",
+     "id": "L0129",
      "board_role": "front",
      "description": "handsamp1 VEE bypass to GND",
      "instances": [
@@ -95365,7 +95142,7 @@
      ]
     },
     {
-     "id": "L0133",
+     "id": "L0130",
      "board_role": "front",
      "description": "amp function",
      "instances": [
@@ -95398,7 +95175,7 @@
      ]
     },
     {
-     "id": "L0134",
+     "id": "L0131",
      "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
@@ -95431,7 +95208,7 @@
      ]
     },
     {
-     "id": "L0135",
+     "id": "L0132",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -95464,7 +95241,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0133",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -95497,7 +95274,7 @@
      ]
     },
     {
-     "id": "L0137",
+     "id": "L0134",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -95530,7 +95307,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0135",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -95563,7 +95340,7 @@
      ]
     },
     {
-     "id": "L0139",
+     "id": "L0136",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -95596,7 +95373,7 @@
      ]
     },
     {
-     "id": "L0140",
+     "id": "L0137",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -95629,7 +95406,7 @@
      ]
     },
     {
-     "id": "L0141",
+     "id": "L0138",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -95662,7 +95439,7 @@
      ]
     },
     {
-     "id": "L0142",
+     "id": "L0139",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -95695,7 +95472,7 @@
      ]
     },
     {
-     "id": "L0143",
+     "id": "L0140",
      "board_role": "engine",
      "description": "pathamp4 VCC bypass to GND",
      "instances": [
@@ -95728,7 +95505,7 @@
      ]
     },
     {
-     "id": "L0144",
+     "id": "L0141",
      "board_role": "engine",
      "description": "pathamp4 VEE bypass to GND",
      "instances": [
@@ -95761,7 +95538,7 @@
      ]
     },
     {
-     "id": "L0145",
+     "id": "L0142",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -95794,7 +95571,7 @@
      ]
     },
     {
-     "id": "L0146",
+     "id": "L0143",
      "board_role": "engine",
      "description": "pathamp5 VCC bypass to GND",
      "instances": [
@@ -95827,7 +95604,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0144",
      "board_role": "engine",
      "description": "pathamp5 VEE bypass to GND",
      "instances": [
@@ -95860,7 +95637,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0145",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -95893,7 +95670,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0146",
      "board_role": "engine",
      "description": "pathamp6 VCC bypass to GND",
      "instances": [
@@ -95926,7 +95703,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0147",
      "board_role": "engine",
      "description": "pathamp6 VEE bypass to GND",
      "instances": [
@@ -95959,7 +95736,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0148",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -95992,7 +95769,7 @@
      ]
     },
     {
-     "id": "L0152",
+     "id": "L0149",
      "board_role": "engine",
      "description": "pathota1 VCC bypass to GND",
      "instances": [
@@ -96025,7 +95802,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0150",
      "board_role": "engine",
      "description": "pathota1 VEE bypass to GND",
      "instances": [
@@ -96058,7 +95835,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0151",
      "board_role": "engine",
      "description": "ota function",
      "instances": [
@@ -96090,7 +95867,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0152",
      "board_role": "engine",
      "description": "pathota2 VCC bypass to GND",
      "instances": [
@@ -96123,7 +95900,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0153",
      "board_role": "engine",
      "description": "pathota2 VEE bypass to GND",
      "instances": [
@@ -96156,7 +95933,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0154",
      "board_role": "engine",
      "description": "ota function",
      "instances": [
@@ -96188,7 +95965,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0155",
      "board_role": "engine",
      "description": "pathmul1 VCC bypass to GND",
      "instances": [
@@ -96221,7 +95998,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0156",
      "board_role": "engine",
      "description": "pathmul1 VEE bypass to GND",
      "instances": [
@@ -96254,7 +96031,7 @@
      ]
     },
     {
-     "id": "L0160",
+     "id": "L0157",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -96286,7 +96063,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0161",
+     "id": "L0158",
      "board_role": "engine",
      "description": "pathmul2 VCC bypass to GND",
      "instances": [
@@ -96319,7 +96096,7 @@
      ]
     },
     {
-     "id": "L0162",
+     "id": "L0159",
      "board_role": "engine",
      "description": "pathmul2 VEE bypass to GND",
      "instances": [
@@ -96352,7 +96129,7 @@
      ]
     },
     {
-     "id": "L0163",
+     "id": "L0160",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -96384,7 +96161,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0164",
+     "id": "L0161",
      "board_role": "engine",
      "description": "pathmul3 VCC bypass to GND",
      "instances": [
@@ -96417,7 +96194,7 @@
      ]
     },
     {
-     "id": "L0165",
+     "id": "L0162",
      "board_role": "engine",
      "description": "pathmul3 VEE bypass to GND",
      "instances": [
@@ -96450,7 +96227,7 @@
      ]
     },
     {
-     "id": "L0166",
+     "id": "L0163",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -96482,7 +96259,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     }
    ],
-   "fitted": 205,
+   "fitted": 202,
    "extras": [
     {
      "id": "knobs",
@@ -97590,6 +97367,13 @@
     "assumptions": "In order of fitted types only. OPA4197IPWR, LM13700MX/NOPB, AD633ARZ-R7"
    },
    {
+    "subject": "Loaded carrier feed",
+    "formula": "40 nA × 51.051 kΩ + 0.25 mV + 55 µA × 10 Ω + 0.005 mV",
+    "result": 2.848,
+    "units": "mV",
+    "assumptions": "Rounded-up conditional limit after 100 ms. Verify each feed ≤10 mV with loads attached"
+   },
+   {
     "subject": "OTA bias reserve",
     "formula": "4 × 1.1",
     "result": 4.4,
@@ -97883,7 +97667,7 @@
      "board": "engine",
      "domain": "analog",
      "purpose": "Separate the two frequency products",
-     "behavior": "Block internal carrier DC before both branches. With measured 4 V peaks at the product path and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band. Take SUM directly from RAW through two buffered 10 nF series, 4.7 kΩ shunt poles. LEAK does not reach this branch.",
+     "behavior": "Buffer each 51 kΩ carrier return before splitting to DRIVE or RAW and spill. Block and buffer the scaled product again before RAW. With measured 4 V peaks at the product path and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band. Take SUM directly from RAW through two buffered 10 nF series, 4.7 kΩ shunt poles. LEAK does not reach this branch.",
      "topology": "Two OTA quadrature loops, drive multiplier and product multiplier, three buffered low-pass sections and an independent leak feed.",
      "instances": [
       "mate7.socket",
@@ -97892,23 +97676,18 @@
       "mate15.socket",
       "mate18.socket",
       "mate21.socket",
-      "basetop",
-      "basefoot",
-      "negBasein0",
-      "negBasefb",
-      "negBasecomp",
-      "driveLeftin0",
-      "driveLeftfb",
-      "driveLeftcomp",
-      "negGapin0",
-      "negGapin1",
-      "negGapin2",
-      "negGapfb",
-      "negGapcomp",
-      "driveRightin0",
-      "driveRightin1",
-      "driveRightfb",
-      "driveRightcomp",
+      "driveLefttop",
+      "driveLeftfoot",
+      "baseweight",
+      "baseratio",
+      "gapweight",
+      "gapratio",
+      "cvweight",
+      "cvratio",
+      "trimweight",
+      "trimratio",
+      "baseLead",
+      "baseComp",
       "leftIatt",
       "leftIfoot",
       "leftImatch",
@@ -97977,6 +97756,8 @@
       "leftreturn",
       "rightblock",
       "rightreturn",
+      "scaledblock",
+      "scaledreturn",
       "pole1series",
       "pole1return",
       "pole2series",
@@ -98261,7 +98042,7 @@
    "timing": "Continuous. Tune the carriers to 3.5…5 kHz and keep their difference below 500 Hz for useful separation.",
    "startup": "Bring up both rails together. Discard the first second and wait for stable outputs.",
    "reset": "Null all four OTA inputs at service, checking both axis centres throughout the sweep. Allow startup and warmup before tuning by ear or counter. No retrigger or stored phase.",
-   "simultaneous": "BASE and B-CV set both bias currents. Right adds 100/499 × (GAP + G-CV) and 0.1 × TRIM volts. DRIVE scales the product only. Take SUM directly from RAW through two buffered 10 nF series, 4.7 kΩ shunt poles. LEAK does not reach this branch.",
+   "simultaneous": "BASE and B-CV set both bias currents. A matched noninverting summer adds 100/499 × (GAP + G-CV) and 0.1 × TRIM volts to the right drive. DRIVE scales the product only. Take SUM directly from RAW through two buffered 10 nF series, 4.7 kΩ shunt poles. LEAK does not reach this branch.",
    "clipping": "Excessive difference rolls off. Excess input or leakage can clip the product path.",
    "inactive": "At zero DRIVE the ideal product disappears but LEAK still passes both carriers. Exact unison can produce DC.",
    "failure": "Low-frequency bleed defeats separation. Discard output on rail loss or a sustained short.",
@@ -98747,123 +98528,88 @@
      "terminals": "BASE buffer to B-CV normal · screened at 6 V, 0.036036 W at Rmin"
     },
     {
-     "id": "basetop",
+     "id": "driveLefttop",
      "block": "path",
      "kind": "passive",
-     "role": "BASE to base tap",
-     "terminals": "BASE to base tap · screened at 10 V, 0.001001 W at Rmin"
+     "role": "BASE to driveLeft tap",
+     "terminals": "BASE to driveLeft tap · screened at 10 V, 0.001001 W at Rmin"
     },
     {
-     "id": "basefoot",
+     "id": "driveLeftfoot",
      "block": "path",
      "kind": "passive",
-     "role": "base tap to B-CV",
-     "terminals": "base tap to B-CV · screened at 6 V, 0.00036036 W at Rmin"
+     "role": "driveLeft tap to B-CV",
+     "terminals": "driveLeft tap to B-CV · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
-     "id": "negBasein0",
+     "id": "baseweight",
      "block": "path",
      "kind": "passive",
-     "role": "base to negBase virtual ground",
-     "terminals": "base to negBase virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "driveLeft to right plus",
+     "terminals": "driveLeft to right plus · screened at 12 V, 0.00144144 W at Rmin"
     },
     {
-     "id": "negBasefb",
+     "id": "baseratio",
      "block": "path",
      "kind": "passive",
-     "role": "negBase to virtual ground",
-     "terminals": "negBase to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "driveRight to right minus",
+     "terminals": "driveRight to right minus · screened at 12 V, 0.00144144 W at Rmin"
     },
     {
-     "id": "negBasecomp",
+     "id": "gapweight",
      "block": "path",
      "kind": "passive",
-     "role": "negBase across feedback",
-     "terminals": "negBase across feedback · screened at 12 V"
+     "role": "GAP to right plus",
+     "terminals": "GAP to right plus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "driveLeftin0",
+     "id": "gapratio",
      "block": "path",
      "kind": "passive",
-     "role": "negBase to driveLeft virtual ground",
-     "terminals": "negBase to driveLeft virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "GND to right minus",
+     "terminals": "GND to right minus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "driveLeftfb",
+     "id": "cvweight",
      "block": "path",
      "kind": "passive",
-     "role": "driveLeft to virtual ground",
-     "terminals": "driveLeft to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
+     "role": "G-CV to right plus",
+     "terminals": "G-CV to right plus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "driveLeftcomp",
+     "id": "cvratio",
      "block": "path",
      "kind": "passive",
-     "role": "driveLeft across feedback",
-     "terminals": "driveLeft across feedback · screened at 12 V"
+     "role": "GND to right minus",
+     "terminals": "GND to right minus · screened at 12 V, 0.000291492 W at Rmin"
     },
     {
-     "id": "negGapin0",
+     "id": "trimweight",
      "block": "path",
      "kind": "passive",
-     "role": "GAP to negGap virtual ground",
-     "terminals": "GAP to negGap virtual ground · screened at 12 V, 0.000291492 W at Rmin"
+     "role": "TRIM to right plus",
+     "terminals": "TRIM to right plus · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
-     "id": "negGapin1",
+     "id": "trimratio",
      "block": "path",
      "kind": "passive",
-     "role": "G-CV to negGap virtual ground",
-     "terminals": "G-CV to negGap virtual ground · screened at 12 V, 0.000291492 W at Rmin"
+     "role": "GND to right minus",
+     "terminals": "GND to right minus · screened at 12 V, 0.000145455 W at Rmin"
     },
     {
-     "id": "negGapin2",
+     "id": "baseLead",
      "block": "path",
      "kind": "passive",
-     "role": "TRIM to negGap virtual ground",
-     "terminals": "TRIM to negGap virtual ground · screened at 12 V, 0.000145455 W at Rmin"
+     "role": "driveLeft to right plus",
+     "terminals": "driveLeft to right plus · screened at 12 V"
     },
     {
-     "id": "negGapfb",
+     "id": "baseComp",
      "block": "path",
      "kind": "passive",
-     "role": "negGap to virtual ground",
-     "terminals": "negGap to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "negGapcomp",
-     "block": "path",
-     "kind": "passive",
-     "role": "negGap across feedback",
-     "terminals": "negGap across feedback · screened at 12 V"
-    },
-    {
-     "id": "driveRightin0",
-     "block": "path",
-     "kind": "passive",
-     "role": "negBase to driveRight virtual ground",
-     "terminals": "negBase to driveRight virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "driveRightin1",
-     "block": "path",
-     "kind": "passive",
-     "role": "negGap to driveRight virtual ground",
-     "terminals": "negGap to driveRight virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "driveRightfb",
-     "block": "path",
-     "kind": "passive",
-     "role": "driveRight to virtual ground",
-     "terminals": "driveRight to virtual ground · screened at 12 V, 0.00144144 W at Rmin"
-    },
-    {
-     "id": "driveRightcomp",
-     "block": "path",
-     "kind": "passive",
-     "role": "driveRight across feedback",
-     "terminals": "driveRight across feedback · screened at 12 V"
+     "role": "driveRight to right minus",
+     "terminals": "driveRight to right minus · screened at 12 V"
     },
     {
      "id": "leftIatt",
@@ -99318,28 +99064,42 @@
      "block": "path",
      "kind": "passive",
      "role": "leftI to leftAC",
-     "terminals": "leftI to leftAC · screened at 10 V"
+     "terminals": "leftI to leftAC · screened at 12 V"
     },
     {
      "id": "leftreturn",
      "block": "path",
      "kind": "passive",
      "role": "leftAC to GND",
-     "terminals": "leftAC to GND · screened at 10 V, 0.001001 W at Rmin"
+     "terminals": "leftAC to GND · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "rightblock",
      "block": "path",
      "kind": "passive",
      "role": "rightI to rightAC",
-     "terminals": "rightI to rightAC · screened at 10 V"
+     "terminals": "rightI to rightAC · screened at 12 V"
     },
     {
      "id": "rightreturn",
      "block": "path",
      "kind": "passive",
      "role": "rightAC to GND",
-     "terminals": "rightAC to GND · screened at 10 V, 0.001001 W at Rmin"
+     "terminals": "rightAC to GND · screened at 12 V, 0.00282636 W at Rmin"
+    },
+    {
+     "id": "scaledblock",
+     "block": "path",
+     "kind": "passive",
+     "role": "scaled to scaledAC",
+     "terminals": "scaled to scaledAC · screened at 12 V"
+    },
+    {
+     "id": "scaledreturn",
+     "block": "path",
+     "kind": "passive",
+     "role": "scaledAC to GND",
+     "terminals": "scaledAC to GND · screened at 12 V, 0.00282636 W at Rmin"
     },
     {
      "id": "pole1series",
@@ -99387,15 +99147,15 @@
      "id": "spilltop",
      "block": "path",
      "kind": "passive",
-     "role": "leftAC to spill tap",
-     "terminals": "leftAC to spill tap · screened at 10 V, 0.001001 W at Rmin"
+     "role": "leftFeed to spill tap",
+     "terminals": "leftFeed to spill tap · screened at 10 V, 0.001001 W at Rmin"
     },
     {
      "id": "spillfoot",
      "block": "path",
      "kind": "passive",
-     "role": "spill tap to rightAC",
-     "terminals": "spill tap to rightAC · screened at 6 V, 0.00036036 W at Rmin"
+     "role": "spill tap to rightFeed",
+     "terminals": "spill tap to rightFeed · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
      "id": "DIFFin0",
@@ -99865,19 +99625,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "base from + base tap and − base unity feedback"
+       "function": "driveLeft from + driveLeft tap and − driveLeft unity feedback"
       },
       {
        "slot": "7/6/5",
-       "function": "negBase from + GND and − negBase virtual ground"
+       "function": "driveRight from + right plus and − right minus"
       },
       {
        "slot": "8/9/10",
-       "function": "driveLeft from + GND and − driveLeft virtual ground"
+       "function": "leftI from + GND and − leftI summing node"
       },
       {
        "slot": "14/13/12",
-       "function": "negGap from + GND and − negGap virtual ground"
+       "function": "negleftI from + GND and − negleftI virtual ground"
       }
      ],
      "unused": [],
@@ -99892,19 +99652,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "driveRight from + GND and − driveRight virtual ground"
+       "function": "leftIsixth from + leftIsixth tap and − leftIsixth unity feedback"
       },
       {
        "slot": "7/6/5",
-       "function": "leftI from + GND and − leftI summing node"
+       "function": "leftQ from + GND and − leftQ summing node"
       },
       {
        "slot": "8/9/10",
-       "function": "negleftI from + GND and − negleftI virtual ground"
+       "function": "negleftQ from + GND and − negleftQ virtual ground"
       },
       {
        "slot": "14/13/12",
-       "function": "leftIsixth from + leftIsixth tap and − leftIsixth unity feedback"
+       "function": "leftQsixth from + leftQsixth tap and − leftQsixth unity feedback"
       }
      ],
      "unused": [],
@@ -99919,19 +99679,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "leftQ from + GND and − leftQ summing node"
+       "function": "rightI from + GND and − rightI summing node"
       },
       {
        "slot": "7/6/5",
-       "function": "negleftQ from + GND and − negleftQ virtual ground"
+       "function": "negrightI from + GND and − negrightI virtual ground"
       },
       {
        "slot": "8/9/10",
-       "function": "leftQsixth from + leftQsixth tap and − leftQsixth unity feedback"
+       "function": "rightIsixth from + rightIsixth tap and − rightIsixth unity feedback"
       },
       {
        "slot": "14/13/12",
-       "function": "rightI from + GND and − rightI summing node"
+       "function": "rightQ from + GND and − rightQ summing node"
       }
      ],
      "unused": [],
@@ -99946,19 +99706,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "negrightI from + GND and − negrightI virtual ground"
+       "function": "negrightQ from + GND and − negrightQ virtual ground"
       },
       {
        "slot": "7/6/5",
-       "function": "rightIsixth from + rightIsixth tap and − rightIsixth unity feedback"
+       "function": "rightQsixth from + rightQsixth tap and − rightQsixth unity feedback"
       },
       {
        "slot": "8/9/10",
-       "function": "rightQ from + GND and − rightQ summing node"
+       "function": "leftFeed from + leftAC and − leftFeed unity feedback"
       },
       {
        "slot": "14/13/12",
-       "function": "negrightQ from + GND and − negrightQ virtual ground"
+       "function": "rightFeed from + rightAC and − rightFeed unity feedback"
       }
      ],
      "unused": [],
@@ -99973,7 +99733,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "rightQsixth from + rightQsixth tap and − rightQsixth unity feedback"
+       "function": "scaledFeed from + scaledAC and − scaledFeed unity feedback"
       },
       {
        "slot": "7/6/5",
@@ -100065,7 +99825,7 @@
      "used": [
       {
        "slot": "product",
-       "function": "scaled = (rightAC − GND) × (DRIVE − GND) / 10 V + GND"
+       "function": "scaled = (rightFeed − GND) × (DRIVE − GND) / 10 V + GND"
       }
      ],
      "unused": [],
@@ -100080,7 +99840,7 @@
      "used": [
       {
        "slot": "product",
-       "function": "RAW = (leftAC − GND) × (scaled − GND) / 10 V + GND"
+       "function": "RAW = (leftFeed − GND) × (scaledFeed − GND) / 10 V + GND"
       }
      ],
      "unused": [],
@@ -101368,9 +101128,9 @@
     {
      "id": "L0033",
      "board_role": "engine",
-     "description": "BASE to base tap",
+     "description": "BASE to driveLeft tap",
      "instances": [
-      "basetop"
+      "driveLefttop"
      ],
      "controls": [],
      "qty": 1,
@@ -101401,9 +101161,9 @@
     {
      "id": "L0034",
      "board_role": "engine",
-     "description": "base tap to B-CV",
+     "description": "driveLeft tap to B-CV",
      "instances": [
-      "basefoot"
+      "driveLeftfoot"
      ],
      "controls": [],
      "qty": 1,
@@ -101434,9 +101194,9 @@
     {
      "id": "L0035",
      "board_role": "engine",
-     "description": "base to negBase virtual ground",
+     "description": "driveLeft to right plus",
      "instances": [
-      "negBasein0"
+      "baseweight"
      ],
      "controls": [],
      "qty": 1,
@@ -101467,9 +101227,9 @@
     {
      "id": "L0036",
      "board_role": "engine",
-     "description": "negBase to virtual ground",
+     "description": "driveRight to right minus",
      "instances": [
-      "negBasefb"
+      "baseratio"
      ],
      "controls": [],
      "qty": 1,
@@ -101500,215 +101260,157 @@
     {
      "id": "L0037",
      "board_role": "engine",
-     "description": "negBase across feedback",
+     "description": "GAP to right plus",
      "instances": [
-      "negBasecomp"
+      "gapweight"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0038",
      "board_role": "engine",
-     "description": "negBase to driveLeft virtual ground",
+     "description": "GND to right minus",
      "instances": [
-      "driveLeftin0"
+      "gapratio"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0039",
      "board_role": "engine",
-     "description": "driveLeft to virtual ground",
+     "description": "G-CV to right plus",
      "instances": [
-      "driveLeftfb"
+      "cvweight"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0040",
      "board_role": "engine",
-     "description": "driveLeft across feedback",
+     "description": "GND to right minus",
      "instances": [
-      "driveLeftcomp"
+      "cvratio"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
+      "voice-R499kuse",
+      "voice-R499korder"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
+     "mpn": "RC0603FR-07499KL",
+     "suffix": "RC0603FR-07499KL",
      "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
+     "supplier": "LCSC",
+     "order_code": "C131054",
+     "value_spec": "499000 Ω",
+     "tolerance": "±1%",
+     "rating": "100 mW, 75 V",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+       "consequence": "Process unqualified",
+       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
+      },
+      {
+       "field": "manufacturer evidence",
+       "consequence": "Package or stress approval outstanding",
+       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
       }
-     ]
+     ],
+     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
      "id": "L0041",
      "board_role": "engine",
-     "description": "GAP to negGap virtual ground",
+     "description": "TRIM to right plus",
      "instances": [
-      "negGapin0"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "voice-R499kuse",
-      "voice-R499korder"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-07499KL",
-     "suffix": "RC0603FR-07499KL",
-     "package": "0603",
-     "supplier": "LCSC",
-     "order_code": "C131054",
-     "value_spec": "499000 Ω",
-     "tolerance": "±1%",
-     "rating": "100 mW, 75 V",
-     "assembly": "unresolved",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "Process unqualified",
-       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Package or stress approval outstanding",
-       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
-      }
-     ],
-     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
-    },
-    {
-     "id": "L0042",
-     "board_role": "engine",
-     "description": "G-CV to negGap virtual ground",
-     "instances": [
-      "negGapin1"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "voice-R499kuse",
-      "voice-R499korder"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-07499KL",
-     "suffix": "RC0603FR-07499KL",
-     "package": "0603",
-     "supplier": "LCSC",
-     "order_code": "C131054",
-     "value_spec": "499000 Ω",
-     "tolerance": "±1%",
-     "rating": "100 mW, 75 V",
-     "assembly": "unresolved",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "Process unqualified",
-       "resolve": "Check standard, Global Sourcing, then consignment for RC0603FR-07499KL"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Package or stress approval outstanding",
-       "resolve": "Confirm RC0603FR-07499KL drawing, ratings and limits at design temperature against manufacturer sheet"
-      }
-     ],
-     "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
-    },
-    {
-     "id": "L0043",
-     "board_role": "engine",
-     "description": "TRIM to negGap virtual ground",
-     "instances": [
-      "negGapin2"
+      "trimweight"
      ],
      "controls": [],
      "qty": 1,
@@ -101737,205 +101439,106 @@
      ]
     },
     {
-     "id": "L0044",
+     "id": "L0042",
      "board_role": "engine",
-     "description": "negGap to virtual ground",
+     "description": "GND to right minus",
      "instances": [
-      "negGapfb"
+      "trimratio"
      ],
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "src-rc0603fr-071ml-ds",
+      "src-rc0603fr-071ml-jlcpcb",
+      "design-C105578"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RC0603FR-071ML",
      "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
+     "value_spec": "1M 1%",
+     "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RC0603FR-071ML",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C105578",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-071ML",
+       "resolve": "Confirm exact package, process and service for C105578 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0043",
+     "board_role": "engine",
+     "description": "driveLeft to right plus",
+     "instances": [
+      "baseLead"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0044",
+     "board_role": "engine",
+     "description": "driveRight to right minus",
+     "instances": [
+      "baseComp"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "design-C105620"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603JRNPO9BN220",
+     "package": "0603",
+     "value_spec": "22p 50V C0G",
+     "tolerance": "5%",
+     "rating": "50 V",
+     "suffix": "CC0603JRNPO9BN220",
+     "supplier": "JLCPCB",
+     "order_code": "C105620",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
+       "resolve": "Confirm exact package, process and service for C105620 before route selection"
       }
      ]
     },
     {
      "id": "L0045",
-     "board_role": "engine",
-     "description": "negGap across feedback",
-     "instances": [
-      "negGapcomp"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
-     "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0046",
-     "board_role": "engine",
-     "description": "negBase to driveRight virtual ground",
-     "instances": [
-      "driveRightin0"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0047",
-     "board_role": "engine",
-     "description": "negGap to driveRight virtual ground",
-     "instances": [
-      "driveRightin1"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0048",
-     "board_role": "engine",
-     "description": "driveRight to virtual ground",
-     "instances": [
-      "driveRightfb"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
-     "package": "0603",
-     "value_spec": "100k 0.1%",
-     "tolerance": "0.1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
-     "supplier": "JLCPCB",
-     "order_code": "C122538",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0049",
-     "board_role": "engine",
-     "description": "driveRight across feedback",
-     "instances": [
-      "driveRightcomp"
-     ],
-     "controls": [],
-     "qty": 1,
-     "evidence": [
-      "src-cc0603jrnpo9bn220-ds",
-      "src-cc0603jrnpo9bn220-jlcpcb",
-      "design-C105620"
-     ],
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603JRNPO9BN220",
-     "package": "0603",
-     "value_spec": "22p 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CC0603JRNPO9BN220",
-     "supplier": "JLCPCB",
-     "order_code": "C105620",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CC0603JRNPO9BN220",
-       "resolve": "Confirm exact package, process and service for C105620 before route selection"
-      }
-     ]
-    },
-    {
-     "id": "L0050",
      "board_role": "engine",
      "description": "leftQ to leftI differential tap",
      "instances": [
@@ -101972,7 +101575,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0051",
+     "id": "L0046",
      "board_role": "engine",
      "description": "leftI differential tap to GND",
      "instances": [
@@ -102005,7 +101608,7 @@
      ]
     },
     {
-     "id": "L0052",
+     "id": "L0047",
      "board_role": "engine",
      "description": "leftI reference to GND",
      "instances": [
@@ -102038,7 +101641,7 @@
      ]
     },
     {
-     "id": "L0053",
+     "id": "L0048",
      "board_role": "engine",
      "description": "−REF to +REF, wiper leftI trim",
      "instances": [
@@ -102081,7 +101684,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0054",
+     "id": "L0049",
      "board_role": "engine",
      "description": "leftI trim to leftI reference",
      "instances": [
@@ -102118,7 +101721,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0055",
+     "id": "L0050",
      "board_role": "engine",
      "description": "driveLeft to leftI Iabc",
      "instances": [
@@ -102151,7 +101754,7 @@
      ]
     },
     {
-     "id": "L0056",
+     "id": "L0051",
      "board_role": "engine",
      "description": "driveLeft to leftI Iabc, parallel bias correction",
      "instances": [
@@ -102184,7 +101787,7 @@
      ]
     },
     {
-     "id": "L0057",
+     "id": "L0052",
      "board_role": "engine",
      "description": "leftI to leftI summing node, select four matched",
      "instances": [
@@ -102217,7 +101820,7 @@
      ]
     },
     {
-     "id": "L0058",
+     "id": "L0053",
      "board_role": "engine",
      "description": "leftI to negleftI virtual ground",
      "instances": [
@@ -102250,7 +101853,7 @@
      ]
     },
     {
-     "id": "L0059",
+     "id": "L0054",
      "board_role": "engine",
      "description": "negleftI to virtual ground",
      "instances": [
@@ -102283,7 +101886,7 @@
      ]
     },
     {
-     "id": "L0060",
+     "id": "L0055",
      "board_role": "engine",
      "description": "negleftI across feedback",
      "instances": [
@@ -102316,7 +101919,7 @@
      ]
     },
     {
-     "id": "L0061",
+     "id": "L0056",
      "board_role": "engine",
      "description": "negleftI to leftI summing node",
      "instances": [
@@ -102349,7 +101952,7 @@
      ]
     },
     {
-     "id": "L0062",
+     "id": "L0057",
      "board_role": "engine",
      "description": "leftI to leftIsixth tap",
      "instances": [
@@ -102382,7 +101985,7 @@
      ]
     },
     {
-     "id": "L0063",
+     "id": "L0058",
      "board_role": "engine",
      "description": "leftIsixth tap to GND",
      "instances": [
@@ -102415,7 +102018,7 @@
      ]
     },
     {
-     "id": "L0064",
+     "id": "L0059",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -102453,7 +102056,7 @@
      ]
     },
     {
-     "id": "L0065",
+     "id": "L0060",
      "board_role": "engine",
      "description": "leftI loss to leftI summing node",
      "instances": [
@@ -102486,7 +102089,7 @@
      ]
     },
     {
-     "id": "L0066",
+     "id": "L0061",
      "board_role": "engine",
      "description": "leftI to leftQ differential tap",
      "instances": [
@@ -102523,7 +102126,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0067",
+     "id": "L0062",
      "board_role": "engine",
      "description": "leftQ differential tap to GND",
      "instances": [
@@ -102556,7 +102159,7 @@
      ]
     },
     {
-     "id": "L0068",
+     "id": "L0063",
      "board_role": "engine",
      "description": "leftQ reference to GND",
      "instances": [
@@ -102589,7 +102192,7 @@
      ]
     },
     {
-     "id": "L0069",
+     "id": "L0064",
      "board_role": "engine",
      "description": "−REF to +REF, wiper leftQ trim",
      "instances": [
@@ -102632,7 +102235,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0070",
+     "id": "L0065",
      "board_role": "engine",
      "description": "leftQ trim to leftQ reference",
      "instances": [
@@ -102669,7 +102272,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0071",
+     "id": "L0066",
      "board_role": "engine",
      "description": "driveLeft to leftQ Iabc",
      "instances": [
@@ -102702,7 +102305,7 @@
      ]
     },
     {
-     "id": "L0072",
+     "id": "L0067",
      "board_role": "engine",
      "description": "driveLeft to leftQ Iabc, parallel bias correction",
      "instances": [
@@ -102735,7 +102338,7 @@
      ]
     },
     {
-     "id": "L0073",
+     "id": "L0068",
      "board_role": "engine",
      "description": "leftQ to leftQ summing node, select four matched",
      "instances": [
@@ -102768,7 +102371,7 @@
      ]
     },
     {
-     "id": "L0074",
+     "id": "L0069",
      "board_role": "engine",
      "description": "leftQ to negleftQ virtual ground",
      "instances": [
@@ -102801,7 +102404,7 @@
      ]
     },
     {
-     "id": "L0075",
+     "id": "L0070",
      "board_role": "engine",
      "description": "negleftQ to virtual ground",
      "instances": [
@@ -102834,7 +102437,7 @@
      ]
     },
     {
-     "id": "L0076",
+     "id": "L0071",
      "board_role": "engine",
      "description": "negleftQ across feedback",
      "instances": [
@@ -102867,7 +102470,7 @@
      ]
     },
     {
-     "id": "L0077",
+     "id": "L0072",
      "board_role": "engine",
      "description": "negleftQ to leftQ summing node",
      "instances": [
@@ -102900,7 +102503,7 @@
      ]
     },
     {
-     "id": "L0078",
+     "id": "L0073",
      "board_role": "engine",
      "description": "leftQ to leftQsixth tap",
      "instances": [
@@ -102933,7 +102536,7 @@
      ]
     },
     {
-     "id": "L0079",
+     "id": "L0074",
      "board_role": "engine",
      "description": "leftQsixth tap to GND",
      "instances": [
@@ -102966,7 +102569,7 @@
      ]
     },
     {
-     "id": "L0080",
+     "id": "L0075",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -103004,7 +102607,7 @@
      ]
     },
     {
-     "id": "L0081",
+     "id": "L0076",
      "board_role": "engine",
      "description": "leftQ loss to leftQ summing node",
      "instances": [
@@ -103037,7 +102640,7 @@
      ]
     },
     {
-     "id": "L0082",
+     "id": "L0077",
      "board_role": "engine",
      "description": "rightQ to rightI differential tap",
      "instances": [
@@ -103074,7 +102677,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0083",
+     "id": "L0078",
      "board_role": "engine",
      "description": "rightI differential tap to GND",
      "instances": [
@@ -103107,7 +102710,7 @@
      ]
     },
     {
-     "id": "L0084",
+     "id": "L0079",
      "board_role": "engine",
      "description": "rightI reference to GND",
      "instances": [
@@ -103140,7 +102743,7 @@
      ]
     },
     {
-     "id": "L0085",
+     "id": "L0080",
      "board_role": "engine",
      "description": "−REF to +REF, wiper rightI trim",
      "instances": [
@@ -103183,7 +102786,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0086",
+     "id": "L0081",
      "board_role": "engine",
      "description": "rightI trim to rightI reference",
      "instances": [
@@ -103220,7 +102823,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0087",
+     "id": "L0082",
      "board_role": "engine",
      "description": "driveRight to rightI Iabc",
      "instances": [
@@ -103253,7 +102856,7 @@
      ]
     },
     {
-     "id": "L0088",
+     "id": "L0083",
      "board_role": "engine",
      "description": "driveRight to rightI Iabc, parallel bias correction",
      "instances": [
@@ -103286,7 +102889,7 @@
      ]
     },
     {
-     "id": "L0089",
+     "id": "L0084",
      "board_role": "engine",
      "description": "rightI to rightI summing node, select four matched",
      "instances": [
@@ -103319,7 +102922,7 @@
      ]
     },
     {
-     "id": "L0090",
+     "id": "L0085",
      "board_role": "engine",
      "description": "rightI to negrightI virtual ground",
      "instances": [
@@ -103352,7 +102955,7 @@
      ]
     },
     {
-     "id": "L0091",
+     "id": "L0086",
      "board_role": "engine",
      "description": "negrightI to virtual ground",
      "instances": [
@@ -103385,7 +102988,7 @@
      ]
     },
     {
-     "id": "L0092",
+     "id": "L0087",
      "board_role": "engine",
      "description": "negrightI across feedback",
      "instances": [
@@ -103418,7 +103021,7 @@
      ]
     },
     {
-     "id": "L0093",
+     "id": "L0088",
      "board_role": "engine",
      "description": "negrightI to rightI summing node",
      "instances": [
@@ -103451,7 +103054,7 @@
      ]
     },
     {
-     "id": "L0094",
+     "id": "L0089",
      "board_role": "engine",
      "description": "rightI to rightIsixth tap",
      "instances": [
@@ -103484,7 +103087,7 @@
      ]
     },
     {
-     "id": "L0095",
+     "id": "L0090",
      "board_role": "engine",
      "description": "rightIsixth tap to GND",
      "instances": [
@@ -103517,7 +103120,7 @@
      ]
     },
     {
-     "id": "L0096",
+     "id": "L0091",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -103555,7 +103158,7 @@
      ]
     },
     {
-     "id": "L0097",
+     "id": "L0092",
      "board_role": "engine",
      "description": "rightI loss to rightI summing node",
      "instances": [
@@ -103588,7 +103191,7 @@
      ]
     },
     {
-     "id": "L0098",
+     "id": "L0093",
      "board_role": "engine",
      "description": "rightI to rightQ differential tap",
      "instances": [
@@ -103625,7 +103228,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0099",
+     "id": "L0094",
      "board_role": "engine",
      "description": "rightQ differential tap to GND",
      "instances": [
@@ -103658,7 +103261,7 @@
      ]
     },
     {
-     "id": "L0100",
+     "id": "L0095",
      "board_role": "engine",
      "description": "rightQ reference to GND",
      "instances": [
@@ -103691,7 +103294,7 @@
      ]
     },
     {
-     "id": "L0101",
+     "id": "L0096",
      "board_role": "engine",
      "description": "−REF to +REF, wiper rightQ trim",
      "instances": [
@@ -103734,7 +103337,7 @@
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0102",
+     "id": "L0097",
      "board_role": "engine",
      "description": "rightQ trim to rightQ reference",
      "instances": [
@@ -103771,7 +103374,7 @@
      "rationale": "Evaluate 499000 Ω at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0103",
+     "id": "L0098",
      "board_role": "engine",
      "description": "driveRight to rightQ Iabc",
      "instances": [
@@ -103804,7 +103407,7 @@
      ]
     },
     {
-     "id": "L0104",
+     "id": "L0099",
      "board_role": "engine",
      "description": "driveRight to rightQ Iabc, parallel bias correction",
      "instances": [
@@ -103837,7 +103440,7 @@
      ]
     },
     {
-     "id": "L0105",
+     "id": "L0100",
      "board_role": "engine",
      "description": "rightQ to rightQ summing node, select four matched",
      "instances": [
@@ -103870,7 +103473,7 @@
      ]
     },
     {
-     "id": "L0106",
+     "id": "L0101",
      "board_role": "engine",
      "description": "rightQ to negrightQ virtual ground",
      "instances": [
@@ -103903,7 +103506,7 @@
      ]
     },
     {
-     "id": "L0107",
+     "id": "L0102",
      "board_role": "engine",
      "description": "negrightQ to virtual ground",
      "instances": [
@@ -103936,7 +103539,7 @@
      ]
     },
     {
-     "id": "L0108",
+     "id": "L0103",
      "board_role": "engine",
      "description": "negrightQ across feedback",
      "instances": [
@@ -103969,7 +103572,7 @@
      ]
     },
     {
-     "id": "L0109",
+     "id": "L0104",
      "board_role": "engine",
      "description": "negrightQ to rightQ summing node",
      "instances": [
@@ -104002,7 +103605,7 @@
      ]
     },
     {
-     "id": "L0110",
+     "id": "L0105",
      "board_role": "engine",
      "description": "rightQ to rightQsixth tap",
      "instances": [
@@ -104035,7 +103638,7 @@
      ]
     },
     {
-     "id": "L0111",
+     "id": "L0106",
      "board_role": "engine",
      "description": "rightQsixth tap to GND",
      "instances": [
@@ -104068,7 +103671,7 @@
      ]
     },
     {
-     "id": "L0112",
+     "id": "L0107",
      "board_role": "engine",
      "description": "Bipolar amplitude sense",
      "instances": [
@@ -104106,7 +103709,7 @@
      ]
     },
     {
-     "id": "L0113",
+     "id": "L0108",
      "board_role": "engine",
      "description": "rightQ loss to rightQ summing node",
      "instances": [
@@ -104139,7 +103742,7 @@
      ]
     },
     {
-     "id": "L0114",
+     "id": "L0109",
      "board_role": "engine",
      "description": "leftI to leftAC",
      "instances": [
@@ -104172,7 +103775,7 @@
      ]
     },
     {
-     "id": "L0115",
+     "id": "L0110",
      "board_role": "engine",
      "description": "leftAC to GND",
      "instances": [
@@ -104181,31 +103784,31 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
+     "value_spec": "51k 0.1%",
      "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     {
-     "id": "L0116",
+     "id": "L0111",
      "board_role": "engine",
      "description": "rightI to rightAC",
      "instances": [
@@ -104238,7 +103841,7 @@
      ]
     },
     {
-     "id": "L0117",
+     "id": "L0112",
      "board_role": "engine",
      "description": "rightAC to GND",
      "instances": [
@@ -104247,31 +103850,97 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
+     "value_spec": "51k 0.1%",
      "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     {
-     "id": "L0118",
+     "id": "L0113",
+     "board_role": "engine",
+     "description": "scaled to scaledAC",
+     "instances": [
+      "scaledblock"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0114",
+     "board_role": "engine",
+     "description": "scaledAC to GND",
+     "instances": [
+      "scaledreturn"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0115",
      "board_role": "engine",
      "description": "RAW to pole1 tap",
      "instances": [
@@ -104304,7 +103973,7 @@
      ]
     },
     {
-     "id": "L0119",
+     "id": "L0116",
      "board_role": "engine",
      "description": "pole1 tap to GND",
      "instances": [
@@ -104337,7 +104006,7 @@
      ]
     },
     {
-     "id": "L0120",
+     "id": "L0117",
      "board_role": "engine",
      "description": "pole1 to pole2 tap",
      "instances": [
@@ -104370,7 +104039,7 @@
      ]
     },
     {
-     "id": "L0121",
+     "id": "L0118",
      "board_role": "engine",
      "description": "pole2 tap to GND",
      "instances": [
@@ -104403,7 +104072,7 @@
      ]
     },
     {
-     "id": "L0122",
+     "id": "L0119",
      "board_role": "engine",
      "description": "pole2 to pole3 tap",
      "instances": [
@@ -104436,7 +104105,7 @@
      ]
     },
     {
-     "id": "L0123",
+     "id": "L0120",
      "board_role": "engine",
      "description": "pole3 tap to GND",
      "instances": [
@@ -104469,9 +104138,9 @@
      ]
     },
     {
-     "id": "L0124",
+     "id": "L0121",
      "board_role": "engine",
-     "description": "leftAC to spill tap",
+     "description": "leftFeed to spill tap",
      "instances": [
       "spilltop"
      ],
@@ -104502,9 +104171,9 @@
      ]
     },
     {
-     "id": "L0125",
+     "id": "L0122",
      "board_role": "engine",
-     "description": "spill tap to rightAC",
+     "description": "spill tap to rightFeed",
      "instances": [
       "spillfoot"
      ],
@@ -104535,7 +104204,7 @@
      ]
     },
     {
-     "id": "L0126",
+     "id": "L0123",
      "board_role": "engine",
      "description": "pole3 to DIFF virtual ground",
      "instances": [
@@ -104568,7 +104237,7 @@
      ]
     },
     {
-     "id": "L0127",
+     "id": "L0124",
      "board_role": "engine",
      "description": "leak to DIFF virtual ground",
      "instances": [
@@ -104601,7 +104270,7 @@
      ]
     },
     {
-     "id": "L0128",
+     "id": "L0125",
      "board_role": "engine",
      "description": "DIFF to virtual ground",
      "instances": [
@@ -104634,7 +104303,7 @@
      ]
     },
     {
-     "id": "L0129",
+     "id": "L0126",
      "board_role": "engine",
      "description": "DIFF across feedback",
      "instances": [
@@ -104667,7 +104336,7 @@
      ]
     },
     {
-     "id": "L0130",
+     "id": "L0127",
      "board_role": "engine",
      "description": "RAW to upper tap",
      "instances": [
@@ -104700,7 +104369,7 @@
      ]
     },
     {
-     "id": "L0131",
+     "id": "L0128",
      "board_role": "engine",
      "description": "upper tap to GND",
      "instances": [
@@ -104733,7 +104402,7 @@
      ]
     },
     {
-     "id": "L0132",
+     "id": "L0129",
      "board_role": "engine",
      "description": "upper to SUM tap",
      "instances": [
@@ -104766,7 +104435,7 @@
      ]
     },
     {
-     "id": "L0133",
+     "id": "L0130",
      "board_role": "engine",
      "description": "SUM tap to GND",
      "instances": [
@@ -104799,7 +104468,7 @@
      ]
     },
     {
-     "id": "L0134",
+     "id": "L0131",
      "board_role": "front",
      "description": "handsamp1 VCC bypass to GND",
      "instances": [
@@ -104832,7 +104501,7 @@
      ]
     },
     {
-     "id": "L0135",
+     "id": "L0132",
      "board_role": "front",
      "description": "handsamp1 VEE bypass to GND",
      "instances": [
@@ -104865,7 +104534,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0133",
      "board_role": "front",
      "description": "amp function",
      "instances": [
@@ -104898,7 +104567,7 @@
      ]
     },
     {
-     "id": "L0137",
+     "id": "L0134",
      "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
@@ -104931,7 +104600,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0135",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -104964,7 +104633,7 @@
      ]
     },
     {
-     "id": "L0139",
+     "id": "L0136",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -104997,7 +104666,7 @@
      ]
     },
     {
-     "id": "L0140",
+     "id": "L0137",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -105030,7 +104699,7 @@
      ]
     },
     {
-     "id": "L0141",
+     "id": "L0138",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -105063,7 +104732,7 @@
      ]
     },
     {
-     "id": "L0142",
+     "id": "L0139",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -105096,7 +104765,7 @@
      ]
     },
     {
-     "id": "L0143",
+     "id": "L0140",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -105129,7 +104798,7 @@
      ]
     },
     {
-     "id": "L0144",
+     "id": "L0141",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -105162,7 +104831,7 @@
      ]
     },
     {
-     "id": "L0145",
+     "id": "L0142",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -105195,7 +104864,7 @@
      ]
     },
     {
-     "id": "L0146",
+     "id": "L0143",
      "board_role": "engine",
      "description": "pathamp4 VCC bypass to GND",
      "instances": [
@@ -105228,7 +104897,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0144",
      "board_role": "engine",
      "description": "pathamp4 VEE bypass to GND",
      "instances": [
@@ -105261,7 +104930,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0145",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -105294,7 +104963,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0146",
      "board_role": "engine",
      "description": "pathamp5 VCC bypass to GND",
      "instances": [
@@ -105327,7 +104996,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0147",
      "board_role": "engine",
      "description": "pathamp5 VEE bypass to GND",
      "instances": [
@@ -105360,7 +105029,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0148",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -105393,7 +105062,7 @@
      ]
     },
     {
-     "id": "L0152",
+     "id": "L0149",
      "board_role": "engine",
      "description": "pathamp6 VCC bypass to GND",
      "instances": [
@@ -105426,7 +105095,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0150",
      "board_role": "engine",
      "description": "pathamp6 VEE bypass to GND",
      "instances": [
@@ -105459,7 +105128,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0151",
      "board_role": "engine",
      "description": "amp function",
      "instances": [
@@ -105492,7 +105161,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0152",
      "board_role": "engine",
      "description": "pathota1 VCC bypass to GND",
      "instances": [
@@ -105525,7 +105194,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0153",
      "board_role": "engine",
      "description": "pathota1 VEE bypass to GND",
      "instances": [
@@ -105558,7 +105227,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0154",
      "board_role": "engine",
      "description": "ota function",
      "instances": [
@@ -105590,7 +105259,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0155",
      "board_role": "engine",
      "description": "pathota2 VCC bypass to GND",
      "instances": [
@@ -105623,7 +105292,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0156",
      "board_role": "engine",
      "description": "pathota2 VEE bypass to GND",
      "instances": [
@@ -105656,7 +105325,7 @@
      ]
     },
     {
-     "id": "L0160",
+     "id": "L0157",
      "board_role": "engine",
      "description": "ota function",
      "instances": [
@@ -105688,7 +105357,7 @@
      ]
     },
     {
-     "id": "L0161",
+     "id": "L0158",
      "board_role": "engine",
      "description": "pathmul1 VCC bypass to GND",
      "instances": [
@@ -105721,7 +105390,7 @@
      ]
     },
     {
-     "id": "L0162",
+     "id": "L0159",
      "board_role": "engine",
      "description": "pathmul1 VEE bypass to GND",
      "instances": [
@@ -105754,7 +105423,7 @@
      ]
     },
     {
-     "id": "L0163",
+     "id": "L0160",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -105786,7 +105455,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0164",
+     "id": "L0161",
      "board_role": "engine",
      "description": "pathmul2 VCC bypass to GND",
      "instances": [
@@ -105819,7 +105488,7 @@
      ]
     },
     {
-     "id": "L0165",
+     "id": "L0162",
      "board_role": "engine",
      "description": "pathmul2 VEE bypass to GND",
      "instances": [
@@ -105852,7 +105521,7 @@
      ]
     },
     {
-     "id": "L0166",
+     "id": "L0163",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -105884,7 +105553,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0167",
+     "id": "L0164",
      "board_role": "engine",
      "description": "pathmul3 VCC bypass to GND",
      "instances": [
@@ -105917,7 +105586,7 @@
      ]
     },
     {
-     "id": "L0168",
+     "id": "L0165",
      "board_role": "engine",
      "description": "pathmul3 VEE bypass to GND",
      "instances": [
@@ -105950,7 +105619,7 @@
      ]
     },
     {
-     "id": "L0169",
+     "id": "L0166",
      "board_role": "engine",
      "description": "mul function",
      "instances": [
@@ -105982,7 +105651,7 @@
      "rationale": "Evaluate XY/10 V + Z at stated terminal conditions before qualifying assembly"
     }
    ],
-   "fitted": 204,
+   "fitted": 201,
    "extras": [
     {
      "id": "knobs",
@@ -107088,6 +106757,13 @@
     "result": 94.0,
     "units": "mA",
     "assumptions": "In order of fitted types only. OPA4197IPWR, LM13700MX/NOPB, AD633ARZ-R7"
+   },
+   {
+    "subject": "Loaded carrier feed",
+    "formula": "40 nA × 51.051 kΩ + 0.25 mV + 55 µA × 10 Ω + 0.005 mV",
+    "result": 2.848,
+    "units": "mV",
+    "assumptions": "Rounded-up conditional limit after 100 ms. Verify each feed ≤10 mV with loads attached"
    },
    {
     "subject": "OTA bias reserve",

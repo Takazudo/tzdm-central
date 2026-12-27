@@ -15,9 +15,9 @@ Hold a top note and draw lower voices beneath it, turn a sine around a circle, s
 | [P033-Core](P033-Core.md) | Crackle Field | 8 | 181 | 25 | 58 | 18 | 8 | 148 | 11 | 100.568 | 72.1 |
 | [P033-A](P033-A.md) | Crackle Field | 9 | 193 | 26 | 59 | 21 | 10 | 149 | 11 | 106.568 | 78.1 |
 | [P033-B](P033-B.md) | Crackle Field | 9 | 213 | 31 | 74 | 20 | 8 | 176 | 11 | 108.831 | 78.1 |
-| [P034-Core](P034-Core.md) | Difference Tone | 9 | 196 | 17 | 42 | 10 | 7 | 165 | 8 | 118.526 | 111.08 |
-| [P034-A](P034-A.md) | Difference Tone | 10 | 205 | 17 | 44 | 8 | 9 | 166 | 8 | 118.526 | 111.08 |
-| [P034-B](P034-B.md) | Difference Tone | 10 | 204 | 17 | 45 | 7 | 8 | 169 | 8 | 118.526 | 111.08 |
+| [P034-Core](P034-Core.md) | Difference Tone | 9 | 193 | 17 | 42 | 10 | 7 | 162 | 8 | 118.526 | 111.08 |
+| [P034-A](P034-A.md) | Difference Tone | 10 | 202 | 17 | 44 | 8 | 9 | 163 | 8 | 118.526 | 111.08 |
+| [P034-B](P034-B.md) | Difference Tone | 10 | 201 | 17 | 45 | 7 | 8 | 166 | 8 | 118.526 | 111.08 |
 | [P035-Core](P035-Core.md) | Reversing FM Voice | 12 | 181 | 19 | 46 | 13 | 10 | 137 | 12 | 110.423 | 89.05 |
 | [P035-A](P035-A.md) | Reversing FM Voice | 13 | 185 | 20 | 48 | 12 | 10 | 140 | 12 | 117.673 | 95.05 |
 | [P035-B](P035-B.md) | Reversing FM Voice | 13 | 204 | 22 | 53 | 16 | 12 | 154 | 13 | 112.673 | 89.1 |

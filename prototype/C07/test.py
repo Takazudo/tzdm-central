@@ -62,6 +62,69 @@ def witnesses():
     assert math.log(100)*1360*105e-9<.001
     return max(radius),min(radius)
 
+def carrier_audit(variant,parts,jobs,rails):
+    """Check independent electrical roles even if a changed BOM still reconciles."""
+    assert rails==(118.526,111.08)
+    r100="RT0603BRD07100KL"
+    r499="RC0603FR-07499KL"
+    c22="CC0603JRNPO9BN220"
+
+    def leg(key,code,ends):
+        assert parts[key]==(code,ends),key
+
+    leg("driveLefttop",r100,"BASE to driveLeft tap")
+    leg("driveLeftfoot",r100,"driveLeft tap to B-CV")
+    for name,source,code in (("base","driveLeft",r100),("gap","GAP",r499),
+                             ("cv","G-CV",r499),("trim","TRIM","RC0603FR-071ML")):
+        leg(name+"weight",code,source+" to right plus")
+        leg(name+"ratio",code,("driveRight" if name=="base" else "GND")+" to right minus")
+    leg("baseLead",c22,"driveLeft to right plus")
+    leg("baseComp",c22,"driveRight to right minus")
+    assert "driveRight from + right plus and − right minus" in jobs
+    assert "driveLeft from + driveLeft tap and − driveLeft unity feedback" in jobs
+    if variant=="A":
+        assert "rightNormal from + rightI and − rightNormal unity feedback" in jobs
+        assert "hands/iALT sense follower, local feedback" in jobs
+        leg("normalLimit","RT0603BRD071KL","rightNormal to RIGHT normal")
+    for name,src in (("left","leftI"),("right","ALT" if variant=="A" else "rightI"),
+                     ("scaled","scaled")):
+        ac=name+"AC"
+        out=name+"Feed"
+        leg(name+"block","CC0603KRX7R9BB104",src+" to "+ac)
+        leg(name+"return","RT0603BRD0751KL",ac+" to GND")
+        # Only the block, the return and the follower input may touch this node.
+        assert {k for k,(_,ends) in parts.items() if ac in ends}=={name+"block",name+"return"}
+        assert [j for j in jobs if ac in j]==[out+" from + "+ac+" and − "+out+" unity feedback"]
+    leg("spilltop",r100,"leftFeed to spill tap")
+    leg("spillfoot",r100,"spill tap to rightFeed")
+    assert "scaled = (rightFeed − GND) × (DRIVE − GND) / 10 V + GND" in jobs
+    assert "RAW = (leftFeed − GND) × (scaledFeed − GND) / 10 V + GND" in jobs
+
+
+def carrier_mutations(variant,needs,codes,jobs,rails):
+    parts={k:(codes[k]["mpn"],n["terminals"].split(" · ")[0]) for k,n in needs.items()}
+    carrier_audit(variant,parts,jobs,rails)
+    cases=[]
+    for name in ("left","right","scaled"):
+        key=name+"return"
+        cases.append((dict(parts,**{key:(codes["spilltop"]["mpn"],parts[key][1])}),jobs,rails))
+        cases.append((parts,[j for j in jobs if not j.startswith(name+"Feed from")],rails))
+        cases.append((parts,[j.replace(name+"Feed",name+"AC") if " × " in j else j for j in jobs],rails))
+    for key,bad in (("spillfoot","spill tap to rightAC"),("spilltop","leftAC to spill tap"),
+                    ("rightblock","rightI to rightAC" if variant=="A" else "ALT to rightAC"),
+                    ("gapratio","driveRight to right minus")):
+        cases.append((dict(parts,**{key:(parts[key][0],bad)}),jobs,rails))
+    cases.append((parts,jobs,(118.527,111.08)))
+    cases.append((parts,jobs,(118.526,111.081)))
+    for case in cases:
+        try:
+            carrier_audit(variant,*case)
+        except AssertionError:
+            continue
+        raise AssertionError("P034 isolation or budget change escaped")
+    return len(cases)
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Assertions required")
@@ -72,6 +135,7 @@ def main():
     assert {x["key"] for x in rows}==set(plans)==set(manifest)=={k for k,i in ids.items() if i["circuit_group"]=="C07"}
     assert len(rows)==15 and sum(len(x) for x in manifest.values())==159
     totals=Counter()
+    rejected=0
     for row in rows:
         key=row["key"]
         s,v=key.split("-")
@@ -126,9 +190,11 @@ def main():
             assert "fresh = NAND(notEvent, 5V)" in used
         if s=="P034":
             assert chips["TC33X-2-203E"]==4
+            assert chips["OPA4197IPWR"]==11 and len(pop["channels"])==17
+            assert pop["fitted"]=={"Core":193,"A":202,"B":201}[v]
+            rails=tuple(a["result"] for a in row["calculations"][-2:])
+            rejected+=carrier_mutations(v,needs,codes,used,rails)
             for side in ("left","right"):
-                assert codes[side+"block"]["mpn"]=="CC0603KRX7R9BB104"
-                assert side+"AC to GND" in needs[side+"return"]["terminals"]
                 for axis in "IQ":
                     assert codes[side+axis+"range"]["mpn"]=="RT0603BRD07100KL"
                     assert codes[side+axis+"null"]["mpn"]=="TC33X-2-203E"
@@ -166,6 +232,8 @@ def main():
                       used=sum(len(c["used"]) for c in pop["channels"]),
                       parked=sum(len(c["unused"]) for c in pop["channels"]))
     print("15 independent sets, 159 controls, 90 rejected mutations",dict(totals))
+    assert rejected==45
+    print("P034 additional rejected coupling, summer and rail mutations",rejected)
     print("Nominal witnesses passed, TURN max/min",witnesses())
     check_sensitivity()
 

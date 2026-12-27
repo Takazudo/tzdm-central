@@ -36,23 +36,18 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | front | amp | OPA4197IPWR | See limits, no nominal passive tolerance | dual ±2.25 to ±18 V recommended | Texas Instruments | OPA4197IPWR | TSSOP-14 (PW) | C2057327 | unresolved | 3 | pool.front.amp.1, pool.front.amp.2, pool.front.amp.3 | assembly |
 | front | local bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 6 | pool.front.amp.1.VCC, pool.front.amp.1.VEE, pool.front.amp.2.VCC, pool.front.amp.2.VEE, pool.front.amp.3.VCC, pool.front.amp.3.VEE | assembly |
 | front | BASE buffer to B-CV normal | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | B-CVnormal | assembly |
-| engine | BASE to base tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | basetop | assembly |
-| engine | base tap to B-CV | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | basefoot | assembly |
-| engine | base to negBase virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negBasein0 | assembly |
-| engine | negBase to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negBasefb | assembly |
-| engine | negBase across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | negBasecomp | assembly |
-| engine | negBase to driveLeft virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | driveLeftin0 | assembly |
-| engine | driveLeft to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | driveLeftfb | assembly |
-| engine | driveLeft across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | driveLeftcomp | assembly |
-| engine | GAP to negGap virtual ground | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | negGapin0 | assembly, manufacturer evidence |
-| engine | G-CV to negGap virtual ground | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | negGapin1 | assembly, manufacturer evidence |
-| engine | TRIM to negGap virtual ground | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | negGapin2 | assembly |
-| engine | negGap to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negGapfb | assembly |
-| engine | negGap across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | negGapcomp | assembly |
-| engine | negBase to driveRight virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | driveRightin0 | assembly |
-| engine | negGap to driveRight virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | driveRightin1 | assembly |
-| engine | driveRight to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | driveRightfb | assembly |
-| engine | driveRight across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | driveRightcomp | assembly |
+| engine | BASE to driveLeft tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | driveLefttop | assembly |
+| engine | driveLeft tap to B-CV | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | driveLeftfoot | assembly |
+| engine | driveLeft to right plus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | baseweight | assembly |
+| engine | driveRight to right minus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | baseratio | assembly |
+| engine | GAP to right plus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | gapweight | assembly, manufacturer evidence |
+| engine | GND to right minus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | gapratio | assembly, manufacturer evidence |
+| engine | G-CV to right plus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | cvweight | assembly, manufacturer evidence |
+| engine | GND to right minus | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | cvratio | assembly, manufacturer evidence |
+| engine | TRIM to right plus | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | trimweight | assembly |
+| engine | GND to right minus | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | trimratio | assembly |
+| engine | driveLeft to right plus | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | baseLead | assembly |
+| engine | driveRight to right minus | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | baseComp | assembly |
 | engine | leftQ to leftI differential tap | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | leftIatt | assembly, manufacturer evidence |
 | engine | leftI differential tap to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | leftIfoot | assembly |
 | engine | leftI reference to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | leftImatch | assembly |
@@ -118,17 +113,19 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | Bipolar amplitude sense | BAV99,215 | See limits, no nominal passive tolerance | 100 V reverse (mirror) | Nexperia | BAV99,215 | SOT23 | C2500 | unresolved | 1 | rightQlim | assembly, manufacturer evidence |
 | engine | rightQ loss to rightQ summing node | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | rightQloss | assembly |
 | engine | leftI to leftAC | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | leftblock | assembly |
-| engine | leftAC to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | leftreturn | assembly |
+| engine | leftAC to GND | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | leftreturn | assembly |
 | engine | rightI to rightAC | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | rightblock | assembly |
-| engine | rightAC to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | rightreturn | assembly |
+| engine | rightAC to GND | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | rightreturn | assembly |
+| engine | scaled to scaledAC | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | scaledblock | assembly |
+| engine | scaledAC to GND | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | scaledreturn | assembly |
 | engine | RAW to pole1 tap | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | pole1series | assembly |
 | engine | pole1 tap to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | pole1return | assembly |
 | engine | pole1 to pole2 tap | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | pole2series | assembly |
 | engine | pole2 tap to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | pole2return | assembly |
 | engine | pole2 to pole3 tap | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | pole3series | assembly |
 | engine | pole3 tap to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | pole3return | assembly |
-| engine | leftAC to spill tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | spilltop | assembly |
-| engine | spill tap to rightAC | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | spillfoot | assembly |
+| engine | leftFeed to spill tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | spilltop | assembly |
+| engine | spill tap to rightFeed | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | spillfoot | assembly |
 | engine | pole3 to DIFF virtual ground | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | DIFFin0 | assembly |
 | engine | leak to DIFF virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | DIFFin1 | assembly |
 | engine | DIFF to virtual ground | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | DIFFfb | assembly |
@@ -170,7 +167,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pathmul3 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmul3VEE | assembly |
 | engine | mul function | XY/10 V + Z | Parameter limits, see cited conditions | ±8…18 V operating, rated at ±15 V | Analog Devices | AD633ARZ-R7 | SOIC_N-8 R-8 | C77810 | unresolved | 1 | pathmul3 | assembly |
 
-Proposed fitted total 196
+Proposed fitted total 193
 
 - Separate finish · 3 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

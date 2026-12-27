@@ -58,6 +58,8 @@ Each active interval uses a D register with data high. Its Q charges a capacitor
 
 At 25 °C assume Iabc terminal ≈ VEE + 1.4 V and gm ≈ 19.2 Iabc. With a [26 kΩ differential load assumption](review.md#p034), f ≈ 19.2 Iabc/(538.38 × 2π × 1 nF). With −11.3 V protected rail, bias drives of 1.846 and 2.433 V through 20 kΩ in parallel with 100 kΩ target about 4.0 and 4.2 kHz before nonlinear errors. The nominal upper drive of 7.50 V requests about 1.045 mA, below the 2 mA absolute bias ceiling. Select all four integrator capacitors and attenuation ratios to 0.5% across channels. Even 1% differential error is about 40 Hz at 4 kHz before OTA mismatch. TRIM spans about ±170 Hz. A common thermal change largely tracks both tones, but unequal bias drops, gm and diode curvature may exhaust that range. Reject a pair that cannot cross zero at GAP minimum, or that cannot hold the beat after warmup. Patching ALT intentionally removes this cancellation.
 
+Use the [buffered carrier returns and matched tuning summer](review.md#keep-the-bias-current-off-the-returns). Block both carrier sources and the first product individually. A selects the internal or external source before the right block. Require ≤10 mV mean at each loaded feed after 100 ms.
+
 Three low-pass sections reject 8.2 kHz far better than one. B takes its upper branch before them, avoiding inverse cancellation. Check both branch slopes for ±1% R and ±5% C. At a 500 Hz difference, expect roughly 4.3 dB attenuation on the low branch. An external carrier outside the stated range can break separation. Measure offsets with one multiplier input grounded, then with DRIVE off and LEAK up.
 
 ## P035

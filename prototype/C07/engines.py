@@ -188,27 +188,40 @@ def carrier(b,tag,drive):
 
 
 def difference(b,v):
-    b.div("base","BASE","R100","R100","B-CV")
-    b.invert("negBase",[("base","R100")])
-    b.invert("driveLeft",[("negBase","R100")])
-    b.invert("negGap",[("GAP","R499k"),("G-CV","R499k"),("TRIM","R1M")])
-    b.invert("driveRight",[("negBase","R100"),("negGap","R100")])
+    # The buffered average directly supplies left Iabc. Matched admittances
+    # implement the same right sum with one noninverting amplifier.
+    b.div("driveLeft","BASE","R100","R100","B-CV")
+    for tag,src,r in (("base","driveLeft","R100"),("gap","GAP","R499k"),
+                      ("cv","G-CV","R499k"),("trim","TRIM","R1M")):
+        b.rc(tag+"weight",r,src+" to right plus",12)
+        source="driveRight" if tag=="base" else "GND"
+        b.rc(tag+"ratio",r,source+" to right minus",12)
+    b.rc("baseLead","C22p","driveLeft to right plus",12)
+    b.rc("baseComp","C22p","driveRight to right minus",12)
+    b.amp("driveRight","right plus","right minus")
     carrier(b,"left","driveLeft")
     carrier(b,"right","driveRight")
-    for side in ("left","right"):
-        b.rc(side+"block","C100",side+"I to "+side+"AC",10)
-        b.rc(side+"return","R100",side+"AC to GND",10)
-    second="rightAC"
+    second="rightI"
     if v=="A":
-        b.amp("rightNormal","rightAC")
+        b.amp("rightNormal","rightI")
         b.rc("normalLimit","R1","rightNormal to RIGHT normal",6)
         second="ALT"
-    b.product("scaled",second,"DRIVE")
-    b.product("RAW","leftAC","scaled")
+
+    # Keep each multiplier bias current and both spill arms off the RC node.
+    def isolate(name,source):
+        tap=name+"AC"
+        b.rc(name+"block","C100",source+" to "+tap,12)
+        b.rc(name+"return","R51",tap+" to GND",12)
+        return b.amp(name+"Feed",tap)
+
+    left=isolate("left","leftI")
+    right=isolate("right",second)
+    scaled=b.product("scaled",right,"DRIVE")
+    b.product("RAW",left,isolate("scaled",scaled))
     b.filter("pole1","RAW","R20","C10")
     b.filter("pole2","pole1","R20","C10")
     b.filter("pole3","pole2","R20","C10")
-    b.div("spill","leftAC","R100","R100",second)
+    b.div("spill",left,"R100","R100",right)
     b.product("leak","spill","LEAK")
     b.invert("DIFF",[("pole3","R20"),("leak","R100")],"R51")
     if v=="B":
