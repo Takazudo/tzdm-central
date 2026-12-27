@@ -124,6 +124,7 @@ async function run(width, height, colorScheme) {
   await check(".pt-basket", "2 · 30 HP · 412 fitted");
   await page.reload();
   await check(".pt-basket", "Unresolved 412");
+  await pt.locator(".pt-basket").evaluate(e => e.scrollIntoView({block:"center"}));
   await shot("selected");
   for (const kind of ["CSV","JSON"]) {
     const [file] = await Promise.all([page.waitForEvent("download"), click("Set " + kind)]);
@@ -174,7 +175,7 @@ async function run(width, height, colorScheme) {
   await check("summary", "Playing guide");
   await pt.locator("summary").filter({hasText:"Playing guide"}).click();
   await check(".pt-report", "32 codes");
-  await pt.locator(".pt-report").evaluate(e => e.scrollIntoView({block:"start"}));
+  await pt.locator("summary").filter({hasText:"Playing guide"}).evaluate(e => e.scrollIntoView({block:"center"}));
   await shot("rank");
   await pt.locator("summary").filter({hasText:"Architecture and behavior"}).click();
   await check("h3", "Signal paths");
