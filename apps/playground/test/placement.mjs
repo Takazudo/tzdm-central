@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { once } from 'node:events'
 import { createInstance, descriptorFor } from '@tzdm/contracts/rack-v2'
 import { openPatch, validateRack } from '@tzdm/contracts/rack-v3'
 import { observe, voice } from './audio.mjs'
@@ -116,6 +117,39 @@ export async function placementTests(browser, url) {
   await capacity(browser, url)
 }
 
+// The double RAF sweep includes sub-HP motion. Separately cross a slot
+// boundary on every event and time Chromium dispatch to the end of the
+// first main-thread Paint. Neither measure includes physical scanout.
+async function paintTiming(page, face) {
+  const cdp = await page.context().newCDPSession(page)
+  const events = []
+  cdp.on('Tracing.dataCollected', ({ value }) => {
+    for (const e of value) {
+      if ((e.name === 'EventDispatch' && e.args.data?.type === 'pointermove') ||
+          (e.name === 'Paint' && e.ph === 'X')) events.push(e)
+    }
+  })
+  await cdp.send('Tracing.start', { categories: 'devtools.timeline', transferMode: 'ReportEvents' })
+  try {
+    for (let j = 0; j < 100; j++) await page.mouse.move(face.x - 40 - (j % 10) * 10, face.y + 5)
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  } finally {
+    const done = once(cdp, 'Tracing.tracingComplete')
+    await cdp.send('Tracing.end')
+    await done
+    await cdp.detach()
+  }
+  const moves = events.filter(e => e.name === 'EventDispatch')
+  const paints = events.filter(e => e.name === 'Paint').sort((a, b) => a.ts - b.ts)
+  assert.equal(moves.length, 100)
+  const times = moves.map(m => {
+    const paint = paints.find(p => p.pid === m.pid && p.tid === m.tid && p.ts > m.ts)
+    assert(paint, 'Missing Paint after pointermove')
+    return (paint.ts + paint.dur - m.ts) / 1000
+  }).sort((a, b) => a - b)
+  console.log('R 100/100 pointermove to Paint ms', { p95: times[94], max: times[99] })
+}
+
 async function capacity(browser, url) {
   const modules = Array.from({ length: 32 }, (_, i) =>
     createInstance('unit-' + i, i < 8 ? 'tzdm-b-mult' : 'tzdm-fold', 1))
@@ -161,6 +195,8 @@ async function capacity(browser, url) {
       for (let j = 0; j < 100; j++) await page.mouse.move(face.x - 40 - j % 30, face.y + 5)
       await page.waitForFunction(() => times.length === 100)
       console.log('R capacity max CSS px', error, '100 moves p95 ms (double RAF)', await page.evaluate(() => times.sort((a,b) => a-b)[94]))
+      await paintTiming(page, face)
+      assert.equal(await page.evaluate(() => trace.edits), 1)
       await page.press('#cancel', 'Enter')
       await page.mouse.up()
       await page.click('#scale')

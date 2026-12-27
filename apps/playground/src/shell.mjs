@@ -104,6 +104,8 @@ function show(heading, content, origin, compact = false) {
   const focus = items.querySelector('input,button:enabled,a') ?? byId('close')
   focus.focus({ preventScroll: true })
   if (focus instanceof HTMLInputElement) focus.select()
+  if (focus.getBoundingClientRect().bottom > sheet.getBoundingClientRect().bottom)
+    focus.scrollIntoView({ block: 'nearest' })
 }
 
 function el(tag, text = '') {
@@ -131,11 +133,16 @@ function link(label, href) {
 }
 
 async function command(action) {
+  let restore
   try {
+    restore = view.prepare(action)
     await session.dispatch(action)
     dismiss()
     say('')
-  } catch (reason) { error(reason) }
+  } catch (reason) {
+    restore?.()
+    error(reason)
+  }
 }
 function edit({ module: id, part }, value) {
   return command({ type: 'set', id, key: part.id, value })
@@ -412,6 +419,7 @@ function render(s) {
   byId('undo').title = s.undoDepth + ' to undo · ' + s.redoDepth + ' to redo'
   if (s.revision !== lastRevision || s.gesture || selected) view.render(s)
   if (s.revision !== lastRevision) {
+    view.remember(s)
     lastRevision = s.revision
     if (wiring.picking) dismiss(false)
     if (!selected?.hit.isConnected) selected = null

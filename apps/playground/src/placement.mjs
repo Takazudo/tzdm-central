@@ -22,11 +22,19 @@ export function placement(session, view, say) {
       view.previewLayout()
       return say('Drop inside a rack row')
     }
-    session.preview(g.ticket, g.id, slot).then(next => {
-      if (drag?.token !== token) return
-      const layout = next.layout.rack
+    // A ticket fixes the layout revision. Reuse only the layout of a
+    // previously visited slot on this drag, never its sound or camera.
+    const key = slot.row + '/' + hp
+    const show = layout => {
       view.previewLayout(layout, g.module)
       say(slot.row + ' · ' + layout.placements.find(p => p.id === g.module).left + ' HP')
+    }
+    if (drag.cache.has(key)) return show(drag.cache.get(key))
+    session.preview(g.ticket, g.id, slot).then(next => {
+      if (drag?.token !== token) return
+      if (drag.cache.size === 32) drag.cache.delete(drag.cache.keys().next().value)
+      drag.cache.set(key, next.layout.rack)
+      show(next.layout.rack)
     }, reason => {
       if (drag?.token !== token) return
       view.previewLayout()
@@ -43,7 +51,7 @@ export function placement(session, view, say) {
     if (!drag) {
       if (g.face.classList.contains('locked')) throw Error('Unlock placement to move this module')
       g.ticket = session.begin({ kind: 'move', id: g.module }, g.id)
-      drag = { g, camera: view.snapshot() }
+      drag = { g, camera: view.snapshot(), cache: new Map() }
     }
     drag.point = point
     paint()
@@ -54,13 +62,21 @@ export function placement(session, view, say) {
     const slot = view.slot(point, g.offset)
     const pan = slot && drag.scrolled && drag.camera
     clear(!pan)
+    let restore
     try {
-      if (pan) view.saveCamera()
+      if (slot) {
+        try { restore = view.prepare({ type: 'move', id: g.module, ...slot }, true) }
+        catch (reason) {
+          await session.cancel(g.ticket, g.id)
+          throw reason
+        }
+      }
       if (slot) await session.drop(g.ticket, g.id, slot)
       else await session.cancel(g.ticket, g.id)
       say(slot ? 'Placed ' + g.module : 'Cancelled')
     } catch (reason) {
-      if (pan) { view.restore(pan); view.saveCamera() }
+      restore?.()
+      if (pan) view.restore(pan)
       say(reason.code === 'LOCKED' ? 'Locked neighbour' : 'Cannot place here')
     }
   }

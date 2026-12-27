@@ -122,7 +122,10 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
     row.onchange = reset
     hp.oninput = preview
     hp.onkeydown = e => {
-      if (e.key === 'Enter') commit.click()
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        if (!e.repeat) commit.click()
+      }
       if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
         e.preventDefault()
         hp.stepUp(e.key === 'ArrowLeft' ? -1 : 1)
