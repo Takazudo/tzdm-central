@@ -1,0 +1,5889 @@
+[
+  {
+    "key": "P001-Core",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 10,
+        "width_mm": 50.5,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iCLK / neighbour",
+            "actual_mm": 0.05,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iCLK / support",
+            "actual_mm": 0.2,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "drape",
+            "pair": "kLEN4 / oWRAP",
+            "actual_mm": 11.378785,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "oWRAP WRAP / oENTER ENTER",
+            "actual_mm": 1.7456,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sLV1 / sLV2",
+            "actual_mm": 4.5,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sLV1 / sLV2",
+            "actual_mm": 11.2,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLK / iRESET",
+            "actual_mm": 0.1,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "iCLK / iRESET",
+            "actual_mm": 0.1,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "kLEN3 / M3-1",
+            "actual_mm": 6.849436,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "kLEN2 / sLV2",
+            "actual_mm": 55.75,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.525,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 40.4,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sLV1",
+            "x": 8.45,
+            "y": 52,
+            "rotation": 0,
+            "group": "Position 1"
+          },
+          {
+            "control": "kLEN1",
+            "x": 9.15,
+            "y": 19,
+            "rotation": 0,
+            "group": "Position 1"
+          },
+          {
+            "control": "sLV2",
+            "x": 19.65,
+            "y": 52,
+            "rotation": 180,
+            "group": "Position 2"
+          },
+          {
+            "control": "kLEN2",
+            "x": 19.65,
+            "y": 86,
+            "rotation": 0,
+            "group": "Position 2"
+          },
+          {
+            "control": "sLV3",
+            "x": 30.85,
+            "y": 52,
+            "rotation": 0,
+            "group": "Position 3"
+          },
+          {
+            "control": "kLEN3",
+            "x": 30.85,
+            "y": 19,
+            "rotation": 0,
+            "group": "Position 3"
+          },
+          {
+            "control": "sLV4",
+            "x": 42.05,
+            "y": 52,
+            "rotation": 180,
+            "group": "Position 4"
+          },
+          {
+            "control": "kLEN4",
+            "x": 41.35,
+            "y": 86,
+            "rotation": 0,
+            "group": "Position 4"
+          },
+          {
+            "control": "iCLK",
+            "x": 5.05,
+            "y": 108,
+            "rotation": 0,
+            "group": "Clock and events"
+          },
+          {
+            "control": "iRESET",
+            "x": 15.15,
+            "y": 108,
+            "rotation": 0,
+            "group": "Clock and events"
+          },
+          {
+            "control": "oCV",
+            "x": 25.25,
+            "y": 108,
+            "rotation": 0,
+            "group": "Clock and events"
+          },
+          {
+            "control": "oENTER",
+            "x": 35.35,
+            "y": 108,
+            "rotation": 0,
+            "group": "Clock and events"
+          },
+          {
+            "control": "oWRAP",
+            "x": 45.45,
+            "y": 108,
+            "rotation": 0,
+            "group": "Clock and events"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P001-Core/Compact-visual_evidence.svg",
+        "cut": "P001-Core/Compact-cut.svg",
+        "plugged": "P001-Core/Compact-plugged.svg",
+        "print": "P001-Core/Compact-print.svg",
+        "grouping": "Odd lengths sit above their faders and even lengths below. Follow the column from the cap to the dial. LEN2 stays under the working hand.",
+        "reach": "Odd lengths sit above their faders and even lengths below. Follow the column from the cap to the dial. LEN2 stays under the working hand. Leave ENTER and WRAP patched. Set LEN2 to four. Sweep LV2 end to end and return to the dial five times. Reject any LV3 motion or change in the current dwell.",
+        "cable_path": "Both keep timing at bottom left and the two accents at bottom right. Take the leads down below the row so a returning finger can reach LEN2 from above."
+      },
+      {
+        "id": "Play",
+        "hp": 16,
+        "width_mm": 80.9,
+        "height_mm": 128.5,
+        "width_source": "https://doepfer.de/a100_man/a100m_e.htm · Table 1 actual width",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iCLK / neighbour",
+            "actual_mm": 0.05,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iCLK / support",
+            "actual_mm": 0.2,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "drape",
+            "pair": "iCLK / kLEN1",
+            "actual_mm": 18.498475,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "oWRAP WRAP / oENTER ENTER",
+            "actual_mm": 9.3456,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "kLEN1 / kLEN2",
+            "actual_mm": 8.0,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sLV1 / sLV2",
+            "actual_mm": 20.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLK / iRESET",
+            "actual_mm": 7.7,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kLEN1 / kLEN2",
+            "actual_mm": 2.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iCLK / M3-2",
+            "actual_mm": 9.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "kLEN2 / sLV2",
+            "actual_mm": 51.75,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.485,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 70.8,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sLV1",
+            "x": 10.45,
+            "y": 41,
+            "rotation": 0,
+            "group": "Position 1"
+          },
+          {
+            "control": "kLEN1",
+            "x": 10.45,
+            "y": 79,
+            "rotation": 0,
+            "group": "Position 1"
+          },
+          {
+            "control": "sLV2",
+            "x": 30.45,
+            "y": 41,
+            "rotation": 180,
+            "group": "Position 2"
+          },
+          {
+            "control": "kLEN2",
+            "x": 30.45,
+            "y": 79,
+            "rotation": 0,
+            "group": "Position 2"
+          },
+          {
+            "control": "sLV3",
+            "x": 50.45,
+            "y": 41,
+            "rotation": 0,
+            "group": "Position 3"
+          },
+          {
+            "control": "kLEN3",
+            "x": 50.45,
+            "y": 79,
+            "rotation": 0,
+            "group": "Position 3"
+          },
+          {
+            "control": "sLV4",
+            "x": 70.45,
+            "y": 41,
+            "rotation": 180,
+            "group": "Position 4"
+          },
+          {
+            "control": "kLEN4",
+            "x": 70.45,
+            "y": 79,
+            "rotation": 0,
+            "group": "Position 4"
+          },
+          {
+            "control": "iCLK",
+            "x": 5.05,
+            "y": 108,
+            "rotation": 0,
+            "group": "Clock and events"
+          },
+          {
+            "control": "iRESET",
+            "x": 22.75,
+            "y": 108,
+            "rotation": 0,
+            "group": "Clock and events"
+          },
+          {
+            "control": "oCV",
+            "x": 40.45,
+            "y": 108,
+            "rotation": 0,
+            "group": "Clock and events"
+          },
+          {
+            "control": "oENTER",
+            "x": 58.15,
+            "y": 108,
+            "rotation": 0,
+            "group": "Clock and events"
+          },
+          {
+            "control": "oWRAP",
+            "x": 75.85,
+            "y": 108,
+            "rotation": 0,
+            "group": "Clock and events"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P001-Core/Play-visual_evidence.svg",
+        "cut": "P001-Core/Play-cut.svg",
+        "plugged": "P001-Core/Play-plugged.svg",
+        "print": "P001-Core/Play-print.svg",
+        "grouping": "A straight lower row puts every duration under its matching fader. Slide across the four knobs in time without crossing the level bank.",
+        "reach": "A straight lower row puts every duration under its matching fader. Slide across the four knobs in time without crossing the level bank. Leave ENTER and WRAP patched. Set LEN2 to four. Sweep LV2 end to end and return to the dial five times. Reject any LV3 motion or change in the current dwell.",
+        "cable_path": "Both keep timing at bottom left and the two accents at bottom right. Take the leads down below the row so a returning finger can reach LEN2 from above."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iCLK / iRESET fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLK / iRESET",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLK / iRESET fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLK / iRESET",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCLK / iRESET fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLK / iRESET",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLK / iRESET fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLK / iRESET",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      }
+    ],
+    "width_history": "P001-Core/study.json",
+    "comparison": "P001-Core/README.md",
+    "circuit_sha256": "02499c15a097b2715f89df704ad408345c2933ba34fc4d549cde24f2c50e1b0d",
+    "gesture": "Pin LV2 with one hand and turn LEN2 with the other. Watch the adjacent red caps for movement. They indicate level, so count the beats to locate the active step.",
+    "reject_test": "Leave ENTER and WRAP patched. Set LEN2 to four. Sweep LV2 end to end and return to the dial five times. Reject any LV3 motion or change in the current dwell.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 6 HP against Play. Choose the alternating ends when space matters. They preserve a direct vertical move for step two. The straight row is easier for editing all four durations in succession."
+  },
+  {
+    "key": "P002-Core",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 14,
+        "width_mm": 70.8,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "sA1 / neighbour",
+            "actual_mm": 0.3,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "sA1 / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "drape",
+            "pair": "oWHO / sB3",
+            "actual_mm": 18.250777,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "iTRIGB TRIGB / iTRIGA TRIGA",
+            "actual_mm": 3.5076,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sA1 / sA2",
+            "actual_mm": 4.6,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sA1 / sA2",
+            "actual_mm": 11.3,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iRESET / iTRIGB",
+            "actual_mm": 1.76,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sA1 / sA2",
+            "actual_mm": 0.3,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iTRIGA / M3-2",
+            "actual_mm": 12.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "kGLIDE / sB1",
+            "actual_mm": 42.357662,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.515,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 58.8,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sA1",
+            "x": 5.8,
+            "y": 49,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB3",
+            "x": 65.0,
+            "y": 64,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "sA2",
+            "x": 17.1,
+            "y": 49,
+            "rotation": 180,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB2",
+            "x": 53.7,
+            "y": 64,
+            "rotation": 180,
+            "group": "Answer"
+          },
+          {
+            "control": "sA3",
+            "x": 28.4,
+            "y": 49,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB1",
+            "x": 42.4,
+            "y": 64,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "kGLIDE",
+            "x": 35.4,
+            "y": 17,
+            "rotation": 0,
+            "group": "Shared slide"
+          },
+          {
+            "control": "iTRIGA",
+            "x": 6.0,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iTRIGB",
+            "x": 17.76,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iRESET",
+            "x": 29.52,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oCV",
+            "x": 41.28,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oHIT",
+            "x": 53.04,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oWHO",
+            "x": 64.8,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P002-Core/Compact-visual_evidence.svg",
+        "cut": "P002-Core/Compact-cut.svg",
+        "plugged": "P002-Core/Compact-plugged.svg",
+        "print": "P002-Core/Compact-print.svg",
+        "grouping": "The answering triplet starts 15 mm lower. Follow the drop after A3 and leave GLIDE above the break.",
+        "reach": "The answering triplet starts 15 mm lower. Follow the drop after A3 and leave GLIDE above the break. With both trigger plugs fitted, find B1 immediately after A3 without looking. Reject a wrong first touch or an accidental glide change during the exchange.",
+        "cable_path": "Compact collects both trigger cords on the left. Play splits them to opposite ends. Let every cable exit below the phrase to leave the A3 to B1 crossing free."
+      },
+      {
+        "id": "Play",
+        "hp": 19,
+        "width_mm": 96.12,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iTRIGA / neighbour",
+            "actual_mm": 1.0,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iTRIGA / support",
+            "actual_mm": 1.15,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "drape",
+            "pair": "iTRIGA / sA1",
+            "actual_mm": 26.271327,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "iTRIGA TRIGA / iRESET RESET",
+            "actual_mm": 8.7,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sA1 / sA2",
+            "actual_mm": 5.8,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sA1 / sA2",
+            "actual_mm": 12.5,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iRESET / iTRIGA",
+            "actual_mm": 6.824,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kGLIDE / sA3",
+            "actual_mm": 1.36,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iTRIGA / M3-2",
+            "actual_mm": 12.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sA3 / sB1",
+            "actual_mm": 60.995359,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 84.12,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sA1",
+            "x": 7.2,
+            "y": 56,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB3",
+            "x": 88.92,
+            "y": 56,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "sA2",
+            "x": 19.7,
+            "y": 56,
+            "rotation": 180,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB2",
+            "x": 76.42,
+            "y": 56,
+            "rotation": 180,
+            "group": "Answer"
+          },
+          {
+            "control": "sA3",
+            "x": 32.2,
+            "y": 56,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB1",
+            "x": 63.92,
+            "y": 56,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "kGLIDE",
+            "x": 48.06,
+            "y": 56,
+            "rotation": 0,
+            "group": "Shared slide"
+          },
+          {
+            "control": "iTRIGA",
+            "x": 6.0,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iRESET",
+            "x": 22.824,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oHIT",
+            "x": 39.648,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oCV",
+            "x": 56.472,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oWHO",
+            "x": 73.296,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iTRIGB",
+            "x": 90.12,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P002-Core/Play-visual_evidence.svg",
+        "cut": "P002-Core/Play-cut.svg",
+        "plugged": "P002-Core/Play-plugged.svg",
+        "print": "P002-Core/Play-print.svg",
+        "grouping": "GLIDE divides two level rows on one horizon. Each trigger enters below the outside of its own phrase, leaving the response knob between the hands.",
+        "reach": "GLIDE divides two level rows on one horizon. Each trigger enters below the outside of its own phrase, leaving the response knob between the hands. With both trigger plugs fitted, find B1 immediately after A3 without looking. Reject a wrong first touch or an accidental glide change during the exchange.",
+        "cable_path": "Compact collects both trigger cords on the left. Play splits them to opposite ends. Let every cable exit below the phrase to leave the A3 to B1 crossing free."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 10,
+        "why": "same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 11,
+        "why": "same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 12,
+        "why": "same bank at reduced pitch, 60.6 mm (architecture/dimensions.mdx · project panel table). sA3 / sB1 fails orientation.",
+        "limit": {
+          "check": "orientation",
+          "pair": "sA3 / sB1",
+          "actual_mm": 11.983,
+          "required_mm": 14.0,
+          "basis": "alternate faders below 14 mm"
+        }
+      },
+      {
+        "hp": 13,
+        "why": "same bank at reduced pitch, 65.64 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sA3 / sB1 fails orientation.",
+        "limit": {
+          "check": "orientation",
+          "pair": "sA3 / sB1",
+          "actual_mm": 12.9796,
+          "required_mm": 14.0,
+          "basis": "alternate faders below 14 mm"
+        }
+      }
+    ],
+    "width_history": "P002-Core/study.json",
+    "comparison": "P002-Core/README.md",
+    "circuit_sha256": "f277ffe6b2dd454d9bdb9dd2d73f7ca787a1421311315c4b89d01e8c2a9a5392",
+    "gesture": "Leave GLIDE low. Touch A3 and B1 together, then trade phrases by feel. Read the red faders as preset heights. Use WHO on an external indicator to see which lane owns CV.",
+    "reject_test": "With both trigger plugs fitted, find B1 immediately after A3 without looking. Reject a wrong first touch or an accidental glide change during the exchange.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 5 HP against Play. Keep the dropped answer for a tactile lane change without an intervening knob. Play suits a player who rides the glide on every exchange."
+  },
+  {
+    "key": "P002-A",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 14,
+        "width_mm": 70.8,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iTRIGA / neighbour",
+            "actual_mm": 0.08,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iTRIGA / support",
+            "actual_mm": 0.23,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "drape",
+            "pair": "oLOST / sB3",
+            "actual_mm": 18.260064,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "iTRIGB TRIGB / iTRIGA TRIGA",
+            "actual_mm": 1.8546,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sA1 / sA2",
+            "actual_mm": 4.6,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sA1 / sA2",
+            "actual_mm": 11.3,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iRESET / iTRIGB",
+            "actual_mm": 0.106,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "iRESET / iTRIGB",
+            "actual_mm": 0.106,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "kLOCK / M3-1",
+            "actual_mm": 5.271746,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sA3 / sB1",
+            "actual_mm": 57.394853,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.515,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 60.64,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sA1",
+            "x": 5.8,
+            "y": 49,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB3",
+            "x": 65.0,
+            "y": 64,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "sA2",
+            "x": 17.1,
+            "y": 49,
+            "rotation": 180,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB2",
+            "x": 53.7,
+            "y": 64,
+            "rotation": 180,
+            "group": "Answer"
+          },
+          {
+            "control": "sA3",
+            "x": 28.4,
+            "y": 49,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB1",
+            "x": 42.4,
+            "y": 64,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "kGLIDE",
+            "x": 27,
+            "y": 17,
+            "rotation": 0,
+            "group": "Shared slide"
+          },
+          {
+            "control": "kLOCK",
+            "x": 51,
+            "y": 17,
+            "rotation": 0,
+            "group": "Interruption"
+          },
+          {
+            "control": "iTRIGA",
+            "x": 5.08,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iTRIGB",
+            "x": 15.187,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iRESET",
+            "x": 25.293,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oCV",
+            "x": 35.4,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oHIT",
+            "x": 45.507,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oWHO",
+            "x": 55.613,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oLOST",
+            "x": 65.72,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P002-A/Compact-visual_evidence.svg",
+        "cut": "P002-A/Compact-cut.svg",
+        "plugged": "P002-A/Compact-plugged.svg",
+        "print": "P002-A/Compact-print.svg",
+        "grouping": "Separate time controls across the top, above the staggered triplets. LOCK sits on the answer side. Both phrases can still win.",
+        "reach": "Separate time controls across the top, above the staggered triplets. LOCK sits on the answer side. Both phrases can still win. Fit TRIGA, TRIGB and LOST. With A3 under one finger, land on B1. Turn LOCK without altering GLIDE. Reject a missed lane, a moved neighbor or B2 after just one rejected B.",
+        "cable_path": "Take the compact trigger pair down at left and LOST at the far right. On Play bring LOST straight down under LOCK and keep the two outside trigger leads apart."
+      },
+      {
+        "id": "Play",
+        "hp": 19,
+        "width_mm": 96.12,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iTRIGA / neighbour",
+            "actual_mm": 1.0,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iTRIGA / support",
+            "actual_mm": 1.15,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "drape",
+            "pair": "kLOCK / oLOST",
+            "actual_mm": 21.0,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "iTRIGA TRIGA / iRESET RESET",
+            "actual_mm": 5.896,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sA1 / sA2",
+            "actual_mm": 5.8,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sA1 / sA2",
+            "actual_mm": 12.5,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iRESET / iTRIGA",
+            "actual_mm": 4.02,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kGLIDE / sA3",
+            "actual_mm": 1.456256,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iTRIGA / M3-2",
+            "actual_mm": 12.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sA3 / sB1",
+            "actual_mm": 60.995359,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 84.12,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sA1",
+            "x": 7.2,
+            "y": 56,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB3",
+            "x": 88.92,
+            "y": 56,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "sA2",
+            "x": 19.7,
+            "y": 56,
+            "rotation": 180,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB2",
+            "x": 76.42,
+            "y": 56,
+            "rotation": 180,
+            "group": "Answer"
+          },
+          {
+            "control": "sA3",
+            "x": 32.2,
+            "y": 56,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB1",
+            "x": 63.92,
+            "y": 56,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "kGLIDE",
+            "x": 48.06,
+            "y": 39,
+            "rotation": 0,
+            "group": "Shared slide"
+          },
+          {
+            "control": "kLOCK",
+            "x": 48.06,
+            "y": 73,
+            "rotation": 0,
+            "group": "Interruption"
+          },
+          {
+            "control": "iTRIGA",
+            "x": 6.0,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iRESET",
+            "x": 20.02,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oHIT",
+            "x": 34.04,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oLOST",
+            "x": 48.06,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oCV",
+            "x": 62.08,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oWHO",
+            "x": 76.1,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iTRIGB",
+            "x": 90.12,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P002-A/Play-visual_evidence.svg",
+        "cut": "P002-A/Play-cut.svg",
+        "plugged": "P002-A/Play-plugged.svg",
+        "print": "P002-A/Play-print.svg",
+        "grouping": "Use the central column like a break between hands. Its upper knob shapes the slide and the lower knob sets exclusion time, directly above LOST.",
+        "reach": "Use the central column like a break between hands. Its upper knob shapes the slide and the lower knob sets exclusion time, directly above LOST. Fit TRIGA, TRIGB and LOST. With A3 under one finger, land on B1. Turn LOCK without altering GLIDE. Reject a missed lane, a moved neighbor or B2 after just one rejected B.",
+        "cable_path": "Take the compact trigger pair down at left and LOST at the far right. On Play bring LOST straight down under LOCK and keep the two outside trigger leads apart."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 10,
+        "why": "same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 11,
+        "why": "same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 12,
+        "why": "same bank at reduced pitch, 60.6 mm (architecture/dimensions.mdx · project panel table). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 13,
+        "why": "same bank at reduced pitch, 65.64 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      }
+    ],
+    "width_history": "P002-A/study.json",
+    "comparison": "P002-A/README.md",
+    "circuit_sha256": "8a31f0534cde6a237660130c85b555eae8c8457f438239b2cfd44d3bbe178f67",
+    "gesture": "Find the lower B1 after A3. Keep fingers on GLIDE and LOCK together, listening for a slower slide versus a missing answer. The red caps show programmed heights even on discarded notes.",
+    "reject_test": "Fit TRIGA, TRIGB and LOST. With A3 under one finger, land on B1. Turn LOCK without altering GLIDE. Reject a missed lane, a moved neighbor or B2 after just one rejected B.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 5 HP against Play. The two upper knobs share a sight line and leave the dropped answer easy to find. Play buys a stronger divider for performers prone to grabbing the wrong time control."
+  },
+  {
+    "key": "P002-B",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 16,
+        "width_mm": 80.9,
+        "height_mm": 128.5,
+        "width_source": "https://doepfer.de/a100_man/a100m_e.htm · Table 1 actual width",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iTRIGA / neighbour",
+            "actual_mm": 0.08,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iTRIGA / support",
+            "actual_mm": 0.23,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "drape",
+            "pair": "oWHO / sB3",
+            "actual_mm": 18.260064,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "iTRIGB TRIGB / iTRIGA TRIGA",
+            "actual_mm": 1.8536,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sA1 / sA2",
+            "actual_mm": 4.6,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sA1 / sA2",
+            "actual_mm": 11.3,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iRESET / iTRIGB",
+            "actual_mm": 0.105,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "iRESET / iTRIGB",
+            "actual_mm": 0.105,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iTRIGA / M3-2",
+            "actual_mm": 12.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "kGLIDE / sB1",
+            "actual_mm": 41.59444,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.485,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 70.74,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sA1",
+            "x": 5.8,
+            "y": 49,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB3",
+            "x": 75.1,
+            "y": 64,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "sA2",
+            "x": 17.1,
+            "y": 49,
+            "rotation": 180,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB2",
+            "x": 63.8,
+            "y": 64,
+            "rotation": 180,
+            "group": "Answer"
+          },
+          {
+            "control": "sA3",
+            "x": 28.4,
+            "y": 49,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB1",
+            "x": 52.5,
+            "y": 64,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "kGLIDE",
+            "x": 40.45,
+            "y": 17,
+            "rotation": 0,
+            "group": "Shared slide"
+          },
+          {
+            "control": "iTRIGA",
+            "x": 5.08,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iTRIGB",
+            "x": 15.186,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iRESET",
+            "x": 25.291,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oCVA",
+            "x": 35.397,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oCVB",
+            "x": 45.503,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oCV",
+            "x": 55.609,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oHIT",
+            "x": 65.714,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oWHO",
+            "x": 75.82,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P002-B/Compact-visual_evidence.svg",
+        "cut": "P002-B/Compact-cut.svg",
+        "plugged": "P002-B/Compact-plugged.svg",
+        "print": "P002-B/Compact-print.svg",
+        "grouping": "Step down from A3 to B1 across the broad central gap. The two saved outputs sit side by side before the shared CV.",
+        "reach": "Step down from A3 to B1 across the broad central gap. The two saved outputs sit side by side before the shared CV. Patch both requests, CVA, CVB and CV. Cross from A3 to B1 by touch and trace the held B lead. Reject a swapped lane or a changed held voice before its next capture.",
+        "cable_path": "Drop all eight leads below the row. On Compact follow the two adjacent red lane nuts before CV. On Play fan each outer pair toward its own voice."
+      },
+      {
+        "id": "Play",
+        "hp": 21,
+        "width_mm": 106.3,
+        "height_mm": 128.5,
+        "width_source": "https://doepfer.de/a100_man/a100m_e.htm · Table 1 actual width",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iTRIGA / neighbour",
+            "actual_mm": 1.0,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iTRIGA / support",
+            "actual_mm": 1.15,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "drape",
+            "pair": "oCVA / sA2",
+            "actual_mm": 26.250777,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "oCVA CVA / iTRIGA TRIGA",
+            "actual_mm": 6.5326,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sA1 / sA2",
+            "actual_mm": 5.8,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sA1 / sA2",
+            "actual_mm": 12.5,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iRESET / oHIT",
+            "actual_mm": 3.471,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sA1 / sA2",
+            "actual_mm": 1.5,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iTRIGA / M3-2",
+            "actual_mm": 12.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sA3 / sB1",
+            "actual_mm": 53.174717,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.485,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 94.3,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sA1",
+            "x": 7.2,
+            "y": 56,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB3",
+            "x": 99.1,
+            "y": 56,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "sA2",
+            "x": 19.7,
+            "y": 56,
+            "rotation": 180,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB2",
+            "x": 86.6,
+            "y": 56,
+            "rotation": 180,
+            "group": "Answer"
+          },
+          {
+            "control": "sA3",
+            "x": 32.2,
+            "y": 56,
+            "rotation": 0,
+            "group": "First phrase"
+          },
+          {
+            "control": "sB1",
+            "x": 74.1,
+            "y": 56,
+            "rotation": 0,
+            "group": "Answer"
+          },
+          {
+            "control": "kGLIDE",
+            "x": 53.15,
+            "y": 56,
+            "rotation": 0,
+            "group": "Shared slide"
+          },
+          {
+            "control": "iTRIGA",
+            "x": 6.0,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oCVA",
+            "x": 19.471,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iRESET",
+            "x": 32.943,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oHIT",
+            "x": 46.414,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oCV",
+            "x": 59.886,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oWHO",
+            "x": 73.357,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "oCVB",
+            "x": 86.829,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          },
+          {
+            "control": "iTRIGB",
+            "x": 100.3,
+            "y": 105,
+            "rotation": 0,
+            "group": "Requests and responses"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P002-B/Play-visual_evidence.svg",
+        "cut": "P002-B/Play-cut.svg",
+        "plugged": "P002-B/Play-plugged.svg",
+        "print": "P002-B/Play-print.svg",
+        "grouping": "GLIDE occupies the gap. Each outer trigger meets its own saved output, with shared events and the sliding voice inside.",
+        "reach": "GLIDE occupies the gap. Each outer trigger meets its own saved output, with shared events and the sliding voice inside. Patch both requests, CVA, CVB and CV. Cross from A3 to B1 by touch and trace the held B lead. Reject a swapped lane or a changed held voice before its next capture.",
+        "cable_path": "Drop all eight leads below the row. On Compact follow the two adjacent red lane nuts before CV. On Play fan each outer pair toward its own voice."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGA fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGA",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 10,
+        "why": "same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 11,
+        "why": "same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 12,
+        "why": "same bank at reduced pitch, 60.6 mm (architecture/dimensions.mdx · project panel table). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 13,
+        "why": "same bank at reduced pitch, 65.64 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 14,
+        "why": "same bank at reduced pitch, 70.8 mm (architecture/dimensions.mdx · project panel table). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 15,
+        "why": "same bank at reduced pitch, 75.8 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iRESET / iTRIGB fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iRESET / iTRIGB",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      }
+    ],
+    "width_history": "P002-B/study.json",
+    "comparison": "P002-B/README.md",
+    "circuit_sha256": "5fee3b0ab533ffc12262700ea1b38ae9e6475f672df9d2d5e05d7c563e12c1e0",
+    "gesture": "Preset A1 and B1 on their red caps. Strike both lanes, then move B1 while holding GLIDE. The cap light follows the edit even though the saved voice should stay put.",
+    "reject_test": "Patch both requests, CVA, CVB and CV. Cross from A3 to B1 by touch and trace the held B lead. Reject a swapped lane or a changed held voice before its next capture.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 5 HP against Play. Keep the adjacent pair of held outputs for quick two-voice patches. Play trades that pairing for a shorter visual trace from each trigger to its saved voice."
+  },
+  {
+    "key": "P003-Core",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 10,
+        "width_mm": 50.5,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "sTAP4 / neighbour",
+            "actual_mm": 0.15,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iIN / support",
+            "actual_mm": 0.65,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iCLEAR / oQ2",
+            "actual_mm": 22.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iIN / sTAP1",
+            "actual_mm": 10.940784,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sTAP3 TAP3 / iCLEAR CLEAR",
+            "actual_mm": 3.626,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "iIN IN / iIN",
+            "actual_mm": 0.626,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 4.75,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 11.45,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLEAR / iCLK",
+            "actual_mm": 1.166,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 0.45,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "kLEVEL / M3-1",
+            "actual_mm": 9.616411,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "kLEVEL / sTAP4",
+            "actual_mm": 51.993184,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.525,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 45.082397,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sTAP1",
+            "x": 10.5,
+            "y": 52,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "oQ1",
+            "x": 10.5,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "sTAP2",
+            "x": 21.95,
+            "y": 52,
+            "rotation": 180,
+            "group": "Tap 2"
+          },
+          {
+            "control": "oQ2",
+            "x": 21.95,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 2"
+          },
+          {
+            "control": "sTAP3",
+            "x": 33.4,
+            "y": 52,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "oQ3",
+            "x": 33.4,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "sTAP4",
+            "x": 44.85,
+            "y": 52,
+            "rotation": 180,
+            "group": "Tap 4"
+          },
+          {
+            "control": "oQ4",
+            "x": 44.85,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 4"
+          },
+          {
+            "control": "kLEVEL",
+            "x": 25.25,
+            "y": 18,
+            "rotation": 0,
+            "group": "Mean"
+          },
+          {
+            "control": "iIN",
+            "x": 5.5,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          },
+          {
+            "control": "iCLK",
+            "x": 16.667,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          },
+          {
+            "control": "iCLEAR",
+            "x": 27.833,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          },
+          {
+            "control": "oSUM",
+            "x": 39.0,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P003-Core/Compact-visual_evidence.svg",
+        "cut": "P003-Core/Compact-cut.svg",
+        "plugged": "P003-Core/Compact-plugged.svg",
+        "print": "P003-Core/Compact-print.svg",
+        "grouping": "Trace each slot down past the offset source row to its own Q. The lone upper knob controls the resulting mean.",
+        "reach": "Trace each slot down past the offset source row to its own Q. The lone upper knob controls the resulting mean. Fit all Q leads and SUM. Run TAP1 and TAP4 to opposite ends twice. Reject a cable touching either cap or any change to Q4 caused by moving its weight.",
+        "cable_path": "On Compact patch Q1–4 first, then let IN, CLK, CLEAR and SUM drop between the lower names. On Play lead the source bundle down the left edge and fan each Q downward."
+      },
+      {
+        "id": "Play",
+        "hp": 15,
+        "width_mm": 75.8,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iCLEAR / neighbour",
+            "actual_mm": 1.0,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iCLEAR / support",
+            "actual_mm": 1.15,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "oQ1 / oSUM",
+            "actual_mm": 19.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "oQ1 / sTAP1",
+            "actual_mm": 12.25,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sTAP1 TAP1 / iCLEAR CLEAR",
+            "actual_mm": 5.4088,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "iCLEAR CLEAR / iCLEAR",
+            "actual_mm": 0.568762,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 7.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 14.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "oQ1 / oQ2",
+            "actual_mm": 4.0,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 3.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oSUM / M3-2",
+            "actual_mm": 23.803604,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "kLEVEL / sTAP4",
+            "actual_mm": 42.959187,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 87.692645,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "iIN",
+            "x": 6,
+            "y": 25,
+            "rotation": 0,
+            "group": "Write"
+          },
+          {
+            "control": "iCLK",
+            "x": 6,
+            "y": 48,
+            "rotation": 0,
+            "group": "Transfer"
+          },
+          {
+            "control": "iCLEAR",
+            "x": 6,
+            "y": 80,
+            "rotation": 0,
+            "group": "Transfer"
+          },
+          {
+            "control": "oSUM",
+            "x": 34,
+            "y": 105,
+            "rotation": 0,
+            "group": "Mean"
+          },
+          {
+            "control": "kLEVEL",
+            "x": 30,
+            "y": 18,
+            "rotation": 0,
+            "group": "Mean"
+          },
+          {
+            "control": "sTAP1",
+            "x": 27,
+            "y": 51,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "oQ1",
+            "x": 27,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "sTAP2",
+            "x": 41,
+            "y": 51,
+            "rotation": 180,
+            "group": "Tap 2"
+          },
+          {
+            "control": "oQ2",
+            "x": 41,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 2"
+          },
+          {
+            "control": "sTAP3",
+            "x": 55,
+            "y": 51,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "oQ3",
+            "x": 55,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "sTAP4",
+            "x": 69,
+            "y": 51,
+            "rotation": 180,
+            "group": "Tap 4"
+          },
+          {
+            "control": "oQ4",
+            "x": 69,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 4"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P003-Core/Play-visual_evidence.svg",
+        "cut": "P003-Core/Play-cut.svg",
+        "plugged": "P003-Core/Play-plugged.svg",
+        "print": "P003-Core/Play-print.svg",
+        "grouping": "Send the source into the left column and follow a continuous run of four outputs under the longer crossfade. SUM hangs below Q1 and Q2.",
+        "reach": "Send the source into the left column and follow a continuous run of four outputs under the longer crossfade. SUM hangs below Q1 and Q2. Fit all Q leads and SUM. Run TAP1 and TAP4 to opposite ends twice. Reject a cable touching either cap or any change to Q4 caused by moving its weight.",
+        "cable_path": "On Compact patch Q1–4 first, then let IN, CLK, CLEAR and SUM drop between the lower names. On Play lead the source bundle down the left edge and fan each Q downward."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sTAP1 / sTAP2 fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "sTAP1 / sTAP2",
+          "actual_mm": -0.7245,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "width_history": "P003-Core/study.json",
+    "comparison": "P003-Core/README.md",
+    "circuit_sha256": "8029b9ec10b5865964ce39b71f3c2301e1663e3ae53be4e8cc25ef2f35b00f6b",
+    "gesture": "Turn LEVEL fully up, bring up the four weights and watch the red light travel. Each lamp reports the weighted voltage, so a dark fader can still have a live Q output.",
+    "reject_test": "Fit all Q leads and SUM. Run TAP1 and TAP4 to opposite ends twice. Reject a cable touching either cap or any change to Q4 caused by moving its weight.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 5 HP against Play. Prefer the short span for a one-hand crossfade. Play separates the clock from the Q row for frequent repatching."
+  },
+  {
+    "key": "P003-A",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 10,
+        "width_mm": 50.5,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "sTAP4 / neighbour",
+            "actual_mm": 0.15,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iIN / support",
+            "actual_mm": 0.65,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iCLEAR / oQ2",
+            "actual_mm": 22.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iIN / sTAP1",
+            "actual_mm": 10.940784,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sTAP3 TAP3 / iCLEAR CLEAR",
+            "actual_mm": 3.626,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "iIN IN / iIN",
+            "actual_mm": 0.626,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 4.75,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 11.45,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLEAR / iCLK",
+            "actual_mm": 1.166,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 0.45,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "kLEVEL / M3-1",
+            "actual_mm": 3.057531,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sTAP1 / sTAP4",
+            "actual_mm": 59.063386,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.525,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 45.082397,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sTAP1",
+            "x": 10.5,
+            "y": 52,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "oQ1",
+            "x": 10.5,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "sTAP2",
+            "x": 21.95,
+            "y": 52,
+            "rotation": 180,
+            "group": "Tap 2"
+          },
+          {
+            "control": "oQ2",
+            "x": 21.95,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 2"
+          },
+          {
+            "control": "sTAP3",
+            "x": 33.4,
+            "y": 52,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "oQ3",
+            "x": 33.4,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "sTAP4",
+            "x": 44.85,
+            "y": 52,
+            "rotation": 180,
+            "group": "Tap 4"
+          },
+          {
+            "control": "oQ4",
+            "x": 44.85,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 4"
+          },
+          {
+            "control": "kLEVEL",
+            "x": 39.5,
+            "y": 18,
+            "rotation": 0,
+            "group": "Mean"
+          },
+          {
+            "control": "kRETURN",
+            "x": 11,
+            "y": 18,
+            "rotation": 0,
+            "group": "Feedback"
+          },
+          {
+            "control": "iIN",
+            "x": 5.5,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          },
+          {
+            "control": "iCLK",
+            "x": 16.667,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          },
+          {
+            "control": "iCLEAR",
+            "x": 27.833,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          },
+          {
+            "control": "oSUM",
+            "x": 39.0,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P003-A/Compact-visual_evidence.svg",
+        "cut": "P003-A/Compact-cut.svg",
+        "plugged": "P003-A/Compact-plugged.svg",
+        "print": "P003-A/Compact-print.svg",
+        "grouping": "RETURN sits over the new write at TAP1. LEVEL sits over the old end. Use the whole width to separate those two grips.",
+        "reach": "RETURN sits over the new write at TAP1. LEVEL sits over the old end. Use the whole width to separate those two grips. With all five outputs patched, fade opposite end taps and raise RETURN without moving LEVEL. Reject if a weight changes the dry memory or the echo grows each lap.",
+        "cable_path": "Use the staggered bottom rows for Compact so no plug hangs across the first tap. On Play feed the left rail of inputs downward and leave the right corner free for RETURN."
+      },
+      {
+        "id": "Play",
+        "hp": 15,
+        "width_mm": 75.8,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iCLEAR / neighbour",
+            "actual_mm": 1.0,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iCLEAR / support",
+            "actual_mm": 1.15,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "oQ1 / oSUM",
+            "actual_mm": 19.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "oQ1 / sTAP1",
+            "actual_mm": 12.25,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sTAP1 TAP1 / iCLEAR CLEAR",
+            "actual_mm": 5.4088,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "iCLEAR CLEAR / iCLEAR",
+            "actual_mm": 0.568762,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 7.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 14.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "oQ1 / oQ2",
+            "actual_mm": 4.0,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 3.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "kRETURN / M3-1",
+            "actual_mm": 3.057531,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sTAP1 / sTAP4",
+            "actual_mm": 53.093835,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 87.692645,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "iIN",
+            "x": 6,
+            "y": 25,
+            "rotation": 0,
+            "group": "Write"
+          },
+          {
+            "control": "iCLK",
+            "x": 6,
+            "y": 48,
+            "rotation": 0,
+            "group": "Transfer"
+          },
+          {
+            "control": "iCLEAR",
+            "x": 6,
+            "y": 80,
+            "rotation": 0,
+            "group": "Transfer"
+          },
+          {
+            "control": "oSUM",
+            "x": 34,
+            "y": 105,
+            "rotation": 0,
+            "group": "Mean"
+          },
+          {
+            "control": "kLEVEL",
+            "x": 30,
+            "y": 18,
+            "rotation": 0,
+            "group": "Mean"
+          },
+          {
+            "control": "kRETURN",
+            "x": 64.8,
+            "y": 18,
+            "rotation": 0,
+            "group": "Feedback"
+          },
+          {
+            "control": "sTAP1",
+            "x": 27,
+            "y": 51,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "oQ1",
+            "x": 27,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "sTAP2",
+            "x": 41,
+            "y": 51,
+            "rotation": 180,
+            "group": "Tap 2"
+          },
+          {
+            "control": "oQ2",
+            "x": 41,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 2"
+          },
+          {
+            "control": "sTAP3",
+            "x": 55,
+            "y": 51,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "oQ3",
+            "x": 55,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "sTAP4",
+            "x": 69,
+            "y": 51,
+            "rotation": 180,
+            "group": "Tap 4"
+          },
+          {
+            "control": "oQ4",
+            "x": 69,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 4"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P003-A/Play-visual_evidence.svg",
+        "cut": "P003-A/Play-cut.svg",
+        "plugged": "P003-A/Play-plugged.svg",
+        "print": "P003-A/Play-print.svg",
+        "grouping": "RETURN moves above its source at Q4. LEVEL moves over the SUM side. The left column now takes all three input leads.",
+        "reach": "RETURN moves above its source at Q4. LEVEL moves over the SUM side. The left column now takes all three input leads. With all five outputs patched, fade opposite end taps and raise RETURN without moving LEVEL. Reject if a weight changes the dry memory or the echo grows each lap.",
+        "cable_path": "Use the staggered bottom rows for Compact so no plug hangs across the first tap. On Play feed the left rail of inputs downward and leave the right corner free for RETURN."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sTAP1 / sTAP2 fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "sTAP1 / sTAP2",
+          "actual_mm": -0.7245,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "width_history": "P003-A/study.json",
+    "comparison": "P003-A/README.md",
+    "circuit_sha256": "e31a8d372531b3c9c267b1bec2803632ec8cd7c5e540f2bb1f87b7b9a20365a7",
+    "gesture": "Set the four weights high. Take RETURN and LEVEL together and compare a longer echo with a louder mix. The red lamps show how much of each stored voltage reaches the mean.",
+    "reject_test": "With all five outputs patched, fade opposite end taps and raise RETURN without moving LEVEL. Reject if a weight changes the dry memory or the echo grows each lap.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 5 HP against Play. Choose the short reach from RETURN to the first echo. Play makes the source of feedback more obvious when tracing a complicated patch."
+  },
+  {
+    "key": "P003-B",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 12,
+        "width_mm": 60.6,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iIN / neighbour",
+            "actual_mm": 0.5,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iIN / support",
+            "actual_mm": 0.65,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iCLEAR / oQ2",
+            "actual_mm": 22.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iIN / sTAP1",
+            "actual_mm": 10.940784,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "iFREEZE FREEZE / iCLEAR CLEAR",
+            "actual_mm": 1.7956,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oTHAW THAW / oTHAW",
+            "actual_mm": 0.6116,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sTAP2 / sTAP3",
+            "actual_mm": 4.412,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sTAP2 / sTAP3",
+            "actual_mm": 11.112,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLEAR / iCLK",
+            "actual_mm": 0.9,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sTAP2 / sTAP3",
+            "actual_mm": 0.112,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oQ1 / M3-2",
+            "actual_mm": 10.517943,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "kLEVEL / sTAP4",
+            "actual_mm": 53.923196,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.495,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 54.123031,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sTAP1",
+            "x": 10.5,
+            "y": 52,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "oQ1",
+            "x": 10.5,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "sTAP2",
+            "x": 21.613,
+            "y": 52,
+            "rotation": 180,
+            "group": "Tap 2"
+          },
+          {
+            "control": "oQ2",
+            "x": 21.613,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 2"
+          },
+          {
+            "control": "sTAP3",
+            "x": 32.725,
+            "y": 52,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "oQ3",
+            "x": 32.725,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "sTAP4",
+            "x": 43.838,
+            "y": 52,
+            "rotation": 180,
+            "group": "Tap 4"
+          },
+          {
+            "control": "oQ4",
+            "x": 43.838,
+            "y": 107,
+            "rotation": 0,
+            "group": "Tap 4"
+          },
+          {
+            "control": "oTHAW",
+            "x": 54.95,
+            "y": 107,
+            "rotation": 0,
+            "group": "Resume"
+          },
+          {
+            "control": "kLEVEL",
+            "x": 30.3,
+            "y": 18,
+            "rotation": 0,
+            "group": "Mean"
+          },
+          {
+            "control": "iIN",
+            "x": 5.5,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          },
+          {
+            "control": "iCLK",
+            "x": 16.4,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          },
+          {
+            "control": "iCLEAR",
+            "x": 27.3,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          },
+          {
+            "control": "iFREEZE",
+            "x": 38.2,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          },
+          {
+            "control": "oSUM",
+            "x": 49.1,
+            "y": 85,
+            "rotation": 0,
+            "group": "Source, timing and mix"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P003-B/Compact-visual_evidence.svg",
+        "cut": "P003-B/Compact-cut.svg",
+        "plugged": "P003-B/Compact-plugged.svg",
+        "print": "P003-B/Compact-print.svg",
+        "grouping": "FREEZE sits above the rear taps. THAW ends the Q row. Its name shifts 1 mm to the right to clear the falling SUM lead.",
+        "reach": "FREEZE sits above the rear taps. THAW ends the Q row. Its name shifts 1 mm to the right to clear the falling SUM lead. Patch all ten jacks. Ride both outside weights, identify THAW beside Q4 and release FREEZE between clocks. Reject a hidden THAW name, coupled caps or an early accent.",
+        "cable_path": "Patch the Q row and THAW before threading the upper row down between their names. On Play gather the four inputs at left and run THAW straight down at right."
+      },
+      {
+        "id": "Play",
+        "hp": 16,
+        "width_mm": 80.9,
+        "height_mm": 128.5,
+        "width_source": "https://doepfer.de/a100_man/a100m_e.htm · Table 1 actual width",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "oTHAW / neighbour",
+            "actual_mm": 0.2,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "oTHAW / support",
+            "actual_mm": 0.35,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "oQ1 / oSUM",
+            "actual_mm": 19.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "oQ1 / sTAP1",
+            "actual_mm": 12.25,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sTAP1 TAP1 / iCLEAR CLEAR",
+            "actual_mm": 5.4088,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "iFREEZE FREEZE / iFREEZE",
+            "actual_mm": 0.262323,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 7.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 14.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "oQ1 / oQ2",
+            "actual_mm": 4.0,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sTAP1 / sTAP2",
+            "actual_mm": 3.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iFREEZE / M3-2",
+            "actual_mm": 12.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "kLEVEL / sTAP4",
+            "actual_mm": 42.959187,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.485,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 106.104147,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "iIN",
+            "x": 6,
+            "y": 25,
+            "rotation": 0,
+            "group": "Write"
+          },
+          {
+            "control": "iCLK",
+            "x": 6,
+            "y": 48,
+            "rotation": 0,
+            "group": "Transfer"
+          },
+          {
+            "control": "iCLEAR",
+            "x": 6,
+            "y": 80,
+            "rotation": 0,
+            "group": "Transfer"
+          },
+          {
+            "control": "iFREEZE",
+            "x": 6,
+            "y": 105,
+            "rotation": 0,
+            "group": "Back pair"
+          },
+          {
+            "control": "oTHAW",
+            "x": 75.7,
+            "y": 105,
+            "rotation": 0,
+            "group": "Back pair"
+          },
+          {
+            "control": "oSUM",
+            "x": 34,
+            "y": 105,
+            "rotation": 0,
+            "group": "Mean"
+          },
+          {
+            "control": "kLEVEL",
+            "x": 30,
+            "y": 18,
+            "rotation": 0,
+            "group": "Mean"
+          },
+          {
+            "control": "sTAP1",
+            "x": 27,
+            "y": 51,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "oQ1",
+            "x": 27,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 1"
+          },
+          {
+            "control": "sTAP2",
+            "x": 41,
+            "y": 51,
+            "rotation": 180,
+            "group": "Tap 2"
+          },
+          {
+            "control": "oQ2",
+            "x": 41,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 2"
+          },
+          {
+            "control": "sTAP3",
+            "x": 55,
+            "y": 51,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "oQ3",
+            "x": 55,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 3"
+          },
+          {
+            "control": "sTAP4",
+            "x": 69,
+            "y": 51,
+            "rotation": 180,
+            "group": "Tap 4"
+          },
+          {
+            "control": "oQ4",
+            "x": 69,
+            "y": 86,
+            "rotation": 0,
+            "group": "Tap 4"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P003-B/Play-visual_evidence.svg",
+        "cut": "P003-B/Play-cut.svg",
+        "plugged": "P003-B/Play-plugged.svg",
+        "print": "P003-B/Play-print.svg",
+        "grouping": "The gate ends the left input stack. Find THAW across the width, below and just outside Q4, with SUM isolated below the first two voices.",
+        "reach": "The gate ends the left input stack. Find THAW across the width, below and just outside Q4, with SUM isolated below the first two voices. Patch all ten jacks. Ride both outside weights, identify THAW beside Q4 and release FREEZE between clocks. Reject a hidden THAW name, coupled caps or an early accent.",
+        "cable_path": "Patch the Q row and THAW before threading the upper row down between their names. On Play gather the four inputs at left and run THAW straight down at right."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 10,
+        "why": "same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). iCLEAR / iCLK fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLEAR / iCLK",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 11,
+        "why": "same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sTAP2 / sTAP3 fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "sTAP2 / sTAP3",
+          "actual_mm": -0.8269,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "width_history": "P003-B/study.json",
+    "comparison": "P003-B/README.md",
+    "circuit_sha256": "5b2abbf298c9f0722d910675f09aaf0ccd93bf049bda81454449a3d6e0d33f7d",
+    "gesture": "Set LEVEL high and use an external gate to hold the back pair. Watch TAP3 and TAP4 while sweeping TAP1 against TAP4. Their lamps reflect weighted levels even during a hold.",
+    "reject_test": "Patch all ten jacks. Ride both outside weights, identify THAW beside Q4 and release FREEZE between clocks. Reject a hidden THAW name, coupled caps or an early accent.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 4 HP against Play. Keep the closer freeze and release connections for a short two-hand patch. Play has more margin between weighted voices and separates the state ports."
+  },
+  {
+    "key": "P004-Core",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 8,
+        "width_mm": 40.3,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "bINC1 / neighbour",
+            "actual_mm": 0.05,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "sHOME / support",
+            "actual_mm": 0.7,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "centre",
+            "pair": "bINC2 / label mask",
+            "actual_mm": 4.0,
+            "required_mm": 0.05,
+            "basis": "clearance from exposed centre tick to name and title masks"
+          },
+          {
+            "check": "column",
+            "pair": "iCLK / oEDGE",
+            "actual_mm": 27.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "bINC3 / iRESET",
+            "actual_mm": 11.196903,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "bINC2 + / bINC2 INC2",
+            "actual_mm": 1.434,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sHOME / sSPAN",
+            "actual_mm": 4.4,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sHOME / sSPAN",
+            "actual_mm": 11.1,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "oCV / oEDGE",
+            "actual_mm": 4.15,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "bINC2 / sSPAN",
+            "actual_mm": 0.1,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "bINC1 / M3-1",
+            "actual_mm": 2.0,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "bINC3 / sSPAN",
+            "actual_mm": 64.058304,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.505,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 35.018424,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sHOME",
+            "x": 5.55,
+            "y": 36,
+            "rotation": 0,
+            "group": "Origin"
+          },
+          {
+            "control": "sSPAN",
+            "x": 16.65,
+            "y": 36,
+            "rotation": 180,
+            "group": "Range"
+          },
+          {
+            "control": "bINC1",
+            "x": 31.25,
+            "y": 17,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "bINC2",
+            "x": 31.25,
+            "y": 38,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "bINC3",
+            "x": 31.25,
+            "y": 59,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "iCLK",
+            "x": 12.0,
+            "y": 81,
+            "rotation": 0,
+            "group": "Timing"
+          },
+          {
+            "control": "iRESET",
+            "x": 28.3,
+            "y": 81,
+            "rotation": 0,
+            "group": "Timing"
+          },
+          {
+            "control": "oLAP",
+            "x": 6.0,
+            "y": 108,
+            "rotation": 0,
+            "group": "Walk"
+          },
+          {
+            "control": "oEDGE",
+            "x": 20.15,
+            "y": 108,
+            "rotation": 0,
+            "group": "Walk"
+          },
+          {
+            "control": "oCV",
+            "x": 34.3,
+            "y": 108,
+            "rotation": 0,
+            "group": "Walk"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P004-Core/Compact-visual_evidence.svg",
+        "cut": "P004-Core/Compact-cut.svg",
+        "plugged": "P004-Core/Compact-plugged.svg",
+        "print": "P004-Core/Compact-print.svg",
+        "grouping": "Follow three clicks down the right edge. HOME and SPAN occupy the left side. The lowest click is the last note of the lap.",
+        "reach": "Follow three clicks down the right edge. HOME and SPAN occupy the left side. The lowest click is the last note of the lap. Patch CLK, LAP and both neighboring modules. Find INC3 by touch and return it to centre five times. Reject any movement of INC2 or SPAN, especially with SPAN at mid travel.",
+        "cable_path": "In Compact let the clock and reset leads drop between the output names. On Play keep timing left and take all three red nuts straight down in one row."
+      },
+      {
+        "id": "Play",
+        "hp": 12,
+        "width_mm": 60.6,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "bINC1 / neighbour",
+            "actual_mm": 1.0,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iCLK / support",
+            "actual_mm": 1.15,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "centre",
+            "pair": "bINC1 / label mask",
+            "actual_mm": 8.9,
+            "required_mm": 0.05,
+            "basis": "clearance from exposed centre tick to name and title masks"
+          },
+          {
+            "check": "drape",
+            "pair": "bINC2 / oLAP",
+            "actual_mm": 18.0,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "bINC2 + / bINC2 INC2",
+            "actual_mm": 1.434,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "bINC1 / bINC2",
+            "actual_mm": 8.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sHOME / sSPAN",
+            "actual_mm": 17.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLK / iRESET",
+            "actual_mm": 2.15,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "iCLK / iRESET",
+            "actual_mm": 2.15,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iCLK / M3-2",
+            "actual_mm": 10.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "bINC3 / sSPAN",
+            "actual_mm": 46.608027,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.495,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 48.6,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sHOME",
+            "x": 12,
+            "y": 39,
+            "rotation": 0,
+            "group": "Origin"
+          },
+          {
+            "control": "sSPAN",
+            "x": 29,
+            "y": 39,
+            "rotation": 180,
+            "group": "Range"
+          },
+          {
+            "control": "bINC1",
+            "x": 10.0,
+            "y": 78,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "bINC2",
+            "x": 30.3,
+            "y": 78,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "bINC3",
+            "x": 50.6,
+            "y": 78,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "iCLK",
+            "x": 6.0,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          },
+          {
+            "control": "iRESET",
+            "x": 18.15,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          },
+          {
+            "control": "oLAP",
+            "x": 30.3,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          },
+          {
+            "control": "oEDGE",
+            "x": 42.45,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          },
+          {
+            "control": "oCV",
+            "x": 54.6,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P004-Core/Play-visual_evidence.svg",
+        "cut": "P004-Core/Play-cut.svg",
+        "plugged": "P004-Core/Play-plugged.svg",
+        "print": "P004-Core/Play-print.svg",
+        "grouping": "Turn across a horizontal row under the two faders. The clear space above INC3 lets a second hand approach it from the right.",
+        "reach": "Turn across a horizontal row under the two faders. The clear space above INC3 lets a second hand approach it from the right. Patch CLK, LAP and both neighboring modules. Find INC3 by touch and return it to centre five times. Reject any movement of INC2 or SPAN, especially with SPAN at mid travel.",
+        "cable_path": "In Compact let the clock and reset leads drop between the output names. On Play keep timing left and take all three red nuts straight down in one row."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 4,
+        "why": "same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iCLK / iRESET fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLK / iRESET",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). oCV / oEDGE fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "oCV / oEDGE",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). bINC2 / sSPAN fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "bINC2 / sSPAN",
+          "actual_mm": -3.6315,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). bINC2 / sSPAN fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "bINC2 / sSPAN",
+          "actual_mm": -1.7621,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "width_history": "P004-Core/study.json",
+    "comparison": "P004-Core/README.md",
+    "circuit_sha256": "1b68db7e62864b035330c95a153668823de17926666bb7e0479da924e5efdb73",
+    "gesture": "Set HOME and SPAN once. Read their red caps for the origin and available range. Hold INC2 steady while returning INC3 to its click. Watch LAP on a separate pulse indicator.",
+    "reject_test": "Patch CLK, LAP and both neighboring modules. Find INC3 by touch and return it to centre five times. Reject any movement of INC2 or SPAN, especially with SPAN at mid travel.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 4 HP against Play. The vertical bank saves a full row of hand travel across the panel. The SPAN and INC2 grip gap exactly meets the model threshold. Escalate to Play if either moves during the neighbor test."
+  },
+  {
+    "key": "P004-B",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 8,
+        "width_mm": 40.3,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "bINC1 / neighbour",
+            "actual_mm": 0.05,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "oCV / support",
+            "actual_mm": 0.25,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "centre",
+            "pair": "bINC2 / label mask",
+            "actual_mm": 4.0,
+            "required_mm": 0.05,
+            "basis": "clearance from exposed centre tick to name and title masks"
+          },
+          {
+            "check": "column",
+            "pair": "iADD / oCV",
+            "actual_mm": 17.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "bDEPTH / iRESET",
+            "actual_mm": 8.00421,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "bDEPTH + / bDEPTH DEPTH",
+            "actual_mm": 0.706,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sHOME / sSPAN",
+            "actual_mm": 4.4,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sHOME / sSPAN",
+            "actual_mm": 11.1,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iADD / iRESET",
+            "actual_mm": 1.8,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "bINC2 / sSPAN",
+            "actual_mm": 0.1,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "bINC1 / M3-1",
+            "actual_mm": 2.0,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "bINC2 / bINC3",
+            "actual_mm": 84.0,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.505,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 34.13444,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sHOME",
+            "x": 5.55,
+            "y": 36,
+            "rotation": 0,
+            "group": "Origin"
+          },
+          {
+            "control": "sSPAN",
+            "x": 16.65,
+            "y": 36,
+            "rotation": 180,
+            "group": "Range"
+          },
+          {
+            "control": "bINC1",
+            "x": 31.25,
+            "y": 17,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "bINC2",
+            "x": 31.25,
+            "y": 38,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "bINC3",
+            "x": 31.25,
+            "y": 59,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "bDEPTH",
+            "x": 17,
+            "y": 72,
+            "rotation": 0,
+            "group": "Second hand"
+          },
+          {
+            "control": "iCLK",
+            "x": 5.6,
+            "y": 91,
+            "rotation": 0,
+            "group": "Clock and steering"
+          },
+          {
+            "control": "iRESET",
+            "x": 17.4,
+            "y": 91,
+            "rotation": 0,
+            "group": "Clock and steering"
+          },
+          {
+            "control": "iADD",
+            "x": 29.2,
+            "y": 91,
+            "rotation": 0,
+            "group": "Clock and steering"
+          },
+          {
+            "control": "oLAP",
+            "x": 11.2,
+            "y": 108,
+            "rotation": 0,
+            "group": "Walk"
+          },
+          {
+            "control": "oEDGE",
+            "x": 23.2,
+            "y": 108,
+            "rotation": 0,
+            "group": "Walk"
+          },
+          {
+            "control": "oCV",
+            "x": 35.2,
+            "y": 108,
+            "rotation": 0,
+            "group": "Walk"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P004-B/Compact-visual_evidence.svg",
+        "cut": "P004-B/Compact-cut.svg",
+        "plugged": "P004-B/Compact-plugged.svg",
+        "print": "P004-B/Compact-print.svg",
+        "grouping": "DEPTH sits below the range fader and apart from the right-hand step column. Its different position keeps a fourth signed dial out of the sequence.",
+        "reach": "DEPTH sits below the range fader and apart from the right-hand step column. Its different position keeps a fourth signed dial out of the sequence. Loop CLK and LAP with ADD patched. Return INC3 to zero five times while another hand sweeps DEPTH. Reject contact with INC2, a snag at ADD or loss of either centre mark.",
+        "cable_path": "Compact offsets the lower three red jacks from the input row. Drop ADD between EDGE and CV. On Play take the steering cable down at far right, away from the two timing plugs."
+      },
+      {
+        "id": "Play",
+        "hp": 13,
+        "width_mm": 65.64,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "bINC1 / neighbour",
+            "actual_mm": 1.0,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iADD / support",
+            "actual_mm": 1.15,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "centre",
+            "pair": "bINC1 / label mask",
+            "actual_mm": 8.9,
+            "required_mm": 0.05,
+            "basis": "clearance from exposed centre tick to name and title masks"
+          },
+          {
+            "check": "drape",
+            "pair": "bINC1 / iCLK",
+            "actual_mm": 18.274562,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "bDEPTH + / bDEPTH DEPTH",
+            "actual_mm": 0.706,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sHOME / sSPAN",
+            "actual_mm": 10.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sHOME / sSPAN",
+            "actual_mm": 17.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iADD / oCV",
+            "actual_mm": 0.728,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "iADD / oCV",
+            "actual_mm": 0.728,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iCLK / M3-2",
+            "actual_mm": 10.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "bINC3 / bDEPTH",
+            "actual_mm": 64.987502,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 53.64,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sHOME",
+            "x": 12,
+            "y": 39,
+            "rotation": 0,
+            "group": "Origin"
+          },
+          {
+            "control": "sSPAN",
+            "x": 29,
+            "y": 39,
+            "rotation": 180,
+            "group": "Range"
+          },
+          {
+            "control": "bINC1",
+            "x": 10.0,
+            "y": 78,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "bINC2",
+            "x": 32.82,
+            "y": 78,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "bINC3",
+            "x": 55.64,
+            "y": 78,
+            "rotation": 0,
+            "group": "Signed steps"
+          },
+          {
+            "control": "bDEPTH",
+            "x": 54.64,
+            "y": 38,
+            "rotation": 0,
+            "group": "Second hand"
+          },
+          {
+            "control": "iCLK",
+            "x": 6.0,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          },
+          {
+            "control": "iRESET",
+            "x": 16.728,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          },
+          {
+            "control": "oLAP",
+            "x": 27.456,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          },
+          {
+            "control": "oEDGE",
+            "x": 38.184,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          },
+          {
+            "control": "oCV",
+            "x": 48.912,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          },
+          {
+            "control": "iADD",
+            "x": 59.64,
+            "y": 107,
+            "rotation": 0,
+            "group": "Clock and walk"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P004-B/Play-visual_evidence.svg",
+        "cut": "P004-B/Play-cut.svg",
+        "plugged": "P004-B/Play-plugged.svg",
+        "print": "P004-B/Play-print.svg",
+        "grouping": "DEPTH shares the outer edge with ADD while the three increments run left to right. Move the second hand to the upper right, clear of the horizontal step row.",
+        "reach": "DEPTH shares the outer edge with ADD while the three increments run left to right. Move the second hand to the upper right, clear of the horizontal step row. Loop CLK and LAP with ADD patched. Return INC3 to zero five times while another hand sweeps DEPTH. Reject contact with INC2, a snag at ADD or loss of either centre mark.",
+        "cable_path": "Compact offsets the lower three red jacks from the input row. Drop ADD between EDGE and CV. On Play take the steering cable down at far right, away from the two timing plugs."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iADD / iRESET fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iADD / iRESET",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iADD / iRESET fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iADD / iRESET",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). bINC2 / sSPAN fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "bINC2 / sSPAN",
+          "actual_mm": -1.7621,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "width_history": "P004-B/study.json",
+    "comparison": "P004-B/README.md",
+    "circuit_sha256": "2de0fe95f6f07e9e4fd330bfa0a630e66e5a6ff7b2aae19b6812e2ad24dd88a5",
+    "gesture": "Set HOME to 2 V and the first increment to +0.5 V. While one hand centres INC3, let the other ride DEPTH. The red caps describe origin and span. Read signed values from the pointers.",
+    "reject_test": "Loop CLK and LAP with ADD patched. Return INC3 to zero five times while another hand sweeps DEPTH. Reject contact with INC2, a snag at ADD or loss of either centre mark.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 5 HP against Play. Retain the separated fourth grip. The short diagonal to INC3 is easy to span. Play gives the guest a more conspicuous position aligned with ADD."
+  },
+  {
+    "key": "P005-Core",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 12,
+        "width_mm": 60.6,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "sBAND1 / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "sBAND1 / support",
+            "actual_mm": 1.45,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "centre",
+            "pair": "bSHIFT / label mask",
+            "actual_mm": 11.299587,
+            "required_mm": 0.05,
+            "basis": "clearance from exposed centre tick to name and title masks"
+          },
+          {
+            "check": "drape",
+            "pair": "iSCAN / sBAND1",
+            "actual_mm": 28.256852,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "bSHIFT + / bSHIFT SHIFT",
+            "actual_mm": 0.7692,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 5.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 12.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iSCAN / oCV",
+            "actual_mm": 5.533,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 1.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "bSHIFT / M3-1",
+            "actual_mm": 5.752105,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "bSHIFT / sBAND5",
+            "actual_mm": 53.715963,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.495,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 46.6,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sBAND1",
+            "x": 6.3,
+            "y": 51,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND2",
+            "x": 18.3,
+            "y": 51,
+            "rotation": 180,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND3",
+            "x": 30.3,
+            "y": 51,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND4",
+            "x": 42.3,
+            "y": 51,
+            "rotation": 180,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND5",
+            "x": 54.3,
+            "y": 51,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "bSHIFT",
+            "x": 40,
+            "y": 17,
+            "rotation": 0,
+            "group": "Scan offset"
+          },
+          {
+            "control": "kHYST",
+            "x": 17,
+            "y": 17,
+            "rotation": 0,
+            "group": "Release width"
+          },
+          {
+            "control": "iSCAN",
+            "x": 7.0,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oCV",
+            "x": 22.533,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oSTEP",
+            "x": 38.067,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oTOP",
+            "x": 53.6,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P005-Core/Compact-visual_evidence.svg",
+        "cut": "P005-Core/Compact-cut.svg",
+        "plugged": "P005-Core/Compact-plugged.svg",
+        "print": "P005-Core/Compact-print.svg",
+        "grouping": "HYST and SHIFT sit above the five-band row. The signed pointer is directly above the high bands where the cutoff comparison happens.",
+        "reach": "HYST and SHIFT sit above the five-band row. The signed pointer is directly above the high bands where the cutoff comparison happens. Leave SCAN and TOP patched. Slide BAND4 and BAND5 independently while holding SHIFT at zero. Reject if the centre tick disappears, HYST moves or a single jump produces multiple accents.",
+        "cable_path": "Keep the input at bottom left and drop the drum and TOP leads at right. Both arrangements leave all five vertical paths open, with a longer journey between SCAN and TOP on Play."
+      },
+      {
+        "id": "Play",
+        "hp": 16,
+        "width_mm": 80.9,
+        "height_mm": 128.5,
+        "width_source": "https://doepfer.de/a100_man/a100m_e.htm · Table 1 actual width",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "sBAND1 / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "sBAND1 / support",
+            "actual_mm": 1.45,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "centre",
+            "pair": "bSHIFT / label mask",
+            "actual_mm": 11.299587,
+            "required_mm": 0.05,
+            "basis": "clearance from exposed centre tick to name and title masks"
+          },
+          {
+            "check": "drape",
+            "pair": "kHYST / oTOP",
+            "actual_mm": 22.136083,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "bSHIFT + / bSHIFT SHIFT",
+            "actual_mm": 0.7692,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 5.1,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 11.8,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iSCAN / oCV",
+            "actual_mm": 12.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 0.8,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iSCAN / M3-2",
+            "actual_mm": 15.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "bSHIFT / sBAND5",
+            "actual_mm": 69.232382,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.485,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 66.9,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sBAND1",
+            "x": 6.3,
+            "y": 48,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND2",
+            "x": 18.1,
+            "y": 48,
+            "rotation": 180,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND3",
+            "x": 29.9,
+            "y": 48,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND4",
+            "x": 41.7,
+            "y": 48,
+            "rotation": 180,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND5",
+            "x": 53.5,
+            "y": 48,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "bSHIFT",
+            "x": 70.9,
+            "y": 32,
+            "rotation": 0,
+            "group": "Scan adjustment"
+          },
+          {
+            "control": "kHYST",
+            "x": 70.9,
+            "y": 69,
+            "rotation": 0,
+            "group": "Scan adjustment"
+          },
+          {
+            "control": "iSCAN",
+            "x": 7.0,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oCV",
+            "x": 29.3,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oSTEP",
+            "x": 51.6,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oTOP",
+            "x": 73.9,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P005-Core/Play-visual_evidence.svg",
+        "cut": "P005-Core/Play-cut.svg",
+        "plugged": "P005-Core/Play-plugged.svg",
+        "print": "P005-Core/Play-print.svg",
+        "grouping": "A separate right column puts SHIFT above HYST. End labels stay on the same line even when a finger rests over the offset.",
+        "reach": "A separate right column puts SHIFT above HYST. End labels stay on the same line even when a finger rests over the offset. Leave SCAN and TOP patched. Slide BAND4 and BAND5 independently while holding SHIFT at zero. Reject if the centre tick disappears, HYST moves or a single jump produces multiple accents.",
+        "cable_path": "Keep the input at bottom left and drop the drum and TOP leads at right. Both arrangements leave all five vertical paths open, with a longer journey between SCAN and TOP on Play."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iSCAN / oCV fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iSCAN / oCV",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iSCAN / oCV fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iSCAN / oCV",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). sBAND1 / sBAND2 fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "sBAND1 / sBAND2",
+          "actual_mm": -3.0198,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sBAND1 / sBAND2 fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "sBAND1 / sBAND2",
+          "actual_mm": -2.0258,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 10,
+        "why": "same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). sBAND1 / sBAND2 fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "sBAND1 / sBAND2",
+          "actual_mm": -1.0,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 11,
+        "why": "same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sBAND2 / sBAND3 fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "sBAND2 / sBAND3",
+          "actual_mm": -0.0139,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "width_history": "P005-Core/study.json",
+    "comparison": "P005-Core/README.md",
+    "circuit_sha256": "2ef7c6104220273873abad99838be2e107cac70bdf38cce619c394a6feb10019",
+    "gesture": "Centre SHIFT, leave HYST halfway and shape BAND4 against BAND5. Check the centre mark as the other hand moves. The red caps indicate programmed heights. Use TOP to identify the highest occupied band.",
+    "reject_test": "Leave SCAN and TOP patched. Slide BAND4 and BAND5 independently while holding SHIFT at zero. Reject if the centre tick disappears, HYST moves or a single jump produces multiple accents.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 4 HP against Play. Choose the upper pair for a short reach to the last bands. Play suits performers who need the signed mark visible from one side of the rack."
+  },
+  {
+    "key": "P005-B",
+    "scope": "proposal",
+    "version": 1,
+    "hold": true,
+    "tests": "NOT RUN",
+    "family": "step-memory",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 12,
+        "width_mm": 60.6,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "sBAND1 / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "sBAND1 / support",
+            "actual_mm": 1.45,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "centre",
+            "pair": "bSHIFT / label mask",
+            "actual_mm": 11.299587,
+            "required_mm": 0.05,
+            "basis": "clearance from exposed centre tick to name and title masks"
+          },
+          {
+            "check": "drape",
+            "pair": "oCV / sBAND3",
+            "actual_mm": 28.25,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "bSHIFT + / bSHIFT SHIFT",
+            "actual_mm": 0.7692,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 5.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 12.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLOCK / iSCAN",
+            "actual_mm": 1.65,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 1.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "bSHIFT / M3-1",
+            "actual_mm": 5.752105,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "bSHIFT / sBAND5",
+            "actual_mm": 53.715963,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.495,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 46.6,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sBAND1",
+            "x": 6.3,
+            "y": 51,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND2",
+            "x": 18.3,
+            "y": 51,
+            "rotation": 180,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND3",
+            "x": 30.3,
+            "y": 51,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND4",
+            "x": 42.3,
+            "y": 51,
+            "rotation": 180,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND5",
+            "x": 54.3,
+            "y": 51,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "bSHIFT",
+            "x": 40,
+            "y": 17,
+            "rotation": 0,
+            "group": "Scan offset"
+          },
+          {
+            "control": "kHYST",
+            "x": 17,
+            "y": 17,
+            "rotation": 0,
+            "group": "Release width"
+          },
+          {
+            "control": "iSCAN",
+            "x": 7.0,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "iCLOCK",
+            "x": 18.65,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oCV",
+            "x": 30.3,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oSTEP",
+            "x": 41.95,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oTOP",
+            "x": 53.6,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P005-B/Compact-visual_evidence.svg",
+        "cut": "P005-B/Compact-cut.svg",
+        "plugged": "P005-B/Compact-plugged.svg",
+        "print": "P005-B/Compact-print.svg",
+        "grouping": "The two black inputs sit together below the low bands. Keep the clock near the scanner while trimming the upper two levels from above.",
+        "reach": "The two black inputs sit together below the low bands. Keep the clock near the scanner while trimming the upper two levels from above. Fit CLOCK beside SCAN and patch STEP. Cross the upper faders with SHIFT at its click. Reject a hidden zero, a touched HYST or a fresh address on a falling edge.",
+        "cable_path": "Both leads enter from the bottom left and hang below the playing row. Send the three red leads toward the right so a clock change can be made from the left."
+      },
+      {
+        "id": "Play",
+        "hp": 16,
+        "width_mm": 80.9,
+        "height_mm": 128.5,
+        "width_source": "https://doepfer.de/a100_man/a100m_e.htm · Table 1 actual width",
+        "generator_errors": [],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "sBAND1 / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "sBAND1 / support",
+            "actual_mm": 1.45,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "centre",
+            "pair": "bSHIFT / label mask",
+            "actual_mm": 11.299587,
+            "required_mm": 0.05,
+            "basis": "clearance from exposed centre tick to name and title masks"
+          },
+          {
+            "check": "drape",
+            "pair": "kHYST / oTOP",
+            "actual_mm": 22.136083,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "bSHIFT + / bSHIFT SHIFT",
+            "actual_mm": 0.7692,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "oCV CV / oCV",
+            "actual_mm": 0.6044,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 5.1,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 11.8,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iCLOCK / iSCAN",
+            "actual_mm": 6.725,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sBAND1 / sBAND2",
+            "actual_mm": 0.8,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iSCAN / M3-2",
+            "actual_mm": 15.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "bSHIFT / sBAND5",
+            "actual_mm": 69.232382,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.485,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 66.9,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "parts": [
+          {
+            "control": "sBAND1",
+            "x": 6.3,
+            "y": 48,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND2",
+            "x": 18.1,
+            "y": 48,
+            "rotation": 180,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND3",
+            "x": 29.9,
+            "y": 48,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND4",
+            "x": 41.7,
+            "y": 48,
+            "rotation": 180,
+            "group": "Low to high"
+          },
+          {
+            "control": "sBAND5",
+            "x": 53.5,
+            "y": 48,
+            "rotation": 0,
+            "group": "Low to high"
+          },
+          {
+            "control": "bSHIFT",
+            "x": 70.9,
+            "y": 32,
+            "rotation": 0,
+            "group": "Scan adjustment"
+          },
+          {
+            "control": "kHYST",
+            "x": 70.9,
+            "y": 69,
+            "rotation": 0,
+            "group": "Scan adjustment"
+          },
+          {
+            "control": "iSCAN",
+            "x": 7.0,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "iCLOCK",
+            "x": 23.725,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oCV",
+            "x": 40.45,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oSTEP",
+            "x": 57.175,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          },
+          {
+            "control": "oTOP",
+            "x": 73.9,
+            "y": 102,
+            "rotation": 0,
+            "group": "Address and response"
+          }
+        ],
+        "pass": true,
+        "visual_evidence": "P005-B/Play-visual_evidence.svg",
+        "cut": "P005-B/Play-cut.svg",
+        "plugged": "P005-B/Play-plugged.svg",
+        "print": "P005-B/Play-print.svg",
+        "grouping": "Follow the full band row to a separate signed control at right. HYST stays below it. The wider input pitch helps repatch the clock without touching SCAN.",
+        "reach": "Follow the full band row to a separate signed control at right. HYST stays below it. The wider input pitch helps repatch the clock without touching SCAN. Fit CLOCK beside SCAN and patch STEP. Cross the upper faders with SHIFT at its click. Reject a hidden zero, a touched HYST or a fresh address on a falling edge.",
+        "cable_path": "Both leads enter from the bottom left and hang below the playing row. Send the three red leads toward the right so a clock change can be made from the left."
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iCLOCK / iSCAN fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLOCK / iSCAN",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLOCK / iSCAN fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLOCK / iSCAN",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCLOCK / iSCAN fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLOCK / iSCAN",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLOCK / iSCAN fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iCLOCK / iSCAN",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 10,
+        "why": "same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). sBAND1 / sBAND2 fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "sBAND1 / sBAND2",
+          "actual_mm": -1.0,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 11,
+        "why": "same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sBAND2 / sBAND3 fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "sBAND2 / sBAND3",
+          "actual_mm": -0.0139,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "width_history": "P005-B/study.json",
+    "comparison": "P005-B/README.md",
+    "circuit_sha256": "5dbc04a471f880885265f0399ad06dd83e747de7d8048bb511992d77a0e96eed",
+    "gesture": "Set HYST low and centre SHIFT. Ride BAND4 and BAND5 separately while waiting for the next clock. The red cap shows a live level. The sampled band address can remain unchanged.",
+    "reject_test": "Fit CLOCK beside SCAN and patch STEP. Cross the upper faders with SHIFT at its click. Reject a hidden zero, a touched HYST or a fresh address on a falling edge.",
+    "selected": "Compact",
+    "selection_reason": "Compact saves 4 HP against Play. Keep the compact input pair and the short diagonal from SHIFT to BAND5. Play offers more plug space for a frequently changed timing source."
+  }
+]

@@ -93,18 +93,19 @@ def panel(key, play):
             put(name, x, y+step*i, group)
 
     if n == 1:
-        hp = 16 if play else 11
+        hp = 16 if play else 10
         for i in range(4):
-            x = 10.45+20*i if play else 9.3+12.28*i
+            x = 10.45+20*i if play else 8.45+11.2*i
             group = f"Position {i+1}"
             put(f"sLV{i+1}", x, 41 if play else 52, group, i%2)
-            put(f"kLEN{i+1}", x, 79 if play else (86 if i%2 else 19), group)
-        row("iCLK iRESET oCV oENTER oWRAP", 108, 6, widths.WIDTHS[hp]-6, "Clock and events")
+            dial = x if play else max(9.15, min(41.35, x))
+            put(f"kLEN{i+1}", dial, 79 if play else (86 if i%2 else 19), group)
+        row("iCLK iRESET oCV oENTER oWRAP", 108, 5.05, widths.WIDTHS[hp]-5.05, "Clock and events")
     elif n == 2:
-        hp = (21 if play else 17) if v=="B" else (19 if play else 15)
+        hp = (21 if play else 16) if v=="B" else (19 if play else 14)
         w = widths.WIDTHS[hp]
         for i in range(3):
-            x = 7.2 + 12.5*i if play else 6.3 + 11.65*i
+            x = 7.2 + 12.5*i if play else 5.8 + 11.3*i
             put(f"sA{i+1}", x, 56 if play else 49, "First phrase", i%2)
             put(f"sB{3-i}", w-x, 56 if play else 64, "Answer", i%2)
         if play:
@@ -122,7 +123,8 @@ def panel(key, play):
             names = {"Core":"iTRIGA iRESET oHIT oCV oWHO iTRIGB",
                      "A":"iTRIGA iRESET oHIT oLOST oCV oWHO iTRIGB",
                      "B":"iTRIGA oCVA iRESET oHIT oCV oWHO oCVB iTRIGB"}[v]
-        row(names, 105, 6, w-6, "Requests and responses")
+        inset = 6 if play or v=="Core" else 5.08
+        row(names, 105, inset, w-inset, "Requests and responses")
     elif n == 3:
         count = 5 if v=="B" else 4
         hp = (16 if play else 12) if count==5 else (15 if play else 10)
@@ -160,7 +162,7 @@ def panel(key, play):
             names = "iIN iCLK iCLEAR iFREEZE oSUM" if v=="B" else "iIN iCLK iCLEAR oSUM"
             row(names, 85, 5.5, w-11.5, "Source, timing and mix")
     elif n == 4:
-        hp = (13 if play else 10) if v=="B" else (12 if play else 8)
+        hp = (13 if v=="B" else 12) if play else 8
         w = widths.WIDTHS[hp]
         if play:
             put("sHOME", 12, 39, "Origin")
@@ -173,14 +175,14 @@ def panel(key, play):
                 row("iCLK iRESET oLAP oEDGE oCV", 107, 6, w-6, "Clock and walk")
         else:
             put("sHOME", 5.55, 36, "Origin")
-            put("sSPAN", 16.65 if v != "B" else 17, 36, "Range", True)
+            put("sSPAN", 16.65, 36, "Range", True)
             stack("bINC1 bINC2 bINC3", w-9.05, 17, 21, "Signed steps")
             if v=="B":
                 put("bDEPTH", 17, 72, "Second hand")
-                row("iCLK iRESET iADD", 91, 5.6, 37.2, "Clock and steering")
+                row("iCLK iRESET iADD", 91, 5.6, 29.2, "Clock and steering")
             else:
                 row("iCLK iRESET", 81, 12, w-12, "Timing")
-            row("oLAP oEDGE oCV", 108, 13 if v=="B" else 6, w-6, "Walk")
+            row("oLAP oEDGE oCV", 108, 11.2 if v=="B" else 6, 35.2 if v=="B" else w-6, "Walk")
     else:
         hp = 16 if play else 12
         w = widths.WIDTHS[hp]
