@@ -41,7 +41,7 @@ def value(limit):
 
 
 def document(circuit, layouts, failures, study):
-    from .notes import INSTRUMENTS, MUSIC
+    from .notes import INSTRUMENTS, LAMP_NOTES, MUSIC
     key = circuit["key"]
     model, version = key.split("-")
     title, previous, lights, compact, play, trade = INSTRUMENTS[model]
@@ -55,7 +55,7 @@ def document(circuit, layouts, failures, study):
                selection_reason=choice, layouts=layouts, rejections=failures,
                comparison=f"{key}/README.md", width_history=f"{key}/study.json")
     lines = [f"# {title} · {version}", "", "**Proposed · physical hold · hand and hardware tests NOT RUN**",
-             "", patch, "", distinction, "", "## Play it", "", reach, "", lights, "",
+             "", patch, "", distinction, "", "## Play it", "", reach, "", LAMP_NOTES.get(key, lights), "",
              f"**Try to break it.** {check}", "", advice, "", "## Compare at the same height", "", choice, ""]
     margins = []
     for layout, grouping in zip(layouts, (compact, play), strict=True):

@@ -13,6 +13,26 @@ FITTINGS = dict(knobs="kb", black="i", red="o", rings="io", switchNut="t", switc
 EXPECTED = {"C17590043":44, "C56407603":92, "C5830005":11, "C5440403":3, "C908280":9}
 
 
+# Keep the controlled comparisons distinct from the later free-hand exercises.
+STEPS = {
+    "P016-A": ("second HIT at 200 ms", "Listen to the 240 ms stroke", "3.6–3.9 V",
+               "LOSS lamp follows the ACC-driven wiper", "no immediate change at 200 ms"),
+    "P016-B": ("300 ms", "RATIO at 0.5 and LOSS at 10%", "FLOOR to 30 ms",
+               "TICK with LAST at 280 ms", "separate run"),
+    "P018-A": ("LINE at 2.5 V", "SUB", "RESET", "ADD", "50 ms", "Release RESET",
+               "at least 8 ms", "fresh A", "3.5 V", "lower LINE"),
+    "P018-B": ("LEAK at minimum", "discharged", "20 ms apart", "hit two", "hit three",
+               "separate run", "raise LEAK"),
+}
+
+
+def check_sequence(key, guide):
+    rest = guide
+    for phrase in STEPS.get(key, ()):
+        _, found, rest = rest.partition(phrase)
+        require(found, f"{key} missing or out of order: {phrase}")
+
+
 def test():
     records = json.loads((ROOT/"records.json").read_text())
     circuits = json.loads((OWNER/"records.json").read_text())
@@ -38,6 +58,8 @@ def test():
             require(len(ids) == extra["qty"] and ids == sorted(extra["controls"]), key+" "+item)
         require(not extras, key+" unexpected finish")
         guide = (ROOT/row["comparison"]).read_text()
+        check_sequence(key, guide)
+        require(row["gesture"] == MUSIC[key][2] and row["reject_test"] == MUSIC[key][3], key+" cues")
         require(all(text in guide for text in (*MUSIC[key][:5], row["selection_reason"])), key+" guide")
         history = json.loads((ROOT/row["width_history"]).read_text())
         for layout in row["layouts"]:

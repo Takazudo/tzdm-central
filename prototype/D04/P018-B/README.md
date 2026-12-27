@@ -2,13 +2,13 @@
 
 **Proposed · physical hold · hand and hardware tests NOT RUN**
 
-Use NEAR for a soft pickup and FIRE for a bass drum. At a 2.5 V line and half WARN, play two 0.75 V A packets and one 1.25 V B packet 20 ms apart. Expect the pickup on hit two and the downbeat on hit three.
+Use NEAR for a soft pickup and FIRE for a bass drum. Set LEAK at minimum, LINE at 2.5 V and WARN halfway. Start with the capacitor discharged and LEVEL near zero. Hold both inputs low for at least 8 ms after releasing RESET. Play two 0.75 V A packets and one 1.25 V B packet 20 ms apart. Expect the pickup on hit two and the downbeat on hit three.
 
 WARN moves the pickup between 25% and 75% of LINE without changing the final crossing. Its lamp follows the warning contribution.
 
 ## Play it
 
-Fix LEAK, balance both weights and bring AMTB up while trimming LINE. Raise WARN separately. Check that the warning moves later and the final beat holds.
+Keep LEAK at minimum and start discharged for the three-hit comparison. The second A takes LEVEL past the 1.25 V warning point. On a separate run, raise LEAK and listen for a delayed or missing beat as charge drains between hits. Return LEAK to minimum before balancing both weights, raising AMTB and trimming LINE. Adjust WARN alone to move the pickup.
 
 AMTA and AMTB light with their settings. LEAK lights with drain demand, so the lamp can fade as LEVEL empties even while the slider stays high.
 

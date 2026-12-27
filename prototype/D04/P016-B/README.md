@@ -8,7 +8,7 @@ This version moves the final accent between voices. ALL leaves ALT silent and se
 
 ## Play it
 
-Set SPLIT once. Keep a finger on GAP while raising FLOOR to 30 ms. Ease RATIO and LOSS together to test the spacing and fade. Listen for the new ending on TICK at 280 ms.
+Keep SPLIT on ALT, GAP at 160 ms, RATIO at 0.5 and LOSS at 10% for both launches. Rest a finger on GAP and raise only FLOOR to 30 ms before the second launch. Listen for TICK with LAST at 280 ms. The next 20 ms gap falls below the new floor. In a separate run, sweep RATIO and LOSS together to hear the spacing and fade change.
 
 Read GAP and RATIO by the red wiper lights. LOSS reads the accent retained for the next bounce. Its light fades as you push up and can vanish with no stored accent.
 

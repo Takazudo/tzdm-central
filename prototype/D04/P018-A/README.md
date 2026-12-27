@@ -2,13 +2,13 @@
 
 **Proposed · physical hold · hand and hardware tests NOT RUN**
 
-Take a syncopated clock to B and a steady pulse to A. Monitor LEVEL with FIRE sounding a click. With LEAK down, LINE at 2.5 V and weights 0.75 and 1.25 V, play A, B, A, A, A in SUB. The B packet clears the first A. Three more A hits should fall short.
+Take a syncopated clock to B and a steady pulse to A. Monitor LEVEL with FIRE sounding a click. With LEAK down, LINE at 2.5 V and A and B calibrated to 0.75 and 1.25 V per hit, start from a discharged, armed state. Select SUB, allow 50 ms to settle and play A, B, A, A, A at 20 ms intervals. The B packet clears the first A. Three more A hits should fall short.
 
-In ADD the first A after B should fire. SUB lets the second rhythm remove an expected beat while the clocks keep running.
+SUB lets B cancel an expected beat. In ADD the first A after B should fire because the three packets total 2.75 V.
 
 ## Play it
 
-Set DRAIN between packets and allow 50 ms to settle. Compare both amounts, raise AMTB and lower LINE with the other finger. Glance at the LEVEL trace near zero.
+Stop both clocks low after the SUB run. Hold RESET high to empty the remaining charge, switch DRAIN to ADD and wait 50 ms. Release RESET, keep both inputs low for at least 8 ms and check LEVEL is near zero. Start the same pattern with a fresh A edge. For a separate reach test, start at 3.5 V on LINE. Balance the two amounts, raise AMTB and lower LINE toward its 2.5 V minimum with the other hand. Watch LEVEL.
 
 AMTA and AMTB light with their settings. LEAK lights with drain demand, so the lamp can fade as LEVEL empties even while the slider stays high.
 

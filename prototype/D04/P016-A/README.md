@@ -2,15 +2,15 @@
 
 **Proposed · physical hold · hand and hardware tests NOT RUN**
 
-Send TICK to a drum and ACC to its brightness input. Use a 160 ms launch, half ratio, 30 ms floor and 50% loss. Set FEED to ADD and BOOST to 5 V. Strike at zero and 200 ms. The 240 ms stroke should brighten from 2.5 to about 3.6–3.9 V.
+Send TICK to a drum and ACC to its brightness input. Use a 160 ms launch, half ratio, 30 ms floor and 50% loss. Set FEED to ADD and BOOST to 5 V. Strike once at zero for a reference, then repeat from idle with a second HIT at 200 ms. Listen to the 240 ms stroke in both runs. Expect a brighter drum on the repeat, with about 3.6–3.9 V on ACC compared with 2.5 V in the reference run.
 
 ADD restores some energy without moving a running deadline. NEW restarts the phrase and ignores BOOST, with the next stroke at 360 ms.
 
 ## Play it
 
-Set BOOST before launching. Turn FLOOR while holding GAP steady, then pull RATIO and push LOSS. Glance at the retained accent as the extra strike lands.
+Set BOOST before launching and keep the faders still through the comparison. Listen at 240 ms for the extra energy because the LOSS lamp cannot show the ADD boost at 200 ms. On a separate run, turn FLOOR while holding GAP steady, then pull RATIO and push LOSS.
 
-Read GAP and RATIO by the red wiper lights. LOSS reads the accent retained for the next bounce. Its light fades as you push up and can vanish with no stored accent.
+GAP and RATIO light with their settings. The LOSS lamp follows the ACC-driven wiper and dims as LOSS rises. ADD tops up the pending sample in a separate store, so expect no immediate change at 200 ms. The next rebound copies that sample to ACC. Lamp response still needs a physical check.
 
 **Try to break it.** Patch both markers and BOOST. Reach past FEED for FLOOR without moving LOSS. Reject a shifted second stroke in ADD or a retained boost in NEW.
 

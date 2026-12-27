@@ -1,5 +1,13 @@
 """The control names here follow the front, including both lever positions."""
 
+LAMP_NOTES = {
+    "P016-A": (
+        "GAP and RATIO light with their settings. The LOSS lamp follows the ACC-driven wiper and dims as LOSS rises. "
+        "ADD tops up the pending sample in a separate store, so expect no immediate change at 200 ms. "
+        "The next rebound copies that sample to ACC. Lamp response still needs a physical check."
+    ),
+}
+
 INSTRUMENTS = {
     "P016": (
         "Falling Echo", (14, 10, 10),
@@ -61,9 +69,11 @@ MUSIC = {
     ("Read ACC beside STOP above the bell and block leads.", "Look below STOP for ACC before following TICK and LAST.")),
 "P016-A": (
     "Send TICK to a drum and ACC to its brightness input. Use a 160 ms launch, half ratio, 30 ms floor and 50% loss. "
-    "Set FEED to ADD and BOOST to 5 V. Strike at zero and 200 ms. The 240 ms stroke should brighten from 2.5 to about 3.6–3.9 V.",
+    "Set FEED to ADD and BOOST to 5 V. Strike once at zero for a reference, then repeat from idle with a second HIT at 200 ms. "
+    "Listen to the 240 ms stroke in both runs. Expect a brighter drum on the repeat, with about 3.6–3.9 V on ACC compared with 2.5 V in the reference run.",
     "ADD restores some energy without moving a running deadline. NEW restarts the phrase and ignores BOOST, with the next stroke at 360 ms.",
-    "Set BOOST before launching. Turn FLOOR while holding GAP steady, then pull RATIO and push LOSS. Glance at the retained accent as the extra strike lands.",
+    "Set BOOST before launching and keep the faders still through the comparison. Listen at 240 ms for the extra energy because the LOSS lamp cannot show the ADD boost at 200 ms. "
+    "On a separate run, turn FLOOR while holding GAP steady, then pull RATIO and push LOSS.",
     "Patch both markers and BOOST. Reach past FEED for FLOOR without moving LOSS. Reject a shifted second stroke in ADD or a retained boost in NEW.",
     "Keep for players layering quiet rolls under harder hits. Hold for injection timing near an accent transfer.",
     ("FEED sits below GAP opposite FLOOR. BOOST ends the upper jack row.", "FEED is to the right of FLOOR. BOOST is the third input down.")),
@@ -71,7 +81,9 @@ MUSIC = {
     "Place TICK and ALT on opposite sides of a stereo pair and put LAST in the centre. "
     "Select ALT at SPLIT. With 160 ms, half ratio, 10% loss and a 15 ms floor, the fourth stroke at 300 ms should land on ALT with LAST.",
     "This version moves the final accent between voices. ALL leaves ALT silent and sends every bounce to TICK.",
-    "Set SPLIT once. Keep a finger on GAP while raising FLOOR to 30 ms. Ease RATIO and LOSS together to test the spacing and fade. Listen for the new ending on TICK at 280 ms.",
+    "Keep SPLIT on ALT, GAP at 160 ms, RATIO at 0.5 and LOSS at 10% for both launches. "
+    "Rest a finger on GAP and raise only FLOOR to 30 ms before the second launch. Listen for TICK with LAST at 280 ms. "
+    "The next 20 ms gap falls below the new floor. In a separate run, sweep RATIO and LOSS together to hear the spacing and fade change.",
     "Populate both voice leads and LAST. Reject if adjusting FLOOR catches LOSS, if both voices sound together or if switching to ALL resets the count.",
     "Offer as the spatial variation after parity and the single end cue survive switching on a rebound.",
     ("ALT sits between TICK and LAST below SPLIT and FLOOR.", "SPLIT sits over the open lower right. ALT precedes LAST in the stack.")),
@@ -109,18 +121,26 @@ MUSIC = {
     ("A and B sit within 1 mm of their amount axes.", "Follow A and B down the left before reaching right to LINE.")),
 "P018-A": (
     "Take a syncopated clock to B and a steady pulse to A. Monitor LEVEL with FIRE sounding a click. "
-    "With LEAK down, LINE at 2.5 V and weights 0.75 and 1.25 V, play A, B, A, A, A in SUB. "
+    "With LEAK down, LINE at 2.5 V and A and B calibrated to 0.75 and 1.25 V per hit, start from a discharged, armed state. "
+    "Select SUB, allow 50 ms to settle and play A, B, A, A, A at 20 ms intervals. "
     "The B packet clears the first A. Three more A hits should fall short.",
-    "In ADD the first A after B should fire. SUB lets the second rhythm remove an expected beat while the clocks keep running.",
-    "Set DRAIN between packets and allow 50 ms to settle. Compare both amounts, raise AMTB and lower LINE with the other finger. Glance at the LEVEL trace near zero.",
+    "SUB lets B cancel an expected beat. In ADD the first A after B should fire because the three packets total 2.75 V.",
+    "Stop both clocks low after the SUB run. Hold RESET high to empty the remaining charge, switch DRAIN to ADD and wait 50 ms. "
+    "Release RESET, keep both inputs low for at least 8 ms and check LEVEL is near zero. "
+    "Start the same pattern with a fresh A edge. "
+    "For a separate reach test, start at 3.5 V on LINE. Balance the two amounts, raise AMTB and lower LINE toward its 2.5 V minimum with the other hand. Watch LEVEL.",
     "Patch both clocks. Reject if the switch catches the LINE grip, if a subtracting pulse leaves more than 60 mV after the zero clamp, or if a simultaneous A survives an active floor guard.",
     "Keep for rhythmic cancellation once the guard stays quiet near zero. Avoid promising independent lanes at the floor.",
     ("DRAIN sits above AMTB. Follow the B cable straight up past the slot to change sign.", "The lever is directly below AMTB. LINE stays to the right.")),
 "P018-B": (
-    "Use NEAR for a soft pickup and FIRE for a bass drum. At a 2.5 V line and half WARN, play two 0.75 V A packets and one 1.25 V B packet 20 ms apart. "
+    "Use NEAR for a soft pickup and FIRE for a bass drum. Set LEAK at minimum, LINE at 2.5 V and WARN halfway. "
+    "Start with the capacitor discharged and LEVEL near zero. Hold both inputs low for at least 8 ms after releasing RESET. "
+    "Play two 0.75 V A packets and one 1.25 V B packet 20 ms apart. "
     "Expect the pickup on hit two and the downbeat on hit three.",
     "WARN moves the pickup between 25% and 75% of LINE without changing the final crossing. Its lamp follows the warning contribution.",
-    "Fix LEAK, balance both weights and bring AMTB up while trimming LINE. Raise WARN separately. Check that the warning moves later and the final beat holds.",
+    "Keep LEAK at minimum and start discharged for the three-hit comparison. The second A takes LEVEL past the 1.25 V warning point. "
+    "On a separate run, raise LEAK and listen for a delayed or missing beat as charge drains between hits. "
+    "Return LEAK to minimum before balancing both weights, raising AMTB and trimming LINE. Adjust WARN alone to move the pickup.",
     "Patch both outputs alongside A and B. Reject if LINE is hidden or WARN moves LEAK. Overlap full packets and check the NEAR edge still precedes FIRE.",
     "Keep as a cue source, conditional on the receiving voice accepting a 700 µs pulse. Closely spaced cues may sound like one strike.",
     ("WARN ends the row. NEAR sits between LEVEL and FIRE.", "The right pair separates decay and warning from the two weights. NEAR precedes FIRE on the left.")),
