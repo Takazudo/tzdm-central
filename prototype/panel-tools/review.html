@@ -33,6 +33,7 @@ figure{break-inside:avoid;break-after:page}
 <button type="button" id="paper">Print both at 100%</button>
 </form>
 <p id="hint">All panels at 4 px/mm. Scroll right for the 15 bare references.</p>
+<p id="cables" role="status" hidden></p>
 <div id="panels" class="pv-stage" role="region" aria-label="Equal scale comparison" tabindex="0">
 <figure class="candidate"><figcaption>Compact</figcaption><img alt="Compact"></figure>
 <figure class="candidate"><figcaption>Play</figcaption><img alt="Play"></figure>
@@ -50,6 +51,11 @@ function draw(){
   stage.dataset.view=mode.value;
   for(const img of document.querySelectorAll('.candidate img'))img.src=key.value+'-'+img.alt+'-'+mode.value+'.svg';
   stage.scrollLeft=0;
+  const warning=document.querySelector('#cables');
+  const {compact,play}=key.selectedOptions[0].dataset;
+  const message=compact===play ? compact : 'Compact — '+(compact||'none')+'. Play — '+(play||'none');
+  warning.hidden=mode.value!=='plugged'||!message;
+  warning.textContent='Ø4 mm cable model · '+message+'. Check readability with actual leads.';
   document.querySelector('#hint').textContent=({
     plugged:'Amber shows fingers, cyan shows bodies and grey shows cables. Red nuts mark outputs. ',
     print:'Disable fit and measure each 50 mm bar before judging reach. '

@@ -15,10 +15,12 @@ if not __debug__:
     sys.exit("run without -O")
 
 from panels import panel_art as art
+from prototype.shared.circuits import check_circuit
 from prototype.shared.contract import catalog, digest
 from prototype.shared.fixtures import fixture, reject
 from prototype.shared.groups import artifacts, plugin
 
+geometry = import_module("prototype.panel-tools.geometry")
 adapter = import_module("prototype.panel-tools.adapter")
 evidence = import_module("prototype.panel-tools.evidence")
 rendering = import_module("prototype.panel-tools.render")
@@ -108,6 +110,68 @@ def negatives():
           "cable, pitch, adjacency, polarity, direction and orientation errors")
 
 
+def pilot_checks():
+    for study in ("P001", "P061", "P106", "P130"):
+        for version in ("Core", "A", "B"):
+            for play in (False, True):
+                c, _, hp, pts, intent = example(study+"-"+version, play)
+                panel, _ = adapter.build(c, hp, pts, intent)
+                sliders = [p for p in panel.parts if p.window]
+                assert sliders and all(p.dy == 21 and p.dx == 0 for p in sliders)
+                report = adapter.diagnose(c, hp, pts, intent)
+                assert not report.failures(), (c["key"], play, report.failures())
+                expected = {"P001": ["CV"], "P061": ["UP"], "P130": ["CV"],
+                            "P106": [] if play else [f"G{i}" for i in range(1, 7)]}
+                full = [w for w in report.warnings if "fully covered" in w]
+                assert full == [f"{k} fully covered" for k in expected[study]]
+                assert any("partly covered" in w for w in report.warnings)
+    print("PASS 24 below-slot layouts and opaque cable warnings")
+
+
+def roles():
+    c, _, hp, pts, intent = example("P001-A")
+    for line in (["iCLK", "oCV", "iRESET", "oENTER"], ["iCLK", "oCV", "kLEN1", "oENTER"],
+                 ["iCLK", "kLEN1", "iRESET", "oENTER"]):
+        reject("backwards signal", lambda: adapter.build(c, hp, pts, dict(intent, signal=[line])))
+
+    c, _, hp, pts, intent = example()
+    extra = c["supplemental"][0]
+    extra["role"] = "trim"
+    pop = c["population"]
+    next(n for n in pop["needs"] if n["id"] == extra["instance"])["role"] = "trim"
+    line = next(n for n in pop["lines"] if extra["id"] in n["controls"])
+    line["mpn"] = "RV09AF-40-25K-B10K-0085"
+    check_circuit(c, catalog()[1][c["key"]])
+    reject("exposed trim", lambda: adapter.build(c, hp, pts, intent))
+    for priority in ("setup", "secondary"):
+        extra["priority"] = priority
+        panel, _ = adapter.build(c, hp, pts, intent)
+        assert panel[extra["id"]].kind == "trimmer"
+    print("PASS interior port direction and reconciled supplemental trim priorities")
+
+
+def masked_pair(group, circuit, design, check):
+    # Reconstruct a fully consistent but defective submission, including its
+    # recomputed narrower trials. The master alone accepts this label position.
+    path = group/design["width_history"]
+    history = json.loads(path.read_text())
+    study = history["Compact"]
+    study["offsets"] = [dict(control="bBIAS", dx=0, dy=-7.1)]
+    compact = design["layouts"][0]
+    args = circuit, compact["hp"], compact["parts"], study
+    assert "centre" in {m["check"] for m in adapter.diagnose(*args).failures()}
+    with patch.object(geometry, "centre_marks", return_value=[]):
+        reject("missing exposed centre tick", lambda: rendering.render(*args))
+        with patch.object(rendering, "centre_marks", return_value=[]):
+            compact["margins"], files = rendering.render(*args)
+            history["lower_hp"], design["rejections"] = evidence.ladder(circuit, compact, study)
+    for kind, text in files.items():
+        (group/compact[kind]).write_bytes(text.encode())
+    path.write_text(json.dumps(history))
+    reject("centre", check)
+    print("PASS rejected rebuilt pair with zero exposed bBIAS tick")
+
+
 def pair(root):
     c, design, _, _, _ = example()
     design["circuit_sha256"] = digest(c)
@@ -154,6 +218,7 @@ def joined():
         design["rejections"][0]["limit"]["actual_mm"] = old
         (group/design["layouts"][0]["plugged"]).write_text("<svg/>")
         reject("stale plugged", check)
+        masked_pair(group, c, design, check)
         print("PASS read-only shared plugin, both views rebuilt, stale trials and altered overlay rejected")
 
 
@@ -161,5 +226,7 @@ if __name__ == "__main__":
     reference()
     all_ids()
     negatives()
+    roles()
+    pilot_checks()
     joined()
     import_module("prototype.panel-tools.width_test").run()

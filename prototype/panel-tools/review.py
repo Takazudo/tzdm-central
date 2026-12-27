@@ -5,6 +5,8 @@ import json
 import re
 import sys
 from functools import partial
+from html import escape
+from xml.etree import ElementTree
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -24,6 +26,7 @@ VIEWS = ("visual_evidence", "cut", "plugged", "print")
 def collect(output, design_dir=None):
     output.mkdir(mode=0o700)
     manifest = {}
+    warnings = {}
     if design_dir:
         designs = decode(owned(design_dir, "records.json").read_text())
         if not 1 <= len(designs) <= 15:
@@ -36,7 +39,7 @@ def collect(output, design_dir=None):
                 if layout["id"] not in ("Compact", "Play"):
                     raise ValueError("bad layout")
                 files = {v: owned(design_dir, layout[v]).read_text() for v in VIEWS}
-                save(output, manifest, key, layout["id"], files)
+                warnings[key+"-"+layout["id"]] = save(output, manifest, key, layout["id"], files)
     else:
         for study in PILOTS:
             for version in ("Core", "A", "B"):
@@ -44,9 +47,9 @@ def collect(output, design_dir=None):
                 for layout in ("Compact", "Play"):
                     c, _, hp, points, intent = example(key, layout == "Play")
                     _, files = rendering.render(c, hp, points, intent)
-                    save(output, manifest, key, layout, files)
+                    warnings[key+"-"+layout] = save(output, manifest, key, layout, files)
     (output/"hashes.json").write_text(json.dumps(manifest, indent=2)+"\n")
-    (output/"index.html").write_text(page(manifest, not design_dir), encoding="utf-8")
+    (output/"index.html").write_text(page(warnings, not design_dir), encoding="utf-8")
 
 
 def save(output, manifest, key, layout, files):
@@ -54,17 +57,25 @@ def save(output, manifest, key, layout, files):
     manifest[name] = rendering.hashes(files)
     for view, text in files.items():
         (output/f"{name}-{view}.svg").write_bytes(text.encode())
-    print(name, manifest[name]["visual_evidence"], flush=True)
+    desc = ElementTree.fromstring(files["plugged"]).find(".//*[@id='cable-warning']")
+    if desc is None:
+        raise ValueError(f"{name}: regenerate plugged view with label visibility diagnostics")
+    warning = desc.text or ""
+    print(name, manifest[name]["visual_evidence"], warning, flush=True)
+    return warning
 
 
-def page(manifest, synthetic):
+def page(warnings, synthetic):
     built = (DIST/"docs/panels/index.html").read_text()
     styles = re.findall(r'<link href=[^>]+ rel=stylesheet>', built)
     tokens = [s for s in re.findall(r"<style>.*?</style>", built, re.S) if "--zd-fg" in s]
     if not styles or not tokens:
         raise ValueError("build the Graphite reference first")
     refs = json.loads((ROOT/"doc/src/components/panels.json").read_text())
-    options = "".join(f'<option>{k.rsplit("-", 1)[0]}</option>' for k in manifest if k.endswith("-Compact"))
+    options = "".join(
+        f'<option data-compact="{escape(warnings[key+"-Compact"])}" '
+        f'data-play="{escape(warnings[key+"-Play"])}">{key}</option>'
+        for key in (name.removesuffix("-Compact") for name in warnings if name.endswith("-Compact")))
     reference = "".join(f'<figure><figcaption>{r["module"][5:].upper()}</figcaption>'
                         f'<img src="/panels/{r["id"]}.svg" alt="{r["id"]}"></figure>'
                         for r in refs if r["units"] == 3)

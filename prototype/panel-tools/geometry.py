@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from math import hypot
 
+from shapely.ops import unary_union
 from shapely.geometry import Point, LineString, box
 from panels import panel_art as art
 from prototype.shared.contract import require
@@ -32,6 +33,7 @@ PROFILES = {
 }
 SETBACK = (128.5 - 109.8) / 2
 TOL = .05
+CABLE_RADIUS = 2.
 
 
 def body(p):
@@ -58,6 +60,7 @@ def gap(a, b):
 class Report:
     def __init__(self):
         self.limits = {}
+        self.warnings = []
 
     def add(self, name, pair, actual, required, basis):
         m = dict(check=name, pair=pair, actual_mm=round(float(actual), 6),
@@ -71,6 +74,19 @@ class Report:
 
     def failures(self):
         return [m for m in self.margins() if m["actual_mm"] < m["required_mm"]]
+
+
+def centre_marks(panel):
+    """Reserve the entire rectangular core visible beyond the swept knob.
+
+    The master draws the 0.8 mm bar before subtracting name and title fields.
+    A label glyph later printed there does not restore the centre mark.
+    """
+    for p in panel.parts:
+        if p.bipolar:
+            top, foot = {"knob": (7.6, 5.35), "trimmer": (5.9, 4.1)}[p.kind]
+            foot = max(foot, PROFILES[p.kind].radius)
+            yield p.ref, box(p.x-.4, p.y-top, p.x+.4, p.y-foot)
 
 
 def screen(panel, rotations, pairs):
@@ -129,15 +145,26 @@ def screen(panel, rotations, pairs):
             if p.window and q.kind == "trimmer" and q.y > p.y and dx < 10.7:
                 add("trim", name, dy, 28.7, "slider midpoint to lower shaft")
             if p.kind in art.JACKS and q.kind not in art.JACKS:
-                add("drape", name, axes[q.ref].distance(lead(p, panel.h))-2-PROFILES[q.kind].finger,
+                add("drape", name, axes[q.ref].distance(lead(p, panel.h))-CABLE_RADIUS-PROFILES[q.kind].finger,
                     2*TOL, "hanging Ø4 cable vs hand, lever or indicator")
     for left, right in pairs:
         far = max(hypot(x-u, y-v) for x, y in axes[left].coords for u, v in axes[right].coords)
         add("span", left+" / "+right, 105-far, 0, "remaining two-finger span at opposite stops")
+    marks = list(centre_marks(panel))
+    if marks:
+        fields = unary_union(art.name_print(panel)[0] + art.title(panel)[0])
+        for ref, mark in marks:
+            add("centre", ref+" / label mask", mark.distance(fields), TOL,
+                "clearance from exposed centre tick to name and title masks")
+    # Treat each cable as opaque even though the review overlay is translucent.
+    cables = unary_union([box(j.x-CABLE_RADIUS, j.y, j.x+CABLE_RADIUS, panel.h) for j in jacks])
     boxes = []
     for p, x, y, text, size in art.labels(panel):
         glyph = art.text(x, y, text, size)
         require(not glyph.is_empty, f"{p.ref}: empty legend")
+        if glyph.intersection(cables).area > 0:
+            extent = "fully" if cables.covers(glyph) else "partly"
+            report.warnings.append(f"{text} {extent} covered")
         bounds = glyph.bounds
         rect = box(*bounds)
         for q in parts:

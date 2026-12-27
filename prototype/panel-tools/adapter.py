@@ -84,8 +84,9 @@ def signal_paths(circuit, controls, paths):
                     f"{prior} to {block}: missing directed signal edge")
             prior = block
         require(len(set(line)) == len(line), "repeated signal point")
-        require(controls[line[0]]["role"] != "output" and controls[line[-1]]["role"] != "input",
-                "backwards signal")
+        for start, end in zip(line, line[1:]):
+            require(controls[start]["role"] != "output" and controls[end]["role"] != "input",
+                    f"backwards signal {start} to {end}")
         lines.append(line)
     return lines
 
@@ -108,8 +109,9 @@ def build(circuit, hp, placements, study):
         c = controls[key]
         kind = KINDS[c["role"]]
         if kind == "knob" and mpns[key].startswith("RV09AF-40-"):
-            require(c["priority"] in ("secondary", "setup"), f"{key}: exposed trim is secondary")
             kind = "trimmer"
+        if kind == "trimmer":
+            require(c["priority"] in ("secondary", "setup"), f"{key}: exposed trim is secondary")
         check_profile(key, kind, mpns[key], c["centre_zero"])
         require(p["rotation"] == 0 or kind == "window" and p["rotation"] == 180, f"{key}: rotation")
         if kind == "octave":
@@ -122,7 +124,7 @@ def build(circuit, hp, placements, study):
         require(not c["centre_zero"] or kind in ("knob", "trimmer"), f"{key}: centre mark")
         # Keep logical IDs until the renderer assigns RV references.
         dx = offsets.get(key, {}).get("dx", 0.)
-        dy = offsets.get(key, {}).get("dy", -21. if kind == "window" else None)
+        dy = offsets.get(key, {}).get("dy", 21. if kind == "window" else None)
         require(abs(dx) <= 12 and (dy is None or abs(dy) <= (24 if kind == "window" else 12)),
                 f"{key}: detached legend")
         parts.append(art.Part(key, kind, p["x"], p["y"], c["label"], BORES.get(kind, 7.),

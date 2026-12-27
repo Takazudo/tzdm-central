@@ -6,7 +6,7 @@ from html import escape
 from panels import panel_art as art
 from prototype.shared.contract import require
 from .adapter import build
-from .geometry import PROFILES, body, screen, travel
+from .geometry import CABLE_RADIUS, PROFILES, body, centre_marks, screen, travel
 
 
 def generator_panel(panel):
@@ -29,7 +29,7 @@ def overlay(panel):
                      'fill="none" stroke="#64e0df" stroke-width=".24" stroke-dasharray="1 .6"/>')
         if p.ref in nuts:
             color = "#%02x%02x%02x" % nuts[p.ref]
-            items.append(f'<path stroke="#8b939e" stroke-width="4" opacity=".65" d="M{x} {y}V128.5"/>'
+            items.append(f'<path stroke="#8b939e" stroke-width="{2*CABLE_RADIUS:g}" opacity=".65" d="M{x} {y}V128.5"/>'
                          f'<circle cx="{x}" cy="{y}" r="5" fill="#aaa"/>'
                          f'<circle cx="{x}" cy="{y}" r="4.45" fill="{color}"/>'
                          f'<circle cx="{x}" cy="{y}" r="3" fill="#111" stroke="#aaa" stroke-width=".25"/>')
@@ -52,10 +52,12 @@ def overlay(panel):
     return "".join(items)
 
 
-def views(panel):
+def views(panel, warnings):
     front = art.svg(panel)
     cut = front.split('<path id="print"')[0] + '</svg>\n'
-    plugged = front.replace("</svg>", overlay(panel)+"</svg>")
+    message = escape(", ".join(warnings))
+    desc = f'<desc id="cable-warning">{message}</desc>'
+    plugged = front.replace("</svg>", desc+overlay(panel)+"</svg>")
     w = max(60., panel.w+10)
     paths = front.split(">", 1)[1].rsplit("</svg>", 1)[0]
     paper = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="150mm" viewBox="0 0 {w} 150">'
@@ -80,11 +82,14 @@ def render(circuit, hp, placements, study):
         require(not errors, f"generator errors {errors}")
         ink, metal = art.draw(panel_art), art.cut(panel_art)
         require(ink.is_valid and metal.is_valid, "invalid polygons")
+        for ref, mark in centre_marks(panel):
+            # Allow only the master's 0.001 mm polygon quantisation at the edge.
+            require(ink.covers(mark.buffer(-.001)), f"{ref}: missing exposed centre tick")
         l, t, r, b = ink.bounds
         report.add("print", "white / edge", min(l, t, panel.w-r, panel.h-b), .6, "draw bounds")
         report.add("feature", "white / thin", art.THINNEST, .15, "certified lower threshold of generator thin test")
         require(not report.failures(), str(report.failures()))
-        return report.margins(), views(panel_art)
+        return report.margins(), views(panel_art, report.warnings)
     except KeyError as exc:
         raise ValueError(f"unsupported glyph or control {exc}") from exc
     finally:

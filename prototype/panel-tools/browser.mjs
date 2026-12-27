@@ -32,6 +32,12 @@ try {
         for(const view of ["plugged","visual_evidence","cut","print"]){
           await mode.selectOption(view);
           await page.waitForFunction(([k,v])=>document.querySelector(".candidate img").src.endsWith(k+"-Compact-"+v+".svg"),[id,view]);
+          const warning = page.locator("#cables");
+          assert.equal(await warning.isVisible(), view==="plugged");
+          if(view==="plugged"){
+            const label=id.startsWith("P061")?"UP":id.startsWith("P106")?"G6":"CV";
+            assert((await warning.innerText()).includes(label+" fully covered"));
+          }
           const dimensions = await page.evaluate(async ()=>{
             const images = Array.from(document.querySelectorAll("figure img"));
             await Promise.all(images.map(img=>img.decode()));
