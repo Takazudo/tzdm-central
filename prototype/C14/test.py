@@ -9,6 +9,7 @@ from collections import Counter
 from prototype.shared.contract import catalog
 
 from .build import ROOT
+from .review import regressions
 
 # Independent population checkpoints in Core, A, B order. Re-review on topology change.
 EXPECTED = {
@@ -35,6 +36,7 @@ def check(r):
     with (ROOT / (k + ".csv")).open() as fp:
         entries = list(csv.DictReader(fp))
     assert len(entries) == fixed and {e["instance"] for e in entries} == set(needs)
+    regressions(r, needs, entries)
     assert parts["HX PZ2.54-1x3P TP-YQ"] == len(p["links"]) + (n == 69) + (n == 70)
     assert parts["PM254V-11-03-H85"] == len(p["links"])
     assert parts["IDC2.54-01-05PZS"] == 1 and parts["1206L016WR"] == 2
@@ -93,7 +95,6 @@ def check(r):
             decoded = adc * 32 / 65536 - 15
             raw = round((decoded + 5) * 65536 / 10)
             assert abs(raw * 10 / 65536 - 5 - note / 1000) * 1200 < 0.385
-        assert 9 + 16 / 24 + 20 + 72 / 4 + 10 < 100
     if n == 70:
         assert parts["SSI2164S-TU"] == 1 and parts["AD633ARZ"] == (v == "B")
         assert ("leadloop" in needs) == (v == "A")

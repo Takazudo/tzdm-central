@@ -11,16 +11,16 @@ Round NOTE relative to ROOT plus TRIM. A rising tie chooses the upper note. Once
 | Condition | Response |
 | --- | --- |
 | Timing | 10 kHz frames. Average controls at 1 kHz with eight stable GRID scans. Allow 2 ms settling for a fixed control and 10 ms after GRID. |
-| Startup | Pull ARM low. Verify rails, calibration and clock. Set divider 1 and gain 1, update both midcodes, verify both monitors and then arm at a frame boundary. |
+| Startup | Keep GP6 low. Verify rails, calibration and clocks. Set DAC divider and gain to 1. Exercise both monitors, restore and verify both midcodes, then arm at a frame boundary. |
 | Simultaneous | Commit stable controls before evaluating the pitch sample. Continuous versions reround on committed grid and origin changes. SNAP waits for the next accepted edge. |
-| Clipping | Clamp NOTE numerically to 0…4 V. Reserve ±4.2 V reconstructed range. Mute on conversion, scheduling or calibration fault. |
+| Clipping | Clamp NOTE numerically to 0…4 V. Reserve ±4.2 V reconstructed range. Request GP6 low on detected conversion, scheduling or calibration fault. A stalled processor can leave the last output active. |
 | Inactive | Zero attraction passes calibrated NOTE and emits zero ERROR. Target updates still obey the version’s sampling rule. |
-| Reset | Reset or BOOT deasserts ARM and discards targets. Require low before arming any event. |
+| Reset | BOOT alone does not mute or clear the target. Mute downstream, assert RUN low to reset and verify ARM low. Hold BOOT through RUN release to request BOOTSEL. For playback release BOOT, reset again and discard targets. Require fresh checks before ARM and a low before any SNAP edge. |
 | Failure | Reference or pedal noise can create extra steps. On rail loss disregard outputs and mute downstream. |
 | Recovery | Remove the fault. Restart from discharged reservoirs. Verify references and a known patch after at least 0.5 s. |
 | Impedance | Keep raw tracks and cable feedback on front, threshold nodes, stores and virtual earths on engine. Only driven signals and defined logic cross. |
 | Depth with cable | 10 mm shoulder and 12 mm stack. Plan 43.3 mm through plugged header and 53–58 mm with cable. Engagement and bend unverified. |
-| Processing | RP2354B, internal flash and RAM. 48 MHz target, 10 kHz frames. Separate SAR and DAC, monitored mute, SWD, BOOT and RUN. See P069 engineering schedule. |
+| Processing | RP2354B, internal flash and RAM. 48 MHz system, 36 MHz peripheral, 10 kHz frames. SPI0 RX GP0 and SCK GP2 at 18 MHz, CONV GP1. SPI1 TX GP11 and SCK GP10 at 4.5 MHz, SYNC GP3. ARM GP6. See P069 engineering schedule and service tests. |
 
 ## Signal flow
 
@@ -91,7 +91,10 @@ IDs preserve original labels. Short print aliases appear alongside them. Only ce
 | Input quantum | 8 × 4 / 65536 | 488.28125 µV at jack | ADC sees (NOTE + 15)/8 V, 4 V external reference |
 | Output quantum | 4 × 2.5 / 65536 | 152.58789 µV | Internal DAC reference, gain 1 and external 4D − 5 V |
 | Settled ideal rounding | 1200 × (0.00048828125 + 0.00015258789)/2 | 0.38452 cent | Unity pass. Reference, INL, gain, grid and source errors excluded |
-| Conversion schedule | 100 − (9 + 16/24 + 20 + 72/4 + 10) | 42.33333 µs | At 24 MHz SAR, 4 MHz DAC and 10 kframes/s. Reserve 10 µs DAC settling, verify separately |
+| SPI0 receive margin | 0.45 × 1000/18 − 13.4 − 10 | 1.6 ns | Minimum clock low at 18 MHz less ADS8866 data delay and assumed total host and interconnect delay. Needs timing proof |
+| Conversion schedule | 100 − (11 + 20 + 3 × 8 + 10 + 28) | 7 µs | 10 kframes/s, SPI0 conversion and read, processing, SPI1 writes including selects, DAC settling and local ADC scans |
+| ARM during BOOT-only press | 3.208 × 4700 / (4700 + 33) | 3.18563 V | Ideal GP6 high. BOOT loads QSPI_SS only. Both output switches can remain on |
+| ARM reset leakage screen | 120 µA × 4700 Ω × 1.01 | 0.56964 V | Illustrative A2 leakage from RP2350-E9, not a bound. Verify ARM ≤0.8 V when GP6 releases |
 | Played note | 1.03 + 0.5 × (1 − 1.03) | 1.015 V | Semitone grid, zero origin, target 1 V. A samples target before bend, B uses DOWN |
 | Dual supply packages | Sum of package count × rail allowance | 31.05 mA | See engineering notes for unloaded allocations |
 | All lamps | 2 × 2.31 | 4.62 mA | Full 5 V track allowance even for weighted lamps |
@@ -106,9 +109,9 @@ IDs preserve original labels. Short print aliases appear alongside them. Only ce
 
 Reference or pedal noise can create extra steps.
 
-Ramp one octave at 0.1 V/s in both directions. Use zero then full PULL, both grids, and then 5 mV STICK.
+Ramp one octave at 0.1 V/s in both directions. Use zero then full PULL, both grids, and then 5 mV STICK. Separately check a running BOOT-only press, RUN reset with BOOT held and a normal restart. Scope ARM, both tips, CONV, SYNC and both serial clocks across frame boundaries.
 
-Proposed pass condition. After calibration require unity within 3 cents, 12 or 6 changes and 10 mV ±4 mV separation. Settle within 2 ms at fixed controls.
+Proposed pass condition. After calibration require unity within 3 cents, 12 or 6 changes and 10 mV ±4 mV separation. Settle within 2 ms at fixed controls. BOOT alone gives no mute guarantee. Require ARM ≤0.8 V through reset and BOOTSEL, both tips within 10 mV of zero after 2 ms on stable rails, and no rearm before verification. Reject wrong edge counts, nonpositive capture margin or a missed 100 µs frame.
 
 ## Package audit
 

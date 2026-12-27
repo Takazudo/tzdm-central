@@ -83559,21 +83559,21 @@
   },
   "behavior": {
    "timing": "10 kHz frames. Average controls at 1 kHz with eight stable GRID scans. Allow 2 ms settling for a fixed control and 10 ms after GRID.",
-   "startup": "Pull ARM low. Verify rails, calibration and clock. Set divider 1 and gain 1, update both midcodes, verify both monitors and then arm at a frame boundary.",
+   "startup": "Keep GP6 low. Verify rails, calibration and clocks. Set DAC divider and gain to 1. Exercise both monitors, restore and verify both midcodes, then arm at a frame boundary.",
    "simultaneous": "Commit stable controls before evaluating the pitch sample. Continuous versions reround on committed grid and origin changes. SNAP waits for the next accepted edge.",
-   "clipping": "Clamp NOTE numerically to 0…4 V. Reserve ±4.2 V reconstructed range. Mute on conversion, scheduling or calibration fault.",
+   "clipping": "Clamp NOTE numerically to 0…4 V. Reserve ±4.2 V reconstructed range. Request GP6 low on detected conversion, scheduling or calibration fault. A stalled processor can leave the last output active.",
    "inactive": "Zero attraction passes calibrated NOTE and emits zero ERROR. Target updates still obey the version’s sampling rule.",
-   "reset": "Reset or BOOT deasserts ARM and discards targets. Require low before arming any event.",
+   "reset": "BOOT alone does not mute or clear the target. Mute downstream, assert RUN low to reset and verify ARM low. Hold BOOT through RUN release to request BOOTSEL. For playback release BOOT, reset again and discard targets. Require fresh checks before ARM and a low before any SNAP edge.",
    "failure": "Reference or pedal noise can create extra steps. On rail loss disregard outputs and mute downstream.",
    "recovery": "Remove the fault. Restart from discharged reservoirs. Verify references and a known patch after at least 0.5 s.",
    "impedance": "Keep raw tracks and cable feedback on front, threshold nodes, stores and virtual earths on engine. Only driven signals and defined logic cross.",
    "depth_with_cable": "10 mm shoulder and 12 mm stack. Plan 43.3 mm through plugged header and 53–58 mm with cable. Engagement and bend unverified.",
-   "processing": "RP2354B, internal flash and RAM. 48 MHz target, 10 kHz frames. Separate SAR and DAC, monitored mute, SWD, BOOT and RUN. See P069 engineering schedule."
+   "processing": "RP2354B, internal flash and RAM. 48 MHz system, 36 MHz peripheral, 10 kHz frames. SPI0 RX GP0 and SCK GP2 at 18 MHz, CONV GP1. SPI1 TX GP11 and SCK GP10 at 4.5 MHz, SYNC GP3. ARM GP6. See P069 engineering schedule and service tests."
   },
   "experiment": {
    "risk": "Reference or pedal noise can create extra steps.",
-   "procedure": "Ramp one octave at 0.1 V/s in both directions. Use zero then full PULL, both grids, and then 5 mV STICK.",
-   "criterion": "After calibration require unity within 3 cents, 12 or 6 changes and 10 mV ±4 mV separation. Settle within 2 ms at fixed controls."
+   "procedure": "Ramp one octave at 0.1 V/s in both directions. Use zero then full PULL, both grids, and then 5 mV STICK. Separately check a running BOOT-only press, RUN reset with BOOT held and a normal restart. Scope ARM, both tips, CONV, SYNC and both serial clocks across frame boundaries.",
+   "criterion": "After calibration require unity within 3 cents, 12 or 6 changes and 10 mV ±4 mV separation. Settle within 2 ms at fixed controls. BOOT alone gives no mute guarantee. Require ARM ≤0.8 V through reset and BOOTSEL, both tips within 10 mV of zero after 2 ms on stable rails, and no rearm before verification. Reject wrong edge counts, nonpositive capture margin or a missed 100 µs frame."
   },
   "population": {
    "needs": [
@@ -84555,7 +84555,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "CONV to GP0 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "CONV to GP1 (SIO output) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "CONVsafe",
@@ -84569,7 +84569,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "RX to GP1 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "RX to GP0 (SPI0 RX) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "RXsafe",
@@ -84583,7 +84583,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "SCLK to GP2 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "SCLK to GP2 (SPI0 SCK) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "SCLKsafe",
@@ -84597,7 +84597,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "SYNC to GP3 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "SYNC to GP3 (SIO output) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "SYNCsafe",
@@ -84611,7 +84611,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "TX to GP4 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "TX to GP11 (SPI1 TX) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "TXsafe",
@@ -84625,7 +84625,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "DCLK to GP5 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "DCLK to GP10 (SPI1 SCK) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "DCLKsafe",
@@ -84639,14 +84639,14 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "ARM to GP6 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "ARM to GP6 (SIO output) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "ARMsafe",
      "block": "path",
      "kind": "passive",
      "role": "ARM to GND",
-     "terminals": "ARM to GND · screened at 4 V, 0.00161616 W at Rmin"
+     "terminals": "ARM to GND · screened at 4 V, 0.00343864 W at Rmin"
     },
     {
      "id": "potROOT0",
@@ -88925,26 +88925,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-0710kl-ds",
-      "src-rc0603fr-0710kl-jlcpcb",
-      "design-C98220"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "10k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -92356,11 +92356,32 @@
     "assumptions": "Unity pass. Reference, INL, gain, grid and source errors excluded"
    },
    {
+    "subject": "SPI0 receive margin",
+    "formula": "0.45 × 1000/18 − 13.4 − 10",
+    "result": 1.6,
+    "units": "ns",
+    "assumptions": "Minimum clock low at 18 MHz less ADS8866 data delay and assumed total host and interconnect delay. Needs timing proof"
+   },
+   {
     "subject": "Conversion schedule",
-    "formula": "100 − (9 + 16/24 + 20 + 72/4 + 10)",
-    "result": 42.33333,
+    "formula": "100 − (11 + 20 + 3 × 8 + 10 + 28)",
+    "result": 7,
     "units": "µs",
-    "assumptions": "At 24 MHz SAR, 4 MHz DAC and 10 kframes/s. Reserve 10 µs DAC settling, verify separately"
+    "assumptions": "10 kframes/s, SPI0 conversion and read, processing, SPI1 writes including selects, DAC settling and local ADC scans"
+   },
+   {
+    "subject": "ARM during BOOT-only press",
+    "formula": "3.208 × 4700 / (4700 + 33)",
+    "result": 3.18563,
+    "units": "V",
+    "assumptions": "Ideal GP6 high. BOOT loads QSPI_SS only. Both output switches can remain on"
+   },
+   {
+    "subject": "ARM reset leakage screen",
+    "formula": "120 µA × 4700 Ω × 1.01",
+    "result": 0.56964,
+    "units": "V",
+    "assumptions": "Illustrative A2 leakage from RP2350-E9, not a bound. Verify ARM ≤0.8 V when GP6 releases"
    },
    {
     "subject": "Played note",
@@ -93069,21 +93090,21 @@
   },
   "behavior": {
    "timing": "10 kHz frames. Average controls at 1 kHz with eight stable GRID scans. Allow 2 ms settling for a fixed control and 10 ms after GRID.",
-   "startup": "Pull ARM low. Verify rails, calibration and clock. Set divider 1 and gain 1, update both midcodes, verify both monitors and then arm at a frame boundary.",
+   "startup": "Keep GP6 low. Verify rails, calibration and clocks. Set DAC divider and gain to 1. Exercise both monitors, restore and verify both midcodes, then arm at a frame boundary.",
    "simultaneous": "Commit stable controls before evaluating the pitch sample. Continuous versions reround on committed grid and origin changes. SNAP waits for the next accepted edge.",
-   "clipping": "Clamp NOTE numerically to 0…4 V. Reserve ±4.2 V reconstructed range. Mute on conversion, scheduling or calibration fault.",
+   "clipping": "Clamp NOTE numerically to 0…4 V. Reserve ±4.2 V reconstructed range. Request GP6 low on detected conversion, scheduling or calibration fault. A stalled processor can leave the last output active.",
    "inactive": "Zero attraction passes calibrated NOTE and emits zero ERROR. Target updates still obey the version’s sampling rule.",
-   "reset": "Reset or BOOT deasserts ARM and discards targets. Require low before arming any event.",
+   "reset": "BOOT alone does not mute or clear the target. Mute downstream, assert RUN low to reset and verify ARM low. Hold BOOT through RUN release to request BOOTSEL. For playback release BOOT, reset again and discard targets. Require fresh checks before ARM and a low before any SNAP edge.",
    "failure": "A trigger near a frame boundary might capture twice. On rail loss disregard outputs and mute downstream.",
    "recovery": "Remove the fault. Restart from discharged reservoirs. Verify references and a known patch after at least 0.5 s.",
    "impedance": "Keep raw tracks and cable feedback on front, threshold nodes, stores and virtual earths on engine. Only driven signals and defined logic cross.",
    "depth_with_cable": "10 mm shoulder and 12 mm stack. Plan 43.3 mm through plugged header and 53–58 mm with cable. Engagement and bend unverified.",
-   "processing": "RP2354B, internal flash and RAM. 48 MHz target, 10 kHz frames. Separate SAR and DAC, monitored mute, SWD, BOOT and RUN. See P069 engineering schedule."
+   "processing": "RP2354B, internal flash and RAM. 48 MHz system, 36 MHz peripheral, 10 kHz frames. SPI0 RX GP0 and SCK GP2 at 18 MHz, CONV GP1. SPI1 TX GP11 and SCK GP10 at 4.5 MHz, SYNC GP3. ARM GP6. See P069 engineering schedule and service tests."
   },
   "experiment": {
    "risk": "A trigger near a frame boundary might capture twice.",
-   "procedure": "With half pull, latch 1 V. Change GRID and bend 30 mV under a held high. Try 1 ms low and high pulses across frame phases.",
-   "criterion": "Require 1.015 V and −15 mV within 3 cents until a new rising edge, with one update per valid pulse."
+   "procedure": "With half pull, latch 1 V. Change GRID and bend 30 mV under a held high. Try 1 ms low and high pulses across frame phases. Separately check a running BOOT-only press, RUN reset with BOOT held and a normal restart. Scope ARM, both tips, CONV, SYNC and both serial clocks across frame boundaries.",
+   "criterion": "Require 1.015 V and −15 mV within 3 cents until a new rising edge, with one update per valid pulse. BOOT alone gives no mute guarantee. Require ARM ≤0.8 V through reset and BOOTSEL, both tips within 10 mV of zero after 2 ms on stable rails, and no rearm before verification. Reject wrong edge counts, nonpositive capture margin or a missed 100 µs frame."
   },
   "population": {
    "needs": [
@@ -94184,7 +94205,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "CONV to GP0 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "CONV to GP1 (SIO output) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "CONVsafe",
@@ -94198,7 +94219,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "RX to GP1 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "RX to GP0 (SPI0 RX) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "RXsafe",
@@ -94212,7 +94233,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "SCLK to GP2 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "SCLK to GP2 (SPI0 SCK) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "SCLKsafe",
@@ -94226,7 +94247,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "SYNC to GP3 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "SYNC to GP3 (SIO output) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "SYNCsafe",
@@ -94240,7 +94261,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "TX to GP4 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "TX to GP11 (SPI1 TX) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "TXsafe",
@@ -94254,7 +94275,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "DCLK to GP5 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "DCLK to GP10 (SPI1 SCK) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "DCLKsafe",
@@ -94268,14 +94289,14 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "ARM to GP6 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "ARM to GP6 (SIO output) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "ARMsafe",
      "block": "path",
      "kind": "passive",
      "role": "ARM to GND",
-     "terminals": "ARM to GND · screened at 4 V, 0.00161616 W at Rmin"
+     "terminals": "ARM to GND · screened at 4 V, 0.00343864 W at Rmin"
     },
     {
      "id": "potROOT0",
@@ -99034,26 +99055,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-0710kl-ds",
-      "src-rc0603fr-0710kl-jlcpcb",
-      "design-C98220"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "10k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -102664,11 +102685,32 @@
     "assumptions": "Unity pass. Reference, INL, gain, grid and source errors excluded"
    },
    {
+    "subject": "SPI0 receive margin",
+    "formula": "0.45 × 1000/18 − 13.4 − 10",
+    "result": 1.6,
+    "units": "ns",
+    "assumptions": "Minimum clock low at 18 MHz less ADS8866 data delay and assumed total host and interconnect delay. Needs timing proof"
+   },
+   {
     "subject": "Conversion schedule",
-    "formula": "100 − (9 + 16/24 + 20 + 72/4 + 10)",
-    "result": 42.33333,
+    "formula": "100 − (11 + 20 + 3 × 8 + 10 + 28)",
+    "result": 7,
     "units": "µs",
-    "assumptions": "At 24 MHz SAR, 4 MHz DAC and 10 kframes/s. Reserve 10 µs DAC settling, verify separately"
+    "assumptions": "10 kframes/s, SPI0 conversion and read, processing, SPI1 writes including selects, DAC settling and local ADC scans"
+   },
+   {
+    "subject": "ARM during BOOT-only press",
+    "formula": "3.208 × 4700 / (4700 + 33)",
+    "result": 3.18563,
+    "units": "V",
+    "assumptions": "Ideal GP6 high. BOOT loads QSPI_SS only. Both output switches can remain on"
+   },
+   {
+    "subject": "ARM reset leakage screen",
+    "formula": "120 µA × 4700 Ω × 1.01",
+    "result": 0.56964,
+    "units": "V",
+    "assumptions": "Illustrative A2 leakage from RP2350-E9, not a bound. Verify ARM ≤0.8 V when GP6 releases"
    },
    {
     "subject": "Played note",
@@ -103339,21 +103381,21 @@
   },
   "behavior": {
    "timing": "10 kHz frames. Average controls at 1 kHz with eight stable GRID scans. Allow 2 ms settling for a fixed control and 10 ms after GRID.",
-   "startup": "Pull ARM low. Verify rails, calibration and clock. Set divider 1 and gain 1, update both midcodes, verify both monitors and then arm at a frame boundary.",
+   "startup": "Keep GP6 low. Verify rails, calibration and clocks. Set DAC divider and gain to 1. Exercise both monitors, restore and verify both midcodes, then arm at a frame boundary.",
    "simultaneous": "Commit stable controls before evaluating the pitch sample. Continuous versions reround on committed grid and origin changes. SNAP waits for the next accepted edge.",
-   "clipping": "Clamp NOTE numerically to 0…4 V. Reserve ±4.2 V reconstructed range. Mute on conversion, scheduling or calibration fault.",
+   "clipping": "Clamp NOTE numerically to 0…4 V. Reserve ±4.2 V reconstructed range. Request GP6 low on detected conversion, scheduling or calibration fault. A stalled processor can leave the last output active.",
    "inactive": "Zero attraction passes calibrated NOTE and emits zero ERROR. Target updates still obey the version’s sampling rule.",
-   "reset": "Reset or BOOT deasserts ARM and discards targets. Require low before arming any event.",
+   "reset": "BOOT alone does not mute or clear the target. Mute downstream, assert RUN low to reset and verify ARM low. Hold BOOT through RUN release to request BOOTSEL. For playback release BOOT, reset again and discard targets. Require fresh checks before ARM and a low before any SNAP edge.",
    "failure": "Reversed sign or stale wiper data would treat the two bends alike. On rail loss disregard outputs and mute downstream.",
    "recovery": "Remove the fault. Restart from discharged reservoirs. Verify references and a known patch after at least 0.5 s.",
    "impedance": "Keep raw tracks and cable feedback on front, threshold nodes, stores and virtual earths on engine. Only driven signals and defined logic cross.",
    "depth_with_cable": "10 mm shoulder and 12 mm stack. Plan 43.3 mm through plugged header and 53–58 mm with cable. Engagement and bend unverified.",
-   "processing": "RP2354B, internal flash and RAM. 48 MHz target, 10 kHz frames. Separate SAR and DAC, monitored mute, SWD, BOOT and RUN. See P069 engineering schedule."
+   "processing": "RP2354B, internal flash and RAM. 48 MHz system, 36 MHz peripheral, 10 kHz frames. SPI0 RX GP0 and SCK GP2 at 18 MHz, CONV GP1. SPI1 TX GP11 and SCK GP10 at 4.5 MHz, SYNC GP3. ARM GP6. See P069 engineering schedule and service tests."
   },
   "experiment": {
    "risk": "Reversed sign or stale wiper data would treat the two bends alike.",
-   "procedure": "At zero STICK apply 0.97, 1.00, 1.03 V on the semitone grid, then interchange the faders.",
-   "criterion": "First sequence gives ERROR +30, 0, −7.5 mV within 2.5 mV. Interchange must reverse the two correction magnitudes."
+   "procedure": "At zero STICK apply 0.97, 1.00, 1.03 V on the semitone grid, then interchange the faders. Separately check a running BOOT-only press, RUN reset with BOOT held and a normal restart. Scope ARM, both tips, CONV, SYNC and both serial clocks across frame boundaries.",
+   "criterion": "First sequence gives ERROR +30, 0, −7.5 mV within 2.5 mV. Interchange must reverse the two correction magnitudes. BOOT alone gives no mute guarantee. Require ARM ≤0.8 V through reset and BOOTSEL, both tips within 10 mV of zero after 2 ms on stable rails, and no rearm before verification. Reject wrong edge counts, nonpositive capture margin or a missed 100 µs frame."
   },
   "population": {
    "needs": [
@@ -104356,7 +104398,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "CONV to GP0 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "CONV to GP1 (SIO output) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "CONVsafe",
@@ -104370,7 +104412,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "RX to GP1 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "RX to GP0 (SPI0 RX) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "RXsafe",
@@ -104384,7 +104426,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "SCLK to GP2 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "SCLK to GP2 (SPI0 SCK) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "SCLKsafe",
@@ -104398,7 +104440,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "SYNC to GP3 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "SYNC to GP3 (SIO output) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "SYNCsafe",
@@ -104412,7 +104454,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "TX to GP4 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "TX to GP11 (SPI1 TX) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "TXsafe",
@@ -104426,7 +104468,7 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "DCLK to GP5 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "DCLK to GP10 (SPI1 SCK) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "DCLKsafe",
@@ -104440,14 +104482,14 @@
      "block": "path",
      "kind": "passive",
      "role": "Logic edge damping",
-     "terminals": "ARM to GP6 · screened at 0.5 V, 0.00765228 W at Rmin"
+     "terminals": "ARM to GP6 (SIO output) · screened at 0.5 V, 0.00765228 W at Rmin"
     },
     {
      "id": "ARMsafe",
      "block": "path",
      "kind": "passive",
      "role": "ARM to GND",
-     "terminals": "ARM to GND · screened at 4 V, 0.00161616 W at Rmin"
+     "terminals": "ARM to GND · screened at 4 V, 0.00343864 W at Rmin"
     },
     {
      "id": "potROOT0",
@@ -108758,26 +108800,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-0710kl-ds",
-      "src-rc0603fr-0710kl-jlcpcb",
-      "design-C98220"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "10k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -112326,11 +112368,32 @@
     "assumptions": "Unity pass. Reference, INL, gain, grid and source errors excluded"
    },
    {
+    "subject": "SPI0 receive margin",
+    "formula": "0.45 × 1000/18 − 13.4 − 10",
+    "result": 1.6,
+    "units": "ns",
+    "assumptions": "Minimum clock low at 18 MHz less ADS8866 data delay and assumed total host and interconnect delay. Needs timing proof"
+   },
+   {
     "subject": "Conversion schedule",
-    "formula": "100 − (9 + 16/24 + 20 + 72/4 + 10)",
-    "result": 42.33333,
+    "formula": "100 − (11 + 20 + 3 × 8 + 10 + 28)",
+    "result": 7,
     "units": "µs",
-    "assumptions": "At 24 MHz SAR, 4 MHz DAC and 10 kframes/s. Reserve 10 µs DAC settling, verify separately"
+    "assumptions": "10 kframes/s, SPI0 conversion and read, processing, SPI1 writes including selects, DAC settling and local ADC scans"
+   },
+   {
+    "subject": "ARM during BOOT-only press",
+    "formula": "3.208 × 4700 / (4700 + 33)",
+    "result": 3.18563,
+    "units": "V",
+    "assumptions": "Ideal GP6 high. BOOT loads QSPI_SS only. Both output switches can remain on"
+   },
+   {
+    "subject": "ARM reset leakage screen",
+    "formula": "120 µA × 4700 Ω × 1.01",
+    "result": 0.56964,
+    "units": "V",
+    "assumptions": "Illustrative A2 leakage from RP2350-E9, not a bound. Verify ARM ≤0.8 V when GP6 releases"
    },
    {
     "subject": "Played note",
@@ -113115,8 +113178,8 @@
   },
   "experiment": {
    "risk": "Class AB cell mismatch can distort ratios at low current.",
-   "procedure": "Lower LIMIT through 5 V total and log all outputs at 3 V after 1 s. Repeat at 0 V and after opening the ceiling.",
-   "criterion": "Require sum 3 V ±0.12 V, FREE under 0.1 V, each ratio within 8% and residual sum under 0.1 V at zero limit."
+   "procedure": "Lower LIMIT through 5 V total and log all outputs at 3 V after 1 s. Repeat at 0 V and after opening the ceiling. Check the missing-rail clamp polarity and current with both rails and with VEE missing.",
+   "criterion": "Require sum 3 V ±0.12 V, FREE under 0.1 V, each ratio within 8% and residual sum under 0.1 V at zero limit. Require reverse bias at −11.3 V and clamp conduction only on positive VEE excursions."
   },
   "population": {
    "needs": [
@@ -113776,7 +113839,7 @@
      "block": "rack",
      "kind": "discrete",
      "role": "Missing rail clamp",
-     "terminals": "Anode ground, cathode VEE"
+     "terminals": "1 K (band) GND, 2 A VEE"
     },
     {
      "id": "negArawin",
@@ -121454,6 +121517,13 @@
   "analysis": "P070-Core.md",
   "calculations": [
    {
+    "subject": "Missing-rail clamp bias",
+    "formula": "V(A2) − V(K1) = VEE − GND",
+    "result": -11.3,
+    "units": "V",
+    "assumptions": "Normal protected rails, reverse biased. Positive VEE excursion forward biases the clamp"
+   },
+   {
     "subject": "Cell input",
     "formula": "5 / 51 kΩ",
     "result": 98.0392,
@@ -122344,8 +122414,8 @@
   },
   "experiment": {
    "risk": "Near full reservation a small A error can consume the entire residual.",
-   "procedure": "Use 2, 2 and 1 V with 3 V ceiling, then demand 4 V on A. Restore ALL under load.",
-   "criterion": "First require 2, 0.667 and 0.333 V within 0.08 V. Then require A near 3 V within 0.12 V and B+C below 0.1 V. Check ratios return in ALL."
+   "procedure": "Use 2, 2 and 1 V with 3 V ceiling, then demand 4 V on A. Restore ALL under load. Check the missing-rail clamp polarity and current with both rails and with VEE missing.",
+   "criterion": "First require 2, 0.667 and 0.333 V within 0.08 V. Then require A near 3 V within 0.12 V and B+C below 0.1 V. Check ratios return in ALL. Require reverse bias at −11.3 V and clamp conduction only on positive VEE excursions."
   },
   "population": {
    "needs": [
@@ -123047,7 +123117,7 @@
      "block": "rack",
      "kind": "discrete",
      "role": "Missing rail clamp",
-     "terminals": "Anode ground, cathode VEE"
+     "terminals": "1 K (band) GND, 2 A VEE"
     },
     {
      "id": "negArawin",
@@ -131923,6 +131993,13 @@
   "analysis": "P070-A.md",
   "calculations": [
    {
+    "subject": "Missing-rail clamp bias",
+    "formula": "V(A2) − V(K1) = VEE − GND",
+    "result": -11.3,
+    "units": "V",
+    "assumptions": "Normal protected rails, reverse biased. Positive VEE excursion forward biases the clamp"
+   },
+   {
     "subject": "Cell input",
     "formula": "5 / 51 kΩ",
     "result": 98.0392,
@@ -132815,8 +132892,8 @@
   },
   "experiment": {
    "risk": "Multiplier offset and headroom may break the zero click or end clamps.",
-   "procedure": "With 5 V demand, LIMIT 4 V and CAP 2 V compare −0.5, zero and +1 depth. Repeat at both rails of the commanded range.",
-   "criterion": "After settling require sums of 3, 4 and 5 V within 0.15 V. Verify no sign reversal, negative budget or sustained oscillation."
+   "procedure": "With 5 V demand, LIMIT 4 V and CAP 2 V compare −0.5, zero and +1 depth. Repeat at both rails of the commanded range. Check the missing-rail clamp polarity and current with both rails and with VEE missing.",
+   "criterion": "After settling require sums of 3, 4 and 5 V within 0.15 V. Verify no sign reversal, negative budget or sustained oscillation. Require reverse bias at −11.3 V and clamp conduction only on positive VEE excursions."
   },
   "population": {
    "needs": [
@@ -133532,7 +133609,7 @@
      "block": "rack",
      "kind": "discrete",
      "role": "Missing rail clamp",
-     "terminals": "Anode ground, cathode VEE"
+     "terminals": "1 K (band) GND, 2 A VEE"
     },
     {
      "id": "negArawin",
@@ -142746,6 +142823,13 @@
   ],
   "analysis": "P070-B.md",
   "calculations": [
+   {
+    "subject": "Missing-rail clamp bias",
+    "formula": "V(A2) − V(K1) = VEE − GND",
+    "result": -11.3,
+    "units": "V",
+    "assumptions": "Normal protected rails, reverse biased. Positive VEE excursion forward biases the clamp"
+   },
    {
     "subject": "Cap at negative half",
     "formula": "4 − 0.5 × 2",

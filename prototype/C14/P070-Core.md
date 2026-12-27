@@ -103,6 +103,7 @@ IDs preserve original labels. Short print aliases appear alongside them. Only ce
 
 | Quantity | Expression | Result | Conditions |
 | --- | --- | --- | --- |
+| Missing-rail clamp bias | V(A2) − V(K1) = VEE − GND | -11.3 V | Normal protected rails, reverse biased. Positive VEE excursion forward biases the clamp |
 | Cell input | 5 / 51 kΩ | 98.0392 µA | At unity. Verify distortion and tracking including residual offset |
 | Middle lane | 2 × 3 / (2 + 2 + 1) | 1.2 V | Requests 2, 2, 1 V and settled limit 3 V. Priority enabled on A |
 | Full-demand headroom | 0.51 × (3 × 5 − 0) | 7.65 V | Peak before rectifying FREE. Allow 3.65 V to the assumed positive rail |
@@ -119,9 +120,9 @@ IDs preserve original labels. Short print aliases appear alongside them. Only ce
 
 Class AB cell mismatch can distort ratios at low current.
 
-Lower LIMIT through 5 V total and log all outputs at 3 V after 1 s. Repeat at 0 V and after opening the ceiling.
+Lower LIMIT through 5 V total and log all outputs at 3 V after 1 s. Repeat at 0 V and after opening the ceiling. Check the missing-rail clamp polarity and current with both rails and with VEE missing.
 
-Proposed pass condition. Require sum 3 V ±0.12 V, FREE under 0.1 V, each ratio within 8% and residual sum under 0.1 V at zero limit.
+Proposed pass condition. Require sum 3 V ±0.12 V, FREE under 0.1 V, each ratio within 8% and residual sum under 0.1 V at zero limit. Require reverse bias at −11.3 V and clamp conduction only on positive VEE excursions.
 
 ## Package audit
 

@@ -2,6 +2,17 @@
 
 from prototype.C01.parts import REG
 
+# QFN-80, RP2350 Table 3. Manual selects keep framing independent of SSP word size.
+PORTS = {
+    "CONV": (1, "SIO output"),
+    "RX": (0, "SPI0 RX"),
+    "SCLK": (2, "SPI0 SCK"),
+    "SYNC": (3, "SIO output"),
+    "TX": (11, "SPI1 TX"),
+    "DCLK": (10, "SPI1 SCK"),
+    "ARM": (6, "SIO output"),
+}
+
 CONVERTERS = {
     "sar": (
         "ADS8866IDGSR",
@@ -152,18 +163,18 @@ def magnet(b):
     b.rc("bucketC", "C1", "bucket to ground", 4)
     for k in CONVERTERS:
         converter(b, k)
-    for i, net in enumerate(["CONV", "RX", "SCLK", "SYNC", "TX", "DCLK", "ARM"]):
+    for net, (gpio, function) in PORTS.items():
         b.part(
             "edge" + net,
             "path",
             "C138002",
             "passive",
             "Logic edge damping",
-            net + " to GP" + str(i),
+            f"{net} to GP{gpio} ({function})",
             limits=REG["C138002"]["limits"],
             stress=0.5,
         )
-        b.resistor(net + "safe", 10, net, "3V2" if net == "SYNC" else "GND", 4)
+        b.resistor(net + "safe", 4 if net == "ARM" else 10, net, "3V2" if net == "SYNC" else "GND", 4)
     pots = ["ROOT", "TRIM", "STICK"] + (["UP", "DOWN"] if b.v == "B" else ["PULL"])
     for j, src in enumerate(pots):
         dest = "ADC" + str(j)
@@ -209,11 +220,32 @@ def magnet(b):
         "Unity pass. Reference, INL, gain, grid and source errors excluded",
     )
     b.number(
+        "SPI0 receive margin",
+        "0.45 × 1000/18 − 13.4 − 10",
+        1.6,
+        "ns",
+        "Minimum clock low at 18 MHz less ADS8866 data delay and assumed total host and interconnect delay. Needs timing proof",
+    )
+    b.number(
         "Conversion schedule",
-        "100 − (9 + 16/24 + 20 + 72/4 + 10)",
-        42.33333,
+        "100 − (11 + 20 + 3 × 8 + 10 + 28)",
+        7,
         "µs",
-        "At 24 MHz SAR, 4 MHz DAC and 10 kframes/s. Reserve 10 µs DAC settling, verify separately",
+        "10 kframes/s, SPI0 conversion and read, processing, SPI1 writes including selects, DAC settling and local ADC scans",
+    )
+    b.number(
+        "ARM during BOOT-only press",
+        "3.208 × 4700 / (4700 + 33)",
+        3.208 * 4700 / 4733,
+        "V",
+        "Ideal GP6 high. BOOT loads QSPI_SS only. Both output switches can remain on",
+    )
+    b.number(
+        "ARM reset leakage screen",
+        "120 µA × 4700 Ω × 1.01",
+        0.56964,
+        "V",
+        "Illustrative A2 leakage from RP2350-E9, not a bound. Verify ARM ≤0.8 V when GP6 releases",
     )
     b.number(
         "Played note",

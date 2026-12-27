@@ -208,7 +208,14 @@ def bend(b):
 
 def budget(b):
     b.part(
-        "negativeGuard", "rack", "C47460", "discrete", "Missing rail clamp", "Anode ground, cathode VEE"
+        "negativeGuard", "rack", "C47460", "discrete", "Missing rail clamp", "1 K (band) GND, 2 A VEE"
+    )
+    b.number(
+        "Missing-rail clamp bias",
+        "V(A2) − V(K1) = VEE − GND",
+        -11.3,
+        "V",
+        "Normal protected rails, reverse biased. Positive VEE excursion forward biases the clamp",
     )
     for n in "ABC":
         b.negative("neg" + n, n)

@@ -154,7 +154,23 @@ def record(i):
     patch, change, risk, procedure, criterion = CASES[k]
     b.block("path", "engine", "mixed", purpose, behavior + " " + change, topology)
     p = out["population"]
+    if b.idx == 69:
+        procedure += (
+            " Separately check a running BOOT-only press, RUN reset with BOOT held and a normal restart. "
+            "Scope ARM, both tips, CONV, SYNC and both serial clocks across frame boundaries."
+        )
+        criterion += (
+            " BOOT alone gives no mute guarantee. Require ARM ≤0.8 V through reset and BOOTSEL, "
+            "both tips within 10 mV of zero after 2 ms on stable rails, and no rearm before verification. "
+            "Reject wrong edge counts, nonpositive capture margin or a missed 100 µs frame."
+        )
     if b.idx == 70:
+        procedure += (
+            " Check the missing-rail clamp polarity and current with both rails and with VEE missing."
+        )
+        criterion += (
+            " Require reverse bias at −11.3 V and clamp conduction only on positive VEE excursions."
+        )
         p_monitor = (
             "Instrument the status header with an isolated high-impedance probe. No installed meter."
         )
@@ -172,7 +188,9 @@ def record(i):
         "clipping": clip,
         "inactive": off,
         "reset": (
-            "Reset or BOOT deasserts ARM and discards targets. Require low before arming any event."
+            "BOOT alone does not mute or clear the target. Mute downstream, assert RUN low to reset and "
+            "verify ARM low. Hold BOOT through RUN release to request BOOTSEL. For playback release BOOT, "
+            "reset again and discard targets. Require fresh checks before ARM and a low before any SNAP edge."
             if cpu
             else "Power cycle after discharge. No user reset. " + start
         ),
@@ -181,7 +199,7 @@ def record(i):
         "impedance": "Keep raw tracks and cable feedback on front, threshold nodes, stores and virtual earths on engine. Only driven signals and defined logic cross.",
         "depth_with_cable": "10 mm shoulder and 12 mm stack. Plan 43.3 mm through plugged header and 53–58 mm with cable. Engagement and bend unverified.",
         "processing": (
-            "RP2354B, internal flash and RAM. 48 MHz target, 10 kHz frames. Separate SAR and DAC, monitored mute, SWD, BOOT and RUN. See P069 engineering schedule."
+            "RP2354B, internal flash and RAM. 48 MHz system, 36 MHz peripheral, 10 kHz frames. SPI0 RX GP0 and SCK GP2 at 18 MHz, CONV GP1. SPI1 TX GP11 and SCK GP10 at 4.5 MHz, SYNC GP3. ARM GP6. See P069 engineering schedule and service tests."
             if cpu
             else None
         ),

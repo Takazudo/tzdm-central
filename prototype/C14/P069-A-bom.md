@@ -118,7 +118,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | Logic edge damping | 33 1% | 1% | 0.0625 W, 50 V ceiling | YAGEO | RC0402FR-0733RL | 0402 | C138002 | unresolved | 1 | edgeDCLK | assembly |
 | engine | DCLK to GND | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | DCLKsafe | assembly |
 | engine | Logic edge damping | 33 1% | 1% | 0.0625 W, 50 V ceiling | YAGEO | RC0402FR-0733RL | 0402 | C138002 | unresolved | 1 | edgeARM | assembly |
-| engine | ARM to GND | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | ARMsafe | assembly |
+| engine | ARM to GND | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | ARMsafe | assembly |
 | engine | ROOT to ADC0 | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | potROOT0 | assembly |
 | engine | GND to ADC0 | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | potROOT1 | assembly |
 | engine | ADC0 to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | ROOTbucket | assembly |

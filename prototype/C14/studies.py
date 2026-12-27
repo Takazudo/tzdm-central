@@ -36,9 +36,9 @@ PATH = {
         "Round NOTE relative to ROOT plus TRIM. A rising tie chooses the upper note. Once selected retain through half a grid plus STICK, then round anew. ERROR equals TUNED minus NOTE.",
         "NOTE → conditioned SAR → interval selector ← GRID and filtered manual settings → signed fraction → synchronized DAC pair → reconstructed and gated TUNED and ERROR",
         "10 kHz frames. Average controls at 1 kHz with eight stable GRID scans. Allow 2 ms settling for a fixed control and 10 ms after GRID.",
-        "Pull ARM low. Verify rails, calibration and clock. Set divider 1 and gain 1, update both midcodes, verify both monitors and then arm at a frame boundary.",
+        "Keep GP6 low. Verify rails, calibration and clocks. Set DAC divider and gain to 1. Exercise both monitors, restore and verify both midcodes, then arm at a frame boundary.",
         "Commit stable controls before evaluating the pitch sample. Continuous versions reround on committed grid and origin changes. SNAP waits for the next accepted edge.",
-        "Clamp NOTE numerically to 0…4 V. Reserve ±4.2 V reconstructed range. Mute on conversion, scheduling or calibration fault.",
+        "Clamp NOTE numerically to 0…4 V. Reserve ±4.2 V reconstructed range. Request GP6 low on detected conversion, scheduling or calibration fault. A stalled processor can leave the last output active.",
         "Zero attraction passes calibrated NOTE and emits zero ERROR. Target updates still obey the version’s sampling rule.",
     ),
     70: (
