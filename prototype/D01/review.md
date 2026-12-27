@@ -21,7 +21,7 @@ Use the [local review instructions](../panel-tools/README.md#local-review) with 
 | P002-A | Separate LOCK from GLIDE | The two dials sit above opposite phrases on Compact. The lower dial on Play points to LOST. The seven bottom plugs need a real removal test. |
 | P002-B | Compare the two saved notes | CVA and CVB are adjacent on Compact. On Play the outside pairs combine each request with its saved voice. The shared CV stays distinct. |
 | P003-Core | Ride the end weights in opposition | All four slots line up with their own Q. Compact threads upper cords between Q names. The Play inputs occupy a separate left column. |
-| P003-A | Compare echo time and mix level | RETURN is over the new write on Compact and over its source on Play. LEVEL swaps sides. All four weights still follow the same order. |
+| P003-A | Compare feedback amount and mix level | RETURN is over the new write on Compact and over its source on Play. LEVEL swaps sides. All four weights still follow the same order. |
 | P003-B | Locate the first resumed pulse | Moving the Compact THAW name 1 mm right cleared the SUM lead. Play puts FREEZE and THAW at opposite corners. Check both insertion orders with real cords. |
 | P004-Core | Centre the last interval five times | All three ticks and signs remain visible. The 8 HP grip model meets the threshold exactly at INC2 and SPAN. The horizontal Play row removes that adjacency. |
 | P004-B | Reach DEPTH and INC3 together | The fourth tick sits below SPAN on Compact and above INC3 on Play. Staggered input and output rows keep the ADD lead off the CV legend. |
