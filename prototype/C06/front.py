@@ -6,7 +6,7 @@ SWITCH={
  'BOTH':('ALT','ALL','Alternate A then B, or reset both on each root cycle'),
  'ODD':('ALL','ODD','Launch every packet or only odd numbers, first is odd'),
  'MIRROR':('FWD','BACK','Read the ramp or read both slopes of the triangle'),
- 'X3':('×2','×3','Use two or three tracking cycles per audio period'),
+ 'X3':('2X','3X','Use two or three tracking cycles per audio period'),
  'RING':('LINE','LOOP','Leave the return silent or feed the last source to A'),
  'SPLIT':('POS','NEG','Keep or reverse only the B to C injection')}
 MANUAL={
