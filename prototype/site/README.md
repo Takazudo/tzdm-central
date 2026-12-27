@@ -15,6 +15,15 @@ The second command runs the first when no build is supplied. The preview copies 
 
 Use `--out NEW_DIRECTORY` with Python to keep the disposable copy outside the checkout. Repeat only the browser test with `node scripts/prototype-ui.mjs --pilots --dist NEW_DIRECTORY/doc/dist`. Set `PROTOTYPE_CAPTURES` to a fresh external directory to retain screenshots for local review. The loopback server and the in-browser reference rail exist only during the tests.
 
+For a focused retest of a retained pilot build, run the following commands from the checkout.
+
+```sh
+node scripts/prototype-ui.mjs --pilots --dist NEW_DIRECTORY/doc/dist --regressionsOnly
+python3 -m prototype.site.mutations NEW_DIRECTORY/doc/dist
+```
+
+The browser measures the selected front, keyboard focus, history and a failed drawing request at 390, 800, 801 and 1440 px in both themes. The Python test changes individual fields in a temporary copy. The checker compares each CSV instance with its circuit need and line, verifies architecture and recommendations against the authored documents, and checks the drawings against the original files, millimetre dimensions and print ruler.
+
 ## Integration contract
 
 Use a clean staging tree for generation. The following steps are for the complete collection. Do not publish a pilot build.
@@ -31,7 +40,7 @@ Use a clean staging tree for generation. The following steps are for the complet
 - The index at `/docs/prototype/` reads only `/prototype-data/index.json`. Entries use dictionary offsets for part searches. The filter keys are `q`, `family`, `hp`, `component`, `assembly` and `hold`. HP matches either candidate. Sorting by HP or fitted quantity uses the lowest matching version per study.
 - Try `/docs/prototype/p106/?variant=A&layout=Play&compare=variants&view=plugged&scale=4`. Defaults are Core, the preferred front, both layouts, bare artwork and 3.1 px/mm. All members of a comparison share the scale. The print link opens an independent millimetre SVG. Print at 100% and verify the 50 mm reference before assessing reach.
 - The active detail loads one version JSON. Its grouped lines retain needs, instance IDs, channels, source verdicts and gaps. The separate CSV carries one row per fitted instance with links by source ID. Missing primary links retain their UNSOURCED status. Every study page also provides plain HTML guidance and direct links to all three versions and six fronts.
-- A set such as `?set=P001-A-Play,P106-Core-Compact` records one version and layout per study in the address. A later choice replaces the previous one. The example gives 30 HP and 412 proposed fitted parts. Set exports describe the chosen configurations. Fitted totals exclude extras, finishes and alternatives. MPN and supplier-code searches identify potential reuse only.
+- A set such as `?set=P001-A-Play,P106-Core-Compact` records one version and layout per study in the address. A later choice replaces the previous one. Back and Forward keep the latest set in this tab, including a cleared set. A new shared link supplies its own selection. Browsers that block session storage fall back to the selection in each address. The example gives 30 HP and 412 proposed fitted parts. Set exports describe the chosen configurations. Fitted totals exclude extras, finishes and alternatives. MPN and supplier-code searches identify potential reuse only.
 
 ## Pilot measurements
 

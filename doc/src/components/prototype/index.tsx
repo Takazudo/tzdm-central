@@ -9,26 +9,45 @@ import { showDetail } from "./detail";
 const human = (value: string) => value[0].toUpperCase() + value.slice(1);
 const options = (strings: string[]): [string, string][] => strings.map(s => [s, human(s)]);
 
+// A new link owns its explicit set. Revisiting an older entry should retain edits
+// made on another instrument in this tab, including an explicit clear.
+const storageKey = "prototype.selected";
+function initialSet(query: URLSearchParams) {
+  const link = query.get("set") || "";
+  try {
+    return history.state?.prototypeVisited ? sessionStorage.getItem(storageKey) ?? link : link;
+  } catch {
+    return link;
+  }
+}
+
 function activate(root: HTMLElement, index: Index) {
   const query = new URLSearchParams(location.search);
   const rows = index.versions;
   const versions = rows.filter(r => r.path === location.pathname);
   const isDetail = location.pathname !== base;
   if (isDetail && !versions.length) throw new Error("unknown study");
-  const selected = readSet(index, query.get("set") || "");
+  const selected = readSet(index, initialSet(query));
   const current = () => Array.from(selected.values());
   const filters = ["order", "q", "family", "hp", "component", "assembly", "hold"];
   const set = (key: string, value: string) => value ? query.set(key, value) : query.delete(key);
   function sync() {
-    set("set", current().map(code).join(","));
+    const value = current().map(code).join(",");
+    set("set", value);
+    try {
+      sessionStorage.setItem(storageKey, value);
+    } catch {
+      // Shared URLs remain usable when browser storage is disabled.
+    }
     const url = new URL(location.href);
     url.search = query.toString();
-    history.replaceState(history.state, "", url);
+    history.replaceState({...history.state, prototypeVisited:true}, "", url);
   }
   function destination(item?: Choice) {
     const url = new URL(item?.row.path || base, location.origin);
     for (const k of [...filters, "set"]) if (query.has(k)) url.searchParams.set(k, query.get(k)!);
     if (item) {
+      for (const k of ["compare", "view", "scale"]) if (query.has(k)) url.searchParams.set(k, query.get(k)!);
       url.searchParams.set("variant", variant(item.row));
       url.searchParams.set("layout", item.layout);
       if (query.has("component")) url.searchParams.set("part", query.get("component")!);
@@ -49,7 +68,7 @@ function activate(root: HTMLElement, index: Index) {
     const active = previous && code(previous) === code(item);
     const b = button(active ? "Remove" : previous ? "Replace" : "Add to set", () => {
       toggle(item);
-      root.querySelector<HTMLButtonElement>('[data-pick="' + code(item) + '"]')?.focus({preventScroll:true});
+      root.querySelector<HTMLButtonElement>('[data-pick="' + code(item) + '"]')?.focus();
     });
     b.dataset.pick = code(item);
     b.setAttribute("aria-label", b.textContent + " · " + label(item));
@@ -106,10 +125,16 @@ function activate(root: HTMLElement, index: Index) {
       image.loading = "lazy";
       image.style.width = size.width_mm * scale + "px";
       image.style.height = size.height_mm * scale + "px";
-      image.onerror = () => image.replaceWith(p("Drawing unavailable"));
+      const figure = el("figure");
+      figure.style.width = image.style.width;
+      image.onerror = () => {
+        figure.classList.add("pt-unavailable");
+        image.replaceWith(p("Drawing unavailable"));
+      };
       image.src = data + code(item) + "-" + view + ".svg";
       const caption = link(label(item), destination(item));
-      rail.append(el("figure", "", el("figcaption", "", caption, " · " + size.width_mm + " mm"), image));
+      figure.append(el("figcaption", "", caption, " · " + size.width_mm + " mm"), image);
+      rail.append(figure);
     }
     return rail;
   }
@@ -199,7 +224,7 @@ function activate(root: HTMLElement, index: Index) {
     const menu = (name: string, title: string, entries: [string, string][], value: string) =>
       select(title, entries, value, next => {
         change(name, next);
-        Array.from(controls.querySelectorAll("select")).find(s => s.parentNode?.firstChild?.textContent === title)?.focus({preventScroll:true});
+        Array.from(controls.querySelectorAll("select")).find(s => s.parentNode?.firstChild?.textContent === title)?.focus();
       });
     controls.replaceChildren(link("All instruments", destination()),
       menu("variant", "Version", options(versions.map(variant)), variant(row)),
@@ -211,7 +236,8 @@ function activate(root: HTMLElement, index: Index) {
       mode === "layouts" ? [item, choice(row, layout === "Compact" ? "Play" : "Compact")] : [item];
     status.textContent = human(family(row)) + " · " + label(item) + " · Preferred " + row.selected;
     const report = el("div", "pt-report");
-    const drawings = el("div", "pt-drawings", stage(items, view, Number(scale)));
+    const rail = stage(items, view, Number(scale));
+    const drawings = el("div", "pt-drawings", rail);
     if (view === "plugged") drawings.append(p("Illustrative cable paths can obscure labels. Check the bare drawing before patching."));
     if (items.length > 1) {
       for (const i of items) {
@@ -220,6 +246,12 @@ function activate(root: HTMLElement, index: Index) {
       }
     }
     output.replaceChildren(el("div", "pt-split", drawings, report));
+    // Only move the horizontal rail. Keep the page and its controls in place.
+    const active = rail.children[items.findIndex(i => code(i) === code(item))];
+    active.querySelector("a")!.setAttribute("aria-current", "true");
+    const panel = active.getBoundingClientRect();
+    const clip = rail.getBoundingClientRect();
+    rail.scrollLeft = panel.left - clip.left + Math.min(0, (panel.width - clip.width) / 2);
     void showDetail(report, item, query);
   }
   function draw() {
@@ -238,9 +270,16 @@ export default function PrototypeViewer() {
   const root = { current: null as HTMLElement | null };
   getScope().onActivate(() => {
     const target = root.current!;
-    get<Index>(data + "index.json").then(index => activate(target, index)).catch(() => {
+    const loaded = get<Index>(data + "index.json");
+    const render = () => loaded.then(index => activate(target, index)).catch(() => {
       target.replaceChildren(p("Viewer unavailable. Open the plain guide below for all links and downloads."));
     });
+    void render();
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) void render();
+    };
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
   });
   return <section class="proto-view" ref={root} aria-label="Prototype viewer"></section>;
 }

@@ -5,9 +5,13 @@ import { readFile, mkdir } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
+import { regressions } from "../prototype/site/regressions.mjs";
 import { chromium } from "playwright";
 
-const { values: { pilots, dist } } = parseArgs({ options: { pilots: { type: "boolean" }, dist: { type: "string" } } });
+const { values: { pilots, dist, regressionsOnly } } = parseArgs({ options: {
+  pilots: { type: "boolean" }, dist: { type: "string" }, regressionsOnly: { type: "boolean" }
+} });
+if (regressionsOnly) assert(dist, "Supply the built --dist for a focused rerun");
 if (pilots && !dist) {
   execFileSync("python3", ["prototype/site/preview.py", "--pilots"], { stdio: "inherit" });
   process.exit(0);
@@ -166,8 +170,9 @@ async function run(width, height, colorScheme) {
   assert.equal(await field("Compare").inputValue(), "variants");
   await change("px / mm", "6");
   await rail.focus();
-  await page.keyboard.press("ArrowRight");
-  await page.waitForFunction(() => document.querySelector(".pt-stage").scrollLeft > 0);
+  const start = await rail.evaluate(s => s.scrollLeft);
+  await page.keyboard.press("ArrowLeft");
+  await page.waitForFunction(x => document.querySelector(".pt-stage").scrollLeft < x, start);
   await change("Drawing", "cut");
   assert((await pictures.first().getAttribute("src")).endsWith("-cut.svg"));
   console.log("Checking links between versions and parts");
@@ -289,9 +294,12 @@ async function fallbacks() {
   }
 }
 try {
-  await fallbacks();
-  for (const theme of ["light", "dark"]) {
-    for (const [w,h] of [[1440,900],[390,844]]) await run(w,h,theme);
+  await regressions(browser, origin, base, inspect);
+  if (!regressionsOnly) {
+    await fallbacks();
+    for (const theme of ["light", "dark"]) {
+      for (const [w,h] of [[1440,900],[390,844]]) await run(w,h,theme);
+    }
   }
 } finally {
   await browser.close();
