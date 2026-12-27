@@ -8,19 +8,19 @@ Cancel a shared voice, steer a stereo image by band, reverse a return, rotate be
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [P081-Core](P081-Core.md) | Common Ground | 12 | 158 | 12 | 36 | 9 | 10 | 108 | 8 | 71.96 | 59.0 |
 | [P081-A](P081-A.md) | Common Ground | 13 | 163 | 12 | 37 | 8 | 10 | 109 | 8 | 71.96 | 59.0 |
-| [P081-B](P081-B.md) | Common Ground | 13 | 173 | 15 | 40 | 14 | 11 | 120 | 9 | 81.55 | 59.05 |
-| [P082-Core](P082-Core.md) | Hinge Stereo | 12 | 192 | 17 | 51 | 11 | 12 | 145 | 9 | 75.734 | 59.05 |
-| [P082-A](P082-A.md) | Hinge Stereo | 13 | 199 | 17 | 52 | 10 | 13 | 146 | 9 | 75.734 | 59.05 |
-| [P082-B](P082-B.md) | Hinge Stereo | 13 | 208 | 20 | 63 | 11 | 12 | 161 | 9 | 79.274 | 62.05 |
-| [P083-Core](P083-Core.md) | Parallel Returns | 14 | 204 | 26 | 86 | 12 | 9 | 160 | 9 | 79.264 | 59.1 |
-| [P083-A](P083-A.md) | Parallel Returns | 15 | 236 | 31 | 101 | 17 | 10 | 190 | 9 | 90.854 | 70.15 |
-| [P083-B](P083-B.md) | Parallel Returns | 15 | 248 | 29 | 98 | 12 | 9 | 200 | 9 | 93.264 | 73.1 |
+| [P081-B](P081-B.md) | Common Ground | 13 | 175 | 15 | 40 | 14 | 11 | 122 | 9 | 82.8 | 59.05 |
+| [P082-Core](P082-Core.md) | Hinge Stereo | 12 | 194 | 17 | 51 | 11 | 12 | 147 | 9 | 76.984 | 59.05 |
+| [P082-A](P082-A.md) | Hinge Stereo | 13 | 201 | 17 | 52 | 10 | 13 | 148 | 9 | 76.984 | 59.05 |
+| [P082-B](P082-B.md) | Hinge Stereo | 13 | 210 | 20 | 63 | 11 | 12 | 163 | 9 | 80.524 | 62.05 |
+| [P083-Core](P083-Core.md) | Parallel Returns | 14 | 206 | 26 | 86 | 12 | 9 | 162 | 9 | 80.514 | 59.1 |
+| [P083-A](P083-A.md) | Parallel Returns | 15 | 238 | 31 | 101 | 17 | 10 | 192 | 9 | 92.104 | 70.15 |
+| [P083-B](P083-B.md) | Parallel Returns | 15 | 250 | 29 | 98 | 12 | 9 | 202 | 9 | 94.514 | 73.1 |
 | [P084-Core](P084-Core.md) | Turntable Field | 10 | 227 | 17 | 55 | 10 | 8 | 197 | 8 | 88.08 | 81.0 |
 | [P084-A](P084-A.md) | Turntable Field | 11 | 232 | 17 | 56 | 9 | 8 | 198 | 8 | 88.08 | 81.0 |
 | [P084-B](P084-B.md) | Turntable Field | 13 | 249 | 19 | 63 | 10 | 10 | 211 | 9 | 91.13 | 84.05 |
-| [P085-Core](P085-Core.md) | Queue Mixer | 15 | 261 | 32 | 103 | 11 | 12 | 211 | 10 | 92.708 | 61.15 |
-| [P085-A](P085-A.md) | Queue Mixer | 16 | 299 | 45 | 141 | 9 | 13 | 241 | 10 | 93.838 | 61.15 |
-| [P085-B](P085-B.md) | Queue Mixer | 16 | 277 | 33 | 106 | 12 | 12 | 227 | 10 | 95.708 | 64.15 |
+| [P085-Core](P085-Core.md) | Queue Mixer | 15 | 263 | 32 | 103 | 11 | 12 | 213 | 10 | 92.268 | 61.15 |
+| [P085-A](P085-A.md) | Queue Mixer | 16 | 301 | 45 | 141 | 9 | 13 | 243 | 10 | 93.408 | 61.15 |
+| [P085-B](P085-B.md) | Queue Mixer | 16 | 279 | 33 | 106 | 12 | 12 | 229 | 10 | 95.268 | 64.15 |
 
 See [calculation checks](test.py) for reference replacement, sum and difference, ducking, opposite gains and priority.
 

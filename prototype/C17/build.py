@@ -22,7 +22,7 @@ def plan_for(i):
     power=["VCC","VEE","GND","+REF"]+(["5V"] if logic else [])+(["CREF"] if s==85 else [])
     b.block("rack","engine","power","Protect ±12 V, establish reference and local services",
             "Reverse and overcurrent protection, then rail storage","Shrouded entry and filtered reference with inverter"+
-            (", local 5 V regulator" if logic else ""))
+            (", local 5 V regulator with fixed 4.7 kΩ ∥ 51 kΩ load" if logic else ""))
     b.block("hands","front","mixed","Read "+", ".join(c[1:] for c in ids if c[0]!="o"),
             "Ground unused tips except named switched normals","Local followers, LED feedback and contact filters where fitted")
     b.block("path","engine","analog","Main transfer","Settled transfer","Matched-value summers, current cells and local feedback")
@@ -30,6 +30,9 @@ def plan_for(i):
             "Dedicated isolated outputs","Feedback upstream of 1.5 kΩ")
     for op in (["power","reference"]+(["logic"] if logic else [])+(["threshold"] if s==85 else [])):
         b.call(op,"rack",op)
+    if logic:
+        b.rc("preloadMain","R4","5V regulator output to GND, minimum load",5.3,"rack")
+        b.rc("preloadMargin","R51","5V regulator output to GND, load margin",5.3,"rack")
     b.cross("rack","hands","supply",power)
     b.edge("hands","send","VCC VEE GND","supply")
     b.edge("rack","path","VCC VEE GND +REF -REF"+(" 5V" if s==85 else ""),"supply")
@@ -75,12 +78,38 @@ def budget(row):
     comp=parts["LM393BIPWR"]*.8
     logic=0
     if parts["UA78L05ACDR"]:
-        logic=7+2+.54*front["t"]+keys*1.13+(.18+4*.54 if keys else 0)
-        add("5 V regulator input",f'7 + 2 + 0.54 × {front["t"]} + 1.13 × {keys} + {2.34 if keys else 0}',logic,
-            "Overhead, logic reserve, toggle and gate pulls, threshold and four local pulls if fitted")
-        add("Regulator dissipation","11.3 × 7 + 6.3 × (input − 7)",79.1+6.3*(logic-7),
-            "Ignoring positive feed drop, verify junction rise and switching load","mW")
-        assert logic<20
+        # Common steady-state voltage window for both die revisions. Zero
+        # dynamic logic load is allowed. Never credit the budget as a minimum.
+        conductance=1/4.7+1/51
+        minimum=4.75*conductance/1.02-.05
+        assert 5.25*conductance/.98 < 1.25
+        load=1.25+2+.54*front["t"]+keys*1.14+(.18+4*.11 if keys else 0)
+        logic=7+load
+        add("Minimum regulator load","4.75 × (1/4.7 + 1/51) / 1.02 − 0.05",minimum,
+            "Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls")
+        add("Maximum regulator load",f'1.25 + 2 + 0.54 × {front["t"]} + 1.14 × {keys} + {0.62 if keys else 0}',load,
+            "Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted")
+        add("5 V regulator input","7 + maximum load",logic,"Includes bias allowance, excludes power-up")
+        add("Minimum regulator supply","11.3 − 0.102 × input current in mA",11.3-.102*logic,
+            "100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output","V")
+        add("Regulator dissipation","12 × 7 + 7.25 × maximum load",84+7.25*load,
+            "At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature","mW")
+        assert 1<=minimum<load<=40 and logic*.102<2
+    if row["key"].startswith("P082"):
+        from .headroom import admissible, cutoff, transient
+        for setting in (0,5):
+            add(f"SPLIT at {setting} V","10^(−0.2 × (5−SPLIT)/0.66)/(2π × 51 kΩ × 1 nF)",cutoff(setting),
+                "Nominal VCA law at 25 °C, before compensation correction","Hz")
+        peak=2
+        err,receiver=transient(row["key"],peak)
+        if not admissible(peak,0,0,1) or err>4.4 or receiver>7.2:
+            raise ValueError(row["key"]+" exceeds its internal headroom screen")
+        method={"P082-Core":"Native low plus high","P082-A":"Coherent 2 V insert with initial low",
+                "P082-B":"Reversed high through CROSS"}[row["key"]]
+        add("Peak error demand","Peak of compensated low − side",err,
+            "±2 V opposed reversal over 100 µs, SPLIT minimum. See transient calculation","V")
+        add("Peak band demand","Peak of compensated low plus selected upper input",receiver,
+            method+". Both widths full, before TRIM","V")
     plus=dual+comp+lamps+ref+1.2+logic+8
     minus=dual+9
     add("Positive rail","dual + lamps + reference + 1.2 + regulator + "+str(comp)+" + 8",plus,
@@ -105,6 +134,10 @@ def create(identity):
         impedance="Keep unbuffered wipers on front, summing and timing nodes on engine except the local wiper glide. Cross buffered signals, supply returns and named switch filters only.",
         depth_with_cable="Front and engine. 10 mm jack shoulder, 12 mm posts, about 43.3 mm plugged or 53 mm with bend. Allow 5 mm uncertainty pending connector, cable and panel tests.",
         processing=None)
+    if s==82:
+        behavior["recovery"]=("For overload mute the sources, return WIDTH to zero and centre LEAN. Wait 100 ms, then "
+            "reapply an opposed 1 V pair. Reject a stuck pole, residual clipping or failure to recover the unity sweep. "
+            "Reduce source peaks before reconnecting. "+behavior["recovery"])
     row=dict(scope="proposal",version=1,key=key,family=identity["family"],hold=True,tests="NOT RUN",
         delta=identity["delta"],patch=patch,controls=b.controls,supplemental=[],
         diagram=dict(drawing=key+".md",blocks=b.blocks,edges=b.edges),behavior=behavior,

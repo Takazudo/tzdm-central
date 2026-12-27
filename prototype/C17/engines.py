@@ -3,6 +3,12 @@ from .parts import Local
 
 
 class Mixer(Local):
+    def comparator(self,key,plus,minus):
+        # Local tail and speed decisions only. The external gate receivers keep 4.7 kΩ.
+        self.job("cmp",key+" open collector, + "+plus+" and − "+minus)
+        self.rc(key+"pull","R51","5V to "+key)
+        return key
+
     def sumneg(self,n,*signals,gain="R51"):
         return self.invert(n,[(s,"R51") for s in signals],gain)
 

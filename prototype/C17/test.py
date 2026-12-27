@@ -7,6 +7,7 @@ from itertools import product
 import json
 from math import degrees, isclose, log, pi, exp
 from .build import ROOT, main
+from .headroom import admissible, cutoff, transient
 from .engines import Mixer, queue
 
 if not __debug__:
@@ -17,12 +18,14 @@ manifest=json.loads((ROOT/"interfaces.json").read_text())
 assert len(rows)==15 and sum(map(len,manifest.values()))==201
 # Independent acceptance locks: quantity, packages, used sections, parked sections, pairs.
 locks=[
-    (158,12,36,9,10),(163,12,37,8,10),(173,15,40,14,11),
-    (192,17,51,11,12),(199,17,52,10,13),(208,20,63,11,12),
-    (204,26,86,12,9),(236,31,101,17,10),(248,29,98,12,9),
+    (158,12,36,9,10),(163,12,37,8,10),(175,15,40,14,11),
+    (194,17,51,11,12),(201,17,52,10,13),(210,20,63,11,12),
+    (206,26,86,12,9),(238,31,101,17,10),(250,29,98,12,9),
     (227,17,55,10,8),(232,17,56,9,8),(249,19,63,10,10),
-    (261,32,103,11,12),(299,45,141,9,13),(277,33,106,12,12)]
+    (263,32,103,11,12),(301,45,141,9,13),(279,33,106,12,12)]
 total=Counter()
+regulated=set()
+states=0
 for (key,row),lock in zip(rows.items(),locks):
     p=row["population"]
     slots=p["channels"]
@@ -54,6 +57,38 @@ for (key,row),lock in zip(rows.items(),locks):
     assert all(l["assembly"]=="unresolved" and any(g["field"]=="assembly" for g in l["gaps"]) for l in p["lines"])
     assert all(t["result"]<96 for t in row["calculations"][-2:])
     assert max(t["result"] for t in row["calculations"] if t["subject"]=="Reference output")<10
+    electrical={c["subject"]:c["result"] for c in row["calculations"]}
+    preload={k:l["order_code"] for k,l in lines.items() if k.startswith("preload")}
+    if any(l["mpn"]=="UA78L05ACDR" for l in lines.values()):
+        regulated.add(key)
+        assert preload=={"preloadMain":"C99782","preloadMargin":"C861458"}
+        assert all(unique[k]["block"]=="rack" and "5V regulator output to GND" in unique[k]["terminals"]
+                   for k in preload)
+        # Even the lightest steady load must source 1 mA. Reproduce omission
+        # of either shunt and the uncorrected all-open queue divider case.
+        assert 4.75/(1.02*4.7)-.05 < 1 and 4.75/(1.02*51) < 1
+        assert 4.75/(1.02*30) < 1
+        pulls=[10 for c in row["controls"] if c["id"].startswith("t")]
+        if key.startswith("P085"):
+            assert all(lines[q+"pull"]["order_code"]=="C861458" for q in ("Avalid","Bvalid","Cvalid","slow"))
+            gate=[k for k in lines if k.endswith(".pull") and k.startswith(("iKEY","iLOCK"))]
+            assert len(gate)==(4 if key.endswith("-A") else 3)
+            assert all(lines[k]["order_code"]=="C99782" for k in gate)
+            pulls+=[4.7]*len(gate)+[51]*4
+        # Enumerate even logically unreachable combinations as a superset.
+        base=1/4.7+1/51
+        assert isclose(electrical["Minimum regulator load"],4.75*base/1.02-.05,abs_tol=.00005)
+        for active in product((0,1),repeat=len(pulls)):
+            states+=1
+            conductance=base+sum(a/r for a,r in zip(active,pulls))
+            if key.startswith("P085"):conductance+=1/30
+            minimum=(4.75-.55)*conductance/1.02-.05+.55*base/1.02
+            maximum=5.25*conductance/.98+2
+            assert 1<=minimum<=maximum<=electrical["Maximum regulator load"]<40
+            assert 7<11.3-.102*(7+maximum)<=12
+        assert electrical["Minimum regulator supply"]>=9.67
+    else:
+        assert not preload and "Minimum regulator load" not in electrical
     # 2164 current inputs, one stability branch per live cell only.
     live=sum(len(c["used"]) for c in slots if lines[c["instance"]]["mpn"]=="SSI2164S-TU")
     for code in ("C137714","C107054"):
@@ -61,6 +96,12 @@ for (key,row),lock in zip(rows.items(),locks):
     assert live==[4,4,4,4,4,4,4,5,5,9,9,9,6,6,6][list(rows).index(key)]
     total.update(dict(instances=p["fitted"],packages=len(slots),used=counts[2],parked=counts[3],
                       pairs=counts[4],groups=len(p["lines"])))
+assert regulated=={"P081-B"}|{"P0"+str(n)+"-"+v for n in (82,83,85) for v in ("Core","A","B")}
+assert total["instances"]==3346 and total["groups"]==2644
+assert 4.75-.010*51*1.02 > 4.2  # 10 µA total high-state sink including feedback
+assert 5.25/(51*.98)<.11
+assert 95.708+1>96 and rows["P085-B"]["calculations"][-2]["result"]==95.268
+print("PASS",len(regulated),"regulators,",states,"load combinations including simultaneous extinction")
 print("Accounting across alternatives only",dict(total))
 
 def witness(k,x,tol=.0001):
@@ -80,6 +121,27 @@ witness("P081-B",minus([3,3,0],omit=True)[1][2])
 
 def gain(vc):
     return 10**(-vc/.66)
+assert round(cutoff(0),2)==95.30 and round(cutoff(5),2)==3120.69
+for suffix,maximum in [("Core",2.0052),("A",4.),("B",5.7437)]:
+    key="P082-"+suffix
+    limits={c["subject"]:c["result"] for c in rows[key]["calculations"]}
+    assert all("±2 V peak" in c["range"] for c in rows[key]["controls"] if c["id"] in ("iL","iR","iSIDEIN"))
+    old_error,old_band=transient(key,5)
+    assert abs(old_error-9.69)<.01 and old_error>9
+    if suffix=="A":assert old_band==10
+    if suffix=="B":
+        assert abs(old_band-14.36)<.01 and old_band>11.3
+        assert abs(transient(key,3)[1]-8.616)<.001
+    err,band=transient(key,2)
+    assert abs(err-3.8758)<.001 and abs(band-maximum)<.001
+    assert abs(band-limits["Peak band demand"])<.0001
+    assert abs(err-limits["Peak error demand"])<.0001
+    assert limits["SPLIT at 0 V"]==95.3012 and limits["SPLIT at 5 V"]==3120.6852
+    assert max(abs(a-b) for a,b in zip((err,band),transient(key,2,5e-8)))<.002
+    assert not admissible(5,0,0,0) and not admissible(3,0,0,0)
+    assert admissible(2,0,0,1) and admissible(2,2,2,.55)
+    assert not admissible(2,2,2,1)
+    print(key,"rejected ±5 V demands",round(old_error,3),round(old_band,3),"working",round(err,3),round(band,3))
 cut=1/(2*pi*51e3*1e-9)
 for pole in (cut,cut*gain(1),1000):
     for freq in (20,100,1000,5000,10000):

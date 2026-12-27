@@ -11981,6 +11981,148 @@
   ],
   "local": [
    {
+    "id": "preloadMain",
+    "reason": "5V regulator output to GND, minimum load requires 5V regulator output to GND, minimum load",
+    "test": "Check preloadMain stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMain",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, minimum load",
+     "terminals": "5V regulator output to GND, minimum load"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-074K7L",
+     "package": "0603",
+     "value_spec": "4.7k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-074K7L",
+     "supplier": "JLCPCB",
+     "order_code": "C99782",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-074k7l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-074k7l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "revision": "C99782 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C99782",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R3 / RC0603FR-074K7L / C99782",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 4700,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
+    "id": "preloadMargin",
+    "reason": "5V regulator output to GND, load margin requires 5V regulator output to GND, load margin",
+    "test": "Check preloadMargin stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMargin",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, load margin",
+     "terminals": "5V regulator output to GND, load margin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
     "id": "partkTRIM",
     "reason": "continuous requires 1 GND, 2 TRIM tap, 3 AVG",
     "test": "Check partkTRIM stress and response against hands operating limits at both extremes",
@@ -18551,6 +18693,148 @@
    }
   ],
   "local": [
+   {
+    "id": "preloadMain",
+    "reason": "5V regulator output to GND, minimum load requires 5V regulator output to GND, minimum load",
+    "test": "Check preloadMain stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMain",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, minimum load",
+     "terminals": "5V regulator output to GND, minimum load"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-074K7L",
+     "package": "0603",
+     "value_spec": "4.7k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-074K7L",
+     "supplier": "JLCPCB",
+     "order_code": "C99782",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-074k7l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-074k7l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "revision": "C99782 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C99782",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R3 / RC0603FR-074K7L / C99782",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 4700,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
+    "id": "preloadMargin",
+    "reason": "5V regulator output to GND, load margin requires 5V regulator output to GND, load margin",
+    "test": "Check preloadMargin stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMargin",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, load margin",
+     "terminals": "5V regulator output to GND, load margin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
    {
     "id": "partkTRIM",
     "reason": "continuous requires 1 GND, 2 TRIM tap, 3 sideMix",
@@ -26842,6 +27126,148 @@
    }
   ],
   "local": [
+   {
+    "id": "preloadMain",
+    "reason": "5V regulator output to GND, minimum load requires 5V regulator output to GND, minimum load",
+    "test": "Check preloadMain stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMain",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, minimum load",
+     "terminals": "5V regulator output to GND, minimum load"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-074K7L",
+     "package": "0603",
+     "value_spec": "4.7k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-074K7L",
+     "supplier": "JLCPCB",
+     "order_code": "C99782",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-074k7l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-074k7l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "revision": "C99782 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C99782",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R3 / RC0603FR-074K7L / C99782",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 4700,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
+    "id": "preloadMargin",
+    "reason": "5V regulator output to GND, load margin requires 5V regulator output to GND, load margin",
+    "test": "Check preloadMargin stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMargin",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, load margin",
+     "terminals": "5V regulator output to GND, load margin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
    {
     "id": "partkTRIM",
     "reason": "continuous requires 1 GND, 2 TRIM tap, 3 sideMix",
@@ -35188,6 +35614,148 @@
    }
   ],
   "local": [
+   {
+    "id": "preloadMain",
+    "reason": "5V regulator output to GND, minimum load requires 5V regulator output to GND, minimum load",
+    "test": "Check preloadMain stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMain",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, minimum load",
+     "terminals": "5V regulator output to GND, minimum load"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-074K7L",
+     "package": "0603",
+     "value_spec": "4.7k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-074K7L",
+     "supplier": "JLCPCB",
+     "order_code": "C99782",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-074k7l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-074k7l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "revision": "C99782 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C99782",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R3 / RC0603FR-074K7L / C99782",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 4700,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
+    "id": "preloadMargin",
+    "reason": "5V regulator output to GND, load margin requires 5V regulator output to GND, load margin",
+    "test": "Check preloadMargin stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMargin",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, load margin",
+     "terminals": "5V regulator output to GND, load margin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
    {
     "id": "partkTRIM",
     "reason": "continuous requires 1 GND, 2 TRIM tap, 3 sideMix",
@@ -44621,6 +45189,148 @@
    }
   ],
   "local": [
+   {
+    "id": "preloadMain",
+    "reason": "5V regulator output to GND, minimum load requires 5V regulator output to GND, minimum load",
+    "test": "Check preloadMain stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMain",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, minimum load",
+     "terminals": "5V regulator output to GND, minimum load"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-074K7L",
+     "package": "0603",
+     "value_spec": "4.7k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-074K7L",
+     "supplier": "JLCPCB",
+     "order_code": "C99782",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-074k7l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-074k7l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "revision": "C99782 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C99782",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R3 / RC0603FR-074K7L / C99782",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 4700,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
+    "id": "preloadMargin",
+    "reason": "5V regulator output to GND, load margin requires 5V regulator output to GND, load margin",
+    "test": "Check preloadMargin stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMargin",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, load margin",
+     "terminals": "5V regulator output to GND, load margin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
    {
     "id": "partkALEV",
     "reason": "continuous requires 1 GND, 2 ALEV tap, 3 drive",
@@ -54058,6 +54768,148 @@
    }
   ],
   "local": [
+   {
+    "id": "preloadMain",
+    "reason": "5V regulator output to GND, minimum load requires 5V regulator output to GND, minimum load",
+    "test": "Check preloadMain stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMain",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, minimum load",
+     "terminals": "5V regulator output to GND, minimum load"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-074K7L",
+     "package": "0603",
+     "value_spec": "4.7k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-074K7L",
+     "supplier": "JLCPCB",
+     "order_code": "C99782",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-074k7l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-074k7l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "revision": "C99782 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C99782",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R3 / RC0603FR-074K7L / C99782",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 4700,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
+    "id": "preloadMargin",
+    "reason": "5V regulator output to GND, load margin requires 5V regulator output to GND, load margin",
+    "test": "Check preloadMargin stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMargin",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, load margin",
+     "terminals": "5V regulator output to GND, load margin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
    {
     "id": "partkALEV",
     "reason": "continuous requires 1 GND, 2 ALEV tap, 3 drive",
@@ -65672,6 +66524,148 @@
    }
   ],
   "local": [
+   {
+    "id": "preloadMain",
+    "reason": "5V regulator output to GND, minimum load requires 5V regulator output to GND, minimum load",
+    "test": "Check preloadMain stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMain",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, minimum load",
+     "terminals": "5V regulator output to GND, minimum load"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-074K7L",
+     "package": "0603",
+     "value_spec": "4.7k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-074K7L",
+     "supplier": "JLCPCB",
+     "order_code": "C99782",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-074k7l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-074k7l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "revision": "C99782 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C99782",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R3 / RC0603FR-074K7L / C99782",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 4700,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
+    "id": "preloadMargin",
+    "reason": "5V regulator output to GND, load margin requires 5V regulator output to GND, load margin",
+    "test": "Check preloadMargin stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMargin",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, load margin",
+     "terminals": "5V regulator output to GND, load margin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
    {
     "id": "partkALEV",
     "reason": "continuous requires 1 GND, 2 ALEV tap, 3 drive",
@@ -115904,6 +116898,148 @@
   ],
   "local": [
    {
+    "id": "preloadMain",
+    "reason": "5V regulator output to GND, minimum load requires 5V regulator output to GND, minimum load",
+    "test": "Check preloadMain stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMain",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, minimum load",
+     "terminals": "5V regulator output to GND, minimum load"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-074K7L",
+     "package": "0603",
+     "value_spec": "4.7k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-074K7L",
+     "supplier": "JLCPCB",
+     "order_code": "C99782",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-074k7l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-074k7l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "revision": "C99782 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C99782",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R3 / RC0603FR-074K7L / C99782",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 4700,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
+    "id": "preloadMargin",
+    "reason": "5V regulator output to GND, load margin requires 5V regulator output to GND, load margin",
+    "test": "Check preloadMargin stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMargin",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, load margin",
+     "terminals": "5V regulator output to GND, load margin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
     "id": "partsA",
     "reason": "unipolar fader requires Lower GND, upper +REF, 2 A wiper, B anode E cathode L open",
     "test": "Check partsA stress and response against hands operating limits at both extremes",
@@ -118420,59 +119556,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -118843,59 +119979,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -119266,59 +120402,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -119902,59 +121038,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -128805,6 +129941,148 @@
   ],
   "local": [
    {
+    "id": "preloadMain",
+    "reason": "5V regulator output to GND, minimum load requires 5V regulator output to GND, minimum load",
+    "test": "Check preloadMain stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMain",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, minimum load",
+     "terminals": "5V regulator output to GND, minimum load"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-074K7L",
+     "package": "0603",
+     "value_spec": "4.7k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-074K7L",
+     "supplier": "JLCPCB",
+     "order_code": "C99782",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-074k7l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-074k7l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "revision": "C99782 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C99782",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R3 / RC0603FR-074K7L / C99782",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 4700,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
+    "id": "preloadMargin",
+    "reason": "5V regulator output to GND, load margin requires 5V regulator output to GND, load margin",
+    "test": "Check preloadMargin stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMargin",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, load margin",
+     "terminals": "5V regulator output to GND, load margin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
     "id": "partsA",
     "reason": "unipolar fader requires Lower GND, upper +REF, 2 A wiper, B anode E cathode L open",
     "test": "Check partsA stress and response against hands operating limits at both extremes",
@@ -131321,59 +132599,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -131744,59 +133022,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -132167,59 +133445,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -133081,59 +134359,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -143883,6 +145161,148 @@
   ],
   "local": [
    {
+    "id": "preloadMain",
+    "reason": "5V regulator output to GND, minimum load requires 5V regulator output to GND, minimum load",
+    "test": "Check preloadMain stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMain",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, minimum load",
+     "terminals": "5V regulator output to GND, minimum load"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RC0603FR-074K7L",
+     "package": "0603",
+     "value_spec": "4.7k 1%",
+     "tolerance": "1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RC0603FR-074K7L",
+     "supplier": "JLCPCB",
+     "order_code": "C99782",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rc0603fr-074k7l-ds",
+      "authority": "manufacturer",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+      "date": "2026-12-17",
+      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rc0603fr-074k7l-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "revision": "C99782 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C99782",
+      "authority": "project",
+      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+      "locator": "R3 / RC0603FR-074K7L / C99782",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 4700,
+     "pct": 1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
+    "id": "preloadMargin",
+    "reason": "5V regulator output to GND, load margin requires 5V regulator output to GND, load margin",
+    "test": "Check preloadMargin stress and response against rack operating limits at both extremes",
+    "need": {
+     "id": "preloadMargin",
+     "block": "rack",
+     "kind": "passive",
+     "role": "5V regulator output to GND, load margin",
+     "terminals": "5V regulator output to GND, load margin"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 5.3
+   },
+   {
     "id": "partsA",
     "reason": "unipolar fader requires Lower GND, upper +REF, 2 A wiper, B anode E cathode L open",
     "test": "Check partsA stress and response against hands operating limits at both extremes",
@@ -146555,59 +147975,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -146978,59 +148398,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -147401,59 +148821,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -148037,59 +149457,59 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "10k 1%",
-     "tolerance": "1%",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
-      "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "limits": {
-     "ohm": 10000,
-     "pct": 1,
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },

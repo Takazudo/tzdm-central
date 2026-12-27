@@ -9,7 +9,7 @@ ACTIONS = {
          **{"DIF"+str(i):"Residual of lane "+n for i,n in enumerate("ABC",1)}),
 82: dict(BASS="Open lower side", AIR="Open upper side", SPLIT="Raise the side crossover",
          LEAN="Steer mid toward LEFT at negative settings and RIGHT at positive",
-         WIDTH="Positive voltage narrows both side bands", TRIM="Set side level before width CV",
+         WIDTH="Positive voltage narrows both side bands", TRIM="Attenuate after band summation, before width CV",
          MONO="Listen to mid only", CROSS="Reverse upper placement", SIDEIN="Substitute for the high residual alone",
          L="Left programme", R="Right programme", SIDE="Processed side before mono and lean",
          LEFT="Mid plus selected spread", RIGHT="Mid minus selected spread"),
@@ -53,6 +53,8 @@ def panel(b,s,ids):
             op="gate" if digital else "input"
             load="100 kΩ shunt and 100 kΩ series" if digital else "1 MΩ shunt"
             span="0/5 V, low ≤0.8 high ≥2.2" if digital else "0…5 V" if n=="WIDTH" else "±5 V peak"
+            if s==82 and n!="WIDTH":
+                span="±2 V peak working limit including transients. Attenuate ±5 V sources upstream"
             normal="0 V"
             if n in NORMAL:
                 src=NORMAL[n]
@@ -76,6 +78,8 @@ def panel(b,s,ids):
             pri="patch"
             load="1.5 kΩ to ≥100 kΩ and ≤1 nF"
             span="0/5 V" if n=="BUSY" else "±5 V nominal, keep below ±9 V"
+            if s==82:
+                span="Within ±9 V after TRIM and WIDTH" if n=="SIDE" else "Within ±9 V subject to decode limit"
             normal="Driven, TN isolated"
             if n in ("L","R"):normal+=". Quiet with FOLD off"
             if n in ("SEND1","SEND2"):
