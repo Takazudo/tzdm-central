@@ -37,6 +37,24 @@ BORES = {"lamp": 3.4, "button": 4.3, "octave": 10., "toggle": 5.8}
 OCTAVES = ["−2", "−1", "0", "+1", "+2", "+3"]
 
 
+def check_profile(key, kind, mpn, signed):
+    # An unresolved population uses the documented trial envelope. Once a
+    # part is named never silently give a different package the same envelope.
+    if not mpn:
+        return
+    supported = {
+        "in": {"HYCW-PJ301CM-146B"}, "out": {"HYCW-PJ301CM-146B"},
+        "window": {"PTL30-10R0-103B2"}, "toggle": {"2MS1T1B1M2QES-5"},
+        "knob": {"PTV09A-4225F-B103", "PTV09A-4225F-B104"} if signed else
+                {"PTV09A-4025F-B103", "PTV09A-4025F-B104"},
+        "trimmer": {"RV09AF-40-25K-B10K-0C99", "RV09AF-40-25K-B100K-0C85"} if signed else
+                   {"RV09AF-40-25K-B10K-0085", "RV09AF-40-25K-B100K-0085"},
+        "button": {"PTS645SM13SMTR92 LFS"}, "lamp": {"APG1005SEC/E-T"},
+        "octave": {"SRBV160803"},
+    }
+    require(mpn in supported[kind], f"{key}: no matching {kind} profile for {mpn}")
+
+
 def tracks(placements):
     """Generate the proposed lamp and track witness, to reconcile with circuit notes."""
     return [dict(control=p["control"], high=1 if p["rotation"] else 3,
@@ -92,6 +110,7 @@ def build(circuit, hp, placements, study):
         if kind == "knob" and mpns[key].startswith("RV09AF-40-"):
             require(c["priority"] in ("secondary", "setup"), f"{key}: exposed trim is secondary")
             kind = "trimmer"
+        check_profile(key, kind, mpns[key], c["centre_zero"])
         require(p["rotation"] == 0 or kind == "window" and p["rotation"] == 180, f"{key}: rotation")
         if kind == "octave":
             require(c["states"] == OCTAVES, f"{key}: unsupported selector scale")
@@ -101,8 +120,7 @@ def build(circuit, hp, placements, study):
         if kind == "window":
             require(c["lamp"] and not c["centre_zero"], f"{key}: unipolar illuminated track")
         require(not c["centre_zero"] or kind in ("knob", "trimmer"), f"{key}: centre mark")
-        # RV identifies a labelled slider to panels/export.py. Keep logical IDs
-        # everywhere else, including the circuit's signal paths.
+        # Keep logical IDs until the renderer assigns RV references.
         dx = offsets.get(key, {}).get("dx", 0.)
         dy = offsets.get(key, {}).get("dy", -21. if kind == "window" else None)
         require(abs(dx) <= 12 and (dy is None or abs(dy) <= (24 if kind == "window" else 12)),

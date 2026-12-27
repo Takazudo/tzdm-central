@@ -80,7 +80,7 @@ def serve(output, port):
             url = urlsplit(path).path
             if url.startswith("/compare/"):
                 file = url.removeprefix("/compare/") or "index.html"
-                if re.fullmatch(r"[A-Za-z0-9.-]+\.(html|svg|json)", file):
+                if re.fullmatch(r"[A-Za-z0-9_.-]+\.(html|svg|json)", file):
                     return str(output/file)
             return super().translate_path(path)
 

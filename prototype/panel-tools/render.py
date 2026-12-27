@@ -57,9 +57,10 @@ def views(panel):
     cut = front.split('<path id="print"')[0] + '</svg>\n'
     plugged = front.replace("</svg>", overlay(panel)+"</svg>")
     w = max(60., panel.w+10)
+    paths = front.split(">", 1)[1].rsplit("</svg>", 1)[0]
     paper = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="150mm" viewBox="0 0 {w} 150">'
-             f'<g transform="translate({(w-panel.w)/2} 5)">{front}</g>'
-             '<path d="M5 138v4m0 -2h50m0 -2v4" fill="none" stroke="black" stroke-width=".25"/>'
+             f'<g transform="translate({(w-panel.w)/2} 5)">{paths}</g>'
+             '<path id="reference" d="M5 138v4m0 -2h50m0 -2v4" fill="none" stroke="black" stroke-width=".25"/>'
              '<text font-family="sans-serif" font-size="3" x="5" y="146">50 mm · print at 100%</text></svg>\n')
     return dict(visual_evidence=front, cut=cut, plugged=plugged, print=paper)
 

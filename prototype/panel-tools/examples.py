@@ -23,13 +23,13 @@ def example(key="P061-Core", play=False):
 
     jacks = [v["id"] for v in controls if v["id"][0] in "io"]
     if bank == "P061":
-        hp = 16 if play else 12
+        hp = 16 if play else 10
         for i, name in enumerate(("sPLAY", "sDECAY")):
-            place(name, [29, 53][i] if play else 25+20*i, 42, "stroke", 180*i)
-        place("kSENSE", 68 if play else 25, 32 if play else 80, "response")
-        place("bBIAS", 68 if play else 45, 56 if play else 80, "response")
+            place(name, [29, 53][i] if play else 22+19*i, 42, "stroke", 180*i)
+        place("kSENSE", 68 if play else 22, 32 if play else 80, "response")
+        place("bBIAS", 68 if play else 41, 56 if play else 80, "response")
         if version == "B":
-            place("kDWELL", 68 if play else 45, 80 if play else 104, "response")
+            place("kDWELL", 68 if play else 41, 80 if play else 104, "response")
         signal = [["sPLAY", "oPOS"], ["sPLAY", "kSENSE", "oUP"], ["sDECAY", "oDOWN"]]
         pairs = [["sPLAY", "kSENSE"]]
     elif bank == "P001":
@@ -69,7 +69,8 @@ def example(key="P061-Core", play=False):
         signal = [["iCLK", "tCUT1", "oLAST"], ["sV1", "oCV"]]
         pairs = [["sV4", "tCUT4"]]
     for i, name in enumerate(jacks):
-        place(name, 9, (31 if bank == "P106" else 20)+15*i, "patch")
+        y = (31 if bank == "P106" else 20)+15*i
+        place(name, 9, 90 if name == "iCLEAR" else y, "patch")
     if bank == "P106":
         place("extra-status", 9, 16, "status")
     else:

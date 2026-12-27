@@ -123,8 +123,8 @@ def screen(panel, rotations, pairs):
             add("column", name, dy, 13.68, "jack column pitch")
         if a.window and b.window and dy < 45.6:
             add("pitch", name, dx, 9.7, "no zero-room MIX4 exception")
-            if dx < 14:
-                require(rotations[a.ref] != rotations[b.ref], f"{name}: alternate faders")
+            if dx < 14 and rotations[a.ref] == rotations[b.ref]:
+                add("orientation", name, dx, 14., "alternate faders below 14 mm")
         for p, q in ((a, b), (b, a)):
             if p.window and q.kind == "trimmer" and q.y > p.y and dx < 10.7:
                 add("trim", name, dy, 28.7, "slider midpoint to lower shaft")
@@ -132,7 +132,6 @@ def screen(panel, rotations, pairs):
                 add("drape", name, axes[q.ref].distance(lead(p, panel.h))-2-PROFILES[q.kind].finger,
                     2*TOL, "hanging Ø4 cable vs hand, lever or indicator")
     for left, right in pairs:
-        a, b = panel[left], panel[right]
         far = max(hypot(x-u, y-v) for x, y in axes[left].coords for u, v in axes[right].coords)
         add("span", left+" / "+right, 105-far, 0, "remaining two-finger span at opposite stops")
     boxes = []
