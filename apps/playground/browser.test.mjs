@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, extname } from 'node:path'
 import { chromium } from 'playwright'
-import { matrix, controls, imports } from './test/navigation.mjs'
+import { matrix, cameras, controls, imports } from './test/navigation.mjs'
 import { build } from './build.mjs'
 import { geometry } from './test/geometry.mjs'
 import { observe, initial, voice, replay } from './test/audio.mjs'
@@ -203,6 +203,7 @@ test('private /playground/ · panels, input, live audio, recovery and navigation
       await page.goto(url)
       const label = width + '-' + colorScheme
       await matrix(page, url, colorScheme, capture)
+      await cameras(page, url, label, capture)
       await imports(page, url, label, capture)
       await controls(page, url)
       await page.close()

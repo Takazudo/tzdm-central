@@ -58,6 +58,11 @@ the first new build if a previous static receipt is still present.
 Rack placement uses integer HP at 5.08 mm pitch. The panel art keeps its
 original width and height. Each camera stores pan in world mm from the
 centre and zoom relative to 4.5 CSS px/mm. Fit centres the occupied extent.
+Older lessons without a rack camera start in Fit. Fit follows resizing while
+the document is open, including after Undo or Redo. Actual size sets exactly
+100% and keeps the current pan. Save and Download JSON store the measured
+pan and zoom. Opening a v3 file restores those numbers, including a centred
+100% view. Choose Fit again to adapt the rack to a different window.
 The wire layer draws the current endpoints and never intercepts controls.
 J owns interactive plugs, R owns placement and V owns Diagram. T owns route
 composition and the docs links. The public entry remains `/docs/playground/`.

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { lesson } from '@tzdm/contracts/lesson'
 import { voiceLesson } from '@tzdm/contracts/voice-lesson'
 import { adjust, parameter } from '@tzdm/editor/commands'
 import { geometry } from './geometry.mjs'
@@ -107,8 +108,7 @@ export async function matrix(p, url, colorScheme, capture) {
   await p.goto(url)
 }
 
-export async function imports(p, url, label, capture) {
-  const originalSize = p.viewportSize()
+function fileActions(p) {
   const menu = async name => {
     await p.click('#menu')
     await btn(p.locator('#items'), name).click()
@@ -120,6 +120,118 @@ export async function imports(p, url, label, capture) {
     await p.locator('#sheet').waitFor({ state: 'hidden' })
   }
   const transform = () => p.locator('#world').evaluate(n => n.style.transform)
+  return { menu, upload, transform }
+}
+
+export async function cameras(p, url, label, capture) {
+  const originalSize = p.viewportSize()
+  const { menu, upload, transform } = fileActions(p)
+  const saved = () => p.evaluate(() => JSON.parse(localStorage.getItem('tzdm.playground.v3')).layout.cameras)
+  const resize = async size => {
+    await p.setViewportSize(size)
+    await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  }
+  const small = originalSize.width === 390 ? { width: 320, height: 640 } : { width: 1024, height: 768 }
+  const actual = { panX: 0, panY: 0, zoom: 1 }
+  for (const [rack, old] of [[initial, lesson.patch], [voice, voiceLesson.patch]]) {
+    const name = label + (rack === voice ? '-2' : '-1')
+    if (rack === voice) {
+      await p.click('#lessons')
+      await p.locator('#items button').last().click()
+      await p.locator('[data-instance=mix]').waitFor()
+    }
+    const fit = await transform()
+    const fitLabel = await p.textContent('#scale')
+    assert.notEqual(fitLabel, '100%')
+    await p.click('#scale')
+    const centred = await transform()
+    assert.equal(await p.locator('#world').evaluate(n => new DOMMatrix(getComputedStyle(n).transform).a), .45)
+    assert.equal(await p.evaluate(() => writes), 0)
+    await menu('Save locally')
+    assert.deepEqual((await saved()).rack, actual)
+    assert.equal(await p.evaluate(() => writes), 1)
+    await p.reload()
+    assert.equal(await transform(), centred)
+    assert.equal(await p.textContent('#scale'), '100%')
+    await capture(p, name + '-actual-reload')
+    await resize(small)
+    const smallCentred = await transform()
+    assert.notEqual(smallCentred, centred)
+    assert.equal(await p.textContent('#scale'), '100%')
+    await menu('Fit all')
+    const smallFit = await transform()
+    assert.notEqual(smallFit, smallCentred)
+    await resize(originalSize)
+    assert.equal(await transform(), fit)
+
+    // Import an exact 1× camera on the same panels. The previous document
+    // remains in Fit through Undo even after a viewport change.
+    assert.deepEqual(rack.layout.cameras.rack, actual)
+    await upload(Buffer.from(JSON.stringify(rack)))
+    assert.equal(await transform(), centred)
+    assert.equal(await p.evaluate(() => writes), 0)
+    await menu('Undo')
+    assert.equal(await transform(), fit)
+    await resize(small)
+    assert.equal(await transform(), smallFit)
+    await menu('Redo')
+    assert.equal(await transform(), smallCentred)
+    await resize(originalSize)
+    assert.equal(await transform(), centred)
+    assert.deepEqual((await saved()).rack, actual)
+    await capture(p, name + '-actual-redo')
+    await p.focus('#stage')
+    await p.keyboard.press('ArrowLeft')
+    const panned = await transform()
+    assert.notEqual(panned, centred)
+    await p.click('#in')
+    await menu('Actual size')
+    assert.equal(await transform(), panned)
+    await menu('Save locally')
+    assert.deepEqual((await saved()).rack, { ...actual, panX: 10 })
+    await p.reload()
+    assert.equal(await transform(), panned)
+
+    // A missing v3 camera is invalid. Only an older format can omit it.
+    const invalid = structuredClone(rack)
+    delete invalid.layout.cameras.rack
+    await menu('Open JSON')
+    await p.setInputFiles('#file', { name: 'invalid.json', mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(invalid)) })
+    await p.locator('#problem').waitFor()
+    assert.match(await p.textContent('#problem'), /Expected exact data fields/)
+    assert.equal(await transform(), panned)
+    assert.equal(await p.evaluate(() => writes), 0)
+    await p.click('#close')
+
+    // The original lesson has no rack camera. Manual 1× on its upgraded
+    // copy must survive a trip through another document, too.
+    await upload(Buffer.from(JSON.stringify(old)))
+    assert.equal(await transform(), fit)
+    await p.click('#scale')
+    await upload(Buffer.from(JSON.stringify(old)), true)
+    assert.equal(await transform(), fit)
+    await menu('Undo')
+    assert.equal(await transform(), centred)
+    await menu('Redo')
+    assert.equal(await transform(), fit)
+    await p.click('#fit')
+    await resize(small)
+    assert.equal(await transform(), smallFit)
+    await menu('Save locally')
+    assert.notEqual((await saved()).rack.zoom, 1)
+    await p.reload()
+    assert.equal(await transform(), smallFit)
+    await resize(originalSize)
+    await p.evaluate(() => localStorage.removeItem('tzdm.playground.v3'))
+    await p.goto(url)
+    console.log(name, 'camera save/reload, open, history, resize and pan passed, Fit', fitLabel, 'Actual 100%')
+  }
+}
+
+export async function imports(p, url, label, capture) {
+  const originalSize = p.viewportSize()
+  const { menu, upload, transform } = fileActions(p)
   const legacy = structuredClone(voiceLesson.patch)
   legacy.sound.cables.find(c => c.to === 'filter.freq-cv').from = 'motion.env'
   const original = Buffer.from(' \r\n' + JSON.stringify(legacy, null, 2) + '\r\n')
@@ -152,6 +264,8 @@ export async function imports(p, url, label, capture) {
     assert.doesNotMatch(message, /Save locally/)
     assert.equal(await p.locator('[data-param]').count(), 0)
     assert.equal(await p.evaluate(() => writes), 0)
+    const legacyFit = await transform()
+    assert.notEqual(await p.textContent('#scale'), '100%')
     await capture(p, name + '-legacy')
     await p.click('#menu')
     assert.match(await p.innerText('#items'), /Undo restores the previous patch/)
@@ -162,6 +276,16 @@ export async function imports(p, url, label, capture) {
     await btn(p.locator('#items'), 'Undo').click()
     assert.equal(await transform(), imported)
     assert.equal(await hz(p), rack.sound.modules.find(m => m.id === 'source').params.hz)
+    await menu('Redo')
+    assert.equal(await transform(), legacyFit)
+    await p.click('#scale')
+    const legacyActual = await transform()
+    assert.notEqual(legacyActual, legacyFit)
+    await menu('Undo')
+    await menu('Redo')
+    assert.equal(await transform(), legacyActual)
+    await menu('Undo')
+    assert.equal(await transform(), imported)
 
     await p.setViewportSize({ width: 844, height: 390 })
     await p.focus(tune)
@@ -263,6 +387,12 @@ export async function controls(p, url) {
   await send('touchEnd', a)
   await send('touchEnd')
   await p.waitForFunction(() => trace.events.filter(e => e.type === 'noteOff').length === 2 && trace.peak === 0)
+  // The imported voice opens at 1×. Fit brings the leftmost output into
+  // reach on narrow screens without changing the patch or the transport.
+  assert.equal(await p.textContent('#scale'), '100%')
+  await p.click('#fit')
+  assert.equal(await p.evaluate(() => writes), 0)
+  assert.equal(await p.textContent('#power'), 'Stop')
   await p.locator('[data-port="source.tri"]').click()
   await p.waitForFunction(() => document.querySelector('#items').textContent.includes(' ms'))
   await p.evaluate(() => { window.dropProbe = true })

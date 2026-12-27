@@ -90,7 +90,10 @@ function drawCables(world, cables, anchors, width, height) {
 export function rackView(session, index) {
   const stage = byId('stage'), world = byId('world')
   const items = new Map()
-  let width, height, topology, source, camera, fitted
+  // The editor retains the source object across history. Fit follows the
+  // viewport for that document only. A v3 file stores a numeric snapshot.
+  const views = new WeakMap()
+  let width, height, topology, source, camera
   function mount(rack) {
     world.replaceChildren()
     items.clear()
@@ -147,8 +150,22 @@ export function rackView(session, index) {
     box(world, 0, 0, width, height)
     drawCables(world, rack.sound.cables, anchors, width, height)
     const saved = rack.layout?.cameras.rack
-    if (saved && (saved.zoom !== 1 || saved.panX || saved.panY)) set(saved)
-    else fit()
+    // Older lessons acquire a placeholder camera during projection. Every
+    // supplied v3 camera is explicit, including centred 1×.
+    const prior = views.get(source)
+    const fitted = prior?.fitted ?? (source.version < 3)
+    // Read-only legacy racks have no layout, so their pan is session-only.
+    const manual = saved ?? prior?.camera
+    if (!fitted && manual) return set(manual)
+    fit()
+    if (saved) {
+      // Publish the measured Fit after the editor finishes opening, so a
+      // save or download includes the visible zoom instead of the placeholder.
+      const measured = camera
+      queueMicrotask(() => {
+        if (camera === measured) session.camera('rack', measured)
+      })
+    }
   }
 
   function render({ active, gesture, source: documentSource }) {
@@ -179,11 +196,11 @@ export function rackView(session, index) {
     return { cx: (w + left - right) / 2, cy: (h + top - bottom) / 2,
       width: w - left - right, height: h - top - bottom }
   }
-  function set({ zoom, panX, panY }, auto = false, persist = false) {
-    fitted = auto
+  function set({ zoom, panX, panY }, fitted = false, persist = false) {
     const { cx, cy } = viewport()
     const bound = n => clamp(n, -limits.coordinate, limits.coordinate)
     camera = { zoom: clamp(zoom, limits.minZoom, limits.maxZoom), panX: bound(panX), panY: bound(panY) }
+    views.set(source, { fitted, camera })
     const scale = camera.zoom * 4.5
     const x = cx + (camera.panX - width / 2) * scale, y = cy + (camera.panY - height / 2) * scale
     world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale / 10 + ')'
@@ -212,6 +229,6 @@ export function rackView(session, index) {
       navigate(dx, dy, enlarge ? Math.max(1, 48 / rect.width) : 1, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 })
     }
   }
-  new ResizeObserver(() => fitted ? fit() : set(camera)).observe(stage)
-  return { items, render, navigate, fit, reveal, actual: () => navigate(0, 0, 1 / camera.zoom) }
+  new ResizeObserver(() => views.get(source).fitted ? fit(true) : set(camera)).observe(stage)
+  return { items, render, navigate, fit, reveal, actual: () => set({ ...camera, zoom: 1 }, false, true) }
 }
