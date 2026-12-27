@@ -12,7 +12,7 @@ Watch NOISE, WALL, GLIDE, LOW, HIGH. Each red lamp follows its own fader positio
 
 ## Compare at the same scale
 
-Choose Compact at 9 HP. It saves 9 HP against the 18 HP sketch and 5 HP against Play. Read the destinations below the two switching strokes. Ride LOW against HIGH with a second finger. The right column separates GLIDE, BIAS and LOCK. For more room, cross from the switching bank into a separate LOW and HIGH pair. Follow their ends toward a lower GLIDE at the right seam. BIAS remains under WALL.
+Choose Compact at 9 HP. It saves 9 HP against the 18 HP sketch and 5 HP against Play. Read the destinations below the two switching strokes. Ride LOW against HIGH with a second finger. The right column separates GLIDE, BIAS and LOCK. Compare the 14 HP Play front. Cross from the switching bank into a separate LOW and HIGH pair. Follow their ends toward a lower GLIDE at the right seam. BIAS remains under WALL.
 
 **Try on both.** Hold GLIDE midway. Work WALL against BIAS with PUSH and STATE plugged, then move only the inactive target with a finger on its partner. Reject a shifted glide, a snag or a change of the settled shade before the next flip.
 

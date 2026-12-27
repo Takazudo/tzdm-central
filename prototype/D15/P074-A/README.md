@@ -12,7 +12,7 @@ Watch SPEED, FLARE. Each red lamp follows its own fader position from dark to ab
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 6 HP against Play. PUSH, LIMIT and HEIGHT descend in that order beside the output rail. Reach past the middle setting for the accent threshold near PEAK. For more room, follow PUSH down to HEIGHT above PEAK. Set LIMIT on the opposite side before riding FLARE against either live drive or accent threshold.
+Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 6 HP against Play. PUSH, LIMIT and HEIGHT descend in that order beside the output rail. Reach past the middle setting for the accent threshold near PEAK. Compare the 13 HP Play front. Follow PUSH down to HEIGHT above PEAK. Set LIMIT on the opposite side before riding FLARE against either live drive or accent threshold.
 
 **Try on both.** Return PUSH to centre during a FLARE sweep. Then steady FLARE while turning HEIGHT. Reject a brushed LIMIT or two hits on a single clean rise. Ripple can recross a shallow peak.
 

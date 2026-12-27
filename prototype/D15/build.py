@@ -5,7 +5,7 @@ from pathlib import Path
 
 from prototype.shared.contract import digest, require
 from .fronts import adapter, arrange, ladder, render, widths
-from .notes import LISTEN, ROUTES, TITLES
+from .notes import LISTEN, PLAYING, ROUTES, TITLES
 
 ROOT = Path(__file__).resolve().parent
 
@@ -78,21 +78,19 @@ def study(c):
     save(folder/"study.json", history)
     small, large = [l["hp"] for l in layouts]
     choice = (f"Choose Compact at {small} HP. It saves {old-small} HP against the {old} HP sketch "
-              f"and {large-small} HP against Play. {ROUTES[key][0]} For more room, {ROUTES[key][1][0].lower()+ROUTES[key][1][1:]}")
+              f"and {large-small} HP against Play. {ROUTES[key][0]} Compare the {large} HP Play front. {ROUTES[key][1]}")
     row = dict(scope="proposal", version=1, key=key, hold=True, tests="NOT RUN", family=c["family"],
                circuit_sha256=digest(c), gesture=patch, reject_test=test, selected="Compact",
                selection_reason=choice, comparison=f"{key}/README.md", width_history=f"{key}/study.json",
                layouts=layouts, rejections=rejections)
+    playing = [PLAYING[key], ""] if key in PLAYING else []
     notes = [f"# {name} · {version}", "", "**Proposal on physical hold. Hand and hardware tests NOT RUN.**", "",
-             patch, "", benefit, "", "**Curation.** "+advice, "",
+             patch, "", benefit, "", *playing, "**Curation.** "+advice, "",
              "Watch "+", ".join(p["label"] for p in c["controls"] if p["lamp"])+
              ". Each red lamp follows its own fader position from dark to about 2.3 mA. Read events and voltages at the destinations.", "",
              "## Compare at the same scale", "", choice, "", "**Try on both.** "+test, "",
              "Simultaneous reaches through full travel · "+" and ".join(" + ".join(k[1:] for k in pair)
                                                                       for pair in history["Compact"]["pairs"])+".", ""]
-    if key == "P072-B":
-        notes += ["The UP at the right names the switch. Read BOTH at the upper end and UP at the lower end. "
-                  "Test the distinction with the lever in each position before accepting this legend.", ""]
     for layout in layouts:
         title = layout["id"]
         links = " · ".join(f"[{label}]({Path(layout[field]).name})" for field, label in

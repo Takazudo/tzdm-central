@@ -2,19 +2,21 @@
 
 **Proposal on physical hold. Hand and hardware tests NOT RUN.**
 
-Patch A and B to two pan inputs. Leave TRIG open, set PACE low, raise SPAN fully and set SMOOTH fast. Sweep LINK slowly from right through its click to left.
+Patch A and B to two pan inputs. To hear the free-running pair, leave TRIG open, set PACE low, raise SPAN fully and set SMOOTH fast. Sweep LINK slowly from right through its click to left.
 
 Expect the voices to travel together, separate, then trade sides. Returning Drift has a resting pitch but cannot steer a second draw in opposition.
 
-**Curation.** Start here for stereo motion. Half link can sound smaller as the independent contributions mix.
+For a separate measurement, patch an external clock to TRIG to override PACE. Start with one pulse every four seconds. Slow the clock further if either output is still moving. Use 2 Hz only if both settle within 0.5 s. Record 1,000 time-aligned settled pairs per LINK setting at both ends, the click and half LINK. Compare correlation and RMS level.
+
+**Curation.** Start here for stereo motion. At half LINK the motion can sound smaller as the independent contributions mix.
 
 Watch PACE, SPAN. Each red lamp follows its own fader position from dark to about 2.3 mA. Read events and voltages at the destinations.
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 2 HP against Play. Drop from SPAN onto LINK. Set SMOOTH to the lower left, then use the right hand to cross the click with one finger at the range stop. For more room, lINK has its own column beside SPAN with SMOOTH underneath. Travel horizontally across the correlation mark above B.
+Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 2 HP against Play. Drop from SPAN onto LINK. Set SMOOTH to the lower left, then use the right hand to cross the click with one finger at the range stop. Compare the 9 HP Play front. LINK has its own column beside SPAN with SMOOTH underneath. Travel horizontally across the correlation mark above B.
 
-**Try on both.** Rest one finger on SPAN at the top while turning LINK through centre. Reject a bumped cap or a persistent common rhythm in settled values at the click. Compare level as well as direction over 1,000 pairs per setting.
+**Try on both.** Rest one finger on SPAN at the top while turning LINK through centre. Reject a bumped cap. At the click, check for persistent correlation only after both outputs settle.
 
 Simultaneous reaches through full travel · SPAN + LINK.
 

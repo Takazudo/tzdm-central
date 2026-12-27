@@ -35,6 +35,7 @@ Use the [pinned panel environment](../panel-tools/README.md#first-run). From the
 ```sh
 python3 -m prototype.D15.build
 python3 -m prototype.D15.test
+python3 -m prototype.D15.test_copy
 python3 prototype/shared/check.py --design D15
 python3 prototype/panel-tools/test.py
 ```

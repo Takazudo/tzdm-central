@@ -12,7 +12,7 @@ Watch PACE, SPAN, LAG. Each red lamp follows its own fader position from dark to
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 5 HP against the 12 HP sketch and 5 HP against Play. Use adjacent SPAN and LAG caps to set depth and delay. Drop to LINK for direction. The two outputs follow the two right tracks. For more room, turn LINK between SPAN and the later LAG stroke. Reach out to delay B while holding its sign, then listen with both output leads below.
+Choose Compact at 7 HP. It saves 5 HP against the 12 HP sketch and 5 HP against Play. Use adjacent SPAN and LAG caps to set depth and delay. Drop to LINK for direction. The two outputs follow the two right tracks. Compare the 12 HP Play front. Turn LINK between SPAN and the later LAG stroke. Reach out to delay B while holding its sign, then listen with both output leads below.
 
 **Try on both.** Leave PACE low and SPAN high. Sweep LINK past the click while touching LAG. Reject cap movement or a changed delayed value when another edge arrives 30 ms into a full delay. The waiting sample could be overwritten.
 

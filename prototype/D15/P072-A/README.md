@@ -12,7 +12,7 @@ Watch MIN, MAX. Each red lamp follows its own fader position from dark to about 
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 4 HP against Play. Reach for MERCY first below the window and SLEW one step farther down. Ride MAX with a second hand on the timeout. For more room, swing right from MAX for MERCY. SLEW stays between the columns below both endpoints, distinct from the deadline.
+Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 4 HP against Play. Reach for MERCY first below the window and SLEW one step farther down. Ride MAX with a second hand on the timeout. Compare the 11 HP Play front. Swing right from MAX for MERCY. SLEW stays between the columns below both endpoints, distinct from the deadline.
 
 **Try on both.** Hold MIN fixed while setting MAX against MERCY. Check that neither cap follows the dial and SLEW stays put. Stop the clock past expiry. A write before the next edge or a short second wait would undermine the timeout.
 

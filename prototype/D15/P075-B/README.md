@@ -12,7 +12,7 @@ Watch NOISE, WALL, GLIDE. Each red lamp follows its own fader position from dark
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 5 HP against the 12 HP sketch and 5 HP against Play. From WALL reach down left to BIAS, then farther down to RECOIL. LOCK sits opposite, outside this return path. For more room, rECOIL sits far below GLIDE and across from LOCK. Compare short locks with strong opposition without reaching across BIAS.
+Choose Compact at 7 HP. It saves 5 HP against the 12 HP sketch and 5 HP against Play. From WALL reach down left to BIAS, then farther down to RECOIL. LOCK sits opposite, outside this return path. Compare the 12 HP Play front. RECOIL sits far below GLIDE and across from LOCK. Compare short locks with strong opposition without reaching across BIAS.
 
 **Try on both.** Adjust WALL against BIAS, then against RECOIL with PUSH and STATE seated. Reject a moved GLIDE or repeated free flips after removing NOISE and PUSH. Residual opposition can still exceed the threshold when lock ends.
 

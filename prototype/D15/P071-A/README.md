@@ -12,7 +12,7 @@ Watch WANDER, PULL. Each red lamp follows its own fader position from dark to ab
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 1 HP against the 8 HP sketch and 3 HP against Play. Read TARGET above MUTE in the stack. Trace the right bank down through the boundary setting to HOME at the foot. For more room, keep the voltage plugs high on the left. BOUND sits below WANDER and HOME has its own low landing under PULL.
+Choose Compact at 7 HP. It saves 1 HP against the 8 HP sketch and 3 HP against Play. Read TARGET above MUTE in the stack. Trace the right bank down through the boundary setting to HOME at the foot. Compare the 10 HP Play front. Keep the voltage plugs high on the left. BOUND sits below WANDER and HOME has its own low landing under PULL.
 
 **Try on both.** Seat TARGET and MUTE together. Lift PULL without touching HOME while the sequence steps twice. Reject a moved detent or a simultaneous step at ERROR, which would suggest coupling into the walk.
 

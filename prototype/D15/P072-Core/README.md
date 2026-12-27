@@ -12,7 +12,7 @@ Watch MIN, MAX. Each red lamp follows its own fader position from dark to about 
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 4 HP against Play. Follow the two incoming jacks down to KEPT, SPARE and MISS. Pin MIN with one finger and draw MAX down towards SLEW. For more room, the two endpoints straddle a lower SLEW. Read accepted, spare and accent from left to right after the two inputs.
+Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 4 HP against Play. Follow the two incoming jacks down to KEPT, SPARE and MISS. Pin MIN with one finger and draw MAX down towards SLEW. Compare the 11 HP Play front. The two endpoints straddle a lower SLEW. Read accepted, spare and accent from left to right after the two inputs.
 
 **Try on both.** With all five plugs seated, bring both caps level, then move only MAX between draws. Reject a displaced MIN or a rejection that moves KEPT. The comparison must finish before the write.
 

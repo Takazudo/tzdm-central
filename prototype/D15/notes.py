@@ -33,10 +33,10 @@ LISTEN = {
         "Seat HOME beside TRIG. Bring the endpoints together, free MAX alone, then select BOTH and UP by their end legends. Reject an obscured state, a shifted MIN or a write on HOME release with TRIG still high.",
         "Choose for resetting ascending phrases. A long climb can run out of acceptable higher notes."),
     "P073-Core": (
-        "Patch A and B to two pan inputs. Leave TRIG open, set PACE low, raise SPAN fully and set SMOOTH fast. Sweep LINK slowly from right through its click to left.",
+        "Patch A and B to two pan inputs. To hear the free-running pair, leave TRIG open, set PACE low, raise SPAN fully and set SMOOTH fast. Sweep LINK slowly from right through its click to left.",
         "Expect the voices to travel together, separate, then trade sides. Returning Drift has a resting pitch but cannot steer a second draw in opposition.",
-        "Rest one finger on SPAN at the top while turning LINK through centre. Reject a bumped cap or a persistent common rhythm in settled values at the click. Compare level as well as direction over 1,000 pairs per setting.",
-        "Start here for stereo motion. Half link can sound smaller as the independent contributions mix."),
+        "Rest one finger on SPAN at the top while turning LINK through centre. Reject a bumped cap. At the click, check for persistent correlation only after both outputs settle.",
+        "Start here for stereo motion. At half LINK the motion can sound smaller as the independent contributions mix."),
     "P073-A": (
         "Feed a slow ±3 V square gesture into WIND. Trigger on the plateaus. Send A and B to two filter cutoffs, set SPAN near four fifths and SMOOTH fast. Move LINK hard left, then click it.",
         "At the negative end the filters should open in turn. At centre A still follows WIND while B draws privately. Core supplies its own common sample.",
@@ -58,7 +58,7 @@ LISTEN = {
         "Return PUSH to centre during a FLARE sweep. Then steady FLARE while turning HEIGHT. Reject a brushed LIMIT or two hits on a single clean rise. Ripple can recross a shallow peak.",
         "Keep for extracting a beat when an independent crossing level matters."),
     "P074-B": (
-        "Use X for pitch, Y for width and Z for brightness. Set LIMIT high and a slow SPEED. Gate STOP during a flare, change PUSH and release after two seconds. Then press the RESET gate during STOP.",
+        "Use X for pitch, Y for width and Z for brightness. Set LIMIT high and SPEED slow. Gate STOP during a flare, change PUSH and release after two seconds. Then press the RESET gate during STOP.",
         "Expect one held colour, then a new direction from the same point. RESET should win and reseed all three. Core keeps integrating through the pause.",
         "Trace STOP apart from RESET with X, Y and Z fitted. Sweep FLARE while recentering PUSH and check LIMIT. Reject a wrong lead or a release jump above 20 mV. Leakage can move a held axis.",
         "Choose for holding a texture across a rest, conditional on the drift check."),
@@ -77,6 +77,16 @@ LISTEN = {
         "Listen for a quick return to the previous shade after lockout. Core has no decaying memory of the previous direction.",
         "Adjust WALL against BIAS, then against RECOIL with PUSH and STATE seated. Reject a moved GLIDE or repeated free flips after removing NOISE and PUSH. Residual opposition can still exceed the threshold when lock ends.",
         "Keep for paired flickers only if a short LOCK leaves useful control over reversals."),
+}
+
+# Extra playing advice must precede the comparison heading for the site.
+PLAYING = {
+    "P072-B": (
+        "The UP to the right names the switch. Read BOTH at the upper end and UP at the lower end. "
+        "Check both positions by eye and verify the contacts with a meter before relying on the direction. "
+        "The contact check remains unrun."),
+    "P073-Core": (
+        "For a separate measurement, patch an external clock to TRIG to override PACE. Start with one pulse every four seconds. Slow the clock further if either output is still moving. Use 2 Hz only if both settle within 0.5 s. Record 1,000 time-aligned settled pairs per LINK setting at both ends, the click and half LINK. Compare correlation and RMS level."),
 }
 
 # The first route has the smaller footprint. The second prioritises a named gesture.
@@ -115,8 +125,8 @@ ROUTES = {
         "PUSH, LIMIT and HEIGHT descend in that order beside the output rail. Reach past the middle setting for the accent threshold near PEAK.",
         "Follow PUSH down to HEIGHT above PEAK. Set LIMIT on the opposite side before riding FLARE against either live drive or accent threshold."),
     "P074-B": (
-        "Trace STOP as the last black nut above X. Keep one hand on FLARE and centre PUSH below it with the other. Leave LIMIT low and clear.",
-        "STOP separates NUDGE from X along the bottom. PUSH sits level with the FLARE stroke. Park LIMIT under SPEED across the panel."),
+        "Trace STOP as the last black nut above X. Keep one hand on FLARE and centre PUSH below it with the other. The LIMIT knob sits near the bottom of the panel. Keep its setting high throughout the freeze.",
+        "STOP separates NUDGE from X along the bottom. PUSH sits level with the FLARE stroke. Find LIMIT below SPEED on the opposite side and keep its setting high."),
     "P075-Core": (
         "Move from NOISE through WALL to GLIDE. Reach down left for BIAS and farther right for LOCK. Use the centre socket to follow the gate.",
         "Find GLIDE lower than the switching pair. Follow WALL straight down to BIAS. Leave LOCK near the foot beside the output stack."),

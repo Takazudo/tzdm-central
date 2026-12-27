@@ -6,19 +6,19 @@ Set MIN and MAX to 0.25 and 3 V, SLEW low. Patch KEPT and SPARE to two voices an
 
 The first descent goes to SPARE. A fresh rise from cleared memory can enter KEPT. BOTH permits descents inside the window. This version can restart a climb on cue.
 
+The UP to the right names the switch. Read BOTH at the upper end and UP at the lower end. Check both positions by eye and verify the contacts with a meter before relying on the direction. The contact check remains unrun.
+
 **Curation.** Choose for resetting ascending phrases. A long climb can run out of acceptable higher notes.
 
 Watch MIN, MAX. Each red lamp follows its own fader position from dark to about 2.3 mA. Read events and voltages at the destinations.
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 6 HP against Play. Trace HOME below TRIG and above KEPT. Find the direction lever below SLEW, away from both endpoint caps. For more room, set direction at the far right of the window. Trace HOME as the third input, immediately before KEPT. The lower middle knob only changes glide.
+Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 6 HP against Play. Trace HOME below TRIG and above KEPT. Find the direction lever below SLEW, away from both endpoint caps. Compare the 13 HP Play front. Set direction at the far right of the window. Trace HOME as the third input, immediately before KEPT. The lower middle knob only changes glide.
 
 **Try on both.** Seat HOME beside TRIG. Bring the endpoints together, free MAX alone, then select BOTH and UP by their end legends. Reject an obscured state, a shifted MIN or a write on HOME release with TRIG still high.
 
 Simultaneous reaches through full travel · MIN + MAX.
-
-The UP at the right names the switch. Read BOTH at the upper end and UP at the lower end. Test the distinction with the lever in each position before accepting this legend.
 
 ### Compact · 7 HP · 35.16 × 128.5 mm
 

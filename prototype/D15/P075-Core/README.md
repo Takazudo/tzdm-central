@@ -12,7 +12,7 @@ Watch NOISE, WALL, GLIDE. Each red lamp follows its own fader position from dark
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 5 HP against the 12 HP sketch and 4 HP against Play. Move from NOISE through WALL to GLIDE. Reach down left for BIAS and farther right for LOCK. Use the centre socket to follow the gate. For more room, find GLIDE lower than the switching pair. Follow WALL straight down to BIAS. Leave LOCK near the foot beside the output stack.
+Choose Compact at 7 HP. It saves 5 HP against the 12 HP sketch and 4 HP against Play. Move from NOISE through WALL to GLIDE. Reach down left for BIAS and farther right for LOCK. Use the centre socket to follow the gate. Compare the 11 HP Play front. Find GLIDE lower than the switching pair. Follow WALL straight down to BIAS. Leave LOCK near the foot beside the output stack.
 
 **Try on both.** With PUSH and STATE seated, nudge WALL while touching BIAS. Reject a moved GLIDE. Compare dwell counts at two wall heights, then change only GLIDE. A high wall can pin one state.
 

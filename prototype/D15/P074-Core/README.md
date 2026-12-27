@@ -12,7 +12,7 @@ Watch SPEED, FLARE. Each red lamp follows its own fader position from dark to ab
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 4 HP against Play. Follow NUDGE and RESET down to the three axes. Move directly from FLARE to PUSH while keeping LIMIT at the foot. For more room, sweep FLARE and turn PUSH alongside it. Set LIMIT at the opposite end under SPEED. Follow the three axes along the lower right.
+Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 4 HP against Play. Follow NUDGE and RESET down to the three axes. Move directly from FLARE to PUSH while keeping LIMIT at the foot. Compare the 11 HP Play front. Sweep FLARE and turn PUSH alongside it. Set LIMIT at the opposite end under SPEED. Follow the three axes along the lower right.
 
 **Try on both.** With all axes plugged, sweep FLARE while centring PUSH. Reject a moved LIMIT or SPEED. Trace XY and mark Z peaks at two speeds. Repeated reseeds can masquerade as irregular motion.
 

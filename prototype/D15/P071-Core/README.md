@@ -12,7 +12,7 @@ Watch WANDER, PULL. Each red lamp follows its own fader position from dark to ab
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 1 HP against the 8 HP sketch and 3 HP against Play. Cross the top pair with two fingers. BOUND sits low left and HOME one step lower on the right, clear of the end of PULL. For more room, reach down separate columns from WANDER to BOUND and from PULL to HOME. The left rail keeps a tuning hand away from the return leads.
+Choose Compact at 7 HP. It saves 1 HP against the 8 HP sketch and 3 HP against Play. Cross the top pair with two fingers. BOUND sits low left and HOME one step lower on the right, clear of the end of PULL. Compare the 10 HP Play front. Reach down separate columns from WANDER to BOUND and from PULL to HOME. The left rail keeps a tuning hand away from the return leads.
 
 **Try on both.** Leave HOME at its click. Lift PULL while easing WANDER down with MUTE held. Reject a brushed tuning line or a different final pitch from either side. Offset can dominate a weak pull.
 

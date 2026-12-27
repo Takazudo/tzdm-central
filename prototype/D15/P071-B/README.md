@@ -12,7 +12,7 @@ Watch WANDER, PULL, REST. Each red lamp follows its own fader position from dark
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 4 HP against Play. Follow WANDER, PULL and REST in order. Change return and hold time together with adjacent fingers. HOME sits below REST. For more room, rEST starts lower at the right edge so the hand finds it by height. Reach across from PULL to set a pause while BOUND stays under WANDER.
+Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 4 HP against Play. Follow WANDER, PULL and REST in order. Change return and hold time together with adjacent fingers. HOME sits below REST. Compare the 11 HP Play front. REST starts lower at the right edge so the hand finds it by height. Reach across from PULL to set a pause while BOUND stays under WANDER.
 
 **Try on both.** Keep HOME clicked and roll PULL up as REST goes down. Repeat at both bounds. Reject a dragged neighbouring cap, a double hold on one contact or a missing ledge. A soft knee can prevent contact entirely.
 

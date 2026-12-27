@@ -2,7 +2,7 @@
 
 **Proposal on physical hold. Hand and hardware tests NOT RUN.**
 
-Use X for pitch, Y for width and Z for brightness. Set LIMIT high and a slow SPEED. Gate STOP during a flare, change PUSH and release after two seconds. Then press the RESET gate during STOP.
+Use X for pitch, Y for width and Z for brightness. Set LIMIT high and SPEED slow. Gate STOP during a flare, change PUSH and release after two seconds. Then press the RESET gate during STOP.
 
 Expect one held colour, then a new direction from the same point. RESET should win and reseed all three. Core keeps integrating through the pause.
 
@@ -12,7 +12,7 @@ Watch SPEED, FLARE. Each red lamp follows its own fader position from dark to ab
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 6 HP against Play. Trace STOP as the last black nut above X. Keep one hand on FLARE and centre PUSH below it with the other. Leave LIMIT low and clear. For more room, sTOP separates NUDGE from X along the bottom. PUSH sits level with the FLARE stroke. Park LIMIT under SPEED across the panel.
+Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 6 HP against Play. Trace STOP as the last black nut above X. Keep one hand on FLARE and centre PUSH below it with the other. The LIMIT knob sits near the bottom of the panel. Keep its setting high throughout the freeze. Compare the 13 HP Play front. STOP separates NUDGE from X along the bottom. PUSH sits level with the FLARE stroke. Find LIMIT below SPEED on the opposite side and keep its setting high.
 
 **Try on both.** Trace STOP apart from RESET with X, Y and Z fitted. Sweep FLARE while recentering PUSH and check LIMIT. Reject a wrong lead or a release jump above 20 mV. Leakage can move a held axis.
 
@@ -20,7 +20,7 @@ Simultaneous reaches through full travel · FLARE + PUSH.
 
 ### Compact · 7 HP · 35.16 × 128.5 mm
 
-Trace STOP as the last black nut above X. Keep one hand on FLARE and centre PUSH below it with the other. Leave LIMIT low and clear. Read down the left edge (NUDGE → RESET → STOP → X → Y → Z). Patch from the bottom up, dressing each upper cord left of the next plug.
+Trace STOP as the last black nut above X. Keep one hand on FLARE and centre PUSH below it with the other. The LIMIT knob sits near the bottom of the panel. Keep its setting high throughout the freeze. Read down the left edge (NUDGE → RESET → STOP → X → Y → Z). Patch from the bottom up, dressing each upper cord left of the next plug.
 
 Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
@@ -28,7 +28,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 ### Play · 13 HP · 65.64 × 128.5 mm
 
-STOP separates NUDGE from X along the bottom. PUSH sits level with the FLARE stroke. Park LIMIT under SPEED across the panel. Read across the foot (RESET → NUDGE → STOP → X → Y → Z). Hang leads below the row so the full bank above stays open.
+STOP separates NUDGE from X along the bottom. PUSH sits level with the FLARE stroke. Find LIMIT below SPEED on the opposite side and keep its setting high. Read across the foot (RESET → NUDGE → STOP → X → Y → Z). Hang leads below the row so the full bank above stays open.
 
 Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 

@@ -12,7 +12,7 @@ Watch PACE, SPAN. Each red lamp follows its own fader position from dark to abou
 
 ## Compare at the same scale
 
-Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 2 HP against Play. Place WIND above TRIG. Trace the lower A and B vertically. Turn LINK below SPAN before reaching down for SMOOTH. For more room, read WIND between TRIG and the two voices. Leave the smoothing hand down below LINK while the other holds SPAN.
+Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 2 HP against Play. Place WIND above TRIG. Trace the lower A and B vertically. Turn LINK below SPAN before reaching down for SMOOTH. Compare the 9 HP Play front. Read WIND between TRIG and the two voices. Leave the smoothing hand down below LINK while the other holds SPAN.
 
 **Try on both.** With PACE low and both inputs seated, take SPAN to the top and cross the click. Reject a snag. Replace WIND with a grounded plug. A should settle near zero while B stays active at centre. Loss of both would expose a shared fault.
 
