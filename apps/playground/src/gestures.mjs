@@ -154,8 +154,14 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     if (!g || !pointers.has(e.pointerId)) return
     const before = [...pointers.values()]
     pointers.set(e.pointerId, p)
-    if (!g.nav && !g.ticket && distance(g.start, p) < g.threshold) return
-    clearTimeout(timer)
+    if (!g.nav && !g.ticket) {
+      // A slow drag can still be below the drag threshold at 500 ms.
+      // Movement ends a stationary hold before it commits an edit.
+      const travel = distance(g.start, p)
+      if (!travel) return
+      clearTimeout(timer)
+      if (travel < g.threshold) return
+    }
     if (g.item?.param) return moveControl(g, p, e.shiftKey)
     if (g.item) { g.moved = true; return }
     g.nav = true

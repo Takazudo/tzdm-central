@@ -90,7 +90,7 @@ function drawCables(world, cables, anchors, width, height) {
 export function rackView(session, index) {
   const stage = byId('stage'), world = byId('world')
   const items = new Map()
-  let width, height, topology, camera, fitted
+  let width, height, topology, source, camera, fitted
   function mount(rack) {
     world.replaceChildren()
     items.clear()
@@ -151,10 +151,13 @@ export function rackView(session, index) {
     else fit()
   }
 
-  function render({ active, gesture }) {
+  function render({ active, gesture, source: documentSource }) {
     const key = JSON.stringify([active.version, active.layout?.rack, active.sound.modules.map(m =>
       [m.id, m.variant, m.revision, m.variantRevision, m.dspRevision]), active.sound.cables])
-    if (key !== topology) {
+    // Each open owns a distinct source, retained through edits and history.
+    // Restore its camera even when the panels and cables match exactly.
+    if (key !== topology || documentSource !== source) {
+      source = documentSource
       topology = key
       mount(active)
     }

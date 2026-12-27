@@ -31,8 +31,13 @@ const locked = () => state().pending || state().audio.phase === 'starting'
 function error(reason) {
   if (reason?.name === 'AbortError') return
   const text = reason?.message || 'Action unavailable'
-  if (!sheet.hidden) byId('problem').textContent = text
+  if (!sheet.hidden) problem(text)
   else say(text)
+}
+
+function problem(text) {
+  byId('problem').textContent = text
+  sheet.scrollTop = 0
 }
 
 function say(text) {
@@ -137,6 +142,7 @@ function valueEditor(item) {
   field.type = 'text'
   field.inputMode = 'decimal'
   field.ariaLabel = spec.label + ' in ' + spec.unit
+  field.setAttribute('aria-describedby', 'problem')
   field.value = item.value
   const form = el('form')
   const apply = el('button', 'Apply')
@@ -146,10 +152,12 @@ function valueEditor(item) {
     if (text.toLowerCase().endsWith(spec.unit.toLowerCase())) text = text.slice(0, -spec.unit.length).trim()
     if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text) ||
         !(Number(text) >= spec.min && Number(text) <= spec.max)) {
-      byId('problem').textContent = 'Enter ' + spec.min + ' to ' + spec.max + ' ' + spec.unit + '.'
-      field.focus()
+      field.setAttribute('aria-invalid', 'true')
+      problem('Enter ' + spec.min + ' to ' + spec.max + ' ' + spec.unit + '.')
+      field.focus({ preventScroll: true })
       return
     }
+    field.removeAttribute('aria-invalid')
     byId('problem').textContent = ''
     return Number(text)
   }
@@ -250,7 +258,7 @@ async function open(input, ticket) {
     await session.dispatch({ type: 'open', input }, ticket)
     dismiss(false)
     stage.focus()
-    say('Opened · Save locally to keep')
+    say(state().mode === 'legacy' ? 'Download JSON to keep the original or Undo to go back.' : 'Opened · Save locally to keep')
   } catch (reason) { error(reason) }
 }
 
@@ -304,6 +312,10 @@ function menu() {
     }, s.mode !== 'physical'),
     button('Print patch', () => window.print()), button('Help', help), link('Patch book', '/docs/playground/#patch-book'),
   ]
+  if (s.mode === 'legacy') {
+    rows.unshift(el('p', 'One output feeds multiple inputs. Download JSON keeps the original file.' +
+      (s.undoDepth ? ' Undo restores the previous patch.' : '')))
+  }
   if (!byId('keys').hidden && s.audio.phase === 'running' && !s.audio.muted) {
     for (const note of [60, 72]) {
       const key = 'action-' + note

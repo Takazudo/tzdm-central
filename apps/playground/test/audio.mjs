@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { compilePhysicalRack } from '@tzdm/engine/compile-v3'
 import { openPatch } from '@tzdm/contracts/rack-v3'
 import { lesson } from '@tzdm/contracts/lesson'
+import { voiceLesson } from '@tzdm/contracts/voice-lesson'
 
 // Test process only. Observe the production port without modifying commands,
 // processor bytes or render scheduling. Keep the trace bounded.
@@ -16,10 +17,10 @@ export function observe() {
     constructor(context, name, options) {
       super(context, name, options)
       const t = window.trace = { rate: context.sampleRate, events: [], windows: [], edits: 0 }
-      const previews = new Map()
+      const sent = new Map()
       const send = this.port.postMessage.bind(this.port)
       this.port.postMessage = (message, ...args) => {
-        if (message.type === 'preview') previews.set(message.id, message)
+        if (message.type === 'preview' || message.type === 'noteOn') sent.set(message.id, message)
         if (message.type === 'edit') ++t.edits
         send(message, ...args)
       }
@@ -35,8 +36,8 @@ export function observe() {
           t.peak = data.peak
           if (t.windows.length < 192) t.windows.push({ frame, raw: [...data.raw], samples: [...data.samples] })
         } else if (['preview', 'cancelPreview', 'applied', 'noteOn', 'noteOff', 'panic'].includes(type)) {
-          t.events.push({ ...previews.get(id), type, frame, generation, code })
-          previews.delete(id)
+          t.events.push({ ...sent.get(id), type, frame, generation, code })
+          sent.delete(id)
         }
       })
     }
@@ -50,8 +51,8 @@ export function replay(wasm, { rate, events, windows }, snapshots, start) {
   const baseline = api.tzdm_create(rate), actual = api.tzdm_create(rate)
   const handles = [baseline, actual]
   const raw = handles.map(h => new Float64Array(api.memory.buffer, api.tzdm_volts(h), 2048))
-  const monitor = new Float32Array(api.memory.buffer, api.tzdm_monitor(actual), 2048)
-  let frame = 0, index = 0, pairs = 0, changed = 0
+  const monitor = handles.map(h => new Float32Array(api.memory.buffer, api.tzdm_monitor(h), 2048))
+  let frame = 0, index = 0, pairs = 0, changed = 0, monitorChanges = 0
   const previews = events.slice(start).filter(e => e.type === 'preview')
   assert(new Set(previews.map(e => e.value)).size >= 2)
   function render(end, packet) {
@@ -64,6 +65,12 @@ export function replay(wasm, { rate, events, windows }, snapshots, start) {
             const ptr = api.tzdm_plan_buffer(h)
             new Uint8Array(api.memory.buffer, ptr, plan.length).set(plan)
             assert.equal(api.tzdm_stage_physical_remap(h, ptr, plan.length), 0)
+          } else if (type === 'noteOn') {
+            const { offset, owner, note, velocity } = events[index]
+            assert.equal(code, 0)
+            assert.equal(offset, 0)
+            assert.equal(note, 60)
+            assert.equal(api.tzdm_note_on(h, generation, offset, owner, note, velocity), 0)
           } else {
             assert.equal(type, 'preview')
             assert.equal(code, 0)
@@ -78,10 +85,11 @@ export function replay(wasm, { rate, events, windows }, snapshots, start) {
       if (packet) for (let i = 0; i < n; i++) {
         const j = frame + i - packet.frame
         assert.equal(packet.raw[j], raw[1][i], 'raw frame ' + (frame + i))
-        assert.equal(packet.samples[j], monitor[i], 'monitor frame ' + (frame + i))
+        assert.equal(packet.samples[j], monitor[1][i], 'monitor frame ' + (frame + i))
         if (frame + i >= previews[0].frame) {
           pairs++
           if (raw[0][i] !== raw[1][i]) changed++
+          if (monitor[0][i] !== monitor[1][i]) monitorChanges++
         }
       }
       frame += n
@@ -92,9 +100,10 @@ export function replay(wasm, { rate, events, windows }, snapshots, start) {
     render(packet.frame + packet.samples.length, packet)
   }
   handles.forEach(h => api.tzdm_destroy(h))
-  assert(changed > 0 && pairs > 0)
+  assert(changed > 0 && monitorChanges > 0 && pairs > 0)
   assert(frame > previews[1].frame)
-  return { pairs, changed, values: previews.map(e => +e.value.toFixed(5)), frames: previews.map(e => e.frame) }
+  return { pairs, changed, monitorChanges, values: previews.map(e => +e.value.toFixed(5)), frames: previews.map(e => e.frame) }
 }
 
 export const initial = openPatch(JSON.stringify(lesson.patch)).rack
+export const voice = openPatch(JSON.stringify(voiceLesson.patch)).rack

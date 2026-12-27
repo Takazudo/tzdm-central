@@ -17,6 +17,8 @@ synthetic browser screenshots. The test driver observes the production
 AudioWorklet port and checks raw volts and monitor samples before pointer up
 against a fresh Wasm render from the recorded frames. A second render omits
 the current gesture to check that the audible signal actually changed.
+Both lessons exercise paced drags and a 14 CSS px touch drag over one
+second. The second lesson keeps Note 60 held through both edits.
 Browser emulation gives no physical multitouch, listening or device proof.
 
 ## Entry and controls
@@ -36,7 +38,10 @@ requires Resume. Escape, page exit or lost window focus stops playback.
 - The menu includes files, print, history, Help and the patch book link.
   Save locally writes the v3 key. Opening a lesson or JSON never autostarts
   or writes that key. An accepted edit can save. The v1 key stays untouched.
-  Old fan-out is read-only with original-format download.
+  Opening a patch restores its rack view even when the panels match.
+  Older patches with one output feeding multiple inputs play read-only.
+  Download JSON preserves the original file. Undo returns to the patch
+  you were using before the import.
 - Inspect an active socket for software volts and sample age. Readings expire
   after 250 ms of wall time or scope lag (12,000 frames at 48 kHz). A lost
   packet can exhaust probe credit until restart. No hard real-time guarantee.

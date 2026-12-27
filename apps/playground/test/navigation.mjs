@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict'
-import { openPatch } from '@tzdm/contracts/rack-v3'
+import { readFileSync } from 'node:fs'
 import { voiceLesson } from '@tzdm/contracts/voice-lesson'
 import { adjust, parameter } from '@tzdm/editor/commands'
 import { geometry } from './geometry.mjs'
-import { initial } from './audio.mjs'
+import { initial, voice } from './audio.mjs'
 
 const tune = '[data-param="source.hz"]'
 const fold = '[data-param="tone.fold"]'
-const voice = openPatch(JSON.stringify(voiceLesson.patch)).rack
 const hz = p => p.getAttribute(tune, 'aria-valuenow').then(Number)
 const centre = async locator => {
   const box = await locator.boundingBox()
@@ -106,6 +105,92 @@ export async function matrix(p, url, colorScheme, capture) {
   }
   console.log(width, colorScheme, errors.length, 'geometry sweeps, max CSS px', Math.max(...errors))
   await p.goto(url)
+}
+
+export async function imports(p, url, label, capture) {
+  const originalSize = p.viewportSize()
+  const menu = async name => {
+    await p.click('#menu')
+    await btn(p.locator('#items'), name).click()
+  }
+  async function upload(buffer, dirty = false) {
+    await menu('Open JSON')
+    await p.setInputFiles('#file', { name: 'rack.json', mimeType: 'application/json', buffer })
+    if (dirty) await btn(p, 'Replace patch').click()
+    await p.locator('#sheet').waitFor({ state: 'hidden' })
+  }
+  const transform = () => p.locator('#world').evaluate(n => n.style.transform)
+  const legacy = structuredClone(voiceLesson.patch)
+  legacy.sound.cables.find(c => c.to === 'filter.freq-cv').from = 'motion.env'
+  const original = Buffer.from(' \r\n' + JSON.stringify(legacy, null, 2) + '\r\n')
+  for (const rack of [initial, voice]) {
+    if (rack === voice) {
+      await p.click('#lessons')
+      await p.locator('#items button').last().click()
+      await p.locator('[data-instance=mix]').waitFor()
+    }
+    const name = label + (rack === voice ? '-2' : '-1')
+    const same = structuredClone(rack)
+    same.layout.cameras.rack = { zoom: 1.25, panX: 2, panY: -4 }
+    const fit = await transform()
+    await upload(Buffer.from(JSON.stringify(same)), rack === voice)
+    assert.equal(await p.textContent('#scale'), '125%')
+    const imported = await transform()
+    assert.notEqual(imported, fit)
+    assert.equal(await p.evaluate(() => writes), 0)
+    await menu('Undo')
+    assert.equal(await transform(), fit)
+    await menu('Redo')
+    assert.equal(await transform(), imported)
+    await p.reload()
+    assert.equal(await transform(), imported)
+    assert.equal(await p.textContent('#power'), 'Start')
+
+    await upload(original)
+    const message = await p.textContent('#message')
+    assert.match(message, /read only.*Download JSON.*Undo/)
+    assert.doesNotMatch(message, /Save locally/)
+    assert.equal(await p.locator('[data-param]').count(), 0)
+    assert.equal(await p.evaluate(() => writes), 0)
+    await capture(p, name + '-legacy')
+    await p.click('#menu')
+    assert.match(await p.innerText('#items'), /Undo restores the previous patch/)
+    assert(await btn(p, 'Save locally').isDisabled())
+    const file = p.waitForEvent('download')
+    await btn(p, 'Download JSON').click()
+    assert.deepEqual(readFileSync(await (await file).path()), original)
+    await btn(p.locator('#items'), 'Undo').click()
+    assert.equal(await transform(), imported)
+    assert.equal(await hz(p), rack.sound.modules.find(m => m.id === 'source').params.hz)
+
+    await p.setViewportSize({ width: 844, height: 390 })
+    await p.focus(tune)
+    await p.keyboard.press('Enter')
+    const field = p.locator('#sheet input')
+    await field.fill('441 Hz')
+    await btn(p, 'Apply').click()
+    assert.equal(await hz(p), rack.sound.modules.find(m => m.id === 'source').params.hz)
+    assert.match(await p.innerText('#problem'), /55 to 440/)
+    assert.equal(await field.getAttribute('aria-invalid'), 'true')
+    assert.equal(await field.getAttribute('aria-describedby'), 'problem')
+    assert(await field.evaluate(input => {
+      const sheet = input.closest('#sheet').getBoundingClientRect()
+      const top = document.querySelector('#sheet .top').getBoundingClientRect().bottom
+      return document.activeElement === input && [input, document.querySelector('#problem')].every(el => {
+        const r = el.getBoundingClientRect()
+        return r.top >= top && r.bottom <= sheet.bottom && r.left >= sheet.left && r.right <= sheet.right &&
+          el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+      })
+    }), 'invalid field and error visible together')
+    await capture(p, name + '-landscape-error')
+    await field.fill('205 Hz')
+    await p.keyboard.press('Enter')
+    assert.equal(await hz(p), 205)
+    await p.setViewportSize(originalSize)
+    // Restore this browser context to a first visit for the next case.
+    await p.evaluate(() => localStorage.removeItem('tzdm.playground.v3'))
+    await p.goto(url)
+  }
 }
 
 export async function controls(p, url) {
