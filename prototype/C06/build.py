@@ -61,6 +61,18 @@ def create(i):
             block['behavior']+=' '+extra
     reset_start=('Let the self-starting integrators run with PULL down.' if s==30 else
                  '100 kΩ and 1 µF feed Schmitt power-on logic. Ignore incomplete first period.')
+    if s in (26,27,28):
+        reset_start='100 kΩ and 1 µF feed Schmitt power-on logic. Delay RUN through 10 kΩ and 1 nF to Ready before sensing low.'
+        test+=' Release power-on clear with the raw input high, low and rising during clear. Repeat after a full discharge.'
+        accept+=' No pulse on release or while held high. After at least 50 µs low following Ready, exactly one pulse on the next rise.'
+    if key=='P029-B':
+        reset_start+=' Allow 1 s of steady square before judging fold symmetry.'
+    if key=='P028-B':
+        idle+=' With empty WRITE and all heights 2.5 V, expect a periodic dip.'
+    if key=='P029-A':
+        idle+=' HOLD isolates the tuning store only. ERROR remains live at either RANGE stop.'
+    if key=='P030-A':
+        clip+=' The degraded supply case fails the 20% reserve screen. Keep BREAK on physical hold.'
     row=dict(version=1,scope='proposal',hold=True,tests='NOT RUN',key=key,family=i['family'],
              delta=i['delta'],patch=patch,controls=b.controls,supplemental=[],
              diagram=dict(drawing=key+'.md',blocks=b.blocks,edges=b.edges),
@@ -74,6 +86,9 @@ def create(i):
                            impedance='High impedance wipers stay on front. Engine keeps timing capacitors and current nodes local. Cross buffered signals, protected supplies and filtered switch contacts only.',
                            depth_with_cable='Two boards, 10 mm shoulder, 12 mm posts. Allow 53 mm including plug and bend plus provisional 5 mm reserve. Check cable and engagement.',
                            processing=None))
+    if s==30:
+        row['calculations'].append(dict(subject='Loaded threshold span',formula='(4.691235 − 0.2)/2',
+            result=2.245618,units='V',assumptions='5 V collector pull through 10 kΩ, 200 kΩ parallel 110 kΩ to Mid'))
     rails=limits(row,b.plan)
     check_circuit(row,i)
     API['reconcile'](row,b.plan)

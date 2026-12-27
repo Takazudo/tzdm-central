@@ -8,9 +8,9 @@ Hold BASE near 55 Hz, open LENGTH and sweep VOWEL. Raise ATTACK until the sharp 
 
 | Condition | Response |
 | --- | --- |
-| Timing | Every BASE wrap starts clear after a short delay. Discharge for about 0.7 ms then compare age continuously. |
-| Startup | 100 kΩ and 1 µF feed Schmitt power-on logic. Ignore incomplete first period. Allow 0.5 s after both rails stabilize. |
-| Reset | Clear inhibits playback. A moving age capacitor may make the first cycle incomplete. |
+| Timing | Every accepted BASE wrap starts clear after a short delay. Discharge for about 0.7 ms then compare age continuously. |
+| Startup | 100 kΩ and 1 µF feed Schmitt power-on logic. Delay RUN through 10 kΩ and 1 nF to Ready before sensing low. Allow 0.5 s after both rails stabilize. |
+| Reset | RUN low clears Armed, Seen and any divider. Require low after Ready and a fresh wrap. Inhibit playback until the first Clear ends. A high across release never counts. |
 | Simultaneous | A new wrap truncates an unfinished window. CV and panel commands add continuously. |
 | Clipping | Threshold below residual age suppresses the packet. Excess length can fill the period. |
 | Inactive | Close to about 2.5 V loss bias. BASE and internal carrier continue. |
@@ -39,14 +39,14 @@ flowchart LR
   path -->|"Cycle · 5 V collector, rising on saw wrap"| time
   time -->|"Clear · 5 V sync and envelope restart"| path
   path -->|"BeforeEnd · collector window"| time
-  time -->|"notN14 and N14 · gate and inverse"| path
+  time -->|"notN21 and N21 · gate and inverse"| path
 ```
 
 | Block | Purpose | Operation | Topology | Instances |
 | --- | --- | --- | --- | --- |
 | rack | Protect and derive rails | Shroud and protect each polarity, regulate local logic | Series Schottky and PTC, 5 V linear regulator | 16 |
 | hands | Read VOWEL, LENGTH, ATTACK, FREQ, TUNE, PITCH, V-CV, L-CV | Buffer jacks and tracks. Meter physical travel separately. | REF5050 and inverter, switched jacks, clamp pairs, followers and local filters | 49 |
-| time | Frame each syllable | Start the discharge before allowing a new attack | One-shot and comparator window | 16 |
+| time | Frame each syllable | Start the discharge before allowing a new attack | One-shot and comparator window | 24 |
 | path | Shape one carrier | Compare one shared age ramp with the end command. Convert remaining attack distance to exponential gain. | Two AS3340AD, reset RC and SSI2164 | 120 |
 | send | Drive BASE, BURST | Drive one cable per jack | Audio followers with 1.5 kΩ out of loop | 5 |
 
@@ -75,7 +75,7 @@ ID retains the physical role and original legend. Toggle meanings run from open 
 | iV-CV | V-CV | input | Shift the carrier ratio | patch | ±1 V, half octave/V | 0 V | 1 MΩ nominal | — | iV-CV.panel |
 | iL-CV | L-CV | input | Move packet end voltage | patch | ±1 V | 0 V | 1 MΩ nominal | — | iL-CV.panel |
 | oBASE | BASE | output | Continuous timing saw | patch | ±3.8 V | Free running | ≥100 kΩ, ≤2 nF | — | oBASE.panel |
-| oBURST | BURST | output | Articulated carrier | patch | about ±1.9 V | Near zero between packets | ≥100 kΩ, ≤2 nF | — | oBURST.panel |
+| oBURST | BURST | output | Inverted packet of carrier | patch | about ±1.9 V | Near zero between packets | ≥100 kΩ, ≤2 nF | — | oBURST.panel |
 
 ## Calculated checks
 
@@ -96,13 +96,13 @@ Within the 96 mA arithmetic screen only. Check actual hot current and inrush.
 
 Resetting a nonzero carrier before the gain closes may make an audible tick.
 
-Record 64 BASE cycles, BURST and Shape at 55 Hz. Sweep VOWEL over one octave with LENGTH at half, ATTACK low. Repeat with maximum length and pitch.
+Record 64 BASE cycles, BURST and Shape at 55 Hz. Sweep VOWEL over one octave with LENGTH at half, ATTACK low. Repeat with maximum length and pitch. Release power-on clear with the raw input high, low and rising during clear. Repeat after a full discharge.
 
-Proposed pass condition — One window per 18.18 ms at 55 Hz, dominant packet energy moves upward, no residual above 50 mV at the end of clear.
+Proposed pass condition — One window per 18.18 ms at 55 Hz, dominant packet energy moves upward, no residual above 50 mV at the end of clear. No pulse on release or while held high. After at least 50 µs low following Ready, exactly one pulse on the next rise.
 
 ## Allocation
 
-206 proposed fitted parts. All 170 groups have an open assembly route. Additional open fields affect 1206L016WR, AS3340AD, BAV199-7-F, BAV99,215, CGA5L2C0G1H104J160AA, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, PTL30-10R0-103B2, SSI2164S-TU. See the expanded CSV for their consequences and resolution.
+214 proposed fitted parts. All 178 groups have an open assembly route. Additional open fields affect 1206L016WR, AS3340AD, BAV199-7-F, BAV99,215, CGA5L2C0G1H104J160AA, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, PTL30-10R0-103B2, SSI2164S-TU. See the expanded CSV for their consequences and resolution.
 
 | Package | Active sections | Parked sections | Bypass |
 | --- | --- | --- | --- |
@@ -117,13 +117,16 @@ Proposed pass condition — One window per 18.18 ms at 55 Hz, dominant packet en
 | gain1 | 2/3/4 cell1 from Carrier, VC EnvelopeDrive, current to BURSTBus | 7/6/5 Ground input, control and output · 10/11/12 Ground input, control and output · 15/14/13 Ground input, control and output | gain1VCC, gain1VEE |
 | handsamp1 | 1/2/3 VOWEL from + VOWEL raw wiper and − VOWEL unity feedback · 7/6/5 LENGTH from + LENGTH raw wiper and − LENGTH unity feedback · 8/9/10 ATTACK from + ATTACK raw wiper and − ATTACK unity feedback | 14/13/12 Ground plus, feedback minus, output isolated | handsamp1VCC, handsamp1VEE |
 | timenand1 | 1/2/3 notPOR = NAND(POR, POR) · 4/5/6 STOP = NAND(POR, 5V) · 9/10/8 RUN = NAND(STOP, STOP) · 12/13/11 notCycle = NAND(Cycle, Cycle) | — | timenand15V |
-| timenand2 | 1/2/3 Beat = NAND(notCycle, notCycle) · 4/5/6 notLateRC = NAND(LateRC, LateRC) · 9/10/8 Late = NAND(notLateRC, notLateRC) · 12/13/11 N8 = NAND(Beat, Late) | — | timenand25V |
-| timenand3 | 1/2/3 notN8 = NAND(N8, N8) · 4/5/6 N10 = NAND(BeforeEnd, RUN) · 9/10/8 notN10 = NAND(N10, N10) · 12/13/11 N12 = NAND(RUN, notClear) | — | timenand35V |
-| timenand4 | 1/2/3 notN12 = NAND(N12, N12) · 4/5/6 N14 = NAND(notN10, notN12) · 9/10/8 notN14 = NAND(N14, N14) | 12/13/11 Both inputs grounded, Y open | timenand45V |
+| timenand2 | 1/2/3 RawBeat = NAND(notCycle, notCycle) · 4/5/6 notReadyRC = NAND(ReadyRC, ReadyRC) · 9/10/8 Ready = NAND(notReadyRC, notReadyRC) · 12/13/11 notRawBeat = NAND(RawBeat, RawBeat) | — | timenand25V |
+| timenand3 | 1/2/3 N9 = NAND(Ready, notRawBeat) · 4/5/6 notN9 = NAND(N9, N9) · 9/10/8 N11 = NAND(Armed, RawBeat) · 12/13/11 Beat = NAND(N11, N11) | — | timenand35V |
+| timenand4 | 1/2/3 notLateRC = NAND(LateRC, LateRC) · 4/5/6 Late = NAND(notLateRC, notLateRC) · 9/10/8 N15 = NAND(Beat, Late) · 12/13/11 notN15 = NAND(N15, N15) | — | timenand45V |
+| timenand5 | 1/2/3 N17 = NAND(BeforeEnd, RUN) · 4/5/6 notN17 = NAND(N17, N17) · 9/10/8 N19 = NAND(Seen, notClear) · 12/13/11 notN19 = NAND(N19, N19) | — | timenand55V |
+| timenand6 | 1/2/3 N21 = NAND(notN17, notN19) · 4/5/6 notN21 = NAND(N21, N21) | 9/10/8 Both inputs grounded, Y open · 12/13/11 Both inputs grounded, Y open | timenand65V |
 | pathamp1 | 1/2/3 Third from + Div3 and − Third unity feedback · 7/6/5 minusThird from + GND and − minusThird virtual ground · 8/9/10 BASESaw from + BASE pin 8 and − BASESaw unity feedback · 14/13/12 BASE from + GND and − BASE virtual ground | — | pathamp1VCC, pathamp1VEE |
 | pathamp2 | 1/2/3 CarrierDriver from + CarrierPeak and − CarrierDriver unity feedback · 7/6/5 Carrier from + GND and − Carrier virtual ground · 8/9/10 Age from + charge node and − Age unity feedback · 14/13/12 AttackNeg from + GND and − AttackNeg virtual ground | — | pathamp2VCC, pathamp2VEE |
 | pathamp3 | 1/2/3 Remain from + GND and − Remain virtual ground · 7/6/5 ContourDriver from + Remain and − Contour · 8/9/10 Off from + Half and − Off unity feedback · 14/13/12 EnvelopeDrive from + Shape and − EnvelopeDrive unity feedback | — | pathamp3VCC, pathamp3VEE |
 | pathamp4 | 1/2/3 BURST from + GND and − BURSTBus | 7/6/5 Ground plus, feedback minus, output isolated · 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | pathamp4VCC, pathamp4VEE |
 | pathcmp1 | 1/2/3 Cycle open collector, + Third and − BASESaw · 7/6/5 BeforeEnd open collector, + packet threshold and − Age | — | pathcmp1VCC |
-| timetime1 | 13/1/2/3/14/15 Clear on notN8 rise at B, A low, /CLR RUN, inverse notClear | 5/9/10/11/6/7 A, B, clear low. Outputs and RC pins isolated | timetime15V |
-| pathmux1 | 3/1/2 clear switch through switch high on Clear to GND · 14/16/15 On switch through switch high on notN14 to Shape · 11/9/10 Off switch through switch high on N14 to Shape | 6/8/7 S, SEL and D grounded | pathmux1VCC, pathmux1VEE |
+| timeff1 | 1/2/3/4/5/6 Armed samples 5V on notN9 rise. /CLR RUN, /PRE high, complement notArmed · 13/12/11/10/9/8 Seen samples 5V on notClear rise. /CLR RUN, /PRE high, complement notSeen | — | timeff15V |
+| timetime1 | 13/1/2/3/14/15 Clear on notN15 rise at B, A low, /CLR RUN, inverse notClear | 5/9/10/11/6/7 A, B, clear low. Outputs and RC pins isolated | timetime15V |
+| pathmux1 | 3/1/2 clear switch through switch high on Clear to GND · 14/16/15 On switch through switch high on notN21 to Shape · 11/9/10 Off switch through switch high on N21 to Shape | 6/8/7 S, SEL and D grounded | pathmux1VCC, pathmux1VEE |

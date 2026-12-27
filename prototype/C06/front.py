@@ -20,7 +20,7 @@ MANUAL={
  'ATTACK':('Delay full level within the packet','0…approximately 7 ms'),
  'EDGE':('Lower reconstruction bandwidth','about 16 kHz to 158 Hz'),
  'MARK':('Choose the height replaced even with zero volts','six rising sectors, 1…6'),
- 'GLIDE':('Increase filter memory','fast to slow correction'),
+ 'GLIDE':('Slow the chase as GLIDE plus G-CV increases','three regions below 1 V, 1…4 V, above 4 V'),
  'CENTER':('Raise free centre voltage','0…5 V command'),
  'RANGE':('Widen loop authority around CENTER','0…100% tracking'),
  'FOLD':('Add bent triangle in place of the clean tracking voice','dry to diode return'),
@@ -32,28 +32,29 @@ INPUT={
  'B-CV':('Move B alone','±1 V, half octave/V'),
  'V-CV':('Shift the carrier ratio','±1 V, half octave/V'),
  'L-CV':('Move packet end voltage','±1 V'),
- 'G-CV':('Slow positive, speed negative','±1 V'),
+ 'G-CV':('Add to GLIDE before the two region thresholds','±1 V'),
  'WRITE':('Replace the selected sample continuously','0…5 V'),
  'AUDIO':('Supply both phase reference and dry voice','±5 V, clean bipolar edges'),
  'TUG':('Modulate injection depth','±1 V'),
  'INSERT':('Open the carrier normal and gate external sound','±5 V'),
  'BREAK':('Replace the C return while LOOP is engaged','±5 V'),
- 'HOLD':('Freeze the tuning voltage','gate'),
- 'RESET':('Restart the ramp on a rising edge','gate'),
+ 'HOLD':('Hold tuning after RANGE while ERROR stays live','gate'),
+ 'RESET':('Restart on a fresh rise after observing low when ready','gate'),
  'SKIP':('Suppress one scheduled event per sampled high episode','gate')}
 OUTPUT={
  'ROOT':('Timing saw before steering','±3.8 V'), 'A':('A triangle','±1.9 V'),
  'B':('B triangle','±1.9 V'), 'PAIR':('Blended triangles','about ±2 V'),
- 'BASE':('Continuous timing saw','±3.8 V'), 'BURST':('Articulated carrier or substituted audio','up to ±5 V'),
+ 'BASE':('Continuous timing saw','±3.8 V'), 'BURST':('Inverted packet of carrier or substituted audio','up to ±5 V'),
  'RAMP':('Continuous centred forward saw','±3.8 V'), 'DRAW':('AC coupled height stream','up to ±5 V'),
- 'TRACK':('Tracking square, unaffected by blend','±2.5 V'), 'ERROR':('Loop voltage relative to midscale','±2.5 V nominal'),
- 'MIX':('Dry and tracking crossfade','up to ±5 V'), 'SUM':('Filtered mean of three ramps','about ±1.25 V')}
+ 'TRACK':('Square before shaping or blend','2.5 V minus logic output'),
+ 'ERROR':('Live 2.5 V minus LoopReturn','±2.5 V nominal'),
+ 'MIX':('Dry and tracking crossfade','up to ±5 V'), 'SUM':('Filtered inverted sum at −0.374 per ramp','about −1.29…+1.23 V coherent')}
 for j in range(1,7):
     MANUAL['H'+str(j)]=('Raise sample '+str(j)+' before DC removal','0…5 V track')
 for j,x in enumerate(['ONE','TWO','THREE']):
     y='ABC'[j]
     MANUAL[y]=('Increase '+y+' bias current','0…5 V command')
-    OUTPUT[x]=(y+' triangle before COLOR','about ±1.25 V')
+    OUTPUT[x]=(y+' triangle before COLOR','about −1.10…+1.15 V nominal')
 
 
 def surface(b,s,v,ids):
@@ -100,15 +101,18 @@ def surface(b,s,v,ids):
                 controls.append(x)
         elif k=='o':
             fn,span=OUTPUT[x]
-            if x=='BURST' and v!='A':fn,span='Articulated carrier','about ±1.9 V'
+            if x=='BURST' and v!='A':fn,span='Inverted packet of carrier','about ±1.9 V'
             recipe='audio'
             block='send'
             priority='patch'
             load='≥100 kΩ, ≤2 nF'
             normal='Free running' if x not in ('BURST','ERROR','MIX','TRACK') else {
-                'BURST':'Near zero between packets','ERROR':'Moves to lower limit without edges',
-                'MIX':'Tracking component continues without dry audio','TRACK':'Free at loop limit'}[x]
-            if s==29 and v=='A':normal+=' unless tuning is held'
+                'BURST':'Near zero between packets','ERROR':'Filter stays live, tends toward +2.5 V with no AUDIO edges and continuing feedback',
+                'MIX':'Dry silent, tracking component follows TRACK','TRACK':'CENTER free at zero RANGE, can stop at full RANGE'}[x]
+            if s==29 and v=='A' and x in ('MIX','TRACK'):
+                normal+='. HOLD retains tuning during the rest'
+            if s==28 and v=='B' and x=='DRAW':
+                normal='Unpatched WRITE imposes zero at MARK. Only equal effective heights cancel'
             outs.append(x)
         else:
             fn,span=MANUAL[x] if x!='BLEND' else (

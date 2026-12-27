@@ -6,18 +6,18 @@ Choose a row to follow the gesture through its states, signal flow, proposed pop
 
 | Version | Instrument | Front | Fitted | ICs | Active | Idle | Pairs | Groups | Gaps | +12 | −12 | 96 mA |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [P026-Core](P026-Core.md) | Alternating Sync Duet | 13 | 246 | 24 | 61 | 11 | 9 | 208 | 11 | 91.018 | 82.0 | Within |
-| [P026-A](P026-A.md) | Alternating Sync Duet | 14 | 261 | 27 | 66 | 14 | 9 | 221 | 12 | 92.948 | 82.0 | Within |
-| [P026-B](P026-B.md) | Alternating Sync Duet | 14 | 265 | 24 | 68 | 4 | 9 | 227 | 11 | 92.723 | 82.0 | Within |
-| [P027-Core](P027-Core.md) | Vowel Packets | 10 | 206 | 21 | 54 | 11 | 7 | 170 | 11 | 84.588 | 71.05 | Within |
-| [P027-A](P027-A.md) | Vowel Packets | 11 | 213 | 21 | 55 | 10 | 8 | 171 | 11 | 84.588 | 71.05 | Within |
-| [P027-B](P027-B.md) | Vowel Packets | 11 | 216 | 23 | 58 | 13 | 8 | 178 | 12 | 85.128 | 71.05 | Within |
-| [P028-Core](P028-Core.md) | Drawn Cycle | 13 | 190 | 21 | 51 | 12 | 9 | 165 | 11 | 79.006 | 58.0 | Within |
-| [P028-A](P028-A.md) | Drawn Cycle | 14 | 203 | 23 | 57 | 14 | 9 | 178 | 12 | 85.596 | 64.05 | Within |
-| [P028-B](P028-B.md) | Drawn Cycle | 15 | 249 | 33 | 90 | 14 | 10 | 217 | 11 | 89.419 | 64.05 | Within |
+| [P026-Core](P026-Core.md) | Alternating Sync Duet | 13 | 254 | 27 | 69 | 13 | 9 | 216 | 11 | 91.018 | 82.0 | Within |
+| [P026-A](P026-A.md) | Alternating Sync Duet | 14 | 269 | 30 | 74 | 16 | 9 | 229 | 12 | 92.948 | 82.0 | Within |
+| [P026-B](P026-B.md) | Alternating Sync Duet | 14 | 273 | 27 | 76 | 6 | 9 | 235 | 11 | 92.723 | 82.0 | Within |
+| [P027-Core](P027-Core.md) | Vowel Packets | 10 | 214 | 24 | 63 | 12 | 7 | 178 | 11 | 84.588 | 71.05 | Within |
+| [P027-A](P027-A.md) | Vowel Packets | 11 | 221 | 24 | 64 | 11 | 8 | 179 | 11 | 84.588 | 71.05 | Within |
+| [P027-B](P027-B.md) | Vowel Packets | 11 | 222 | 25 | 67 | 10 | 8 | 184 | 12 | 85.128 | 71.05 | Within |
+| [P028-Core](P028-Core.md) | Drawn Cycle | 13 | 198 | 24 | 59 | 14 | 9 | 173 | 10 | 79.006 | 58.0 | Within |
+| [P028-A](P028-A.md) | Drawn Cycle | 14 | 211 | 26 | 65 | 16 | 9 | 186 | 11 | 85.596 | 64.05 | Within |
+| [P028-B](P028-B.md) | Drawn Cycle | 15 | 255 | 35 | 98 | 12 | 10 | 223 | 10 | 89.419 | 64.05 | Within |
 | [P029-Core](P029-Core.md) | Harmonic Lock | 10 | 159 | 18 | 45 | 14 | 8 | 126 | 12 | 65.006 | 46.05 | Within |
 | [P029-A](P029-A.md) | Harmonic Lock | 11 | 172 | 19 | 50 | 11 | 8 | 137 | 12 | 66.936 | 46.05 | Within |
-| [P029-B](P029-B.md) | Harmonic Lock | 11 | 200 | 20 | 57 | 10 | 8 | 164 | 12 | 73.941 | 52.05 | Within |
+| [P029-B](P029-B.md) | Harmonic Lock | 11 | 201 | 20 | 57 | 10 | 8 | 165 | 12 | 73.941 | 52.05 | Within |
 | [P030-Core](P030-Core.md) | Mutual Pull Drone | 13 | 206 | 19 | 50 | 12 | 9 | 175 | 12 | 83.143 | 62.05 | Within |
 | [P030-A](P030-A.md) | Mutual Pull Drone | 14 | 214 | 20 | 51 | 15 | 9 | 176 | 12 | 89.143 | 68.05 | Within |
 | [P030-B](P030-B.md) | Mutual Pull Drone | 14 | 216 | 19 | 55 | 7 | 9 | 185 | 12 | 83.683 | 62.05 | Within |

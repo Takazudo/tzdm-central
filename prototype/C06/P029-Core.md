@@ -11,9 +11,9 @@ Send a steady 110 Hz sine into AUDIO. Start near centre with full RANGE. Change 
 | Timing | AUDIO and divided positive edges command the three-state filter. Compare over 55…165 Hz first. |
 | Startup | 100 kΩ and 1 µF feed Schmitt power-on logic. Ignore incomplete first period. Allow 0.5 s after both rails stabilize. |
 | Reset | STOP inhibits VCO, presets the filter near middle and clears divider 00. First clock goes to 01. |
-| Simultaneous | X3 changes the successor of 01. State 10 or 11 always returns to 00. Glide follows the summed commands. |
+| Simultaneous | X3 changes the successor of 01. State 10 or 11 always returns to 00. Summed GLIDE and G-CV select three filter regions. Chatter and capture are unqualified. |
 | Clipping | Loop authority saturates at the selected range. Excess dry level can overload the blend. |
-| Inactive | No input edges drive comparator II toward minimum. At full RANGE tracking may stop. |
+| Inactive | Without AUDIO edges and with feedback still running, comparator II pulls LoopReturn down and ERROR toward +2.5 V. At full RANGE with live tuning, tracking can stop. |
 | Failure | Extra rising edges can lock to a partial. The slow filter may hunt. Disregard output on undervoltage, missing rail or short. |
 | Recovery | Remove fault and power down to discharge. Restore both rails, wait for startup and repeat the experiment with the stated patch. |
 | Impedance | High impedance wipers stay on front. Engine keeps timing capacitors and current nodes local. Cross buffered signals, protected supplies and filtered switch contacts only. |
@@ -67,16 +67,16 @@ ID retains the physical role and original legend. Toggle meanings run from open 
 
 | ID | Print | Role | Action | Priority | Range | Default or normal | Load | States or lamp | Instance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sGLIDE | GLIDE | unipolar fader | Increase filter memory | live | fast to slow correction | Up increases | Wiper follower | Integral red follows physical travel, dark at bottom. External CV excluded | sGLIDE.panel |
+| sGLIDE | GLIDE | unipolar fader | Slow the chase as GLIDE plus G-CV increases | live | three regions below 1 V, 1…4 V, above 4 V | Up increases | Wiper follower | Integral red follows physical travel, dark at bottom. External CV excluded | sGLIDE.panel |
 | sBLEND | BLEND | unipolar fader | Fade from dry to tracking voice | live | 0…100% travel | Up increases | Wiper follower | Integral red follows physical travel, dark at bottom. External CV excluded | sBLEND.panel |
 | kCENTER | CENTER | continuous | Raise free centre voltage | live | 0…5 V command | Clockwise increases | Wiper follower | — | kCENTER.panel |
 | kRANGE | RANGE | continuous | Widen loop authority around CENTER | live | 0…100% tracking | Clockwise increases | Buffered 100 kΩ interpolator | — | partkRANGE |
 | tX3 | X3 | two-state toggle | Use two or three tracking cycles per audio period | live | First open, second grounded | Maintained position | 10 kΩ to 5 V | ×2 → ×3 | parttX3 |
 | iAUDIO | AUDIO | input | Supply both phase reference and dry voice | patch | ±5 V, clean bipolar edges | 0 V | 1 MΩ nominal | — | iAUDIO.panel |
-| iG-CV | G-CV | input | Slow positive, speed negative | patch | ±1 V | 0 V | 1 MΩ nominal | — | iG-CV.panel |
-| oTRACK | TRACK | output | Tracking square, unaffected by blend | patch | ±2.5 V | Free at loop limit | ≥100 kΩ, ≤2 nF | — | oTRACK.panel |
-| oERROR | ERROR | output | Loop voltage relative to midscale | patch | ±2.5 V nominal | Moves to lower limit without edges | ≥100 kΩ, ≤2 nF | — | oERROR.panel |
-| oMIX | MIX | output | Dry and tracking crossfade | patch | up to ±5 V | Tracking component continues without dry audio | ≥100 kΩ, ≤2 nF | — | oMIX.panel |
+| iG-CV | G-CV | input | Add to GLIDE before the two region thresholds | patch | ±1 V | 0 V | 1 MΩ nominal | — | iG-CV.panel |
+| oTRACK | TRACK | output | Square before shaping or blend | patch | 2.5 V minus logic output | CENTER free at zero RANGE, can stop at full RANGE | ≥100 kΩ, ≤2 nF | — | oTRACK.panel |
+| oERROR | ERROR | output | Live 2.5 V minus LoopReturn | patch | ±2.5 V nominal | Filter stays live, tends toward +2.5 V with no AUDIO edges and continuing feedback | ≥100 kΩ, ≤2 nF | — | oERROR.panel |
+| oMIX | MIX | output | Dry and tracking crossfade | patch | up to ±5 V | Dry silent, tracking component follows TRACK | ≥100 kΩ, ≤2 nF | — | oMIX.panel |
 
 ## Calculated checks
 
@@ -97,9 +97,9 @@ Within the 96 mA arithmetic screen only. Check actual hot current and inrush.
 
 Extra rising edges can lock to a partial. The slow filter may hunt.
 
-Log comparator edges, ERROR and TRACK. Repeat 110 to 165 Hz in both settings, then add a second harmonic and remove AUDIO.
+Log comparator edges, ERROR and TRACK. Repeat 110 to 165 Hz in both settings, then add a second harmonic and remove AUDIO at zero and full RANGE. Sweep GLIDE and G-CV across both thresholds.
 
-Proposed pass condition — Reach 220/330 Hz then 330/495 Hz within 1% in 2 s on clean notes. Log overshoot and first failed amplitude ratio. Reacquire after silence.
+Proposed pass condition — Reach 220/330 Hz then 330/495 Hz within 1% in 2 s on clean notes. Log overshoot and first failed amplitude ratio. With continuing feedback in silence ERROR heads positive toward +2.5 V. Check free tuning at zero RANGE and reacquisition at full RANGE.
 
 ## Allocation
 

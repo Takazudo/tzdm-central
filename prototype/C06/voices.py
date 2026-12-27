@@ -51,6 +51,16 @@ def oscillator(b,name,ratio=None,cv=None,sync=None,fm=None):
         b.invert(name,[(name+' pin 10','R100'),('minusThird','R200')])
 
 
+def arm(b,raw,event):
+    # The 221 can trigger on /CLR release. Hold B low until low was seen
+    # after the RUN recovery delay. Repeated idle clocks only reload a one.
+    b.delay('RUN','Ready')
+    idle=b.both('Ready',b.neg(raw))
+    b.reg('Armed','5V',idle)
+    n=b.gate('Armed',raw)
+    return b.gate(n,n,event)
+
+
 def engine(b,root):
     b.chip('minus5','C7374','1 N5, 2/3/6/7 VEE, 5 GND, 4/8 open',
            [('1','Dedicated negative oscillator rail')],[('VEE','C1u',12),('N5','C1u',5.3)],'rack')
@@ -61,7 +71,8 @@ def engine(b,root):
     if root!='RAMP':
         b.comparator('Cycle','Third',root+'Saw')
         b.edge('path','time','Cycle','5 V collector, rising on saw wrap')
-        b.gate(b.neg('Cycle'),b.neg('Cycle'),'Beat')
+        b.gate(b.neg('Cycle'),b.neg('Cycle'),'RawBeat')
+        arm(b,'RawBeat','Beat')
 
 
 def positive(b,name,src):
@@ -128,7 +139,8 @@ def packets(b,v):
         b.rc('End'+key,r,src+' to packet threshold',12)
     b.comparator('BeforeEnd','packet threshold','Age')
     b.edge('path','time','BeforeEnd','collector window')
-    opened=b.both(b.both('BeforeEnd',permit),b.both('RUN','notClear'))
+    b.reg('Seen','5V','notClear')
+    opened=b.both(b.both('BeforeEnd',permit),b.both('Seen','notClear'))
     b.edge('time','path',opened+' and '+b.neg(opened),'gate and inverse')
     b.invert('AttackNeg',[('ATTACK','R200')])
     b.invert('Remain',[('Age','R100'),('AttackNeg','R100')])
@@ -170,7 +182,7 @@ def ladder(b,key,source,top):
 
 def drawn(b,v):
     engine(b,'RAMP')
-    b.timer('Fire','RESET','R37','C1')
+    b.timer('Fire',arm(b,'RESET','FreshReset'),'R37','C1')
     b.edge('time','path','Fire','shaped reset request')
     b.amp('HalfSaw',b.pair('HalfSawNode','R100','R100','RAMPSaw'))
     src='HalfSaw'

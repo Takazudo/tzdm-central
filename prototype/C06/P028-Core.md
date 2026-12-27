@@ -9,11 +9,11 @@ Lift only H4. Listen to DRAW against RAMP as you lower the filter bandwidth with
 | Condition | Response |
 | --- | --- |
 | Timing | Six forward intervals per cycle, address changes asynchronously. RESET ignores another rise during the 26 µs one-shot. |
-| Startup | 100 kΩ and 1 µF feed Schmitt power-on logic. Ignore incomplete first period. Allow 0.5 s after both rails stabilize. |
-| Reset | RESET restarts the oscillator on a new rising edge. Holding high does not stop playback. |
+| Startup | 100 kΩ and 1 µF feed Schmitt power-on logic. Delay RUN through 10 kΩ and 1 nF to Ready before sensing low. Allow 0.5 s after both rails stabilize. |
+| Reset | RUN low disarms RESET. Require low after Ready and a fresh rise. Holding RESET high across startup neither triggers nor stops playback. |
 | Simultaneous | Read live heights even during RESET. Discard the partial slot during restart. |
 | Clipping | Reject overrange at the scanner. DRAW can move by a full height on a large step. |
-| Inactive | RAMP runs continuously. Equal heights decay to DC silence on DRAW. |
+| Inactive | RAMP runs continuously. Only equal effective heights after any replacement give a constant stream and settled DC silence on DRAW. |
 | Failure | A binary carry can momentarily read the wrong height. Disregard output on undervoltage, missing rail or short. |
 | Recovery | Remove fault and power down to discharge. Restore both rails, wait for startup and repeat the experiment with the stated patch. |
 | Impedance | High impedance wipers stay on front. Engine keeps timing capacitors and current nodes local. Cross buffered signals, protected supplies and filtered switch contacts only. |
@@ -48,7 +48,7 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | rack | Protect and derive rails | Shroud and protect each polarity, regulate local logic | Series Schottky and PTC, 5 V linear regulator | 19 |
 | hands | Read FREQ, EDGE, TUNE, H1, H2, H3, H4, H5, H6, PITCH, RESET | Buffer jacks and tracks. Meter physical travel separately. | REF5050 and inverter, switched jacks, clamp pairs, followers and local filters | 66 |
-| time | Choose an address | Prioritise the highest crossed boundary, then invert each bit | Five thresholds per encoder and Schmitt inversions | 13 |
+| time | Choose an address | Prioritise the highest crossed boundary, then invert each bit | Five thresholds per encoder and Schmitt inversions | 21 |
 | path | Read and reconstruct | Resolve the address against a supply-proportional ladder. AC couple before the variable front filter. | AS3340AD, LM393B and 4051 | 84 |
 | send | Drive RAMP, DRAW | Drive one cable per jack | Audio followers with 1.5 kΩ out of loop | 8 |
 
@@ -80,7 +80,7 @@ ID retains the physical role and original legend. Toggle meanings run from open 
 | sH5 | H5 | unipolar fader | Raise sample 5 before DC removal | live | 0…5 V track | Up increases | Wiper follower | Integral red follows physical travel, dark at bottom. External CV excluded · 4.7 kΩ return, brightness on hold | partsH5 |
 | sH6 | H6 | unipolar fader | Raise sample 6 before DC removal | live | 0…5 V track | Up increases | Wiper follower | Integral red follows physical travel, dark at bottom. External CV excluded · 4.7 kΩ return, brightness on hold | partsH6 |
 | iPITCH | PITCH | input | Transpose all oscillators | patch | 0…1 V, 1 V/octave | 0 V | 1 MΩ nominal | — | iPITCH.panel |
-| iRESET | RESET | input | Restart the ramp on a rising edge | patch | 0…5 V, low ≤0.8 V, high ≥2.2 V | 0 V | 100 kΩ shunt and 100 kΩ series | — | iRESET.panel |
+| iRESET | RESET | input | Restart on a fresh rise after observing low when ready | patch | 0…5 V, low ≤0.8 V, high ≥2.2 V | 0 V | 100 kΩ shunt and 100 kΩ series | — | iRESET.panel |
 | oRAMP | RAMP | output | Continuous centred forward saw | patch | ±3.8 V | Free running | ≥100 kΩ, ≤2 nF | — | oRAMP.panel |
 | oDRAW | DRAW | output | AC coupled height stream | patch | up to ±5 V | Free running | ≥100 kΩ, ≤2 nF | — | oDRAW.panel |
 
@@ -103,13 +103,13 @@ Within the 96 mA arithmetic screen only. Check actual hot current and inrush.
 
 A binary carry can momentarily read the wrong height.
 
-Set H4 high and all others low. Probe the scanner common and RAMP at 55 and 350 Hz. Walk the high sample over all six positions. Sweep EDGE separately.
+Set H4 high and all others low. Probe the scanner common and RAMP at 55 and 350 Hz. Walk the high sample over all six positions. Sweep EDGE separately. Release power-on clear with the raw input high, low and rising during clear. Repeat after a full discharge.
 
-Proposed pass condition — At 350 Hz only slot four exceeds half scale for H4, within 5% of an ideal slot. No other excursion above half scale lasting 2 µs.
+Proposed pass condition — At 350 Hz only slot four exceeds half scale for H4, within 5% of an ideal slot. No other excursion above half scale lasting 2 µs. No pulse on release or while held high. After at least 50 µs low following Ready, exactly one pulse on the next rise.
 
 ## Allocation
 
-190 proposed fitted parts. All 165 groups have an open assembly route. Additional open fields affect 1206L016WR, 74HC4051PW,118, AS3340AD, BAT54S,215, BAV199-7-F, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, PTL30-10R0-103B2. See the expanded CSV for their consequences and resolution.
+198 proposed fitted parts. All 173 groups have an open assembly route. Additional open fields affect 1206L016WR, AS3340AD, BAT54S,215, BAV199-7-F, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, PTL30-10R0-103B2. See the expanded CSV for their consequences and resolution.
 
 | Package | Active sections | Parked sections | Bypass |
 | --- | --- | --- | --- |
@@ -126,11 +126,14 @@ Proposed pass condition — At 350 Hz only slot four exceeds half scale for H4, 
 | handsamp2 | 1/2/3 H2 B from + H2 raw wiper and − H2 E · 7/6/5 H3 from + H3 raw wiper and − H3 unity feedback · 8/9/10 H3 B from + H3 raw wiper and − H3 E · 14/13/12 H4 from + H4 raw wiper and − H4 unity feedback | — | handsamp2VCC, handsamp2VEE |
 | handsamp3 | 1/2/3 H4 B from + H4 raw wiper and − H4 E · 7/6/5 H5 from + H5 raw wiper and − H5 unity feedback · 8/9/10 H5 B from + H5 raw wiper and − H5 E · 14/13/12 H6 from + H6 raw wiper and − H6 unity feedback | — | handsamp3VCC, handsamp3VEE |
 | handsamp4 | 1/2/3 H6 B from + H6 raw wiper and − H6 E | 7/6/5 Ground plus, feedback minus, output isolated · 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | handsamp4VCC, handsamp4VEE |
-| timenand1 | 1/2/3 notPOR = NAND(POR, POR) · 4/5/6 STOP = NAND(POR, 5V) · 9/10/8 RUN = NAND(STOP, STOP) · 12/13/11 notScanBitN0 = NAND(ScanBitN0, ScanBitN0) | — | timenand15V |
-| timenand2 | 1/2/3 notScanBitN1 = NAND(ScanBitN1, ScanBitN1) · 4/5/6 notScanBitN2 = NAND(ScanBitN2, ScanBitN2) | 9/10/8 Both inputs grounded, Y open · 12/13/11 Both inputs grounded, Y open | timenand25V |
+| timenand1 | 1/2/3 notPOR = NAND(POR, POR) · 4/5/6 STOP = NAND(POR, 5V) · 9/10/8 RUN = NAND(STOP, STOP) · 12/13/11 notReadyRC = NAND(ReadyRC, ReadyRC) | — | timenand15V |
+| timenand2 | 1/2/3 Ready = NAND(notReadyRC, notReadyRC) · 4/5/6 notRESET = NAND(RESET, RESET) · 9/10/8 N7 = NAND(Ready, notRESET) · 12/13/11 notN7 = NAND(N7, N7) | — | timenand25V |
+| timenand3 | 1/2/3 N9 = NAND(Armed, RESET) · 4/5/6 FreshReset = NAND(N9, N9) · 9/10/8 notScanBitN0 = NAND(ScanBitN0, ScanBitN0) · 12/13/11 notScanBitN1 = NAND(ScanBitN1, ScanBitN1) | — | timenand35V |
+| timenand4 | 1/2/3 notScanBitN2 = NAND(ScanBitN2, ScanBitN2) | 4/5/6 Both inputs grounded, Y open · 9/10/8 Both inputs grounded, Y open · 12/13/11 Both inputs grounded, Y open | timenand45V |
 | pathamp1 | 1/2/3 Third from + Div3 and − Third unity feedback · 7/6/5 minusThird from + GND and − minusThird virtual ground · 8/9/10 RAMPDriver from + RAMPPeak and − RAMPDriver unity feedback · 14/13/12 RAMPSaw from + RAMP pin 8 and − RAMPSaw unity feedback | — | pathamp1VCC, pathamp1VEE |
 | pathamp2 | 1/2/3 RAMP from + GND and − RAMP virtual ground · 7/6/5 HalfSaw from + HalfSawNode and − HalfSaw unity feedback · 8/9/10 ReadBuffer from + Read common 3 and − ReadBuffer unity feedback · 14/13/12 RawEDGE from + AC node and − RawEDGE unity feedback | — | pathamp2VCC, pathamp2VEE |
-| timetime1 | 13/1/2/3/14/15 Fire on RESET rise at B, A low, /CLR RUN, inverse notFire | 5/9/10/11/6/7 A, B, clear low. Outputs and RC pins isolated | timetime15V |
+| timeff1 | 1/2/3/4/5/6 Armed samples 5V on notN7 rise. /CLR RUN, /PRE high, complement notArmed | 13/12/11/10/9/8 D and clock grounded, preset and clear high, outputs open | timeff15V |
+| timetime1 | 13/1/2/3/14/15 Fire on FreshReset rise at B, A low, /CLR RUN, inverse notFire | 5/9/10/11/6/7 A, B, clear low. Outputs and RC pins isolated | timetime15V |
 | pathcmp1 | 1/2/3 ScanLow1 open collector, + Scan1 and − HalfSaw · 7/6/5 ScanLow2 open collector, + Scan2 and − HalfSaw | — | pathcmp1VCC |
 | pathcmp2 | 1/2/3 ScanLow3 open collector, + Scan3 and − HalfSaw · 7/6/5 ScanLow4 open collector, + Scan4 and − HalfSaw | — | pathcmp2VCC |
 | pathcmp3 | 1/2/3 ScanLow5 open collector, + Scan5 and − HalfSaw | 7/6/5 plus ground, minus +REF, output isolated | pathcmp3VCC |

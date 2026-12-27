@@ -76,10 +76,10 @@ ID retains the physical role and original legend. Toggle meanings run from open 
 | sPULL | PULL | unipolar fader | Increase the three injection currents together | live | near zero to nominal full | Up increases | Wiper follower | Integral red follows physical travel, dark at bottom. External CV excluded · 4.7 kΩ return, brightness on hold | partsPULL |
 | iA-CV | A-CV | input | Change A bias | patch | ±1 V | 0 V | 1 MΩ nominal | — | iA-CV.panel |
 | iTUG | TUG | input | Modulate injection depth | patch | ±1 V | 0 V | 1 MΩ nominal | — | iTUG.panel |
-| oONE | ONE | output | A triangle before COLOR | patch | about ±1.25 V | Free running | ≥100 kΩ, ≤2 nF | — | oONE.panel |
-| oTWO | TWO | output | B triangle before COLOR | patch | about ±1.25 V | Free running | ≥100 kΩ, ≤2 nF | — | oTWO.panel |
-| oTHREE | THREE | output | C triangle before COLOR | patch | about ±1.25 V | Free running | ≥100 kΩ, ≤2 nF | — | oTHREE.panel |
-| oSUM | SUM | output | Filtered mean of three ramps | patch | about ±1.25 V | Free running | ≥100 kΩ, ≤2 nF | — | oSUM.panel |
+| oONE | ONE | output | A triangle before COLOR | patch | about −1.10…+1.15 V nominal | Free running | ≥100 kΩ, ≤2 nF | — | oONE.panel |
+| oTWO | TWO | output | B triangle before COLOR | patch | about −1.10…+1.15 V nominal | Free running | ≥100 kΩ, ≤2 nF | — | oTWO.panel |
+| oTHREE | THREE | output | C triangle before COLOR | patch | about −1.10…+1.15 V nominal | Free running | ≥100 kΩ, ≤2 nF | — | oTHREE.panel |
+| oSUM | SUM | output | Filtered inverted sum at −0.374 per ramp | patch | about −1.29…+1.23 V coherent | Free running | ≥100 kΩ, ≤2 nF | — | oSUM.panel |
 
 ## Calculated checks
 
@@ -87,7 +87,8 @@ Within the 96 mA arithmetic screen only. Check actual hot current and inrush.
 
 | Quantity | Calculation | Result | Assumption |
 | --- | --- | --- | --- |
-| Ideal centre frequency | ((11.3 − 1.4 + 2.5)/200 kΩ) / (2 × 2.5 × 100 nF) | 124 Hz | Saturated differential pair, ideal thresholds |
+| Loaded centre frequency | 62 µA / (2 × 2.245618 V × 100 nF) | 138.04666 Hz | Nominal steering with loaded collector high 4.691 V and low 0.2 V |
+| Loaded threshold span | (4.691235 − 0.2)/2 | 2.245618 V | 5 V collector pull through 10 kΩ, 200 kΩ parallel 110 kΩ to Mid |
 | Shared analog per rail | 36 + 8 + 10 + 0.05 | 54.05 mA | Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels |
 | Reference | 4 × 0.625 + 1 × 1.25 + 1 × 0.063 + 0 × 0.67 + 1 | 4.813 mA | Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads |
 | Lamps | 4 × 1.08 | 4.32 mA | Every integral LED at full travel |

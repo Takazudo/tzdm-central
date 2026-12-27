@@ -56,7 +56,8 @@ def pll(b,v):
     source='TRACK'
     if v=='B':
         # A leaky integrator gives the diodes a slope, even with a square input.
-        b.invert('Slope',[('TRACK','R10')],'R100')
+        b.rc('Recenter','C10u','TRACK to SlopeAC',12)
+        b.invert('Slope',[('SlopeAC','R10')],'R100')
         memory(b,'Integrate','Slope across its 100 kΩ feedback')
         b.rc('Knee','R10','Slope to Clip',12)
         b.diodes('Bend','GND','Clip','GND')
@@ -102,7 +103,7 @@ def drone(b,v):
         b.invert(name+'Neg',[(name,'R100'),(mod,'R499')])
         b.invert(name+'Bias',[(name+'Neg','R100')])
         b.rc(name+'I','R200',name+'Bias to '+name+' Iabc',18)
-        # Inverting integrator. Comparator high when ramp passes the upper limit.
+        # Inverting integrator. Comparator goes high at the upper triangle limit.
         b.invert(name+'Shift',[(out,'R100'),('NegativeMid','R100')])
         b.pair(name+'Threshold','R100','R100','Mid',name+'Q')
         b.comparator(name+'Q',name+'Threshold',name+'Shift')

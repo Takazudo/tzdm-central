@@ -52,6 +52,11 @@ def choice(code):
             primary=True
             url,rev,date=TI+'mc79l.pdf','SLVS011D',DATE
             loc='Indices 0–2 printed 1–3 D package map, order table, recommended input and AC output at 1…40 mA'
+        if code=='C5645':
+            primary=True
+            url='https://assets.nexperia.com/documents/data-sheet/74HC_HCT4051.pdf'
+            rev,date='Rev. 12, 21 March 2024',DATE
+            loc='Indices 1, 3–7 printed 2, 4–8 PW package, pin map, truth table, supplies and peak ON resistance at 4.5 V'
         sources.append(dict(id='owner-'+code,authority='project',url=row['owner'],
             revision=row['owner'].split('/blob/')[1].split('/')[0],date=DATE,
             locator=row['record'],conditions='Pinned design comparison only',verdict='NEEDS BENCH'))
@@ -72,6 +77,12 @@ def choice(code):
         url=url,revision=rev,locator=loc,date=date,
         conditions=tokens('manufacturer mpn package suffix value_spec tolerance rating')+' · Identity and stated envelope only',
         verdict='PASS - primary-source confirmed' if primary else 'UNSOURCED'))
+    if code=='C5645':
+        sources.append(dict(id='orderable-C5645',authority='manufacturer',
+            url='https://www.nexperia.com/chemical-content/74HC4051PW.html',revision='Product database '+DATE,
+            locator='12NC 935187480118, OPN and SOT403-1 package row',date=DATE,
+            conditions=tokens('manufacturer mpn package suffix value_spec tolerance rating')+' · Orderable identity only, electrical fields from spec-C5645',
+            verdict='PASS - primary-source confirmed'))
     if order_url:
         uncertain=code=='C9900110722'
         if uncertain:

@@ -8,9 +8,9 @@ Hold ROOT at 110 Hz. Pull RATIOA up and RATIOB down, then move BLEND through cen
 
 | Condition | Response |
 | --- | --- |
-| Timing | Beat follows the saw wrap. Delayed trigger about 10 µs later, reset strobe about 26 µs. |
-| Startup | 100 kΩ and 1 µF feed Schmitt power-on logic. Ignore incomplete first period. Allow 0.5 s after both rails stabilize. |
-| Reset | Clear parity and mode registers. First complete accepted Beat selects A. |
+| Timing | Beat follows the first fresh saw wrap after arming and each wrap thereafter. Delayed trigger about 10 µs later, reset strobe about 26 µs. |
+| Startup | 100 kΩ and 1 µF feed Schmitt power-on logic. Delay RUN through 10 kΩ and 1 nF to Ready before sensing low. Allow 0.5 s after both rails stabilize. |
+| Reset | RUN low clears parity, mode and Armed. Require a low after Ready before accepting a rise. A held high cannot launch. First accepted Beat selects A in ALT. |
 | Simultaneous | Apply the sampled mode to the current assignment. Continue parity even in ALL. |
 | Clipping | Out-of-range summed pitch can lose calibration or saturate the exponential core. |
 | Inactive | The unselected oscillator plays freely. The dry outputs ignore BLEND. |
@@ -38,14 +38,14 @@ flowchart LR
   path -->|"ROOT, A, B, PAIR · audio and monitor"| send
   rack -->|"N5 · regulated negative"| path
   path -->|"Cycle · 5 V collector, rising on saw wrap"| time
-  time -->|"notN14 to A, notN19 to B · steered positive reset"| path
+  time -->|"notN21 to A, notN26 to B · steered positive reset"| path
 ```
 
 | Block | Purpose | Operation | Topology | Instances |
 | --- | --- | --- | --- | --- |
 | rack | Protect and derive rails | Shroud and protect each polarity, regulate local logic | Series Schottky and PTC, 5 V linear regulator | 16 |
 | hands | Read FREQ, TUNE, BOTH, RATIOA, RATIOB, BLEND, PITCH, A-CV, B-CV | Buffer jacks and tracks. Meter physical travel separately. | REF5050 and inverter, switched jacks, clamp pairs, followers and local filters | 54 |
-| time | Commit pair assignments | Delay the root wrap until the sampled controls settle | Alternating register and gated one-shot | 21 |
+| time | Commit pair assignments | Delay the root wrap until the sampled controls settle | Alternating register and gated one-shot | 29 |
 | path | Generate three pitches | Sum currents into pin 15 on all three cores. Steer pin 6 on the two slaves and crossfade the buffered triangles. | Three AS3340AD, SSI2164 blend | 142 |
 | send | Drive ROOT, A, B, PAIR | Drive one cable per jack | Audio followers with 1.5 kΩ out of loop | 13 |
 
@@ -100,13 +100,13 @@ Within the 96 mA arithmetic screen only. Check actual hot current and inrush.
 
 An opposite-polarity tail at pin 6 can reset a voice twice.
 
-Probe ROOT wrap, two pin-6 excursions and both triangles over 1000 wraps at 28, 110 and 350 Hz. Change both ratios at the limits. Repeat with ALL.
+Probe ROOT wrap, two pin-6 excursions and both triangles over 1000 wraps at 28, 110 and 350 Hz. Change both ratios at the limits. Repeat with ALL. Release power-on clear with the raw input high, low and rising during clear. Repeat after a full discharge.
 
-Proposed pass condition — Exactly 500 positive reset events per slave in ALT and 1000 each in ALL. No restart on the tail.
+Proposed pass condition — Exactly 500 positive reset events per slave in ALT and 1000 each in ALL. No restart on the tail. No pulse on release or while held high. After at least 50 µs low following Ready, exactly one pulse on the next rise.
 
 ## Allocation
 
-246 proposed fitted parts. All 208 groups have an open assembly route. Additional open fields affect 1206L016WR, 2MS1T1B1M2QES-5, AS3340AD, BAV199-7-F, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, PTL30-10R0-103B2, SSI2164S-TU. See the expanded CSV for their consequences and resolution.
+254 proposed fitted parts. All 216 groups have an open assembly route. Additional open fields affect 1206L016WR, 2MS1T1B1M2QES-5, AS3340AD, BAV199-7-F, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, PTL30-10R0-103B2, SSI2164S-TU. See the expanded CSV for their consequences and resolution.
 
 | Package | Active sections | Parked sections | Bypass |
 | --- | --- | --- | --- |
@@ -121,10 +121,12 @@ Proposed pass condition — Exactly 500 positive reset events per slave in ALT a
 | BCore | 1 B oscillator | — | BCoreVCC, BCoreN5 |
 | gain1 | 2/3/4 cell1 from A, VC FadeL, current to PAIRBus · 7/6/5 cell2 from B, VC FadeR, current to PAIRBus | 10/11/12 Ground input, control and output · 15/14/13 Ground input, control and output | gain1VCC, gain1VEE |
 | timenand1 | 1/2/3 BOTH = NAND(BOTHFilter, BOTHFilter) · 4/5/6 notPOR = NAND(POR, POR) · 9/10/8 STOP = NAND(POR, 5V) · 12/13/11 RUN = NAND(STOP, STOP) | — | timenand15V |
-| timenand2 | 1/2/3 notCycle = NAND(Cycle, Cycle) · 4/5/6 Beat = NAND(notCycle, notCycle) · 9/10/8 notLateRC = NAND(LateRC, LateRC) · 12/13/11 Late = NAND(notLateRC, notLateRC) | — | timenand25V |
-| timenand3 | 1/2/3 N9 = NAND(Beat, Late) · 4/5/6 notN9 = NAND(N9, N9) · 9/10/8 N11 = NAND(Strobe, RUN) · 12/13/11 notN11 = NAND(N11, N11) | — | timenand35V |
-| timenand4 | 1/2/3 N13 = NAND(notAll, notEven) · 4/5/6 N14 = NAND(notN11, N13) · 9/10/8 notN14 = NAND(N14, N14) · 12/13/11 N16 = NAND(Strobe, RUN) | — | timenand45V |
-| timenand5 | 1/2/3 notN16 = NAND(N16, N16) · 4/5/6 N18 = NAND(notAll, Even) · 9/10/8 N19 = NAND(notN16, N18) · 12/13/11 notN19 = NAND(N19, N19) | — | timenand55V |
+| timenand2 | 1/2/3 notCycle = NAND(Cycle, Cycle) · 4/5/6 RawBeat = NAND(notCycle, notCycle) · 9/10/8 notReadyRC = NAND(ReadyRC, ReadyRC) · 12/13/11 Ready = NAND(notReadyRC, notReadyRC) | — | timenand25V |
+| timenand3 | 1/2/3 notRawBeat = NAND(RawBeat, RawBeat) · 4/5/6 N10 = NAND(Ready, notRawBeat) · 9/10/8 notN10 = NAND(N10, N10) · 12/13/11 N12 = NAND(Armed, RawBeat) | — | timenand35V |
+| timenand4 | 1/2/3 Beat = NAND(N12, N12) · 4/5/6 notLateRC = NAND(LateRC, LateRC) · 9/10/8 Late = NAND(notLateRC, notLateRC) · 12/13/11 N16 = NAND(Beat, Late) | — | timenand45V |
+| timenand5 | 1/2/3 notN16 = NAND(N16, N16) · 4/5/6 N18 = NAND(Strobe, RUN) · 9/10/8 notN18 = NAND(N18, N18) · 12/13/11 N20 = NAND(notAll, notEven) | — | timenand55V |
+| timenand6 | 1/2/3 N21 = NAND(notN18, N20) · 4/5/6 notN21 = NAND(N21, N21) · 9/10/8 N23 = NAND(Strobe, RUN) · 12/13/11 notN23 = NAND(N23, N23) | — | timenand65V |
+| timenand7 | 1/2/3 N25 = NAND(notAll, Even) · 4/5/6 N26 = NAND(notN23, N25) · 9/10/8 notN26 = NAND(N26, N26) | 12/13/11 Both inputs grounded, Y open | timenand75V |
 | handsamp1 | 1/2/3 RATIOA from + RATIOA raw wiper and − RATIOA unity feedback · 7/6/5 RATIOA B from + RATIOA raw wiper and − RATIOA E · 8/9/10 RATIOB from + RATIOB raw wiper and − RATIOB unity feedback · 14/13/12 RATIOB B from + RATIOB raw wiper and − RATIOB E | — | handsamp1VCC, handsamp1VEE |
 | handsamp2 | 1/2/3 BLEND from + BLEND raw wiper and − BLEND unity feedback · 7/6/5 BLEND B from + BLEND raw wiper and − BLEND E | 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | handsamp2VCC, handsamp2VEE |
 | pathamp1 | 1/2/3 Third from + Div3 and − Third unity feedback · 7/6/5 minusThird from + GND and − minusThird virtual ground · 8/9/10 ROOTSaw from + ROOT pin 8 and − ROOTSaw unity feedback · 14/13/12 ROOT from + GND and − ROOT virtual ground | — | pathamp1VCC, pathamp1VEE |
@@ -132,5 +134,6 @@ Proposed pass condition — Exactly 500 positive reset events per slave in ALT a
 | pathamp3 | 1/2/3 Balance from + GND and − Balance virtual ground · 7/6/5 Opposite from + GND and − Opposite virtual ground · 8/9/10 FadeLDriver from + Opposite and − FadeL · 14/13/12 FadeRDriver from + Balance and − FadeR | — | pathamp3VCC, pathamp3VEE |
 | pathamp4 | 1/2/3 PAIR from + GND and − PAIRBus | 7/6/5 Ground plus, feedback minus, output isolated · 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | pathamp4VCC, pathamp4VEE |
 | pathcmp1 | 1/2/3 Cycle open collector, + Third and − ROOTSaw | 7/6/5 plus ground, minus +REF, output isolated | pathcmp1VCC |
-| timeff1 | 1/2/3/4/5/6 Even samples notEven on Beat rise. /CLR RUN, /PRE high, complement notEven · 13/12/11/10/9/8 All samples BOTH on Beat rise. /CLR RUN, /PRE high, complement notAll | — | timeff15V |
-| timetime1 | 13/1/2/3/14/15 Strobe on notN9 rise at B, A low, /CLR RUN, inverse notStrobe | 5/9/10/11/6/7 A, B, clear low. Outputs and RC pins isolated | timetime15V |
+| timeff1 | 1/2/3/4/5/6 Armed samples 5V on notN10 rise. /CLR RUN, /PRE high, complement notArmed · 13/12/11/10/9/8 Even samples notEven on Beat rise. /CLR RUN, /PRE high, complement notEven | — | timeff15V |
+| timeff2 | 1/2/3/4/5/6 All samples BOTH on Beat rise. /CLR RUN, /PRE high, complement notAll | 13/12/11/10/9/8 D and clock grounded, preset and clear high, outputs open | timeff25V |
+| timetime1 | 13/1/2/3/14/15 Strobe on notN16 rise at B, A low, /CLR RUN, inverse notStrobe | 5/9/10/11/6/7 A, B, clear low. Outputs and RC pins isolated | timetime15V |

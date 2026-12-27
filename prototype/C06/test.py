@@ -66,7 +66,7 @@ def steering(row):
             r=run(dict(state,ODDFilter=1-thin))
             state={q:r(d) for q,(d,clk) in ff.items() if clk=='Clear'}
             for before,clear in product(range(2),repeat=2):
-                r=run(dict(state,BeforeEnd=before,notClear=1-clear))
+                r=run(dict(state,BeforeEnd=before,notClear=1-clear,Seen=1))
                 assert r(route)==int(before and not clear and not (key.endswith('B') and thin and index%2))
     if key=='P028-B':
         match=next(s.split('high on ')[1].split()[0] for s in sections if s.startswith('New switch through'))
@@ -144,8 +144,10 @@ def main():
     assert 3.8 < -10*math.log(1-end/5) < 4.0
     assert 5.005*100.1/110<4.75 and 8e-6*350*12<.05
     assert (1010+350)*105e-9*math.log(1000)<.001
-    assert 25*math.tanh(1/(4*495*.01))>1.2
-    assert 5*1.43/207.9 < .8*(11.3-1.4-.201)/202
+    from .revision_tests import Boundaries
+    import unittest
+    result=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Boundaries))
+    if not result.wasSuccessful():raise SystemExit(1)
     print('PASS',len(data),'plans,',sum(len(x) for x in controls.values()),'controls,',
           sum(r['population']['fitted'] for r in data),'individual obligations across independent proposals')
     print('PASS register and NAND truth tables, scanner equality, injection routing and calculation bounds. Hardware NOT RUN.')
