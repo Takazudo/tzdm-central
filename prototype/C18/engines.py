@@ -133,6 +133,7 @@ def tide(b):
         memory=exp(-10/up-40/(cap*r))
         b.number(n+" single","2R/(R+Rc) × (1−exp(−10/τup))",end,"V","2 V excess for 10 ms, both time knobs midway. τup = "+str(round(up,3))+" ms")
         b.number(n+" burst","single × (1−q^12)/(1−q)",end*(1-memory**12)/(1-memory),"V","12 hits with 40 ms gaps. q = exp(−10/τup−40/τdown), τdown = "+str(r*cap)+" ms")
+    b.number("Tail separation","0.68057 exp(−250/450) − 0.12516 exp(−250/450)",(.68057-.12516)*exp(-250/450),"V","MEMORY and SQUASH full. FAST falls to 30.5 mV so SLOW wins both at 250 ms")
     b.number("Gain loss","2 × 22 / 122 / 0.033",44/122/.033,"dB nominal","2 V LOSS, unity MAKE. 2 V audio becomes 0.56 V before cable")
 
 
@@ -222,7 +223,7 @@ def cycle(b):
         b.gate("positive","5V","negative")
         b.cross("time","hands","selectable edge",["positive","negative"])
         b.cross("hands","time","selected phase",["direction"])
-        event=b.neg(b.neg("direction"))
+        event=b.gate(b.neg("direction"),"5V","selected")
         b.number("Phase displacement","0.5 / 200",2.5,"ms","200 Hz symmetric input, equal excursions and steady direction")
     # Sample first. A delayed copy can only strobe the saved class while the raw event persists.
     valid=b.reg("seen","ACTIVE",event)
@@ -249,5 +250,6 @@ def cycle(b):
         cv=(pos/51+.05+((-.02 if pos==0 else .02) if lock else 0))/(2/51+.01+(.01 if lock else 0))
         b.number("Blank "+str(pos)+" V","0.7 × 37.4 × .01 − 10 ln(1 − Vtrip/5)",.2618-10*log(1-cv/5),"ms",
                  f"Vtrip {cv:.3f} V"+(", including aligned ±2 V LOCK" if lock else "")+". Ignore decision delay and small hysteresis")
-    b.number("Discharge residue","5 exp(−200/13.65)",5*exp(-200/13.65),"V","At least 200 µs CLEAN, 1.30 kΩ and 10.5 nF")
+    b.number("Initial charge floor","5 × 1.3/1001.3",6500/1001.3,"mV","Ramp continues to receive up to 5 µA during dump. Add the transient residue below")
+    b.number("Discharge residue","5e6 exp(−200/13.65)",5e6*exp(-200/13.65),"µV","At least 200 µs CLEAN, 1.30 kΩ and 10.5 nF")
     b.number("Trigger example","0.7 × 10 kΩ × 10 nF",70,"µs","EXTRA width. A 500 µs second arrival during a 5 ms blank leaves the ramp running")

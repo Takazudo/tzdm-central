@@ -7,7 +7,7 @@ FUNCTIONS = {
         HOLD="Lengthen detector averaging|10…110 ms", SOFT="Blend toward slow gain transitions|1…22 ms endpoints",
         FOLLOW="Translate both tests by one sixth of tip voltage|±3 V",
         PASS="Listen through the shaped window|±3 V", MASK="Unsmoothed admission gate|0/5 V",
-        OUTER="Choose inside or both outside regions|IN / OUT"),
+        OUTER="Choose inside or both outside regions|BAND / OUT"),
 87:dict(FAST="Stretch the immediate contour|10 µs…1.01 ms", SLOW="Stretch the reference contour|2…12 ms",
         EDGE="Set extracted level|0…1", BODY="Set complementary level|0…1",
         BIAS="Offset the selected difference|±0.455 V", TIP="Extracted signal after EDGE|±3 V",
@@ -27,12 +27,12 @@ FUNCTIONS = {
         CENTRE="Raise the lower edge of the middle band|152…3386 Hz",
         MID="Independent mid-band level|0…4 V", LATCH="Freeze both levels together while high|0/5 V gate"),
 90:dict(LOWCUT="Reject slower waveform motion|15…339 Hz", FLOOR="Raise the minimum mean level|0.089…0.974 V",
-        BLANK="Lengthen the interval after CLEAN|about 2.5…9.4 ms", HYST="Separate crossing levels|0.0235…0.259 V span",
+        BLANK="Lengthen the interval after CLEAN|about 2.53…9.46 ms", HYST="Separate crossing levels|0.0235…0.259 V span",
         CLEAN="Accepted cycle pulse|0/5 V", EXTRA="Rejected cycle pulse|0/5 V",
         ACTIVE="Signal clears FLOOR|0/5 V", LOCK="Lengthen BLANK with positive CV|±2 V",
         FALL="Choose the crossing direction|RISE / FALL")}
 SIDE = {"KEY","SENSE"}
-STATES = {"OUTER":["IN","OUT"],"RELS":["ATK","REL"],"FALL":["RISE","FALL"]}
+STATES = {"OUTER":["BAND","OUT"],"RELS":["ATK","REL"],"FALL":["RISE","FALL"]}
 TRACKS = {
  86:{"SOFT":("quick","rounded")},
  87:{"EDGE":("GND","extracted"),"BODY":("GND","remainder")},
@@ -56,6 +56,8 @@ def surface(b):
             span = "±3 V peak, DC coupled"
         else:
             desc,span = FUNCTIONS[idx][n].split("|")
+        if n=="BLANK" and b.v=="A":
+            span="1.33…8.64 ms including ±2 V LOCK"
         if kind=="i":
             priority, normal, op, load = "patch","0 V","input","1 MΩ tip, 4.7 kΩ series"
             if n in SIDE:

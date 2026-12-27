@@ -49,10 +49,10 @@ CASES = {
  "Step KEY magnitude 0…3…0 V by 20 mV, waiting 0.7 s per step, with limits 0.8 and 2.2 V. Repeat with limits reversed.",
  "One connected pass band per direction and MASK low throughout reversal. After 150 ms at invalid width require PASS below 1% of the carrier."),
 "P086-A":("Route the quietest and strongest key strokes to one effect. Flip OUTER between phrases to compare what remains in the middle.",
- "IN keeps the interval. OUT complements the interval before the width guard. A quiet key including zero can open the carrier.",
+ "BAND keeps the interval. OUT complements the interval before the width guard. A quiet key including zero can open the carrier.",
  "An inverted veto could admit everything when the window collapses.",
  "With 2 V audio, try 0.2, 1.5 and 2.8 V steady key magnitudes in both positions at 0.8…2.2 V. Cross the limits next.",
- "IN gives low/high/low and OUT high/low/high. Either gives low at crossed limits after settling. Reject unexpected repeated transitions."),
+ "BAND gives low/high/low and OUT high/low/high. Either gives low at crossed limits after settling. Reject unexpected repeated transitions."),
 "P086-B":("Patch a slow control to FOLLOW while a repeating accent drives KEY. Translate the target without moving either cap.",
  "Subtract FOLLOW/6 from the detector before both tests. Preserve the manual gap even when the interval leaves the useful key range.",
  "Endpoint limiting or unequal summing could shrink the band.",
@@ -69,7 +69,7 @@ CASES = {
  "Drive a continuous carrier with a separate 2 V rectangular SENSE burst lasting 100 ms. Check both edges 1 ms later at mid times and neutral bias.",
  "Selected edge passes >75% of the carrier and opposite edge <10%. Sum residual after load correction stays below 2% at unity."),
 "P087-B":("Patch HIT to a clock input. Lower EDGE fully and adjust THR to clock only pronounced attacks while leaving the sustained return.",
- "HIT is a level gate before both faders. Its rising edge clocks the next voice and its width follows the difference.",
+ "HIT is a level gate before both faders. Its width follows the difference. Positive BIAS above THR can hold it high without an onset.",
  "Detector ripple near threshold could clock twice.",
  "At midpoint THR and neutral bias apply single 0.3 and 2 V rectangular detector steps with 100 ms gaps and mid times. Sweep both faders.",
  "Only the large step creates a rise, exactly once, independent of fader levels. Verify below 0.4 V low and above 4 V high at the tip."),
@@ -147,3 +147,56 @@ def path_view(k):
                "edge samples ACTIVE and BUSY → delayed qualification → CLEAN or EXTRA",
                "CLEAN → discharge → rising ramp vs BLANK"+(" + LOCK" if a else "")+" → BUSY"]
     return "\n".join(["```text",*lines,"```"])
+
+
+def transitions(key):
+    n,v = key.split("-")
+    a,b = v=="A",v=="B"
+    if n=="P086":
+        level="level − FOLLOW/6" if b else "level"
+        return [
+            ("STOP or invalid width","Any key and mode","MASK low, begin shaped close"),
+            ("Valid, outside",level+" enters interval","BAND opens, OUT closes" if a else "MASK high, begin shaped opening"),
+            ("Valid, inside",level+" leaves interval","BAND closes, OUT opens" if a else "MASK low, slew toward silence"),
+            ("At either limit","No trip across hysteresis","Keep the prior comparator state")]
+    if n=="P087":
+        diff="FAST − SLOW in ATK or SLOW − FAST in REL" if a else "FAST − SLOW"
+        result=[
+            ("Quiet or opposite edge",diff+" + BIAS/11 ≤ 50 mV","Command mute, full remainder before BODY"),
+            ("Partial share","50 mV to 1.03 V","Servo divides input. Recombine after both trims"),
+            ("Large edge","Above 1.03 V","Unity ceiling on extraction, residual stays on REST")]
+        if b:
+            result.append(("Any audio setting","Command crosses THR up or down","HIT switches independently of both trims"))
+        return result
+    if n=="P088":
+        result=[
+            ("Below threshold","Both stores exceed excess","Release independently, larger weighted voltage sets loss"),
+            ("First peak","Excess exceeds both stores","Charge both, FAST usually dominates"),
+            ("Repeated peaks","Weighted SLOW overtakes FAST","Long release controls until FAST wins again")]
+        if a:
+            result.append(("Any phrase","CLEAR high","Disconnect long feed and drain it, leaving FAST active"))
+        if b:
+            result.append(("Bass-heavy key","Raise LOWCUT","Smaller detector excursion. Program still reaches the gain cell"))
+        return result
+    if n=="P089":
+        result=[
+            ("STOP or both below veto","Any tilt","WIN low"),
+            ("Audible","Weighted sign above positive trip","WIN high"),
+            ("Audible","Weighted sign below negative trip","WIN low"),
+            ("Audible","Between sign trips","Keep the prior sign")]
+        if a:
+            result.append(("Any vote","Move CENTRE","Change only MID response"))
+        if b:
+            result.extend([("RUN","LATCH high","Compare held levels, live stores continue"),
+                           ("Held","LATCH low","Acquire both current levels")])
+        return result
+    edge = "Selected rising or falling edge" if b else "Rising crossing"
+    result = [
+        ("STOP","Any crossing","Hold both timers clear, discharge ramp"),
+        ("ACTIVE low",edge,"No new pulse"),
+        ("ACTIVE high, BUSY low",edge,"CLEAN, discharge ramp then recharge"),
+        ("ACTIVE high, BUSY high",edge,"EXTRA, leave ramp alone"),
+        ("Ramp crosses trip","No edge","Change BUSY only")]
+    if a:
+        result.append(("Timing in progress","LOCK rises above present ramp margin","BUSY can return high without any output pulse"))
+    return result

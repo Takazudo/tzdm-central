@@ -46,9 +46,9 @@ def budget(b,pop):
     b.number("Lamp allowance",f"{n} × 2.45",light,"mA","5.3 V / 2.178 kΩ rounded up. Reserve reverse current too")
     b.number("Logic feed",f"9 + {len(b.jobs['path','cmp'])} × .54 + {int(b.gated)} × 1.35" if b.logic else "No 5 V logic",logic,"mA",
              "7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA")
-    b.number("Positive rail",f"{dual} + {light} + {ref:.3f} + 1.2 + {logic} + {cmp} + {drive}",plus,"mA",
+    b.number("Positive rail",f"{dual} + {light:g} + {ref:.3f} + 1.2 + {logic:g} + {cmp} + {drive}",plus,"mA",
              "Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve")
-    b.number("Negative rail",f"{dual} + {drive} + 1.25 × {signed} + {light}",minus,"mA",
+    b.number("Negative rail",f"{dual} + {drive} + 1.25 × {signed} + {light:g}",minus,"mA",
              "Dual packages, sink reserve, signed track and lamps")
     b.number("Hot rail margin","96 − max(positive, negative)",96-max(plus,minus),"mA",
              "80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling")
@@ -68,7 +68,10 @@ def record(identity):
     for c in b.controls:
         c["instance"] = out["front"][c["id"]]
     budget(b,pop)
-    states=dict(timing=timing,startup=startup,reset=change+" Full reset requires both rails off and capacitors discharged.",
+    states=dict(timing=timing,startup=startup,reset={86:"STOP suppresses admission until RUN returns.",87:"Passive decay restores both contours. No reset jack.",
+        88:"CLEAR resets only SLOW." if b.v=="A" else "Both memories discharge through their timing controls.",
+        89:"Startup forces track before external hold." if b.v=="B" else "RUN low overrides both decision states.",
+        90:"STOP clears the event registers and both pulse timers."}[b.idx]+" Full reset requires both rails off and capacitors discharged.",
         simultaneous=simultaneous, clipping=clipping,inactive=inactive,failure=risk,
         recovery="Remove fault and mute the downstream patch. Verify both rails, then repeat startup and the rejection test before use.",
         impedance="Raw track ends and knob timing capacitors stay on the front. Summing, gain and sample nodes stay on their own board. Only buffered signals, logic and rails cross.",
@@ -83,7 +86,7 @@ def record(identity):
     API["reconcile"](row,b.plan)
     return row,b.plan
 def report(row,title):
-    from .studies import path_view
+    from .studies import path_view, transitions
     k=row["key"]
     p=row["population"]
     d=row["diagram"]
@@ -101,6 +104,7 @@ def report(row,title):
         f"**Physical hold · hardware tests NOT RUN.** [Engineering notes](engineering.md#{k[:4].lower()}) · [Grouped population]({k}-bom.md) · [Per-instance CSV]({k}.csv)",
         "## Playing states",d["blocks"][-1]["behavior"],
         table(["Condition","Response"],[(a.replace("_"," ").capitalize(),b) for a,b in row["behavior"].items() if b]),
+        table(["Prior condition","Event","Proposed response"],transitions(k)),
         "## Signal flow",path_view(k),"\n".join(flow),
         table(["Block","Purpose","Topology","Count"],[(a["id"],a["purpose"],a["topology"],len(a["instances"])) for a in d["blocks"]]),
         table(["Link","Ends","Contact order"],[(a["id"],a["first"]+" ↔ "+a["second"],", ".join(a["signals"]+["NC"]*(3-len(a["signals"])))) for a in p["links"]]),

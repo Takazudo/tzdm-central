@@ -42,15 +42,21 @@ class Circuit(Analog):
                        "RUN follows delayed supply, STOP wins over events",
                        "Schmitt NAND logic and RC start inhibit"+(", D registers and dual one-shot" if self.idx==90 else ""))
             self.edge("rack","time","5V GND","supply")
-            self.run()
+            self.rc("por","R100","5V to POR",block="time")
+            self.rc("porC","C1u","POR to ground",block="time")
+            self.gate("POR","POR","STOP")
+            self.gate("STOP","STOP","RUN")
+            self.inv.update(STOP="RUN",RUN="STOP")
 
-    def low(self, key, src, dest, value, cap, reverse=False):
+    def low(self, key, src, dest, value, cap):
         # CCW pin 1. Tie wiper to the far end so an open brush leaves full R.
         self.front("k"+key,"C5830005",f"1 {key}In, 2+3 {key}RC")
-        if reverse:
-            raise ValueError("Use high() for increasing cutoff")
         self.resistor(key+"stop",value,src,key+"In",6,"hands")
         self.rc(key+"cap",cap,key+"RC to GND",10,"hands")
+        if key=="SLOW":
+            self.plan["local"][-1]["selection"]["gaps"].append(dict(field="effective capacitance",
+                consequence="Timing order may reverse below minimum capacitance",
+                resolve="Check at least 90 nF across 0…3 V and operating temperature"))
         return self.amp(dest,key+"RC",block="hands")
 
     def high(self, key, src, dest, cap):
@@ -84,6 +90,11 @@ class Circuit(Analog):
         for side, src in zip("PM",[a,b]):
             self.resistor(key+side+"in",4,src,key+side)
             self.resistor(key+side+"up",4,"lift",key+side)
+            for item in self.plan["local"][-2:]:
+                item["selection"]["gaps"].append(dict(field="divider ratio",
+                    consequence="1% arms alone can reverse a small decision",
+                    resolve=f"Screen {key}Pin/Pup and {key}Min/Mup ratios within 0.1% of unity, then check both trips"))
+                item["test"] = "Measure the qualified pair ratio and verify input-referred trip error below 10 mV"
         if feedback:
             self.resistor(key+"hys","1M",key,key+"P")
             self.resistor(key+"bias","1M","half",key+"M")
