@@ -1,6 +1,35 @@
 """Analog building blocks. Calls describe individual terminal and load obligations."""
+from functools import cache
+from pathlib import Path
 from prototype.C07.parts import Voice
+from prototype.shared.contract import decode, require
 from .low_power import selection
+
+
+@cache
+def resistor_listing(mpn, order_code, maker, package):
+    """Cite the owner's linkable evidence for the LCSC identity in the proposal."""
+    root=Path(__file__).resolve().parents[2]
+    owner=root/'.claude/skills/component-yageo-rc-l-resistors'
+    policy=decode((root/'circuit/publication/selection.json').read_text())
+    record='rec-'+mpn.lower()
+    fact_id='fact-'+mpn.lower()+'-lcsc-identity'
+    fact,=[f for f in decode((owner/'facts.json').read_text())['facts'] if f['fact_id']==fact_id]
+    sid=fact['source_id']
+    src,=[s for s in decode((owner/'sources.json').read_text())['sources'] if s['source_id']==sid]
+    require(record==fact['record_id']==src['record_id'] and record in policy['recordIds']
+            and sid in policy['sourceIds'] and sid in policy['linkableSourceIds'],
+            mpn+' needs a reviewed public listing')
+    identity=fact['value']
+    fields=decode(src['evidence_extract'])
+    require(src['availability']=='AVAILABLE' and src['authority_class']=='DISTRIBUTOR_IDENTITY'
+            and fact['verdict']=='CONFIRMED - distributor identity only'
+            and order_code==identity['lcsc']==src['document_number']==fields['componentCode']
+            and maker==identity['manufacturer']==fields['componentBrandEn']
+            and mpn==identity['mpn']==fields['componentModelEn']
+            and package==fields['componentSpecificationEn'], mpn+' distributor identity mismatch')
+    return dict(url=src['authoritative_url'], revision=src['revision'], date=src['retrieval_date'],
+                locator=src['document_title']+' · '+fact_id+' · '+sid)
 
 
 class Weather(Voice):
@@ -9,6 +38,9 @@ class Weather(Voice):
         if code in ('R24','R470','R499k'):
             row=self.plan['local'][-1]
             item=row['selection']
+            if code in ('R470','R499k'):
+                listing,=[s for s in row['sources'] if s['id']=='voice-'+code+'order']
+                listing.update(resistor_listing(item['mpn'],item['order_code'],item['manufacturer'],item['package']))
             fields='manufacturer mpn package suffix value_spec tolerance rating'.split()
             row['sources'].append(dict(id='rc-'+code,authority='manufacturer',
                 url='https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l',

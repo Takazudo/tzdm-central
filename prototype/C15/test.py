@@ -7,6 +7,29 @@ from collections import Counter
 from pathlib import Path
 from prototype.shared.contract import catalog
 from prototype.C15.build import ROOT, main
+from prototype.C15.cells import resistor_listing
+
+
+def public_listings(rows):
+    expected={'voice-R470order':('RC0603FR-07470RL','C114669',9),
+              'voice-R499korder':('RC0603FR-07499KL','C131054',6)}
+    counts=Counter()
+    for row in rows:
+        source,=[s for s in row['sources'] if s['id'] in expected]
+        mpn,code,_=expected[source['id']]
+        counts[source['id']]+=1
+        assert source['url']=='https://jlcpcb.com/partdetail/'+code
+        assert source['verdict']=='CONFIRMED - distributor identity only'
+        assert 'src-'+mpn.lower()+'-jlcpcb' in source['locator']
+        lines=[line for line in row['population']['lines'] if source['id'] in line['evidence']]
+        assert lines and all((l['mpn'],l['supplier'],l['order_code'])==(mpn,'LCSC',code) for l in lines)
+    assert counts=={k:n for k,(_,_,n) in expected.items()}
+    try:
+        resistor_listing('RC0603FR-07470RL','C131054','YAGEO','0603')
+    except ValueError as exc:
+        assert 'distributor identity mismatch' in str(exc)
+    else:
+        raise AssertionError('accepted the other resistance’s order code')
 
 
 def audit():
@@ -142,7 +165,9 @@ def calculations(rows):
 
 if __name__=='__main__':
     main(True)
-    calculations(audit())
+    rows=audit()
+    public_listings(rows)
+    calculations(rows)
     from .feedback_test import check
     check(json.loads((ROOT/"recipes.json").read_text()))
     print('C15 ledgers, independent deltas, decision truth tables and numerical checks passed. Hardware NOT RUN.')
