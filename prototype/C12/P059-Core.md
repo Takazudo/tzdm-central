@@ -29,7 +29,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | rack | Furnish protected rails, local logic and references | Shrouded header, diodes, PTCs, reservoirs, 5 V regulator and buffered reference pair | 29 |
 | hands | Condition FAST, SLOW, OPEN, WAIT, DEPTH, SKEW, GATE, TIME | Wiper followers, red current meters, gate threshold and contact filters where fitted | 46 |
-| path | Interpolate vibrato speed and control the pitch span | Free triangle, switched linear ramp stores, differential multiplier and exponential VCA | 156 |
+| path | Interpolate vibrato speed and control the pitch span | Free triangle, switched linear ramp stores, differential multiplier and exponential VCA | 172 |
 | time | Qualify wave direction, note and progress enables | Power-on RC and Schmitt logic and direction latch | 13 |
 | send | Drive VIB, RAMP | Tip feedback for DC, local feedback for pulses and levels | 9 |
 
@@ -56,7 +56,7 @@ A falling control current lengthens each transition. The speed weight moves from
 | Reset | Startup clears wave and ramp memories. Start with GATE low. End an active window to discharge its ramps. |
 | Simultaneous | TIME adds to WAIT. SKEW changes unequal slopes independently of the transition. The gate starts WAIT and its fall resets both progress paths. OPEN sets their common duration. |
 | Clipping | Progress stops near the upper reference. If transfer error drives an endpoint out of range, narrow the speed spread and retrigger. |
-| Inactive | Outside the note window a switch selects ground at VIB. RAMP decays to zero when the start condition clears. In release mode after expiry it retains progress until a new note. The oscillator returns to FAST. |
+| Inactive | Outside the note window a switch selects ground at VIB. RAMP decays to zero when the start condition clears. After 20 ms of discharge the oscillator should be back at FAST. |
 | Failure | VCA feedthrough or instantaneous gating can shift pitch. Discard output on rail loss. |
 | Recovery | Remove external drive or short. Reapply reset where present, otherwise discharge rails and restart. Repeat the rejection test. |
 | Impedance | Wipers and contact filters stay on front. Guard memory and virtual grounds locally on engine. Cross buffered signals and gate levels only. |
@@ -118,7 +118,7 @@ Pass if the following holds. Period and peak span both grow by ≥1.5× at full 
 
 ## Package audit
 
-253 proposed instances across 227 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAT54S,215, BAV99,215, CC0603JRNPO9BN561, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, TC33X-2-203E. See CSV for the consequence and next check per line.
+269 proposed instances across 243 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAT54S,215, BAV99,215, CC0603JRNPO9BN561, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, TC33X-2-203E. See CSV for the consequence and next check per line.
 
 | IC | Assigned sections | Parked sections | Bypass |
 | --- | --- | --- | --- |

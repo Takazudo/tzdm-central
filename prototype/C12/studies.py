@@ -22,19 +22,19 @@ NOTES = {
     "", "RUN, STOP and strike"),
 58:("Pass motion at the crest of A and trough of B",
     "Two independent OTA triangles with current diversion and parallel 10 ms smoothing paths",
-    "RUN and PLAY allow motion. A renewed high A or low B clocks acceptance. Nominal PASS is 7 ms, with a separate shorter outgoing enable.",
+    "RUN and PLAY allow motion. A renewed high A or low B clocks acceptance. Nominal PASS is 7 ms, with outgoing overlap allowed only above the OVER cutoff. Settle at minimum for 2 ms to disable both extensions.",
     "Hold RESET ≥20 ms to seed A low and B high, clear acceptance and choose the leader.",
     "Reset wins. Pause freezes raw charge. A committed PASS and its overlap clock finish even during pause.",
     "The parked raw output holds while its filtered copy settles. PASS rests low.",
     "Short flight times can collide with PASS. Reduce rates, reset and check edge separation after changing OVER.",
     "Each pair of endpoint detectors sets a direction latch. The opposite endpoint clears the edge register. Only an owner crossing while playing can start a pulse. That pulse sets the next owner immediately.",
-    "high and low A/B, extra windows", "RUN, STOP, direction and motion grants"),
+    "high and low A/B, extra windows and OVER cutoff", "RUN, STOP, direction and motion grants"),
 59:("Interpolate vibrato speed and control the pitch span",
     "Free triangle, switched linear ramp stores, differential multiplier and exponential VCA",
     "Stable gate levels ≥20 ms allow ramp discharge. A waiting comparator launches progress after the adjustable delay. Oscillator phase runs continuously.",
     "Startup clears wave and ramp memories. Start with GATE low. End an active window to discharge its ramps.",
     "TIME adds to WAIT. SKEW changes unequal slopes independently of the transition.",
-    "Outside the note window a switch selects ground at VIB. RAMP decays to zero when the start condition clears. In release mode after expiry it retains progress until a new note. The oscillator returns to FAST.",
+    "Outside the note window a switch selects ground at VIB. RAMP decays to zero when the start condition clears. After 20 ms of discharge the oscillator should be back at FAST.",
     "Progress stops near the upper reference. If transfer error drives an endpoint out of range, narrow the speed spread and retrigger.",
     "A falling control current lengthens each transition. The speed weight moves from FAST to SLOW. Depth progress reduces the VCA attenuation, then the output gate selects sound or silence.",
     "wave endpoints, wait and progress comparators", "wave direction, note and progress enables"),
@@ -43,7 +43,7 @@ NOTES = {
     "Continuous response outside the window. Allow 2 ms after a step. Hold HOME ≥10 ms for discharge.",
     "HOME stops integration and returns POS to zero. END then indicates the lower stop.",
     "HOME wins over MOVE. DRIVE and MOVE average before the symmetric deadband. Each limit blocks only outward travel.",
-    "With no drive the charge stays isolated. Changing PEAK or KNEE still edits the voltage at the parked point.",
+    "Zero demand or settled minimum SPEED isolates the charge outside HOME. Check both after downward sweeps. Changing PEAK or KNEE still edits the voltage at the parked point.",
     "The endpoint window stops normal outward travel. A forced overshoot needs inward drive or HOME.",
     "Select the smaller of position and remaining distance to form a triangular weight. Twice that weight addresses the shoulder. The remaining linear term sets the endpoint.",
     "drive signs, speed, midpoint and end windows", "RUN, STOP and travel permit"),
@@ -92,7 +92,7 @@ trial("P057-B","Raise WALL through repeated strong kicks. Patch HIT to an accent
       "Collision and positive VEL start HIT. Freeze position, sample the incoming velocity and drive the store toward its negative. Suppress new force during HIT.")
 trial("P058-Core","Hold PLAY high and patch A and B to two oscillators. Increase OVER while watching PASS.",
       "A parked comparator may issue a second handoff before a fresh excursion.",
-      "Run 100 PASS edges with unequal rates, then pause during an overlap and resume.",
+      "Run 100 PASS edges with unequal rates. Pause during overlap and resume. With the timers discharged, take OVER from full to minimum before the next handoff.",
       "At zero overlap only the new owner moves. Each recurring A crest has an intervening A trough. No extra pulse during pause.",
       "Half-scale overlap","−10 ln(1−1.25/5)",-10*log(.75),"ms","OVER at 2.5 V and discharged timer",
       "Start with A ascending. B starts down at the crest. A subsequently leaves its crest going down.")
@@ -116,10 +116,10 @@ trial("P059-Core","Hold a pitch with FAST above SLOW. Bring in a broader, slower
       "The gate starts WAIT and its fall resets both progress paths. OPEN sets their common duration.")
 trial("P059-A","Set OFF to the release position. Lift the note and ride the decaying bend with TAIL.",
       "The fade can finish before the delayed transition becomes audible.",
-      "Use short WAIT, minimum OPEN and full TAIL. Hold GATE for one second then release. Retrigger during the tail.",
-      "Release mode is silent during the held gate, opens after the falling edge and mutes by 3 s. A new high gate cancels a tail.",
+      "Play and release in ON then select OFF while low. Strike in OFF, release and retrigger during a long tail. Repeat with maximum OPEN and shortest TAIL.",
+      "No sound on mode change or while held in OFF. A fresh release opens VIB. Retrigger cancels it. Expiry by 3 s must mute, discharge RAMP below 20 mV within 20 ms and restore FAST.",
       "Maximum fade","0.4 × 4.9 / (5 − 5 × 5/6)",1.96/(5-25/6),"s","TAIL at full, ideal current",
-      "ON retains gate behavior. OFF arms on a rise and starts WAIT and fade together on release. A new gate clears progress. Set the mode before the note.")
+      "ON follows GATE and clears release eligibility. Only a rise in OFF arms the fall that opens VIB and starts WAIT and fade. Expiry latches mute and clears all timing stores until a fresh note. Retrigger clears progress.")
 trial("P059-B","Set a short RATE ramp and long SPAN. Let the wobble slow before it grows.",
       "The two controls can be accidentally tied to the same memory.",
       "Set RATE to zero and SPAN full. Record period and RAMP after WAIT. Swap settings and repeat.",
@@ -128,7 +128,7 @@ trial("P059-B","Set a short RATE ramp and long SPAN. Let the wobble slow before 
       "Remove OPEN. Separate capacitors and current feeds share only the start decision. The SPAN ramp drives RAMP.")
 trial("P060-Core","Ease DRIVE through the stationary band, park at a shoulder, then undo the move.",
       "Small current errors accumulate between equal drive pulses.",
-      "Home, move to mid travel, then apply +2 V and −2 V MOVE for 200 ms each around a one-second pause. SPEED full, BRAKE low.",
+      "Home, move to mid travel, then apply +2 V and −2 V MOVE for 200 ms each around a one-second pause. SPEED full, BRAKE low. Repeat with steady +2 V MOVE and lower SPEED to zero.",
       "At room temperature POS returns within 40 mV, drift under 20 mV during pause, SHAPE retrace within 60 mV.",
       "Outbound distance","(2/2) × 5/10 × 0.2/0.2",.5,"V","DRIVE centred and MOVE +2 V",
       "Both directions use the same KNEE. No new state is selected by the pause.")

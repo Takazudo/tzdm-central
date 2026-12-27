@@ -23,6 +23,9 @@ def create(identity):
     ids=identity["controls"]
     patch,risk,test,criterion,subject,formula,result,units,assume,change=TRIALS[key]
     purpose,topology,timing,reset,simultaneous,inactive,clip,detail,decisions,actions=NOTES[s]
+    if key=="P059-A":
+        decisions+=", fade completion"
+        actions+=", release qualification and expiry"
     b=Motion(s)
     rails=["VCC","VEE","GND","5V","CREF","+REF","-REF"]
     b.block("rack","engine","power","Furnish protected rails, local logic and references",
@@ -45,7 +48,7 @@ def create(identity):
         b.edge("path","time",decisions or "collision, inbound","0/5 V thresholds")
     b.edge("time","path",actions+{
         "P056-A":", REV","P057-A":", brake override","P057-B":", HIT","P058-B":", OPPOSE",
-        "P059-A":", release and fade enable","P060-A":", returning","P060-B":", automatic reversal"
+        "P059-A":", fade enable","P060-A":", returning","P060-B":", automatic reversal"
     }.get(key,""),"logic enable")
     panel(b,s,ids)
     b.amp("hi","+REF")

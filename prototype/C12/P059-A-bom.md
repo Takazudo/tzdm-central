@@ -68,9 +68,34 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | 5V to POR | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | por | assembly |
 | engine | POR to ground | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | porC | assembly |
 | engine | hi to bottom tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | bottomtop | assembly |
-| engine | bottom tap to GND | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | unresolved | 1 | bottomfoot | assembly |
+| engine | bottom tap to GND | 3.01k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD073K01L | 0603 | C705772 | unresolved | 1 | bottomfoot | assembly |
 | engine | hi to top tap | 2.2k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-072K2L | 0603 | C114662 | unresolved | 1 | toptop | assembly |
 | engine | top tap to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | topfoot | assembly |
+| engine | TAIL to tailLength tap | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | tailLengthtop | assembly |
+| engine | tailLength tap to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailLengthfoot | assembly |
+| engine | lo to tailDriveMinus virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailDriveMinusin0 | assembly |
+| engine | tailLength to tailDriveMinus virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailDriveMinusin1 | assembly |
+| engine | tailDriveMinus to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailDriveMinusfb | assembly |
+| engine | tailDriveMinus across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | tailDriveMinuscomp | assembly |
+| engine | tailDriveMinus to tailDrive virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailDrivein0 | assembly |
+| engine | tailDrive to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailDrivefb | assembly |
+| engine | tailDrive across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | tailDrivecomp | assembly |
+| engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | fademem0 | assembly, warm insulation |
+| engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | fademem1 | assembly, warm insulation |
+| engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | fademem2 | assembly, warm insulation |
+| engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | fademem3 | assembly, warm insulation |
+| engine | fade to fadeclear switch | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | fadeclearR | assembly |
+| engine | fade to fadeFullP | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | fadeFullPa | assembly |
+| engine | hi to fadeFullP | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | fadeFullPb | assembly |
+| engine | hi to fadeFullP | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | fadeFullPc | assembly |
+| engine | top to fadeFullM | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | fadeFullMa | assembly |
+| engine | hi to fadeFullM | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | fadeFullMb | assembly |
+| engine | hi to fadeFullM | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | fadeFullMc | assembly |
+| engine | fadeFull to fadeFullfb1 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | fadeFullhys0 | assembly |
+| engine | fadeFullfb1 to fadeFullfb2 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | fadeFullhys1 | assembly |
+| engine | fadeFullfb2 to fadeFullP | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | fadeFullhys2 | assembly |
+| engine | 5V to fadeFull | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | fadeFullpull | assembly |
+| engine | tailDrive to fadedrive switch | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | fadedriveR | assembly |
 | engine | WAIT to delayDial tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | delayDialtop | assembly |
 | engine | delayDial tap to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | delayDialfoot | assembly |
 | engine | delayDial to startLevelMinus virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | startLevelMinusin0 | assembly |
@@ -82,11 +107,15 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | startLevel across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | startLevelcomp | assembly |
 | engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | waitLevelmem0 | assembly, warm insulation |
 | engine | waitLevel to waitLevelclear switch | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | waitLevelclearR | assembly |
-| engine | waitLevel to waitLevelFullP | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | waitLevelFullPa | assembly |
-| engine | hi to waitLevelFullP | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | waitLevelFullPb | assembly |
-| engine | startLevel to waitLevelFullM | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | waitLevelFullMa | assembly |
-| engine | hi to waitLevelFullM | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | waitLevelFullMb | assembly |
-| engine | waitLevelFull to waitLevelFullP | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waitLevelFullhys | assembly |
+| engine | waitLevel to waitLevelFullP | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waitLevelFullPa | assembly |
+| engine | hi to waitLevelFullP | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waitLevelFullPb | assembly |
+| engine | hi to waitLevelFullP | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | waitLevelFullPc | assembly |
+| engine | startLevel to waitLevelFullM | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waitLevelFullMa | assembly |
+| engine | hi to waitLevelFullM | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waitLevelFullMb | assembly |
+| engine | hi to waitLevelFullM | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | waitLevelFullMc | assembly |
+| engine | waitLevelFull to waitLevelFullfb1 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waitLevelFullhys0 | assembly |
+| engine | waitLevelFullfb1 to waitLevelFullfb2 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waitLevelFullhys1 | assembly |
+| engine | waitLevelFullfb2 to waitLevelFullP | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waitLevelFullhys2 | assembly |
 | engine | 5V to waitLevelFull | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | waitLevelFullpull | assembly |
 | engine | lo to waitLeveldrive switch | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waitLeveldriveR | assembly |
 | engine | OPEN to OPENportion tap | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | OPENportiontop | assembly |
@@ -101,11 +130,15 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | RAMPmem0 | assembly, warm insulation |
 | engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | RAMPmem1 | assembly, warm insulation |
 | engine | RAMP to RAMPclear switch | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | RAMPclearR | assembly |
-| engine | RAMP to RAMPFullP | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | RAMPFullPa | assembly |
-| engine | hi to RAMPFullP | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | RAMPFullPb | assembly |
-| engine | top to RAMPFullM | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | RAMPFullMa | assembly |
-| engine | hi to RAMPFullM | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | RAMPFullMb | assembly |
-| engine | RAMPFull to RAMPFullP | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | RAMPFullhys | assembly |
+| engine | RAMP to RAMPFullP | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | RAMPFullPa | assembly |
+| engine | hi to RAMPFullP | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | RAMPFullPb | assembly |
+| engine | hi to RAMPFullP | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | RAMPFullPc | assembly |
+| engine | top to RAMPFullM | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | RAMPFullMa | assembly |
+| engine | hi to RAMPFullM | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | RAMPFullMb | assembly |
+| engine | hi to RAMPFullM | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | RAMPFullMc | assembly |
+| engine | RAMPFull to RAMPFullfb1 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | RAMPFullhys0 | assembly |
+| engine | RAMPFullfb1 to RAMPFullfb2 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | RAMPFullhys1 | assembly |
+| engine | RAMPFullfb2 to RAMPFullP | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | RAMPFullhys2 | assembly |
 | engine | 5V to RAMPFull | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | RAMPFullpull | assembly |
 | engine | OPENdrive to RAMPdrive switch | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | RAMPdriveR | assembly |
 | engine | RAMP to minusWeight virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | minusWeightin0 | assembly |
@@ -123,17 +156,25 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | oscBias across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | oscBiascomp | assembly |
 | engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | wavemem0 | assembly, warm insulation |
 | engine | wave to waveclear switch | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | waveclearR | assembly |
-| engine | wave to waveHighP | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | waveHighPa | assembly |
-| engine | hi to waveHighP | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | waveHighPb | assembly |
-| engine | top to waveHighM | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | waveHighMa | assembly |
-| engine | hi to waveHighM | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | waveHighMb | assembly |
-| engine | waveHigh to waveHighP | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waveHighhys | assembly |
+| engine | wave to waveHighP | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waveHighPa | assembly |
+| engine | hi to waveHighP | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waveHighPb | assembly |
+| engine | hi to waveHighP | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | waveHighPc | assembly |
+| engine | top to waveHighM | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waveHighMa | assembly |
+| engine | hi to waveHighM | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waveHighMb | assembly |
+| engine | hi to waveHighM | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | waveHighMc | assembly |
+| engine | waveHigh to waveHighfb1 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waveHighhys0 | assembly |
+| engine | waveHighfb1 to waveHighfb2 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waveHighhys1 | assembly |
+| engine | waveHighfb2 to waveHighP | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waveHighhys2 | assembly |
 | engine | 5V to waveHigh | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | waveHighpull | assembly |
-| engine | bottom to waveLowP | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | waveLowPa | assembly |
-| engine | hi to waveLowP | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | waveLowPb | assembly |
-| engine | wave to waveLowM | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | waveLowMa | assembly |
-| engine | hi to waveLowM | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | waveLowMb | assembly |
-| engine | waveLow to waveLowP | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waveLowhys | assembly |
+| engine | bottom to waveLowP | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waveLowPa | assembly |
+| engine | hi to waveLowP | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waveLowPb | assembly |
+| engine | hi to waveLowP | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | waveLowPc | assembly |
+| engine | wave to waveLowM | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waveLowMa | assembly |
+| engine | hi to waveLowM | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | waveLowMb | assembly |
+| engine | hi to waveLowM | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | waveLowMc | assembly |
+| engine | waveLow to waveLowfb1 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waveLowhys0 | assembly |
+| engine | waveLowfb1 to waveLowfb2 | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waveLowhys1 | assembly |
+| engine | waveLowfb2 to waveLowP | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | waveLowhys2 | assembly |
 | engine | 5V to waveLow | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | waveLowpull | assembly |
 | engine | lo to directionV low branch | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | directionVlo | assembly |
 | engine | hi to directionV high branch | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | directionVhi | assembly |
@@ -161,27 +202,6 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | centreNeg to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | centreNegfb | assembly |
 | engine | centreNeg across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | centreNegcomp | assembly |
 | engine | Protect VCA on loss of VEE | SS14 | See limits, no nominal passive tolerance | 40 V VRRM, 1 A average subject to thermal conditions | Vishay | SS14-E3/61T | SMA (DO-214AC) | C47460 | unresolved | 1 | veeClamp | assembly |
-| engine | TAIL to tailLength tap | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | tailLengthtop | assembly |
-| engine | tailLength tap to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailLengthfoot | assembly |
-| engine | lo to tailDriveMinus virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailDriveMinusin0 | assembly |
-| engine | tailLength to tailDriveMinus virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailDriveMinusin1 | assembly |
-| engine | tailDriveMinus to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailDriveMinusfb | assembly |
-| engine | tailDriveMinus across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | tailDriveMinuscomp | assembly |
-| engine | tailDriveMinus to tailDrive virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailDrivein0 | assembly |
-| engine | tailDrive to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | tailDrivefb | assembly |
-| engine | tailDrive across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | tailDrivecomp | assembly |
-| engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | fademem0 | assembly, warm insulation |
-| engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | fademem1 | assembly, warm insulation |
-| engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | fademem2 | assembly, warm insulation |
-| engine | Integration dielectric | 100 nF C0G | ±5% | 50 VDC | TDK | CGA5L2C0G1H104J160AA | 1206 | C2167479 | unresolved | 1 | fademem3 | assembly, warm insulation |
-| engine | fade to fadeclear switch | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | fadeclearR | assembly |
-| engine | fade to fadeFullP | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | fadeFullPa | assembly |
-| engine | hi to fadeFullP | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | fadeFullPb | assembly |
-| engine | top to fadeFullM | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | fadeFullMa | assembly |
-| engine | hi to fadeFullM | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | fadeFullMb | assembly |
-| engine | fadeFull to fadeFullP | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | fadeFullhys | assembly |
-| engine | 5V to fadeFull | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | fadeFullpull | assembly |
-| engine | tailDrive to fadedrive switch | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | fadedriveR | assembly |
 | engine | fade to fadeMinus virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | fadeMinusin0 | assembly |
 | engine | fadeMinus to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | fadeMinusfb | assembly |
 | engine | fadeMinus across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | fadeMinuscomp | assembly |
@@ -286,7 +306,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pathquad1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathquad1VEE | assembly |
 | engine | quad function | Quad exponential VCA | Parameter limits, see cited conditions | ±4…18 V | Sound Semiconductor | SSI2164S-TU | 16-lead SOP 150 mil | 41019303 | unresolved | 1 | pathquad1 | assembly |
 
-Proposed fitted total 311
+Proposed fitted total 331
 
 - Separate finish · 2 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

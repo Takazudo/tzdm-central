@@ -11,16 +11,16 @@ Flatten an orbit, bend a note, hand two waves back and forth, let vibrato bloom 
 | [P056-B](P056-B.md) | Rotating Ellipse | 10 | 192 | 21 | 49 | 10 | 10 | 160 | 8 | 91.824 | 70.15 |
 | [P057-Core](P057-Core.md) | Spring Return | 9 | 182 | 20 | 49 | 10 | 9 | 156 | 8 | 79.774 | 58.1 |
 | [P057-A](P057-A.md) | Spring Return | 10 | 190 | 21 | 54 | 9 | 9 | 158 | 8 | 80.904 | 58.1 |
-| [P057-B](P057-B.md) | Spring Return | 11 | 232 | 25 | 68 | 9 | 10 | 202 | 8 | 86.844 | 60.15 |
-| [P058-Core](P058-Core.md) | Crest Relay | 9 | 254 | 34 | 103 | 7 | 8 | 223 | 8 | 80.934 | 53.15 |
-| [P058-A](P058-A.md) | Crest Relay | 10 | 266 | 37 | 109 | 13 | 9 | 233 | 9 | 81.474 | 53.15 |
-| [P058-B](P058-B.md) | Crest Relay | 10 | 279 | 38 | 109 | 15 | 9 | 238 | 8 | 84.114 | 54.2 |
-| [P059-Core](P059-Core.md) | Landing Vibrato | 10 | 253 | 29 | 80 | 16 | 9 | 227 | 9 | 87.924 | 59.15 |
-| [P059-A](P059-A.md) | Landing Vibrato | 12 | 311 | 39 | 112 | 20 | 11 | 281 | 10 | 93.994 | 60.2 |
-| [P059-B](P059-B.md) | Landing Vibrato | 11 | 287 | 33 | 92 | 18 | 10 | 259 | 9 | 93.454 | 60.2 |
-| [P060-Core](P060-Core.md) | Reversible Contour | 10 | 229 | 25 | 71 | 6 | 10 | 199 | 7 | 82.964 | 55.05 |
-| [P060-A](P060-A.md) | Reversible Contour | 11 | 241 | 28 | 80 | 9 | 10 | 211 | 7 | 84.078 | 56.1 |
-| [P060-B](P060-B.md) | Reversible Contour | 11 | 264 | 32 | 95 | 10 | 11 | 232 | 8 | 84.604 | 56.15 |
+| [P057-B](P057-B.md) | Spring Return | 11 | 240 | 25 | 68 | 9 | 10 | 210 | 8 | 86.844 | 60.15 |
+| [P058-Core](P058-Core.md) | Crest Relay | 9 | 292 | 36 | 108 | 8 | 8 | 261 | 8 | 82.474 | 53.15 |
+| [P058-A](P058-A.md) | Crest Relay | 10 | 304 | 39 | 114 | 14 | 9 | 271 | 9 | 83.014 | 53.15 |
+| [P058-B](P058-B.md) | Crest Relay | 10 | 317 | 40 | 114 | 16 | 9 | 276 | 8 | 85.654 | 54.2 |
+| [P059-Core](P059-Core.md) | Landing Vibrato | 10 | 269 | 29 | 80 | 16 | 9 | 243 | 9 | 87.924 | 59.15 |
+| [P059-A](P059-A.md) | Landing Vibrato | 12 | 331 | 39 | 113 | 19 | 11 | 301 | 10 | 93.994 | 60.2 |
+| [P059-B](P059-B.md) | Landing Vibrato | 11 | 307 | 33 | 92 | 18 | 10 | 279 | 9 | 93.454 | 60.2 |
+| [P060-Core](P060-Core.md) | Reversible Contour | 10 | 247 | 25 | 70 | 7 | 10 | 217 | 7 | 82.964 | 55.05 |
+| [P060-A](P060-A.md) | Reversible Contour | 11 | 259 | 28 | 79 | 10 | 10 | 229 | 7 | 84.078 | 56.1 |
+| [P060-B](P060-B.md) | Reversible Contour | 11 | 282 | 32 | 94 | 11 | 11 | 250 | 8 | 84.604 | 56.15 |
 
 See the [sensitivity calculations and regression results](review.md) for radius, damping, overlap, envelope timing and reversal.
 

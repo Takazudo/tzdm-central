@@ -30,7 +30,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | rack | Furnish protected rails, local logic and references | Shrouded header, diodes, PTCs, reservoirs, 5 V regulator and buffered reference pair | 28 |
 | hands | Condition BRAKE, DRIVE, SPEED, PEAK, KNEE, MOVE, HOME | Wiper followers, red current meters, gate threshold and contact filters where fitted | 40 |
-| path | Integrate only permitted signed travel and interpolate two straight segments | Window comparators, isolated charge store, complement selector and two products | 135 |
+| path | Integrate only permitted signed travel and interpolate two straight segments | Window comparators, isolated charge store, complement selector and two products | 153 |
 | time | Qualify RUN, STOP and travel permit | Power-on RC and Schmitt logic and endpoint interlocks | 14 |
 | send | Drive SHAPE, POS, END | Tip feedback for DC, local feedback for pulses and levels | 12 |
 
@@ -58,7 +58,7 @@ Select the smaller of position and remaining distance to form a triangular weigh
 | Reset | HOME stops integration and returns POS to zero. END then indicates the lower stop. |
 | Simultaneous | HOME wins over MOVE. DRIVE and MOVE average before the symmetric deadband. Each limit blocks only outward travel. Both directions use the same KNEE. No new state is selected by the pause. |
 | Clipping | The endpoint window stops normal outward travel. A forced overshoot needs inward drive or HOME. |
-| Inactive | With no drive the charge stays isolated. Changing PEAK or KNEE still edits the voltage at the parked point. |
+| Inactive | Zero demand or settled minimum SPEED isolates the charge outside HOME. Check both after downward sweeps. Changing PEAK or KNEE still edits the voltage at the parked point. |
 | Failure | Small current errors accumulate between equal drive pulses. Discard output on rail loss. |
 | Recovery | Remove external drive or short. Reapply reset where present, otherwise discharge rails and restart. Repeat the rejection test. |
 | Impedance | Wipers and contact filters stay on front. Guard memory and virtual grounds locally on engine. Cross buffered signals and gate levels only. |
@@ -114,13 +114,13 @@ The printed legend is the ID without its role prefix. Toggle order is open then 
 
 Small current errors accumulate between equal drive pulses.
 
-Home, move to mid travel, then apply +2 V and −2 V MOVE for 200 ms each around a one-second pause. SPEED full, BRAKE low.
+Home, move to mid travel, then apply +2 V and −2 V MOVE for 200 ms each around a one-second pause. SPEED full, BRAKE low. Repeat with steady +2 V MOVE and lower SPEED to zero.
 
 Pass if the following holds. At room temperature POS returns within 40 mV, drift under 20 mV during pause, SHAPE retrace within 60 mV.
 
 ## Package audit
 
-229 proposed instances across 199 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAT54S,215, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85. See CSV for the consequence and next check per line.
+247 proposed instances across 217 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAT54S,215, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85. See CSV for the consequence and next check per line.
 
 | IC | Assigned sections | Parked sections | Bypass |
 | --- | --- | --- | --- |
@@ -133,10 +133,10 @@ Pass if the following holds. At room temperature POS returns within 40 mV, drift
 | handsamp2 | 1/2/3 PEAK B from + PEAK wiper and − PEAK E · 7/6/5 PEAK from + PEAK wiper and − PEAK unity feedback · 8/9/10 KNEE B from + KNEE wiper and − KNEE E · 14/13/12 KNEE from + KNEE wiper and − KNEE unity feedback | — | handsamp2VCC, handsamp2VEE |
 | pathamp1 | 1/2/3 hi from + +REF and − hi unity feedback · 7/6/5 lo from + −REF and − lo unity feedback · 8/9/10 bottom from + bottom tap and − bottom unity feedback · 14/13/12 top from + top tap and − top unity feedback | — | pathamp1VCC, pathamp1VEE |
 | pathamp2 | 1/2/3 hand from + hand tap and − hand unity feedback · 7/6/5 jack from + jack tap and − jack unity feedback · 8/9/10 demandMinus from + GND and − demandMinus virtual ground · 14/13/12 demand from + GND and − demand virtual ground | — | pathamp2VCC, pathamp2VEE |
-| pathamp3 | 1/2/3 bandBase from + bandBase tap and − bandBase unity feedback · 7/6/5 bandMinus from + GND and − bandMinus virtual ground · 8/9/10 band from + GND and − band virtual ground · 14/13/12 negative from + GND and − negative virtual ground | — | pathamp3VCC, pathamp3VEE |
-| pathamp4 | 1/2/3 POS from + GND and − POS VG · 7/6/5 centre from + centre tap and − centre unity feedback · 8/9/10 remaining from + GND and − remaining virtual ground · 14/13/12 tent from + tent tap and − tent unity feedback | — | pathamp4VCC, pathamp4VEE |
-| pathamp5 | 1/2/3 tent4 from + tent and − tent4 feedback divider · 7/6/5 negativeTent from + GND and − negativeTent virtual ground · 8/9/10 rightSpanMinus from + GND and − rightSpanMinus virtual ground · 14/13/12 rightSpan from + GND and − rightSpan virtual ground | — | pathamp5VCC, pathamp5VEE |
-| pathamp6 | 1/2/3 sum from + GND and − sum virtual ground · 7/6/5 positiveSum from + GND and − positiveSum virtual ground · 8/9/10 SHAPE from + positiveSum and − SHAPE feedback divider | 14/13/12 Ground plus, feedback minus, output isolated | pathamp6VCC, pathamp6VEE |
+| pathamp3 | 1/2/3 bandMinus from + GND and − bandMinus virtual ground · 7/6/5 band from + GND and − band virtual ground · 8/9/10 negative from + GND and − negative virtual ground · 14/13/12 POS from + GND and − POS VG | — | pathamp3VCC, pathamp3VEE |
+| pathamp4 | 1/2/3 centre from + centre tap and − centre unity feedback · 7/6/5 remaining from + GND and − remaining virtual ground · 8/9/10 tent from + tent tap and − tent unity feedback · 14/13/12 tent4 from + tent and − tent4 feedback divider | — | pathamp4VCC, pathamp4VEE |
+| pathamp5 | 1/2/3 negativeTent from + GND and − negativeTent virtual ground · 7/6/5 rightSpanMinus from + GND and − rightSpanMinus virtual ground · 8/9/10 rightSpan from + GND and − rightSpan virtual ground · 14/13/12 sum from + GND and − sum virtual ground | — | pathamp5VCC, pathamp5VEE |
+| pathamp6 | 1/2/3 positiveSum from + GND and − positiveSum virtual ground · 7/6/5 SHAPE from + positiveSum and − SHAPE feedback divider | 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | pathamp6VCC, pathamp6VEE |
 | timenand1 | 1/2/3 notHOME = NAND(HOME, HOME) · 4/5/6 STOP = NAND(POR, notHOME) · 9/10/8 RUN = NAND(STOP, STOP) · 12/13/11 notendHi = NAND(endHi, endHi) | — | timenand15V |
 | timenand2 | 1/2/3 notendLo = NAND(endLo, endLo) · 4/5/6 END = NAND(notendHi, notendLo) · 9/10/8 N8 = NAND(positive, notendHi) · 12/13/11 N10 = NAND(negativeGo, notendLo) | — | timenand25V |
 | timenand3 | 1/2/3 N12 = NAND(N8, N10) · 4/5/6 notpositive = NAND(positive, positive) · 9/10/8 notnegativeGo = NAND(negativeGo, negativeGo) · 12/13/11 N15 = NAND(notpositive, notnegativeGo) | — | timenand35V |

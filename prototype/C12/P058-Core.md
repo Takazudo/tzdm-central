@@ -17,7 +17,7 @@ flowchart LR
   hands -->|"VCC VEE GND · supply"| send
   rack -->|"VCC VEE GND 5V +REF -REF · supply"| path
   rack -->|"5V GND · supply"| time
-  path -->|"high and low A/B, extra windows · 0/5 V thresholds"| time
+  path -->|"high and low A/B, extra windows and OVER cutoff · 0/5 V thresholds"| time
   time -->|"RUN, STOP, direction and motion grants · logic enable"| path
   hands -->|"RESET, PLAY, GND · 0/5 V"| time
   path -->|"A, B, GND · slow CV"| send
@@ -29,8 +29,8 @@ flowchart LR
 | --- | --- | --- | --- |
 | rack | Furnish protected rails, local logic and references | Shrouded header, diodes, PTCs, reservoirs, 5 V regulator and buffered reference pair | 28 |
 | hands | Condition RESET, PLAY, RATEA, RATEB, OVER, ROUND | Wiper followers, red current meters, gate threshold and contact filters where fitted | 36 |
-| path | Pass motion at the crest of A and trough of B | Two independent OTA triangles with current diversion and parallel 10 ms smoothing paths | 141 |
-| time | Qualify RUN, STOP, direction and motion grants | Power-on RC and Schmitt logic, direction and owner latches, two edge timers | 34 |
+| path | Pass motion at the crest of A and trough of B | Two independent OTA triangles with current diversion and parallel 10 ms smoothing paths | 177 |
+| time | Qualify RUN, STOP, direction and motion grants | Power-on RC and Schmitt logic, direction and owner latches, two edge timers | 36 |
 | send | Drive A, B, PASS | Tip feedback for DC, local feedback for pulses and levels | 15 |
 
 | Link | Mates | Contacts |
@@ -50,7 +50,7 @@ Each pair of endpoint detectors sets a direction latch. The opposite endpoint cl
 
 | Condition | Response |
 | --- | --- |
-| Timing | RUN and PLAY allow motion. A renewed high A or low B clocks acceptance. Nominal PASS is 7 ms, with a separate shorter outgoing enable. |
+| Timing | RUN and PLAY allow motion. A renewed high A or low B clocks acceptance. Nominal PASS is 7 ms, with outgoing overlap allowed only above the OVER cutoff. Settle at minimum for 2 ms to disable both extensions. |
 | Startup | Ramp both rails together. Hold controls steady through the 100 ms RC start. Allow one second before the first event. |
 | Reset | Hold RESET ≥20 ms to seed A low and B high, clear acceptance and choose the leader. |
 | Simultaneous | Reset wins. Pause freezes raw charge. A committed PASS and its overlap clock finish even during pause. Start with A ascending. B starts down at the crest. A subsequently leaves its crest going down. |
@@ -101,22 +101,22 @@ The printed legend is the ID without its role prefix. Toggle order is open then 
 | Lamp ceiling | 3 × 2.31 | 6.93 mA | 5.01 V across 2.178 kΩ, rounded up |
 | Reference load | 0.63s + 0.064k + 1.26b + 0.2 | 2.154 mA | −20% track screen, inverter and two local followers. Trim tracks load hi and lo |
 | Dual rail allowance | 3 × 6 + 6 × 1 + 1 × 5 + 2 × 6 + 3 × 0.05 | 41.15 mA | Per package, in order. OPA4197IPWR, OPA4196ID, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR |
-| Regulator input | 7 + 3 + 1.13 × 2 + 0.54 × 6 | 15.5 mA | Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts |
-| Regulator heat | 6.3 × (input − 7) + 11.3 × 7 | 132.65 mW | Ignoring filter drop for heat estimate |
-| Positive rail | dual + regulator + lamps + reference + 1.2 + comparator packages + 10 | 80.934 mA | 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads |
+| Regulator input | 7 + 3 + 1.13 × 2 + 0.54 × 7 | 16.04 mA | Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts |
+| Regulator heat | 6.3 × (input − 7) + 11.3 × 7 | 136.052 mW | Ignoring filter drop for heat estimate |
+| Positive rail | dual + regulator + lamps + reference + 1.2 + comparator packages + 10 | 82.474 mA | 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads |
 | Negative rail | dual + 12 | 53.15 mA | Signal reserve and inverted reference. Fault currents separate |
 
 ## Rejection test
 
 A parked comparator may issue a second handoff before a fresh excursion.
 
-Run 100 PASS edges with unequal rates, then pause during an overlap and resume.
+Run 100 PASS edges with unequal rates. Pause during overlap and resume. With the timers discharged, take OVER from full to minimum before the next handoff.
 
 Pass if the following holds. At zero overlap only the new owner moves. Each recurring A crest has an intervening A trough. No extra pulse during pause.
 
 ## Package audit
 
-254 proposed instances across 223 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAT54S,215, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, TC33X-2-203E. See CSV for the consequence and next check per line.
+292 proposed instances across 261 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAT54S,215, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, TC33X-2-203E. See CSV for the consequence and next check per line.
 
 | IC | Assigned sections | Parked sections | Bypass |
 | --- | --- | --- | --- |
@@ -137,19 +137,21 @@ Pass if the following holds. At zero overlap only the new owner moves. Each recu
 | timenand3 | 1/2/3 notownsB = NAND(notN7, ownsB) · 4/5/6 N11 = NAND(rawAHigh, RUN) · 9/10/8 N13 = NAND(rawALow, RUN) · 12/13/11 N15 = NAND(N13, RUN) | — | timenand35V |
 | timenand4 | 1/2/3 rawADown = NAND(N11, notrawADown) · 4/5/6 notN15 = NAND(N15, N15) · 9/10/8 notrawADown = NAND(notN15, rawADown) · 12/13/11 N19 = NAND(rawAHigh, rawAHigh) | — | timenand45V |
 | timenand5 | 1/2/3 Aarrival = NAND(N19, N19) · 4/5/6 N21 = NAND(notownsB, notN5) · 9/10/8 notN21 = NAND(N21, N21) · 12/13/11 notrawALow = NAND(rawALow, rawALow) | — | timenand55V |
-| timenand6 | 1/2/3 N24 = NAND(RUN, notrawALow) · 4/5/6 notN24 = NAND(N24, N24) · 9/10/8 N26 = NAND(fromA, Aextra) · 12/13/11 N28 = NAND(ownsB, N26) | — | timenand65V |
-| timenand7 | 1/2/3 N29 = NAND(notN5, N28) · 4/5/6 notN29 = NAND(N29, N29) · 9/10/8 N31 = NAND(rawBHigh, RUN) · 12/13/11 N33 = NAND(N31, RUN) | — | timenand75V |
-| timenand8 | 1/2/3 N34 = NAND(rawBLow, RUN) · 4/5/6 notN33 = NAND(N33, N33) · 9/10/8 rawBDown = NAND(notN33, notrawBDown) · 12/13/11 notrawBDown = NAND(N34, rawBDown) | — | timenand85V |
-| timenand9 | 1/2/3 N39 = NAND(rawBLow, rawBLow) · 4/5/6 Barrival = NAND(N39, N39) · 9/10/8 N41 = NAND(ownsB, notN5) · 12/13/11 notN41 = NAND(N41, N41) | — | timenand95V |
-| timenand10 | 1/2/3 notrawBHigh = NAND(rawBHigh, rawBHigh) · 4/5/6 N44 = NAND(RUN, notrawBHigh) · 9/10/8 notN44 = NAND(N44, N44) · 12/13/11 N46 = NAND(fromB, Bextra) | — | timenand105V |
-| timenand11 | 1/2/3 N48 = NAND(notownsB, N46) · 4/5/6 N49 = NAND(notN5, N48) · 9/10/8 notN49 = NAND(N49, N49) · 12/13/11 PASS = NAND(notfromA, notfromB) | — | timenand115V |
-| pathmux1 | 3/1/2 rawAclear switch through switch high on STOP to rawA VG · 14/16/15 Adrive low branch through switch high on notrawADown to Adrive tap · 11/9/10 Adrive high branch through switch high on rawADown to Adrive tap · 6/8/7 A current through switch high on notN29 to rawA VG | — | pathmux1VCC, pathmux1VEE |
-| pathmux2 | 3/1/2 A current through switch high on N29 to GND · 14/16/15 rawBclear switch through switch high on STOP to rawB VG · 11/9/10 rawBseed switch through switch high on STOP to rawB VG · 6/8/7 Bdrive low branch through switch high on notrawBDown to Bdrive tap | — | pathmux2VCC, pathmux2VEE |
-| pathmux3 | 3/1/2 Bdrive high branch through switch high on rawBDown to Bdrive tap · 14/16/15 B current through switch high on notN49 to rawB VG · 11/9/10 B current through switch high on N49 to GND | 6/8/7 S, SEL and D grounded | pathmux3VCC, pathmux3VEE |
-| pathcmp1 | 1/2/3 rawAHigh open collector, + rawAHighP and − rawAHighM · 7/6/5 rawALow open collector, + rawALowP and − rawALowM | — | pathcmp1VCC |
-| pathcmp2 | 1/2/3 Aextra open collector, + AextraP and − AextraM · 7/6/5 rawBHigh open collector, + rawBHighP and − rawBHighM | — | pathcmp2VCC |
-| pathcmp3 | 1/2/3 rawBLow open collector, + rawBLowP and − rawBLowM · 7/6/5 Bextra open collector, + BextraP and − BextraM | — | pathcmp3VCC |
-| timeff1 | 1/2/3/4/5/6 arrivedA samples notN21 on Aarrival rise. /CLR notN24, /PRE high, complement notarrivedA · 13/12/11/10/9/8 arrivedB samples notN41 on Barrival rise. /CLR notN44, /PRE high, complement notarrivedB | — | timeff15V |
+| timenand6 | 1/2/3 N24 = NAND(RUN, notrawALow) · 4/5/6 notN24 = NAND(N24, N24) · 9/10/8 N26 = NAND(fromA, Aextra) · 12/13/11 notN26 = NAND(N26, N26) | — | timenand65V |
+| timenand7 | 1/2/3 N28 = NAND(overOpen, notN26) · 4/5/6 N30 = NAND(ownsB, N28) · 9/10/8 N31 = NAND(notN5, N30) · 12/13/11 notN31 = NAND(N31, N31) | — | timenand75V |
+| timenand8 | 1/2/3 N33 = NAND(rawBHigh, RUN) · 4/5/6 N35 = NAND(N33, RUN) · 9/10/8 N36 = NAND(rawBLow, RUN) · 12/13/11 notN35 = NAND(N35, N35) | — | timenand85V |
+| timenand9 | 1/2/3 rawBDown = NAND(notN35, notrawBDown) · 4/5/6 notrawBDown = NAND(N36, rawBDown) · 9/10/8 N41 = NAND(rawBLow, rawBLow) · 12/13/11 Barrival = NAND(N41, N41) | — | timenand95V |
+| timenand10 | 1/2/3 N43 = NAND(ownsB, notN5) · 4/5/6 notN43 = NAND(N43, N43) · 9/10/8 notrawBHigh = NAND(rawBHigh, rawBHigh) · 12/13/11 N46 = NAND(RUN, notrawBHigh) | — | timenand105V |
+| timenand11 | 1/2/3 notN46 = NAND(N46, N46) · 4/5/6 N48 = NAND(fromB, Bextra) · 9/10/8 notN48 = NAND(N48, N48) · 12/13/11 N50 = NAND(overOpen, notN48) | — | timenand115V |
+| timenand12 | 1/2/3 N52 = NAND(notownsB, N50) · 4/5/6 N53 = NAND(notN5, N52) · 9/10/8 notN53 = NAND(N53, N53) · 12/13/11 PASS = NAND(notfromA, notfromB) | — | timenand125V |
+| pathcmp1 | 1/2/3 overOpen open collector, + overOpenP and − overOpenM · 7/6/5 rawAHigh open collector, + rawAHighP and − rawAHighM | — | pathcmp1VCC |
+| pathcmp2 | 1/2/3 rawALow open collector, + rawALowP and − rawALowM · 7/6/5 Aextra open collector, + AextraP and − AextraM | — | pathcmp2VCC |
+| pathcmp3 | 1/2/3 rawBHigh open collector, + rawBHighP and − rawBHighM · 7/6/5 rawBLow open collector, + rawBLowP and − rawBLowM | — | pathcmp3VCC |
+| pathcmp4 | 1/2/3 Bextra open collector, + BextraP and − BextraM | 7/6/5 plus ground, minus +REF, output isolated | pathcmp4VCC |
+| pathmux1 | 3/1/2 rawAclear switch through switch high on STOP to rawA VG · 14/16/15 Adrive low branch through switch high on notrawADown to Adrive tap · 11/9/10 Adrive high branch through switch high on rawADown to Adrive tap · 6/8/7 A current through switch high on notN31 to rawA VG | — | pathmux1VCC, pathmux1VEE |
+| pathmux2 | 3/1/2 A current through switch high on N31 to GND · 14/16/15 rawBclear switch through switch high on STOP to rawB VG · 11/9/10 rawBseed switch through switch high on STOP to rawB VG · 6/8/7 Bdrive low branch through switch high on notrawBDown to Bdrive tap | — | pathmux2VCC, pathmux2VEE |
+| pathmux3 | 3/1/2 Bdrive high branch through switch high on rawBDown to Bdrive tap · 14/16/15 B current through switch high on notN53 to rawB VG · 11/9/10 B current through switch high on N53 to GND | 6/8/7 S, SEL and D grounded | pathmux3VCC, pathmux3VEE |
+| timeff1 | 1/2/3/4/5/6 arrivedA samples notN21 on Aarrival rise. /CLR notN24, /PRE high, complement notarrivedA · 13/12/11/10/9/8 arrivedB samples notN43 on Barrival rise. /CLR notN46, /PRE high, complement notarrivedB | — | timeff15V |
 | timetime1 | 13/1/2/3/14/15 fromA on arrivedA rise at B, A low, /CLR RUN, inverse notfromA · 5/9/10/11/6/7 fromB on arrivedB rise at B, A low, /CLR RUN, inverse notfromB | — | timetime15V |
 | pathota1 | 1/2/3/4/5/7/8 A IABC, diode open, A plus and minus, A current, buffer in ground and out open · 16/15/14/13/12/10/9 B IABC, diode open, B plus and minus, B current, buffer in ground and out open | — | pathota1VCC, pathota1VEE |
 | pathmul1 | product A = (Aslow − rawA) × (ROUND − GND) / 10 V + rawA | — | pathmul1VCC, pathmul1VEE |

@@ -67,7 +67,7 @@ def spring(b, v):
 
 
 def endpoints(b):
-    b.div("bottom","hi","R100","R2")
+    b.div("bottom","hi","R100","R3")
     b.div("top","hi","R2","R100")
 
 
@@ -89,6 +89,8 @@ def relay(b, v):
     b.latch("ownsB",b.either("fromA",b.both("STOP",lead)),
             b.either("fromB",b.both("STOP",b.neg(lead))))
     b.div("width","OVER","R100","R100")
+    # An elapsed comparator may still be high after backing down to zero.
+    allow=b.compare("overOpen","OVER","bottom")
     for tag in "AB":
         a=tag=="A"
         node="raw"+tag
@@ -105,7 +107,7 @@ def relay(b, v):
         b.rc(tag+"elapsedC","C100","elapsed"+tag+" to ground",6)
         b.amp(tag+"time","elapsed"+tag)
         b.compare(tag+"extra","width",tag+"time")
-        extra=b.both("from"+tag,tag+"extra")
+        extra=b.both(allow,b.both("from"+tag,tag+"extra"))
         drive=b.both(live,b.either(owner,extra))
         b.swap(tag+"drive","lo","hi",node+"Down")
         b.bias(tag+"biasV","RATE"+tag)
@@ -125,9 +127,17 @@ def vibrato(b, v):
     endpoints(b)
     active=b.both("RUN","GATE")
     if v=="A":
-        armed=b.reg("played","5V",b.clean_edge("noteEdge","GATE"))
-        release=b.both(armed,b.neg("GATE"))
-        active=b.either(b.both(active,b.neg("OFF")),b.both(release,"OFF"))
+        # Mode never clocks a note. Leaving OFF immediately cancels eligibility.
+        enabled=b.both("RUN","OFF")
+        armed=b.reg("played","OFF",b.clean_edge("noteEdge","GATE"),clear=enabled)
+        release=b.both(b.both(armed,b.neg("GATE")),enabled)
+        # Capture expiry independently of the analog store it discharges.
+        expired=b.reg("expired","5V",b.clean_edge("tailEnd","fadeFull"),clear=release)
+        tail=b.both(release,b.neg(expired))
+        active=b.either(b.both(active,b.neg("OFF")),tail)
+        b.div("tailLength","TAIL","R20","R100")
+        b.add("tailDrive","lo","tailLength")
+        b.ramp("fade",tail,"tailDrive","top",n=4)
     b.div("delayDial","WAIT","R100","R100")
     b.add("startLevel","delayDial",("TIME","R1M"))
     waiting=b.ramp("waitLevel",active,"lo","startLevel")
@@ -153,12 +163,7 @@ def vibrato(b, v):
     b.part("veeClamp","rack","C47460","discrete","Protect VCA on loss of VEE",
            "SS14 anode VEE, cathode ground")
     if v=="A":
-        b.div("tailLength","TAIL","R20","R100")
-        b.add("tailDrive","lo","tailLength")
-        done=b.ramp("fade",b.both(release,"OFF"),"tailDrive","top",n=4)
-        expired=b.latch("expired",b.both(done,release),b.neg(release))
         terms.append((b.inv1("fadeMinus","fade"),"R51"))
-        active=b.both(active,b.neg(expired))
     b.invert("atten",terms,"R20")
     b.cell("gainCell","centred","atten","mod VG","R100")
     b.rc("modGain","R10","mod to mod VG",12)
@@ -173,13 +178,12 @@ def contour(b, v):
     b.div("hand","DRIVE","R100","R100")
     b.div("jack","MOVE","R100","R100")
     b.add("demand","hand","jack")
-    b.div("bandBase","hi","R1M","R10")
-    b.add("band","bandBase",("BRAKE","R1M"))
+    b.add("band","bottom",("BRAKE","R1M"))
     b.inv1("negative","demand")
     pos=b.compare("positive","demand","band")
     neg=b.compare("negativeGo","negative","band")
     b.store("POS",2)
-    b.compare("speedOpen","SPEED","GND")
+    b.compare("speedOpen","SPEED","bottom")
     if v=="B":
         high,low=direction(b,"POS","GND")
         up=b.either(b.both("TURN","notPOSDown"),b.both(b.neg("TURN"),pos))

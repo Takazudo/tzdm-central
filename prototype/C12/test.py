@@ -6,6 +6,7 @@ import math
 from collections import Counter
 from copy import deepcopy
 from .build import ROOT, API, catalog, check_circuit
+from . import regressions
 
 
 def quadrature(rate, reverse=False):
@@ -83,7 +84,7 @@ FLOORS={
     56:[(9,2,5,0,0,4,0,2),(10,2,5,0,0,4,0,2),(10,2,5,0,0,4,0,3)],
     57:[(9,2,3,0,1,4,0,2),(10,2,3,0,1,4,0,2),(11,2,3,0,2,5,0,3)],
     58:[(9,2,2,0,2,8,2,3),(10,2,2,0,2,8,2,3),(10,2,2,0,2,8,2,3)],
-    59:[(10,1,2,1,0,4,0,2),(12,1,2,1,0,8,1,2),(11,1,2,1,0,6,0,2)],
+    59:[(10,1,2,1,0,4,0,2),(12,1,2,1,0,8,2,2),(11,1,2,1,0,6,0,2)],
     60:[(10,0,3,0,0,2,0,3),(11,0,3,0,0,2,0,3),(11,0,3,0,0,2,0,3)]
 }
 
@@ -103,6 +104,7 @@ def audit():
         pop=r["population"]
         check_circuit(r,identities[k])
         API["reconcile"](r,plans[k])
+        regressions.check(k,plans[k],pop)
         items={i:l for l in pop["lines"] for i in l["instances"]}
         counts=Counter(l["order_code"] for l in items.values())
         uses=Counter()
@@ -143,6 +145,7 @@ def audit():
         assert r["calculations"][-4]["result"]<20
         with (ROOT/(k+".csv")).open() as f:
             assert Counter(x["instance"] for x in csv.DictReader(f))==Counter(items.keys())
+    regressions.reject_faults(plans,rows)
     for field in ("needs","channels","links","lines"):
         wrong=deepcopy(rows[0])
         wrong["population"][field].pop()
