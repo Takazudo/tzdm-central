@@ -141,7 +141,26 @@ def interface_contract(row):
         assert controls["tSOURCE"]["states"]==["FDR","EXT"]
         assert controls["oHIT"]["function"]=="Pulse per rank"
         assert [controls[f"iCV{i}"]["normal"] for i in range(1,5)]==["0 V"]*4
-    elif row["key"]=="P009-B":
+    elif row["key"].startswith("P008-"):
+        forced=row["key"]=="P008-B"
+        assert ("iRETURN" in controls)==forced
+        expected="accepted move including forced return" if forced else "accepted clocked move"
+        assert controls["oHIT"]["function"]=="Pulse per "+expected, row["key"]
+    elif row["key"].startswith("P009-"):
+        _,value=logic_graph(row)
+        for i in range(4):
+            name=f"BIT{i}"
+            bit=controls["t"+name]
+            assert bit["label"]==name and bit["states"]==["LO","HI"], (row["key"],name)
+            assert bit["function"]==f"Target absent / present for age {i}"
+            assert bit["range"]=="Open / grounded sense"
+            # Open pulls the RC high, ground pulls it low. NAND inverts before XOR.
+            for target,level in enumerate((1,0)):
+                pins={name+"RC":level}
+                assert value(name,**pins)==target
+                for stored in (0,1):
+                    assert value(f"miss{i}",**pins,**{f"Q{i}":stored})==(stored!=target)
+    if row["key"]=="P009-B":
         knob=controls["kMIN"]
         assert (knob["label"],knob["role"],knob["range"])==("MIN","continuous","0…5 V")
         assert not knob["centre_zero"] and not knob["states"]
@@ -151,10 +170,16 @@ def interface_contract(row):
 
 
 def interface_mutations(rows):
-    for key in ("P006-B","P009-B"):
+    for key in ("P006-B","P009-B","P008-Core","P008-A","P008-B","P009-Core","P009-A"):
         row=deepcopy(next(r for r in rows if r["key"]==key))
         if key=="P006-B":
             row["patch"]+=" The empty socket introduces a bass rest."
+        elif key.startswith("P008-"):
+            hit=next(c for c in row["controls"] if c["id"]=="oHIT")
+            hit["function"]="Pulse per accepted clocked move" if key=="P008-B" else "Pulse per accepted move including forced return"
+        elif key in ("P009-Core","P009-A"):
+            bit=next(c for c in row["controls"] if c["id"]=="tBIT2")
+            bit["states"]=["0","1"] if key=="P009-Core" else ["HI","LO"]
         else:
             knob=next(c for c in row["controls"] if c["id"]=="kMIN")
             knob["function"]+=", ticks at 0 to 4 agreements"
@@ -163,7 +188,7 @@ def interface_mutations(rows):
         except AssertionError:
             continue
         raise AssertionError("accepted contradictory interface for "+key)
-    print("PASS rejected a silent EXT rank and a five-tick MIN scale")
+    print("PASS rejected silent EXT, stepped MIN, three incorrect HIT descriptions and numeric or reversed BIT legends")
 
 
 def check():
