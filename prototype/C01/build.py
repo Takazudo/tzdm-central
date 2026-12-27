@@ -6,7 +6,7 @@ from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
 from .parts import API, ROOT, Build
 from .engines import controller, canon, stair, lands
-from .interface import surface, finish
+from .interface import SWITCH, surface, finish
 from .studies import story, CASES
 
 CPU = """RP2354B, 12 MHz crystal, proposed 48 MHz system. Limit image to 256 KiB of 2 MB flash and state to 16 KiB of 520 kB SRAM including a 64 × 16 byte event queue. Timestamp to 1 µs and budget 480 cycles per 10 µs service interval. Reject overflow or latency over 10 µs by muting and restarting. Scan switches at 1 kHz, require eight equal reads. ADC when used takes 12 nominal bits, 3.2 V full scale. Use 20 ksamples/s aggregate, discarding first conversion after channel changes. DAC unnecessary, analog switching preserves continuous levels. Rack only. Hold outputs idle through stable power and 200 ms reference soak. RUN button resets, hold BOOT on reset for ROM recovery. Qualify target-voltage SWD readback before operation. No image supplied."""
@@ -159,6 +159,13 @@ def numbers(row):
             *(c["result"] for c in row["calculations"][-2:])],missing
 
 
+def state_text(control):
+    if not control["states"]:
+        return control["lamp"] or "—"
+    meanings = SWITCH[control["id"][1:].rstrip("12345")]
+    return " → ".join(control["states"]) + " (" + " → ".join(meanings) + ")"
+
+
 def report(row,title):
     key=row["key"]
     s=int(key[1:4])
@@ -205,7 +212,7 @@ def report(row,title):
           "## Playing surface", "Keep every printed legend identical to its editable source label. Toggle meanings below run from open sense to grounded sense. Verify lever direction on samples.",
           table(["ID","Legend","Role","Priority","Action","Range","Normal","Load","States or lamp","Instance"],
                 [[c["id"],c["label"],c["role"],c["priority"],c["function"],c["range"],c["normal"],c["load"],
-                  c["lamp"] or " → ".join(c["states"]) or "—",c["instance"]] for c in row["controls"]]),
+                  state_text(c),c["instance"]] for c in row["controls"]]),
           "## Calculated limits",*checks,DETAIL[s],extra.get(key,""),
           table(["Quantity","Expression","Result","Assumption"],[(c["subject"],c["formula"],str(c["result"])+" "+c["units"],c["assumptions"]) for c in row["calculations"]]),
           "## First experiment",exp["risk"],exp["procedure"],"Proposed pass condition. "+exp["criterion"],
