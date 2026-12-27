@@ -38,8 +38,8 @@ def harmonic(d):
     d.flow('drive','multiply','x negativex')
     d.flow('drive','draw','x')
     if d.b:
-        d.front('iX','multiply','Replace the second factor only. A grounded plug kills both products.','±5 V',normal='x through 1 kΩ')
-        d.part('drive','normalLimit','k','x to X jack normal via protected feed',8)
+        d.front('iX','multiply','Replace the second factor only. A grounded plug kills both products.','±5 V',normal='x through 1.5 kΩ')
+        d.part('drive','normalLimit','f','x to X jack normal via protected feed',24)
         d.flow('drive','face','xNormal')
     product(d,'multiply','x','X' if d.b else 'x','ground','S')
     d.divider('multiply','cancel','negativex','rba','ground','ba')
@@ -124,7 +124,7 @@ def vowel(d):
     d.front('kBREATH','source','Turn toward filtered noise from external saw','dry to air',ends=('IN','air'))
     excite='BREATH'
     if d.b:
-        d.front('iWHISP','source','High fades to full air, low restores BREATH','0–5 V, hold 50 ms')
+        d.front('iWHISP','source','High fades to full air, low restores BREATH','0–5 V, hold 100 ms')
         d.part('source','slewR','a','WHISP logic to ramp')
         d.part('source','slewC','u','ramp to ground')
         d.buffer('source','ramp','g')

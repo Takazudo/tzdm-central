@@ -78,6 +78,10 @@ class Bank:
     def local(self,block,i,code,kind,role,terminals,**kw):
         if code in REGISTER:
             fields,sources,gaps=API['candidate'](code)
+            if any(s['verdict']=='CONFIRMED - distributor identity only' for s in sources):
+                fields['assembly']='standard'
+                fields['rationale']='Propose JLCPCB Standard using the dated code and reviewed package. Confirm process acceptance before use.'
+                gaps=[g for g in gaps if g['field']!='assembly']
             fields['gaps']=gaps
         else:
             fields,sources=PARTS[code]
@@ -145,7 +149,13 @@ class Bank:
             priority='patch'
         elif tag=='o':
             self.call('audio','face',c,control=c)
-            self.flow(b,'face',signal)
+            # Use a single driven conductor for a tap that also feeds a panel divider.
+            tap={'EVEN':'E','ODD':'O','HIGH':'B3','BAND':'ORDER' if self.a else 'SLOPE',
+                 'STAIR':'CODE' if self.a else 'linear','MIX':'BLEND',
+                 'CLIP':'postOut' if self.a or self.b else 'hard'}.get(signal,signal)
+            description+=' · driver takes '+tap
+            if not any(edge['signal']==tap for edge in self.crossings):
+                self.flow(b,'face',tap)
             load='1.5 kΩ source, ≥100 kΩ, ≤1 nF'
             normal='Continuous even when unloaded, normal isolated'
             priority='patch'
@@ -173,7 +183,7 @@ class Bank:
                     self.part('face',c+'Lamp','j',c+' E to ground',10)
                     self.local('face',c+'Reverse','C2500','discrete','reverse lamp return',c+' E to 1, B to 3, 2 isolated')
                     self.stage('face',c+' lamp plus buffered wiper, minus E, output B')
-                    lamp='Positive audio half cycles at wiper, dark on silence. 2.2 kΩ sense.'
+                    lamp='Positive wiper half cycles and DC. Dark at zero, 2.2 kΩ sense.'
                 self.local('face',c,'C17590043' if tag=='s' else 'C5830005','front',role,pins,control=c)
                 self.buffer('face',c+' wiper',signal)
                 load=('10' if tag=='s' else '100')+' kΩ track between driven ends'
@@ -204,7 +214,23 @@ class Bank:
                 self.local(b,i,code,'ic',fam,pins,allocation=alloc,rails=rails,programming=None)
                 if fam=='white':
                     self.local(b,'seat','C72129','socket','noise chip socket','Match 1–8 and notch to NOISE2',installed=i)
-        # Carry each unique crossing once. Repeat returns at the end of partial groups.
+        # A front buffer can feed both a local track and an engine input.
+        # Do not draw a fictitious output back from the engine on that conductor.
+        driven={e['signal'] for e in self.crossings if e['source']=='face'}
+        for edge in self.crossings.copy():
+            if edge['signal'] in driven and edge['destination']=='face':
+                self.crossings.remove(edge)
+                self.edges.remove(edge)
+        # A purely local signal never needs to travel through an otherwise idle pin.
+        local={'P037-A':{'SLOPE'}, 'P038-Core':{'IN'},'P038-A':{'IN'},'P038-B':{'IN'},
+               'P040-B':{'RETURN'}}
+        if self.key.startswith('P039'):
+            local[self.key]={'BLEND'}
+        for edge in self.crossings.copy():
+            if edge['signal'] in local.get(self.key,set()):
+                self.edges.remove(edge)
+                self.crossings.remove(edge)
+        # Carry each unique crossing once. Vacant contacts remain isolated.
         nets=list(dict.fromkeys(e['signal'] for e in self.crossings))
         for k in range(0,len(nets),3):
             link='bus'+str(k//3+1)

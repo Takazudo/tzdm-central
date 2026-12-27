@@ -5,36 +5,31 @@
       "mpn": "SSI2164S-TU",
       "package": "16-lead SOP, 150 mil",
       "suffix": "SSI2164S-TU",
-      "supplier": "Thonk",
-      "order_code": null,
+      "supplier": "Electrokit",
+      "order_code": "4101 9303",
       "value_spec": "four exponential current cells",
       "rating": "±4 to ±18 V",
       "tolerance": "−33 mV/dB nominal, 0.07 dB matching typical at unity",
-      "assembly": "unresolved",
-      "rationale": "Class AB with at least 20 kΩ input and series compensation. Check tracking at the proposed frequencies. Seek Global Sourcing or consignment of verified tube material.",
+      "assembly": "global",
+      "rationale": "Seek Global Sourcing against the exact tube SKU, then consignment if accepted. Check packing before selection.",
       "gaps": [
         {
-          "field": "order_code",
-          "consequence": "The shop SKU Ecomp_Chip_SSI_2164_Red allows different packing. Tube identity is unproven.",
-          "resolve": "Obtain exact SSI2164S-TU label and lot evidence."
-        },
-        {
-          "field": "assembly",
-          "consequence": "No tube feeder or consignment acceptance.",
-          "resolve": "Confirm tube intake before specifying a build."
+          "field": "tube qualification",
+          "consequence": "A split lot may not retain the requested tube packing.",
+          "resolve": "Confirm original label, feeder intake and assembly route."
         }
       ]
     },
     [
       {
-        "id": "local-ssi-shop",
+        "id": "local-ssi-order",
         "authority": "supplier",
-        "url": "https://www.thonk.co.uk/shop/ssi2164/",
-        "revision": "listing 2026-12-27",
-        "locator": "SKU and packing text",
+        "url": "https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier",
+        "revision": "listing read 2026-12-27",
+        "locator": "SOP-16 heading, manufacturer, SKU and MPN rows",
         "date": "2026-12-27",
-        "conditions": "Family listing only. Tape or tube possible.",
-        "verdict": "UNSOURCED"
+        "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2164S-TU · package=16-lead SOP, 150 mil · supplier=Electrokit · order_code=4101 9303 · SOP-16 by listing, width from maker drawing",
+        "verdict": "CONFIRMED - distributor identity only"
       },
       {
         "id": "local-src-ssi2164s-tu-ds",
@@ -466,6 +461,11 @@
           "field": "rating",
           "consequence": "Limits, draw and dip restart unspecified.",
           "resolve": "Verify 4.75–5.25 V, 10 mA allocation and cold restart with maker before trial."
+        },
+        {
+          "field": "brand",
+          "consequence": "Storefront names Microchip. The catalog identifies the programmed part by Electric Druid.",
+          "resolve": "Confirm labelled programmed part, DIP body and pin version before intake."
         }
       ]
     },
@@ -484,9 +484,9 @@
         "id": "local-src-noise2-product",
         "url": "https://electricdruid.net/product/noise2-white-pink-generator/",
         "authority": "supplier",
-        "date": "2026-12-23",
-        "revision": "NOISE2 live listing read 2026-12-23",
-        "locator": "Section: price table and stock line",
+        "date": "2026-12-27",
+        "revision": "listing reviewed 2026-12-27",
+        "locator": "NOISE2 heading and SKU, MCU brand field",
         "conditions": "manufacturer=Electric Druid · mpn=NOISE2 · package=DIP-8, programmed chip · supplier=Electric Druid · order_code=NOISE2 · Listing identity only · fact-noise2-orderable-identity, fact-noise2-procurement",
         "verdict": "CONFIRMED - distributor identity only"
       },
