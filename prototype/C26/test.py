@@ -29,6 +29,8 @@ def check():
         for c in controls:
             f = front[c["id"]]
             assert f["instance"] == c["instance"] and f["normal"] == c["normal"]
+            if c["id"].startswith("t"):
+                assert [f["up"], f["down"]] == c["states"]
             if "--panel" in sys.argv:
                 adapter.check_profile(c["id"], adapter.KINDS[c["role"]], f["mpn"], False)
         pop = row["population"]
@@ -60,7 +62,24 @@ def check():
         "wrong package",
         lambda r, p: next(l for l in p["lines"] if l["mpn"] == "TMUX6112PWR").update(mpn="dual"),
     )
-    print("PASS 15 reports, 277 front matches and 8 fault injections")
+    reject(
+        "reversed REV semantics",
+        lambda r, p: next(c for c in r["controls"] if c["id"] == "tREV")["states"].reverse(),
+        "P130-B",
+    )
+    reject(
+        "preload tied to wrong supply",
+        lambda r, p: next(x for x in p["needs"] if x["id"] == "logicPreload").update(
+            terminals="3V2 to ground"
+        ),
+    )
+    reject(
+        "underloaded regulator",
+        lambda r, p: next(
+            x for x in r["calculations"] if x["subject"] == "Regulator minimum output load"
+        ).update(result=0.62),
+    )
+    print("PASS 15 reports, 277 front matches and 11 fault injections")
 
 
 if __name__ == "__main__":

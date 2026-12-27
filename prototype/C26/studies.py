@@ -9,8 +9,8 @@ CASES = {
         (
             "Catch the phrase between 2 and 6. Feed LEFT to a drum, then lower TURN6 to let the row escape.",
             "One stop toggles direction twice while the clock is paused.",
-            "Enter 3 moving right with 2 and 6 raised. Pause 30 s on 6. Then lower both and test both end wraps.",
-            "Visit 4,5,6,5,4,3,2,3. RIGHT sounds through 6, LEFT through 2. No extra event during pause. Wrap 7→1 and 1→7 without reversing.",
+            "Start on 3 heading right. Keep TURN2 and TURN6 raised for all eight visits, pausing CLK low for 30 s after landing on 6. Resume with both still raised. Separately reset with no turns and clock seven times. Then reset with only TURN2 raised, clock to 2, lower TURN2 after the landing and clock twice more.",
+            "Visit 4,5,6,5,4,3,2,3 with RIGHT,RIGHT,RIGHT,LEFT,LEFT,LEFT,LEFT,RIGHT and no extra event during the pause. The separate forward run visits 2,3,4,5,6,7,1 on RIGHT. The reverse run visits 2,1,7 on RIGHT,LEFT,LEFT. Neither free wrap reverses travel.",
             "Shortest landing delay scenario",
             "220 × 0.94 × 0.40",
             82.72,
@@ -90,8 +90,8 @@ CASES = {
         (
             "Stop midway through a step. Lift BRAKE on the upbeat so the next clock finishes it.",
             "Stopping clears the fractional part or lets an old gate leak.",
-            "After three half pulses assert BRAKE during the open gate and hold across eight clocks. Release then send one half pulse.",
-            "Gate low within 150 µs of qualified brake, hold at 2 with +0.5 saved, next edge reaches 3 without TURN.",
+            "Use 100 ms external periods, WIDTH 20 ms and calibrated +2.55 V. For the residual trial, start from reset and clock three times, assert BRAKE 5 ms after the third rise with GATE already low, hold across eight clocks, release 10 ms before the next rise and clock once. For the cancellation trial, reset again and clock twice. Verify GATE rises after the second clock, assert BRAKE 5 ms after that clock while GATE is high and hold for two clocks.",
+            "Residual trial holds at 2 with +0.5 saved and no events for eight clocks. The first released edge reaches 3 with GATE and no TURN. Cancellation trial must first show a high gate at 2 with zero residual, then low within 150 µs of qualified BRAKE. No pulse or move while held. A missing initial gate fails.",
             "Retained motion",
             "3 × 0.5 − 1",
             0.5,
@@ -547,7 +547,11 @@ def report(row, b):
     p = qty["OPA4197IPWR"]
     cmp = qty["LM393BIPWR"]
     sw = qty["TMUX6112PWR"]
-    logic = 14 if cpu else 18
+    gates = sum(call["recipe"] == "gate" for call in b.plan["calls"])
+    # Each grounded collector and the dedicated preload can draw 1.14 mA.
+    # 0.18 mA divider, 9 mA bias screen, 1.5 mA reserve. Keep the logic-only
+    # instrument on its separate envelope, including the two lit lamps.
+    logic = (1068 + 114 * (gates + 1)) / 100 if cpu else 18
     converter = 30 if cpu else 0
     ref = round(1.4 + 0.64 * b.n + 0.065 * sum(c.startswith("k") for c in b.controls), 3)
     load = 4
@@ -585,6 +589,60 @@ def report(row, b):
             "80% of provisional 50 °C PTC hold, steady state only",
         ],
     ]
+    if cpu:
+        calcs.extend(
+            [
+                [
+                    "Regulator minimum output load",
+                    "4.75 / (4.7 × 1.02) + 4.75 / (30 × 1.02)",
+                    round(4.75 / (4.7 * 1.02) + 4.75 / (30 * 1.02), 5),
+                    "mA",
+                    "Ignore collector loads, allow ±2% resistance including drift. Check against 1 mA.",
+                ],
+                [
+                    "Regulator maximum output load",
+                    f"({gates} + 1) × 1.14 + 0.18",
+                    round((gates + 1) * 1.14 + 0.18, 3),
+                    "mA",
+                    "All collectors low, divider and preload. Compare to 40 mA.",
+                ],
+                [
+                    "Regulator input budget",
+                    f"({gates} + 1) × 1.14 + 0.18 + 9 + 1.5",
+                    logic,
+                    "mA",
+                    "Output loads plus bias and reserve, all from positive rail",
+                ],
+                [
+                    "Minimum pin 8 voltage",
+                    f"11.3 − 0.102 × {logic}",
+                    round(11.3 - 0.102 * logic, 4),
+                    "V",
+                    "Assumed protected rail and 102 Ω hot filter. Check at least 7 V.",
+                ],
+                [
+                    "Logic filter dissipation",
+                    f"0.102 × {logic}²",
+                    round(0.102 * logic**2, 3),
+                    "mW",
+                    "80 mW design ceiling",
+                ],
+                [
+                    "Preload dissipation",
+                    "5.25² / (4.7 × 0.98)",
+                    round(5.25**2 / (4.7 * 0.98), 4),
+                    "mW",
+                    "80 mW design ceiling",
+                ],
+                [
+                    "Regulator junction screen",
+                    f"50 + 12 × {logic} × 0.115",
+                    round(50 + 12 * logic * 0.115, 3),
+                    "°C",
+                    "12 V upper input, all input power as heat, 115 °C/W. Compare to 125 °C.",
+                ],
+            ]
+        )
     for rail, draw in [("positive", plus), ("negative", minus)]:
         calcs.append(
             [
@@ -677,7 +735,7 @@ def report(row, b):
         chart.append(f'  {src} -->|"{label}"| {dst}')
     graph = "\n".join(chart)
     rails = (
-        "The +5 V allocation covers up to five 4.7 kΩ pulls (5.65 mA), threshold divider (0.2 mA), regulator (6 mA) and reserve. The 30 mA buck input allocation includes 50 mA downstream at 4.5 V, 80% efficiency and 11.3 V input (24.9 mA plus 5.1 mA reserve). Allow 30 mA core and I/O, 2 mA lamp, 5 mA pulls, 3 mA control switching and 10 mA reserve. Check 4.49 V from 0.765 × (1 + 48.7/10), Schottky isolation and LDO 3.208 V from 0.8 × (1 + 3.01/1). At 4.2 V LDO input allow 50 mW heat."
+        f"The logic supply has {gates} comparator pull-ups and its own permanent 4.7 kΩ load at pin 1. Count the threshold divider once. The processor, toggles and step lamps draw from 3V2. Check the [regulator limits and bias assumptions](evidence.md#processor-regulator-load) for both gate extremes. The 30 mA buck input allocation includes 50 mA downstream at 4.5 V, 80% efficiency and 11.3 V input (24.9 mA plus 5.1 mA reserve). Allow 30 mA core and I/O, 2 mA lamp, 5 mA pulls, 3 mA control switching and 10 mA reserve. Check 4.49 V from 0.765 × (1 + 48.7/10), Schottky isolation and LDO 3.208 V from 0.8 × (1 + 3.01/1). At 4.2 V LDO input allow 50 mW heat."
         if cpu
         else "Within the logic budget allow 6 mA regulator overhead, 4 mA lamps, 4 mA comparator pulls, 1.7 mA for seven raised TURN inputs (7 × 5.25 / 21.78 kΩ), 0.2 mA divider and 2.1 mA CMOS margin. Verify transient RC charging and fanout."
     )
@@ -723,7 +781,7 @@ At V{b.n} set to 4 V, the active follower drives {("S"+str(b.n))} through 1 kΩ.
 
 The allocations use 6 mA per quad including parked channels, 25 µA per switch package per rail, {load} mA for signal, ladder and cable drive, {logic} mA through the +5 V regulator and 1 mA per comparator package. These are design ceilings to test. The reference allocation is {ref} mA including 1.4 mA overhead, 0.64 mA per worst-case track and 0.065 mA per knob. {rails}
 
-At 12 V input the regulator power bound is {12 * logic} mW, about {12 * logic * 0.115:.1f} °C rise at 115 °C/W. One saturated short adds up to 12/1.485 mA to either rail, bringing positive demand to {plus + 12 / 1.485:.3f} mA. A hot fuse with little margin may trip. Reject sustained heating, folded rails or failure to recover after removal. Multiple shorts and power sequencing remain open.
+At 12 V input the regulator power bound is {12 * logic:g} mW, about {12 * logic * 0.115:.1f} °C rise at 115 °C/W. One saturated short adds up to 12/1.485 mA to either rail, bringing positive demand to {plus + 12 / 1.485:.3f} mA. A hot fuse with little margin may trip. Reject sustained heating, folded rails or failure to recover after removal. Multiple shorts and power sequencing remain open.
 
 ## Falsifying experiment
 

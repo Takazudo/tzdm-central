@@ -292,6 +292,19 @@ class Build:
         )
         self.call("power", "rack", "bus")
         self.call("logic", "rack", "logic")
+        if self.cpu:
+            self.rc(
+                "logicPreload",
+                "rack",
+                "C99782",
+                "regulator minimum load",
+                "logic.ic pin 1 (+5 V) to ground, independent of collectors",
+            )
+            self.blocks[0]["topology"] += ", local regulator with permanent 4.7 kΩ preload"
+            self.plan["local"][-1].update(
+                reason="The CPU and lamps run on 3V2. Maintain UA78L05ACDR load even with all collectors high.",
+                test="Verify 1–40 mA at pin 1 and 4.75–5.25 V across static gate patterns, reset and temperature.",
+            )
         self.call("threshold", "sense", "threshold")
         self.path("rack", "time", "VCC" if self.cpu else "5V", "power")
         self.path("rack", "time", "GND", "return")

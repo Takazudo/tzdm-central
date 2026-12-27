@@ -13,15 +13,24 @@ def pendulum():
         caught = bool(mask & (1 << (landing - 1)))
         parity = (direction < 0) ^ caught ^ kick
         assert (-1 if parity else 1) == direction * (-1 if caught else 1) * (-1 if kick else 1)
-    pos, direction = 3, 1
-    visits = []
-    for _ in range(8):
-        pos = 1 + (pos - 1 + direction) % 7
-        visits.append((pos, direction, pos in (2, 6)))
-        if visits[-1][2]:
-            direction = -direction
-    assert [x[0] for x in visits] == [4, 5, 6, 5, 4, 3, 2, 3]
-    assert [(p, d) for p, d, hit in visits if hit] == [(6, 1), (2, -1)]
+
+    def trace(pos, direction, stops):
+        visits = []
+        for raised in stops:
+            if raised is None:  # no rising edge during the pause
+                continue
+            pos = 1 + (pos - 1 + direction) % 7
+            visits.append((pos, direction))
+            if pos in raised:
+                direction = -direction
+        return visits
+
+    pair = {2, 6}
+    visits = trace(3, 1, [pair] * 3 + [None] + [pair] * 5)
+    assert visits == [(4, 1), (5, 1), (6, 1), (5, -1), (4, -1), (3, -1), (2, -1), (3, 1)]
+    assert trace(3, 1, [pair] * 3 + [None] + [set()] * 5)[-1] == (1, -1)
+    assert trace(1, 1, [set()] * 7) == [(i, 1) for i in (2, 3, 4, 5, 6, 7, 1)]
+    assert trace(1, 1, [{2}, set(), set()]) == [(2, 1), (1, -1), (7, -1)]
     assert 10 * 0.94 * 0.4 > 2 + 0.34
     assert 7 * 5.25 / 21.78 < 1.7
     assert 4.61 * (22.22 + 1.01 + 0.5) * 0.1 < 12
@@ -73,6 +82,24 @@ def treadle():
                 last = step
                 visits.append(pos)
         assert (visits, turns) == expected
+
+    # Two independent analytical timelines. Half travel completes on
+    # even clocks only. Times in µs, relative to the first rise.
+    def gate_trial(n):
+        rise = (n - 1) * 100_000
+        brake = rise + 5_000
+        latest_move = (n - n % 2 - 1) * 100_000
+        gate_on = latest_move + 100 + 10 + 1000
+        natural_end = gate_on + 20_000
+        high_at_brake = gate_on <= brake < natural_end
+        # 100 µs service bound plus 50 µs scheduling uncertainty.
+        actual_end = min(natural_end, brake + 100 + 50)
+        return (n * 0.5) % 1, high_at_brake, actual_end - brake
+
+    residual, high, delta = gate_trial(3)
+    assert residual == 0.5 and not high and delta < 0
+    residual, high, delta = gate_trial(2)
+    assert residual == 0 and high and 0 < delta <= 150
     assert 5 / 1.0047 > 4.94
     assert 10.25**2 / (4700 * 0.99) < 0.8 * 0.0625
     for x in (2.55, 0, -2.55, -5):
@@ -115,6 +142,20 @@ def cut_map():
 
 
 def electrical():
+    # At high collectors, even the five-gate circuit could be below 1 mA.
+    assert 5 / 30 + 5 * 5 / 54.7 < 1
+    for gates in range(2, 6):
+        for v, load, divider in product((4.75, 5.25), (0.98, 1.02), (0.98, 1.02)):
+            for low in range(gates + 1):
+                # High collectors still feed 50 kΩ attenuators. Omit their
+                # contribution for the floor and short each pull for ceiling.
+                floor = v / (4.7 * load) + v / (30 * divider)
+                estimate = floor + low * v / (4.7 * load) + (gates - low) * v / (54.7 * load)
+                ceiling = (gates + 1) * 1.14 + 0.18
+                assert 1 < floor <= estimate <= ceiling < 40
+                draw = ceiling + 10.5
+                assert 11.3 - 0.102 * draw > 7 and 0.102 * draw**2 < 80
+                assert 50 + 12 * draw * 0.115 < 125
     assert math.exp(-80 / (7.5 * 1.05)) < 4e-5
     assert 24**2 / 1485 < 0.8 * 0.5
     assert 5 * 1220 / 991220 < 0.00616

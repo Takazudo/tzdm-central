@@ -124,9 +124,9 @@ At 12 V input the regulator power bound is 216 mW, about 24.8 °C rise at 115 °
 
 **Risk** · One stop toggles direction twice while the clock is paused.
 
-Enter 3 moving right with 2 and 6 raised. Pause 30 s on 6. Then lower both and test both end wraps.
+Start on 3 heading right. Keep TURN2 and TURN6 raised for all eight visits, pausing CLK low for 30 s after landing on 6. Resume with both still raised. Separately reset with no turns and clock seven times. Then reset with only TURN2 raised, clock to 2, lower TURN2 after the landing and clock twice more.
 
-**Proposed pass condition** · Visit 4,5,6,5,4,3,2,3. RIGHT sounds through 6, LEFT through 2. No extra event during pause. Wrap 7→1 and 1→7 without reversing.
+**Proposed pass condition** · Visit 4,5,6,5,4,3,2,3 with RIGHT,RIGHT,RIGHT,LEFT,LEFT,LEFT,LEFT,RIGHT and no extra event during the pause. The separate forward run visits 2,3,4,5,6,7,1 on RIGHT. The reverse run visits 2,1,7 on RIGHT,LEFT,LEFT. Neither free wrap reverses travel.
 
 ## Board interfaces
 
