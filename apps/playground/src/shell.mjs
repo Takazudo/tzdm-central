@@ -6,6 +6,8 @@ import { adjust } from '@tzdm/editor/commands'
 import { createAudioPort } from '@tzdm/web-audio/session'
 import { byId, rackView, valueText } from './rack.mjs'
 import { pickup, plugs } from './plugs.mjs'
+import { placement } from './placement.mjs'
+import { moduleMenu } from './modules.mjs'
 import { gestures } from './gestures.mjs'
 import { notes } from './notes.mjs'
 
@@ -25,10 +27,11 @@ const power = byId('power'), canvas = byId('strip').querySelector('canvas')
 const ctx = canvas.getContext('2d')
 const fine = () => byId('fine').ariaPressed === 'true'
 const wiring = plugs(session, view, { say, error, dismiss })
-const input = gestures(session, view, { context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
+const modulesUI = moduleMenu(session, PANEL_INDEX, { show, el, button, actions, command, partList })
+const input = gestures(session, view, { placing: placement(session, view, say), context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
 let selected, returnTo, message, probe, lastRevision, previousPhase
 const state = () => session.state
-const locked = () => state().pending || state().gesture?.kind === 'plug' || state().audio.phase === 'starting'
+const locked = () => state().pending || ['plug', 'move'].includes(state().gesture?.kind) || state().audio.phase === 'starting'
 
 function error(reason) {
   if (reason?.name === 'AbortError') return
@@ -88,7 +91,7 @@ function dismiss(restore = true) {
 }
 
 function show(heading, content, origin, compact = false) {
-  if (state().gesture?.kind === 'plug') input.cancel()
+  if (['plug', 'move'].includes(state().gesture?.kind)) input.cancel()
   const previous = sheet.hidden ? document.activeElement : returnTo
   dismiss(false)
   returnTo = origin ?? previous
@@ -221,7 +224,10 @@ function tap(item, first) {
 }
 
 function context(item, module, quick = false) {
-  if (!item) return module ? partList(module) : menu()
+  if (!item) {
+    if (!module) return menu()
+    return state().mode === 'physical' ? modulesUI.detail(module) : partList(module)
+  }
   select(item)
   if (item.param) return valueEditor(item)
   const { part, reason } = item
@@ -345,6 +351,7 @@ function help() {
     el('p', 'Start with the volume low. Lesson 01 loops. For 02, hold a note with a finger, Space or Enter. Panic mutes the rack. Resume explicitly. Escape stops audio.'),
     el('p', 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
     el('p', 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
+    el('p', 'Drag a blank face to move it. Amber marks locked panels or shifted neighbours. In Modules choose Move, use arrows for HP and Enter to place. Add a row for more space.'),
     el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Use B-MULT to split, or a mixer to combine.'),
     el('p', 'Press Enter on a jack to choose a destination. Use Delete, drop on Unplug or open plug actions to disconnect. Lock cables in Rack actions to prevent rewiring.'),
     el('p', 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
@@ -358,6 +365,7 @@ function menu() {
   const rows = [
     actions(button('Undo', () => command({ type: 'undo' }), !s.undoDepth), button('Redo', () => command({ type: 'redo' }), !s.redoDepth)),
     button('Lessons', choose), button('Controls & jacks', () => partList()),
+    ...(s.mode === 'physical' ? [actions(button('Add module', modulesUI.add), button('Modules', modulesUI.list))] : []),
     button('Monitor output', monitor),
     actions(button('Fit all', () => { dismiss(false); view.fit(true) }), button('Actual size', () => { dismiss(false); view.actual() })),
     button(visible ? 'Hide notes & scope' : 'Show notes & scope', () => { byId('strip').hidden = visible; dismiss() }),

@@ -7,7 +7,7 @@ const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 const centre = (a, b = a) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
 const arrows = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }
 
-export function gestures(session, view, { context, select, edit, reset, error, fine, dismiss, plugs, tap, disambiguate }) {
+export function gestures(session, view, { context, select, edit, reset, error, fine, dismiss, plugs, placing, tap, disambiguate }) {
   const stage = byId('stage')
   const pointers = new Map()
   let active, timer, firstTap, tapTimer
@@ -25,6 +25,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     return view.ports.get(ids?.[0])
   }
   function clear() {
+    placing.clear()
     plugs.clear()
     clearTimeout(timer)
     active = null
@@ -142,6 +143,13 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       item, id: e.pointerId, start, last: start, threshold: e.pointerType === 'touch' ? 8 : 4,
       module: e.target.closest('.face')?.dataset.instance,
     }
+    if (!item && g.module && session.state.mode === 'physical') {
+      const face = e.target.closest('.face')
+      const p = session.state.active.layout.rack.placements.find(p => p.id === g.module)
+      const left = view.slot(start, 0)?.left
+      if (left !== undefined) g.offset = left - p.left
+      g.face = face
+    }
     const target = item?.hit ?? stage
     target.focus({ preventScroll: true })
     select(item)
@@ -200,6 +208,11 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     }
     if (g.item?.param) return moveControl(g, p, e.shiftKey)
     if (g.item) { g.moved = true; return }
+    if (g.offset !== undefined) {
+      if (!g.face.isConnected) return cancel()
+      try { placing.move(g, p) } catch (reason) { cancel(); error(reason) }
+      return
+    }
     g.nav = true
     const after = [...pointers.values()]
     const a = centre(...before), b = centre(...after)
@@ -218,6 +231,12 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     if (g.plug) {
       if (g.ticket) plugs.drop(g, point(e))
       else if (g.plug.revision === session.state.revision && g.item.hit.isConnected) tap(g.item, g.picking)
+      clear()
+      return
+    }
+    if (g.face) {
+      if (g.ticket) placing.drop(g, point(e))
+      else if (g.face.isConnected) context(null, g.module)
       clear()
       return
     }

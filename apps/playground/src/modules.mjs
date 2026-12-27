@@ -1,0 +1,137 @@
+import { descriptor, limits } from '@tzdm/contracts/rack-v3'
+import { reduce } from '@tzdm/editor/commands'
+
+export function moduleMenu(session, index, { show, el, button, actions, command, partList }) {
+  const rack = () => session.state.active
+  const layout = () => rack().layout.rack
+  const module = id => rack().sound.modules.find(m => m.id === id)
+  const width = id => index.faces[module(id).variant].hp
+  const position = id => layout().placements.find(p => p.id === id)
+  const title = id => module(id).model + ' · ' + id
+  const place = p => p.row + ' · ' + p.left + ' HP'
+
+  function addRow() {
+    const rows = layout().rows
+    let i = 1
+    while (rows.some(r => r.id === 'row-' + i)) ++i
+    command({ type: 'addRow', id: 'row-' + i, hp: 84, u: 3 })
+  }
+  function list() {
+    show('Modules', [
+      actions(button('Add module', add), button('Add 84 HP row', addRow, layout().rows.length >= limits.rows)),
+      ...layout().placements.map(p => button(title(p.id) + ' · ' + place(p) + (p.locked ? ' · locked' : ''), () => detail(p.id))),
+    ])
+  }
+  function add() {
+    const search = el('input')
+    search.type = 'search'
+    search.ariaLabel = search.placeholder = 'Find a module'
+    const choices = descriptor.registry.map(({ code, variant: v, model }) =>
+      button(v.model + ' · revision ' + model.revision + ' · ' + v.hp + ' HP · ' + v.units + 'U',
+        () => choose({ type: 'add', code }, v.units), rack().sound.modules.length >= limits.modules))
+    search.oninput = () => {
+      for (const choice of choices) choice.hidden = !choice.textContent.toLowerCase().includes(search.value.toLowerCase())
+    }
+    show('Add module', [search, ...choices, button('Add 84 HP row', addRow, layout().rows.length >= limits.rows)])
+  }
+  function detail(id) {
+    const p = position(id)
+    show(title(id), [
+      el('p', place(p) + ' · ' + width(id) + ' HP wide' + (p.locked ? ' · locked' : '')),
+      actions(button('Move', () => choose({ type: 'move', id }), p.locked),
+        button('Duplicate', () => choose({ type: 'duplicate', id }), rack().sound.modules.length >= limits.modules)),
+      button(p.locked ? 'Unlock placement' : 'Lock placement', () => command({ type: 'lock', id, locked: !p.locked })),
+      button('Controls & jacks', () => partList(id)),
+      button('Remove…', () => remove(id), p.locked),
+    ])
+  }
+  function remove(id) {
+    const { sound, bindings } = rack()
+    const incident = address => address?.startsWith(id + '.')
+    const edges = sound.cables.filter(c => incident(c.from) || incident(c.to))
+    const blocked = session.state.cablesLocked && edges.length
+    show('Remove ' + id + '?', [
+      ...edges.map(c => el('p', 'Disconnect ' + c.from + ' → ' + c.to)),
+      ...[...bindings.macros, ...bindings.legacy].filter(b => incident(b.target)).map(b => el('p', 'Deactivate ' + b.target)),
+      ...(incident(sound.monitor) ? [el('p', 'Silence monitor · ' + sound.monitor)] : []),
+      ...(blocked ? [el('p', 'Unlock cables first')] : []),
+      actions(button('Keep', () => detail(id)), button('Remove module', () => command({ type: 'remove', id }), !!blocked)),
+    ])
+  }
+
+  function choose(action, units = 3) {
+    const { rows, placements } = layout()
+    const moving = action.type === 'move'
+    const original = position(action.id)
+    const row = el('select')
+    row.ariaLabel = 'Rack row'
+    for (const r of rows) {
+      const option = new Option(r.id + ' · ' + r.u + 'U · ' + r.hp + ' HP', r.id)
+      option.disabled = r.u !== units
+      row.add(option)
+    }
+    row.value = original?.row ?? rows.find(r => r.u === units)?.id ?? ''
+    if (!row.value) return show('No compatible row', [button('Add 84 HP row', addRow, rows.length >= limits.rows)])
+    const hp = el('input')
+    hp.type = 'number'
+    hp.min = 0
+    hp.step = 1
+    hp.ariaLabel = 'Left HP'
+    const peers = el('select')
+    peers.ariaLabel = 'Neighbour'
+    const summary = el('p')
+    summary.setAttribute('role', 'status')
+    const commit = button('Place module', () => command(edit()))
+    commit.className = 'apply'
+    const positions = rack().layout.diagram.positions
+    let y = 0
+    while (positions.some(p => p.x === 0 && p.y === y)) y += 320
+    function edit() {
+      return { ...action, row: row.value, left: hp.valueAsNumber, ...(moving ? {} : { x: 0, y }) }
+    }
+    function preview() {
+      commit.disabled = true
+      try {
+        if (!hp.validity.valid || !Number.isInteger(hp.valueAsNumber)) throw Error()
+        const next = reduce(rack(), edit())
+        const shifts = next.layout.rack.placements.filter(p => position(p.id) && (!moving || p.id !== action.id) && p.left !== position(p.id).left)
+        summary.textContent = [place(edit()), ...shifts.map(p => p.id + ' → ' + p.left + ' HP')].join(' · ')
+        commit.disabled = false
+      } catch (reason) {
+        summary.textContent = reason.code === 'LOCKED' ? 'Locked neighbour' : 'Choose a whole HP with room for every panel'
+      }
+    }
+    const beside = after => {
+      const p = position(peers.value)
+      hp.value = p.left + (after ? width(p.id) : 0)
+      preview()
+    }
+    const before = button('Before', () => beside(false)), after = button('After', () => beside(true))
+    function reset() {
+      peers.replaceChildren()
+      let end = 0
+      for (const p of placements.filter(p => p.row === row.value).sort((a, b) => a.left - b.left)) {
+        if (moving && p.id === action.id) continue
+        peers.add(new Option(title(p.id), p.id))
+        end = p.left + width(p.id)
+      }
+      before.disabled = after.disabled = peers.disabled = !peers.length
+      hp.value = moving && row.value === original.row ? original.left : end
+      preview()
+    }
+    row.onchange = reset
+    hp.oninput = preview
+    hp.onkeydown = e => {
+      if (e.key === 'Enter') commit.click()
+      if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault()
+        hp.stepUp(e.key === 'ArrowLeft' ? -1 : 1)
+        preview()
+      }
+    }
+    reset()
+    show('Place · ' + (action.id ?? descriptor.registry.find(t => t.code === action.code).variant.model),
+      [row, el('p', 'Left HP · starts at 0'), hp, summary, commit, peers, actions(before, after)])
+  }
+  return { list, detail, add }
+}

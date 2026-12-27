@@ -70,10 +70,13 @@ export function rackView(session, index) {
   // viewport for that document only. A v3 file stores a numeric snapshot.
   const views = new WeakMap()
   let width, height, topology, source, camera, wire, connections
+  const faces = new Map()
+  let rows, anchors
   function mount(rack) {
+    faces.clear()
     world.replaceChildren()
     items.clear()
-    const anchors = new Map()
+    anchors = new Map()
     ports.clear()
     // Keep all four sources reachable, including after the last unplug.
     const rail = rack.sound.modules.length > 0
@@ -99,17 +102,37 @@ export function rackView(session, index) {
     }
     let next = 0
     const layout = rack.layout?.rack
+    let top = 16
+    const panelHeight = Object.values(index.faces)[0].h
+    rows = (layout?.rows ?? []).map(row => {
+      const h = row.u === 3 ? panelHeight : panelHeight / 3
+      const entry = { ...row, top, h }
+      top += h + 12
+      return entry
+    })
+    if (rail && rows.length) height = top - 12
+    for (const row of rows) {
+      const guide = element('div', 'row-guide', world)
+      guide.dataset.units = row.u
+      box(guide, 0, row.top, row.hp * 5.08, row.h)
+    }
     for (const module of rack.sound.modules) {
       const face = index.faces[module.variant]
       const placement = layout?.placements.find(p => p.id === module.id)
       const row = layout?.rows.findIndex(r => r.id === placement.row) ?? 0
       const x = (placement?.left ?? next) * 5.08
-      const y = (rail ? 16 : 0) + row * (face.h + 12)
+      const y = rows[row]?.top ?? 16
       next += face.hp
       width = Math.max(width, x + face.w)
       height = Math.max(height, y + face.h)
       const node = element('div', 'face', world)
       node.dataset.instance = module.id
+      if (placement) {
+        faces.set(module.id, { node, placement })
+        node.classList.add(placement.locked ? 'locked' : 'movable')
+        node.setAttribute('role', 'group')
+        node.ariaLabel = module.id + (placement.locked ? ' · locked' : ' · drag to move')
+      }
       box(node, x, y, face.w, face.h)
       const img = element('img', '', node)
       img.src = '/playground' + face.asset.path
@@ -130,7 +153,7 @@ export function rackView(session, index) {
     if (!width) {
       width = 60
       height = 12
-      element('div', 'empty', world).textContent = 'Empty rack · Choose a lesson'
+      element('div', 'empty', world).textContent = 'Empty rack · Add a module or choose a lesson'
     }
     box(world, 0, 0, width, height)
     for (const item of items.values()) if (item.hit.dataset.port) ports.set(item.part.address, item)
@@ -183,6 +206,39 @@ export function rackView(session, index) {
       if (value !== item.value) position(item, value)
     }
   }
+  // Keep the world origin fixed throughout the preview. Move real faces
+  // and their cable anchors together without remounting a single control.
+  function previewLayout(layout, moving) {
+    world.classList.toggle('placing', !!moving)
+    for (const [id, { node, placement }] of faces) {
+      const p = layout?.placements.find(p => p.id === id) ?? placement
+      const x = p.left * 5.08, y = rows.find(r => r.id === p.row).top
+      const changed = p.left !== placement.left || p.row !== placement.row
+      node.classList.toggle('ghost', moving === id)
+      node.classList.toggle('shifted', changed && moving !== id)
+      box(node, x, y)
+    }
+    const moved = new Set()
+    for (const [address, { module, part }] of ports) {
+      const face = faces.get(module)
+      if (!face) continue
+      const anchor = anchors.get(address)
+      const x = parseFloat(face.node.style.left) + part.x
+      const y = parseFloat(face.node.style.top) + part.y
+      if (anchor.x !== x || anchor.y !== y) moved.add(anchor)
+      Object.assign(anchor, { x, y })
+    }
+    wire.reposition(moved)
+  }
+
+  const onStage = point => stage.contains(document.elementFromPoint(point.x, point.y))
+  function slot(point, offset) {
+    const rect = world.getBoundingClientRect(), scale = camera.zoom * 4.5
+    const y = (point.y - rect.y) / scale
+    const row = rows.find(r => y >= r.top && y <= r.top + r.h)
+    if (!row || !onStage(point)) return null
+    return { row: row.id, left: (point.x - rect.x) / (scale * 5.08) - offset }
+  }
   function viewport() {
     const w = stage.clientWidth, h = stage.clientHeight
     const side = matchMedia('(max-height: 510px)').matches
@@ -220,14 +276,14 @@ export function rackView(session, index) {
     }, false, persist)
   }
   // Keep auto-pan out of the acknowledged document until a real drop.
-  function edgeScroll({ x, y }) {
+  function edgeScroll({ x, y }, placing = false) {
     const r = stage.getBoundingClientRect(), w = world.getBoundingClientRect()
     const step = (p, lo, hi, start, end) => {
       if (p < lo + 24) return Math.min(8, Math.max(0, lo + 24 - start))
       if (p > hi - 24) return -Math.min(8, Math.max(0, end - hi + 24))
       return 0
     }
-    const dx = step(x, r.left, r.right, w.left, w.right)
+    const dx = step(x, r.left, r.right, w.left, placing ? w.left + Math.max(width, ...rows.map(r => r.hp * 5.08)) * camera.zoom * 4.5 : w.right)
     const dy = step(y, r.top, r.bottom, w.top, w.bottom)
     if (Math.max(Math.abs(dx), Math.abs(dy)) < .1) return false
     navigate(dx, dy, 1, undefined, false)
@@ -241,7 +297,7 @@ export function rackView(session, index) {
     }
   }
   new ResizeObserver(() => views.get(source).fitted ? fit(true) : set(camera)).observe(stage)
-  return { items, ports, render, navigate, fit, reveal, edgeScroll,
+  return { items, ports, render, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
     get wire() { return wire },
     snapshot: () => views.get(source),
     restore: saved => saved.fitted ? fit() : set(saved.camera),
