@@ -16,19 +16,21 @@ Rest a finger on WIDTH while crossing the seam in timing. With WINDOW at 20 ms s
 
 Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
-Compact saves 3 HP against the 10 HP sketch and 5 HP against Play.
+The first 6 HP pass kept the two jack columns straight at 5.06 and 18.65 mm, with WINDOW and WIDTH at 8 and 22 mm and MATCH shifted 6.84 mm right. It cleared the generator and motion checks, yet only 0.0328 mm separated the nearest straight lead from MATCH and 0.058 mm from CLEAR. The selected 6 HP arrangement moves the players outwards and steps the two shared sockets inward. Read MATCH first on the left, then CLEAR 3 mm lower on the right. Both names now have over 0.5 mm to a straight lead.
+
+Compact saves 4 HP against the 10 HP sketch and 6 HP against Play.
 
 [Signal diagram and 8 front roles](../../C05/P021-Core.md) · [Parts](../../C05/P021-Core.csv) · [Paired movements and signal paths](study.json) · [Drawing review](../review.md)
 
-### Compact · 7 HP
+### Compact · 6 HP
 
 Read each drummer vertically, from SOLO through its input. Keep the result and clear pair low. The short sideways move from WINDOW to WIDTH saves space but can change pulse length by mistake.
 
-Dress the two players straight down and find the reset by its black nut beside MATCH. Below the top row read each name above and to the right of its socket.
+Dress the drummer leads down the outside edges. Read each lower lane name inward from its socket. Find red MATCH above and left of black CLEAR.
 
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1:1 sheet](Compact-print.svg)
 
-35.16 × 128.5 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
+30.0 × 128.5 mm · architecture/dimensions.mdx · project panel table
 
 ### Play · 12 HP
 
@@ -46,30 +48,29 @@ Both arrangements retain the same named controls, states and signal branches. Th
 
 | Screen | Compact | Play |
 | --- | --- | --- |
-| adjacent | iA / neighbour · 0.7 / 0.05 | iA / neighbour · 1 / 0.05 |
-| body | iCLEAR / support · 0.77 / 0.05 | iA / support · 1.15 / 0.05 |
-| column | iA / oMATCH · 16 / 13.68 | iA / iB · 40 / 13.68 |
-| drape | oSOLOA / sWINDOW · 16.4782 / 0.1 | oMATCH / sWINDOW · 12.5 / 0.1 |
+| adjacent | iA / neighbour · 0.6 / 0.05 | iA / neighbour · 1 / 0.05 |
+| body | iA / support · 0.75 / 0.05 | iA / support · 1.15 / 0.05 |
+| column | iA / oMATCH · 15 / 13.68 | iA / iB · 40 / 13.68 |
+| drape | oSOLOA / sWINDOW · 15.3762 / 0.1 | oMATCH / sWINDOW · 12.5 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | sWINDOW WINDOW / sWIDTH WIDTH · 6.0236 / 0.05 | sWINDOW WINDOW / oSOLOA SOLOA · 1.8936 / 0.05 |
-| legend | oMATCH MATCH / oMATCH · 0.612003 / 0.05 | oSOLOB SOLOB / oSOLOB · 0.597106 / 0.05 |
-| motion | sWIDTH / sWINDOW · 10.3 / 0.1 | sWIDTH / sWINDOW · 21.9923 / 0.1 |
-| pitch | sWIDTH / sWINDOW · 17 / 9.7 | — |
-| plug | iA / iB · 5.6 / 0.1 | iA / oSOLOA · 6 / 0.1 |
+| label | oMATCH MATCH / iCLEAR CLEAR · 1.176 / 0.05 | sWINDOW WINDOW / oSOLOA SOLOA · 1.8936 / 0.05 |
+| legend | iCLEAR CLEAR / oMATCH · 0.484999 / 0.05 | oSOLOB SOLOB / oSOLOB · 0.597106 / 0.05 |
+| motion | sWIDTH / sWINDOW · 7.3 / 0.1 | sWIDTH / sWINDOW · 21.9923 / 0.1 |
+| pitch | sWIDTH / sWINDOW · 14 / 9.7 | — |
+| plug | iCLEAR / oMATCH · 3.53662 / 0.1 | iA / oSOLOA · 6 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | iA / iB · 5.6 / 0.1 | iA / oSOLOA · 6 / 0.1 |
-| screw | oMATCH / M3-2 · 6.5 / 0.05 | sWINDOW / M3-1 · 9.59806 / 0.05 |
-| span | sWINDOW / sWIDTH · 70.0822 / 0 | sWINDOW / sWIDTH · 16.8113 / 0 |
-| strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.495 / 0 |
-| support | jack shoulders · 35.6 / 12 | jack shoulders · 81.5843 / 12 |
+| reach | sWIDTH / sWINDOW · 3 / 0.1 | iA / oSOLOA · 6 / 0.1 |
+| screw | oMATCH / M3-2 · 9.5 / 0.05 | sWINDOW / M3-1 · 9.59806 / 0.05 |
+| span | sWINDOW / sWIDTH · 71.4404 / 0 | sWINDOW / sWIDTH · 16.8113 / 0 |
+| strip | M3 / rail · 2.435 / 0 | M3 / rail · 2.495 / 0 |
+| support | jack shoulders · 36.6742 / 12 | jack shoulders · 81.5843 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
 
 ### Narrower attempts
 
-The first panel with enough support area for the rear rectangles alone is 4 HP. Keep y and all hardware sizes fixed. Compress only x centres in proportion to trial width. Even with the Play order at 6 HP, column fails at iA / oSOLOA · 0 / 13.68 mm. Other groupings could change the result.
+The first panel with enough support area for the rear rectangles alone is 4 HP. Keep y and all hardware sizes fixed. Compress only x centres in proportion to trial width. Even with the Play order at 5 HP, column fails at iA / oSOLOA · 0 / 13.68 mm. Other groupings could change the result.
 
 | HP | Compact trial | Actual / required mm |
 | --- | --- | --- |
-| 4 | same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iA / iB fails column. | 0 / 13.68 |
-| 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iA / neighbour fails adjacent. | -0.9471 / 0.05 |
-| 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iA / neighbour fails adjacent. | -0.1365 / 0.05 |
+| 4 | same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / oMATCH fails column. | 3 / 13.68 |
+| 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR CLEAR / oMATCH fails legend. | -1.31109 / 0.05 |

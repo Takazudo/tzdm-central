@@ -16,11 +16,13 @@ With leads in both stroke jacks, flip KEY2 twice and verify the original outer p
 
 Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
-Compact saves 4 HP against the 12 HP sketch and 6 HP against Play.
+The former 8 HP layout also fits at 7 HP without shrinking the timer pitch. Leaving the jacks in place gives CLEAR only 0.068 mm to the nearest lead. Moving both columns left by 2.5 mm preserves at least 0.3956 mm across all names. At the next size down, two fader grips beside the key stack need at least 5.55 + 11.10 + 10.10 + 4.55 = 31.30 mm across their overlapping strokes. That exceeds the 30 mm available at 6 HP for this grouping.
+
+Compact saves 5 HP against the 12 HP sketch and 7 HP against Play.
 
 [Signal diagram and 13 front roles](../../C05/P024-B.md) · [Parts](../../C05/P024-B.csv) · [Paired movements and signal paths](study.json) · [Drawing review](../review.md)
 
-### Compact · 8 HP
+### Compact · 7 HP
 
 Scan the vertical key column while holding LIMIT. STEP and CLEAR occupy a separate last row below the binary results.
 
@@ -28,7 +30,7 @@ Take A and B downward. Keep RESET apart from the performance leads so a swap can
 
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1:1 sheet](Compact-print.svg)
 
-40.3 × 128.5 mm · architecture/dimensions.mdx · project panel table
+35.16 × 128.5 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 ### Play · 14 HP
 
@@ -46,10 +48,10 @@ Both arrangements retain the same named controls, states and signal branches. Th
 
 | Screen | Compact | Play |
 | --- | --- | --- |
-| adjacent | sLIMIT / neighbour · 1.5 / 0.05 | iA / neighbour · 1 / 0.05 |
+| adjacent | tKEY1 / neighbour · 0.66 / 0.05 | iA / neighbour · 1 / 0.05 |
 | body | oCLEAR / support · 0.77 / 0.05 | iA / support · 1.15 / 0.05 |
 | column | iA / iB · 16 / 13.68 | iA / iB · 28 / 13.68 |
-| drape | oBUSY / tKEY3 · 6.82967 / 0.1 | oPASS / tKEY1 · 8.5 / 0.1 |
+| drape | iRESET / sLIMIT · 7.30718 / 0.1 | oPASS / tKEY1 · 8.5 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | tKEY3 A / tKEY3 KEY3 · 0.53 / 0.05 | tKEY3 A / tKEY3 KEY3 · 0.53 / 0.05 |
 | legend | tKEY1 A / tKEY1 · 0.05 / 0.05 | tKEY1 A / tKEY1 · 0.05 / 0.05 |
@@ -58,19 +60,18 @@ Both arrangements retain the same named controls, states and signal branches. Th
 | plug | iA / oPASS · 5.6 / 0.1 | iA / oPASS · 6 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | tKEY1 / tKEY2 · 0.6 / 0.1 | tKEY1 / tKEY2 · 4.5 / 0.1 |
-| screw | tKEY1 / M3-1 · 2.31928 / 0.05 | oSTEP / M3-2 · 10.5 / 0.05 |
+| screw | tKEY1 / M3-1 · 2.3 / 0.05 | oSTEP / M3-2 · 10.5 / 0.05 |
 | span | tKEY1 / tKEY3 · 66.6 / 0 | tKEY2 / sLIMIT · 34.6043 / 0 |
-| strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.515 / 0 |
+| strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.515 / 0 |
 | support | jack shoulders · 50.4714 / 12 | jack shoulders · 85.5102 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
 
 ### Narrower attempts
 
-The first panel with enough support area for the rear rectangles alone is 4 HP. Keep y and all hardware sizes fixed. Compress only x centres in proportion to trial width. Even with the Play order at 7 HP, column fails at iA / oPASS · 0 / 13.68 mm. Other groupings could change the result.
+The first panel with enough support area for the rear rectangles alone is 4 HP. Keep y and all hardware sizes fixed. Compress only x centres in proportion to trial width. Even with the Play order at 6 HP, column fails at iA / oPASS · 0 / 13.68 mm. Other groupings could change the result.
 
 | HP | Compact trial | Actual / required mm |
 | --- | --- | --- |
 | 4 | same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iA / oPASS fails column. | 0 / 13.68 |
-| 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). sLIMIT / sOPEN fails reach. | -3.5558 / 0.1 |
-| 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). sLIMIT / sOPEN fails reach. | -2.067 / 0.1 |
-| 7 | same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sLIMIT / sOPEN fails reach. | -0.5305 / 0.1 |
+| 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). sLIMIT / sOPEN fails reach. | -2.4675 / 0.1 |
+| 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). sLIMIT / sOPEN fails reach. | -0.7611 / 0.1 |

@@ -98,7 +98,7 @@ def panel(key, play):
     a, b = v == "A", v == "B"
     points, offsets = [], []
 
-    def put(name, x, y, group, inverted=False, shift=0):
+    def put(name, x, y, group, inverted=False, shift=0, rise=5.95):
         if name == "-":
             return
         points.append(dict(control=name, x=round(x, 3), y=y, group=group,
@@ -106,16 +106,29 @@ def panel(key, play):
         if shift:
             # Keep short names close to their own jack. Long names need the
             # full gap between two hanging leads. POLL has no lead above it.
-            if name != "iPOLL":
+            if name != "iPOLL" and shift > 0:
                 left = art.text(0, 0, name[1:], 2.4).bounds[0]
                 shift = min(shift, round(2.4-left, 2))
-            offsets.append(dict(control=name, dx=shift, dy=-5.95))
+            offsets.append(dict(control=name, dx=shift, dy=-rise))
 
     def bank(names, x, y, step, group):
         for i, name in enumerate(names.split()):
             put(name, x+i*step, y, group, name.startswith("s") and i % 2)
 
-    if n != 25:
+    if n == 21 and not play and not b:
+        # Let the two drummer cables fall outside the shared decision.
+        # Point the lane names inward, then stagger the two longer names.
+        hp = 6
+        put("oSOLOA", 5.6, 63 if a else 78, "Player A")
+        put("oSOLOB", 24.4, 63 if a else 78, "Player B")
+        put("iA", 5.6, 78 if a else 93, "Player A", shift=3.28)
+        put("iB", 24.4, 78 if a else 93, "Player B", shift=-3.2)
+        if a:
+            put("oLEAD", 5.6, 93, "A first", shift=5.7)
+            put("oLAG", 24.4, 93, "B first", shift=-5.1)
+        put("oMATCH", 8.4, 108, "Decision", shift=4.55, rise=6.45)
+        put("iCLEAR", 21.6, 111, "Reset", shift=-4.1, rise=6.45)
+    elif n != 25:
         ports = PATCH[key][play].split()
         rows = len(ports)//2
         if play:
@@ -126,7 +139,7 @@ def panel(key, play):
                     "Source and control" if column == 0 else "Results", shift=7.8 if row else 0)
         else:
             hp = {21: 7, 22: 7 if b else 6, 23: 11 if a else 9 if b else 7,
-                  24: 6 if v == "Core" else 9 if a else 8}[n]
+                  24: 6 if v == "Core" else 9 if a else 7}[n]
             for i, name in enumerate(ports):
                 row, column = divmod(i, 2)
                 x = (5.2, 18.9)[column] if hp == 6 else 5.7+15.6*column+(hp-7)*2.5
@@ -143,7 +156,7 @@ def panel(key, play):
         elif b:
             bank("sWINA sWINB sWIDTH", 6, 40, 11.55, "A and B waits then pulse")
         else:
-            bank("sWINDOW sWIDTH", 9, 32.5 if a else 40, 17, "Meet then sustain")
+            bank("sWINDOW sWIDTH", 8, 32.5 if a else 40, 14, "Meet then sustain")
     elif n == 22:
         if play:
             bank("sEXPIRE sLENGTH", 39, 44, 15.5, "Deadline and duration")

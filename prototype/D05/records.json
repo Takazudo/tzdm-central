@@ -11,63 +11,63 @@
     "layouts": [
       {
         "id": "Compact",
-        "hp": 7,
-        "width_mm": 35.16,
+        "hp": 6,
+        "width_mm": 30.0,
         "height_mm": 128.5,
-        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "width_source": "architecture/dimensions.mdx · project panel table",
         "parts": [
           {
             "control": "oSOLOA",
-            "x": 5.7,
-            "y": 79,
-            "group": "Pair 1",
+            "x": 5.6,
+            "y": 78,
+            "group": "Player A",
             "rotation": 0
           },
           {
             "control": "oSOLOB",
-            "x": 21.3,
-            "y": 79,
-            "group": "Pair 1",
+            "x": 24.4,
+            "y": 78,
+            "group": "Player B",
             "rotation": 0
           },
           {
             "control": "iA",
-            "x": 5.7,
-            "y": 95,
-            "group": "Pair 2",
+            "x": 5.6,
+            "y": 93,
+            "group": "Player A",
             "rotation": 0
           },
           {
             "control": "iB",
-            "x": 21.3,
-            "y": 95,
-            "group": "Pair 2",
+            "x": 24.4,
+            "y": 93,
+            "group": "Player B",
             "rotation": 0
           },
           {
             "control": "oMATCH",
-            "x": 5.7,
-            "y": 111,
-            "group": "Pair 3",
+            "x": 8.4,
+            "y": 108,
+            "group": "Decision",
             "rotation": 0
           },
           {
             "control": "iCLEAR",
-            "x": 21.3,
+            "x": 21.6,
             "y": 111,
-            "group": "Pair 3",
+            "group": "Reset",
             "rotation": 0
           },
           {
             "control": "sWINDOW",
-            "x": 9,
+            "x": 8,
             "y": 40,
             "group": "Meet then sustain",
             "rotation": 0
           },
           {
             "control": "sWIDTH",
-            "x": 26,
+            "x": 22,
             "y": 40,
             "group": "Meet then sustain",
             "rotation": 180
@@ -77,28 +77,28 @@
           {
             "check": "adjacent",
             "pair": "iA / neighbour",
-            "actual_mm": 0.7,
+            "actual_mm": 0.6,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
           {
             "check": "body",
-            "pair": "iCLEAR / support",
-            "actual_mm": 0.77,
+            "pair": "iA / support",
+            "actual_mm": 0.75,
             "required_mm": 0.05,
             "basis": "109.8 high support inset 0.1 per side"
           },
           {
             "check": "column",
             "pair": "iA / oMATCH",
-            "actual_mm": 16.0,
+            "actual_mm": 15.0,
             "required_mm": 13.68,
             "basis": "jack column pitch"
           },
           {
             "check": "drape",
             "pair": "oSOLOA / sWINDOW",
-            "actual_mm": 16.478167,
+            "actual_mm": 15.376243,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -111,36 +111,36 @@
           },
           {
             "check": "label",
-            "pair": "sWINDOW WINDOW / sWIDTH WIDTH",
-            "actual_mm": 6.0236,
+            "pair": "oMATCH MATCH / iCLEAR CLEAR",
+            "actual_mm": 1.176,
             "required_mm": 0.05,
             "basis": "separate label boxes"
           },
           {
             "check": "legend",
-            "pair": "oMATCH MATCH / oMATCH",
-            "actual_mm": 0.612003,
+            "pair": "iCLEAR CLEAR / oMATCH",
+            "actual_mm": 0.484999,
             "required_mm": 0.05,
             "basis": "legend vs swept silhouette"
           },
           {
             "check": "motion",
             "pair": "sWIDTH / sWINDOW",
-            "actual_mm": 10.3,
+            "actual_mm": 7.3,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
           {
             "check": "pitch",
             "pair": "sWIDTH / sWINDOW",
-            "actual_mm": 17.0,
+            "actual_mm": 14.0,
             "required_mm": 9.7,
             "basis": "no zero-room MIX4 exception"
           },
           {
             "check": "plug",
-            "pair": "iA / iB",
-            "actual_mm": 5.6,
+            "pair": "iCLEAR / oMATCH",
+            "actual_mm": 3.536617,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
@@ -153,36 +153,36 @@
           },
           {
             "check": "reach",
-            "pair": "iA / iB",
-            "actual_mm": 5.6,
+            "pair": "sWIDTH / sWINDOW",
+            "actual_mm": 3.0,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
           {
             "check": "screw",
             "pair": "oMATCH / M3-2",
-            "actual_mm": 6.5,
+            "actual_mm": 9.5,
             "required_mm": 0.05,
             "basis": "full Ø6 head sweep vs hand or hardware"
           },
           {
             "check": "span",
             "pair": "sWINDOW / sWIDTH",
-            "actual_mm": 70.082239,
+            "actual_mm": 71.440352,
             "required_mm": 0,
             "basis": "remaining two-finger span at opposite stops"
           },
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.475,
+            "actual_mm": 2.435,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 35.6,
+            "actual_mm": 36.674242,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -202,7 +202,7 @@
         "print": "P021-Core/Compact-print.svg",
         "grouping": "Read each drummer vertically, from SOLO through its input. Keep the result and clear pair low. The short sideways move from WINDOW to WIDTH saves space but can change pulse length by mistake.",
         "reach": "Read each drummer vertically, from SOLO through its input. Keep the result and clear pair low. The short sideways move from WINDOW to WIDTH saves space but can change pulse length by mistake. Rest a finger on WIDTH while crossing the seam in timing. With WINDOW at 20 ms send A at 0 and 10 ms, B at 15 ms. Expect MATCH at 15 and SOLOA at 30. Exchange sources for SOLOB. Reject a second rim, an early solo or a wider pulse.",
-        "cable_path": "Dress the two players straight down and find the reset by its black nut beside MATCH. Below the top row read each name above and to the right of its socket."
+        "cable_path": "Dress the drummer leads down the outside edges. Read each lower lane name inward from its socket. Find red MATCH above and left of black CLEAR."
       },
       {
         "id": "Play",
@@ -396,35 +396,24 @@
     "rejections": [
       {
         "hp": 4,
-        "why": "same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iA / iB fails column.",
+        "why": "same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / oMATCH fails column.",
         "limit": {
           "check": "column",
-          "pair": "iA / iB",
-          "actual_mm": 0.0,
+          "pair": "iCLEAR / oMATCH",
+          "actual_mm": 3.0,
           "required_mm": 13.68,
           "basis": "jack column pitch"
         }
       },
       {
         "hp": 5,
-        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iA / neighbour fails adjacent.",
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR CLEAR / oMATCH fails legend.",
         "limit": {
-          "check": "adjacent",
-          "pair": "iA / neighbour",
-          "actual_mm": -0.9471,
+          "check": "legend",
+          "pair": "iCLEAR CLEAR / oMATCH",
+          "actual_mm": -1.311085,
           "required_mm": 0.05,
-          "basis": "continuous obstacle flush to either module seam"
-        }
-      },
-      {
-        "hp": 6,
-        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iA / neighbour fails adjacent.",
-        "limit": {
-          "check": "adjacent",
-          "pair": "iA / neighbour",
-          "actual_mm": -0.1365,
-          "required_mm": 0.05,
-          "basis": "continuous obstacle flush to either module seam"
+          "basis": "legend vs swept silhouette"
         }
       }
     ],
@@ -432,7 +421,7 @@
     "width_history": "P021-Core/study.json",
     "gesture": "Play a low drum from SOLOA, a thin one from SOLOB and a rim from MATCH. Feed A and B a repeating 15 ms flam. Park WIDTH at 2 ms and ride WINDOW up through 15 ms. Listen for the two late drums to give way to a single rim on the second strike.",
     "reject_test": "Rest a finger on WIDTH while crossing the seam in timing. With WINDOW at 20 ms send A at 0 and 10 ms, B at 15 ms. Expect MATCH at 15 and SOLOA at 30. Exchange sources for SOLOB. Reject a second rim, an early solo or a wider pulse.",
-    "selection_reason": "Compact saves 3 HP against the 10 HP sketch and 5 HP against Play. Read each drummer vertically, from SOLO through its input."
+    "selection_reason": "Compact saves 4 HP against the 10 HP sketch and 6 HP against Play. Read each drummer vertically, from SOLO through its input. Keep the staggered MATCH and CLEAR pair to protect both names at 6 HP."
   },
   {
     "version": 1,
@@ -446,77 +435,77 @@
     "layouts": [
       {
         "id": "Compact",
-        "hp": 7,
-        "width_mm": 35.16,
+        "hp": 6,
+        "width_mm": 30.0,
         "height_mm": 128.5,
-        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "width_source": "architecture/dimensions.mdx · project panel table",
         "parts": [
           {
             "control": "oSOLOA",
-            "x": 5.7,
+            "x": 5.6,
             "y": 63,
-            "group": "Pair 1",
+            "group": "Player A",
             "rotation": 0
           },
           {
             "control": "oSOLOB",
-            "x": 21.3,
+            "x": 24.4,
             "y": 63,
-            "group": "Pair 1",
+            "group": "Player B",
             "rotation": 0
           },
           {
             "control": "iA",
-            "x": 5.7,
-            "y": 79,
-            "group": "Pair 2",
+            "x": 5.6,
+            "y": 78,
+            "group": "Player A",
             "rotation": 0
           },
           {
             "control": "iB",
-            "x": 21.3,
-            "y": 79,
-            "group": "Pair 2",
+            "x": 24.4,
+            "y": 78,
+            "group": "Player B",
             "rotation": 0
           },
           {
             "control": "oLEAD",
-            "x": 5.7,
-            "y": 95,
-            "group": "Pair 3",
+            "x": 5.6,
+            "y": 93,
+            "group": "A first",
             "rotation": 0
           },
           {
             "control": "oLAG",
-            "x": 21.3,
-            "y": 95,
-            "group": "Pair 3",
+            "x": 24.4,
+            "y": 93,
+            "group": "B first",
             "rotation": 0
           },
           {
             "control": "oMATCH",
-            "x": 5.7,
-            "y": 111,
-            "group": "Pair 4",
+            "x": 8.4,
+            "y": 108,
+            "group": "Decision",
             "rotation": 0
           },
           {
             "control": "iCLEAR",
-            "x": 21.3,
+            "x": 21.6,
             "y": 111,
-            "group": "Pair 4",
+            "group": "Reset",
             "rotation": 0
           },
           {
             "control": "sWINDOW",
-            "x": 9,
+            "x": 8,
             "y": 32.5,
             "group": "Meet then sustain",
             "rotation": 0
           },
           {
             "control": "sWIDTH",
-            "x": 26,
+            "x": 22,
             "y": 32.5,
             "group": "Meet then sustain",
             "rotation": 180
@@ -526,7 +515,7 @@
           {
             "check": "adjacent",
             "pair": "iA / neighbour",
-            "actual_mm": 0.7,
+            "actual_mm": 0.6,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
@@ -540,14 +529,14 @@
           {
             "check": "column",
             "pair": "iA / oLEAD",
-            "actual_mm": 16.0,
+            "actual_mm": 15.0,
             "required_mm": 13.68,
             "basis": "jack column pitch"
           },
           {
             "check": "drape",
             "pair": "oSOLOA / sWINDOW",
-            "actual_mm": 8.102964,
+            "actual_mm": 7.937697,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -567,29 +556,29 @@
           },
           {
             "check": "legend",
-            "pair": "oLAG LAG / oLAG",
-            "actual_mm": 0.595735,
+            "pair": "iCLEAR CLEAR / oMATCH",
+            "actual_mm": 0.484999,
             "required_mm": 0.05,
             "basis": "legend vs swept silhouette"
           },
           {
             "check": "motion",
             "pair": "sWIDTH / sWINDOW",
-            "actual_mm": 10.3,
+            "actual_mm": 7.3,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
           {
             "check": "pitch",
             "pair": "sWIDTH / sWINDOW",
-            "actual_mm": 17.0,
+            "actual_mm": 14.0,
             "required_mm": 9.7,
             "basis": "no zero-room MIX4 exception"
           },
           {
             "check": "plug",
-            "pair": "iA / iB",
-            "actual_mm": 5.6,
+            "pair": "iCLEAR / oMATCH",
+            "actual_mm": 3.536617,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
@@ -602,8 +591,8 @@
           },
           {
             "check": "reach",
-            "pair": "oSOLOA / sWINDOW",
-            "actual_mm": 5.102964,
+            "pair": "sWIDTH / sWINDOW",
+            "actual_mm": 3.0,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
@@ -617,21 +606,21 @@
           {
             "check": "span",
             "pair": "sWINDOW / sWIDTH",
-            "actual_mm": 70.082239,
+            "actual_mm": 71.440352,
             "required_mm": 0,
             "basis": "remaining two-finger span at opposite stops"
           },
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.475,
+            "actual_mm": 2.435,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 50.471378,
+            "actual_mm": 50.596443,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -651,7 +640,7 @@
         "print": "P021-A/Compact-print.svg",
         "grouping": "Follow A down to LEAD, then move right to LAG under B. Both describe A relative to B. MATCH stays below the directional pair.",
         "reach": "Follow A down to LEAD, then move right to LAG under B. Both describe A relative to B. MATCH stays below the directional pair. Keep the pulse fader still while moving the wait. With all eight leads in, trace both bells and feed one buffered pulse to both inputs. Expect only MATCH on a tie. A direction pulse there would turn timing uncertainty into a false accent.",
-        "cable_path": "Dress the two players straight down and find the reset by its black nut beside MATCH. Below the top row read each name above and to the right of its socket."
+        "cable_path": "Dress the drummer leads down the outside edges. Read each lower lane name inward from its socket. Find red MATCH above and left of black CLEAR."
       },
       {
         "id": "Play",
@@ -859,35 +848,24 @@
     "rejections": [
       {
         "hp": 4,
-        "why": "same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iA / iB fails column.",
+        "why": "same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR / oMATCH fails column.",
         "limit": {
           "check": "column",
-          "pair": "iA / iB",
-          "actual_mm": 0.0,
+          "pair": "iCLEAR / oMATCH",
+          "actual_mm": 3.0,
           "required_mm": 13.68,
           "basis": "jack column pitch"
         }
       },
       {
         "hp": 5,
-        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iA / neighbour fails adjacent.",
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iCLEAR CLEAR / oMATCH fails legend.",
         "limit": {
-          "check": "adjacent",
-          "pair": "iA / neighbour",
-          "actual_mm": -0.9471,
+          "check": "legend",
+          "pair": "iCLEAR CLEAR / oMATCH",
+          "actual_mm": -1.311085,
           "required_mm": 0.05,
-          "basis": "continuous obstacle flush to either module seam"
-        }
-      },
-      {
-        "hp": 6,
-        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iA / neighbour fails adjacent.",
-        "limit": {
-          "check": "adjacent",
-          "pair": "iA / neighbour",
-          "actual_mm": -0.1365,
-          "required_mm": 0.05,
-          "basis": "continuous obstacle flush to either module seam"
+          "basis": "legend vs swept silhouette"
         }
       }
     ],
@@ -895,7 +873,7 @@
     "width_history": "P021-A/study.json",
     "gesture": "Patch the two solos to dry hits and MATCH to a clap. Add a left bell on LEAD and a right bell on LAG. Keep WIDTH at 2 ms and widen WINDOW to 20 ms. Move A from 10 ms ahead of B to 10 ms behind. The clap should remain while the bell changes side.",
     "reject_test": "Keep the pulse fader still while moving the wait. With all eight leads in, trace both bells and feed one buffered pulse to both inputs. Expect only MATCH on a tie. A direction pulse there would turn timing uncertainty into a false accent.",
-    "selection_reason": "Compact saves 5 HP against the 12 HP sketch and 5 HP against Play. Follow A down to LEAD, then move right to LAG under B."
+    "selection_reason": "Compact saves 6 HP against the 12 HP sketch and 6 HP against Play. Follow A down to LEAD, then move right to LAG under B. Keep the staggered MATCH and CLEAR pair to protect both names at 6 HP."
   },
   {
     "version": 1,
@@ -5284,63 +5262,63 @@
     "layouts": [
       {
         "id": "Compact",
-        "hp": 8,
-        "width_mm": 40.3,
+        "hp": 7,
+        "width_mm": 35.16,
         "height_mm": 128.5,
-        "width_source": "architecture/dimensions.mdx · project panel table",
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
         "parts": [
           {
             "control": "iRESET",
-            "x": 8.2,
+            "x": 5.7,
             "y": 63,
             "group": "Pair 1",
             "rotation": 0
           },
           {
             "control": "oBUSY",
-            "x": 23.8,
+            "x": 21.3,
             "y": 63,
             "group": "Pair 1",
             "rotation": 0
           },
           {
             "control": "iA",
-            "x": 8.2,
+            "x": 5.7,
             "y": 79,
             "group": "Pair 2",
             "rotation": 0
           },
           {
             "control": "oPASS",
-            "x": 23.8,
+            "x": 21.3,
             "y": 79,
             "group": "Pair 2",
             "rotation": 0
           },
           {
             "control": "iB",
-            "x": 8.2,
+            "x": 5.7,
             "y": 95,
             "group": "Pair 3",
             "rotation": 0
           },
           {
             "control": "oMISS",
-            "x": 23.8,
+            "x": 21.3,
             "y": 95,
             "group": "Pair 3",
             "rotation": 0
           },
           {
             "control": "oSTEP",
-            "x": 8.2,
+            "x": 5.7,
             "y": 111,
             "group": "Pair 4",
             "rotation": 0
           },
           {
             "control": "oCLEAR",
-            "x": 23.8,
+            "x": 21.3,
             "y": 111,
             "group": "Pair 4",
             "rotation": 0
@@ -5384,8 +5362,8 @@
         "margins": [
           {
             "check": "adjacent",
-            "pair": "sLIMIT / neighbour",
-            "actual_mm": 1.5,
+            "pair": "tKEY1 / neighbour",
+            "actual_mm": 0.66,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
@@ -5405,8 +5383,8 @@
           },
           {
             "check": "drape",
-            "pair": "oBUSY / tKEY3",
-            "actual_mm": 6.829666,
+            "pair": "iRESET / sLIMIT",
+            "actual_mm": 7.307177,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -5469,7 +5447,7 @@
           {
             "check": "screw",
             "pair": "tKEY1 / M3-1",
-            "actual_mm": 2.319278,
+            "actual_mm": 2.3,
             "required_mm": 0.05,
             "basis": "full Ø6 head sweep vs hand or hardware"
           },
@@ -5483,7 +5461,7 @@
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.505,
+            "actual_mm": 2.475,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
@@ -5761,7 +5739,7 @@
         "limit": {
           "check": "reach",
           "pair": "sLIMIT / sOPEN",
-          "actual_mm": -3.5558,
+          "actual_mm": -2.4675,
           "required_mm": 0.1,
           "basis": "simultaneous grip across both strokes"
         }
@@ -5772,18 +5750,7 @@
         "limit": {
           "check": "reach",
           "pair": "sLIMIT / sOPEN",
-          "actual_mm": -2.067,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
-        }
-      },
-      {
-        "hp": 7,
-        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sLIMIT / sOPEN fails reach.",
-        "limit": {
-          "check": "reach",
-          "pair": "sLIMIT / sOPEN",
-          "actual_mm": -0.5305,
+          "actual_mm": -0.7611,
           "required_mm": 0.1,
           "basis": "simultaneous grip across both strokes"
         }
@@ -5793,7 +5760,7 @@
     "width_history": "P024-B/study.json",
     "gesture": "Advance a filter from STEP and trigger a falling envelope with CLEAR. Set A–B–A, LIMIT 300 ms and OPEN 50 ms. Play at 0, 100 and 250 ms. Look for nominal 0.8, 1.6 and 2.4 V before loading. Hold the top through PASS, then return to zero.",
     "reject_test": "With leads in both stroke jacks, flip KEY2 twice and verify the original outer positions. Guard LIMIT throughout. Try A–A for MISS and zero STEP without CLEAR. Let A time out for MISS plus CLEAR. Hold RESET from idle for just one CLEAR.",
-    "selection_reason": "Compact saves 4 HP against the 12 HP sketch and 6 HP against Play. Scan the vertical key column while holding LIMIT."
+    "selection_reason": "Compact saves 5 HP against the 12 HP sketch and 7 HP against Play. Scan the vertical key column while holding LIMIT. Retain the 12 mm timer pitch and move the sockets left to clear the lower legends."
   },
   {
     "version": 1,

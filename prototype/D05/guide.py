@@ -55,6 +55,23 @@ def describe(root, record, alternate):
     saves = old - small["hp"]
     trade = (f"Compact saves {saves} HP against the {old} HP sketch and {large['hp']-small['hp']} HP against Play. "
              f"{note.compact.split('. ')[0]}.")
+    detail = ""
+    if key in ("P021-Core", "P021-A"):
+        detail = ("The first 6 HP pass kept the two jack columns straight at 5.06 and 18.65 mm, "
+                  "with WINDOW and WIDTH at 8 and 22 mm and MATCH shifted 6.84 mm right. "
+                  "It cleared the generator and motion checks, yet only 0.0328 mm separated the nearest "
+                  "straight lead from MATCH and 0.058 mm from CLEAR. The selected 6 HP arrangement moves "
+                  "the players outwards and steps the two shared sockets inward. Read MATCH first on the left, "
+                  "then CLEAR 3 mm lower on the right. Both names now have over 0.5 mm to a straight lead.")
+        trade += " Keep the staggered MATCH and CLEAR pair to protect both names at 6 HP."
+    elif key == "P024-B":
+        detail = ("The former 8 HP layout also fits at 7 HP without shrinking the timer pitch. "
+                  "Leaving the jacks in place gives CLEAR only 0.068 mm to the nearest lead. Moving "
+                  "both columns left by 2.5 mm preserves at least 0.3956 mm across all names. "
+                  "At the next size down, two fader grips beside the key stack need at least "
+                  "5.55 + 11.10 + 10.10 + 4.55 = 31.30 mm across their overlapping strokes. "
+                  "That exceeds the 30 mm available at 6 HP for this grouping.")
+        trade += " Retain the 12 mm timer pitch and move the sockets left to clear the lower legends."
     record.update(gesture=note.patch, reject_test=note.reject, selection_reason=trade)
     count = len(small["parts"])
     out = [f"# {title} · {option}", "", "**Proposed · physical hold · hand and bench tests NOT RUN**", "",
@@ -65,6 +82,8 @@ def describe(root, record, alternate):
         out += [DIAL, ""]
     if number in ("P021", "P023", "P024"):
         out += [LOGIC, ""]
+    if detail:
+        out += [detail, ""]
     out += [trade.split(". ")[0]+".", "", f"[Signal diagram and {count} front roles](../../C05/{key}.md) · "
             f"[Parts](../../C05/{key}.csv) · [Paired movements and signal paths](study.json) · "
             "[Drawing review](../review.md)", ""]
@@ -72,7 +91,10 @@ def describe(root, record, alternate):
         name = layout["id"]
         if name == "Compact":
             cable = CABLE[number]
-            if number != "P025":
+            if key in ("P021-Core", "P021-A"):
+                cable = ("Dress the drummer leads down the outside edges. Read each lower lane name inward "
+                         "from its socket. Find red MATCH above and left of black CLEAR.")
+            elif number != "P025":
                 cable += " Below the top row read each name above and to the right of its socket."
         elif number == "P025":
             cable = "Let the four gate leads fall down the left edge. Dress the results below the two timing hands."
