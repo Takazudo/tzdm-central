@@ -2,7 +2,7 @@
 
 **Proposed · physical hold · hand and bench tests unrun.**
 
-Feed a moving filter from S3 and return it at R3. Patch a gate to BYP. Hold it high across the third HIT and hear dry at OUT. Release during three to uncover the running filter at half mix.
+Feed a moving filter from S3 and return it at R3. Set SEND3 halfway and patch a gate to BYP. Reset with CLK low to select loop one. Hold BYP high through the first HIT (loop two) and the second HIT (loop three). Listen for dry at OUT. Release BYP while lamp 3 is lit, before the third HIT advances to loop four, to hear the running filter at half mix.
 
 BYP changes the monitor while the sends keep rotating. Turning down four mixes on Core would erase their settings.
 

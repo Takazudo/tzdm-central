@@ -42,7 +42,7 @@ NOTES = {
         "Cable all twelve lane sockets. Cross R6 and R1 and point straight to G6. Tie R1 and R2 above the others and check they finish in numeric order. Reject a mid-lap change or a missed G6.",
         "Keep as the direct drum editor. Try near-ties with noisy tracks before relying on repeatability."),
     "P106-A": (
-        "Patch G4 to a clap and FREEZ to a long gate. Begin with R4 highest. Hold the gate through two laps. Lower R4, then exchange R1 and R6 together. Release the gate a beat early and listen for the clap to move from last to first at LAP.",
+        "Patch G4 to a clap and FREEZ to a long gate. Start with R4 more than 32 codes above every other fader so the clap plays last. Hold FREEZ high for two laps. Swap R1 and R6, then lower R4 more than 32 codes below every other fader to clear the tie band. Release FREEZ a beat before the next lap and listen for the clap to play first at LAP.",
         "FREEZ retains an entire order across multiple laps. Core would expose the unfinished fill on the very next pass.",
         "With every lane patched find G6 after crossing the outside caps, then find FREEZ without pulling LAP. Keep the gate high through a boundary. Reject a changed order before a release qualified low at least 100 µs before commit.",
         "Keep for rehearsed fills. A release too close to the boundary can cost another lap."),
@@ -92,7 +92,7 @@ NOTES = {
         "With four loops fitted hold SEND3 halfway and remove R3 without loosening S3 or TAIL. Check the first echo moves out of TAIL when one returns. Reject a wrong plug or a persistent active copy.",
         "Keep for long decays. Check the brief four-return sum during blanking."),
     "P109-B": (
-        "Feed a moving filter from S3 and return it at R3. Patch a gate to BYP. Hold it high across the third HIT and hear dry at OUT. Release during three to uncover the running filter at half mix.",
+        "Feed a moving filter from S3 and return it at R3. Set SEND3 halfway and patch a gate to BYP. Reset with CLK low to select loop one. Hold BYP high through the first HIT (loop two) and the second HIT (loop three). Listen for dry at OUT. Release BYP while lamp 3 is lit, before the third HIT advances to loop four, to hear the running filter at half mix.",
         "BYP changes the monitor while the sends keep rotating. Turning down four mixes on Core would erase their settings.",
         "Patch all loops. Hold SEND3 halfway and pull just R3 with BYP high. Trace S3 and HIT through another cycle, then release. Reject a stopped send, loose S3 or missing dry normal.",
         "Keep for dropouts and reveals. Listen for a gap when the bypass changes state."),

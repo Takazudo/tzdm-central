@@ -2,7 +2,7 @@
 
 **Proposed · physical hold · hand and bench tests unrun.**
 
-Patch G4 to a clap and FREEZ to a long gate. Begin with R4 highest. Hold the gate through two laps. Lower R4, then exchange R1 and R6 together. Release the gate a beat early and listen for the clap to move from last to first at LAP.
+Patch G4 to a clap and FREEZ to a long gate. Start with R4 more than 32 codes above every other fader so the clap plays last. Hold FREEZ high for two laps. Swap R1 and R6, then lower R4 more than 32 codes below every other fader to clear the tie band. Release FREEZ a beat before the next lap and listen for the clap to play first at LAP.
 
 FREEZ retains an entire order across multiple laps. Core would expose the unfinished fill on the very next pass.
 
