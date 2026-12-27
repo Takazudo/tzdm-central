@@ -475,6 +475,20 @@ byId('in').onclick = () => view.navigate(0, 0, 1.25)
 byId('out').onclick = () => view.navigate(0, 0, .8)
 byId('fit').onclick = () => view.fit(true)
 byId('scale').onclick = view.actual
+// One press can replace the entire sheet or send focus back to the
+// opener. Track the physical Enter before activation, across all actions.
+const menuKeys = new Set()
+window.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return
+  const action = sheet.contains(e.target) || e.target === byId('menu') || e.target === byId('undo')
+  if (!e.repeat) {
+    if (action) menuKeys.add(e.code)
+    else menuKeys.delete(e.code)
+  } else if (action || menuKeys.has(e.code)) e.preventDefault()
+}, true)
+window.addEventListener('keyup', e => menuKeys.delete(e.code), true)
+window.addEventListener('blur', () => menuKeys.clear())
+
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape') { input.cancel(); dismiss(); return }
   if (e.target instanceof HTMLInputElement) return

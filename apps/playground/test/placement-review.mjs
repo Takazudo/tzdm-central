@@ -180,6 +180,121 @@ async function heldEnter(page, second) {
   assert.equal(await page.evaluate(() => trace.edits), 2)
 }
 
+// Snapshot after the first activation, then exercise native key repeat on
+// whichever control the sheet or dismissal put under the keyboard.
+async function repeatAction(page, target, key = 'Enter', committed = false) {
+  await target.focus()
+  await page.keyboard.down(key)
+  if (committed) await page.waitForSelector('#sheet', { state: 'hidden' })
+  const snapshot = () => page.evaluate(() => ({
+    writes, plans: window.trace?.edits, history: document.querySelector('#undo').title,
+    sheet: document.querySelector('#sheet').hidden ? null : document.querySelector('#heading').textContent,
+    focus: document.activeElement.id || document.activeElement.textContent,
+  }))
+  const before = await snapshot()
+  for (let i = 0; i < 4; i++) {
+    await page.waitForTimeout(i ? 70 : 400)
+    await page.keyboard.down(key)
+  }
+  await page.keyboard.up(key)
+  await page.waitForTimeout(100)
+  return [before, await snapshot()]
+}
+
+async function heldCommand(page, name) {
+  await page.click('#lessons')
+  await page.locator('#items button').last().click()
+  await page.waitForSelector('[data-instance=mix]')
+  const modules = async () => {
+    await page.press('#menu', 'Enter')
+    await action(page, 'Modules').press('Enter')
+  }
+  // Remove a disconnected copy so the voice should keep playing.
+  if (name === 'Remove module' || name === 'Unlock placement') {
+    await modules()
+    await action(page, /· tone ·/).press('Enter')
+    if (name === 'Remove module') {
+      await action(page, 'Duplicate').press('Enter')
+      await action(page, 'Place module').press('Enter')
+    } else await action(page, 'Lock placement').press('Enter')
+  }
+  await page.click('#power')
+  await page.waitForFunction(() => window.trace?.events.some(e => e.type === 'applied'))
+  await page.focus('[data-note="60"]')
+  await page.keyboard.down('Space')
+  await page.waitForFunction(() => trace.peak > 0)
+  await page.press('[data-param="tone.fold"]', 'ArrowRight')
+  await page.waitForFunction(() => trace.events.filter(e => e.type === 'applied').length === 2)
+  const adjusted = await saved(page)
+  const writes = await page.evaluate(() => window.writes)
+  await modules()
+  if (name === 'Remove module') {
+    await action(page, /· module-1 ·/).press('Enter')
+    await action(page, 'Remove…').press('Enter')
+  } else if (name !== 'Add 84 HP row') await action(page, /· tone ·/).press('Enter')
+  const [before, after] = await repeatAction(page, action(page, name), 'Enter', true)
+  const rack = await saved(page)
+  const fold = rack.sound.modules.find(m => m.id === 'tone').params.fold
+  const plans = name === 'Remove module' ? 3 : 2
+  console.log('Held', name, { before, after, fold })
+  assert.deepEqual(after, before)
+  assert.equal(after.focus, 'menu')
+  assert.equal(after.writes, writes + 1)
+  assert.equal(after.plans, plans)
+  assert.equal(fold, .46)
+  if (name === 'Remove module') assert(!rack.sound.modules.some(m => m.id === 'module-1'))
+  else {
+    assert.deepEqual(rack.sound, adjusted.sound)
+    if (name === 'Add 84 HP row') assert.equal(rack.layout.rack.rows.length, 2)
+    else assert.equal(rack.layout.rack.placements.find(p => p.id === 'tone').locked, name === 'Lock placement')
+  }
+  assert.equal(await page.getAttribute('[data-note="60"]', 'aria-pressed'), 'true')
+  assert.deepEqual(await page.evaluate(() => trace.events.filter(e => e.type.startsWith('note')).map(e => e.type)), ['noteOn'])
+  await page.keyboard.up('Space')
+  await page.waitForFunction(() => trace.events.some(e => e.type === 'noteOff'))
+  await page.click('#power')
+  await page.reload()
+  assert.deepEqual(await saved(page), rack)
+  assert.equal(Number(await page.getAttribute('[data-param="tone.fold"]', 'aria-valuenow')), .46)
+}
+
+async function heldNavigation(page) {
+  const hold = async (target, key) => {
+    const [before, after] = await repeatAction(page, target, key)
+    assert.deepEqual(after, before)
+  }
+  await hold(page.locator('#menu'))
+  await hold(action(page, 'Modules'))
+  await hold(action(page, /· tone ·/))
+  await hold(action(page, 'Remove…'))
+  await hold(action(page, 'Keep'))
+  await hold(action(page, 'Duplicate'))
+  await hold(action(page, 'Before'))
+  await hold(action(page, 'After'))
+  await hold(page.locator('#close'))
+  await hold(page.locator('#menu'), 'NumpadEnter')
+  await hold(action(page, 'Add module'))
+  await hold(action(page, /tzdm-fold/))
+  assert.equal(await page.evaluate(() => writes), 0)
+  await action(page, 'Place module').focus()
+  await page.keyboard.down('NumpadEnter')
+  await page.waitForFunction(() => writes === 1)
+  await page.keyboard.press('Tab')
+  assert(await page.locator('#stage:focus').count())
+  await page.keyboard.press('Shift+Tab')
+  assert(await page.locator('#menu:focus').count())
+  await page.keyboard.down('NumpadEnter')
+  await page.keyboard.up('NumpadEnter')
+  assert(await page.isHidden('#sheet'))
+  await page.keyboard.press('NumpadEnter')
+  await hold(action(page, 'Undo'))
+  assert.equal((await saved(page)).sound.modules.length, 3)
+  await page.keyboard.press('Enter')
+  await hold(action(page, 'Redo'))
+  assert.equal((await saved(page)).sound.modules.length, 4)
+  assert.equal(await page.evaluate(() => writes), 3)
+}
+
 async function removal(page) {
   const rack = structuredClone(voice)
   rack.sound.monitor = 'split.b-out-2'
@@ -206,7 +321,8 @@ async function removal(page) {
 export async function placementReview(browser, url) {
   const failures = []
   for (const check of [p => edge(p, false), p => edge(p, true), fit, keyboard, removal,
-    p => heldEnter(p, false), p => heldEnter(p, true)]) {
+    p => heldEnter(p, false), p => heldEnter(p, true), heldNavigation,
+    ...['Lock placement', 'Unlock placement', 'Add 84 HP row', 'Remove module'].map(name => p => heldCommand(p, name))]) {
     const viewport = check === removal ? { width: 844, height: 390 } : { width: 390, height: 844 }
     const context = await browser.newContext({ viewport, hasTouch: true })
     const page = await context.newPage()
