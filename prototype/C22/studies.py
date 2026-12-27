@@ -150,7 +150,7 @@ CASES = {
             "Alternate bright and dark sources. Raise FADE6 alone to smooth the lap boundary.",
             "An early clock can double-trigger NEXT or skip a source.",
             "After the first two clocks alternate 500 and 250 ms intervals with every track at half, then repeat with only FADE6 high.",
-            "Require ten visits per source and 60 on-time logical requests. At half travel expect 60 distinct rises. For only FADE6 full, flag the ten unrepresentable coincident pairs and keep acceptance open. Also flag FADE2 at 0.999 after 500 ms with two requests only 0.5 ms apart. Never count a delayed rise as on time.",
+            "Require ten visits per source and 60 on-time logical requests. At half travel expect 60 distinct rises. For only FADE6 full, flag the ten unrepresentable coincident pairs and leave the physical output unqualified. Also flag FADE2 at 0.999 after 500 ms with two requests only 0.5 ms apart. Never count a delayed rise as on time.",
             "Half overlap on a long prediction",
             "500 × 0.5",
             250,
@@ -293,9 +293,9 @@ Drive each track between the buffered input and its own buffered return. A secon
 Reset clears a cross-coupled NAND latch through RUN. Its active-low set is NAND(RUN, LOW). LOW requires both the conditioned direct clock and its delayed copy low. TICK = ARMED AND RAWTICK feeds both counter and timer. While CLK stays high through reset release, the latch remains clear, so neither TICK rises nor does the CD74HC221 leave clear. On a low, qualify LOW only after the delayed clock falls, set ARMED and release clear while B is low. Only the subsequent rising TICK can advance the counter and fire true Q pin 13. Require ≥1 ms low for qualification and verify propagation races including reset during the RC delay. Duration estimate 0.7 × 37.4 kΩ × 10 nF = 262 µs. Check actual width, since the retained guaranteed timing example uses different components. HIT leads the settled send by the decoder delay. Reject an edge during reset, including clear release into a high clock.""",
     110: """Start on source one at unity without NEXT. No prediction exists until the second accepted edge, which cuts to two and pulses NEXT. Thereafter use the preceding complete interval T. Snapshot outgoing f and arm onset T(1−f). Within the fade u = elapsed since onset / (Tf), clipped to [0,1]. For f = 0 cut only on the edge. For nonzero f, schedule the requested onset independently of the 250 µs gain frames. An early edge cuts immediately if onset is pending, or completes an existing fade without another NEXT. If prediction ends early, hold the incoming signal until the real edge. At exact deadline equality process the clock first and retire the old timer. RST outranks LOCK, LOCK outranks clock, clock outranks timer. Reset clears both pulse and PAIR state. A locked pulse already issued may finish. At f = 0 never arm a timer, even if the next interval grows. Check 0, 250 and 750 ms with all cuts. Expected rises are 250 and 750 ms only.
 
-**Architectural hold on unrestricted NEXT for Core, A and B.** The target remains one distinct rising edge at every handoff onset, with no loss or time shift. The single jack cannot deliver two rises at one instant. A 2 ms high followed by 1 ms low also excludes all separations below 3 ms from the proposed output's representable cases. This limit describes a failure of the candidate. The unrestricted gesture remains in scope. Even with shorter pulses, simultaneous rises would remain impossible.
+**Conditional concept acceptance for Core, A and B.** The owner accepted the Hem concept and deferred the final physical NEXT timing specification. Unrestricted single-wire NEXT remains unresolved. The target remains one distinct rising edge at every handoff onset, with no loss or time shift. The single jack cannot deliver two rises at one instant. A 2 ms high followed by 1 ms low also excludes all separations below 3 ms from the proposed output's representable cases. This limit describes a failure of the candidate. The unrestricted gesture remains in scope. Even with shorter pulses, simultaneous rises would remain impossible.
 
-The 500/250 ms alternating test has 60 logical requests at 60 distinct times for half travel. With only FADE6 full, a cut from five and the immediate start of the six-to-one fade give ten coincident pairs, so 60 requests occupy 50 times. With clocks at 0, 500 and 750 ms and FADE2 at 0.999, the first cut requests 500 ms and the next onset requests 500.5 ms, during the first high. Preserve both timestamps in each case. No coalescing, queuing, travel restriction or extra output is proposed. Only separated requests at least 3 ms apart clear the ideal spacing check. Actual edges, jitter and recovery remain untested. Keep functional acceptance open pending a concept decision.
+The 500/250 ms alternating test has 60 logical requests at 60 distinct times for half travel. With only FADE6 full, a cut from five and the immediate start of the six-to-one fade give ten coincident pairs, so 60 requests occupy 50 times. With clocks at 0, 500 and 750 ms and FADE2 at 0.999, the first cut requests 500 ms and the next onset requests 500.5 ms, during the first high. Preserve both timestamps in each case. No coalescing, queuing, travel restriction or extra output is proposed. Only separated requests at least 3 ms apart clear the ideal spacing check. Actual edges, jitter and recovery remain untested. The 3 ms spacing is a limitation of this candidate. It sets no minimum interval for the player. Physical qualification remains on hold.
 
 GPIO12–17 and 18–23 select X and Y. GPIO24 drives NEXT. Keep the incoming bank through the swap. On these versions apply LOCK rules only where fitted and PAIR rules only with that jack. At an edge or LOCK use paired updates to land on the requested owner before opening the muted bank for 10 µs and preloading its successor. A full-span fade begins logically at the edge, with the first voltage increment after preloading. Test the edge landing within 500 µs from accepted command and allow 10 µs bank break plus one further 250 µs frame for the first new fade increment and explicitly measure the NEXT-to-audio discrepancy. Short fades below one update remain a resolution risk. The twelve selectors span four TMUX6112 packages. Package 1 selects X1–4, package 2 selects X5–6 and Y1 alongside the X interlock, package 3 selects Y2–5 and package 4 selects Y6 alongside the Y interlock. The last two sections of package 4 are parked on Core and A and select the incoming PAIR contribution on B. The two VALID switches disconnect the buffered audio from the 51 kΩ cell feeds, with 100 kΩ shunts. On-state loss ≈210/(210+33775) = 0.62%.
 
@@ -324,7 +324,7 @@ CHANGE = {
         "BYP and its inverse each require raw and delayed agreement before the final switch closes. A 1 MΩ bleed handles the gap. Rotation and HIT run uninterrupted. A coincident clock changes the loop even if dry wins at the output.",
     ],
     110: [
-        "Both sides remain internal. Request NEXT at onset, including forced cuts. See the architectural hold below.",
+        "Both sides remain internal. Request NEXT at onset, including forced cuts. See the conditional decision and output limitation below.",
         "LOCK is a gate level. Reset clears the transport and owner, leaving the physical gate unchanged. Requalify it even when no new gate edge arrives. LOCK wins over clock after reset. A release coincident with a clock waits for a later edge. Cancel the pending fade, restore the current owner to unity and suppress new NEXT events. Finish an already high pulse. Ignore locked edges for timing. On release the next clock restarts the held owner with a hard step. Discard the stale interval. Before first play LOCK simply waits. A lock arriving late in a fade may force a discontinuity back to the owner.",
         "GPIO25 and 29 select negX or negY only while that bank is incoming, never both. Invert again to present the isolated positive contribution. At an early edge disconnect PAIR before changing owners. After a predicted fade ends hold PAIR until the physical edge. The selected negative TIA feeds the 51 kΩ polarity inverter directly. Its 1.5 kΩ output resistor isolates the jack without an additional follower. Allow another 0.41% loss from 210 Ω switch resistance. Cuts have no sustained incoming interval.",
     ],
@@ -399,7 +399,14 @@ def report(row, b):
     if n == 109:
         reset += " No count or HIT if released into high CLK. Rearm with both CLK and delayed CLK low."
     row["behavior"] = dict(
-        timing=d["timing"],
+        timing=d["timing"]
+        + (
+            ". The owner conditionally accepted the Hem concept and deferred the final physical NEXT timing "
+            "specification. Require one rise at each handoff onset. Unrestricted single-wire NEXT remains "
+            "unresolved. No coalescing, lost counts, restricted travel or timing shift is approved."
+            if n == 110
+            else ""
+        ),
         startup=init,
         reset=reset,
         simultaneous=simultaneous,
@@ -667,7 +674,7 @@ def summary(rows):
     return (
         """# Five clocked instruments
 
-**Physical hold · all hardware experiments NOT RUN.** [Hem's unrestricted NEXT output remains on architectural hold](P110-Core.md#playing-states) across Core, A and B. Logical timing tests preserve all requests, including those a single output cannot deliver. Open a version for its playing event, state transitions, calculated witness, limiting assumption, experiment, connector schedule and visible population. Every line has an unresolved assembly route. Order identifiers are research leads. No alternates, sockets, DNP devices or separate lamp rods are proposed. The light is integral to the slider.
+**Physical hold · all hardware experiments NOT RUN.** The owner [conditionally accepted Hem Core, A and B](P110-Core.md#playing-states) and deferred the final physical NEXT timing specification. Unrestricted single-wire NEXT remains unresolved. Logical timing tests preserve all requests, including those a single output cannot deliver. Open a version for its playing event, state transitions, calculated witness, limiting assumption, experiment, connector schedule and visible population. Every line has an unresolved assembly route. Order identifiers are research leads. No alternates, sockets, DNP devices or separate lamp rods are proposed. The light is integral to the slider.
 
 """
         + table(

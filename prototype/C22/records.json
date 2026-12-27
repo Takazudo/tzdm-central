@@ -127494,10 +127494,10 @@
     "experiment": {
       "risk": "An early clock can double-trigger NEXT or skip a source.",
       "procedure": "After the first two clocks alternate 500 and 250 ms intervals with every track at half, then repeat with only FADE6 high.",
-      "criterion": "Require ten visits per source and 60 on-time logical requests. At half travel expect 60 distinct rises. For only FADE6 full, flag the ten unrepresentable coincident pairs and keep acceptance open. Also flag FADE2 at 0.999 after 500 ms with two requests only 0.5 ms apart. Never count a delayed rise as on time."
+      "criterion": "Require ten visits per source and 60 on-time logical requests. At half travel expect 60 distinct rises. For only FADE6 full, flag the ten unrepresentable coincident pairs and leave the physical output unqualified. Also flag FADE2 at 0.999 after 500 ms with two requests only 0.5 ms apart. Never count a delayed rise as on time."
     },
     "behavior": {
-      "timing": "20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service",
+      "timing": "20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service. The owner conditionally accepted the Hem concept and deferred the final physical NEXT timing specification. Require one rise at each handoff onset. Unrestricted single-wire NEXT remains unresolved. No coalescing, lost counts, restricted travel or timing shift is approved.",
       "startup": "On RUN reset keep switches disabled, events low and lamps dark. Require stable rails, a complete frame and CLK low before arming. Hold ARM low until register and voltage checks pass.",
       "reset": "Cancel queued events and pulses, clear snapshots and wait for a fresh first clock. Drop ARM, discard both shadows and repeat initialization.",
       "simultaneous": "RST dominates. Take a stable gate before CLK and apply CLK before a timer deadline.",
@@ -139982,7 +139982,7 @@
       "criterion": "Within 0.5 ms recover 3 ±0.3 V. No new pulses while locked. Without reset the first fresh edge restarts six and the next reaches one exactly once. With reset require silence until the fresh edge after release, which starts source one without NEXT."
     },
     "behavior": {
-      "timing": "20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service",
+      "timing": "20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service. The owner conditionally accepted the Hem concept and deferred the final physical NEXT timing specification. Require one rise at each handoff onset. Unrestricted single-wire NEXT remains unresolved. No coalescing, lost counts, restricted travel or timing shift is approved.",
       "startup": "On RUN reset keep switches disabled, events low and lamps dark. Require stable rails, a complete frame and CLK low before arming. Hold ARM low until register and voltage checks pass. Sample LOCK again after initialization. Wait for two consistent readings 20 µs apart. Inhibit play on high or uncertain level.",
       "reset": "Cancel queued events and pulses, clear snapshots and wait for a fresh first clock. Drop ARM, discard both shadows and repeat initialization. Preserve external LOCK through reset and requalify it before listening for clocks. Held high leaves no owner, no fade and no NEXT. After a qualified release and CLK low, the next fresh rise starts one without NEXT.",
       "simultaneous": "RST clears transport even with simultaneous LOCK and CLK. Observe the gate level independently. A high LOCK still blocks subsequent clocks. A coincident release consumes the clock without starting play. Only a later rise counts.",
@@ -152590,7 +152590,7 @@
       "criterion": "At 6→1 midpoint require PAIR 2 ±0.20 V and OUT 3 ±0.30 V. Confirm opposite bank on the next step and below 20 mV on PAIR during hard cuts."
     },
     "behavior": {
-      "timing": "20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service",
+      "timing": "20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service. The owner conditionally accepted the Hem concept and deferred the final physical NEXT timing specification. Require one rise at each handoff onset. Unrestricted single-wire NEXT remains unresolved. No coalescing, lost counts, restricted travel or timing shift is approved.",
       "startup": "On RUN reset keep switches disabled, events low and lamps dark. Require stable rails, a complete frame and CLK low before arming. Hold ARM low until register and voltage checks pass.",
       "reset": "Cancel queued events and pulses, clear snapshots and wait for a fresh first clock. Drop ARM, discard both shadows and repeat initialization.",
       "simultaneous": "RST dominates. Take a stable gate before CLK and apply CLK before a timer deadline.",
