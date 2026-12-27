@@ -17,7 +17,7 @@ CASES = {
     "Pairs (1,4),(2,3),(3,2),(4,1) V reverse next lap. Each healthy output within 25 mV after 6 ms, less than 5 mV extra shift on CV during the short.",
     ("Second voice on hit two","sorted[3−1] from [1,2,3,4]",3,"V")),
 "P006-B": (
-    "Patch three chord tones and leave the fourth socket empty. Throw SOURCE halfway through a fader phrase to introduce a bass rest at the next capture.",
+    "Patch chord tones into CV1, CV2 and CV3. Leave CV4 empty and switch SOURCE to EXT mid-phrase. On the next lap, the empty socket plays a 0 V note with its own HIT.",
     "Latch FDR or EXT once per lap. Open both source banks for 10 µs, enable exactly one bank, then track. SPAN sets only NOTE ceilings. External tones retain their own scale. Ground at an empty jack participates as a real note.",
     "Source overlap can connect two buffered sources. Out-of-range CV can drive the ADC clamps.",
     "Start with all NOTE faders at 1 V. Set EXT during hit two with CV1…3 at 4,2,3 V and CV4 empty. Monitor the enables and repeat with 0 V plugged in CV4.",
