@@ -32,7 +32,7 @@ const locked = () => state().pending || state().gesture?.kind === 'plug' || stat
 
 function error(reason) {
   if (reason?.name === 'AbortError') return
-  const text = reason?.code === 'LOCKED' ? 'Cables locked' : reason?.message || 'Action unavailable'
+  const text = reason?.code === 'LOCKED' ? 'Unlock cables to change wiring or patches' : reason?.message || 'Action unavailable'
   if (!sheet.hidden) problem(text)
   else say(text)
 }

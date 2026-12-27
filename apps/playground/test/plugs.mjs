@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createInstance } from '@tzdm/contracts/rack-v2'
 import { compilePhysicalRack } from '@tzdm/engine/compile-v3'
 import { observe, initial, voice } from './audio.mjs'
 import { geometry } from './geometry.mjs'
@@ -181,6 +182,107 @@ async function lifecycle(p, capture) {
   console.log('J centre, 8/25 px shoulders, keyboard, reverse and rollback · writes/plans/generation', end.writes, end.plans, end.generation, end.history)
 }
 
+// The two files deliberately reuse the exact same cable ID and addresses.
+// MIX4 OUT is J5 and FOLD OUT is J4. VCF IN and FOLD IN are both J1.
+async function lockedHistory(p, capture, input) {
+  const side = input ? 'in' : 'out'
+  const address = 'tone.' + side
+  const cable = input ? { from: 'source.tri', to: address } : { from: address, to: 'source.sig' }
+  const source = createInstance('source', input ? 'tzdm-osc' : 'tzdm-ar', 2)
+  const current = input ? 'tzdm-vcf' : 'tzdm-mix4'
+  const menu = async name => { await p.click('#menu'); await action(p, name).click() }
+  const camera = () => p.locator('#world').evaluate(n => n.style.transform)
+  const snapshots = []
+  for (const model of ['tzdm-fold', current]) {
+    const sound = { modules: [source, createInstance('tone', model, 1)], cables: [cable], monitor: cable.from }
+    await menu('Open JSON')
+    await p.setInputFiles('#file', { name: model + '.json', mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ format: 'tzdm.rack', version: 2, sound })) })
+    await p.locator('#sheet').waitFor({ state: 'hidden' })
+    if (model === current) {
+      await p.click('#scale')
+      await p.locator('#stage').press('ArrowRight')
+    }
+    await menu('Save locally')
+    snapshots.push({ camera: await camera(), bytes: await p.evaluate(() => localStorage.getItem('tzdm.playground.v3')) })
+  }
+  assert.notEqual(snapshots[0].camera, snapshots[1].camera)
+  const key = p.locator('[data-note="60"]')
+  const hold = async () => {
+    await key.focus()
+    await p.keyboard.down('Space')
+    await p.waitForFunction(() => trace.events.at(-1)?.type === 'noteOn')
+    assert.equal(await key.getAttribute('aria-pressed'), 'true')
+  }
+  const undo = () => input ? p.keyboard.press('Control+z') : p.click('#undo')
+  const read = async () => ({
+    ...await state(p), camera: await camera(), wires: await cables(p),
+    panel: await p.getAttribute('[data-instance="tone"] img', 'src'),
+    ref: await port(p, address).getAttribute('data-ref'), held: await key.getAttribute('aria-pressed'),
+    events: await p.evaluate(() => trace.events),
+  })
+  await p.click('#power')
+  await p.waitForFunction(() => window.trace?.events.length)
+  for (const index of [1, 0]) {
+    const direction = index ? 'undo' : 'redo'
+    const change = index ? undo : () => menu('Redo')
+    await menu('Lock cables')
+    await hold()
+    const before = await read()
+    assert.equal(before.stored.sound.modules[1].model, index ? current : 'tzdm-fold')
+    assert.equal(before.panel, '/playground/panels/' + before.stored.sound.modules[1].variant + '.svg')
+    assert.equal(before.ref, input ? 'J1' : index ? 'J5' : 'J4')
+    assert.deepEqual(before.wires, [{ id: 'cable-1', ...cable }])
+    assert.equal(before.history, index ? '2 to undo · 0 to redo' : '1 to undo · 1 to redo')
+    assert.deepEqual([before.plans, before.generation, before.writes], [2 - index, 2 - index, 3 - index])
+    assert.equal(before.camera, snapshots[index].camera)
+    await change()
+    assert.match(await p.innerText(index ? '#message' : '#problem'), /Unlock cables/)
+    assert.deepEqual(await read(), before)
+    assert.equal(await p.evaluate(() => localStorage.getItem('tzdm.playground.v3')), snapshots[index].bytes)
+    await capture(p, 'plug-lock-' + side + '-' + direction)
+    if (!index) await p.click('#close')
+    await menu('Unlock cables')
+    await change()
+    await waitWrites(p, before.writes + 1)
+    assert.equal(await key.getAttribute('aria-pressed'), 'false')
+    await p.keyboard.up('Space')
+    assert.equal(await camera(), snapshots[1 - index].camera)
+    assert.equal(await p.evaluate(() => localStorage.getItem('tzdm.playground.v3')), snapshots[1 - index].bytes)
+  }
+  // A locked parameter edit and its history still preserve the key and camera.
+  await menu('Lock cables')
+  await hold()
+  const parameter = p.locator(input ? '[data-param="source.hz"]' : '[data-param="source.rise"]')
+  const initial = await state(p)
+  await parameter.press('ArrowUp')
+  await waitWrites(p, 5)
+  const edited = await state(p)
+  assert.notDeepEqual(edited.stored, initial.stored)
+  await undo()
+  await waitWrites(p, 6)
+  assert.deepEqual((await state(p)).stored, initial.stored)
+  await menu('Redo')
+  await waitWrites(p, 7)
+  const final = await read()
+  assert.deepEqual(final.stored, edited.stored)
+  assert.deepEqual([final.history, final.plans, final.generation, final.held], ['3 to undo · 0 to redo', 6, 6, 'true'])
+  assert.equal(final.camera, snapshots[1].camera)
+  await p.keyboard.up('Space')
+  await p.waitForFunction(() => trace.events.at(-1).type === 'noteOff')
+  const events = await p.evaluate(() => trace.events)
+  assert.deepEqual(events.map(e => [e.type, e.generation]), [
+    ['applied', 1], ['noteOn', 1], ['applied', 2], ['noteOn', 2], ['applied', 3], ['noteOn', 3],
+    ['applied', 4], ['applied', 5], ['applied', 6], ['noteOff', 6],
+  ])
+  for (const e of events) {
+    if (e.type === 'noteOn') assert.equal(e.note, 60)
+    if (e.type !== 'applied') assert.equal(e.code, 0)
+  }
+  console.log('J locked history', side, 'cameras', snapshots.map(s => s.camera), 'receipts',
+    events.map(e => [e.type, e.generation, e.frame]))
+}
+
 export async function plugTests(browser, url, wasm, capture) {
   const errors = []
   const create = async (width, height, colorScheme) => {
@@ -191,6 +293,11 @@ export async function plugTests(browser, url, wasm, capture) {
     await page.addInitScript(observe)
     await page.goto(url)
     return page
+  }
+  for (const input of [false, true]) {
+    const locked = await create(1440, 990, input ? 'dark' : 'light')
+    await lockedHistory(locked, capture, input)
+    await locked.close()
   }
   const phone = await create(390, 844, 'light')
   await touch(phone, capture)
