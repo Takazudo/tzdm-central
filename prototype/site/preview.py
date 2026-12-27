@@ -9,6 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from prototype.site.compiler import compile_site
+from prototype.site.check import check_outputs
 from prototype.site.register import register, register_assets
 
 
@@ -39,6 +40,7 @@ def preview(destination):
     register_assets(destination / "doc", keys)
     for task in ("check", "build", "check:site"):
         subprocess.run(["pnpm", task], cwd=destination, check=True)
+    check_outputs(destination / "doc/dist", keys)
     subprocess.run(["node", "scripts/prototype-ui.mjs", "--pilots", "--dist",
                     str(destination / "doc/dist")], cwd=ROOT, check=True)
 

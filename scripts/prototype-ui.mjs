@@ -45,11 +45,22 @@ async function inspect(page, name) {
   await page.evaluate(() => document.fonts.ready);
   const facts = await page.evaluate(() => {
     const css = getComputedStyle(document.body);
+    const viewer = document.querySelector(".proto-view");
+    const surface = viewer && getComputedStyle(viewer);
     return { overflow: document.documentElement.scrollWidth - innerWidth, color: css.color,
-      bg: getComputedStyle(document.documentElement).backgroundColor,
+      bg: (surface || css).backgroundColor, fg: surface?.color,
       tokens: ["--zd-fg","--zd-bg","--zd-muted","--zd-accent"].map(t => css.getPropertyValue(t)) };
   });
   console.log(name, page.url().slice(origin.length), facts.overflow, facts.color, facts.bg);
+  if (facts.fg) {
+    assert.equal(facts.fg, facts.color);
+    const luminance = rgb => rgb.match(/\d+/g).slice(0,3).reduce((sum,c,i) => {
+      const v = Number(c)/255;
+      return sum + [0.2126,0.7152,0.0722][i] * (v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+    }, 0);
+    const a = luminance(facts.color), b = luminance(facts.bg);
+    assert((Math.max(a,b)+.05)/(Math.min(a,b)+.05) >= 4.5);
+  }
   assert(facts.tokens.every(Boolean));
   assert(facts.overflow <= 0);
   if (captures) await page.screenshot({ path: captures + "/" + name + ".png" });
@@ -57,7 +68,7 @@ async function inspect(page, name) {
 }
 async function run(width, height, colorScheme) {
   const page = await browser.newPage({ viewport:{width,height}, colorScheme });
-  page.setDefaultTimeout(6000);
+  page.setDefaultTimeout(12000);
   const errors = [], downloads = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("request", r => { if (r.url().includes("/prototype-data/")) downloads.push(r.url().split("/").pop()); });
@@ -85,6 +96,8 @@ async function run(width, height, colorScheme) {
   const click = text => pt.getByRole("button", {name:text, exact:true}).click();
   const pick = id => pt.locator('[data-pick="' + id + '"]').click();
   const reset = () => click("Reset filters");
+  await field("Sort").selectOption("hp");
+  if (pilots) assert.match(await pt.locator(".pt-study").first().innerText(), /Interval Stair/);
   await field("Name, ID or gesture").fill("unfindable");
   await check(".pt-count", "No matches");
   await reset();
@@ -111,6 +124,7 @@ async function run(width, height, colorScheme) {
   await check(".pt-basket", "2 · 30 HP · 412 fitted");
   await page.reload();
   await check(".pt-basket", "Unresolved 412");
+  await shot("selected");
   for (const kind of ["CSV","JSON"]) {
     const [file] = await Promise.all([page.waitForEvent("download"), click("Set " + kind)]);
     const body = await readFile(await file.path(), "utf8");
@@ -133,6 +147,7 @@ async function run(width, height, colorScheme) {
   await check("summary", "Playing guide");
   const rail = pt.locator(".pt-stage").first();
   const pictures = rail.locator("img");
+  await pictures.first().scrollIntoViewIfNeeded();
   await pictures.first().evaluate(i => i.decode());
   assert.deepEqual(await shot("dwell"), tokens);
   assert.equal(await pictures.count(), 2);
@@ -154,10 +169,13 @@ async function run(width, height, colorScheme) {
   await page.waitForFunction(() => document.querySelector(".pt-stage").scrollLeft > 0);
   await change("Drawing", "cut");
   assert((await pictures.first().getAttribute("src")).endsWith("-cut.svg"));
+  console.log("Checking links between versions and parts");
   await navigate(base + "p106/?variant=A&layout=Compact&view=plugged&scale=4");
   await check("summary", "Playing guide");
   await pt.locator("summary").filter({hasText:"Playing guide"}).click();
   await check(".pt-report", "32 codes");
+  await pt.locator(".pt-report").evaluate(e => e.scrollIntoView({block:"start"}));
+  await shot("rank");
   await pt.locator("summary").filter({hasText:"Architecture and behavior"}).click();
   await check("h3", "Signal paths");
   await pt.locator("summary").filter({hasText:"Parts and evidence"}).click();
@@ -165,6 +183,8 @@ async function run(width, height, colorScheme) {
   const part = pt.locator("summary").filter({hasText:"shrouded power"});
   await part.click();
   await check("p", "Open assembly");
+  await part.evaluate(e => e.scrollIntoView({block:"center"}));
+  await shot("evidence");
   await pt.locator("a").filter({hasText:"Find versions using"}).first().click();
   await check(".pt-study", "Rank");
   assert(await field("Component or code").inputValue());
@@ -176,6 +196,9 @@ async function run(width, height, colorScheme) {
   await check(".pt-report", "before the third HIT");
   await navigate(base + "p110/?variant=B");
   await check(".pt-hold", "NEXT");
+  await pt.locator(".pt-hold").evaluate(e => e.scrollIntoView({block:"center"}));
+  await shot("hem");
+  console.log("Checking panel geometry");
   await navigate(base + "p107/?variant=A&layout=Play&compare=variants&scale=4&view=plugged");
   await check("summary", "Playing guide");
   await rail.evaluate(x => x.scrollIntoView({block:"center"}));
@@ -185,21 +208,28 @@ async function run(width, height, colorScheme) {
       const i = document.createElement("img");
       i.src = "/panels/" + panel.id + ".svg";
       i.alt = panel.id;
-      i.style.cssText = "height:514px;width:auto;max-width:none;flex:none";
+      i.style.cssText = "height:514px;width:auto;max-width:none;flex:none;align-self:flex-end";
       stage.append(i);
       return i;
     });
-    await Promise.all([...images, ...examples].map(i => i.decode()));
-    return [...images, ...examples].map(i => [i.getBoundingClientRect().width, i.getBoundingClientRect().height]);
+    // Bring each lazy drawing into the visible part of the rail before decoding.
+    for (const image of images) {
+      image.scrollIntoView({ block: "center", inline: "center" });
+      await image.decode();
+    }
+    await Promise.all(examples.map(i => i.decode()));
+    stage.scrollLeft = 0;
+    return [...images, ...examples].map(i => [i.getBoundingClientRect().width, i.getBoundingClientRect().height, i.getBoundingClientRect().top]);
   }, refs);
   assert.equal(geometry.length, 18);
   const expected = index.versions.filter(r => r.key.startsWith("P107-")).map(r => r.panels.Play.width_mm);
   [...expected, ...refs.map(r => r.w)].forEach((mm,i) => {
     assert(Math.abs(geometry[i][0] - mm * 4) < .15, JSON.stringify(geometry[i]));
     assert.equal(geometry[i][1],514);
+    assert(Math.abs(geometry[i][2] - geometry[0][2]) < .2);
   });
   await shot("routing");
-  await rail.evaluate(s => { s.scrollLeft = s.querySelectorAll("img")[2].offsetLeft - s.offsetLeft; });
+  await rail.evaluate(s => { s.scrollLeft = s.querySelectorAll("img")[3].offsetLeft - s.offsetLeft - s.clientWidth * .5; });
   await shot("scale");
   const print = pt.getByRole("link",{name:/Print at 100%/});
   const href = await print.getAttribute("href");
@@ -215,7 +245,50 @@ async function run(width, height, colorScheme) {
   assert.deepEqual(errors, []);
   await page.close();
 }
+async function fallbacks() {
+  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}});
+  await page.goto(origin + base);
+  await page.getByRole("heading", {name:"Plain guide and downloads"}).first().waitFor();
+  await page.locator('a[href="/docs/prototype/p106/"]').last().click();
+  for (const key of ["P106-Core","P106-A","P106-B"]) {
+    for (const suffix of [".csv",".json","-Compact-visual_evidence.svg","-Play-print.svg"]) {
+      const url = "/prototype-data/" + key + suffix;
+      assert(await page.locator('a[href="' + url + '"]').first().isVisible(), url);
+      assert((await page.request.get(origin + url)).ok());
+    }
+  }
+  await inspect(page, "plain-guide");
+  await page.close();
+  const mobile = await browser.newPage({ viewport:{width:390,height:844} });
+  mobile.setDefaultTimeout(8000);
+  await mobile.goto(origin + base);
+  await mobile.locator(".pt-tools").waitFor();
+  await mobile.getByRole("button", {name:"Open sidebar"}).click();
+  await mobile.locator('a[href="/docs/prototype/p001/"]:visible').first().click();
+  await mobile.locator(".pt-report").waitFor();
+  assert.equal(new URL(mobile.url()).pathname, base + "p001/");
+  await mobile.route("**/prototype-data/P106-Core.json", r => r.fulfill({status:503,body:""}));
+  await mobile.goto(origin + base + "p106/");
+  await mobile.getByText(/Detail unavailable/).waitFor();
+  await mobile.route("**/prototype-data/index.json", r => r.fulfill({status:503,body:""}));
+  await mobile.goto(origin + base);
+  await mobile.getByText(/Viewer unavailable/).waitFor();
+  await mobile.close();
+  for (const colorScheme of ["light","dark"]) {
+    const edge = await browser.newPage({colorScheme});
+    await edge.goto(origin + base + "p004/?variant=B");
+    await edge.locator(".pt-report summary").first().waitFor();
+    for (const width of [800,801]) {
+      await edge.setViewportSize({width,height:900});
+      const columns = await edge.locator(".pt-split").evaluate(e => getComputedStyle(e).gridTemplateColumns.split(" ").length);
+      assert.equal(columns,width === 800 ? 1 : 2);
+      await inspect(edge,width+"-"+colorScheme+"-stair");
+    }
+    await edge.close();
+  }
+}
 try {
+  await fallbacks();
   for (const theme of ["light", "dark"]) {
     for (const [w,h] of [[1440,900],[390,844]]) await run(w,h,theme);
   }
