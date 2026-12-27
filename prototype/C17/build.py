@@ -86,7 +86,7 @@ def budget(row):
     add("Positive rail","dual + lamps + reference + 1.2 + regulator + "+str(comp)+" + 8",plus,
         "Includes comparator supply and 8 mA combined signal reserve. "+("Exceeds 96 mA design margin, hot operation held." if plus>96 else "Check hot PTC and inrush."))
     add("Negative rail","dual + 9",minus,"8 mA signal reserve and 1 mA for negative reference distribution")
-    assert max(plus,minus)<120
+    assert max(plus,minus)<96
 
 
 def create(identity):
@@ -125,6 +125,7 @@ def summary(row):
 
 
 def report(row,title):
+    from .studies import chain
     key=row["key"]
     blocks=row["diagram"]["blocks"]
     path=next(x for x in blocks if x["id"]=="path")
@@ -143,6 +144,7 @@ def report(row,title):
     text=[f"# {key} · {title}",row["patch"],
           f"**Physical hold · tests NOT RUN.** One instrument with either panel. [Electrical assumptions](engineering.md#{key[:4].lower()}) · [Proposed parts]({key}-bom.md) · [Expanded CSV]({key}.csv)",
           "## Signal flow","\n".join(diagram),
+          "### Inside the transfer","\n".join("* "+item for item in chain(key)),
           table(["Block","Purpose","Topology","Parts"],[[b["id"],b["purpose"],b["topology"],len(b["instances"])] for b in blocks]),
           table(["Link","Mates","Contacts"],[[l["id"],l["first"]+" ↔ "+l["second"],", ".join(l["signals"]+["NC"]*(3-len(l["signals"])))] for l in pop["links"]]),
           "## Playing states",path["behavior"],

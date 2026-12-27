@@ -164,7 +164,7 @@ def queue(b,v):
     b.mean("threshold","holdComplement","holdFloor")
     request={}
     for n in "ABC":
-        b.rc(n+"charge","R2","+REF to "+n+" charge")
+        b.rc(n+"charge","R4","+REF to "+n+" charge")
         b.mux(n+" charge","KEY"+n,n+" hold")
         b.rc(n+"bleed","R1M",n+" hold to GND")
         b.rc(n+"tail","C100",n+" hold to GND")
@@ -172,19 +172,27 @@ def queue(b,v):
         b.rc(n+"level","R10",n+"held to "+n+" sense")
         b.rc(n+"regen","R1M",n+"valid to "+n+" sense")
         b.comparator(n+"valid",n+" sense","threshold")
-        request[n]=b.neg(b.neg(n+"valid"))
+        raw=b.neg(n+"valid")
+        request[n]=b.gate(raw,raw,n+"request")
     order="ORDER"
     if v=="A":
-        b.run()
+        b.rc("por","R100","5V to POR",block="time")
+        b.rc("porC","C1u","POR to ground",block="time")
+        b.gate("POR","POR","STOP")
+        b.gate("STOP","STOP","RUN")
         b.rc("period","R51","tick to clockRC",block="time")
         b.rc("periodC","C10","clockRC to ground",block="time")
         b.gate("clockRC","clockRC","tick")
         b.reg("freeze","LOCK","tick")
         b.reg("locked","freeze","tick")
+        b.reg("primed","5V","tick")
+        b.reg("armed","primed","tick")
+        load=b.both("armed","notlocked")
         def latch(n,src):
             q="stored"+n
-            b.reg(n+"sync",src,"tick")
-            return b.reg(q,b.either(b.both(q,"locked"),b.both(n+"sync","notlocked")),"tick")
+            b.reg(n+"first",src,"tick")
+            b.reg(n+"sync",n+"first","tick")
+            return b.reg(q,b.either(b.both(q,b.neg(load)),b.both(n+"sync",load)),"tick")
         order=latch("direction",order)
         request={n:latch(n,r) for n,r in request.items()}
     a,m,c=request.values()

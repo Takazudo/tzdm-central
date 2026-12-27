@@ -21,6 +21,12 @@ flowchart LR
   path -->|"DIF1, DIF2, GND, DIF3, AVG · audio"| send
 ```
 
+### Inside the transfer
+
+* IN1…3 → level cells A/B/C → three negative voices → DIF summing legs
+* Negative voices → mean → inverter → AVG
+* AVG → TRIM → REJECT cell → sign restore → DIF1…3 summing legs
+
 | Block | Purpose | Topology | Parts |
 | --- | --- | --- | --- |
 | rack | Protect ±12 V, establish reference and local services | Shrouded entry and filtered reference with inverter | 20 |

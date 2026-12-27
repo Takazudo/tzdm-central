@@ -18,9 +18,9 @@ Cancel a shared voice, steer a stereo image by band, reverse a return, rotate be
 | [P084-Core](P084-Core.md) | Turntable Field | 10 | 227 | 17 | 55 | 10 | 8 | 197 | 8 | 88.08 | 81.0 |
 | [P084-A](P084-A.md) | Turntable Field | 11 | 232 | 17 | 56 | 9 | 8 | 198 | 8 | 88.08 | 81.0 |
 | [P084-B](P084-B.md) | Turntable Field | 13 | 249 | 19 | 63 | 10 | 10 | 211 | 9 | 91.13 | 84.05 |
-| [P085-Core](P085-Core.md) | Queue Mixer | 15 | 257 | 30 | 97 | 9 | 12 | 207 | 10 | 92.708 | 61.15 |
-| [P085-A](P085-A.md) | Queue Mixer | 16 | 291 | 41 | 131 | 9 | 13 | 233 | 10 | 93.838 | 61.15 |
-| [P085-B](P085-B.md) | Queue Mixer | 16 | 273 | 31 | 100 | 10 | 12 | 223 | 10 | 95.708 | 64.15 |
+| [P085-Core](P085-Core.md) | Queue Mixer | 15 | 261 | 32 | 103 | 11 | 12 | 211 | 10 | 92.708 | 61.15 |
+| [P085-A](P085-A.md) | Queue Mixer | 16 | 299 | 45 | 141 | 9 | 13 | 241 | 10 | 93.838 | 61.15 |
+| [P085-B](P085-B.md) | Queue Mixer | 16 | 277 | 33 | 106 | 12 | 12 | 227 | 10 | 95.708 | 64.15 |
 
 See [calculation checks](test.py) for reference replacement, sum and difference, ducking, opposite gains and priority.
 

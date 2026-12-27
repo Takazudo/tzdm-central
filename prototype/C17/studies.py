@@ -102,7 +102,7 @@ CASES={
     "Hinge offsets can jump the NW image at the ends.",
     "Hold each quarter point for a second with a 1 V peak tone, then compare the first and last samples at each output.",
     "The largest signal moves NW, NE, SE, SW, NW. Endpoint magnitudes differ by less than 0.7 dB and midpoint neighbours match within 1 dB.",
-    "Adjacent gain at half travel between corners","10^(−0.2 × 0.625 / 0.66)",.64655,"V/V","Distance 0.625 V, settled"),
+    "Adjacent gain at half travel between corners","10^(−0.2 × 0.625 / 0.66)",.64656,"V/V","Distance 0.625 V, settled"),
 "P084-A":("Send a second tone to the point opposite a stationary main voice.",
     "REAR breaks the normal from IN into the SPILL cell. DEPTH steers both sources on the same axis.",
     "The substitute could bleed into the forward bank.",
@@ -114,13 +114,13 @@ CASES={
     "A rear-pair reversal gives a false stereo image.",
     "Park at SW with SPILL down. Toggle FOLD, then move to SE and compare the two means against the four corner voltages.",
     "ON matches each arithmetic mean within 5%, OFF leaves under 20 mV RMS for a 1 V peak input, and no corner changes by over 0.3 dB.",
-    "Left at SW","(1 + 10^(−0.25/0.66))/2",.70903,"V peak","Magnitude for unity SW with adjacent NW leakage"),
+    "Left at SW","(1 + 10^(−0.25/0.66))/2",.70902,"V peak","Magnitude for unity SW with adjacent NW leakage"),
 "P085-Core":("Hold three keys, release A then B, and listen for each already-held successor.",
     "Level logic re-evaluates all enabled requests including during release tails. ORDER changes priority without waiting for idle.",
     "Edge arbitration would lose B when A expires.",
     "Set ABC, HOLD minimum, FADE fast and BED down. Hold all for 1 s then release each leader at 0.5 s intervals.",
     "Dominance proceeds A, B, C within 180 ms per release with BUSY high until C expires. In CBA the order reverses.",
-    "Minimum tail","100 × ln(4.98 / (2.917−0.021))",54.21,"ms","Charged 100 nF, 1 MΩ, falling threshold with high feedback"),
+    "Minimum tail","100 × ln(4.976 / (2.917−0.021))",54.13,"ms","Charged 100 nF, 1 MΩ, falling threshold with high feedback"),
 "P085-A":("Lock B in the foreground while requesting A and reversing ORDER.",
     "LOCK freezes the sampled request set and order together. Release uses current extended requests. A cold start under LOCK holds silence of the key bank, with dry faders live.",
     "A switch outside the snapshot can change the winner during lock.",
@@ -134,3 +134,32 @@ CASES={
     "At 100…500 Hz the reconstructed components stay within 0.6 dB of their idle sum throughout. REST falls below 0.1 V peak per tone after idle.",
     "Two fully suppressed equal tracks","2 × 20/51",.78431,"V peak","In-phase 1 V copies, ideal cell matching")
 }
+
+
+def chain(key):
+    v=key.split("-")[1]
+    num=int(key[1:4])
+    if num==81:
+        return ["IN1…3 → level cells A/B/C → three negative voices → DIF summing legs",
+           "Negative voices → "+("switched C arm and " if v=="B" else "")+"mean → inverter → AVG",
+           ("AVG → REF normal / external REF" if v=="A" else "AVG")+" → TRIM → REJECT cell → sign restore → DIF1…3 summing legs"]
+    if num==82:
+        return ["L,R → (L+R)/2 → mid → LEAN signed tap and decoders",
+           "L,R → (L−R)/2 → error servo ← SPLIT → low → BASS cell",
+           "Side − low → "+{"Core":"","A":"SIDEIN normal / replacement → ","B":"CROSS sign → "}[v]+"AIR cell",
+           "BASS + AIR → TRIM → WIDTH cell → SIDE",
+           "SIDE + LEAN tap → MONO defeat → opposite signs about mid → LEFT, RIGHT"]
+    if num==83:
+        return ["IN → SEND cell → ALEV → SEND1",
+            ("IN drive / RETA through SEND cell → ORDER" if v=="A" else "IN → SEND cell")+" → BLEV → SEND2",
+            "RETA,B → positive / negative switches ← delayed INVA,B → FXA,B cells",
+            "IN → DRY cell → fixed gain sum ← "+("wet sum through DUCK cell ← rectified peak" if v=="B" else "FXA and FXB")+" → SUM"]
+    if num==84:
+        return ["ORBIT → ±DEPTH + ANGLE → limiting → CURVE glide → hinges → four distance voltages",
+          "IN → forward cells → four current receivers → NW NE SE SW",
+          ("IN / REAR normal" if v=="A" else "IN")+" → SPILL → opposite cells → same four receivers"]+(
+          ["NW,SW and NE,SE → west and east means → FOLD switches → L,R"] if v=="B" else [])
+    return ["KEYA…C → comparator edges → HOLD tails → "+("LOCK snapshot → " if v=="A" else "")+"ordered arbitration → BUSY",
+            "BED or unity per lane → FADE poles → final control voltages",
+            "INA…C → A,B,C cells → final cells → common current receiver → SUM"]+(
+            ["Trimmed voices → independent sum minus SUM → REST"] if v=="B" else [])

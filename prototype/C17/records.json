@@ -92099,7 +92099,7 @@
    {
     "subject": "Adjacent gain at half travel between corners",
     "formula": "10^(−0.2 × 0.625 / 0.66)",
-    "result": 0.64655,
+    "result": 0.64656,
     "units": "V/V",
     "assumptions": "Distance 0.625 V, settled"
    },
@@ -114163,7 +114163,7 @@
    {
     "subject": "Left at SW",
     "formula": "(1 + 10^(−0.25/0.66))/2",
-    "result": 0.70903,
+    "result": 0.70902,
     "units": "V peak",
     "assumptions": "Magnitude for unity SW with adjacent NW leakage"
    },
@@ -114784,7 +114784,11 @@
       "timenand85V",
       "timenand8",
       "timenand95V",
-      "timenand9"
+      "timenand9",
+      "timenand105V",
+      "timenand10",
+      "timenand115V",
+      "timenand11"
      ]
     }
    ],
@@ -115970,7 +115974,7 @@
      "block": "path",
      "kind": "passive",
      "role": "+REF to A charge",
-     "terminals": "+REF to A charge · screened at 5.3 V, 0.0128972 W at Rmin"
+     "terminals": "+REF to A charge · screened at 5.3 V, 0.00603697 W at Rmin"
     },
     {
      "id": "Ableed",
@@ -116012,7 +116016,7 @@
      "block": "path",
      "kind": "passive",
      "role": "+REF to B charge",
-     "terminals": "+REF to B charge · screened at 5.3 V, 0.0128972 W at Rmin"
+     "terminals": "+REF to B charge · screened at 5.3 V, 0.00603697 W at Rmin"
     },
     {
      "id": "Bbleed",
@@ -116054,7 +116058,7 @@
      "block": "path",
      "kind": "passive",
      "role": "+REF to C charge",
-     "terminals": "+REF to C charge · screened at 5.3 V, 0.0128972 W at Rmin"
+     "terminals": "+REF to C charge · screened at 5.3 V, 0.00603697 W at Rmin"
     },
     {
      "id": "Cbleed",
@@ -116715,6 +116719,34 @@
      "terminals": "14 5V 7 GND. A/B/Y"
     },
     {
+     "id": "timenand105V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timenand10 5V bypass to GND",
+     "terminals": "timenand10 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timenand10",
+     "block": "time",
+     "kind": "ic",
+     "role": "nand function",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    {
+     "id": "timenand115V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timenand11 5V bypass to GND",
+     "terminals": "timenand11 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timenand11",
+     "block": "time",
+     "kind": "ic",
+     "role": "nand function",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    {
      "id": "pathamp1VCC",
      "block": "path",
      "kind": "passive",
@@ -117171,11 +117203,11 @@
       },
       {
        "slot": "9/10/8",
-       "function": "notBvalid = NAND(Bvalid, Bvalid)"
+       "function": "Arequest = NAND(notAvalid, notAvalid)"
       },
       {
        "slot": "12/13/11",
-       "function": "notCvalid = NAND(Cvalid, Cvalid)"
+       "function": "notBvalid = NAND(Bvalid, Bvalid)"
       }
      ],
      "unused": [],
@@ -117189,19 +117221,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N5 = NAND(notBvalid, notCvalid)"
+       "function": "Brequest = NAND(notBvalid, notBvalid)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN5 = NAND(N5, N5)"
+       "function": "notCvalid = NAND(Cvalid, Cvalid)"
       },
       {
        "slot": "9/10/8",
-       "function": "N7 = NAND(notAvalid, notN5)"
+       "function": "Crequest = NAND(notCvalid, notCvalid)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN7 = NAND(N7, N7)"
+       "function": "notBrequest = NAND(Brequest, Brequest)"
       }
      ],
      "unused": [],
@@ -117215,19 +117247,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "BUSY = NAND(notN7, notN7)"
+       "function": "notCrequest = NAND(Crequest, Crequest)"
       },
       {
        "slot": "4/5/6",
-       "function": "notORDER = NAND(ORDER, ORDER)"
+       "function": "N10 = NAND(notBrequest, notCrequest)"
       },
       {
        "slot": "9/10/8",
-       "function": "N11 = NAND(notBvalid, notCvalid)"
+       "function": "notArequest = NAND(Arequest, Arequest)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN11 = NAND(N11, N11)"
+       "function": "notN10 = NAND(N10, N10)"
       }
      ],
      "unused": [],
@@ -117241,19 +117273,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N13 = NAND(ORDER, N11)"
+       "function": "N13 = NAND(notArequest, notN10)"
       },
       {
        "slot": "4/5/6",
-       "function": "N14 = NAND(Avalid, N13)"
+       "function": "notN13 = NAND(N13, N13)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN14 = NAND(N14, N14)"
+       "function": "BUSY = NAND(notN13, notN13)"
       },
       {
        "slot": "12/13/11",
-       "function": "N16 = NAND(Avalid, notORDER)"
+       "function": "notORDER = NAND(ORDER, ORDER)"
       }
      ],
      "unused": [],
@@ -117267,19 +117299,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN16 = NAND(N16, N16)"
+       "function": "N17 = NAND(notBrequest, notCrequest)"
       },
       {
        "slot": "4/5/6",
-       "function": "N18 = NAND(Cvalid, ORDER)"
+       "function": "notN17 = NAND(N17, N17)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN18 = NAND(N18, N18)"
+       "function": "N19 = NAND(ORDER, N17)"
       },
       {
        "slot": "12/13/11",
-       "function": "N20 = NAND(N16, N18)"
+       "function": "N20 = NAND(Arequest, N19)"
       }
      ],
      "unused": [],
@@ -117297,7 +117329,7 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N22 = NAND(Bvalid, notN20)"
+       "function": "N22 = NAND(Arequest, notORDER)"
       },
       {
        "slot": "9/10/8",
@@ -117305,7 +117337,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "N24 = NAND(notAvalid, notBvalid)"
+       "function": "N24 = NAND(Crequest, ORDER)"
       }
      ],
      "unused": [],
@@ -117323,15 +117355,15 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N26 = NAND(notORDER, N24)"
+       "function": "N26 = NAND(N22, N24)"
       },
       {
        "slot": "9/10/8",
-       "function": "N27 = NAND(Cvalid, N26)"
+       "function": "notN26 = NAND(N26, N26)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN27 = NAND(N27, N27)"
+       "function": "N28 = NAND(Brequest, notN26)"
       }
      ],
      "unused": [],
@@ -117345,19 +117377,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notslow = NAND(slow, slow)"
+       "function": "notN28 = NAND(N28, N28)"
       },
       {
        "slot": "4/5/6",
-       "function": "notBUSY = NAND(BUSY, BUSY)"
+       "function": "N30 = NAND(notArequest, notBrequest)"
       },
       {
        "slot": "9/10/8",
-       "function": "N31 = NAND(N14, BUSY)"
+       "function": "notN30 = NAND(N30, N30)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN31 = NAND(N31, N31)"
+       "function": "N32 = NAND(notORDER, N30)"
       }
      ],
      "unused": [],
@@ -117371,7 +117403,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N33 = NAND(N22, BUSY)"
+       "function": "N33 = NAND(Crequest, N32)"
       },
       {
        "slot": "4/5/6",
@@ -117379,16 +117411,69 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N35 = NAND(N27, BUSY)"
+       "function": "notslow = NAND(slow, slow)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN35 = NAND(N35, N35)"
+       "function": "notBUSY = NAND(BUSY, BUSY)"
       }
      ],
      "unused": [],
      "bypass": [
       "timenand95V"
+     ]
+    },
+    {
+     "instance": "timenand10",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "N37 = NAND(N20, BUSY)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "notN37 = NAND(N37, N37)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "N39 = NAND(N28, BUSY)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "notN39 = NAND(N39, N39)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand105V"
+     ]
+    },
+    {
+     "instance": "timenand11",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "N41 = NAND(N33, BUSY)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "notN41 = NAND(N41, N41)"
+      }
+     ],
+     "unused": [
+      {
+       "slot": "9/10/8",
+       "function": "Both inputs grounded, Y open"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "Both inputs grounded, Y open"
+      }
+     ],
+     "bypass": [
+      "timenand115V"
      ]
     },
     {
@@ -117545,7 +117630,7 @@
       },
       {
        "slot": "6/8/7",
-       "function": "AOn through switch high on N31 to A target"
+       "function": "AOn through switch high on N37 to A target"
       }
      ],
      "unused": [],
@@ -117560,7 +117645,7 @@
      "used": [
       {
        "slot": "3/1/2",
-       "function": "ABed through switch high on notN31 to A target"
+       "function": "ABed through switch high on notN37 to A target"
       },
       {
        "slot": "14/16/15",
@@ -117568,11 +117653,11 @@
       },
       {
        "slot": "11/9/10",
-       "function": "BOn through switch high on N33 to B target"
+       "function": "BOn through switch high on N39 to B target"
       },
       {
        "slot": "6/8/7",
-       "function": "BBed through switch high on notN33 to B target"
+       "function": "BBed through switch high on notN39 to B target"
       }
      ],
      "unused": [],
@@ -117591,11 +117676,11 @@
       },
       {
        "slot": "14/16/15",
-       "function": "COn through switch high on N35 to C target"
+       "function": "COn through switch high on N41 to C target"
       },
       {
        "slot": "11/9/10",
-       "function": "CBed through switch high on notN35 to C target"
+       "function": "CBed through switch high on notN41 to C target"
       },
       {
        "slot": "6/8/7",
@@ -120213,26 +120298,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-072k2l-ds",
-      "src-rc0603fr-072k2l-jlcpcb",
-      "design-C114662"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-072K2L",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "2.2k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-072K2L",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C114662",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-072K2L",
-       "resolve": "Confirm exact package, process and service for C114662 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -120411,26 +120496,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-072k2l-ds",
-      "src-rc0603fr-072k2l-jlcpcb",
-      "design-C114662"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-072K2L",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "2.2k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-072K2L",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C114662",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-072K2L",
-       "resolve": "Confirm exact package, process and service for C114662 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -120609,26 +120694,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-072k2l-ds",
-      "src-rc0603fr-072k2l-jlcpcb",
-      "design-C114662"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-072K2L",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "2.2k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-072K2L",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C114662",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-072K2L",
-       "resolve": "Confirm exact package, process and service for C114662 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -123773,6 +123858,136 @@
     {
      "id": "L0174",
      "board_role": "engine",
+     "description": "timenand10 5V bypass to GND",
+     "instances": [
+      "timenand105V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0175",
+     "board_role": "engine",
+     "description": "nand function",
+     "instances": [
+      "timenand10"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-nand",
+      "order-nand"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0176",
+     "board_role": "engine",
+     "description": "timenand11 5V bypass to GND",
+     "instances": [
+      "timenand115V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0177",
+     "board_role": "engine",
+     "description": "nand function",
+     "instances": [
+      "timenand11"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-nand",
+      "order-nand"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0178",
+     "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
       "pathamp1VCC"
@@ -123804,7 +124019,7 @@
      ]
     },
     {
-     "id": "L0175",
+     "id": "L0179",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -123837,7 +124052,7 @@
      ]
     },
     {
-     "id": "L0176",
+     "id": "L0180",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -123869,7 +124084,7 @@
      ]
     },
     {
-     "id": "L0177",
+     "id": "L0181",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -123902,7 +124117,7 @@
      ]
     },
     {
-     "id": "L0178",
+     "id": "L0182",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -123935,7 +124150,7 @@
      ]
     },
     {
-     "id": "L0179",
+     "id": "L0183",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -123967,7 +124182,7 @@
      ]
     },
     {
-     "id": "L0180",
+     "id": "L0184",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -124000,7 +124215,7 @@
      ]
     },
     {
-     "id": "L0181",
+     "id": "L0185",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -124033,7 +124248,7 @@
      ]
     },
     {
-     "id": "L0182",
+     "id": "L0186",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -124065,7 +124280,7 @@
      ]
     },
     {
-     "id": "L0183",
+     "id": "L0187",
      "board_role": "engine",
      "description": "pathamp4 VCC bypass to GND",
      "instances": [
@@ -124098,7 +124313,7 @@
      ]
     },
     {
-     "id": "L0184",
+     "id": "L0188",
      "board_role": "engine",
      "description": "pathamp4 VEE bypass to GND",
      "instances": [
@@ -124131,7 +124346,7 @@
      ]
     },
     {
-     "id": "L0185",
+     "id": "L0189",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -124163,7 +124378,7 @@
      ]
     },
     {
-     "id": "L0186",
+     "id": "L0190",
      "board_role": "engine",
      "description": "pathamp5 VCC bypass to GND",
      "instances": [
@@ -124196,7 +124411,7 @@
      ]
     },
     {
-     "id": "L0187",
+     "id": "L0191",
      "board_role": "engine",
      "description": "pathamp5 VEE bypass to GND",
      "instances": [
@@ -124229,7 +124444,7 @@
      ]
     },
     {
-     "id": "L0188",
+     "id": "L0192",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -124261,7 +124476,7 @@
      ]
     },
     {
-     "id": "L0189",
+     "id": "L0193",
      "board_role": "engine",
      "description": "pathmux1 VCC bypass to GND",
      "instances": [
@@ -124294,7 +124509,7 @@
      ]
     },
     {
-     "id": "L0190",
+     "id": "L0194",
      "board_role": "engine",
      "description": "pathmux1 VEE bypass to GND",
      "instances": [
@@ -124327,7 +124542,7 @@
      ]
     },
     {
-     "id": "L0191",
+     "id": "L0195",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -124359,7 +124574,7 @@
      ]
     },
     {
-     "id": "L0192",
+     "id": "L0196",
      "board_role": "engine",
      "description": "pathmux2 VCC bypass to GND",
      "instances": [
@@ -124392,7 +124607,7 @@
      ]
     },
     {
-     "id": "L0193",
+     "id": "L0197",
      "board_role": "engine",
      "description": "pathmux2 VEE bypass to GND",
      "instances": [
@@ -124425,7 +124640,7 @@
      ]
     },
     {
-     "id": "L0194",
+     "id": "L0198",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -124457,7 +124672,7 @@
      ]
     },
     {
-     "id": "L0195",
+     "id": "L0199",
      "board_role": "engine",
      "description": "pathmux3 VCC bypass to GND",
      "instances": [
@@ -124490,7 +124705,7 @@
      ]
     },
     {
-     "id": "L0196",
+     "id": "L0200",
      "board_role": "engine",
      "description": "pathmux3 VEE bypass to GND",
      "instances": [
@@ -124523,7 +124738,7 @@
      ]
     },
     {
-     "id": "L0197",
+     "id": "L0201",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -124555,7 +124770,7 @@
      ]
     },
     {
-     "id": "L0198",
+     "id": "L0202",
      "board_role": "engine",
      "description": "pathcmp1 VCC bypass to GND",
      "instances": [
@@ -124588,7 +124803,7 @@
      ]
     },
     {
-     "id": "L0199",
+     "id": "L0203",
      "board_role": "engine",
      "description": "cmp function",
      "instances": [
@@ -124621,7 +124836,7 @@
      ]
     },
     {
-     "id": "L0200",
+     "id": "L0204",
      "board_role": "engine",
      "description": "pathcmp2 VCC bypass to GND",
      "instances": [
@@ -124654,7 +124869,7 @@
      ]
     },
     {
-     "id": "L0201",
+     "id": "L0205",
      "board_role": "engine",
      "description": "cmp function",
      "instances": [
@@ -124687,7 +124902,7 @@
      ]
     },
     {
-     "id": "L0202",
+     "id": "L0206",
      "board_role": "engine",
      "description": "pathquad1 VCC bypass to GND",
      "instances": [
@@ -124720,7 +124935,7 @@
      ]
     },
     {
-     "id": "L0203",
+     "id": "L0207",
      "board_role": "engine",
      "description": "pathquad1 VEE bypass to GND",
      "instances": [
@@ -124753,7 +124968,7 @@
      ]
     },
     {
-     "id": "L0204",
+     "id": "L0208",
      "board_role": "engine",
      "description": "quad function",
      "instances": [
@@ -124785,7 +125000,7 @@
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0205",
+     "id": "L0209",
      "board_role": "engine",
      "description": "pathquad2 VCC bypass to GND",
      "instances": [
@@ -124818,7 +125033,7 @@
      ]
     },
     {
-     "id": "L0206",
+     "id": "L0210",
      "board_role": "engine",
      "description": "pathquad2 VEE bypass to GND",
      "instances": [
@@ -124851,7 +125066,7 @@
      ]
     },
     {
-     "id": "L0207",
+     "id": "L0211",
      "board_role": "engine",
      "description": "quad function",
      "instances": [
@@ -124883,7 +125098,7 @@
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
     }
    ],
-   "fitted": 257,
+   "fitted": 261,
    "extras": [
     {
      "id": "knobs",
@@ -126106,8 +126321,8 @@
   "calculations": [
    {
     "subject": "Minimum tail",
-    "formula": "100 × ln(4.98 / (2.917−0.021))",
-    "result": 54.21,
+    "formula": "100 × ln(4.976 / (2.917−0.021))",
+    "result": 54.13,
     "units": "ms",
     "assumptions": "Charged 100 nF, 1 MΩ, falling threshold with high feedback"
    },
@@ -126786,6 +127001,8 @@
       "timenand14",
       "timenand155V",
       "timenand15",
+      "timenand165V",
+      "timenand16",
       "timeff15V",
       "timeff1",
       "timeff25V",
@@ -126795,7 +127012,13 @@
       "timeff45V",
       "timeff4",
       "timeff55V",
-      "timeff5"
+      "timeff5",
+      "timeff65V",
+      "timeff6",
+      "timeff75V",
+      "timeff7",
+      "timeff85V",
+      "timeff8"
      ]
     }
    ],
@@ -128055,7 +128278,7 @@
      "block": "path",
      "kind": "passive",
      "role": "+REF to A charge",
-     "terminals": "+REF to A charge · screened at 5.3 V, 0.0128972 W at Rmin"
+     "terminals": "+REF to A charge · screened at 5.3 V, 0.00603697 W at Rmin"
     },
     {
      "id": "Ableed",
@@ -128097,7 +128320,7 @@
      "block": "path",
      "kind": "passive",
      "role": "+REF to B charge",
-     "terminals": "+REF to B charge · screened at 5.3 V, 0.0128972 W at Rmin"
+     "terminals": "+REF to B charge · screened at 5.3 V, 0.00603697 W at Rmin"
     },
     {
      "id": "Bbleed",
@@ -128139,7 +128362,7 @@
      "block": "path",
      "kind": "passive",
      "role": "+REF to C charge",
-     "terminals": "+REF to C charge · screened at 5.3 V, 0.0128972 W at Rmin"
+     "terminals": "+REF to C charge · screened at 5.3 V, 0.00603697 W at Rmin"
     },
     {
      "id": "Cbleed",
@@ -128912,6 +129135,20 @@
      "terminals": "14 5V 7 GND. A/B/Y"
     },
     {
+     "id": "timenand165V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timenand16 5V bypass to GND",
+     "terminals": "timenand16 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timenand16",
+     "block": "time",
+     "kind": "ic",
+     "role": "nand function",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    {
      "id": "pathamp1VCC",
      "block": "path",
      "kind": "passive",
@@ -129178,6 +129415,48 @@
      "terminals": "14 5V 7 GND. /CLR/D/CLK//PRE/Q//Q"
     },
     {
+     "id": "timeff65V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timeff6 5V bypass to GND",
+     "terminals": "timeff6 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timeff6",
+     "block": "time",
+     "kind": "ic",
+     "role": "ff function",
+     "terminals": "14 5V 7 GND. /CLR/D/CLK//PRE/Q//Q"
+    },
+    {
+     "id": "timeff75V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timeff7 5V bypass to GND",
+     "terminals": "timeff7 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timeff7",
+     "block": "time",
+     "kind": "ic",
+     "role": "ff function",
+     "terminals": "14 5V 7 GND. /CLR/D/CLK//PRE/Q//Q"
+    },
+    {
+     "id": "timeff85V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timeff8 5V bypass to GND",
+     "terminals": "timeff8 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timeff8",
+     "block": "time",
+     "kind": "ic",
+     "role": "ff function",
+     "terminals": "14 5V 7 GND. /CLR/D/CLK//PRE/Q//Q"
+    },
+    {
      "id": "pathquad1VCC",
      "block": "path",
      "kind": "passive",
@@ -129437,11 +129716,11 @@
       },
       {
        "slot": "9/10/8",
-       "function": "notBvalid = NAND(Bvalid, Bvalid)"
+       "function": "Arequest = NAND(notAvalid, notAvalid)"
       },
       {
        "slot": "12/13/11",
-       "function": "notCvalid = NAND(Cvalid, Cvalid)"
+       "function": "notBvalid = NAND(Bvalid, Bvalid)"
       }
      ],
      "unused": [],
@@ -129455,19 +129734,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notPOR = NAND(POR, POR)"
+       "function": "Brequest = NAND(notBvalid, notBvalid)"
       },
       {
        "slot": "4/5/6",
-       "function": "STOP = NAND(POR, 5V)"
+       "function": "notCvalid = NAND(Cvalid, Cvalid)"
       },
       {
        "slot": "9/10/8",
-       "function": "RUN = NAND(STOP, STOP)"
+       "function": "Crequest = NAND(notCvalid, notCvalid)"
       },
       {
        "slot": "12/13/11",
-       "function": "tick = NAND(clockRC, clockRC)"
+       "function": "STOP = NAND(POR, POR)"
       }
      ],
      "unused": [],
@@ -129481,15 +129760,15 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N9 = NAND(storeddirection, locked)"
+       "function": "RUN = NAND(STOP, STOP)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN9 = NAND(N9, N9)"
+       "function": "tick = NAND(clockRC, clockRC)"
       },
       {
        "slot": "9/10/8",
-       "function": "N11 = NAND(directionsync, notlocked)"
+       "function": "N11 = NAND(armed, notlocked)"
       },
       {
        "slot": "12/13/11",
@@ -129507,19 +129786,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N13 = NAND(N9, N11)"
+       "function": "N13 = NAND(storeddirection, N11)"
       },
       {
        "slot": "4/5/6",
-       "function": "N14 = NAND(storedA, locked)"
+       "function": "notN13 = NAND(N13, N13)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN14 = NAND(N14, N14)"
+       "function": "N15 = NAND(directionsync, notN11)"
       },
       {
        "slot": "12/13/11",
-       "function": "N16 = NAND(Async, notlocked)"
+       "function": "notN15 = NAND(N15, N15)"
       }
      ],
      "unused": [],
@@ -129533,19 +129812,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN16 = NAND(N16, N16)"
+       "function": "N17 = NAND(N13, N15)"
       },
       {
        "slot": "4/5/6",
-       "function": "N18 = NAND(N14, N16)"
+       "function": "N18 = NAND(storedA, N11)"
       },
       {
        "slot": "9/10/8",
-       "function": "N19 = NAND(storedB, locked)"
+       "function": "notN18 = NAND(N18, N18)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN19 = NAND(N19, N19)"
+       "function": "N20 = NAND(Async, notN11)"
       }
      ],
      "unused": [],
@@ -129559,19 +129838,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N21 = NAND(Bsync, notlocked)"
+       "function": "notN20 = NAND(N20, N20)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN21 = NAND(N21, N21)"
+       "function": "N22 = NAND(N18, N20)"
       },
       {
        "slot": "9/10/8",
-       "function": "N23 = NAND(N19, N21)"
+       "function": "N23 = NAND(storedB, N11)"
       },
       {
        "slot": "12/13/11",
-       "function": "N24 = NAND(storedC, locked)"
+       "function": "notN23 = NAND(N23, N23)"
       }
      ],
      "unused": [],
@@ -129585,19 +129864,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN24 = NAND(N24, N24)"
+       "function": "N25 = NAND(Bsync, notN11)"
       },
       {
        "slot": "4/5/6",
-       "function": "N26 = NAND(Csync, notlocked)"
+       "function": "notN25 = NAND(N25, N25)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN26 = NAND(N26, N26)"
+       "function": "N27 = NAND(N23, N25)"
       },
       {
        "slot": "12/13/11",
-       "function": "N28 = NAND(N24, N26)"
+       "function": "N28 = NAND(storedC, N11)"
       }
      ],
      "unused": [],
@@ -129611,19 +129890,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N29 = NAND(notstoredB, notstoredC)"
+       "function": "notN28 = NAND(N28, N28)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN29 = NAND(N29, N29)"
+       "function": "N30 = NAND(Csync, notN11)"
       },
       {
        "slot": "9/10/8",
-       "function": "N31 = NAND(notstoredA, notN29)"
+       "function": "notN30 = NAND(N30, N30)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN31 = NAND(N31, N31)"
+       "function": "N32 = NAND(N28, N30)"
       }
      ],
      "unused": [],
@@ -129637,19 +129916,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "BUSY = NAND(notN31, notN31)"
+       "function": "N33 = NAND(notstoredB, notstoredC)"
       },
       {
        "slot": "4/5/6",
-       "function": "N34 = NAND(notstoredB, notstoredC)"
+       "function": "notN33 = NAND(N33, N33)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN34 = NAND(N34, N34)"
+       "function": "N35 = NAND(notstoredA, notN33)"
       },
       {
        "slot": "12/13/11",
-       "function": "N36 = NAND(storeddirection, N34)"
+       "function": "notN35 = NAND(N35, N35)"
       }
      ],
      "unused": [],
@@ -129663,19 +129942,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N37 = NAND(storedA, N36)"
+       "function": "BUSY = NAND(notN35, notN35)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN37 = NAND(N37, N37)"
+       "function": "N38 = NAND(notstoredB, notstoredC)"
       },
       {
        "slot": "9/10/8",
-       "function": "N39 = NAND(storedA, notstoreddirection)"
+       "function": "notN38 = NAND(N38, N38)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN39 = NAND(N39, N39)"
+       "function": "N40 = NAND(storeddirection, N38)"
       }
      ],
      "unused": [],
@@ -129689,7 +129968,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N41 = NAND(storedC, storeddirection)"
+       "function": "N41 = NAND(storedA, N40)"
       },
       {
        "slot": "4/5/6",
@@ -129697,7 +129976,7 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N43 = NAND(N39, N41)"
+       "function": "N43 = NAND(storedA, notstoreddirection)"
       },
       {
        "slot": "12/13/11",
@@ -129715,7 +129994,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N45 = NAND(storedB, notN43)"
+       "function": "N45 = NAND(storedC, storeddirection)"
       },
       {
        "slot": "4/5/6",
@@ -129723,7 +130002,7 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N47 = NAND(notstoredA, notstoredB)"
+       "function": "N47 = NAND(N43, N45)"
       },
       {
        "slot": "12/13/11",
@@ -129741,19 +130020,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N49 = NAND(notstoreddirection, N47)"
+       "function": "N49 = NAND(storedB, notN47)"
       },
       {
        "slot": "4/5/6",
-       "function": "N50 = NAND(storedC, N49)"
+       "function": "notN49 = NAND(N49, N49)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN50 = NAND(N50, N50)"
+       "function": "N51 = NAND(notstoredA, notstoredB)"
       },
       {
        "slot": "12/13/11",
-       "function": "notslow = NAND(slow, slow)"
+       "function": "notN51 = NAND(N51, N51)"
       }
      ],
      "unused": [],
@@ -129767,11 +130046,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notBUSY = NAND(BUSY, BUSY)"
+       "function": "N53 = NAND(notstoreddirection, N51)"
       },
       {
        "slot": "4/5/6",
-       "function": "N54 = NAND(N37, BUSY)"
+       "function": "N54 = NAND(storedC, N53)"
       },
       {
        "slot": "9/10/8",
@@ -129779,7 +130058,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "N56 = NAND(N45, BUSY)"
+       "function": "notslow = NAND(slow, slow)"
       }
      ],
      "unused": [],
@@ -129793,15 +130072,41 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN56 = NAND(N56, N56)"
+       "function": "notBUSY = NAND(BUSY, BUSY)"
       },
       {
        "slot": "4/5/6",
-       "function": "N58 = NAND(N50, BUSY)"
+       "function": "N58 = NAND(N41, BUSY)"
       },
       {
        "slot": "9/10/8",
        "function": "notN58 = NAND(N58, N58)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "N60 = NAND(N49, BUSY)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand155V"
+     ]
+    },
+    {
+     "instance": "timenand16",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "notN60 = NAND(N60, N60)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "N62 = NAND(N54, BUSY)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "notN62 = NAND(N62, N62)"
       }
      ],
      "unused": [
@@ -129811,7 +130116,7 @@
       }
      ],
      "bypass": [
-      "timenand155V"
+      "timenand165V"
      ]
     },
     {
@@ -129968,7 +130273,7 @@
       },
       {
        "slot": "6/8/7",
-       "function": "AOn through switch high on N54 to A target"
+       "function": "AOn through switch high on N58 to A target"
       }
      ],
      "unused": [],
@@ -129983,7 +130288,7 @@
      "used": [
       {
        "slot": "3/1/2",
-       "function": "ABed through switch high on notN54 to A target"
+       "function": "ABed through switch high on notN58 to A target"
       },
       {
        "slot": "14/16/15",
@@ -129991,11 +130296,11 @@
       },
       {
        "slot": "11/9/10",
-       "function": "BOn through switch high on N56 to B target"
+       "function": "BOn through switch high on N60 to B target"
       },
       {
        "slot": "6/8/7",
-       "function": "BBed through switch high on notN56 to B target"
+       "function": "BBed through switch high on notN60 to B target"
       }
      ],
      "unused": [],
@@ -130014,11 +130319,11 @@
       },
       {
        "slot": "14/16/15",
-       "function": "COn through switch high on N58 to C target"
+       "function": "COn through switch high on N62 to C target"
       },
       {
        "slot": "11/9/10",
-       "function": "CBed through switch high on notN58 to C target"
+       "function": "CBed through switch high on notN62 to C target"
       },
       {
        "slot": "6/8/7",
@@ -130091,11 +130396,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "directionsync samples ORDER on tick rise. /CLR RUN, /PRE high, complement notdirectionsync"
+       "function": "primed samples 5V on tick rise. /CLR RUN, /PRE high, complement notprimed"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "storeddirection samples N13 on tick rise. /CLR RUN, /PRE high, complement notstoreddirection"
+       "function": "armed samples primed on tick rise. /CLR RUN, /PRE high, complement notarmed"
       }
      ],
      "unused": [],
@@ -130109,11 +130414,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "Async samples Avalid on tick rise. /CLR RUN, /PRE high, complement notAsync"
+       "function": "directionfirst samples ORDER on tick rise. /CLR RUN, /PRE high, complement notdirectionfirst"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "storedA samples N18 on tick rise. /CLR RUN, /PRE high, complement notstoredA"
+       "function": "directionsync samples directionfirst on tick rise. /CLR RUN, /PRE high, complement notdirectionsync"
       }
      ],
      "unused": [],
@@ -130127,11 +130432,11 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "Bsync samples Bvalid on tick rise. /CLR RUN, /PRE high, complement notBsync"
+       "function": "storeddirection samples N17 on tick rise. /CLR RUN, /PRE high, complement notstoreddirection"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "storedB samples N23 on tick rise. /CLR RUN, /PRE high, complement notstoredB"
+       "function": "Afirst samples Arequest on tick rise. /CLR RUN, /PRE high, complement notAfirst"
       }
      ],
      "unused": [],
@@ -130145,16 +130450,70 @@
      "used": [
       {
        "slot": "1/2/3/4/5/6",
-       "function": "Csync samples Cvalid on tick rise. /CLR RUN, /PRE high, complement notCsync"
+       "function": "Async samples Afirst on tick rise. /CLR RUN, /PRE high, complement notAsync"
       },
       {
        "slot": "13/12/11/10/9/8",
-       "function": "storedC samples N28 on tick rise. /CLR RUN, /PRE high, complement notstoredC"
+       "function": "storedA samples N22 on tick rise. /CLR RUN, /PRE high, complement notstoredA"
       }
      ],
      "unused": [],
      "bypass": [
       "timeff55V"
+     ]
+    },
+    {
+     "instance": "timeff6",
+     "capacity": 2,
+     "used": [
+      {
+       "slot": "1/2/3/4/5/6",
+       "function": "Bfirst samples Brequest on tick rise. /CLR RUN, /PRE high, complement notBfirst"
+      },
+      {
+       "slot": "13/12/11/10/9/8",
+       "function": "Bsync samples Bfirst on tick rise. /CLR RUN, /PRE high, complement notBsync"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timeff65V"
+     ]
+    },
+    {
+     "instance": "timeff7",
+     "capacity": 2,
+     "used": [
+      {
+       "slot": "1/2/3/4/5/6",
+       "function": "storedB samples N27 on tick rise. /CLR RUN, /PRE high, complement notstoredB"
+      },
+      {
+       "slot": "13/12/11/10/9/8",
+       "function": "Cfirst samples Crequest on tick rise. /CLR RUN, /PRE high, complement notCfirst"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timeff75V"
+     ]
+    },
+    {
+     "instance": "timeff8",
+     "capacity": 2,
+     "used": [
+      {
+       "slot": "1/2/3/4/5/6",
+       "function": "Csync samples Cfirst on tick rise. /CLR RUN, /PRE high, complement notCsync"
+      },
+      {
+       "slot": "13/12/11/10/9/8",
+       "function": "storedC samples N32 on tick rise. /CLR RUN, /PRE high, complement notstoredC"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timeff85V"
      ]
     },
     {
@@ -132744,26 +133103,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-072k2l-ds",
-      "src-rc0603fr-072k2l-jlcpcb",
-      "design-C114662"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-072K2L",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "2.2k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-072K2L",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C114662",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-072K2L",
-       "resolve": "Confirm exact package, process and service for C114662 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -132942,26 +133301,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-072k2l-ds",
-      "src-rc0603fr-072k2l-jlcpcb",
-      "design-C114662"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-072K2L",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "2.2k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-072K2L",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C114662",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-072K2L",
-       "resolve": "Confirm exact package, process and service for C114662 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -133140,26 +133499,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-072k2l-ds",
-      "src-rc0603fr-072k2l-jlcpcb",
-      "design-C114662"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-072K2L",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "2.2k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-072K2L",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C114662",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-072K2L",
-       "resolve": "Confirm exact package, process and service for C114662 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -136826,6 +137185,71 @@
     {
      "id": "L0190",
      "board_role": "engine",
+     "description": "timenand16 5V bypass to GND",
+     "instances": [
+      "timenand165V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0191",
+     "board_role": "engine",
+     "description": "nand function",
+     "instances": [
+      "timenand16"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-nand",
+      "order-nand"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0192",
+     "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
       "pathamp1VCC"
@@ -136857,7 +137281,7 @@
      ]
     },
     {
-     "id": "L0191",
+     "id": "L0193",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -136890,7 +137314,7 @@
      ]
     },
     {
-     "id": "L0192",
+     "id": "L0194",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -136922,7 +137346,7 @@
      ]
     },
     {
-     "id": "L0193",
+     "id": "L0195",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -136955,7 +137379,7 @@
      ]
     },
     {
-     "id": "L0194",
+     "id": "L0196",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -136988,7 +137412,7 @@
      ]
     },
     {
-     "id": "L0195",
+     "id": "L0197",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -137020,7 +137444,7 @@
      ]
     },
     {
-     "id": "L0196",
+     "id": "L0198",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -137053,7 +137477,7 @@
      ]
     },
     {
-     "id": "L0197",
+     "id": "L0199",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -137086,7 +137510,7 @@
      ]
     },
     {
-     "id": "L0198",
+     "id": "L0200",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -137118,7 +137542,7 @@
      ]
     },
     {
-     "id": "L0199",
+     "id": "L0201",
      "board_role": "engine",
      "description": "pathamp4 VCC bypass to GND",
      "instances": [
@@ -137151,7 +137575,7 @@
      ]
     },
     {
-     "id": "L0200",
+     "id": "L0202",
      "board_role": "engine",
      "description": "pathamp4 VEE bypass to GND",
      "instances": [
@@ -137184,7 +137608,7 @@
      ]
     },
     {
-     "id": "L0201",
+     "id": "L0203",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -137216,7 +137640,7 @@
      ]
     },
     {
-     "id": "L0202",
+     "id": "L0204",
      "board_role": "engine",
      "description": "pathamp5 VCC bypass to GND",
      "instances": [
@@ -137249,7 +137673,7 @@
      ]
     },
     {
-     "id": "L0203",
+     "id": "L0205",
      "board_role": "engine",
      "description": "pathamp5 VEE bypass to GND",
      "instances": [
@@ -137282,7 +137706,7 @@
      ]
     },
     {
-     "id": "L0204",
+     "id": "L0206",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -137314,7 +137738,7 @@
      ]
     },
     {
-     "id": "L0205",
+     "id": "L0207",
      "board_role": "engine",
      "description": "pathmux1 VCC bypass to GND",
      "instances": [
@@ -137347,7 +137771,7 @@
      ]
     },
     {
-     "id": "L0206",
+     "id": "L0208",
      "board_role": "engine",
      "description": "pathmux1 VEE bypass to GND",
      "instances": [
@@ -137380,7 +137804,7 @@
      ]
     },
     {
-     "id": "L0207",
+     "id": "L0209",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -137412,7 +137836,7 @@
      ]
     },
     {
-     "id": "L0208",
+     "id": "L0210",
      "board_role": "engine",
      "description": "pathmux2 VCC bypass to GND",
      "instances": [
@@ -137445,7 +137869,7 @@
      ]
     },
     {
-     "id": "L0209",
+     "id": "L0211",
      "board_role": "engine",
      "description": "pathmux2 VEE bypass to GND",
      "instances": [
@@ -137478,7 +137902,7 @@
      ]
     },
     {
-     "id": "L0210",
+     "id": "L0212",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -137510,7 +137934,7 @@
      ]
     },
     {
-     "id": "L0211",
+     "id": "L0213",
      "board_role": "engine",
      "description": "pathmux3 VCC bypass to GND",
      "instances": [
@@ -137543,7 +137967,7 @@
      ]
     },
     {
-     "id": "L0212",
+     "id": "L0214",
      "board_role": "engine",
      "description": "pathmux3 VEE bypass to GND",
      "instances": [
@@ -137576,7 +138000,7 @@
      ]
     },
     {
-     "id": "L0213",
+     "id": "L0215",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -137608,7 +138032,7 @@
      ]
     },
     {
-     "id": "L0214",
+     "id": "L0216",
      "board_role": "engine",
      "description": "pathcmp1 VCC bypass to GND",
      "instances": [
@@ -137641,7 +138065,7 @@
      ]
     },
     {
-     "id": "L0215",
+     "id": "L0217",
      "board_role": "engine",
      "description": "cmp function",
      "instances": [
@@ -137674,7 +138098,7 @@
      ]
     },
     {
-     "id": "L0216",
+     "id": "L0218",
      "board_role": "engine",
      "description": "pathcmp2 VCC bypass to GND",
      "instances": [
@@ -137707,7 +138131,7 @@
      ]
     },
     {
-     "id": "L0217",
+     "id": "L0219",
      "board_role": "engine",
      "description": "cmp function",
      "instances": [
@@ -137740,7 +138164,7 @@
      ]
     },
     {
-     "id": "L0218",
+     "id": "L0220",
      "board_role": "engine",
      "description": "timeff1 5V bypass to GND",
      "instances": [
@@ -137773,7 +138197,7 @@
      ]
     },
     {
-     "id": "L0219",
+     "id": "L0221",
      "board_role": "engine",
      "description": "ff function",
      "instances": [
@@ -137805,7 +138229,7 @@
      ]
     },
     {
-     "id": "L0220",
+     "id": "L0222",
      "board_role": "engine",
      "description": "timeff2 5V bypass to GND",
      "instances": [
@@ -137838,7 +138262,7 @@
      ]
     },
     {
-     "id": "L0221",
+     "id": "L0223",
      "board_role": "engine",
      "description": "ff function",
      "instances": [
@@ -137870,7 +138294,7 @@
      ]
     },
     {
-     "id": "L0222",
+     "id": "L0224",
      "board_role": "engine",
      "description": "timeff3 5V bypass to GND",
      "instances": [
@@ -137903,7 +138327,7 @@
      ]
     },
     {
-     "id": "L0223",
+     "id": "L0225",
      "board_role": "engine",
      "description": "ff function",
      "instances": [
@@ -137935,7 +138359,7 @@
      ]
     },
     {
-     "id": "L0224",
+     "id": "L0226",
      "board_role": "engine",
      "description": "timeff4 5V bypass to GND",
      "instances": [
@@ -137968,7 +138392,7 @@
      ]
     },
     {
-     "id": "L0225",
+     "id": "L0227",
      "board_role": "engine",
      "description": "ff function",
      "instances": [
@@ -138000,7 +138424,7 @@
      ]
     },
     {
-     "id": "L0226",
+     "id": "L0228",
      "board_role": "engine",
      "description": "timeff5 5V bypass to GND",
      "instances": [
@@ -138033,7 +138457,7 @@
      ]
     },
     {
-     "id": "L0227",
+     "id": "L0229",
      "board_role": "engine",
      "description": "ff function",
      "instances": [
@@ -138065,7 +138489,202 @@
      ]
     },
     {
-     "id": "L0228",
+     "id": "L0230",
+     "board_role": "engine",
+     "description": "timeff6 5V bypass to GND",
+     "instances": [
+      "timeff65V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0231",
+     "board_role": "engine",
+     "description": "ff function",
+     "instances": [
+      "timeff6"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-ff",
+      "order-ff"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC74PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC74PWR",
+     "value_spec": "Dual positive-edge D register",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C6761",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC74PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0232",
+     "board_role": "engine",
+     "description": "timeff7 5V bypass to GND",
+     "instances": [
+      "timeff75V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0233",
+     "board_role": "engine",
+     "description": "ff function",
+     "instances": [
+      "timeff7"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-ff",
+      "order-ff"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC74PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC74PWR",
+     "value_spec": "Dual positive-edge D register",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C6761",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC74PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0234",
+     "board_role": "engine",
+     "description": "timeff8 5V bypass to GND",
+     "instances": [
+      "timeff85V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0235",
+     "board_role": "engine",
+     "description": "ff function",
+     "instances": [
+      "timeff8"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-ff",
+      "order-ff"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC74PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC74PWR",
+     "value_spec": "Dual positive-edge D register",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C6761",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC74PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0236",
      "board_role": "engine",
      "description": "pathquad1 VCC bypass to GND",
      "instances": [
@@ -138098,7 +138717,7 @@
      ]
     },
     {
-     "id": "L0229",
+     "id": "L0237",
      "board_role": "engine",
      "description": "pathquad1 VEE bypass to GND",
      "instances": [
@@ -138131,7 +138750,7 @@
      ]
     },
     {
-     "id": "L0230",
+     "id": "L0238",
      "board_role": "engine",
      "description": "quad function",
      "instances": [
@@ -138163,7 +138782,7 @@
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0231",
+     "id": "L0239",
      "board_role": "engine",
      "description": "pathquad2 VCC bypass to GND",
      "instances": [
@@ -138196,7 +138815,7 @@
      ]
     },
     {
-     "id": "L0232",
+     "id": "L0240",
      "board_role": "engine",
      "description": "pathquad2 VEE bypass to GND",
      "instances": [
@@ -138229,7 +138848,7 @@
      ]
     },
     {
-     "id": "L0233",
+     "id": "L0241",
      "board_role": "engine",
      "description": "quad function",
      "instances": [
@@ -138261,7 +138880,7 @@
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
     }
    ],
-   "fitted": 291,
+   "fitted": 299,
    "extras": [
     {
      "id": "knobs",
@@ -140207,7 +140826,11 @@
       "timenand85V",
       "timenand8",
       "timenand95V",
-      "timenand9"
+      "timenand9",
+      "timenand105V",
+      "timenand10",
+      "timenand115V",
+      "timenand11"
      ]
     }
    ],
@@ -141425,7 +142048,7 @@
      "block": "path",
      "kind": "passive",
      "role": "+REF to A charge",
-     "terminals": "+REF to A charge · screened at 5.3 V, 0.0128972 W at Rmin"
+     "terminals": "+REF to A charge · screened at 5.3 V, 0.00603697 W at Rmin"
     },
     {
      "id": "Ableed",
@@ -141467,7 +142090,7 @@
      "block": "path",
      "kind": "passive",
      "role": "+REF to B charge",
-     "terminals": "+REF to B charge · screened at 5.3 V, 0.0128972 W at Rmin"
+     "terminals": "+REF to B charge · screened at 5.3 V, 0.00603697 W at Rmin"
     },
     {
      "id": "Bbleed",
@@ -141509,7 +142132,7 @@
      "block": "path",
      "kind": "passive",
      "role": "+REF to C charge",
-     "terminals": "+REF to C charge · screened at 5.3 V, 0.0128972 W at Rmin"
+     "terminals": "+REF to C charge · screened at 5.3 V, 0.00603697 W at Rmin"
     },
     {
      "id": "Cbleed",
@@ -142268,6 +142891,34 @@
      "terminals": "14 5V 7 GND. A/B/Y"
     },
     {
+     "id": "timenand105V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timenand10 5V bypass to GND",
+     "terminals": "timenand10 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timenand10",
+     "block": "time",
+     "kind": "ic",
+     "role": "nand function",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    {
+     "id": "timenand115V",
+     "block": "time",
+     "kind": "passive",
+     "role": "timenand11 5V bypass to GND",
+     "terminals": "timenand11 5V bypass to GND · screened at 5.3 V"
+    },
+    {
+     "id": "timenand11",
+     "block": "time",
+     "kind": "ic",
+     "role": "nand function",
+     "terminals": "14 5V 7 GND. A/B/Y"
+    },
+    {
      "id": "pathamp1VCC",
      "block": "path",
      "kind": "passive",
@@ -142752,11 +143403,11 @@
       },
       {
        "slot": "9/10/8",
-       "function": "notBvalid = NAND(Bvalid, Bvalid)"
+       "function": "Arequest = NAND(notAvalid, notAvalid)"
       },
       {
        "slot": "12/13/11",
-       "function": "notCvalid = NAND(Cvalid, Cvalid)"
+       "function": "notBvalid = NAND(Bvalid, Bvalid)"
       }
      ],
      "unused": [],
@@ -142770,19 +143421,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N5 = NAND(notBvalid, notCvalid)"
+       "function": "Brequest = NAND(notBvalid, notBvalid)"
       },
       {
        "slot": "4/5/6",
-       "function": "notN5 = NAND(N5, N5)"
+       "function": "notCvalid = NAND(Cvalid, Cvalid)"
       },
       {
        "slot": "9/10/8",
-       "function": "N7 = NAND(notAvalid, notN5)"
+       "function": "Crequest = NAND(notCvalid, notCvalid)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN7 = NAND(N7, N7)"
+       "function": "notBrequest = NAND(Brequest, Brequest)"
       }
      ],
      "unused": [],
@@ -142796,19 +143447,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "BUSY = NAND(notN7, notN7)"
+       "function": "notCrequest = NAND(Crequest, Crequest)"
       },
       {
        "slot": "4/5/6",
-       "function": "notORDER = NAND(ORDER, ORDER)"
+       "function": "N10 = NAND(notBrequest, notCrequest)"
       },
       {
        "slot": "9/10/8",
-       "function": "N11 = NAND(notBvalid, notCvalid)"
+       "function": "notArequest = NAND(Arequest, Arequest)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN11 = NAND(N11, N11)"
+       "function": "notN10 = NAND(N10, N10)"
       }
      ],
      "unused": [],
@@ -142822,19 +143473,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N13 = NAND(ORDER, N11)"
+       "function": "N13 = NAND(notArequest, notN10)"
       },
       {
        "slot": "4/5/6",
-       "function": "N14 = NAND(Avalid, N13)"
+       "function": "notN13 = NAND(N13, N13)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN14 = NAND(N14, N14)"
+       "function": "BUSY = NAND(notN13, notN13)"
       },
       {
        "slot": "12/13/11",
-       "function": "N16 = NAND(Avalid, notORDER)"
+       "function": "notORDER = NAND(ORDER, ORDER)"
       }
      ],
      "unused": [],
@@ -142848,19 +143499,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notN16 = NAND(N16, N16)"
+       "function": "N17 = NAND(notBrequest, notCrequest)"
       },
       {
        "slot": "4/5/6",
-       "function": "N18 = NAND(Cvalid, ORDER)"
+       "function": "notN17 = NAND(N17, N17)"
       },
       {
        "slot": "9/10/8",
-       "function": "notN18 = NAND(N18, N18)"
+       "function": "N19 = NAND(ORDER, N17)"
       },
       {
        "slot": "12/13/11",
-       "function": "N20 = NAND(N16, N18)"
+       "function": "N20 = NAND(Arequest, N19)"
       }
      ],
      "unused": [],
@@ -142878,7 +143529,7 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N22 = NAND(Bvalid, notN20)"
+       "function": "N22 = NAND(Arequest, notORDER)"
       },
       {
        "slot": "9/10/8",
@@ -142886,7 +143537,7 @@
       },
       {
        "slot": "12/13/11",
-       "function": "N24 = NAND(notAvalid, notBvalid)"
+       "function": "N24 = NAND(Crequest, ORDER)"
       }
      ],
      "unused": [],
@@ -142904,15 +143555,15 @@
       },
       {
        "slot": "4/5/6",
-       "function": "N26 = NAND(notORDER, N24)"
+       "function": "N26 = NAND(N22, N24)"
       },
       {
        "slot": "9/10/8",
-       "function": "N27 = NAND(Cvalid, N26)"
+       "function": "notN26 = NAND(N26, N26)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN27 = NAND(N27, N27)"
+       "function": "N28 = NAND(Brequest, notN26)"
       }
      ],
      "unused": [],
@@ -142926,19 +143577,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "notslow = NAND(slow, slow)"
+       "function": "notN28 = NAND(N28, N28)"
       },
       {
        "slot": "4/5/6",
-       "function": "notBUSY = NAND(BUSY, BUSY)"
+       "function": "N30 = NAND(notArequest, notBrequest)"
       },
       {
        "slot": "9/10/8",
-       "function": "N31 = NAND(N14, BUSY)"
+       "function": "notN30 = NAND(N30, N30)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN31 = NAND(N31, N31)"
+       "function": "N32 = NAND(notORDER, N30)"
       }
      ],
      "unused": [],
@@ -142952,7 +143603,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "N33 = NAND(N22, BUSY)"
+       "function": "N33 = NAND(Crequest, N32)"
       },
       {
        "slot": "4/5/6",
@@ -142960,16 +143611,69 @@
       },
       {
        "slot": "9/10/8",
-       "function": "N35 = NAND(N27, BUSY)"
+       "function": "notslow = NAND(slow, slow)"
       },
       {
        "slot": "12/13/11",
-       "function": "notN35 = NAND(N35, N35)"
+       "function": "notBUSY = NAND(BUSY, BUSY)"
       }
      ],
      "unused": [],
      "bypass": [
       "timenand95V"
+     ]
+    },
+    {
+     "instance": "timenand10",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "N37 = NAND(N20, BUSY)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "notN37 = NAND(N37, N37)"
+      },
+      {
+       "slot": "9/10/8",
+       "function": "N39 = NAND(N28, BUSY)"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "notN39 = NAND(N39, N39)"
+      }
+     ],
+     "unused": [],
+     "bypass": [
+      "timenand105V"
+     ]
+    },
+    {
+     "instance": "timenand11",
+     "capacity": 4,
+     "used": [
+      {
+       "slot": "1/2/3",
+       "function": "N41 = NAND(N33, BUSY)"
+      },
+      {
+       "slot": "4/5/6",
+       "function": "notN41 = NAND(N41, N41)"
+      }
+     ],
+     "unused": [
+      {
+       "slot": "9/10/8",
+       "function": "Both inputs grounded, Y open"
+      },
+      {
+       "slot": "12/13/11",
+       "function": "Both inputs grounded, Y open"
+      }
+     ],
+     "bypass": [
+      "timenand115V"
      ]
     },
     {
@@ -143125,7 +143829,7 @@
       },
       {
        "slot": "6/8/7",
-       "function": "AOn through switch high on N31 to A target"
+       "function": "AOn through switch high on N37 to A target"
       }
      ],
      "unused": [],
@@ -143140,7 +143844,7 @@
      "used": [
       {
        "slot": "3/1/2",
-       "function": "ABed through switch high on notN31 to A target"
+       "function": "ABed through switch high on notN37 to A target"
       },
       {
        "slot": "14/16/15",
@@ -143148,11 +143852,11 @@
       },
       {
        "slot": "11/9/10",
-       "function": "BOn through switch high on N33 to B target"
+       "function": "BOn through switch high on N39 to B target"
       },
       {
        "slot": "6/8/7",
-       "function": "BBed through switch high on notN33 to B target"
+       "function": "BBed through switch high on notN39 to B target"
       }
      ],
      "unused": [],
@@ -143171,11 +143875,11 @@
       },
       {
        "slot": "14/16/15",
-       "function": "COn through switch high on N35 to C target"
+       "function": "COn through switch high on N41 to C target"
       },
       {
        "slot": "11/9/10",
-       "function": "CBed through switch high on notN35 to C target"
+       "function": "CBed through switch high on notN41 to C target"
       },
       {
        "slot": "6/8/7",
@@ -145873,26 +146577,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-072k2l-ds",
-      "src-rc0603fr-072k2l-jlcpcb",
-      "design-C114662"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-072K2L",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "2.2k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-072K2L",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C114662",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-072K2L",
-       "resolve": "Confirm exact package, process and service for C114662 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -146071,26 +146775,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-072k2l-ds",
-      "src-rc0603fr-072k2l-jlcpcb",
-      "design-C114662"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-072K2L",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "2.2k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-072K2L",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C114662",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-072K2L",
-       "resolve": "Confirm exact package, process and service for C114662 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -146269,26 +146973,26 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rc0603fr-072k2l-ds",
-      "src-rc0603fr-072k2l-jlcpcb",
-      "design-C114662"
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "design-C99782"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-072K2L",
+     "mpn": "RC0603FR-074K7L",
      "package": "0603",
-     "value_spec": "2.2k 1%",
+     "value_spec": "4.7k 1%",
      "tolerance": "1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-072K2L",
+     "suffix": "RC0603FR-074K7L",
      "supplier": "JLCPCB",
-     "order_code": "C114662",
+     "order_code": "C99782",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-072K2L",
-       "resolve": "Confirm exact package, process and service for C114662 before route selection"
+       "consequence": "No assembly commitment for RC0603FR-074K7L",
+       "resolve": "Confirm exact package, process and service for C99782 before route selection"
       }
      ]
     },
@@ -149894,6 +150598,136 @@
     {
      "id": "L0190",
      "board_role": "engine",
+     "description": "timenand10 5V bypass to GND",
+     "instances": [
+      "timenand105V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0191",
+     "board_role": "engine",
+     "description": "nand function",
+     "instances": [
+      "timenand10"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-nand",
+      "order-nand"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0192",
+     "board_role": "engine",
+     "description": "timenand11 5V bypass to GND",
+     "instances": [
+      "timenand115V"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "design-C14663"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "CC0603KRX7R9BB104",
+     "package": "0603",
+     "value_spec": "100n 50V X7R",
+     "tolerance": "10%",
+     "rating": "50 V",
+     "suffix": "CC0603KRX7R9BB104",
+     "supplier": "JLCPCB",
+     "order_code": "C14663",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
+       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0193",
+     "board_role": "engine",
+     "description": "nand function",
+     "instances": [
+      "timenand11"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "ti-nand",
+      "order-nand"
+     ],
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC132PWR",
+     "package": "TSSOP-14 (PW)",
+     "suffix": "SN74HC132PWR",
+     "value_spec": "Quad Schmitt NAND",
+     "rating": "2 to 6 V",
+     "tolerance": "IC limits by parameter",
+     "supplier": "LCSC",
+     "order_code": "C132995",
+     "assembly": "unresolved",
+     "rationale": "Screen exact JLCPCB assembly first, then Global Sourcing and consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No demonstrated assembly route",
+       "resolve": "Verify process acceptance and full order suffix for SN74HC132PWR"
+      }
+     ]
+    },
+    {
+     "id": "L0194",
+     "board_role": "engine",
      "description": "pathamp1 VCC bypass to GND",
      "instances": [
       "pathamp1VCC"
@@ -149925,7 +150759,7 @@
      ]
     },
     {
-     "id": "L0191",
+     "id": "L0195",
      "board_role": "engine",
      "description": "pathamp1 VEE bypass to GND",
      "instances": [
@@ -149958,7 +150792,7 @@
      ]
     },
     {
-     "id": "L0192",
+     "id": "L0196",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -149990,7 +150824,7 @@
      ]
     },
     {
-     "id": "L0193",
+     "id": "L0197",
      "board_role": "engine",
      "description": "pathamp2 VCC bypass to GND",
      "instances": [
@@ -150023,7 +150857,7 @@
      ]
     },
     {
-     "id": "L0194",
+     "id": "L0198",
      "board_role": "engine",
      "description": "pathamp2 VEE bypass to GND",
      "instances": [
@@ -150056,7 +150890,7 @@
      ]
     },
     {
-     "id": "L0195",
+     "id": "L0199",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -150088,7 +150922,7 @@
      ]
     },
     {
-     "id": "L0196",
+     "id": "L0200",
      "board_role": "engine",
      "description": "pathamp3 VCC bypass to GND",
      "instances": [
@@ -150121,7 +150955,7 @@
      ]
     },
     {
-     "id": "L0197",
+     "id": "L0201",
      "board_role": "engine",
      "description": "pathamp3 VEE bypass to GND",
      "instances": [
@@ -150154,7 +150988,7 @@
      ]
     },
     {
-     "id": "L0198",
+     "id": "L0202",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -150186,7 +151020,7 @@
      ]
     },
     {
-     "id": "L0199",
+     "id": "L0203",
      "board_role": "engine",
      "description": "pathamp4 VCC bypass to GND",
      "instances": [
@@ -150219,7 +151053,7 @@
      ]
     },
     {
-     "id": "L0200",
+     "id": "L0204",
      "board_role": "engine",
      "description": "pathamp4 VEE bypass to GND",
      "instances": [
@@ -150252,7 +151086,7 @@
      ]
     },
     {
-     "id": "L0201",
+     "id": "L0205",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -150284,7 +151118,7 @@
      ]
     },
     {
-     "id": "L0202",
+     "id": "L0206",
      "board_role": "engine",
      "description": "pathamp5 VCC bypass to GND",
      "instances": [
@@ -150317,7 +151151,7 @@
      ]
     },
     {
-     "id": "L0203",
+     "id": "L0207",
      "board_role": "engine",
      "description": "pathamp5 VEE bypass to GND",
      "instances": [
@@ -150350,7 +151184,7 @@
      ]
     },
     {
-     "id": "L0204",
+     "id": "L0208",
      "board_role": "engine",
      "description": "local quad amplifier",
      "instances": [
@@ -150382,7 +151216,7 @@
      ]
     },
     {
-     "id": "L0205",
+     "id": "L0209",
      "board_role": "engine",
      "description": "pathmux1 VCC bypass to GND",
      "instances": [
@@ -150415,7 +151249,7 @@
      ]
     },
     {
-     "id": "L0206",
+     "id": "L0210",
      "board_role": "engine",
      "description": "pathmux1 VEE bypass to GND",
      "instances": [
@@ -150448,7 +151282,7 @@
      ]
     },
     {
-     "id": "L0207",
+     "id": "L0211",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -150480,7 +151314,7 @@
      ]
     },
     {
-     "id": "L0208",
+     "id": "L0212",
      "board_role": "engine",
      "description": "pathmux2 VCC bypass to GND",
      "instances": [
@@ -150513,7 +151347,7 @@
      ]
     },
     {
-     "id": "L0209",
+     "id": "L0213",
      "board_role": "engine",
      "description": "pathmux2 VEE bypass to GND",
      "instances": [
@@ -150546,7 +151380,7 @@
      ]
     },
     {
-     "id": "L0210",
+     "id": "L0214",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -150578,7 +151412,7 @@
      ]
     },
     {
-     "id": "L0211",
+     "id": "L0215",
      "board_role": "engine",
      "description": "pathmux3 VCC bypass to GND",
      "instances": [
@@ -150611,7 +151445,7 @@
      ]
     },
     {
-     "id": "L0212",
+     "id": "L0216",
      "board_role": "engine",
      "description": "pathmux3 VEE bypass to GND",
      "instances": [
@@ -150644,7 +151478,7 @@
      ]
     },
     {
-     "id": "L0213",
+     "id": "L0217",
      "board_role": "engine",
      "description": "mux function",
      "instances": [
@@ -150676,7 +151510,7 @@
      ]
     },
     {
-     "id": "L0214",
+     "id": "L0218",
      "board_role": "engine",
      "description": "pathcmp1 VCC bypass to GND",
      "instances": [
@@ -150709,7 +151543,7 @@
      ]
     },
     {
-     "id": "L0215",
+     "id": "L0219",
      "board_role": "engine",
      "description": "cmp function",
      "instances": [
@@ -150742,7 +151576,7 @@
      ]
     },
     {
-     "id": "L0216",
+     "id": "L0220",
      "board_role": "engine",
      "description": "pathcmp2 VCC bypass to GND",
      "instances": [
@@ -150775,7 +151609,7 @@
      ]
     },
     {
-     "id": "L0217",
+     "id": "L0221",
      "board_role": "engine",
      "description": "cmp function",
      "instances": [
@@ -150808,7 +151642,7 @@
      ]
     },
     {
-     "id": "L0218",
+     "id": "L0222",
      "board_role": "engine",
      "description": "pathquad1 VCC bypass to GND",
      "instances": [
@@ -150841,7 +151675,7 @@
      ]
     },
     {
-     "id": "L0219",
+     "id": "L0223",
      "board_role": "engine",
      "description": "pathquad1 VEE bypass to GND",
      "instances": [
@@ -150874,7 +151708,7 @@
      ]
     },
     {
-     "id": "L0220",
+     "id": "L0224",
      "board_role": "engine",
      "description": "quad function",
      "instances": [
@@ -150906,7 +151740,7 @@
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
     },
     {
-     "id": "L0221",
+     "id": "L0225",
      "board_role": "engine",
      "description": "pathquad2 VCC bypass to GND",
      "instances": [
@@ -150939,7 +151773,7 @@
      ]
     },
     {
-     "id": "L0222",
+     "id": "L0226",
      "board_role": "engine",
      "description": "pathquad2 VEE bypass to GND",
      "instances": [
@@ -150972,7 +151806,7 @@
      ]
     },
     {
-     "id": "L0223",
+     "id": "L0227",
      "board_role": "engine",
      "description": "quad function",
      "instances": [
@@ -151004,7 +151838,7 @@
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
     }
    ],
-   "fitted": 273,
+   "fitted": 277,
    "extras": [
     {
      "id": "knobs",

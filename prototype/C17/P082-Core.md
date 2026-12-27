@@ -25,6 +25,14 @@ flowchart LR
   hands -->|"MONORC, GND · filtered contact"| time
 ```
 
+### Inside the transfer
+
+* L,R → (L+R)/2 → mid → LEAN signed tap and decoders
+* L,R → (L−R)/2 → error servo ← SPLIT → low → BASS cell
+* Side − low → AIR cell
+* BASS + AIR → TRIM → WIDTH cell → SIDE
+* SIDE + LEAN tap → MONO defeat → opposite signs about mid → LEFT, RIGHT
+
 | Block | Purpose | Topology | Parts |
 | --- | --- | --- | --- |
 | rack | Protect ±12 V, establish reference and local services | Shrouded entry and filtered reference with inverter, local 5 V regulator | 24 |

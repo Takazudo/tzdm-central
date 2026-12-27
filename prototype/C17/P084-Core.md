@@ -21,6 +21,12 @@ flowchart LR
   path -->|"NW, NE, GND, SE, SW · audio"| send
 ```
 
+### Inside the transfer
+
+* ORBIT → ±DEPTH + ANGLE → limiting → CURVE glide → hinges → four distance voltages
+* IN → forward cells → four current receivers → NW NE SE SW
+* IN → SPILL → opposite cells → same four receivers
+
 | Block | Purpose | Topology | Parts |
 | --- | --- | --- | --- |
 | rack | Protect ±12 V, establish reference and local services | Shrouded entry and filtered reference with inverter | 20 |
@@ -79,7 +85,7 @@ Original legend retained. Toggle states follow physical order, open first.
 
 | Quantity | Expression | Result | Assumption |
 | --- | --- | --- | --- |
-| Adjacent gain at half travel between corners | 10^(−0.2 × 0.625 / 0.66) | 0.64655 V/V | Distance 0.625 V, settled |
+| Adjacent gain at half travel between corners | 10^(−0.2 × 0.625 / 0.66) | 0.64656 V/V | Distance 0.625 V, settled |
 | Lamp drive | 2 × 2.31 | 4.62 mA | 5.01 V over 2.178 kΩ, rounded up per slider |
 | Reference output | 0.63 per illuminated track + 0.064 per DC dial + 1 | 2.26 mA | Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately |
 | Dual supplies | 3 × 6 + 10 × 3 + 3 × 8 | 72.0 mA | Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU |
