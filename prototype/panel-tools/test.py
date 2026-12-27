@@ -74,6 +74,13 @@ def negatives():
     fails("drape", move("oPOS", 22, 15))
     fails("column", move("oUP", 9, 33.67))
     fails("adjacent", move("kSENSE", 8.5, 80))
+    fails("pitch", move("sDECAY", 31.6, 42))
+    trim = deepcopy(c)
+    next(k for k in trim["controls"] if k["id"] == "kSENSE")["priority"] = "setup"
+    line = next(k for k in trim["population"]["lines"] if "kSENSE" in k["controls"])
+    line["mpn"] = "RV09AF-40-25K-B10K-0085"
+    limits = adapter.diagnose(trim, hp, move("kSENSE", 22, 70.5), study).limits
+    assert limits["trim"]["actual_mm"] == 28.5 < limits["trim"]["required_mm"] == 28.7
     close = move("sDECAY", 34, 42)
     close[1]["rotation"] = 0
     fails("orientation", close, dict(study, faders=adapter.tracks(close)))
@@ -141,9 +148,10 @@ def joined():
         check = lambda: plugin(root, "D13", [c], [design])
         check()
         assert digest([c, design]) == before and not art._draw.cache_info().currsize
+        old = design["rejections"][0]["limit"]["actual_mm"]
         design["rejections"][0]["limit"]["actual_mm"] -= .5
         reject("stale width history", check)
-        design["rejections"][0]["limit"]["actual_mm"] += .5
+        design["rejections"][0]["limit"]["actual_mm"] = old
         (group/design["layouts"][0]["plugged"]).write_text("<svg/>")
         reject("stale plugged", check)
         print("PASS read-only shared plugin, both views rebuilt, stale trials and altered overlay rejected")
