@@ -56,10 +56,10 @@ Values show actual / required mm under the [screen assumptions](../../panel-tool
 | plug | iR-CV / iS-CV · 2.0800 / 0.1 | iR-CV / sSPARKS · 8.1500 / 0.1 |
 | print | white / edge · 0.6000 / 0.6 | white / edge · 0.6000 / 0.6 |
 | reach | sREST / sSPARKS · 0.5000 / 0.1 | kCOLOR / sREST · 0.5000 / 0.1 |
-| screw | oTICKS / M3-2 · 7.5663 / 0.05 | oGRAIN / M3-2 · 7.5000 / 0.05 |
+| screw | oTICKS / M3-2 · 7.5700 / 0.05 | oGRAIN / M3-2 · 7.5000 / 0.05 |
 | span | sREST / kCOLOR · 52.4859 / 0 | sREST / kCOLOR · 72.1281 / 0 |
 | strip | M3 / rail · 2.4750 / 0 | M3 / rail · 2.4950 / 0 |
-| support | jack shoulders · 26.8418 / 12 | jack shoulders · 92.0000 / 12 |
+| support | jack shoulders · 26.8135 / 12 | jack shoulders · 92.0000 / 12 |
 | web | M3-1 / edge · 0.9050 / 0.8 | M3-1 / edge · 0.9050 / 0.8 |
 
 ## Narrower faces

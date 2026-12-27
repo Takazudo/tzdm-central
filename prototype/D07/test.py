@@ -3,6 +3,8 @@ from collections import Counter
 from pathlib import Path
 import json
 
+from shapely.geometry import box
+
 from prototype.shared.contract import require
 from .fronts import adapter, panel
 from .music import TRIALS
@@ -69,6 +71,11 @@ def main():
             require(not report.failures() and not report.warnings, (key, name, report.warnings))
             art, _ = adapter.build(c, hp, pts, intent)
             labels = adapter.art.labels(art)
+            # Both the legend and the cable axis can move by 0.05 mm.
+            leads = [box(j.x-2, j.y, j.x+2, art.h) for j in art.parts if j.kind in adapter.art.JACKS]
+            ink = [adapter.art.text(x, y, s, size) for _, x, y, s, size in labels]
+            distance = min(shape.distance(lead) for shape in ink for lead in leads)
+            require(distance >= .1, (key, name, "lead-to-legend gap", distance))
             for p in c["controls"]:
                 ref = p["id"]
                 entries = [(q, y, s) for q, _, y, s, _ in labels if q.ref == ref]

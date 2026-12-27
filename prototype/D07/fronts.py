@@ -85,8 +85,8 @@ def panel(key, play):
             if a:
                 put("tHALF", w/2, 53, "Quadrant")
             if b:
-                sockets("iPITCH iMOVE iFOLLOW", [11.3, 22.66, 34], 90)
-                sockets("oSIN oCOS oTURN oPROD", [5.6, 17, 28.32, 39.72], 110)
+                sockets("iPITCH iMOVE iFOLLOW", [11.3, 22.26, 34.05], 90)
+                sockets("oSIN oCOS oTURN oPROD", [5.6, 17, 28.2, 40], 110)
             else:
                 sockets("iPITCH iMOVE", [w*.32, w*.68], 90)
                 sockets("oSIN oCOS oTURN", [5.5, w/2, w-5.5], 110)
@@ -116,7 +116,7 @@ def panel(key, play):
                 put("kPAIR", 10, 71, "Second burst")
             if a:
                 sockets("iS-CV iR-CV iSOURCE", [5.08, 17.16, 30.08], 91)
-                sockets("oTICKS oGRAIN", [11.12, 23.62], 110)
+                sockets("oTICKS oGRAIN", [11.16, 23.67], 110)
             else:
                 sockets("iS-CV iR-CV", [6, 23], 91)
                 sockets("oTICKS oGRAIN", [13.5, 30], 110)

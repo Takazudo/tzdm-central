@@ -9,7 +9,7 @@ Bold marks the preferred HP. Savings are relative to the earlier sketch. The las
 | [P031-B](P031-B/README.md) | 13 | **12** | 19 | 6 | 11 HP · sDIV3 / sDIV5 · -0.4717 / 0.1 | sDIV2 / sDIV3 · 0.5000 / 0.1 | sDIV2 / sDIV3 · 2.0000 / 0.1 |
 | [P032-Core](P032-Core/README.md) | 9 | **7** | 11 | 3 | 6 HP · bTUNE / kFREQ · -1.6140 / 0.1 | bTUNE / kFREQ · 0.5714 / 0.1 | bTUNE / kFREQ · 2.0000 / 0.1 |
 | [P032-A](P032-A/README.md) | 10 | **7** | 11 | 3 | 6 HP · bTUNE / kFREQ · -1.6140 / 0.1 | bTUNE / kFREQ · 0.5714 / 0.1 | bTUNE / kFREQ · 2.0000 / 0.1 |
-| [P032-B](P032-B/README.md) | 11 | **9** | 11 | 3 | 8 HP · bTUNE / neighbour · -0.8191 / 0.05 | oCOS / oTURN · 1.3200 / 0.1 | bTUNE / kFREQ · 2.0000 / 0.1 |
+| [P032-B](P032-B/README.md) | 11 | **9** | 11 | 3 | 8 HP · bTUNE / neighbour · -0.8191 / 0.05 | iMOVE / iPITCH · 0.9600 / 0.1 | bTUNE / kFREQ · 2.0000 / 0.1 |
 | [P033-Core](P033-Core/README.md) | 8 | **7** | 12 | 5 | 6 HP · sREST / sSPARKS · -1.1877 / 0.1 | sREST / sSPARKS · 0.5000 / 0.1 | kCOLOR / sREST · 0.5000 / 0.1 |
 | [P033-A](P033-A/README.md) | 9 | **7** | 12 | 7 | 6 HP · sREST / sSPARKS · -1.1877 / 0.1 | sREST / sSPARKS · 0.5000 / 0.1 | kCOLOR / sREST · 0.5000 / 0.1 |
 | [P033-B](P033-B/README.md) | 9 | **8** | 12 | 4 | 7 HP · sREST / sSPARKS · -0.9668 / 0.1 | sREST / sSPARKS · 0.5000 / 0.1 | kCOLOR / sREST · 0.5000 / 0.1 |

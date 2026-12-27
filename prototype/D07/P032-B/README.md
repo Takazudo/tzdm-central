@@ -45,22 +45,22 @@ Values show actual / required mm under the [screen assumptions](../../panel-tool
 | Check | Compact | Play |
 | --- | --- | --- |
 | adjacent | bTUNE / neighbour · 0.2000 / 0.05 | bTUNE / neighbour · 0.4800 / 0.05 |
-| body | oPROD / support · 0.7500 / 0.05 | iFOLLOW / oSIN · 1.6530 / 0.1 |
+| body | oPROD / support · 0.4700 / 0.05 | iFOLLOW / oSIN · 1.6530 / 0.1 |
 | centre | bTUNE / label mask · 11.2996 / 0.05 | bTUNE / label mask · 11.2996 / 0.05 |
 | column | iFOLLOW / oPROD · 20.0000 / 13.68 | iFOLLOW / oSIN · 15.3330 / 13.68 |
-| drape | iPITCH / sANGLE · 16.6361 / 0.1 | iPITCH / kFREQ · 8.5000 / 0.1 |
+| drape | iFOLLOW / sDEPTH · 16.6308 / 0.1 | iPITCH / kFREQ · 8.5000 / 0.1 |
 | feature | white / thin · 0.1500 / 0.15 | white / thin · 0.1500 / 0.15 |
 | label | bTUNE − / bTUNE TUNE · 1.1798 / 0.05 | bTUNE − / bTUNE TUNE · 1.1798 / 0.05 |
 | legend | iMOVE MOVE / iMOVE · 0.6044 / 0.05 | iPITCH PITCH / iPITCH · 0.6716 / 0.05 |
 | motion | bTUNE / sDEPTH · 9.5286 / 0.1 | bTUNE / kFREQ · 8.0000 / 0.1 |
 | pitch | sANGLE / sDEPTH · 31.3200 / 9.7 | sANGLE / sDEPTH · 22.0000 / 9.7 |
-| plug | oCOS / oTURN · 1.3200 / 0.1 | iFOLLOW / oSIN · 5.3330 / 0.1 |
+| plug | iMOVE / iPITCH · 0.9600 / 0.1 | iFOLLOW / oSIN · 5.3330 / 0.1 |
 | print | white / edge · 0.6000 / 0.6 | white / edge · 0.6000 / 0.6 |
-| reach | oCOS / oTURN · 1.3200 / 0.1 | bTUNE / kFREQ · 2.0000 / 0.1 |
+| reach | iMOVE / iPITCH · 0.9600 / 0.1 | bTUNE / kFREQ · 2.0000 / 0.1 |
 | screw | bTUNE / M3-1 · 2.0000 / 0.05 | bTUNE / M3-1 · 6.0000 / 0.05 |
 | span | sANGLE / sDEPTH · 61.2828 / 0 | sANGLE / sDEPTH · 50.8313 / 0 |
 | strip | M3 / rail · 2.4750 / 0 | M3 / rail · 2.4750 / 0 |
-| support | jack shoulders · 34.7519 / 12 | jack shoulders · 92.0000 / 12 |
+| support | jack shoulders · 34.9813 / 12 | jack shoulders · 92.0000 / 12 |
 | web | M3-1 / edge · 0.9050 / 0.8 | M3-1 / edge · 0.9050 / 0.8 |
 
 ## Narrower faces
