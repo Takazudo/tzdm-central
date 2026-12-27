@@ -44,7 +44,7 @@ flowchart LR
 | --- | --- |
 | Timing | 10–1000 ms between accepted rises, high and low ≥1 ms |
 | Startup | READY starts low. Allow 500 ms for startup, present CLK low and reset to one. Step one is active even without a clock. |
-| Reset | Hold RST high ≥1 ms to force Q0. Release with CLK low ≥1 ms. First subsequent rise advances to two. |
+| Reset | Hold RST high ≥1 ms to force Q0. Allow ≥1 ms low to arm. First subsequent rise advances to two. No count or HIT if released into high CLK. Rearm with both CLK and delayed CLK low. |
 | Simultaneous | RST dominates. A reset holds the first lane. Manual track changes are continuous, with no clock setup guarantee. |
 | Clipping | No limiter in the musical path. Overrange may saturate stages or violate switch and clamp limits. Remove the source. |
 | Inactive | Idle S jacks discharge to zero. Idle returns stay out of the mix. |
@@ -57,7 +57,7 @@ One bank connects IN to one 100 kΩ loaded send. Use the driver before its tip r
 
 Drive each track between the buffered input and its own buffered return. A second bank selects one isolated wiper. Its fraction f gives BLEND = (1−f)IN + fR. Even at opposite ±5 V ends, 10 V / 8 kΩ = 1.25 mA per track, ≤5 mA common drive and 12.5 mW per track. Check actual track derating. At mid travel the 1 MΩ load with 3 kΩ source, 1 kΩ isolation and 210 Ω switch loses 0.42%. This passive interpolation replaces a switched control and OTA pair to avoid transconductance scale and bias matching errors. It trades those errors for wiper noise. Compare this candidate during electrical review.
 
-A valid TICK qualified by RUN fires the non-retriggerable CD74HC221 at true Q pin 13. Duration estimate 0.7 × 37.4 kΩ × 10 nF = 262 µs. Check actual width, since the retained guaranteed timing example uses different components. HIT leads the settled send by the decoder delay. Reject an edge during reset, including clear release into a high clock.
+Reset clears a cross-coupled NAND latch through RUN. Its active-low set is NAND(RUN, LOW). LOW requires both the conditioned direct clock and its delayed copy low. TICK = ARMED AND RAWTICK feeds both counter and timer. While CLK stays high through reset release, the latch remains clear, so neither TICK rises nor does the CD74HC221 leave clear. On a low, qualify LOW only after the delayed clock falls, set ARMED and release clear while B is low. Only the subsequent rising TICK can advance the counter and fire true Q pin 13. Require ≥1 ms low for qualification and verify propagation races including reset during the RC delay. Duration estimate 0.7 × 37.4 kΩ × 10 nF = 262 µs. Check actual width, since the retained guaranteed timing example uses different components. HIT leads the settled send by the decoder delay. Reject an edge during reset, including clear release into a high clock.
 
 ## Controls and ports
 
@@ -87,7 +87,7 @@ Stable IDs keep the original legends. All faders move upward for more. Lamp driv
 
 A CD4017BM96 runs on the local 5 V rail. Clock inhibit stays low. Reset is NAND(RUN, /WRAP), with RUN true only after READY rises and RST falls. READY uses 100 kΩ × 1 µF and a discharge diode. Hold an external reset for a slow or interrupted ramp. The first playable position is **already one** during reset. Count Q0 through Q(n−1). Qn charges the 10 kΩ / 1 nF wrap detector, which resets the counter to zero and stretches reset while the capacitor discharges. During wrap Q0 may turn on before reset finishes. The counter remains on one.
 
-Clock qualification and each lane use 10 kΩ × 1 nF. A raw Q must agree with its delayed copy before L rises. Q falling immediately disables L. At the HC132 4.5 V test thresholds 1.55–3.15 V, ideal rise delay is −10 µs ln(1−VT/4.5) = 4.22–12.04 µs. Allow 3–15 µs per stage as a test target. Check CD4017 drive, actual 5 V thresholds, propagation and the **minimum** wrap pulse against 260 ns reset and 400 ns recovery at 5 V. A short wrap can leave the instrument in an unused state. Require a complete wrap within 100 µs, no overlapping enables and a new low clock before releasing external reset. A reset edge within the comparator uncertainty window can truncate an event. Reject false triggers.
+Clock qualification and each lane use 10 kΩ × 1 nF. A raw Q must agree with its delayed copy before L rises. Q falling immediately disables L. At the HC132 4.5 V test thresholds 1.55–3.15 V, ideal rise delay is −10 µs ln(1−VT/4.5) = 4.22–12.04 µs. Allow 3–15 µs per stage as a test target. Check CD4017 drive, actual 5 V thresholds, propagation and the **minimum** wrap pulse against 260 ns reset and 400 ns recovery at 5 V. A short wrap can leave the instrument in an unused state. Require a complete wrap within 100 µs, no overlapping enables and a low clock before the next accepted rise. A reset edge within the comparator uncertainty window can truncate an event. Reject false triggers.
 
 One high L drives a lamp through 2.2 kΩ. At 5.25 V and assumed 1.6 V red drop this draws ≤1.68 mA with −1% resistance. Confirm logic high ≥2 V at the TMUX and low ≤0.8 V with switch loading. Test actual brightness, sweep and the physical orientation of both switch throws where fitted.
 
@@ -100,10 +100,12 @@ One high L drives a lamp through 2.2 kΩ. At 5.25 V and assumed 1.6 V red drop t
 | Negative rail magnitude | 3 × 6 + 0 × 8 + 2 × 0.025 + 8 | 26.05 mA | Same loads, negative swing |
 | Grounded output current | 12 / 1.485 | 8.081 mA | rail saturation and minimum output resistor |
 | Hot positive margin | 96 − positive allocation | 52.95 mA | 80% of provisional 50 °C PTC hold, steady state only |
+| Hot positive margin with one short | 96 − 43.050 − 12/1.485 | 44.869 mA | 50 °C provisional PTC limit, one saturated output |
+| Hot negative margin with one short | 96 − 26.050 − 12/1.485 | 61.869 mA | 50 °C provisional PTC limit, one saturated output |
 
 The allocations use 6 mA per quad including parked channels, 8 mA per VCA package, 25 µA per switch package per rail, 8 mA for signal, ladder and cable drive, 16 mA through the +5 V regulator and 1 mA per comparator package. These are design ceilings to test. The 16 mA logic envelope includes 6 mA regulator overhead, 2 mA lamp, 4 mA comparator pulls, 1 mA divider and 3 mA CMOS margin. Check the dynamic fanout on every edge.
 
-At 12 V input the regulator power bound is 192 mW, about 22.1 °C rise at 115 °C/W. One saturated short can add 8.09 mA to either rail, bringing positive demand to 51.14 mA. A hot fuse with little margin may trip. Reject sustained heating, folded rails or failure to recover after removal. Multiple shorts and power sequencing remain open.
+At 12 V input the regulator power bound is 192 mW, about 22.1 °C rise at 115 °C/W. One saturated short adds up to 12/1.485 mA to either rail, bringing positive demand to 51.131 mA. A hot fuse with little margin may trip. Reject sustained heating, folded rails or failure to recover after removal. Multiple shorts and power sequencing remain open.
 
 ## Falsifying experiment
 
@@ -157,12 +159,13 @@ Each mate includes a return. Unlisted third contacts are isolated. The rail bus 
 | pool.Front.amp.2 | 1/2/3 out/oS2 plus audio, unity feedback before limit · 7/6/5 sense/iR2 sense follower, local feedback · 8/9/10 out/oS3 plus audio, unity feedback before limit · 14/13/12 sense/iR3 sense follower, local feedback | — | pool.Front.amp.2.VCC, pool.Front.amp.2.VEE |
 | pool.Front.amp.3 | 1/2/3 out/oS4 plus audio, unity feedback before limit · 7/6/5 sense/iR4 sense follower, local feedback · 8/9/10 out/oOUT plus audio, unity feedback before limit | 14/13/12 unity feedback to minus, plus at ground, output isolated | pool.Front.amp.3.VCC, pool.Front.amp.3.VEE |
 | wheel | 3 lane 1 · 2 lane 2 · 4 lane 3 · 7 lane 4 · 10 wrap reset request | 1 isolated · 5 isolated · 6 isolated · 9 isolated · 11 isolated | wheelBy0 |
-| attack | 13/1/2/3/14/15 A ground, B hit edge, clear RUN, Q HIT | 5/9/10/11/6/7 A B clear grounded, timing and outputs isolated | attackBy0 |
+| attack | 13/1/2/3/14/15 A ground, B TICK, clear ARMED, Q HIT | 5/9/10/11/6/7 A B clear grounded, timing and outputs isolated | attackBy0 |
 | timenand1 | 1/2/3 INV RST to /RST · 4/5/6 READY and /RST to INIT high during reset · 9/10/8 INV INIT to RUN · 12/13/11 INV WRAP to /WRAP | — | timenand1By0 |
-| timenand2 | 1/2/3 RUN and /WRAP to counter reset · 4/5/6 INV DELAY to /TICK · 9/10/8 INV /TICK to TICK · 12/13/11 Q0 and late 1 to /L1 | — | timenand2By0 |
-| timenand3 | 1/2/3 INV /L1 to L1 · 4/5/6 Q1 and late 2 to /L2 · 9/10/8 INV /L2 to L2 · 12/13/11 Q2 and late 3 to /L3 | — | timenand3By0 |
-| timenand4 | 1/2/3 INV /L3 to L3 · 4/5/6 Q3 and late 4 to /L4 · 9/10/8 INV /L4 to L4 · 12/13/11 /TICK and /TICK to positive HIT source | — | timenand4By0 |
-| timenand5 | 1/2/3 positive HIT source and RUN to /hit · 4/5/6 INV /hit to hit edge | 9/10/8 both inputs ground, output isolated · 12/13/11 both inputs ground, output isolated | timenand5By0 |
+| timenand2 | 1/2/3 RUN and /WRAP to counter reset · 4/5/6 INV DELAY to /TICK · 9/10/8 INV /TICK to RAWTICK · 12/13/11 INV CLK to /CLK | — | timenand2By0 |
+| timenand3 | 1/2/3 /CLK and /TICK to NOTLOW · 4/5/6 INV NOTLOW to LOW · 9/10/8 LOW and RUN to /SET · 12/13/11 /SET and /ARMED to ARMED | — | timenand3By0 |
+| timenand4 | 1/2/3 RUN and ARMED to /ARMED · 4/5/6 ARMED and RAWTICK to /STEP · 9/10/8 INV /STEP to TICK · 12/13/11 Q0 and late 1 to /L1 | — | timenand4By0 |
+| timenand5 | 1/2/3 INV /L1 to L1 · 4/5/6 Q1 and late 2 to /L2 · 9/10/8 INV /L2 to L2 · 12/13/11 Q2 and late 3 to /L3 | — | timenand5By0 |
+| timenand6 | 1/2/3 INV /L3 to L3 · 4/5/6 Q3 and late 4 to /L4 · 9/10/8 INV /L4 to L4 | 12/13/11 both inputs ground, output isolated | timenand6By0 |
 | routemux1 | 3/1/2 IN / L1 / send 1 · 14/16/15 protected SEND1 wiper / L1 / BLEND · 11/9/10 IN / L2 / send 2 · 6/8/7 protected SEND2 wiper / L2 / BLEND | — | routemux1By0, routemux1By1 |
 | routemux2 | 3/1/2 IN / L3 / send 3 · 14/16/15 protected SEND3 wiper / L3 / BLEND · 11/9/10 IN / L4 / send 4 · 6/8/7 protected SEND4 wiper / L4 / BLEND | — | routemux2By0, routemux2By1 |
 
@@ -251,6 +254,8 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | Rear | timenand4 · time | quad Schmitt NAND | threshold window per supply | 2–6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand4 | assembly, application |
 | Rear | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timenand5By0 | assembly |
 | Rear | timenand5 · time | quad Schmitt NAND | threshold window per supply | 2–6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand5 | assembly, application |
+| Rear | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timenand6By0 | assembly |
+| Rear | timenand6 · time | quad Schmitt NAND | threshold window per supply | 2–6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand6 | assembly, application |
 | Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | routemux1By0 | assembly |
 | Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | routemux1By1 | assembly |
 | Front | routemux1 · route | four active-high SPST | Ron depends on rails and temperature | ±5 to ±17 V dual, 25 mA continuous channel | Texas Instruments | TMUX6112PWR | TSSOP-16 (PW) | C2673384 | unresolved | 1 | routemux1 | assembly, application |
@@ -258,7 +263,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | routemux2By1 | assembly |
 | Front | routemux2 · route | four active-high SPST | Ron depends on rails and temperature | ±5 to ±17 V dual, 25 mA continuous channel | Texas Instruments | TMUX6112PWR | TSSOP-16 (PW) | C2673384 | unresolved | 1 | routemux2 | assembly, application |
 
-Proposed fitted total 139
+Proposed fitted total 141
 
 - Separate finish · 7 × black jack nut and silver washer
 - Separate finish · 6 × red jack nut and silver washer

@@ -42,7 +42,7 @@ flowchart LR
 | --- | --- |
 | Timing | 10–1000 ms between accepted rises, high and low ≥1 ms |
 | Startup | READY starts low. Allow 500 ms for startup, present CLK low and reset to one. Step one is active even without a clock. |
-| Reset | Hold RST high ≥1 ms to force Q0. Release with CLK low ≥1 ms. First subsequent rise advances to two. |
+| Reset | Hold RST high ≥1 ms to force Q0. Allow ≥1 ms low to arm. First subsequent rise advances to two. |
 | Simultaneous | RST dominates. A reset holds the first lane. Manual track changes are continuous, with no clock setup guarantee. |
 | Clipping | No limiter in the musical path. Overrange may saturate stages or violate switch and clamp limits. Remove the source. |
 | Inactive | Ignore the other four pan pairs. The selected stereo image continues between clocks. |
@@ -84,7 +84,7 @@ Stable IDs keep the original legends. All faders move upward for more. Lamp driv
 
 A CD4017BM96 runs on the local 5 V rail. Clock inhibit stays low. Reset is NAND(RUN, /WRAP), with RUN true only after READY rises and RST falls. READY uses 100 kΩ × 1 µF and a discharge diode. Hold an external reset for a slow or interrupted ramp. The first playable position is **already one** during reset. Count Q0 through Q(n−1). Qn charges the 10 kΩ / 1 nF wrap detector, which resets the counter to zero and stretches reset while the capacitor discharges. During wrap Q0 may turn on before reset finishes. The counter remains on one.
 
-Clock qualification and each lane use 10 kΩ × 1 nF. A raw Q must agree with its delayed copy before L rises. Q falling immediately disables L. At the HC132 4.5 V test thresholds 1.55–3.15 V, ideal rise delay is −10 µs ln(1−VT/4.5) = 4.22–12.04 µs. Allow 3–15 µs per stage as a test target. Check CD4017 drive, actual 5 V thresholds, propagation and the **minimum** wrap pulse against 260 ns reset and 400 ns recovery at 5 V. A short wrap can leave the instrument in an unused state. Require a complete wrap within 100 µs, no overlapping enables and a new low clock before releasing external reset. A reset edge within the comparator uncertainty window can truncate an event. Reject false triggers.
+Clock qualification and each lane use 10 kΩ × 1 nF. A raw Q must agree with its delayed copy before L rises. Q falling immediately disables L. At the HC132 4.5 V test thresholds 1.55–3.15 V, ideal rise delay is −10 µs ln(1−VT/4.5) = 4.22–12.04 µs. Allow 3–15 µs per stage as a test target. Check CD4017 drive, actual 5 V thresholds, propagation and the **minimum** wrap pulse against 260 ns reset and 400 ns recovery at 5 V. A short wrap can leave the instrument in an unused state. Require a complete wrap within 100 µs, no overlapping enables and a low clock before the next accepted rise. A reset edge within the comparator uncertainty window can truncate an event. Reject false triggers.
 
 One high L drives a lamp through 2.2 kΩ. At 5.25 V and assumed 1.6 V red drop this draws ≤1.68 mA with −1% resistance. Confirm logic high ≥2 V at the TMUX and low ≤0.8 V with switch loading. Test actual brightness, sweep and the physical orientation of both switch throws where fitted.
 
@@ -99,10 +99,12 @@ Use SSI2164S-TU in AB mode. Each used current input has a 51 kΩ feed and series
 | Negative rail magnitude | 7 × 6 + 2 × 8 + 2 × 0.025 + 5 | 63.05 mA | Same loads, negative swing |
 | Grounded output current | 12 / 1.485 | 8.081 mA | rail saturation and minimum output resistor |
 | Hot positive margin | 96 − positive allocation | 10.95 mA | 80% of provisional 50 °C PTC hold, steady state only |
+| Hot positive margin with one short | 96 − 85.050 − 12/1.485 | 2.869 mA | 50 °C provisional PTC limit, one saturated output |
+| Hot negative margin with one short | 96 − 63.050 − 12/1.485 | 24.869 mA | 50 °C provisional PTC limit, one saturated output |
 
 The allocations use 6 mA per quad including parked channels, 8 mA per VCA package, 25 µA per switch package per rail, 5 mA for signal, ladder and cable drive, 16 mA through the +5 V regulator and 1 mA per comparator package. These are design ceilings to test. The 16 mA logic envelope includes 6 mA regulator overhead, 2 mA lamp, 4 mA comparator pulls, 1 mA divider and 3 mA CMOS margin. Check the dynamic fanout on every edge. REF5050 input, noise and ESR networks follow the reference recipe. Require 1–50 µF effective output C and ≤1.5 Ω total ESR. Allow 1.2 mA quiescent, 0.098 mA inverter, 0.05 mA divider and 3.125 mA for five 8 kΩ tracks. The −5 V inverter adds its ratio error of up to 0.20%.
 
-At 12 V input the regulator power bound is 192 mW, about 22.1 °C rise at 115 °C/W. One saturated short can add 8.09 mA to either rail, bringing positive demand to 93.14 mA. A hot fuse with little margin may trip. Reject sustained heating, folded rails or failure to recover after removal. Multiple shorts and power sequencing remain open.
+At 12 V input the regulator power bound is 192 mW, about 22.1 °C rise at 115 °C/W. One saturated short adds up to 12/1.485 mA to either rail, bringing positive demand to 93.131 mA. A hot fuse with little margin may trip. Reject sustained heating, folded rails or failure to recover after removal. Multiple shorts and power sequencing remain open.
 
 ## Falsifying experiment
 

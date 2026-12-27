@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 from prototype.shared.contract import catalog, ROLES
 from prototype.shared.circuits import check_circuit
 from studies import study, report, summary
+from obligations import verify
 
 api = run_path(str(HERE.parent / "circuit-tools/validate.py"))
 parts = api["recipes"]["PARTS"]
@@ -61,7 +62,7 @@ ti(
     "2.7–5.5 V",
     "dac80502",
     "SBAS793A",
-    "PDF 2 / 3 pin functions, §7.3, reference divider and TRIGGER bit 4",
+    "PDF 2 / 3 pin functions, §7.3, §7.9, §8.3.1–3, I2C §8.5.1.2.3, tables 4, 11–16",
     "DAC80502DRXR",
 )
 added["vca"]["refs"].append(
@@ -207,7 +208,8 @@ class Build:
         )
         self.edges.append(edge)
         if (src in ("rack", "time")) != (dst in ("rack", "time")):
-            self.signals.append(edge)
+            if not any(existing["signal"] == signal for existing in self.signals):
+                self.signals.append(edge)
 
     def call(self, op, block, uid, **kw):
         self.plan["calls"].append(dict(recipe=op, block=block, id=uid, **kw))
@@ -448,26 +450,42 @@ class Build:
             self.path("time", "hand", "L" + str(i), "step LED drive")
             self.rc("lampDown" + str(i), "hand", R100, "startup dark", "L" + str(i) + " to ground", 3.4)
         if self.num == 110 or self.b:
-            for s in ("SCLK", "SYNC", "SDIN"):
-                self.path("time", "route", s, "3V2 SPI")
+            for s in ("SDA", "SCL"):
+                self.path("time", "route", s, "3V2 open-drain I2C")
+                self.rc(s + "Bias", "route", "C4049550", "bus pull-up", s + " to 3V2", 3.4)
+            self.path("route", "time", "SDA", "ACK and register readback on same contact")
+            self.path("time", "route", "ARM", "GPIO28 permission, low on reset")
+            self.path("route", "time", "VALID", "GPIO30 actual switch enable")
+            self.rc("armLimit", "route", R1, "veto current limit", "ARM to VALID", 3.4)
+            self.rc("armLow", "route", R10, "default isolate", "VALID to ground", 3.4)
+            for tag, hi, lo in [("lo", R10, "C114065"), ("hi", R20, R100)]:
+                self.rc(tag + "Head", "route", hi, "reference threshold", "3V2 to " + tag, 3.4)
+                self.rc(tag + "Foot", "route", lo, "reference threshold", tag + " to ground", 3.4)
+            self.ic(
+                "window",
+                "route",
+                "C2869777",
+                "8 VCC, 4 ground, collector/minus/plus. Both collectors veto VALID",
+                {"VCC": 12},
+                ["1/2/3", "7/6/5"],
+                ["VALID / lo / VREFIO", "VALID / VREFIO / hi"],
+            )
+            for label in ["VREFIO", "DA", "DB"]:
+                self.path("route", "time", label + "Check", "ADC monitor, 0–2.5 V")
                 self.rc(
-                    s + "Bias",
-                    "route",
-                    R10,
-                    "SPI boot state",
-                    s + " to " + ("3V2" if s == "SYNC" else "ground"),
-                    3.4,
+                    label + "Probe", "route", R1, "ADC isolation", label + " to " + label + "Check", 3.4
                 )
+                self.rc(label + "Sample", "time", C1, "ADC reservoir", label + "Check to ground", 3.4)
             self.path("sense", "route", "3V2", "DAC supply")
             self.ic(
                 "levels",
                 "route",
                 "dac",
-                "1 3V2, 3/4/5 ground (zero start, SPI), 6 SCLK, 7 SYNC, 8 SDIN, 10 internal 2.5 V",
+                "1 and 5 3V2, 3/4/7 ground (zero start, I2C address 0x48), 6 SCL, 8 SDA, 10 VREFIO, 2 DA, 9 DB",
                 {"3V2": 3.4},
                 ["2", "9"],
                 ["gain X", "gain Y"] if self.num == 110 else ["captured height"],
-                "zero code, output isolated",
+                "zero code, DBCheck monitor only",
             )
             self.rc("dacBulk", "route", Cbulk, "DAC supply storage", "pin 1 to ground", 3.4)
             self.rc("dacRef", "route", Cbulk, "reference filter", "pin 10 to ground", 2.6)
@@ -498,7 +516,18 @@ class Build:
         self.rc("clockR", "time", R10, "reset priority", "CLK to DELAY")
         self.rc("clockC", "time", C1, "reset priority", "DELAY to ground")
         inv("INV DELAY to /TICK")
-        inv("INV /TICK to TICK")
+        if self.num == 109:
+            inv("INV /TICK to RAWTICK")
+            inv("INV CLK to /CLK")
+            inv("/CLK and /TICK to NOTLOW")
+            inv("INV NOTLOW to LOW")
+            inv("LOW and RUN to /SET")
+            inv("/SET and /ARMED to ARMED")
+            inv("RUN and ARMED to /ARMED")
+            inv("ARMED and RAWTICK to /STEP")
+            inv("INV /STEP to TICK")
+        else:
+            inv("INV /TICK to TICK")
         for i in self.lanes:
             k = str(i)
             self.rc("lateR" + k, "time", R10, "nonoverlap", "Q" + str(i - 1) + " to late " + k)
@@ -564,7 +593,9 @@ class Build:
         if self.b:
             self.rc("accentFb", "route", R51, "accent feedback", "accent to minus")
             self.rc("accentG", "route", R51, "accent gain", "minus to ground")
-            self.job("route", AMP, "DAC A on plus, gain two to accent")
+            self.job("route", AMP, "DA on plus, gain two to accent")
+            self.job("route", SW, "accent / VALID / RANK driver input")
+            self.rc("rankLow", "route", R1M, "accent discharge", "RANK driver input to ground", 5.25)
             self.output(
                 "RANK",
                 "Latched fader height on the played column",
@@ -605,7 +636,17 @@ class Build:
             self.job("route", SW, "LV" + k + " / L" + k + " / raw" + k)
             self.rc("bleed" + k, "route", R1M, "idle discharge", "raw" + k + " to ground", 12)
             self.job("route", AMP, "raw" + k + " follower → tap" + k)
-            self.rc("mix" + k, "route", R51, "live mix", "tap" + k + " to SUM", 12)
+            self.rc("mix" + k, "route", R51, "dry subtraction", "tap" + k + " to DRY minus", 12)
+            self.rc("match" + k, "route", R51, "dry balance", "DRY plus to ground", 12)
+            if self.b:
+                self.rc("wet" + k, "route", R51, "live wet sum", "tap" + k + " to SUM", 12)
+            self.rc("dumpR" + k, "time", R1, "delayed clear", "/L" + k + " to release" + k)
+            self.rc("dumpC" + k, "time", C1, "delayed clear", "release" + k + " to ground")
+            self.job("time", NAND, "/L" + k + " and release" + k + " to /DUMP" + k)
+            self.job("time", NAND, "INV /DUMP" + k + " to DUMP" + k)
+            self.path("time", "route", "DUMP" + k, "delayed idle clamp")
+            self.rc("dumpLimit" + k, "route", R1, "discharge limit", "raw" + k + " to clear" + k, 6)
+            self.job("route", SW, "clear" + k + " / DUMP" + k + " / ground")
             self.rc(
                 "ladder" + k,
                 "route",
@@ -634,16 +675,19 @@ class Build:
                 "last sample in hold, otherwise zero" if self.a else "zero",
             )
         self.rc("posIdle", "route", R1M, "address discharge", "position to ground")
-        self.tia("negativeWet", "SUM")
-        self.invert("restore", "negativeWet", "WET")
-        self.invert("subtract", "WET", "DRY", "IN/2")
-        for k, src in [("A", "IN"), ("B", "ground")]:
-            self.rc("half" + k, "route", R51, "dry divider", src + " to IN/2", 12)
-        self.output("DRY", "IN less live WET", "IN during blank")
+        self.rc("dryIn", "route", R51, "dry balance", "IN to DRY plus", 12)
+        self.rc("dryFb", "route", R51, "dry feedback", "DRY to DRY minus", 12)
+        self.rc("dryCf", "route", "C105620", "dry compensation", "DRY to DRY minus", 12)
+        self.rc("dryMatch", "route", "C105620", "dry balance", "DRY plus to ground", 12)
+        self.job("route", AMP, "DRY plus and minus balanced nine-arm difference → DRY")
+        if self.b:
+            self.tia("negativeWet", "SUM")
+            self.invert("restore", "negativeWet", "WET")
+        self.output("DRY", "Filtered IN less filtered live taps", "tends to filtered IN during blank")
         self.output(
             "POS",
             "Eight address voltages, first is zero",
-            "zero during blank",
+            "decays during blank, read after 1 ms",
             "0–4.375 V nominal",
             True,
         )
@@ -747,8 +791,20 @@ class Build:
             self.output(k, side + " speaker feed", "continues with step one on reset", "±4 V")
         if self.a:
             for k, src in [("L", "L"), ("G", "ground")]:
-                self.rc("diff" + k, "route", R51, "difference divider", src + " to L/2", 12)
-            self.invert("difference", "R", "DIFF", "L/2")
+                self.rc("diff" + k, "route", R51, "difference divider", src + " to balanced L", 12)
+            self.rc(
+                "diffMatch",
+                "route",
+                "C105620",
+                "common-mode balance",
+                "balanced L to ground parallel to diffG",
+                12,
+            )
+            self.invert("difference", "R", "DIFF", "balanced L")
+            # Same board. Use the remaining hand amplifier channel with both paths named.
+            self.job("hand", AMP, self.jobs["route", AMP].pop())
+            self.path("route", "hand", "DIFF plus and minus", "local balanced sense pair")
+            self.path("hand", "route", "DIFF", "difference output and feedback")
             self.output("DIFF", "Mono L minus R", "zero at matched center", "±8 V")
 
     def p109(self):
@@ -756,9 +812,7 @@ class Build:
         self.path("sense", "hand", "dry and returns", "five buffered track sources")
         self.path("hand", "route", "mix1…4", "interpolated voltages")
         self.path("out", "sense", "send normals 1…4", "before tip limits")
-        self.job("time", NAND, "/TICK and /TICK to positive HIT source")
-        self.job("time", NAND, "positive HIT source and RUN to /hit")
-        self.job("time", NAND, "INV /hit to hit edge")
+
         self.ic(
             "attack",
             "time",
@@ -766,7 +820,7 @@ class Build:
             "16 +5 V, 8 GND. Q/A/B/clear/CX/RXCX, complementary outputs isolated",
             {"5V": 5.25},
             ["13/1/2/3/14/15", "5/9/10/11/6/7"],
-            ["A ground, B hit edge, clear RUN, Q HIT"],
+            ["A ground, B TICK, clear ARMED, Q HIT"],
             "A B clear grounded, timing and outputs isolated",
         )
         self.rc("hitR", "time", "C163425", "pulse width", "5V to pin 15")
@@ -870,7 +924,34 @@ class Build:
                 self.job("route", SW, "isolated IN" + str(i) + " / " + sel + " / " + bank)
             self.rc(bank + "Idle", "route", R1M, "bank release", bank + " to ground", 10)
             self.job("route", AMP, bank + " follower → buffered " + bank)
-        self.vca("pair", ["buffered X/DAC A/IX", "buffered Y/DAC B/IY"])
+            self.job("route", SW, "buffered " + bank + " / VALID / safe" + bank)
+            self.rc(
+                "safe" + bank + "Low",
+                "route",
+                R100,
+                "isolation discharge",
+                "safe" + bank + " to ground",
+                10,
+            )
+            for tag, start, count, end in [
+                ("Top", "3V2", 3, "plus"),
+                ("Foot", "ground", 2, "plus"),
+                ("Feed", "DA" if bank == "X" else "DB", 2, "minus"),
+                ("Loop", "VC" + bank, 3, "minus"),
+            ]:
+                for j in range(count):
+                    self.rc(
+                        bank + tag + str(j),
+                        "route",
+                        R51,
+                        "gain law " + tag,
+                        f"{bank} {start} to {end}, series {j + 1} of {count}",
+                        5.25,
+                    )
+            self.job(
+                "route", AMP, bank + " bias plus and ratio minus → VC" + bank + " (3V2 − 1.5 × DAC)"
+            )
+        self.vca("pair", ["safeX/VCX/IX", "safeY/VCY/IY"])
         self.tia("negX", "IX")
         self.tia("negY", "IY")
         for k in "XY":
@@ -879,7 +960,12 @@ class Build:
         self.output("OUT", "Positive sum of both weighted signals", "muted until clock")
         self.path("time", "out", "NEXT", "2 ms pulse")
         self.rc("nextIdle", "out", R100, "boot inhibit", "NEXT logic to ground", 3.4)
-        self.output("NEXT", "Handoff onset, once per transition", "low", "0 or 3.2 V")
+        self.output(
+            "NEXT",
+            "Handoff onset requested per transfer, coincident requests unresolved",
+            "low",
+            "0 or 3.2 V",
+        )
         if self.b:
             for k in "XY":
                 self.path("time", "route", "take" + k, "incoming gate")
@@ -888,9 +974,25 @@ class Build:
                 )
                 self.job("route", SW, "neg" + k + " / take" + k + " / incoming")
             self.rc("incomingIdle", "route", R1M, "pair blanking", "incoming to ground", 10)
-            self.job("route", AMP, "incoming follower → paired")
-            self.invert("polarity", "paired", "PAIR")
-            self.output("PAIR", "Incoming contribution only during overlap", "zero between transitions")
+            self.invert("polarity", "incoming", "PAIR")
+            self.rc("pairLimit", "route", "C4049550", "output limit", "PAIR inverter to tip", 24)
+            self.local(
+                "pairJack",
+                "out",
+                "C56407603",
+                "front",
+                "output",
+                "T limited PAIR, S ground, TN isolated",
+                control="oPAIR",
+            )
+            self.control(
+                "oPAIR",
+                "out",
+                "Incoming contribution from onset through takeover",
+                "±5 V",
+                "zero between transitions",
+                "≥100 kΩ, ≤500 pF including cable, one destination",
+            )
 
     def finish(self):
         self.common()
@@ -924,6 +1026,10 @@ class Build:
             for edge in group:
                 edge["link"] = uid
             self.call("stack", "rack", uid, other="sense", signals=[e["signal"] for e in group])
+
+        for edge in self.edges:
+            if edge["signal"] == "SDA":
+                edge["link"] = next(e["link"] for e in self.signals if e["signal"] == "SDA")
 
         def extra(uid, category, description, qty=1, ids=None):
             if qty:
@@ -973,6 +1079,7 @@ class Build:
         text = report(row, self)
         check_circuit(row, self.expected)
         api["reconcile"](row, self.plan)
+        verify(row)
         return row, text + "\n" + api["table"](row)
 
 

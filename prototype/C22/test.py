@@ -3,7 +3,8 @@
 import csv
 import json
 import math
-from collections import Counter
+from analysis_checks import sweep, transitions, rearm, break_test, dac_test
+from obligations import verify, requirements
 from copy import deepcopy
 
 from build import HERE, api, catalog, check_circuit
@@ -66,34 +67,18 @@ def witnesses():
         assert [4 if byp else 0.5 * returns[step] + 2 for byp in [True, False]] == [4, 1]
         assert sends[step] == 4
     assert sum([4, 0, 4, 0]) / 4 == 2
-    # Compare each deadline against the next edge. Equal times belong to the edge.
-    for fade in ([0.5] * 6, [0] * 5 + [1], [1] * 6):
-        prior = None
-        ticks, events, owners = 0, [], []
-        for pos, duration in enumerate([500, 250] * 30):
-            owner = pos % 6
-            owners.append(owner)
-            onset = prior * (1 - fade[owner]) if prior else duration
-            early = onset < duration
-            if early:
-                events.append(ticks + onset)
-            ticks += duration
-            if not early:
-                events.append(ticks)
-            prior = duration
-        assert len(events) == 60 and Counter(owners) == Counter({i: 10 for i in range(6)})
-        pulses = []
-        for e in events:
-            pulses.append(max(e, pulses[-1] + 3) if pulses else e)
-        assert all(0 <= p - e <= 3 for e, p in zip(events, pulses))
-    owner, phase = 6, 0.5
-    for lock in (True, True, True):
-        if lock:
-            phase = 0
-        else:
-            owner = owner % 6 + 1
-    assert (owner, phase) == (6, 0)
-    assert (4 * 0.5, 4 * 0.5 + 2 * 0.5) == (2, 3)
+    assert max(sweep(8)) < 0.036 and max(sweep(1)) < 0.055
+    assert max(break_test()) < 0.001
+    dac_test()
+    rearm()
+    transitions()
+    # Take a snapshot at zero, leave the applied selection immutable until LAP.
+    for release, expected in [(-101, pending), (-100, pending), (-99, saved), (500, saved)]:
+        snapshot = pending if release + 100 <= 0 else saved
+        for time in (10, 500, 1010):
+            assert snapshot == expected
+            if release == 500 and time == 1010:
+                assert release + 100 < time and snapshot != pending
 
 
 def panel_contract(rows):
@@ -136,12 +121,13 @@ def check(row, plan):
     key = row["key"]
     check_circuit(row, catalog()[1][key])
     api["reconcile"](row, plan)
+    verify(row)
     n = int(key[1:4])
     a, b = key.endswith("-A"), key.endswith("-B")
     pop = row["population"]
     by_part = {ref: l["mpn"] for l in pop["lines"] for ref in l["instances"]}
     quantity = counts(row)
-    expected = {106: 6, 107: 16 + 8 * a, 108: 5, 109: 8 + 4 * a + 2 * b, 110: 12 + 2 * b}[n]
+    expected = {106: 6 + b, 107: 24 + 8 * a, 108: 5, 109: 8 + 4 * a + 2 * b, 110: 14 + 2 * b}[n]
     actual = sum(len(c["used"]) for c in pop["channels"] if by_part[c["instance"]] == "TMUX6112PWR")
     assert actual == expected and quantity["TMUX6112PWR"] == math.ceil(expected / 4)
     assert quantity["PTL30-10R0-103B2"] == [6, 8, 5, 4, 6][n - 106]
@@ -197,16 +183,65 @@ def errors(row, plan):
         raise AssertionError(mutation + " accepted")
 
 
+def topology_errors(row, plan):
+    key = row["key"]
+    victim = ["isolate1", "bleed1", "protect1", "mixProtect1", "isolateX1"][int(key[1:4]) - 106]
+    for mutation in ("regenerated", "lamp", "positive", "negative"):
+        r = deepcopy(row)
+        if mutation == "regenerated":
+            # Both projections, BOM and block membership agree with the bad request.
+            bad = deepcopy(plan)
+            bad["local"] = [x for x in bad["local"] if x["id"] != victim]
+            blocks = r["diagram"]["blocks"]
+            rebuilt = api["expand"](bad, {b["id"]: b["board"] for b in blocks}, key + ".csv")
+            r["population"], r["sources"] = rebuilt["population"], rebuilt["sources"]
+            for block in blocks:
+                block["instances"] = [
+                    x["id"] for x in r["population"]["needs"] if x["block"] == block["id"]
+                ]
+            check_circuit(r, catalog()[1][key])
+            api["reconcile"](r, bad)
+        elif mutation == "lamp":
+            next(x for x in r["controls"] if x["lamp"])["lamp"] = "Follows fader amplitude"
+        else:
+            subject = "Hot " + mutation + " margin with one short"
+            next(c for c in r["calculations"] if c["subject"] == subject)["result"] = -1
+        try:
+            verify(r)
+        except ValueError as e:
+            if mutation == "regenerated":
+                assert victim in str(e)
+            continue
+        raise AssertionError(key + " accepted " + mutation)
+    # Exercise every independent obligation in isolation.
+    trial = deepcopy(row)
+    needs = trial["population"]["needs"]
+    for ref in requirements(key):
+        pos = next(i for i, x in enumerate(needs) if x["id"] == ref)
+        missing = needs.pop(pos)
+        try:
+            verify(trial)
+        except ValueError as e:
+            assert ref in str(e)
+        else:
+            raise AssertionError("omission accepted " + ref)
+        finally:
+            needs.insert(pos, missing)
+    return len(requirements(key))
+
+
 if __name__ == "__main__":
     witnesses()
     plans = json.loads((HERE / "recipes.json").read_text())
     rows = json.loads((HERE / "records.json").read_text())
     assert len(rows) == len(plans) == 15
     panel_contract(rows)
+    deletions = 0
     for row in rows:
         k = row["key"]
         used = check(row, plans[k])
         errors(row, plans[k])
+        deletions += topology_errors(row, plans[k])
         print(
             k,
             len(row["controls"]),
@@ -216,4 +251,8 @@ if __name__ == "__main__":
             used,
             "switch paths",
         )
-    print("PASS · ideal event cases and 120 rejected mutations. Physical hold. Hardware tests NOT RUN.")
+    print(
+        "PASS · 120 structural and 60 independent negative cases plus",
+        deletions,
+        "single omissions. NEXT collisions unresolved. Hardware NOT RUN.",
+    )
