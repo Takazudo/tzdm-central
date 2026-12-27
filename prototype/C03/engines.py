@@ -21,18 +21,22 @@ def elastic(b, v):
         b.hold("height", "RAMP", edge_pulse, "+REF",lane=True)
         height = "height"
         b.cross("path","hands","buffered cycle peak",["height"])
-        blank = b.shot("erase", b.neg(down), "R22", "C100")
+        readComplete = b.delay(b.neg(down),"peakIsolated")
+        blank = b.shot("erase",readComplete,"R22","C100")
         b.edge("time","path","cycle reads old ramp before erase","5 V phase")
     else:
         blank = b.shot("erase",down,"R22","C100")
     busy = b.either(down, blank)
+    if v=="B":
+        # Cover the gap between old-peak isolation and erase.
+        busy = b.either(busy,b.delay(down,"boundaryGuard","R100","C1"))
     run = reduce(b.both,["RUN", start, b.neg(busy)])
     b.integrator("RAMP", "slope", ["R1M"], b.both(run,b.neg("full")),
                  b.either("STOP",blank))
     choice, depth = "LATE", "DEPTH"
     if v == "A":
         # Flip at the end of the aperture so the old parity controls acquisition.
-        b.reg("even", "noteven", b.neg(blank))
+        b.reg("even", "noteven", b.delay(b.neg(blank),"parityHold"))
         b.invert("opposite", [("DEPTH","R100")])
         choice = b.select("position","even","EVEN","LATE")
         depth = b.select("modulation","even","opposite","DEPTH")
@@ -127,9 +131,9 @@ def fan(b, v):
         past = b.comparator("past"+n,"sweep","trip"+n)
         fresh = b.both(play,past)
         flags.append(b.reg("done"+n,"5V",fresh,play))
-        b.shot(name,flags[-1],"R100","C10")
+        b.shot(name,flags[-1],"R100","C10",clear=play)
     all_done = reduce(b.both,flags)
-    b.shot("END",b.both(play,b.delay(all_done,"finish","R100","C1")),"R100","C10")
+    b.shot("END",b.both(play,b.delay(all_done,"finish","R100","C1")),"R100","C10",clear=play)
     b.edge("time","path","sweep enable and discharge","5 V ramp controls")
     b.edge("path","time","past1…4 and atTop","5 V crossings")
     if v == "A":
@@ -158,11 +162,13 @@ def tailor(b,v):
     release = b.neg(opened)
     if v == "B":
         priorRead = b.shot("priorRead",release)
-        release = b.neg(priorRead)
+        release = b.delay(b.neg(priorRead),"priorIsolated")
     save = b.shot("save",release)
     retaining = b.either(opened,save)
     if v == "B":
         retaining = b.either(retaining,priorRead)
+    # Span the trigger-to-shot propagation intervals before allowing zeroing.
+    retaining = b.either(retaining,b.delay(retaining,"recordGuard","R100","C1"))
     valid = b.reg("valid","5V","notsave")
     b.split("limit","CEIL","+REF","R4","R100")
     b.comparator("within","limit","record")
@@ -189,7 +195,7 @@ def tailor(b,v):
     b.integrator("playback","-REF",["R1M","R1M"],"busy",b.either("STOP",attack))
     out = "busy"
     if v == "A":
-        rest = b.reg("restMode","REST","notattack")
+        rest = b.reg("restMode","REST","stopAfter")
         ended = b.reg("ended","5V",expire,b.both("RUN",b.neg(attack)))
         tail = b.shot("tail",b.both(ended,rest),"R100","C10")
         out = b.either(b.both("busy",b.neg(rest)),tail)
