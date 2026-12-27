@@ -126,7 +126,11 @@ class Instrument(Ledger):
             "hand",
             job,
             "Maintained up / down",
-            "Start down, rearm ARM by returning down",
+            (
+                "Start down, return down to rearm"
+                if s == "ARM"
+                else "Read stable contact, down selects " + states[1]
+            ),
             "10 kΩ pull to 3V2" if self.cpu else "100 kΩ pull to 5 V, RC to Schmitt input",
             states,
         )
@@ -191,7 +195,7 @@ class Instrument(Ledger):
         self.path(src, "drive", s, "187.5 kHz PWM" if s in ("E1", "E2", "STEP") else span)
 
     def nand(self, x, y, z, b="decision"):
-        self.job(b, "nand", f"{x} and {y} → inverted {z}")
+        self.job(b, "nand", f"{z} = NAND({x}, {y})")
 
     def inv(self, x, z, b="decision"):
         self.nand(x, x, z, b)
@@ -239,7 +243,8 @@ class Instrument(Ledger):
         self.rc(s + "Dump", b, "z", "discharge limit", s + " ramp to " + s + " dump")
         self.job(b, "mux", s + " dump, " + clear + ", GND")
         self.compare(s + "Done", s + " ramp", s + " target")
-        self.inv(s + "Done", s + "Running")
+        if s != "DWELL":
+            self.inv(s + "Done", s + "Running")
 
     def queued(self):
         self.reset()
@@ -253,12 +258,14 @@ class Instrument(Ledger):
         self.both("allow", "keep", "pendingClearN")
         self.job("decision", "ff", "pendingClearN, high, request, high, PEND, empty")
         # Sample pending exactly at BEAT, then self-clear the capture after a Schmitt delay.
+        self.inv("BEAT", "beatLow")
+        self.inv("beatLow", "beatClock")
         self.both("PEND", "playIdle", "eligible")
         self.rc("captureR", "decision", R10, "sample hold", "sample to delayed")
         self.rc("captureC", "decision", C1, "sample hold", "delayed to GND")
         self.inv("delayed", "beforeAck")
         self.both("allow", "beforeAck", "sampleClearN")
-        self.job("decision", "ff", "sampleClearN, eligible, BEAT, high, sample, isolated")
+        self.job("decision", "ff", "sampleClearN, eligible, beatClock, high, sample, isolated")
         self.pulse("take", "sample")
         self.both("run", "LENGTHRunning", "playClearN")
         self.job("decision", "ff", "playClearN, high, take, high, PLAY, playIdle")
@@ -305,7 +312,15 @@ class Instrument(Ledger):
         ]:
             if name == "restore":
                 self.rc("invertR", b, R51, "polarity gain", src + " to sum", 12)
-            self.job(b, "amp", name + " out, minus " + node + ", plus ground")
+            self.job(
+                b,
+                "amp",
+                name
+                + " out, minus "
+                + node
+                + ", plus ground"
+                + (" to SEND follower" if name == "restore" else ""),
+            )
             self.rc(name + "R", b, R51, "local feedback", name + " to " + node, 12)
             self.rc(name + "C", b, "C105620", "phase compensation", name + " to " + node, 12)
 
@@ -329,12 +344,17 @@ class Instrument(Ledger):
                 "need" + tag, "decision", code, "guard extreme positions", start + " to needTarget"
             )
         self.job("decision", "amp", "needTarget unity follower to threshold")
-        self.compare("enough", "COUNT", "threshold")
+        self.rc("voteSense", "decision", R4, "threshold isolation", "COUNT to quorumSense")
+        self.rc("voteHyst", "decision", R1M, "quorum hysteresis", "enough collector to quorumSense")
+        self.compare("enough", "quorumSense", "threshold")
         if self.a:
             for name, start, end in [("limit", "threshold", "5V"), ("actual", "COUNT", "GND")]:
                 for i in range(4):
                     self.rc(name + str(i), "decision", R51, "four shares", start + " to " + name)
                 self.rc(name + "Offset", "decision", R51, "one share", end + " to " + name)
+            self.rc(
+                "excessHyst", "decision", R1M, "upper hysteresis", "belowNext collector to limit"
+            )
             self.compare("belowNext", "limit", "actual")
             self.inv("belowNext", "excess")
             self.nand("excess", "EXACT", "allowed")
@@ -403,7 +423,8 @@ class Instrument(Ledger):
             )
             self.call("processor", "engine", "clock")
             self.path("power", "engine", "rack feed", "VCC and GND")
-            self.path("engine", "hand", "3V2", "logic reference and service return via GND")
+            if d["switches"]:
+                self.path("engine", "hand", "3V2", "toggle pull-up supply")
         else:
             self.block(
                 "decision",
