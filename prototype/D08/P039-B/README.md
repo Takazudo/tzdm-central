@@ -22,8 +22,6 @@ STAIR should wait for the next rise while ERROR follows IN around the stored val
 
 Compact at 9 HP saves 1 HP against the 10 HP sketch. BIAS sits under STEP, away from the MIX lead. The hand changing the threshold can approach on a single side.
 
-Route the two black source and span leads between the three red outputs. Keep STAIR, ERROR and MIX in reading order so the first two can be summed without the third.
-
 Both drawings use the same signal paths and front parts. At 4 px/mm in the comparison, each face is 514 px tall. Print at 100% and measure the 50 mm line before testing.
 
 | Compact | Play |
@@ -36,9 +34,11 @@ A threshold lane over BIAS, opposite the wet lever and DRIVE. CLOCK closes the b
 
 Try together — STEP + BIAS, STEP + BLEND.
 
+Drop S-CV left of STAIR. Drop IN between STAIR and ERROR. Drop CLOCK between ERROR and MIX. Read the straight leads from left to right — S-CV, STAIR, IN, ERROR, CLOCK, MIX.
+
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale print](Compact-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ### Play · 11 HP · 55.48 mm
 
@@ -46,9 +46,11 @@ Two outside strokes around a centre stack of DRIVE and BIAS. CLOCK sits under th
 
 Try together — STEP + BIAS, STEP + BLEND.
 
+Drop S-CV left of STAIR. Drop IN between STAIR and ERROR. Drop CLOCK between ERROR and MIX. Read the straight leads from left to right — S-CV, STAIR, IN, ERROR, CLOCK, MIX.
+
 [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [Scale print](Play-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ## Compare clearances
 

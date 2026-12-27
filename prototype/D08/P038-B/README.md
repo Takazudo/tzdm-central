@@ -24,8 +24,6 @@ Listen for the pitched source to fade to air at the same resonances and the pres
 
 Compact at 10 HP saves 2 HP against the 12 HP sketch. The lower start distinguishes WIDTH without requiring a reach up past its cap to find SIZE.
 
-Take IN and SCALE down on the left. Follow the two red nuts on the right from VOICE to HIGH. The single bottom row keeps SCALE below both hands.
-
 Both drawings use the same signal paths and front parts. At 4 px/mm in the comparison, each face is 514 px tall. Print at 100% and measure the 50 mm line before testing.
 
 | Compact | Play |
@@ -38,9 +36,11 @@ A three-peak row with a lowered bandwidth lane above SIZE. WHISP stands above th
 
 Try together — WIDTH + SIZE, F2 + F3.
 
+Drop WHISP between SCALE and VOICE. Read the straight leads from left to right — IN, SCALE, WHISP, VOICE, HIGH.
+
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale print](Compact-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ### Play · 13 HP · 65.64 mm
 
@@ -48,9 +48,11 @@ A high pitch bank opposite a SIZE dial over a low WIDTH stroke. Find WHISP on th
 
 Try together — WIDTH + SIZE, F2 + F3.
 
+Drop WHISP left of IN. Read the straight leads from left to right — WHISP, IN, SCALE, VOICE, HIGH.
+
 [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [Scale print](Play-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ## Compare clearances
 

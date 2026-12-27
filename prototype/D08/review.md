@@ -26,6 +26,23 @@ For each row I compared Compact and Play at equal height in the [local compariso
 
 The [ledger](README.md) links both width ladders per version. There are 160 rejected narrower trials across the two sets, including the 65 that precede the selected fronts. A negative distance means overlap. First test the closest switch name and the closest grip above. The minimum calculated edge ink is exactly 0.6 mm. The limiting rail web is 0.905 mm against 0.8 mm. Neither value establishes a manufacturing allowance.
 
+## Follow the fitted leads
+
+The comparison now traces straight Ø4 mm leads down from the jack centres of each arrangement. Read the listed order at the lower edge. This projects the upper row past the lower one. It says nothing about the bend of an actual cord or a short return loop.
+
+| Front | Compact | Play |
+| --- | --- | --- |
+| P036-B | IN falls left of OUT. D-CV separates OUT from EVEN and X separates EVEN from ODD. | IN separates OUT from EVEN. D-CV falls between EVEN and ODD. X is beyond ODD. |
+| P039-Core and A | S-CV falls between STAIR and ERROR. IN falls between ERROR and MIX. | S-CV is left of STAIR and IN separates STAIR and ERROR. |
+| P039-B | S-CV is left of STAIR. IN separates STAIR and ERROR. CLOCK falls between ERROR and MIX. | The same lead order spans the wider bank. |
+| P040-Core, A and B | IN is left of CLIP and D-CV is right of CUT. B adds RETURN on the far right. | IN is left of CLIP. D-CV falls between CLIP and CUT. B keeps RETURN on the far right. |
+
+### Electrical limits on the audition
+
+The two P036-B cosines at 200 and 310 Hz can reach opposite peaks at 50 ms. With x = 5 V and y = −4 V, the ideal ODD expression 1.875x − 0.1x²y demands 19.375 V. Listening only to EVEN cannot prevent the internal overload. Keep the 5 V calibration separate, with X empty. For playback reduce the driven first voice to 2 V peak before connecting X. With the 4 V peak second voice the bound becomes 3.75 + 1.6 = 5.35 V. Each EVEN sideband has ideal amplitude 2 × 4 / 10 = 0.8 V peak. Actual gain errors, headroom and recovery remain unverified. The shared C08 patch requires reconciliation before acceptance.
+
+On P038, HIGH follows B3. For a counterexample, set SIZE and SCALE to zero, F2 fully up and F3 fully down. The proposed centre frequencies are about 2.79 kHz for F2 and 981 Hz for F3. HIGH still selects F3. Keep the two peak settings fixed when testing the common shift.
+
 ## Screen comparison
 
 Chromium 156.0.8078.79, English Graphite, light and dark at 1440 × 900 and 390 × 844. The local route was `/compare/#key=P037-B&view=plugged`. I reloaded it, tabbed to the first reference link, changed the version selector through all 15 keys and the view selector through bare, cut, plugged and print for each. Both fronts and all fifteen 3U references decoded in each state. Measured height was 514 px at 4 px/mm, and sheet height was 600 px on screen. The widths matched the supplied mm dimensions within 0.15 px. The 128.5 mm metal and 50 mm line matched the browser's 96 px/in conversion within 0.1 px. Print emulation hid the references and kept the 150 mm sheet. Verify the bar with a ruler on actual paper.

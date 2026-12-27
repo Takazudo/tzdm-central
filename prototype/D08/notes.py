@@ -27,8 +27,8 @@ SCORES = {
         "MATCH below ROOT lets the left hand arm AUTO while the right trims DRIVE under H3.",
         "Read FREE above AUTO on the right. Toggle with the same hand that sets DRIVE, leaving two fingers on H2 and H3."),
     "P036-B": Score(
-        "Start with X empty, ROOT down and H2 up. Add a second 310 Hz voice at 4 V peak, then swap H2 for H3 and reduce DRIVE.",
-        "At calibrated drive expect 110 and 510 Hz on EVEN in place of the 400 Hz square harmonic. Reduce the first voice to 2 V peak. Ground X and check for the remaining linear term on ODD. Remove X to restore the local product.",
+        "Leave X empty, ROOT down and H2 up. Reduce the driven 200 Hz voice to 2 V peak before connecting X. Keep D-CV at zero. Only then patch a 310 Hz cosine at 4 V peak into X. Trade H2 for H3 and ease DRIVE down.",
+        "At those levels expect 110 and 510 Hz on EVEN at 0.8 V peak each. The ideal ODD magnitude stays within 5.35 V. Keep the driven voice at or below 2 V peak while grounding X to hear the remaining linear term on ODD. Unplug X at the same reduced level to restore the local product.",
         "Keep both taps wired. Reject if changing X tugs H2 during the H3 and DRIVE move or if the cross term saturates ODD.",
         "Keep for two-player intervals. Core has no way to replace just one factor. Check DC and headroom before comparing levels.",
         "The extra factor ends the input row. Trace EVEN just right of H2 and ODD directly below H3.",
@@ -56,14 +56,14 @@ SCORES = {
         "LOCK has its own socket below SHIFT, outside both edge cords. Trace each aligned edge and CV pair without passing the gate."),
     "P038-Core": Score(
         "Use BREATH to add air to the saw. Space F1, F2 and F3 by ear. Stop touching the peaks. Pull WIDTH down while turning SIZE across zero.",
-        "Track the three peaks in VOICE and the highest alone in HIGH. With SCALE steady, the spacing in octaves should survive the move. Mute both sources and check the ringing dies away.",
+        "Track the three peaks in VOICE. HIGH always isolates the F3 band. Raise F2 above F3 to hear the distinction. With SCALE steady, the spacing in octaves should survive the move. Mute both sources and check the ringing dies away.",
         "Cable SCALE. Fail if F3 moves with WIDTH, a fourth pitch control seems to appear or the narrowest peak sustains itself.",
         "Retain as a reference on power hold. It exposes joint bandwidth and transposition without A’s stationary notch.",
         "WIDTH starts 9 mm lower than F3. Reach down to SIZE on the same side, avoiding the third pitch.",
         "SIZE sits above the delayed WIDTH stroke. Set all three pitches on the left and pivot the other hand between size and damping."),
     "P038-A": Score(
         "Set BREATH toward air. Fix SIZE at its click and raise NASAL while sweeping F2 through 1.59 kHz. Then hold F3 and steer WIDTH and SIZE together.",
-        "The middle feed should dip near the fixed notch while HIGH stays unchanged with SIZE fixed. Translate the vowel away from that frequency to hear the dip lose its effect.",
+        "The middle feed should dip near the fixed notch while HIGH, the F3 band, stays unchanged with SIZE fixed. Translate the vowel away from that frequency to hear the dip lose its effect.",
         "With SCALE patched, trade NASAL against F2. Fail if WIDTH moves too, a bridge mismatch makes a boost or HIGH changes from NASAL alone.",
         "Hold for current and notch matching. Keep the experiment for a stationary hollow spot that Core’s three moving peaks cannot provide.",
         "Two lower lanes separate timbre from pitch. Read NASAL inside WIDTH and set it before the joint sweep.",
@@ -115,7 +115,7 @@ SCORES = {
         "Keep RETURN within ±3 V. Raising ADD should bring a straight return toward the driven waveform on CLIP. A filtered return restores only the treated peaks. CUT should stay independent.",
         "Monitor both outputs into high impedance. Fail if the RETURN loop catches ADD during DRIVE, BOTTOM shifts or the return feeds CUT and builds gain.",
         "Hold for current and feedback checks. Keep for replacing the missing crest in place, a path absent on Core.",
-        "ADD ends the bank over RETURN. Dress the short loop below KNEE and clear both right-hand strokes.",
+        "ADD ends the bank over RETURN. In a separate untested loop trial, dress the return below KNEE and clear both right-hand strokes.",
         "DRIVE and ADD sit lower than the stops in parallel. Follow the outer lane down to RETURN before comparing dry and treated peaks."),
 }
 
@@ -125,7 +125,6 @@ class Instrument(NamedTuple):
     sketches: tuple[int, int, int]
     compact: str
     play: str
-    leads: str
     lamps: str
     trade: str
 
@@ -135,35 +134,30 @@ INSTRUMENTS = {
         "Harmonic Extractor", (14, 14, 10),
         "Three equal drawbars over a lower drive station",
         "Three lower drawbars with DRIVE above the right shoulder",
-        "Read IN and D-CV above OUT, EVEN and ODD. Bring inputs down between outputs so the harmonic numbers stay above the cords.",
         "ROOT, H2 and H3 follow positive wiper excursions including DC. A glowing H2 can reflect a constant offset. Keep DC away from speakers.",
         "The bank stays on a 14.1 mm pitch with all three audio tracks upright. With H3 down, DRIVE sits just below its cap with no intervening socket."),
     "P037": Instrument(
         "Moving Pass Window", (10, 10, 10),
         "A wide crossing above a horizontal pair of shared knobs",
         "Adjacent edge controls beside a vertical shaping column",
-        "Drop L-CV and H-CV down their own sides, then take IN, BAND and REST out below. Keep the space between tracks free of plugs.",
         "LOW and HIGH show lever position. Neither includes edge CV or SHIFT.",
         "The wider edge interval leaves room for contrary finger motion. Keep both CV leads below that crossing."),
     "P038": Instrument(
         "Moving Vocal Tract", (12, 14, 12),
         "A three-peak row with a lowered bandwidth lane above SIZE",
         "A high pitch bank opposite a SIZE dial over a low WIDTH stroke",
-        "Take IN and SCALE down on the left. Follow the two red nuts on the right from VOICE to HIGH. The single bottom row keeps SCALE below both hands.",
         "F1, F2, F3 and WIDTH indicate position, independent of SCALE and SIZE.",
         "The lower start distinguishes WIDTH without requiring a reach up past its cap to find SIZE."),
     "P039": Instrument(
         "Voltage Terraces", (10, 10, 10),
         "A threshold lane over BIAS, opposite the wet lever and DRIVE",
         "Two outside strokes around a centre stack of DRIVE and BIAS",
-        "Route the two black source and span leads between the three red outputs. Keep STAIR, ERROR and MIX in reading order so the first two can be summed without the third.",
         "STEP reports span setting only. BLEND senses positive audio and DC at its wiper. It can light at the dry end or go dark at a negative held level.",
         "BIAS sits under STEP, away from the MIX lead. The hand changing the threshold can approach on a single side."),
     "P040": Instrument(
         "Unequal Clipping", (12, 12, 16),
         "Two adjacent stops beside a slightly lower gain lane",
         "Upper stops and a lower right drive stroke under KNEE",
-        "Drop IN and D-CV outside the CLIP and CUT pair. Route the residual out below the drive hand.",
         "TOP, BOTTOM and DRIVE show position. D-CV and the actual clip point are invisible.",
         "The separation before DRIVE is larger than between the limits. KNEE below it allows a forward stroke followed by a turn."),
 }
@@ -174,4 +168,18 @@ LAMP_CHANGES = {
     "P038-A": "NASAL follows positive excursions of the blended excitation, so it can dim at the notch.",
     "P040-A": "In LINK the BOTTOM light follows the makeup setting.",
     "P040-B": "ADD responds to positive return excursions and DC. An empty RETURN should leave it dark.",
+}
+
+# Keep these scoped warnings until the matching circuit patch and digest are reviewed again.
+PATCH_NOTES = {
+    "P036-B": (
+        "**Shared patch on hold.** Follow the reduced-level sequence below. For the separate "
+        "EVEN-only calibration, leave X empty and check for 400 Hz with the 200 Hz voice at 5 V peak. "
+        "The 5 V × 4 V cross-product example is a calculation for EVEN only. Do not play that "
+        "combination. ODD can demand 19.375 V even when its jack is empty."
+    ),
+    "P038-A": (
+        "Feed a 4 V peak saw, mix in air with BREATH and patch SCALE. Compare VOICE with HIGH "
+        "while F3 stays fixed. HIGH follows the third band even if another peak is higher."
+    ),
 }

@@ -22,8 +22,6 @@ With OUT alone in the mix, listen for the lower note returning. At the 5 V peak 
 
 Compact at 8 HP saves 6 HP against the 14 HP sketch. The bank stays on a 14.1 mm pitch with all three audio tracks upright. With H3 down, DRIVE sits just below its cap with no intervening socket.
 
-Read IN and D-CV above OUT, EVEN and ODD. Bring inputs down between outputs so the harmonic numbers stay above the cords.
-
 Both drawings use the same signal paths and front parts. At 4 px/mm in the comparison, each face is 514 px tall. Print at 100% and measure the 50 mm line before testing.
 
 | Compact | Play |
@@ -36,9 +34,11 @@ Three equal drawbars over a lower drive station. The two taps sit directly below
 
 Try together — H2 + H3, H3 + DRIVE.
 
+Drop IN between OUT and EVEN. Drop D-CV between EVEN and ODD. Read the straight leads from left to right — OUT, IN, EVEN, D-CV, ODD.
+
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale print](Compact-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ### Play · 10 HP · 50.5 mm
 
@@ -46,9 +46,11 @@ Three lower drawbars with DRIVE above the right shoulder. Reach diagonally up to
 
 Try together — H2 + H3, H3 + DRIVE.
 
+Drop IN between OUT and EVEN. Drop D-CV between EVEN and ODD. Read the straight leads from left to right — OUT, IN, EVEN, D-CV, ODD.
+
 [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [Scale print](Play-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ## Compare clearances
 

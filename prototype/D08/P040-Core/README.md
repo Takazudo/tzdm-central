@@ -22,8 +22,6 @@ On a 3 V peak sine expect the positive crest alone to lose 1.5 V. Compare CLIP t
 
 Compact at 8 HP saves 4 HP against the 12 HP sketch. The separation before DRIVE is larger than between the limits. KNEE below it allows a forward stroke followed by a turn.
 
-Drop IN and D-CV outside the CLIP and CUT pair. Route the residual out below the drive hand.
-
 Both drawings use the same signal paths and front parts. At 4 px/mm in the comparison, each face is 514 px tall. Print at 100% and measure the 50 mm line before testing.
 
 | Compact | Play |
@@ -36,9 +34,11 @@ Two adjacent stops beside a slightly lower gain lane. The extra gap and 4 mm dro
 
 Try together — TOP + BOTTOM, BOTTOM + DRIVE, DRIVE + KNEE.
 
+Drop IN left of CLIP. Drop D-CV right of CUT. Read the straight leads from left to right — IN, CLIP, CUT, D-CV.
+
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale print](Compact-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ### Play · 10 HP · 50.5 mm
 
@@ -46,9 +46,11 @@ Upper stops and a lower right drive stroke under KNEE. DRIVE starts a separate l
 
 Try together — TOP + BOTTOM, BOTTOM + DRIVE, DRIVE + KNEE.
 
+Drop IN left of CLIP. Drop D-CV between CLIP and CUT. Read the straight leads from left to right — IN, CLIP, D-CV, CUT.
+
 [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [Scale print](Play-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ## Compare clearances
 

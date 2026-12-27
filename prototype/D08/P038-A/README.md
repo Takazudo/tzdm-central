@@ -6,11 +6,11 @@
 
 ## Try this phrase
 
-Feed a 4 V peak saw. Move BREATH toward air, tune the three bands, then move SIZE through its click with SCALE patched and F3 untouched. Move NASAL up while F2 crosses 1.59 kHz. Listen to the unchanged top solo.
+Feed a 4 V peak saw, mix in air with BREATH and patch SCALE. Compare VOICE with HIGH while F3 stays fixed. HIGH follows the third band even if another peak is higher.
 
 Set BREATH toward air. Fix SIZE at its click and raise NASAL while sweeping F2 through 1.59 kHz. Then hold F3 and steer WIDTH and SIZE together.
 
-The middle feed should dip near the fixed notch while HIGH stays unchanged with SIZE fixed. Translate the vowel away from that frequency to hear the dip lose its effect.
+The middle feed should dip near the fixed notch while HIGH, the F3 band, stays unchanged with SIZE fixed. Translate the vowel away from that frequency to hear the dip lose its effect.
 
 **Watch the lamps.** F1, F2, F3 and WIDTH indicate position, independent of SCALE and SIZE. NASAL follows positive excursions of the blended excitation, so it can dim at the notch.
 
@@ -24,8 +24,6 @@ The middle feed should dip near the fixed notch while HIGH stays unchanged with 
 
 Compact at 12 HP saves 2 HP against the 14 HP sketch. The lower start distinguishes WIDTH without requiring a reach up past its cap to find SIZE.
 
-Take IN and SCALE down on the left. Follow the two red nuts on the right from VOICE to HIGH. The single bottom row keeps SCALE below both hands.
-
 Both drawings use the same signal paths and front parts. At 4 px/mm in the comparison, each face is 514 px tall. Print at 100% and measure the 50 mm line before testing.
 
 | Compact | Play |
@@ -38,9 +36,11 @@ A three-peak row with a lowered bandwidth lane above SIZE. Two lower lanes separ
 
 Try together — F2 + NASAL, WIDTH + SIZE, F2 + F3.
 
+Read the straight leads from left to right — IN, SCALE, VOICE, HIGH.
+
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale print](Compact-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ### Play · 15 HP · 75.8 mm
 
@@ -48,9 +48,11 @@ A high pitch bank opposite a SIZE dial over a low WIDTH stroke. NASAL is the hig
 
 Try together — F2 + NASAL, WIDTH + SIZE, F2 + F3.
 
+Read the straight leads from left to right — IN, SCALE, VOICE, HIGH.
+
 [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [Scale print](Play-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ## Compare clearances
 

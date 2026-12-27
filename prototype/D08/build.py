@@ -4,7 +4,7 @@ from pathlib import Path
 
 from prototype.shared.contract import digest, require
 from .fronts import adapter, evidence, renderer, surface, widths
-from .notes import SCORES, INSTRUMENTS, LAMP_CHANGES
+from .notes import SCORES, INSTRUMENTS, LAMP_CHANGES, PATCH_NOTES
 
 ROOT = Path(__file__).resolve().parent
 CIRCUITS = ROOT.parent / "C08"
@@ -53,6 +53,27 @@ def measurement(m):
     return f"{m['pair']} · {m['actual_mm']:g} / {m['required_mm']:g}"
 
 
+def cable_path(points):
+    """Describe the vertical projection of the fitted cords at the lower edge."""
+    jacks = sorted((p for p in points if p["control"][0] in "io"), key=lambda p: p["x"])
+    require(len(set(j["x"] for j in jacks)) == len(jacks), "coincident cord axes need review")
+    order = [j["control"][1:] for j in jacks]
+    routes = []
+    for index, jack in enumerate(jacks):
+        if jack["control"][0] != "i" or jack["y"] == max(j["y"] for j in jacks):
+            continue
+        left = [j["control"][1:] for j in jacks[:index] if j["y"] > jack["y"]]
+        right = [j["control"][1:] for j in jacks[index+1:] if j["y"] > jack["y"]]
+        if left and right:
+            where = f"between {left[-1]} and {right[0]}"
+        elif left:
+            where = "right of " + left[-1]
+        else:
+            where = "left of " + right[0]
+        routes.append(f"Drop {order[index]} {where}.")
+    return " ".join(routes + ["Read the straight leads from left to right — " + ", ".join(order) + "."])
+
+
 def compare(circuit, interface):
     key = circuit["key"]
     family, variant = key.split("-")
@@ -74,7 +95,7 @@ def compare(circuit, interface):
         reach = getattr(score, name.lower())
         layout = dict(id=name, hp=hp, width_mm=widths.WIDTHS[hp], width_source=widths.source(hp),
                       height_mm=128.5, grouping=getattr(instrument, name.lower()),
-                      cable_path=instrument.leads + " " + reach, reach=reach + " " + score.reject,
+                      cable_path=cable_path(points), reach=reach + " " + score.reject,
                       parts=points, margins=margins, generator_errors=[], **paths, **{"pass": True})
         layouts.append(layout)
         lower, trials[name] = evidence.ladder(circuit, layout, intent)
@@ -94,13 +115,13 @@ def compare(circuit, interface):
     text = [f"# {instrument.name} · {key}", "", "**Physical hold · hardware and hand tests NOT RUN.**",
             "", f"[Compare the family](../README.md) · [Circuit and signal diagram](../../C08/{key}.md) · "
             f"[Parts](../../C08/{key}-bom.md) · [Paths and track ends](study.json) · [Drawing review](../review.md)",
-            "", "## Try this phrase", "", circuit["patch"], "", score.gesture, "", score.listen,
+            "", "## Try this phrase", "", PATCH_NOTES.get(key, circuit["patch"]), "", score.gesture, "", score.listen,
             "", "**Watch the lamps.** " + (instrument.lamps + " " + LAMP_CHANGES.get(key, "")).strip(), "", "**Try to disprove it.** " + score.reject,
             "", "**Curation.** " + score.verdict, ""]
     if key in HOT:
         text += ["**Power hold.** Exceeds the 96 mA hot screen." +
                  (" Also exceeds 120 mA." if family == "P038" else "") + " See the [rail budget](../../C08/README.md).", ""]
-    text += ["## Choose a panel", "", reason, "", instrument.leads, "",
+    text += ["## Choose a panel", "", reason, "",
              "Both drawings use the same signal paths and front parts. At 4 px/mm in the comparison, "
              "each face is 514 px tall. Print at 100% and measure the 50 mm line before testing.",
              "", "| Compact | Play |", "| --- | --- |",
@@ -110,11 +131,11 @@ def compare(circuit, interface):
         pairs = ", ".join(" + ".join(p[1:] for p in pair) for pair in history[name]["pairs"])
         text += [f"### {name} · {layout['hp']} HP · {layout['width_mm']} mm", "",
                  layout["grouping"] + ". " + getattr(score, name.lower()), "",
-                 f"Try together — {pairs}.", "",
+                 f"Try together — {pairs}.", "", layout["cable_path"], "",
                  f"[Bare]({name}-visual_evidence.svg) · [Cutouts]({name}-cut.svg) · "
                  f"[Plugged]({name}-plugged.svg) · [Scale print]({name}-print.svg)", "",
                  "No generator errors or legend intersections with straight Ø4 leads. "
-                 "Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.", ""]
+                 "Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.", ""]
     text += ["## Compare clearances", "", "Each cell gives the limiting pair and actual / required mm. "
              "Span is unused reach. See the [screen assumptions](../../panel-tools/README.md).", "",
              "| Screen | Compact | Play |", "| --- | --- | --- |"]

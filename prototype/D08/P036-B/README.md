@@ -6,11 +6,11 @@
 
 ## Try this phrase
 
-Patch EVEN and ODD into separate monitor channels. Send a 200 Hz cosine at 5 V peak, isolate H3 in OUT and move DRIVE below centre without disturbing H2. Patch a 310 Hz cosine at 4 V peak to X. Remove it to restore multiplication by the local voice.
+**Shared patch on hold.** Follow the reduced-level sequence below. For the separate EVEN-only calibration, leave X empty and check for 400 Hz with the 200 Hz voice at 5 V peak. The 5 V × 4 V cross-product example is a calculation for EVEN only. Do not play that combination. ODD can demand 19.375 V even when its jack is empty.
 
-Start with X empty, ROOT down and H2 up. Add a second 310 Hz voice at 4 V peak, then swap H2 for H3 and reduce DRIVE.
+Leave X empty, ROOT down and H2 up. Reduce the driven 200 Hz voice to 2 V peak before connecting X. Keep D-CV at zero. Only then patch a 310 Hz cosine at 4 V peak into X. Trade H2 for H3 and ease DRIVE down.
 
-At calibrated drive expect 110 and 510 Hz on EVEN in place of the 400 Hz square harmonic. Reduce the first voice to 2 V peak. Ground X and check for the remaining linear term on ODD. Remove X to restore the local product.
+At those levels expect 110 and 510 Hz on EVEN at 0.8 V peak each. The ideal ODD magnitude stays within 5.35 V. Keep the driven voice at or below 2 V peak while grounding X to hear the remaining linear term on ODD. Unplug X at the same reduced level to restore the local product.
 
 **Watch the lamps.** ROOT, H2 and H3 follow positive wiper excursions including DC. A glowing H2 can reflect a constant offset. Keep DC away from speakers.
 
@@ -21,8 +21,6 @@ At calibrated drive expect 110 and 510 Hz on EVEN in place of the 400 Hz square 
 ## Choose a panel
 
 Compact at 8 HP saves 2 HP against the 10 HP sketch. The bank stays on a 14.1 mm pitch with all three audio tracks upright. With H3 down, DRIVE sits just below its cap with no intervening socket.
-
-Read IN and D-CV above OUT, EVEN and ODD. Bring inputs down between outputs so the harmonic numbers stay above the cords.
 
 Both drawings use the same signal paths and front parts. At 4 px/mm in the comparison, each face is 514 px tall. Print at 100% and measure the 50 mm line before testing.
 
@@ -36,9 +34,11 @@ Three equal drawbars over a lower drive station. The extra factor ends the input
 
 Try together — H2 + H3, H3 + DRIVE.
 
+Drop IN left of OUT. Drop D-CV between OUT and EVEN. Drop X between EVEN and ODD. Read the straight leads from left to right — IN, OUT, D-CV, EVEN, X, ODD.
+
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale print](Compact-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ### Play · 10 HP · 50.5 mm
 
@@ -46,9 +46,11 @@ Three lower drawbars with DRIVE above the right shoulder. The X cord descends ou
 
 Try together — H2 + H3, H3 + DRIVE.
 
+Drop IN between OUT and EVEN. Drop D-CV between EVEN and ODD. Drop X right of ODD. Read the straight leads from left to right — OUT, IN, EVEN, D-CV, ODD, X.
+
 [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [Scale print](Play-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ## Compare clearances
 

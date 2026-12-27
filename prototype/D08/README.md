@@ -8,6 +8,8 @@
 - **Voltage Terraces** removes fine level changes and supplies the missing voltage separately. A changes the order of the levels. B waits for a clock.
 - **Unequal Clipping** trims one side of a wave and exposes the lost crest. A ties the limits together. B can replace the crest with a processed copy.
 
+**Shared patch hold.** Use the [reduced-level P036-B sequence](P036-B/README.md) for the panel study. The circuit patch and its coverage export still need the same correction. Keep the driven first voice at or below 2 V peak before and during the X patch. HIGH on all three vocal versions follows F3 regardless of pitch order.
+
 ## Width and grip ledger
 
 Open a version for the patch, reach score, lamps, curation decision, two sets of four views, numeric margins, widths rejected in both arrangements and a location for every legend. The linked [circuit reports](../C08/README.md) supply the diagram, proposed parts and test conditions. **Bold** marks the preferred width in HP. The two grip columns show the limiting control IDs and gap in mm, including occupied jacks. Each requires 0.1 mm.

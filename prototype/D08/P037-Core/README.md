@@ -22,8 +22,6 @@ Listen for a thinner BAND through the crossing. Finite slopes leave sound. Add R
 
 Compact at 8 HP saves 2 HP against the 10 HP sketch. The wider edge interval leaves room for contrary finger motion. Keep both CV leads below that crossing.
 
-Drop L-CV and H-CV down their own sides, then take IN, BAND and REST out below. Keep the space between tracks free of plugs.
-
 Both drawings use the same signal paths and front parts. At 4 px/mm in the comparison, each face is 514 px tall. Print at 100% and measure the 50 mm line before testing.
 
 | Compact | Play |
@@ -36,9 +34,11 @@ A wide crossing above a horizontal pair of shared knobs. Follow the broad edge g
 
 Try together — LOW + HIGH, HIGH + SHIFT.
 
+Drop L-CV between IN and BAND. Drop H-CV between BAND and REST. Read the straight leads from left to right — IN, L-CV, BAND, H-CV, REST.
+
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale print](Compact-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ### Play · 9 HP · 45.32 mm
 
@@ -46,9 +46,11 @@ Adjacent edge controls beside a vertical shaping column. The tighter pair frees 
 
 Try together — LOW + HIGH, HIGH + SHIFT.
 
+Drop L-CV left of IN. Drop H-CV between IN and BAND. Read the straight leads from left to right — L-CV, IN, H-CV, BAND, REST.
+
 [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [Scale print](Play-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ## Compare clearances
 

@@ -24,8 +24,6 @@ Keep RETURN within ±3 V. Raising ADD should bring a straight return toward the 
 
 Compact at 10 HP saves 6 HP against the 16 HP sketch. The separation before DRIVE is larger than between the limits. KNEE below it allows a forward stroke followed by a turn.
 
-Drop IN and D-CV outside the CLIP and CUT pair. Route the residual out below the drive hand.
-
 Both drawings use the same signal paths and front parts. At 4 px/mm in the comparison, each face is 514 px tall. Print at 100% and measure the 50 mm line before testing.
 
 | Compact | Play |
@@ -34,13 +32,15 @@ Both drawings use the same signal paths and front parts. At 4 px/mm in the compa
 
 ### Compact · 10 HP · 50.5 mm
 
-Two adjacent stops beside a slightly lower gain lane. ADD ends the bank over RETURN. Dress the short loop below KNEE and clear both right-hand strokes.
+Two adjacent stops beside a slightly lower gain lane. ADD ends the bank over RETURN. In a separate untested loop trial, dress the return below KNEE and clear both right-hand strokes.
 
 Try together — ADD + DRIVE, TOP + BOTTOM, BOTTOM + DRIVE, DRIVE + KNEE.
 
+Drop IN left of CLIP. Drop D-CV right of CUT. Drop RETURN right of D-CV. Read the straight leads from left to right — IN, CLIP, CUT, D-CV, RETURN.
+
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale print](Compact-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ### Play · 11 HP · 55.48 mm
 
@@ -48,9 +48,11 @@ Upper stops and a lower right drive stroke under KNEE. DRIVE and ADD sit lower t
 
 Try together — ADD + DRIVE, TOP + BOTTOM, BOTTOM + DRIVE, DRIVE + KNEE.
 
+Drop IN left of CLIP. Drop D-CV between CLIP and CUT. Read the straight leads from left to right — IN, CLIP, D-CV, CUT, RETURN.
+
 [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [Scale print](Play-print.svg)
 
-No generator errors or legend intersections with straight Ø4 leads. Check curved leads, switch travel where fitted and the two neighbouring modules in a mock-up.
+No generator errors or legend intersections with straight Ø4 leads. Curved routes are untested. Check cable bends, switch travel where fitted and both neighbours in a mock-up.
 
 ## Compare clearances
 
