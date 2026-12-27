@@ -105,7 +105,7 @@ Pass if the following holds. 2100, 1400, 840 and 600 cycles within one boundary 
 
 ## Package audit
 
-177 proposed instances across 131 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, AS3340AD, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, MC79L05ACDR, PM254V-11-03-H85, RC0603FR-0724KL, RC0603FR-07470RL, RC0603FR-07499KL, RT0603BRD071K5L, RT0603BRD075K76L, TC33X-2-103E, TC33X-2-203E, TC33X-2-501E. See CSV for the consequence and next check per line.
+177 proposed instances across 131 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, AS3340AD, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, RC0603FR-0724KL, RC0603FR-07470RL, RC0603FR-07499KL, RT0603BRD071K5L, RT0603BRD075K76L, TC33X-2-103E, TC33X-2-203E, TC33X-2-501E. See CSV for the consequence and next check per line.
 
 | IC | Assigned sections | Parked sections | Bypass |
 | --- | --- | --- | --- |

@@ -6,21 +6,21 @@ Hold a top note and draw lower voices beneath it, turn a sine around a circle, s
 
 | Version | Instrument | Front | Fitted | ICs | Used | Parked | Pairs | Groups | Open | +12 | −12 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [P031-Core](P031-Core.md) | Undertone Organ | 11 | 177 | 22 | 45 | 15 | 11 | 131 | 16 | 98.488 | 77.1 |
-| [P031-A](P031-A.md) | Undertone Organ | 12 | 185 | 23 | 47 | 17 | 11 | 133 | 16 | 98.488 | 77.1 |
-| [P031-B](P031-B.md) | Undertone Organ | 13 | 193 | 23 | 52 | 9 | 11 | 140 | 16 | 107.423 | 83.1 |
-| [P032-Core](P032-Core.md) | Rotating Sine Pair | 9 | 149 | 18 | 40 | 12 | 7 | 116 | 9 | 109.633 | 90.05 |
-| [P032-A](P032-A.md) | Rotating Sine Pair | 10 | 167 | 20 | 48 | 12 | 8 | 132 | 10 | 116.223 | 96.1 |
-| [P032-B](P032-B.md) | Rotating Sine Pair | 11 | 160 | 19 | 43 | 10 | 8 | 119 | 9 | 115.633 | 96.05 |
-| [P033-Core](P033-Core.md) | Crackle Field | 8 | 174 | 24 | 54 | 18 | 8 | 141 | 12 | 100.518 | 72.05 |
-| [P033-A](P033-A.md) | Crackle Field | 9 | 186 | 25 | 55 | 21 | 10 | 142 | 12 | 106.518 | 78.05 |
-| [P033-B](P033-B.md) | Crackle Field | 9 | 204 | 29 | 70 | 16 | 8 | 167 | 12 | 108.781 | 78.05 |
+| [P031-Core](P031-Core.md) | Undertone Organ | 11 | 177 | 22 | 45 | 15 | 11 | 131 | 15 | 98.488 | 77.1 |
+| [P031-A](P031-A.md) | Undertone Organ | 12 | 185 | 23 | 47 | 17 | 11 | 133 | 15 | 98.488 | 77.1 |
+| [P031-B](P031-B.md) | Undertone Organ | 13 | 193 | 23 | 52 | 9 | 11 | 140 | 15 | 107.423 | 83.1 |
+| [P032-Core](P032-Core.md) | Rotating Sine Pair | 9 | 149 | 18 | 40 | 12 | 7 | 116 | 8 | 109.633 | 90.05 |
+| [P032-A](P032-A.md) | Rotating Sine Pair | 10 | 167 | 20 | 48 | 12 | 8 | 132 | 9 | 116.223 | 96.1 |
+| [P032-B](P032-B.md) | Rotating Sine Pair | 11 | 160 | 19 | 43 | 10 | 8 | 119 | 8 | 115.633 | 96.05 |
+| [P033-Core](P033-Core.md) | Crackle Field | 8 | 174 | 24 | 54 | 18 | 8 | 141 | 11 | 100.518 | 72.05 |
+| [P033-A](P033-A.md) | Crackle Field | 9 | 186 | 25 | 55 | 21 | 10 | 142 | 11 | 106.518 | 78.05 |
+| [P033-B](P033-B.md) | Crackle Field | 9 | 204 | 29 | 70 | 16 | 8 | 167 | 11 | 108.781 | 78.05 |
 | [P034-Core](P034-Core.md) | Difference Tone | 9 | 180 | 17 | 42 | 10 | 7 | 149 | 7 | 111.446 | 104.0 |
 | [P034-A](P034-A.md) | Difference Tone | 10 | 189 | 17 | 43 | 9 | 9 | 150 | 7 | 111.446 | 104.0 |
 | [P034-B](P034-B.md) | Difference Tone | 10 | 188 | 17 | 45 | 7 | 8 | 153 | 7 | 111.446 | 104.0 |
-| [P035-Core](P035-Core.md) | Reversing FM Voice | 12 | 181 | 19 | 44 | 15 | 10 | 137 | 14 | 110.423 | 89.05 |
-| [P035-A](P035-A.md) | Reversing FM Voice | 13 | 185 | 20 | 46 | 14 | 10 | 140 | 14 | 117.673 | 95.05 |
-| [P035-B](P035-B.md) | Reversing FM Voice | 13 | 201 | 21 | 51 | 14 | 12 | 151 | 14 | 112.623 | 89.05 |
+| [P035-Core](P035-Core.md) | Reversing FM Voice | 12 | 181 | 19 | 44 | 15 | 10 | 137 | 12 | 110.423 | 89.05 |
+| [P035-A](P035-A.md) | Reversing FM Voice | 13 | 185 | 20 | 46 | 14 | 10 | 140 | 12 | 117.673 | 95.05 |
+| [P035-B](P035-B.md) | Reversing FM Voice | 13 | 201 | 21 | 51 | 14 | 12 | 151 | 12 | 112.623 | 89.05 |
 
 The [panel manifest](interfaces.json) retains each editable label, control key, role, order code and physical instance. See [records](records.json) for complete standalone populations and [plans](recipes.json) for their logical inputs. The CSV repeats group counts on each physical instance. Count rows once.
 

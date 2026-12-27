@@ -145,7 +145,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | time function | CD74HC221M96 | See limits, no nominal passive tolerance | 2 to 6 V supply | Texas Instruments | CD74HC221M96 | SOIC-16 (D) | C133954 | unresolved | 1 | timetime2 | assembly |
 | engine | pathquad1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathquad1VCC | assembly |
 | engine | pathquad1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathquad1VEE | assembly |
-| engine | quad function | Quad exponential VCA | Parameter limits, see cited conditions | ±4…18 V | Sound Semiconductor | SSI2164S-TU | 16-lead SOP 150 mil | Ecomp_Chip_SSI_2164_Red | unresolved | 1 | pathquad1 | assembly, supplier suffix |
+| engine | quad function | Quad exponential VCA | Parameter limits, see cited conditions | ±4…18 V | Sound Semiconductor | SSI2164S-TU | 16-lead SOP 150 mil | 41019303 | unresolved | 1 | pathquad1 | assembly |
 
 Proposed fitted total 186
 

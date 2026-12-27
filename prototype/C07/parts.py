@@ -11,6 +11,7 @@ NOISE = "f4365593945ff5dc57469019b675503bef7e31ef"
 TI = "Texas Instruments"
 SSI = "Sound Semiconductor"
 DOCS = {
+    "reg": ("https://www.ti.com/lit/ds/symlink/mc79l.pdf","SLVS011D","D package, p 3 electrical conditions, package addendum"),
     "binary": ("https://www.ti.com/lit/ds/symlink/sn74hc161.pdf","SCLS297D","Pin diagram, synchronous load and functional table"),
     "mul": ("https://www.analog.com/media/en/technical-documentation/data-sheets/ad633.pdf","K","pp 3,5 Fig 3 SOIC, ordering guide"),
     "quad": ("https://www.soundsemiconductor.com/downloads/ssi2164datasheet.pdf","3.4","pp 2–4 ordering, current direction, RC and parking"),
@@ -20,10 +21,10 @@ DOCS = {
 CHIPS = {
     "binary": (TI,"SN74HC161PWR","TSSOP-16","C543083","Synchronous 4-bit counter","2…6 V"),
     "mul": ("Analog Devices","AD633ARZ-R7","SOIC_N-8 R-8","C77810","XY/10 V + Z","±8…18 V operating, rated at ±15 V"),
-    "quad": (SSI,"SSI2164S-TU","16-lead SOP 150 mil","Ecomp_Chip_SSI_2164_Red","Quad exponential VCA","±4…18 V"),
-    "tz": (SSI,"SSI2130Q-RT","QFN-32 4×4","C42420746","Triangle oscillator","4.75…5.25 V and −4.75…−18 V"),
+    "quad": (SSI,"SSI2164S-TU","16-lead SOP 150 mil","41019303","Quad exponential VCA","±4…18 V"),
+    "tz": (SSI,"SSI2130Q-RT","QFN-32 4×4","41019298","Triangle oscillator","4.75…5.25 V and −4.75…−18 V"),
     "as": ("ALFA RPAR","AS3340AD","SOIC-16","C9900110722","Pulse oscillator","Proposed +11.3/−5 V, confirm AD limits"),
-    "reg": (TI,"MC79L05ACDR","SOIC-8","C7374","−5 V regulator","100 mA listing, screen at −11.3 V"),
+    "reg": (TI,"MC79L05ACDR","SOIC-8","C7374","−5 V regulator","100 mA, screen −7…−20 V at 1…40 mA"),
     "noise": ("Electric Druid","NOISE2","DIP-8","NOISE2","Fixed white and pink generator","5 V application"),
     "socket": ("CONNFLY","DS1001-01-08BT1NSF6X-JKB","DIP-8 2.54 mm","C72129","Machined contact socket","5 V application, contact limit open")
 }
@@ -52,7 +53,8 @@ def choose(k):
         return select(k)
     maker,mpn,package,code,spec,limit=CHIPS[k]
     supplier,url={
-        "quad":("Thonk","https://www.thonk.co.uk/shop/ssi2164/"),
+        "quad":("Electrokit","https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier"),
+        "tz":("Electrokit","https://www.electrokit.com/en/ssi2130-qfn-32-voltage-controlled-oscillator"),
         "as":("JLCPCB","https://jlcpcb.com/partdetail/C9900110722"),
         "noise":("Electric Druid","https://electricdruid.net/product/noise2-white-pink-generator/")
     }.get(k,("LCSC","https://www.lcsc.com/product-detail/"+code+".html"))
@@ -84,10 +86,19 @@ def choose(k):
                 "Design precedent, verify electrical limits separately","NEEDS BENCH"))
         gaps.append(dict(field="manufacturer evidence",consequence="Package or stress approval outstanding",
                          resolve="Confirm "+mpn+" drawing, ratings and "+("wiper current over travel" if k.startswith("T") else "limits at design temperature against manufacturer sheet")))
-    uncertain=k in ("tz","as","quad","noise")
+    if k.startswith("T"):
+        refs.append(source("track","manufacturer","https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+            "08/19","p 1 electrical characteristics, p 2 processing",
+            "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.","NEEDS BENCH"))
+        gaps.append(dict(field="track rating",consequence="Listing and family ratings differ across values",
+                         resolve="Check exact 2-series track and wiper limits under reflow and at minimum setting"))
+    if k=="as":
+        refs.append(source("backup","supplier","https://www.thonk.co.uk/shop/alpha-as-series-smd/",
+            "Listing review "+DATE,"ALFA SMD variants, AS3340AD",
+            "SOIC-16 variant corroborated. No mapping to the JLCPCB order code","NEEDS BENCH"))
+    uncertain=k in ("as","noise")
     if uncertain:
-        detail={"tz":"Listing omits Q-RT reel suffix","quad":"SOP listing omits TU pack",
-                "as":"Pinned code lacks current LCSC corroboration","noise":"Store uses product name without independent order suffix"}[k]
+        detail={"as":"Pinned code lacks current LCSC corroboration","noise":"Store uses product name without independent order suffix"}[k]
         gaps.append(dict(field="supplier suffix",consequence=detail,resolve="Obtain exact pack and order cross-reference for "+mpn))
     refs.append(source("order","supplier",url,"Listing review "+DATE,"Product name and package or unresolved code",
                 detail if uncertain else claim("manufacturer mpn package supplier order_code"),

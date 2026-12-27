@@ -49,15 +49,15 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | front | cmp | LM393BIPWR | See limits, no nominal passive tolerance | 36 V supply limit, common mode ≤ VCC minus 2 V over temperature | Texas Instruments | LM393BIPWR | TSSOP-8 (PW) | C2869777 | unresolved | 1 | pool.front.cmp.1 | assembly |
 | engine | NEG5 to GND | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | negout | assembly |
 | engine | pin 1 to RZ adjust | 24000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-0724KL | 0603 | C137760 | unresolved | 1 | rz | assembly, manufacturer evidence |
-| engine | RZ adjust to NEG5, strap wiper low | 10000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-103E | SMD-3 3.8×3.6 mm | C719176 | unresolved | 1 | rztrim | assembly, manufacturer evidence |
+| engine | RZ adjust to NEG5, strap wiper low | 10000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-103E | SMD-3 3.8×3.6 mm | C719176 | unresolved | 1 | rztrim | assembly, manufacturer evidence, track rating |
 | engine | pin 2 to NEG5 | 5760 Ω | ±0.1% | 100 mW, 75 V | YAGEO | RT0603BRD075K76L | 0603 | C861489 | unresolved | 1 | rt | assembly, manufacturer evidence |
 | engine | pin 14 to scale adjust | 1500 Ω | ±0.1% | 100 mW, 75 V | YAGEO | RT0603BRD071K5L | 0603 | C705741 | unresolved | 1 | scale | assembly, manufacturer evidence |
-| engine | scale adjust to ground, strap wiper low | 500 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-501E | SMD-3 3.8×3.6 mm | C720649 | unresolved | 1 | scaletrim | assembly, manufacturer evidence |
-| engine | pin 7 to ground, wiper HF | 20000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-203E | SMD-3 3.8×3.6 mm | C720648 | unresolved | 1 | track | assembly, manufacturer evidence |
+| engine | scale adjust to ground, strap wiper low | 500 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-501E | SMD-3 3.8×3.6 mm | C720649 | unresolved | 1 | scaletrim | assembly, manufacturer evidence, track rating |
+| engine | pin 7 to ground, wiper HF | 20000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-203E | SMD-3 3.8×3.6 mm | C720648 | unresolved | 1 | track | assembly, manufacturer evidence, track rating |
 | engine | HF to SUM | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | hf | assembly |
 | engine | pin 11 to GND | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | ct | assembly |
 | engine | VCC to LIN | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | lin | assembly |
-| engine | +REF to GND, wiper ROOT | 10000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-103E | SMD-3 3.8×3.6 mm | C719176 | unresolved | 1 | base | assembly, manufacturer evidence |
+| engine | +REF to GND, wiper ROOT | 10000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-103E | SMD-3 3.8×3.6 mm | C719176 | unresolved | 1 | base | assembly, manufacturer evidence, track rating |
 | engine | ROOT to SUM | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | bias | assembly, manufacturer evidence |
 | engine | +REF to SUM | 499000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07499KL | 0603 | C131054 | unresolved | 1 | fixed | assembly, manufacturer evidence |
 | engine | PITCH to SUM | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | pitch | assembly |
@@ -105,7 +105,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | front | handsamp2 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsamp2VEE | assembly |
 | front | amp function | OPA4197IPWR | See limits, no nominal passive tolerance | dual ±2.25 to ±18 V recommended | Texas Instruments | OPA4197IPWR | TSSOP-14 (PW) | C2057327 | unresolved | 1 | handsamp2 | assembly |
 | engine | pathreg1 VEE bypass to GND | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | pathreg1VEE | assembly |
-| engine | reg function | −5 V regulator | Parameter limits, see cited conditions | 100 mA listing, screen at −11.3 V | Texas Instruments | MC79L05ACDR | SOIC-8 | C7374 | unresolved | 1 | pathreg1 | assembly, manufacturer evidence |
+| engine | reg function | −5 V regulator | Parameter limits, see cited conditions | 100 mA, screen −7…−20 V at 1…40 mA | Texas Instruments | MC79L05ACDR | SOIC-8 | C7374 | unresolved | 1 | pathreg1 | assembly |
 | engine | pathas1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathas1VCC | assembly |
 | engine | pathas1 NEG5 bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathas1NEG5 | assembly |
 | engine | as function | Pulse oscillator | Parameter limits, see cited conditions | Proposed +11.3/−5 V, confirm AD limits | ALFA RPAR | AS3340AD | SOIC-16 | C9900110722 | unresolved | 1 | pathas1 | assembly, manufacturer evidence, supplier suffix |

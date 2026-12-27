@@ -4202,6 +4202,7 @@
      "qty": 1,
      "evidence": [
       "voice-T10use",
+      "voice-T10track",
       "voice-T10order"
      ],
      "manufacturer": "Bourns",
@@ -4224,6 +4225,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-103E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 10000 Ω at stated terminal conditions before qualifying assembly"
@@ -4313,6 +4319,7 @@
      "qty": 1,
      "evidence": [
       "voice-T500use",
+      "voice-T500track",
       "voice-T500order"
      ],
      "manufacturer": "Bourns",
@@ -4335,6 +4342,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-501E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 500 Ω at stated terminal conditions before qualifying assembly"
@@ -4350,6 +4362,7 @@
      "qty": 1,
      "evidence": [
       "voice-T20use",
+      "voice-T20track",
       "voice-T20order"
      ],
      "manufacturer": "Bourns",
@@ -4372,6 +4385,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-203E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
@@ -4486,6 +4504,7 @@
      "qty": 1,
      "evidence": [
       "voice-T10use",
+      "voice-T10track",
       "voice-T10order"
      ],
      "manufacturer": "Bourns",
@@ -4508,6 +4527,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-103E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 10000 Ω at stated terminal conditions before qualifying assembly"
@@ -6097,7 +6121,7 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "voice-reguse",
+      "voice-regspec",
       "voice-regorder"
      ],
      "manufacturer": "Texas Instruments",
@@ -6108,18 +6132,13 @@
      "order_code": "C7374",
      "value_spec": "−5 V regulator",
      "tolerance": "Parameter limits, see cited conditions",
-     "rating": "100 mA listing, screen at −11.3 V",
+     "rating": "100 mA, screen −7…−20 V at 1…40 mA",
      "assembly": "unresolved",
      "gaps": [
       {
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for MC79L05ACDR"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Package or stress approval outstanding",
-       "resolve": "Confirm MC79L05ACDR drawing, ratings and limits at design temperature against manufacturer sheet"
       }
      ],
      "rationale": "Evaluate −5 V regulator at stated terminal conditions before qualifying assembly"
@@ -6201,6 +6220,7 @@
      "qty": 1,
      "evidence": [
       "voice-asuse",
+      "voice-asbackup",
       "voice-asorder"
      ],
      "manufacturer": "ALFA RPAR",
@@ -8126,6 +8146,16 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "voice-T10track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "voice-T10order",
     "authority": "supplier",
     "url": "https://www.lcsc.com/product-detail/C719176.html",
@@ -8186,6 +8216,16 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "voice-T500track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "voice-T500order",
     "authority": "supplier",
     "url": "https://www.lcsc.com/product-detail/C720649.html",
@@ -8202,6 +8242,16 @@
     "revision": "2e0950b3a1c04dd80961a5caf01032ab18595d7f",
     "locator": "_trim and C720648",
     "conditions": "Design precedent, verify electrical limits separately",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
+    "id": "voice-T20track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
     "date": "2026-12-27",
     "verdict": "NEEDS BENCH"
    },
@@ -8376,14 +8426,14 @@
     "verdict": "NEEDS BENCH"
    },
    {
-    "id": "voice-reguse",
-    "authority": "project",
-    "url": "https://github.com/Takazudo/tzdm-osc/blob/2e0950b3a1c04dd80961a5caf01032ab18595d7f/hardware/shared/gen/spec.py",
-    "revision": "2e0950b3a1c04dd80961a5caf01032ab18595d7f",
-    "locator": "MC79L05ACDR",
-    "conditions": "Design precedent, verify electrical limits separately",
+    "id": "voice-regspec",
+    "authority": "manufacturer",
+    "url": "https://www.ti.com/lit/ds/symlink/mc79l.pdf",
+    "revision": "SLVS011D",
+    "locator": "D package, p 3 electrical conditions, package addendum",
+    "conditions": "manufacturer=Texas Instruments · mpn=MC79L05ACDR · package=SOIC-8 · suffix=MC79L05ACDR · value_spec=−5 V regulator · tolerance=Parameter limits, see cited conditions · rating=100 mA, screen −7…−20 V at 1…40 mA · Nominal application only",
     "date": "2026-12-27",
-    "verdict": "NEEDS BENCH"
+    "verdict": "PASS - primary-source confirmed"
    },
    {
     "id": "voice-regorder",
@@ -8402,6 +8452,16 @@
     "revision": "2e0950b3a1c04dd80961a5caf01032ab18595d7f",
     "locator": "AS3340AD",
     "conditions": "Design precedent, verify electrical limits separately",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
+    "id": "voice-asbackup",
+    "authority": "supplier",
+    "url": "https://www.thonk.co.uk/shop/alpha-as-series-smd/",
+    "revision": "Listing review 2026-12-27",
+    "locator": "ALFA SMD variants, AS3340AD",
+    "conditions": "SOIC-16 variant corroborated. No mapping to the JLCPCB order code",
     "date": "2026-12-27",
     "verdict": "NEEDS BENCH"
    },
@@ -12885,6 +12945,7 @@
      "qty": 1,
      "evidence": [
       "voice-T10use",
+      "voice-T10track",
       "voice-T10order"
      ],
      "manufacturer": "Bourns",
@@ -12907,6 +12968,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-103E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 10000 Ω at stated terminal conditions before qualifying assembly"
@@ -12996,6 +13062,7 @@
      "qty": 1,
      "evidence": [
       "voice-T500use",
+      "voice-T500track",
       "voice-T500order"
      ],
      "manufacturer": "Bourns",
@@ -13018,6 +13085,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-501E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 500 Ω at stated terminal conditions before qualifying assembly"
@@ -13033,6 +13105,7 @@
      "qty": 1,
      "evidence": [
       "voice-T20use",
+      "voice-T20track",
       "voice-T20order"
      ],
      "manufacturer": "Bourns",
@@ -13055,6 +13128,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-203E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
@@ -13169,6 +13247,7 @@
      "qty": 1,
      "evidence": [
       "voice-T10use",
+      "voice-T10track",
       "voice-T10order"
      ],
      "manufacturer": "Bourns",
@@ -13191,6 +13270,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-103E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 10000 Ω at stated terminal conditions before qualifying assembly"
@@ -14780,7 +14864,7 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "voice-reguse",
+      "voice-regspec",
       "voice-regorder"
      ],
      "manufacturer": "Texas Instruments",
@@ -14791,18 +14875,13 @@
      "order_code": "C7374",
      "value_spec": "−5 V regulator",
      "tolerance": "Parameter limits, see cited conditions",
-     "rating": "100 mA listing, screen at −11.3 V",
+     "rating": "100 mA, screen −7…−20 V at 1…40 mA",
      "assembly": "unresolved",
      "gaps": [
       {
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for MC79L05ACDR"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Package or stress approval outstanding",
-       "resolve": "Confirm MC79L05ACDR drawing, ratings and limits at design temperature against manufacturer sheet"
       }
      ],
      "rationale": "Evaluate −5 V regulator at stated terminal conditions before qualifying assembly"
@@ -14884,6 +14963,7 @@
      "qty": 1,
      "evidence": [
       "voice-asuse",
+      "voice-asbackup",
       "voice-asorder"
      ],
      "manufacturer": "ALFA RPAR",
@@ -16876,6 +16956,16 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "voice-T10track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "voice-T10order",
     "authority": "supplier",
     "url": "https://www.lcsc.com/product-detail/C719176.html",
@@ -16936,6 +17026,16 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "voice-T500track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "voice-T500order",
     "authority": "supplier",
     "url": "https://www.lcsc.com/product-detail/C720649.html",
@@ -16952,6 +17052,16 @@
     "revision": "2e0950b3a1c04dd80961a5caf01032ab18595d7f",
     "locator": "_trim and C720648",
     "conditions": "Design precedent, verify electrical limits separately",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
+    "id": "voice-T20track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
     "date": "2026-12-27",
     "verdict": "NEEDS BENCH"
    },
@@ -17126,14 +17236,14 @@
     "verdict": "NEEDS BENCH"
    },
    {
-    "id": "voice-reguse",
-    "authority": "project",
-    "url": "https://github.com/Takazudo/tzdm-osc/blob/2e0950b3a1c04dd80961a5caf01032ab18595d7f/hardware/shared/gen/spec.py",
-    "revision": "2e0950b3a1c04dd80961a5caf01032ab18595d7f",
-    "locator": "MC79L05ACDR",
-    "conditions": "Design precedent, verify electrical limits separately",
+    "id": "voice-regspec",
+    "authority": "manufacturer",
+    "url": "https://www.ti.com/lit/ds/symlink/mc79l.pdf",
+    "revision": "SLVS011D",
+    "locator": "D package, p 3 electrical conditions, package addendum",
+    "conditions": "manufacturer=Texas Instruments · mpn=MC79L05ACDR · package=SOIC-8 · suffix=MC79L05ACDR · value_spec=−5 V regulator · tolerance=Parameter limits, see cited conditions · rating=100 mA, screen −7…−20 V at 1…40 mA · Nominal application only",
     "date": "2026-12-27",
-    "verdict": "NEEDS BENCH"
+    "verdict": "PASS - primary-source confirmed"
    },
    {
     "id": "voice-regorder",
@@ -17152,6 +17262,16 @@
     "revision": "2e0950b3a1c04dd80961a5caf01032ab18595d7f",
     "locator": "AS3340AD",
     "conditions": "Design precedent, verify electrical limits separately",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
+    "id": "voice-asbackup",
+    "authority": "supplier",
+    "url": "https://www.thonk.co.uk/shop/alpha-as-series-smd/",
+    "revision": "Listing review 2026-12-27",
+    "locator": "ALFA SMD variants, AS3340AD",
+    "conditions": "SOIC-16 variant corroborated. No mapping to the JLCPCB order code",
     "date": "2026-12-27",
     "verdict": "NEEDS BENCH"
    },
@@ -21750,6 +21870,7 @@
      "qty": 1,
      "evidence": [
       "voice-T10use",
+      "voice-T10track",
       "voice-T10order"
      ],
      "manufacturer": "Bourns",
@@ -21772,6 +21893,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-103E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 10000 Ω at stated terminal conditions before qualifying assembly"
@@ -21861,6 +21987,7 @@
      "qty": 1,
      "evidence": [
       "voice-T500use",
+      "voice-T500track",
       "voice-T500order"
      ],
      "manufacturer": "Bourns",
@@ -21883,6 +22010,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-501E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 500 Ω at stated terminal conditions before qualifying assembly"
@@ -21898,6 +22030,7 @@
      "qty": 1,
      "evidence": [
       "voice-T20use",
+      "voice-T20track",
       "voice-T20order"
      ],
      "manufacturer": "Bourns",
@@ -21920,6 +22053,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-203E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 20000 Ω at stated terminal conditions before qualifying assembly"
@@ -22034,6 +22172,7 @@
      "qty": 1,
      "evidence": [
       "voice-T10use",
+      "voice-T10track",
       "voice-T10order"
      ],
      "manufacturer": "Bourns",
@@ -22056,6 +22195,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-103E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 10000 Ω at stated terminal conditions before qualifying assembly"
@@ -23810,7 +23954,7 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "voice-reguse",
+      "voice-regspec",
       "voice-regorder"
      ],
      "manufacturer": "Texas Instruments",
@@ -23821,18 +23965,13 @@
      "order_code": "C7374",
      "value_spec": "−5 V regulator",
      "tolerance": "Parameter limits, see cited conditions",
-     "rating": "100 mA listing, screen at −11.3 V",
+     "rating": "100 mA, screen −7…−20 V at 1…40 mA",
      "assembly": "unresolved",
      "gaps": [
       {
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for MC79L05ACDR"
-      },
-      {
-       "field": "manufacturer evidence",
-       "consequence": "Package or stress approval outstanding",
-       "resolve": "Confirm MC79L05ACDR drawing, ratings and limits at design temperature against manufacturer sheet"
       }
      ],
      "rationale": "Evaluate −5 V regulator at stated terminal conditions before qualifying assembly"
@@ -23914,6 +24053,7 @@
      "qty": 1,
      "evidence": [
       "voice-asuse",
+      "voice-asbackup",
       "voice-asorder"
      ],
      "manufacturer": "ALFA RPAR",
@@ -25969,6 +26109,16 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "voice-T10track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "voice-T10order",
     "authority": "supplier",
     "url": "https://www.lcsc.com/product-detail/C719176.html",
@@ -26029,6 +26179,16 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "voice-T500track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "voice-T500order",
     "authority": "supplier",
     "url": "https://www.lcsc.com/product-detail/C720649.html",
@@ -26045,6 +26205,16 @@
     "revision": "2e0950b3a1c04dd80961a5caf01032ab18595d7f",
     "locator": "_trim and C720648",
     "conditions": "Design precedent, verify electrical limits separately",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
+    "id": "voice-T20track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
     "date": "2026-12-27",
     "verdict": "NEEDS BENCH"
    },
@@ -26189,14 +26359,14 @@
     "verdict": "NEEDS BENCH"
    },
    {
-    "id": "voice-reguse",
-    "authority": "project",
-    "url": "https://github.com/Takazudo/tzdm-osc/blob/2e0950b3a1c04dd80961a5caf01032ab18595d7f/hardware/shared/gen/spec.py",
-    "revision": "2e0950b3a1c04dd80961a5caf01032ab18595d7f",
-    "locator": "MC79L05ACDR",
-    "conditions": "Design precedent, verify electrical limits separately",
+    "id": "voice-regspec",
+    "authority": "manufacturer",
+    "url": "https://www.ti.com/lit/ds/symlink/mc79l.pdf",
+    "revision": "SLVS011D",
+    "locator": "D package, p 3 electrical conditions, package addendum",
+    "conditions": "manufacturer=Texas Instruments · mpn=MC79L05ACDR · package=SOIC-8 · suffix=MC79L05ACDR · value_spec=−5 V regulator · tolerance=Parameter limits, see cited conditions · rating=100 mA, screen −7…−20 V at 1…40 mA · Nominal application only",
     "date": "2026-12-27",
-    "verdict": "NEEDS BENCH"
+    "verdict": "PASS - primary-source confirmed"
    },
    {
     "id": "voice-regorder",
@@ -26215,6 +26385,16 @@
     "revision": "2e0950b3a1c04dd80961a5caf01032ab18595d7f",
     "locator": "AS3340AD",
     "conditions": "Design precedent, verify electrical limits separately",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
+    "id": "voice-asbackup",
+    "authority": "supplier",
+    "url": "https://www.thonk.co.uk/shop/alpha-as-series-smd/",
+    "revision": "Listing review 2026-12-27",
+    "locator": "ALFA SMD variants, AS3340AD",
+    "conditions": "SOIC-16 variant corroborated. No mapping to the JLCPCB order code",
     "date": "2026-12-27",
     "verdict": "NEEDS BENCH"
    },
@@ -31866,8 +32046,8 @@
      "mpn": "SSI2164S-TU",
      "suffix": "SSI2164S-TU",
      "package": "16-lead SOP 150 mil",
-     "supplier": "Thonk",
-     "order_code": "Ecomp_Chip_SSI_2164_Red",
+     "supplier": "Electrokit",
+     "order_code": "41019303",
      "value_spec": "Quad exponential VCA",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "±4…18 V",
@@ -31877,11 +32057,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2164S-TU"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "SOP listing omits TU pack",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2164S-TU"
       }
      ],
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
@@ -33546,12 +33721,12 @@
    {
     "id": "voice-quadorder",
     "authority": "supplier",
-    "url": "https://www.thonk.co.uk/shop/ssi2164/",
+    "url": "https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "SOP listing omits TU pack",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2164S-TU · package=16-lead SOP 150 mil · supplier=Electrokit · order_code=41019303",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    },
    {
     "id": "voice-mulspec",
@@ -39938,8 +40113,8 @@
      "mpn": "SSI2164S-TU",
      "suffix": "SSI2164S-TU",
      "package": "16-lead SOP 150 mil",
-     "supplier": "Thonk",
-     "order_code": "Ecomp_Chip_SSI_2164_Red",
+     "supplier": "Electrokit",
+     "order_code": "41019303",
      "value_spec": "Quad exponential VCA",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "±4…18 V",
@@ -39949,11 +40124,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2164S-TU"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "SOP listing omits TU pack",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2164S-TU"
       }
      ],
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
@@ -41748,12 +41918,12 @@
    {
     "id": "voice-quadorder",
     "authority": "supplier",
-    "url": "https://www.thonk.co.uk/shop/ssi2164/",
+    "url": "https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "SOP listing omits TU pack",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2164S-TU · package=16-lead SOP 150 mil · supplier=Electrokit · order_code=41019303",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    },
    {
     "id": "ti-mux",
@@ -47550,8 +47720,8 @@
      "mpn": "SSI2164S-TU",
      "suffix": "SSI2164S-TU",
      "package": "16-lead SOP 150 mil",
-     "supplier": "Thonk",
-     "order_code": "Ecomp_Chip_SSI_2164_Red",
+     "supplier": "Electrokit",
+     "order_code": "41019303",
      "value_spec": "Quad exponential VCA",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "±4…18 V",
@@ -47561,11 +47731,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2164S-TU"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "SOP listing omits TU pack",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2164S-TU"
       }
      ],
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
@@ -49332,12 +49497,12 @@
    {
     "id": "voice-quadorder",
     "authority": "supplier",
-    "url": "https://www.thonk.co.uk/shop/ssi2164/",
+    "url": "https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "SOP listing omits TU pack",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2164S-TU · package=16-lead SOP 150 mil · supplier=Electrokit · order_code=41019303",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    },
    {
     "id": "voice-mulspec",
@@ -56734,8 +56899,8 @@
      "mpn": "SSI2164S-TU",
      "suffix": "SSI2164S-TU",
      "package": "16-lead SOP 150 mil",
-     "supplier": "Thonk",
-     "order_code": "Ecomp_Chip_SSI_2164_Red",
+     "supplier": "Electrokit",
+     "order_code": "41019303",
      "value_spec": "Quad exponential VCA",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "±4…18 V",
@@ -56745,11 +56910,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2164S-TU"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "SOP listing omits TU pack",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2164S-TU"
       }
      ],
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
@@ -58020,12 +58180,12 @@
    {
     "id": "voice-quadorder",
     "authority": "supplier",
-    "url": "https://www.thonk.co.uk/shop/ssi2164/",
+    "url": "https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "SOP listing omits TU pack",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2164S-TU · package=16-lead SOP 150 mil · supplier=Electrokit · order_code=41019303",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    }
   ],
   "analysis": "P033-Core.md",
@@ -65574,8 +65734,8 @@
      "mpn": "SSI2164S-TU",
      "suffix": "SSI2164S-TU",
      "package": "16-lead SOP 150 mil",
-     "supplier": "Thonk",
-     "order_code": "Ecomp_Chip_SSI_2164_Red",
+     "supplier": "Electrokit",
+     "order_code": "41019303",
      "value_spec": "Quad exponential VCA",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "±4…18 V",
@@ -65585,11 +65745,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2164S-TU"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "SOP listing omits TU pack",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2164S-TU"
       }
      ],
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
@@ -66862,12 +67017,12 @@
    {
     "id": "voice-quadorder",
     "authority": "supplier",
-    "url": "https://www.thonk.co.uk/shop/ssi2164/",
+    "url": "https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "SOP listing omits TU pack",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2164S-TU · package=16-lead SOP 150 mil · supplier=Electrokit · order_code=41019303",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    }
   ],
   "analysis": "P033-A.md",
@@ -75410,8 +75565,8 @@
      "mpn": "SSI2164S-TU",
      "suffix": "SSI2164S-TU",
      "package": "16-lead SOP 150 mil",
-     "supplier": "Thonk",
-     "order_code": "Ecomp_Chip_SSI_2164_Red",
+     "supplier": "Electrokit",
+     "order_code": "41019303",
      "value_spec": "Quad exponential VCA",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "±4…18 V",
@@ -75421,11 +75576,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2164S-TU"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "SOP listing omits TU pack",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2164S-TU"
       }
      ],
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
@@ -76697,12 +76847,12 @@
    {
     "id": "voice-quadorder",
     "authority": "supplier",
-    "url": "https://www.thonk.co.uk/shop/ssi2164/",
+    "url": "https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "SOP listing omits TU pack",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2164S-TU · package=16-lead SOP 150 mil · supplier=Electrokit · order_code=41019303",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    }
   ],
   "analysis": "P033-B.md",
@@ -107233,6 +107383,7 @@
      "qty": 1,
      "evidence": [
       "voice-T10use",
+      "voice-T10track",
       "voice-T10order"
      ],
      "manufacturer": "Bourns",
@@ -107255,6 +107406,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-103E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 10000 Ω at stated terminal conditions before qualifying assembly"
@@ -109511,8 +109667,8 @@
      "mpn": "SSI2130Q-RT",
      "suffix": "SSI2130Q-RT",
      "package": "QFN-32 4×4",
-     "supplier": "LCSC",
-     "order_code": "C42420746",
+     "supplier": "Electrokit",
+     "order_code": "41019298",
      "value_spec": "Triangle oscillator",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "4.75…5.25 V and −4.75…−18 V",
@@ -109522,11 +109678,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2130Q-RT"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "Listing omits Q-RT reel suffix",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2130Q-RT"
       }
      ],
      "rationale": "Evaluate Triangle oscillator at stated terminal conditions before qualifying assembly"
@@ -109974,8 +110125,8 @@
      "mpn": "SSI2164S-TU",
      "suffix": "SSI2164S-TU",
      "package": "16-lead SOP 150 mil",
-     "supplier": "Thonk",
-     "order_code": "Ecomp_Chip_SSI_2164_Red",
+     "supplier": "Electrokit",
+     "order_code": "41019303",
      "value_spec": "Quad exponential VCA",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "±4…18 V",
@@ -109985,11 +110136,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2164S-TU"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "SOP listing omits TU pack",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2164S-TU"
       }
      ],
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
@@ -111121,6 +111267,16 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "voice-T10track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "voice-T10order",
     "authority": "supplier",
     "url": "https://www.lcsc.com/product-detail/C719176.html",
@@ -111253,12 +111409,12 @@
    {
     "id": "voice-tzorder",
     "authority": "supplier",
-    "url": "https://www.lcsc.com/product-detail/C42420746.html",
+    "url": "https://www.electrokit.com/en/ssi2130-qfn-32-voltage-controlled-oscillator",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "Listing omits Q-RT reel suffix",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2130Q-RT · package=QFN-32 4×4 · supplier=Electrokit · order_code=41019298",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    },
    {
     "id": "ti-mux",
@@ -111343,12 +111499,12 @@
    {
     "id": "voice-quadorder",
     "authority": "supplier",
-    "url": "https://www.thonk.co.uk/shop/ssi2164/",
+    "url": "https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "SOP listing omits TU pack",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2164S-TU · package=16-lead SOP 150 mil · supplier=Electrokit · order_code=41019303",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    }
   ],
   "analysis": "P035-Core.md",
@@ -116010,6 +116166,7 @@
      "qty": 1,
      "evidence": [
       "voice-T10use",
+      "voice-T10track",
       "voice-T10order"
      ],
      "manufacturer": "Bourns",
@@ -116032,6 +116189,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-103E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 10000 Ω at stated terminal conditions before qualifying assembly"
@@ -118288,8 +118450,8 @@
      "mpn": "SSI2130Q-RT",
      "suffix": "SSI2130Q-RT",
      "package": "QFN-32 4×4",
-     "supplier": "LCSC",
-     "order_code": "C42420746",
+     "supplier": "Electrokit",
+     "order_code": "41019298",
      "value_spec": "Triangle oscillator",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "4.75…5.25 V and −4.75…−18 V",
@@ -118299,11 +118461,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2130Q-RT"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "Listing omits Q-RT reel suffix",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2130Q-RT"
       }
      ],
      "rationale": "Evaluate Triangle oscillator at stated terminal conditions before qualifying assembly"
@@ -118849,8 +119006,8 @@
      "mpn": "SSI2164S-TU",
      "suffix": "SSI2164S-TU",
      "package": "16-lead SOP 150 mil",
-     "supplier": "Thonk",
-     "order_code": "Ecomp_Chip_SSI_2164_Red",
+     "supplier": "Electrokit",
+     "order_code": "41019303",
      "value_spec": "Quad exponential VCA",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "±4…18 V",
@@ -118860,11 +119017,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2164S-TU"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "SOP listing omits TU pack",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2164S-TU"
       }
      ],
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
@@ -119997,6 +120149,16 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "voice-T10track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "voice-T10order",
     "authority": "supplier",
     "url": "https://www.lcsc.com/product-detail/C719176.html",
@@ -120129,12 +120291,12 @@
    {
     "id": "voice-tzorder",
     "authority": "supplier",
-    "url": "https://www.lcsc.com/product-detail/C42420746.html",
+    "url": "https://www.electrokit.com/en/ssi2130-qfn-32-voltage-controlled-oscillator",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "Listing omits Q-RT reel suffix",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2130Q-RT · package=QFN-32 4×4 · supplier=Electrokit · order_code=41019298",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    },
    {
     "id": "ti-mux",
@@ -120219,12 +120381,12 @@
    {
     "id": "voice-quadorder",
     "authority": "supplier",
-    "url": "https://www.thonk.co.uk/shop/ssi2164/",
+    "url": "https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "SOP listing omits TU pack",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2164S-TU · package=16-lead SOP 150 mil · supplier=Electrokit · order_code=41019303",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    }
   ],
   "analysis": "P035-A.md",
@@ -125384,6 +125546,7 @@
      "qty": 1,
      "evidence": [
       "voice-T10use",
+      "voice-T10track",
       "voice-T10order"
      ],
      "manufacturer": "Bourns",
@@ -125406,6 +125569,11 @@
        "field": "manufacturer evidence",
        "consequence": "Package or stress approval outstanding",
        "resolve": "Confirm TC33X-2-103E drawing, ratings and wiper current over travel"
+      },
+      {
+       "field": "track rating",
+       "consequence": "Listing and family ratings differ across values",
+       "resolve": "Check exact 2-series track and wiper limits under reflow and at minimum setting"
       }
      ],
      "rationale": "Evaluate 10000 Ω at stated terminal conditions before qualifying assembly"
@@ -127830,8 +127998,8 @@
      "mpn": "SSI2130Q-RT",
      "suffix": "SSI2130Q-RT",
      "package": "QFN-32 4×4",
-     "supplier": "LCSC",
-     "order_code": "C42420746",
+     "supplier": "Electrokit",
+     "order_code": "41019298",
      "value_spec": "Triangle oscillator",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "4.75…5.25 V and −4.75…−18 V",
@@ -127841,11 +128009,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2130Q-RT"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "Listing omits Q-RT reel suffix",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2130Q-RT"
       }
      ],
      "rationale": "Evaluate Triangle oscillator at stated terminal conditions before qualifying assembly"
@@ -128293,8 +128456,8 @@
      "mpn": "SSI2164S-TU",
      "suffix": "SSI2164S-TU",
      "package": "16-lead SOP 150 mil",
-     "supplier": "Thonk",
-     "order_code": "Ecomp_Chip_SSI_2164_Red",
+     "supplier": "Electrokit",
+     "order_code": "41019303",
      "value_spec": "Quad exponential VCA",
      "tolerance": "Parameter limits, see cited conditions",
      "rating": "±4…18 V",
@@ -128304,11 +128467,6 @@
        "field": "assembly",
        "consequence": "Process unqualified",
        "resolve": "Check standard, Global Sourcing, then consignment for SSI2164S-TU"
-      },
-      {
-       "field": "supplier suffix",
-       "consequence": "SOP listing omits TU pack",
-       "resolve": "Obtain exact pack and order cross-reference for SSI2164S-TU"
       }
      ],
      "rationale": "Evaluate Quad exponential VCA at stated terminal conditions before qualifying assembly"
@@ -129562,6 +129720,16 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "voice-T10track",
+    "authority": "manufacturer",
+    "url": "https://www.bourns.com/docs/product-datasheets/tc33.pdf",
+    "revision": "08/19",
+    "locator": "p 1 electrical characteristics, p 2 processing",
+    "conditions": "TC33 family 150 mW at 70 °C, 50 V maximum. Conservative screen at 100 mW and 25 V. Verify exact suffix and wiper.",
+    "date": "2026-12-27",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "voice-T10order",
     "authority": "supplier",
     "url": "https://www.lcsc.com/product-detail/C719176.html",
@@ -129684,12 +129852,12 @@
    {
     "id": "voice-tzorder",
     "authority": "supplier",
-    "url": "https://www.lcsc.com/product-detail/C42420746.html",
+    "url": "https://www.electrokit.com/en/ssi2130-qfn-32-voltage-controlled-oscillator",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "Listing omits Q-RT reel suffix",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2130Q-RT · package=QFN-32 4×4 · supplier=Electrokit · order_code=41019298",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    },
    {
     "id": "ti-mux",
@@ -129744,12 +129912,12 @@
    {
     "id": "voice-quadorder",
     "authority": "supplier",
-    "url": "https://www.thonk.co.uk/shop/ssi2164/",
+    "url": "https://www.electrokit.com/en/ssi2164-sop-16-quad-voltage-controlled-amplifier",
     "revision": "Listing review 2026-12-27",
     "locator": "Product name and package or unresolved code",
-    "conditions": "SOP listing omits TU pack",
+    "conditions": "manufacturer=Sound Semiconductor · mpn=SSI2164S-TU · package=16-lead SOP 150 mil · supplier=Electrokit · order_code=41019303",
     "date": "2026-12-27",
-    "verdict": "UNSOURCED"
+    "verdict": "CONFIRMED - distributor identity only"
    }
   ],
   "analysis": "P035-B.md",

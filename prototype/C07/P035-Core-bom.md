@@ -58,7 +58,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pin 3 to GND | 4.7k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-074K7L | 0603 | C99782 | unresolved | 1 | bias3 | assembly |
 | engine | pin 26 to BW tap | 270 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07270RL | 0603 | C137754 | unresolved | 1 | bw | assembly, manufacturer evidence |
 | engine | BW tap to ground | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | bwC | assembly |
-| engine | scale adjust to pin 22, wiper strapped to pin 22 | 10000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-103E | SMD-3 3.8×3.6 mm | C719176 | unresolved | 1 | trim | assembly, manufacturer evidence |
+| engine | scale adjust to pin 22, wiper strapped to pin 22 | 10000 Ω | ±25% | 100 mW, 25 V design ceiling, verify wiper | Bourns | TC33X-2-103E | SMD-3 3.8×3.6 mm | C719176 | unresolved | 1 | trim | assembly, manufacturer evidence, track rating |
 | engine | mid to scale adjust | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | scalefeed | assembly |
 | engine | PITCH to EXPO | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | expoPITCH | assembly |
 | engine | TUNE to EXPO | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | expoTUNE | assembly |
@@ -126,7 +126,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | amp function | OPA4197IPWR | See limits, no nominal passive tolerance | dual ±2.25 to ±18 V recommended | Texas Instruments | OPA4197IPWR | TSSOP-14 (PW) | C2057327 | unresolved | 1 | pathamp4 | assembly |
 | engine | pathtz1 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathtz15V | assembly |
 | engine | pathtz1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathtz1VEE | assembly |
-| engine | tz function | Triangle oscillator | Parameter limits, see cited conditions | 4.75…5.25 V and −4.75…−18 V | Sound Semiconductor | SSI2130Q-RT | QFN-32 4×4 | C42420746 | unresolved | 1 | pathtz1 | assembly, supplier suffix |
+| engine | tz function | Triangle oscillator | Parameter limits, see cited conditions | 4.75…5.25 V and −4.75…−18 V | Sound Semiconductor | SSI2130Q-RT | QFN-32 4×4 | 41019298 | unresolved | 1 | pathtz1 | assembly |
 | engine | pathmux1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmux1VCC | assembly |
 | engine | pathmux1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmux1VEE | assembly |
 | engine | mux function | Four active-high SPST | IC limits by parameter | Dual ±5 to ±17 V | Texas Instruments | TMUX6112PWR | TSSOP-16 (PW) | C2673384 | unresolved | 1 | pathmux1 | assembly |
@@ -140,7 +140,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | cmp function | LM393BIPWR | See limits, no nominal passive tolerance | 36 V supply limit, common mode ≤ VCC minus 2 V over temperature | Texas Instruments | LM393BIPWR | TSSOP-8 (PW) | C2869777 | unresolved | 1 | pathcmp1 | assembly |
 | engine | pathquad1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathquad1VCC | assembly |
 | engine | pathquad1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathquad1VEE | assembly |
-| engine | quad function | Quad exponential VCA | Parameter limits, see cited conditions | ±4…18 V | Sound Semiconductor | SSI2164S-TU | 16-lead SOP 150 mil | Ecomp_Chip_SSI_2164_Red | unresolved | 1 | pathquad1 | assembly, supplier suffix |
+| engine | quad function | Quad exponential VCA | Parameter limits, see cited conditions | ±4…18 V | Sound Semiconductor | SSI2164S-TU | 16-lead SOP 150 mil | 41019303 | unresolved | 1 | pathquad1 | assembly |
 
 Proposed fitted total 181
 
