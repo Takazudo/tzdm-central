@@ -30,17 +30,17 @@ Stable IDs retain the original role. Switch positions read up then down. Unliste
 
 | Boundary | Contract |
 |---|---|
-| Timing | Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 2720/48 = 176.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget. |
-| Startup | Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming. |
+| Timing | Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs. Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. Design HOLD until the receiver, fixed write phase and worst execution times are verified. Event examples specify logical ticks. |
+| Startup | Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls and prime the first complete decision table before arming. |
 | Reset | RESET high cancels PASS, MISS and progress and ignores entry. |
 | Simultaneous | Reset first. Ignore symbols during PASS. Timeout wins at equality. Simultaneous symbols otherwise count as a single miss. |
 | Clipping | Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange. |
 | Inactive | Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero. |
-| Failure | On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee. |
+| Failure | On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. A missing, stale or incomplete table commands mute and invalidates pending starts. Fault recovery has no bounded latency guarantee. |
 | Recovery | Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use. |
 | Impedance | Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact. |
 | Depth with cable | Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified. |
-| Processing | RP2354B at proposed 48 MHz from 12 MHz crystal. Sample GPIO together each 100 µs. Reserve 16 KiB state and 256 KiB image. Scan 2 ADC inputs every ms at 48 MHz / 96 cycles. RUN, BOOT and rack-powered 3V2 SWD only. Binary drives only, no DAC. |
+| Processing | RP2354B at proposed 48 MHz from 12 MHz crystal. Sample GPIO together each 100 µs. Reserve 16 KiB state and 256 KiB image. Scan 2 ADC inputs every ms at 48 MHz / 96 cycles. RUN, BOOT and rack-powered 3V2 SWD only. Binary drives only, no DAC. Prepare tick T from the single committed result of T−1. Resolve timeout and PASS inhibition before forming symbol alternatives. Select by A rise + 2 × B rise + 4 × RESET level. Row indices in address order [0 1 2 3 4 4 4 4]. Row 4 handles RESET before every musical decision. Commit exactly one row, then prepare T+1. See the command deadline in engineering.md. |
 
 ## Paths and board roles
 
@@ -118,8 +118,14 @@ flowchart LR
 | Remaining positive budget | 96 − 72.6 | 23.4 mA | Provisional hot PTC screen at 50 °C, no fault |
 | ADC top | 4096 × 2.5 / 3.2 | 3200 codes | 12-bit ideal, reference nominal |
 | Tick capacity | 48 MHz × 100 µs | 4800 cycles | Include worst-case simultaneous events |
-| Allocated cycles | 0 × 60 + 1200 + 800 + 320 + 400 | 2720 cycles | Full scan, arbitration, output, supervision and stall allowance |
-| Conditional input to command | 20 + 100 + 2720/48 | 176.66667 µs | Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs |
+| Decision alternatives | 4 input combinations + 1 veto | 5 rows | Control snapshot and previous levels fixed for this tick |
+| Decision storage | 2 × (16 + 5 × 64) + 64 | 736 bytes | Two banks with index map, commands and deltas plus one independent mute row |
+| Sample through final write | 96 + 96 + 144 + 224 + 400 | 960 cycles | Capture, readiness, selection, front stall reserve, fixed output phase |
+| Next tick preparation | 0 × 60 + 128 + 192 + 96 × 5 + 400 + 176 | 1376 cycles | Scan, controls, common state, each alternative, pack commands, back stall reserve |
+| Allocated cycles | 960 + 1376 | 2336 cycles | Include every alternative even when only one can be used |
+| Frame spare | 4800 − 2336 | 2464 cycles | No work from this tick may spill into the next sample |
+| Conditional input to command | 20 + (4800 + 960)/48 | 140.0 µs | Receiver and synchronization, worst phase, selection through last write. Unverified limits |
+| Conditional command margin | 150 − 20 − (4800 + 960)/48 | 10.0 µs | Nominal clock only. No timing qualification |
 | High margin | 2.515 − 2.0 | 0.515 V | A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2 |
 | Low margin | 0.8 − 0.369 | 0.431 V | Conditional sink and leakage limits, no pulls |
 

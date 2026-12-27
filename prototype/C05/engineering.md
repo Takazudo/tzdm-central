@@ -62,28 +62,66 @@ Read the gate bank once per 100 µs tick, recognize rises against the previous s
 
 ### Command deadline
 
-**HOLD · 150 µs remains the input-to-command requirement for P021, P023 and P024, including both changes.** At 48 MHz the former 3,920-cycle estimate alone costs 81.67 µs after a wait approaching 100 µs. Even charging just 13 comparisons plus 2,000 cycles takes 57.92 µs. A tick throughput test cannot certify latency. Keep the original gate semantics and escalate this timing shortfall for an architecture decision before lifting the hold.
+**Design HOLD for P021, P023 and P024, Core/A/B.** Keep the 150 µs requirement from a clean input step into the specified valid range to the last output command write. A conditional budget now gives 140 µs at 48 MHz. No measured propagation bound, execution trace or hardware test establishes compliance. A3/A4 and the 3V2 input levels remain independent physical acceptance gates.
+
+**Why change the schedule?** The previous serial design could wait almost 100 µs for a sample, spend 20 µs in the receiver and take 4,640 cycles (P021) or 2,720 cycles (P023 and P024) through the final write. That gives 216.67 or 176.67 µs. At 48 MHz only 1,440 cycles remain after sampling and propagation. Even a hypothetical 150 MHz clock with the same serial work would leave P021 at 150.93 µs and require a new current and clock review. Sampling in shorter musical ticks would change the tie and expiry rules.
+
+**Proposed division of work.** Keep one 48 MHz Cortex-M33, 100 µs ticks, the original GPIO, pulse widths, ADC scaling, carrier, parts and rail ceilings. During the remainder of tick T−1, prepare all answers for T from the one committed state, the known deadlines and the settings valid for T. The input sample at T chooses one answer. Only that row may affect the outputs or become state. Nothing predicts which player strikes, changes an absolute deadline or defers the decision to T+1.
+
+* Hold a complete control snapshot constant for each decision. Publish new settings as a single generation for the next tick at 1 ms intervals. A held switch continues to require eight stable samples. A captured WINDOW, LIFE, GAP, FADE, key or LIMIT stays with its event. The first table must be complete before arming. Seed the previous A/B and reset levels from the actual bank. A high veto is active immediately, with no synthetic rise.
+* Use one SIO low-bank read. The reports give the complete index maps. Bits 0 and 1 describe fresh A and B rises against the last **actual** levels. Bit 2 is the current veto level. P024-A alone adds ACC level in bit 3. ACC stability on both sides of the edge is a source condition, never a reason to wait another millisecond. Preserve the actual bank separately even on veto, so holding a key across release cannot invent a hit. P024-B computes CLEAR on RESET assertion from the prior level and lets its timer finish during a held reset.
+* One prepared bank contains a 16-byte map and five rows, or nine with ACC. Each 64-byte row reserves 16 bytes for a complete GPIO word, two PWM commands and a validity/state tag, plus 48 bytes for the state change. Two alternating banks and an independent mute row take 736 or 1,248 bytes. With 512 bytes of history, 1 KiB of controls and timers and 4 KiB of stack the larger allocation totals 6,880 bytes within 16 KiB. Reserve a separate 16 KiB SRAM copy of the timing-critical portion of the existing 256 KiB image. Keep code in SRAM0–3 and state in SRAM4–7. No flash fetch, second active core, competing DMA, debugger traffic, blocking ADC read or ordinary interrupt in the schedule. Check that actual activity stays inside the existing processor power allowance.
+* P021 scans both 16-entry histories once for T. Mark expired-before-T and equal-T separately. Find the oldest eligible timestamp on each side, including equality, without assuming deadlines are sorted. Each alternative consumes earlier eligible opposites, then pairs leftover simultaneous arrivals, then expires unclaimed equalities. Derive solo pulses from nonempty expiry masks. OR overlapping results and extend each pulse only to the later end. Two 16-bit survivor masks, one possible 16-byte insertion and five 32-bit pulse ends take 40 bytes. At most one arrival remains unmatched because two remaining arrivals pair together. Index the insertion into a free slot and retain the other records in place. No queue copy or per-expiry output loop. CLEAR discards both histories and all pulses.
+* P023 resolves natural closure before considering the sampled strikes. Prepare no hit, A, B, both under AWINS, and KILL. In a gap replace the pending winner before opening at equality. An active LOCK rejects even the tie while the gate remains open. Prepare both possible release values once for the tick in A, then select full, continuing release or zero per voice. Two release records of start and duration, LIFE end, GAP end, CUT and LOST ends and one winner/flags word need at most nine 32-bit words. KILL zeros both PWM commands too.
+* P024 tests PASS inhibition and the absolute timeout before the single-symbol alternatives. At equality consume the symbol and issue MISS. RESET overrides both. Keep both ACC levels for each A/B combination in A. B selects STEP and CLEAR in the same row as PASS, MISS and BUSY. Packed key, HARD and progress, plus LIMIT deadline, PASS, MISS and CLEAR ends fit five words. Reset leaves only the applicable CLEAR timer.
+
+#### Decisions to falsify at the sample boundary
+
+| Option and state already known | Alternatives at the read | Observable difference |
+|---|---|---|
+| P021, A at 0 and 10 ms with 20 ms windows, T = 20 ms | No arrival vs B | No arrival sends SOLOA. B claims the 0 ms A at equality, gives MATCH and suppresses that solo. In both cases the 10 ms A still expires at 30 ms unless matched. |
+| P021-B, A at 0 and 10 ms with 30 and 10 ms waits, T = 20 ms | B arrives | The oldest wins even though its deadline is later. MATCH and SOLOA coincide. Discarding the equal slot during preparation would lose the solo. |
+| P023, B due to open at 120 ms | No arrival vs A | Open B vs replace and open A at 120 ms, with no second gap. A simultaneous KILL cancels both. |
+| P024-A, final A expected, HARD requires ACC | A with and without ACC, one tick before LIMIT | PASS vs MISS. At LIMIT both fail and the input is consumed. |
+| P024-B, partial word, RESET held | First and subsequent high samples | Issue CLEAR once on assertion. No retrigger and no leftover timeout. |
+
+#### Frame accounting
+
+Use the processor clock for SysTick with a 4,800-cycle period. Stay aligned to the frame origin, never to the finish time of the last job. The following are **maximum allocations to validate**, including the slowest branch in each class. An unused slot cannot create extra delay on the command path.
+
+| Budget in cycles | P021 | P023 | P024 Core/B | P024 A |
+|---|---:|---:|---:|---:|
+| Bank capture and timestamp | 96 | 96 | 96 | 96 |
+| Ready, epoch and fault checks | 96 | 96 | 96 | 96 |
+| Identify rises, select one row and retain state tag | 144 | 144 | 144 | 144 |
+| Front stall and phase allowance | 224 | 224 | 224 | 224 |
+| Write up to two PWM compares and one GPIO word at fixed phase | 400 | 400 | 400 | 400 |
+| **Through last command** | **960** | **960** | **960** | **960** |
+| Scan 32 slots at 60 each | 1920 | 0 | 0 | 0 |
+| Service controls | 128 | 128 | 128 | 128 |
+| Apply selected change and reduce shared timers | 256 | 336 | 192 | 192 |
+| Evaluate all alternatives | 5 × 160 | 5 × 144 | 5 × 96 | 9 × 96 |
+| Pack and publish next bank | 400 | 400 | 400 | 400 |
+| Back stall allowance | 176 | 176 | 176 | 176 |
+| **Preparation subtotal** | **3680** | **1760** | **1376** | **1760** |
+| **Whole frame / spare** | **4640 / 160** | **2720 / 2080** | **2336 / 2464** | **2720 / 2080** |
+
+The shared step applies the previous decision before examining its survivors. The per-slot 60 cycles allow 20 each for access, age and expiry masks, and oldest-candidate reduction. P021 uses 64 + 48 + 48 per row for consumption, arrivals and pulse merging. P023 uses 48 each for winner, timers and envelope selection. P024 uses 32 each for symbol, progress and timers. Reserve 40 cycles per row plus 40 for publication even at nine alternatives. The 144-cycle selector allows 48 each for edge formation, index lookup and row validation. Allow 128 for each PWM write and 144 for the final SIO command and phase alignment. Use a common phase for all digital commands including veto. Require a fixed write instant at cycle 960 so different branches cannot shorten WIDTH or the 1 ms minimum GAP. A variable or late write fails the proposal even if the average latency passes.
+
+Split the acquisition across ten frames per millisecond. In frames 0–7 use one nonblocking one-shot per frame for up to four discard/retain pairs on the same channel per pair. Launch early in preparation, check READY once after at least 96 ADC clocks of independent work, and reject stale data. Allow 48 cycles for selection and start, 32 for status and capture and 48 for calibrated scaling. Frame 8 uses up to four 24-cycle switch checks plus 32 cycles of bookkeeping. Frame 9 verifies the complete snapshot and makes it available for preparation of the next frame 0. No more than 128 service cycles in any frame. The first and last retained readings can differ in age by 600 µs. Verify control response and the sample charge assumptions with that skew. Gate timestamps all come from the single bank read.
+
+The existing [RP2350 source](#gate-acceptance-and-reset) supports the mechanisms. See §§2.2.3 and 3.1.3 for SRAM groups and low-bank SIO, tables 195–197 for processor-clock SysTick, §12.4.3.1 for one-shot READY and §12.5.2 for compare buffering and pin repetition. GPIO15 is PWM7 B and GPIO16 is PWM0 A in P023-A. P024-B uses only PWM7 B. All gate bits are below GPIO32 and the dedicated core owns the output word. Erratum E27 applies even on A3/A4, so the budget takes no credit for APB or FASTPERI bus priority. These features do not guarantee the cycle allocations.
+
+#### Timing limits and rejection
+
 
 Measure from a clean input step into the specified valid range to the final output command write. For a conditional screen reserve 20 µs upstream. Allocate 2 µs for source transition, 6 µs for the 100 kΩ ∥ 1 MΩ sense node at ≤20 pF (τ ≈ 1.82 µs), 5 µs for comparator transition, 5 µs for collector, divider, cable/contact and clamp capacitance and 2 µs for pad synchronization. Require ≤50 pF total pad-side effective capacitance and verify the collector pole separately. At 13.8 kΩ and 50 pF, five time constants take 3.45 µs. All these are acceptance ceilings. Propagation at low overdrive, slow sources and actual parasitics are unverified. An arbitrarily slow threshold crossing has no finite guarantee.
 
-Treat sampling as a free-running 4,800-cycle frame. Worst phase misses the bank read by an instant. Count another full frame, then charge all serial work through the last write. No credit for early exits. Times below are calculated at nominal frequency.
+A step can miss the earliest read by an instant. From that frame origin allow a complete 4,800 cycles plus 960 through the next final write. Capture jitter inside the first 96 cycles is already charged. The conditional limit is 20 + 5,760 / 48 = **140 µs**, leaving 10 µs. At an illustrative −100 ppm it is 140.013 µs rounded up. At the same 20 µs receiver ceiling the system clock must be at least 5,760 / 130 = 44.308 MHz rounded up for latency alone. Retain the 48 MHz clock for the musical timebase. PWM wrap can add 5.33 µs after a write, followed by analog settling. Check those independently of the command deadline.
 
-| Work per frame | P021 cycles | P023 and P024 cycles |
-|---|---:|---:|
-| Read input bank and timestamp, check previous frame | 96 | 96 |
-| Consume completed control samples and update debounce | 128 | 128 |
-| Check readiness, queue capacity and fault flags | 96 | 96 |
-| Inspect both 16-entry queues including empty slots, 60 cycles each | 1920 | 0 |
-| Arbitration, simultaneous edges, expired timers and cancellation | 1200 | 1200 |
-| Update all outputs including any paired PWM commands | 800 | 800 |
-| Interrupt, memory and peripheral wait allowance | 400 | 400 |
-| Total / remaining cycles | 4640 / 160 | 2720 / 2080 |
-| Worst input to command, 20 + (4800 + total) / 48 | 216.67 µs | 176.67 µs |
-| Excess over requirement | 66.67 µs | 26.67 µs |
+An incomplete bank, wrong generation, stale ADC, overflow or invalid row detected before selection forces the independent zero row at the same write phase, invalidates both banks and requires fresh startup. Never replay the last bank. An overrun during output, stalled processor, missing clock, reset, brownout or stuck output has **no proven bounded mute or recovery**. No normal deadline is claimed through those faults.
 
-The ADC must operate asynchronously, with reservations above covering all servicing. Blocking for the four-channel 16 µs conversion burst would exceed P021's spare 3.33 µs. Require a previous completed scan, never busy-wait for one. Control acquisition and eight-sample debounce have separate deadlines. If the system clock runs slow, replace 48 by its measured lower bound in MHz. With an illustrative −100 ppm the bounds rounded up to hundredths rise to 216.69 and 176.69 µs. The stated limits exclude tip settling and PWM latching. A PWM wrap alone can add 5.33 µs before the analog filters.
-
-These are conditional schedule bounds, with no measured worst-case execution time. A detected overflow, stale sample or readiness loss aborts normal decisions, invalidates queued starts and commands mute within the same output allowance. No normal deadline is claimed during faults. An actual overrun, stalled core, missing clock, watchdog reset, brownout or stuck output has no proven bounded mute or recovery. Reject on any late write, unsafe fault output or stale replay. Require the documented restart and new low-to-high events. At the next authorized review, stress simultaneous full histories and expiries, switch and ADC updates, release ramps and resets at the worst phase. Require measured receiver plus sampling plus final command ≤150 µs over the entire operating range. No clock, supply or scheduling change is approved by this calculation.
+**Release evidence still missing.** Require per-stage worst execution and bus-delay bounds including publication and veto, a verified fixed write phase, clock tolerance and receiver propagation across voltage, temperature, load and overdrive. A future authorized test must sweep the input across the full frame, exercise all masks with full histories, coincident expiries, both release ramps, switches, ADC and veto, and inject stale generations and loss of readiness. Reject any changed event, stale replay, shortened break, missed preparation boundary, unsafe fault output or command later than 150 µs. The calculation supports continued design review only. No firmware, hardware timing or physical qualification has been performed.
 
 **Voltage replies.** For P023-A use independent PWM outputs with command round(255 × remaining / sampled FADE) after gate closure, clamped to 0–255. P024-B uses 64, 128 and 192. Full amplitude before load = 3.2 × 255/256 = 3.1875 V. Two buffered 4.7 kΩ × 10 nF poles give τ = 47 µs each. A full step leaves (1 + t/τ) exp(−t/τ), below 0.1% by 0.44 ms. DC load factor 0.9852 applies. At 187.5 kHz the ideal fundamental transmission is 1 / (1 + (2πfτ)²) ≈ 0.000326. A 50% duty 3.2 V waveform has <0.7 mV peak residual fundamental before parasitic coupling. Verify carrier bleed, final code and KILL tail. A 5 ms fade has 50 updates and roughly 94 µs low-frequency lag.
 

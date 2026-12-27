@@ -4,7 +4,7 @@ import csv, copy, json, math
 from collections import Counter
 from itertools import product
 from parts import HERE, api, catalog, check_circuit
-from review import verify_contract, negative_cases
+from review import schedule_negatives, verify_contract, negative_cases
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled")
@@ -273,6 +273,7 @@ def main():
             continue
         raise AssertionError(typ + " accepted")
     negative_cases()
+    schedule_negatives(rows)
     examples()
     print(
         "PASS 15 populations, six corruptions rejected, event and tolerance examples,",

@@ -20,7 +20,7 @@ Patch a pair of drummers, hold a request, choke a voice, recognize a rhythm or c
 | [P025-A](P025-A.md) | 15 | 174 | 137 | 23 | 58 | 14 | 1 | 174 | C151161, C17590043, C2500, C41417360, C47546, C541850, C56407603, C7501626, C908280 | An excess vote could start a new dwell. |
 | [P025-B](P025-B.md) | 15 | 166 | 121 | 24 | 61 | 11 | 1 | 166 | C151161, C17590043, C2500, C41417360, C47546, C541850, C56407603, C7501626, C908280 | POLL skew might latch a mixed vote. |
 
-**Timing hold** · All P021, P023 and P024 options exceed the 150 µs command budget under the allocated worst phase. A3/A4 silicon and pull-free gate input levels also need verification. See [electrical review](engineering.md#command-deadline).
+**Design hold** · P021, P023 and P024 now prepare the next tick’s choices ahead of the input sample. The 140 µs conditional calculation leaves 10 µs against the unchanged 150 µs requirement. Receiver propagation, execution ceilings and fixed write phase are unverified. A3/A4 silicon and pull-free gate input levels also need verification. See [electrical review](engineering.md#command-deadline).
 
 [Engineering and sourcing](engineering.md) explains the scope of each gap. All routes await assembly review. No combination is a purchase list. Socketed parts, external lamp rods, trimmers, DNP items and substitutes are absent. Each report separates its finishing sets, supports and leads.
 

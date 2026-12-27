@@ -55,19 +55,37 @@ def analysis(row, i, d):
     )
     if i.cpu:
         slots = 32 if i.n == 21 else 0
-        cycles = slots * 60 + 1200 + 800 + 320 + 400
+        accent = "ACC" in d["inputs"]
+        entries = 9 if accent else 5
+        # Conceptual allocations only, in cycles at the unchanged system clock.
+        front = 96 + 96 + 144 + 224 + 400
+        common, per_case = {21: (256, 160), 23: (336, 144), 24: (192, 96)}[i.n]
+        prepare = slots * 60 + 128 + common + per_case * entries + 400 + 176
+        cycles = front + prepare
+        veto = {21: "CLEAR", 23: "KILL", 24: "RESET"}[i.n]
+        mapping = "0 1 2 3 8 8 8 8 4 5 6 7 8 8 8 8" if accent else "0 1 2 3 4 4 4 4"
+        work = {
+            21: "Reduce both histories to expiry masks and oldest eligible partners once for every alternative.",
+            23: (
+                "Resolve natural expiry and both release clocks before forming winner and interruption alternatives."
+                if i.a
+                else "Resolve natural expiry before forming winner and interruption alternatives."
+            ),
+            24: "Resolve timeout and PASS inhibition before forming symbol alternatives.",
+        }[i.n]
         behavior["startup"] += (
             " Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, "
             "clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. "
-            "Keep ADC digital inputs off. Read back pad controls before arming."
+            "Keep ADC digital inputs off. Read back pad controls and prime the first complete decision table before arming."
         )
         behavior["timing"] += (
-            f" HOLD on the 150 µs input-to-command target. Conditional worst phase "
-            f"100 + 20 + {cycles}/48 = {120 + cycles/48:.2f} µs at nominal clock. "
-            "Event examples specify logical ticks. Require a separately verified latency budget."
+            " Keep the 150 µs input-to-command requirement. Conditional screen 140 µs at 48 MHz. "
+            "Design HOLD until the receiver, fixed write phase and worst execution times are verified. "
+            "Event examples specify logical ticks."
         )
         behavior["failure"] += (
             " Unknown silicon, bad pad readback or invalid rails inhibit arming. "
+            "A missing, stale or incomplete table commands mute and invalidates pending starts. "
             "Fault recovery has no bounded latency guarantee."
         )
         behavior["processing"] = (
@@ -79,6 +97,14 @@ def analysis(row, i, d):
                 if any(t[2] == "PWM" for t in i.pins)
                 else "Binary drives only, no DAC."
             )
+        )
+        behavior["processing"] += (
+            f" Prepare tick T from the single committed result of T−1. {work} "
+            f"Select by A rise + 2 × B rise + 4 × {veto} level"
+            + (" + 8 × ACC level" if accent else "")
+            + f". Row indices in address order [{mapping}]. "
+            + f"Row {entries-1} handles {veto} before every musical decision. "
+            + "Commit exactly one row, then prepare T+1. See the command deadline in engineering.md."
         )
     row.update(
         behavior=behavior,
@@ -211,18 +237,60 @@ def analysis(row, i, d):
             "Include worst-case simultaneous events",
         )
         calc(
+            "Decision alternatives",
+            f"{entries-1} input combinations + 1 veto",
+            entries,
+            "rows",
+            "Control snapshot and previous levels fixed for this tick",
+        )
+        calc(
+            "Decision storage",
+            f"2 × (16 + {entries} × 64) + 64",
+            2 * (16 + entries * 64) + 64,
+            "bytes",
+            "Two banks with index map, commands and deltas plus one independent mute row",
+        )
+        calc(
+            "Sample through final write",
+            "96 + 96 + 144 + 224 + 400",
+            front,
+            "cycles",
+            "Capture, readiness, selection, front stall reserve, fixed output phase",
+        )
+        calc(
+            "Next tick preparation",
+            f"{slots} × 60 + 128 + {common} + {per_case} × {entries} + 400 + 176",
+            prepare,
+            "cycles",
+            "Scan, controls, common state, each alternative, pack commands, back stall reserve",
+        )
+        calc(
             "Allocated cycles",
-            f"{slots} × 60 + 1200 + 800 + 320 + 400",
+            f"{front} + {prepare}",
             cycles,
             "cycles",
-            "Full scan, arbitration, output, supervision and stall allowance",
+            "Include every alternative even when only one can be used",
+        )
+        calc(
+            "Frame spare",
+            f"4800 − {cycles}",
+            4800 - cycles,
+            "cycles",
+            "No work from this tick may spill into the next sample",
         )
         calc(
             "Conditional input to command",
-            f"20 + 100 + {cycles}/48",
-            120 + cycles / 48,
+            f"20 + (4800 + {front})/48",
+            20 + (4800 + front) / 48,
             "µs",
-            "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs",
+            "Receiver and synchronization, worst phase, selection through last write. Unverified limits",
+        )
+        calc(
+            "Conditional command margin",
+            f"150 − 20 − (4800 + {front})/48",
+            150 - 20 - (4800 + front) / 48,
+            "µs",
+            "Nominal clock only. No timing qualification",
         )
         calc(
             "High margin",
@@ -453,7 +521,7 @@ Patch a pair of drummers, hold a request, choke a voice, recognize a rhythm or c
         )
         + """
 
-**Timing hold** · All P021, P023 and P024 options exceed the 150 µs command budget under the allocated worst phase. A3/A4 silicon and pull-free gate input levels also need verification. See [electrical review](engineering.md#command-deadline).
+**Design hold** · P021, P023 and P024 now prepare the next tick’s choices ahead of the input sample. The 140 µs conditional calculation leaves 10 µs against the unchanged 150 µs requirement. Receiver propagation, execution ceilings and fixed write phase are unverified. A3/A4 silicon and pull-free gate input levels also need verification. See [electrical review](engineering.md#command-deadline).
 
 [Engineering and sourcing](engineering.md) explains the scope of each gap. All routes await assembly review. No combination is a purchase list. Socketed parts, external lamp rods, trimmers, DNP items and substitutes are absent. Each report separates its finishing sets, supports and leads.
 

@@ -2,7 +2,7 @@
 
 import math
 from itertools import product
-from parts import api, catalog, check_circuit
+from parts import HERE, api, catalog, check_circuit
 from build import Instrument, study, analysis, render
 
 
@@ -24,13 +24,141 @@ def margins():
     return math.floor(1000 * (min(hi) - 2)) / 1000, math.floor(1000 * (0.8 - max(lo))) / 1000
 
 
-def clock(row, n, needs, codes):
+def schedule(row):
+    """Check the published design envelope and decision partition, without running a device."""
+    n = int(row["key"][1:4])
+    accent = row["key"] == "P024-A"
+    signals = {c["id"] for c in row["controls"] if c["role"] == "input"}
+    veto = {21: "CLEAR", 23: "KILL", 24: "RESET"}[n]
+    assert signals == {"iA", "iB", "i" + veto} | ({"iACC"} if accent else set())
+    contract = row["behavior"]
+    processing = contract["processing"]
+    assert "Sample GPIO together each 100 µs" in processing
+    assert "Prepare tick T from the single committed result of T−1" in processing
+    assert "Commit exactly one row, then prepare T+1" in processing
+    assert "missing, stale or incomplete table commands mute" in contract["failure"]
+    assert "prime the first complete decision table" in contract["startup"]
+    assert "150 µs input-to-command requirement" in contract["timing"]
+    assert "Design HOLD" in contract["timing"]
+    address = "A rise + 2 × B rise + 4 × " + veto + " level"
+    if accent:
+        address += " + 8 × ACC level"
+    assert f"Select by {address}." in processing
+    mapping = list(map(int, processing.split("address order [")[1].split("]")[0].split()))
+    rows = 9 if accent else 5
+    assert len(mapping) == 2 ** len(signals) and set(mapping) == set(range(rows))
+    assert f"Row {rows-1} handles {veto} before every musical decision" in processing
+    # One distinct ordinary row for every choice that might affect a result.
+    # Veto can only collapse addresses because the actual previous levels are retained.
+    outcomes = list(product([False, True] if accent else [False], [False, True], [False, True]))
+    for previous, current in product(range(len(mapping)), repeat=2):
+        rises = current & ~previous & 3
+        choice = mapping[rises | (current & 12)]
+        if current & 4:
+            assert choice == rows - 1
+        else:
+            assert choice < rows - 1
+            assert outcomes[choice] == (bool(current & 8), bool(rises & 2), bool(rises & 1))
+    # Compare the two prepared P021 expiry masks with an oldest-first reference.
+    # Include all 13 legally live strikes, equal deadlines and non-monotonic windows.
+    if n == 21:
+        histories = [
+            [(0, 20), (10, 20)],
+            [(0, 30), (10, 10)],
+            [(8 * j, 100 - 8 * j) for j in range(13)],
+        ]
+        for history, tick in zip(histories, [20, 20, 100]):
+            equal = {t for t, w in history if t + w == tick}
+            eligible = {t for t, w in history if t + w >= tick}
+            assert max(eligible) - min(eligible) <= 100
+            for opposite in (False, True):
+                choice = mapping[2 * opposite]
+                consumed = {min(eligible)} if choice == 2 else set()
+                solos = equal - consumed
+                survivors = eligible - equal - consumed
+                remaining = history[int(opposite) :]
+                assert solos == {t for t, w in remaining if t + w == tick}
+                assert survivors == {t for t, w in remaining if t + w > tick}
+                assert len(survivors) + len(solos) + len(consumed) == len(history)
+                if tick == 100 and opposite:
+                    assert len(solos) == 12 and not survivors
+    # Sum ceilings independently of the generator, including alternatives never selected.
     calc = {c["subject"]: c["result"] for c in row["calculations"]}
-    cycles = (32 if n == 21 else 0) * 60 + 1200 + 800 + 96 + 128 + 96 + 400
-    latency = 20 + (4800 + cycles) / 48
-    assert calc["Allocated cycles"] == cycles <= calc["Tick capacity"] == 4800
-    assert calc["Conditional input to command"] == round(latency, 5) > 150
-    assert "HOLD on the 150 µs" in row["behavior"]["timing"]
+    assert calc["Decision alternatives"] == rows
+    assert calc["Decision storage"] == 2 * (16 + rows * (16 + 48)) + 64
+    assert calc["Decision storage"] + 512 + 1024 + 4096 <= 16384
+    front = 96 + 96 + 3 * 48 + 224 + 2 * 128 + 144
+    overhead = 128 + 400 + 176
+    assert rows * 40 + 40 <= 400
+    shared = {21: 256 + 2 * 16 * (20 + 20 + 20), 23: 336, 24: 192}[n]
+    each = {21: 64 + 48 + 48, 23: 3 * 48, 24: 3 * 32}[n]
+    back = shared + each * rows + overhead
+    assert calc["Sample through final write"] == front == 960
+    assert calc["Next tick preparation"] == back
+    assert calc["Allocated cycles"] == front + back <= calc["Tick capacity"] == 4800
+    assert calc["Frame spare"] == 4800 - front - back
+    # A receiver completing just after cycle zero misses this read. The next
+    # frame's absolute write phase already includes its sample jitter.
+    receiver = 2 + 6 + 5 + 5 + 2
+    worst = receiver + max(4800 - phase + front for phase in range(4800)) / 48
+    assert calc["Conditional input to command"] == worst == 140
+    assert calc["Conditional command margin"] == 150 - worst == 10
+    assert receiver + (4800 + front) / (48 * 0.9999) < 150
+    assert receiver + (4800 + front + back) / 48 > 150  # serial execution is still rejected
+    # Keep the cross-version review table tied to the independently calculated totals.
+    table = (HERE / "engineering.md").read_text()
+    column = 4 if accent else {21: 1, 23: 2, 24: 3}[n]
+    for label, expected in [
+        ("Through last command", str(front)),
+        ("Preparation subtotal", str(back)),
+        ("Whole frame / spare", f"{front+back} / {4800-front-back}"),
+    ]:
+        (line,) = [s for s in table.splitlines() if s.startswith("| **" + label + "**")]
+        assert line.strip("|").split("|")[column].strip(" *") == expected
+
+
+def schedule_negatives(records):
+    from copy import deepcopy
+
+    by_key = {r["key"]: r for r in records}
+    cases = [
+        ("P021-B", "processing", "0 1 2 3 4", "0 2 1 3 4"),
+        ("P023-A", "processing", "4 4 4 4]", "4 4 4 3]"),
+        ("P024-A", "processing", "4 5 6 7 8", "0 1 2 3 8"),
+        ("P024-B", "failure", "commands mute", "replays the last row"),
+        ("P021-A", "Sample through final write", 960, 1441),
+        ("P021-Core", "Next tick preparation", 3680, 3841),
+        ("P024-A", "Decision storage", 1248, 736),
+    ]
+    for key, field, old, new in cases:
+        row = deepcopy(by_key[key])
+        if isinstance(old, str):
+            assert old in row["behavior"][field]
+            row["behavior"][field] = row["behavior"][field].replace(old, new)
+        else:
+            (item,) = [c for c in row["calculations"] if c["subject"] == field]
+            assert item["result"] == old
+            item["result"] = new
+        try:
+            schedule(row)
+        except AssertionError:
+            continue
+        raise AssertionError(f"Accepted altered {key} {field}")
+    sizes = [
+        sum(c["role"] == "input" for c in r["controls"])
+        for r in records
+        if r["key"][1:4] in ("021", "023", "024")
+    ]
+    count = sum(4**bits for bits in sizes)
+    assert len(sizes) == 9 and count == 768
+    print(
+        f"PASS {len(sizes)} processor schedules, {count} level transitions, {len(cases)} timing and selection faults rejected"
+    )
+
+
+def clock(row, needs, codes):
+    schedule(row)
+    calc = {c["subject"]: c["result"] for c in row["calculations"]}
     assert (
         "A3/A4" in row["behavior"]["startup"] and "clear PDE and PUE" in row["behavior"]["startup"]
     )
@@ -101,7 +229,7 @@ def verify_contract(row, sheet):
     procedure = row["experiment"]["procedure"]
     assert criterion in sheet and procedure in sheet and simultaneous in sheet
     if n in (21, 23, 24):
-        clock(row, n, needs, codes)
+        clock(row, needs, codes)
         engine = next(x for x in row["diagram"]["blocks"] if x["id"] == "engine")
         assert engine["behavior"] in sheet
         for cid, c in front.items():
