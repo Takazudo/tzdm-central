@@ -39,6 +39,16 @@ try {
       assert.equal(await mode.inputValue(), "plugged");
       await page.keyboard.press("Tab");
       assert(await page.locator("a:focus-visible").count());
+      // Let keyboard motion finish before a view change resets the rail.
+      await stage.focus();
+      assert(await stage.evaluate(el => el.matches(":focus-visible")));
+      await stage.evaluate(el => {
+        window.railMoved = new Promise(resolve =>
+          el.addEventListener("scrollend", () => resolve(el.scrollLeft), {once: true}));
+      });
+      await page.keyboard.press("ArrowRight");
+      await page.waitForFunction(() => document.querySelector("#panels").scrollLeft > 0);
+      assert(await page.evaluate(() => window.railMoved) > 0);
       const colors = await page.evaluate(() => {
         const style = getComputedStyle(document.body);
         return ["--zd-fg", "--zd-bg", "--zd-accent", "--zd-muted"].map(t => style.getPropertyValue(t));
@@ -68,9 +78,8 @@ try {
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
           assert(await stage.evaluate(el => el.scrollWidth > el.clientWidth));
           if (view === "plugged" || width === 1440 && colorScheme === "light") await capture(key + "-" + view);
-          await stage.focus();
-          await page.keyboard.press("ArrowRight");
-          await page.waitForFunction(() => document.querySelector("#panels").scrollLeft > 0);
+          await stage.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+          assert(await stage.evaluate(el => el.scrollLeft + el.clientWidth >= el.scrollWidth - 1));
           if (view === "print") {
             const witnesses = await page.locator(".candidate img").evaluateAll(imgs => Promise.all(imgs.map(async img => {
               const svg = await (await fetch(img.src)).text();
