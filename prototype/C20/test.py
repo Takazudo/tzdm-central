@@ -1,0 +1,124 @@
+"""Independent circuit obligations and analytic checks. No hardware or firmware."""
+import csv
+import json
+from copy import deepcopy
+from math import atan, exp, hypot, pi
+from collections import Counter
+from .parts import ROOT, API
+from prototype.shared.contract import catalog
+from prototype.shared.circuits import check_circuit
+
+
+def read(name):
+    return json.loads((ROOT/(name+".json")).read_text())
+
+
+def require(value, msg):
+    if not value:
+        raise ValueError(msg)
+
+
+def audit(row,plan,identity):
+    check_circuit(row,identity)
+    API["reconcile"](row,plan)
+    p=row["population"]
+    key=row["key"]
+    s=key[:4]
+    n={x["id"]:x for x in p["needs"]}
+    channels={x["instance"]:x for x in p["channels"]}
+    parts={i:l["mpn"] for l in p["lines"] for i in l["instances"]}
+    quantities=Counter(parts.values())
+    sensitive={
+        "P096":["strike","gainFB","diffminus","eventR","eventC","backlash","cutpair"],
+        "P097":["pedProtect","returnCap","wetFB","drybendpair","wetbendpair","cueWetcap","directcap"],
+        "P098":["bridge","residFB","setFine","limit","scaleFB"],
+        "P099":["clockint","toneint","svfb","listenin","hyst","sense","hold","decay"],
+        "P100":["cpu.swd","cpu.clock","cpu.core","STARTup","BACKup","thr3","OPENsettle","MISSidle"]
+    }
+    require(set(sensitive[s])<=n.keys(),key+" missing functional part")
+    for k,obligations in {
+        "P096-A":["oBODY.panel","oBODY.limit"],"P096-B":["iMUTE.pull","timeff1"],
+        "P097-A":["handsmux1","pathmux1","muteBleed"],"P097-B":["cleanNormal","iCLEAN.load"],
+        "P098-A":["lagCap","lagFB"],"P098-B":["memory","attack","standby","oPEAK.sense"],
+        "P099-A":["normal","iEXT.load"],"P099-B":["listenCVtop","listenCVfoot"],
+        "P100-A":["tHOLD.pull","smoothseries","steadyseries","oCV.sense"],"P100-B":["CLEARup","CLEARhyst"]
+    }.items():
+        if s==k[:4]:
+            require(all((x in n)==(key==k) for x in obligations),key+" delta "+k)
+    for c in row["controls"]:
+        if c["role"]=="output":
+            limit="pedProtect" if c["id"]=="oPED" else c["id"]+".limit"
+            require(parts[limit]=="RC1206FR-7W1K5L",key+" tip guard")
+    if s in ("P097","P099"):
+        require(quantities["SSI2164S-TU"]==1 and len(channels["pathquad1"]["used"])==(4 if s=="P097" else 2),key+" VCA use")
+        require(quantities["RC0603FR-07499RL"]==quantities["CC0603JRNPO9BN561"]==len(channels["pathquad1"]["used"]),key+" VCA compensation")
+    if s=="P099":
+        require(n["sense"]["terminals"].startswith("envelope to detect plus"),"SEEN latches")
+        require(any("envelope from + activity" in j["function"] for a in channels.values() for j in a["used"]),"missing follower")
+    if s=="P100":
+        require(len(channels["cpu.processor"]["bypass"])==18 and quantities["RP2354B"]==1,"processor bypass")
+        require("3V2" in n["handslow1"]["terminals"],"logic voltage")
+    if s=="P096":
+        require(all(parts["leak"+str(j)]=="RC0603FR-071ML" for j in range(5)),"pickup load")
+    if s=="P098":
+        require(parts["bridge"]=="LT5400ACMS8E-1#PBF" and parts["pathdual1"]=="OPA2197IDR","bridge")
+    require(max(c["result"] for c in row["calculations"][-2:])<120,key+" hot hold")
+
+
+def witnesses():
+    for source,minimum in ((1,.60),(10,.94)):
+        response=source/(source+.2)/hypot(1,1/(2*pi*40*5e-3*(source+.2)))
+        require(response>minimum,"pickup bass")
+    require(.95<10/10.2*100/101.5<1 and .80*100100*110e-9<.010,"tap and mute")
+    def gain(x):
+        return 10**(-(.082*x+.82*max(0,x-2.5))/.66)
+    require(gain(0)==1 and gain(5)<.001 and .48<gain(2.5)<.50,"throw")
+    require(gain(5-5/1.00171)>.99 and 5/1.0015/1.015>4.9,"tail and comparison")
+    require(2*.00005*11<.002 and 2*atan(2*pi*1000*1e5*22e-12)>.025 and 35<100*exp(-1)<39,"null")
+    centre=1/(2*pi*20000*1e-8)
+    loop=(8*1.25/pi**2)/1.015*10/61*9.2/3*3.74
+    require(790<centre<800 and loop-.9>.224 and 5*100/1110>.224,"loop detection and reverse bias counterexample")
+    require(1/1.015>.98 and 10**(-2.5/.66)<.001,"external and gaps")
+    def event(t,clear=False):
+        if clear:
+            return None
+        return "EARLY" if t<10 else "GOOD" if t<=20 else "LATE" if t<=40 else "MISS"
+    require([event(t) for t in [0,9,10,20,25,40,41]]==["EARLY","EARLY","GOOD","GOOD","LATE","LATE","MISS"],"window")
+    require(event(40,True) is None and abs(3.2*1.5*128/512-1.2)<1e-9,"abort and delay")
+    require((2*3.2/pi)*3/(1+(2*pi*93750*.001)**2)<.00002,"ripple")
+
+
+def main():
+    rows,plans,interfaces=read("records"),read("recipes"),read("interfaces")
+    ids=catalog()[1]
+    require(set(plans)==set(interfaces)=={k for k,i in ids.items() if i["circuit_group"]=="C20"},"keys")
+    for row in rows:
+        k=row["key"]
+        audit(row,plans[k],ids[k])
+        with (ROOT/(k+".csv")).open(encoding="utf-8") as f:
+            lines=list(csv.DictReader(f))
+        actual={x["instance"]:x for x in lines}
+        require(len(lines)==len(actual)==row["population"]["fitted"],"CSV quantity")
+        require([x["id"] for x in interfaces[k]]==ids[k]["controls"],"front keys")
+        for c in interfaces[k]:
+            item=actual[c["instance"]]
+            require((item["mpn"],item["order_code"],item["control"])==(c["mpn"],c["code"],c["id"]),"front identity")
+    for mutate in (lambda p:p["lines"][0]["instances"].pop(),
+                   lambda p:p["needs"].append(p["needs"][0]),
+                   lambda p:p["channels"][0]["used"].clear(),
+                   lambda p:p["links"][0].update(second=p["links"][0]["first"]),
+                   lambda p:next(n for n in p["needs"] if n["kind"]=="front").update(role="other"),
+                   lambda p:p["channels"][0].update(capacity=99)):
+        row=deepcopy(rows[0])
+        mutate(row["population"])
+        try:
+            check_circuit(row,ids[row["key"]])
+        except ValueError:
+            continue
+        raise ValueError("bad ledger survived")
+    witnesses()
+    print("PASS 15 physical ledgers, panel identities, variant isolation, six rejection fixtures and analytical witnesses. Hardware NOT RUN.")
+
+
+if __name__=="__main__":
+    main()
