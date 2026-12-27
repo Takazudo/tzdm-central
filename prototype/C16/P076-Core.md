@@ -94,7 +94,7 @@ Switch order runs from open to grounded. Continuous knobs have no detent. Both f
 | --- | --- | --- | --- |
 | Stored age | min(5,.00225 + 5 × (0.5 − .007)) | 2.46725 V | Nominal 5 µA and 1 µF at the sample edge. Allow 1.54 ms acquisition |
 | Reply frequency | 159.155 × 10^(−(.47 − .047 × (2.5 + .982 × 2.46725))/ .66) | 69.225287 Hz | BASE halfway, SPAN full, 350 Ω on resistance estimate |
-| Decay time | 100 / (1 + 10 × 10^(−0.83333/.66)) | 64.673527 ms | FALL full, DAMP full when fitted. 1 MΩ leakage parallel to variable conductance |
+| Decay time | 100 / (1 + 10 × 10^(−0.83333/.66)) | 64.673527 ms | FALL full. 1 MΩ leakage parallel to variable conductance |
 | Age reset residue | 2.25 + (5000 − 2.25) exp(−7/.45) | 2.250877 mV | Three separate 1 kΩ + 350 Ω dump paths. Includes the 5 µA bias during reset |
 | Worst previous-note contribution | 5250 exp(−6/((1.001+.5) × 1.1/3)) | 0.096729 mV | Conditional bounds of 6 ms minimum, 1.1 µF maximum, 500 Ω per switch. Verify over temperature |
 | Discharge branch peak | 5.25/.999 | 5.255255 mA | Zero switch resistance bound per branch. Local capacitor impulse, separate from continuous rack estimate |

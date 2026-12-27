@@ -146,8 +146,8 @@ CASES = {
         "Require sum 3 V ±0.12 V, FREE under 0.1 V, each ratio within 8% and residual sum under 0.1 V at zero limit.",
     ),
     "P070-A": (
-        "Keep a lead steady while accompaniment swells. Switch LOCK to A.",
-        "ALL uses shared attenuation. A routes its own bounded servo to lane A. The common loop then reduces B and C against the remaining budget.",
+        "Keep a lead steady while accompaniment swells. Switch LOCK from ALL to A1ST to give lane A first claim on the budget.",
+        "ALL attenuates all three lanes together. In A1ST, a separate servo limits lane A. The common loop then reduces B and C against the remaining budget.",
         "Near full reservation a small A error can consume the entire residual.",
         "Use 2, 2 and 1 V with 3 V ceiling, then demand 4 V on A. Restore ALL under load.",
         "First require 2, 0.667 and 0.333 V within 0.08 V. Then require A near 3 V within 0.12 V and B+C below 0.1 V. Check ratios return in ALL.",

@@ -90,9 +90,9 @@ Switch order runs from open to grounded. Continuous knobs have no detent. Both f
 | ADC settling | 6.91 × 5 kΩ × 10 nF | 345.5 µs | Track step to 0.1%, ideal bucket. Leave 1 ms before accepting a new setting |
 | SHAKE conversion | 4 V × 0.5 × 4096 / 3.2 | 2560 codes | 12 nominal bits. One input code represents 1.5625 mV |
 | Carrier rejection | 20 log10(1 + (2π × 375000 × 10 µs)²) | 54.904077 dB | Two independent 10 kΩ × 1 nF poles. Check AM sidebands and aliases |
-| Third collision energy | 0.8² | 0.64 relative | EMPTY halfway, first energy unity. CUP enabled when fitted |
+| Third collision energy | 0.8² | 0.64 relative | EMPTY halfway, first energy unity. |
 | Busy frame | 96 MHz / 31.25 kHz − 8 × 240 − 640 | 512 cycles | Reserve 240 cycles per active slot and 640 for I/O and clipping. Deadline must survive all simultaneous events |
-| Click duration | (8 + 48 × 0.25) / 31250 | 0.64 ms | GRAIN quarter, SIZE +2.5 V when fitted. No change in timer intervals |
+| Click duration | (8 + 48 × 0.25) / 31250 | 0.64 ms | GRAIN at one quarter. No change in timer intervals |
 | Dual supply packages | 6 × 2 + 4 + 8 × 0 + .1 × 0 + 5 × 0 | 16.0 mA | Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively |
 | Reference load | .625 × 3 + .063 × 2 + 1.2 | 3.201 mA | Include 20% track tolerance and reserve for bias and inverter |
 | Red lamps | 3 × 2.31 | 6.93 mA | 5.01 V over 2.178 kΩ per fully raised lamp |

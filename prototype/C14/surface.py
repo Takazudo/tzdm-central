@@ -3,7 +3,7 @@
 from prototype.C01.interface import finish
 from prototype.shared.contract import ROLES
 
-SWITCH = {"WIDE": ["1", "2"], "FIFTH": ["UNI", "5TH"], "GRID": ["12", "6"], "ALOCK": ["ALL", "A"]}
+SWITCH = {"WIDE": ["1", "2"], "FIFTH": ["UNI", "5TH"], "GRID": ["12", "6"], "ALOCK": ["ALL", "A1ST"]}
 LABEL = {"FOLDED": "FOLD", "ALOCK": "LOCK", "SMOOTH": "SMTH"}
 ROLE = {
     66: {
