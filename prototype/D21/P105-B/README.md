@@ -6,7 +6,7 @@ Patch IN with a sustained tone, KEY3 with a short envelope and TAKE to a delay. 
 
 The DEP lamp identifies the active envelope. A full step replaces an empty KEY. Depth times the bounded key gives the removed fraction in duck mode. OPEN follows smoothed gain at 5 V for unity. Its readout needs an external meter.
 
-Keep B for echoes that answer the dry line. OPEN on Core carries only a control voltage. Check the sum before the delay because unequal loading can spoil cancellation.
+**Curation.** Keep B for echoes that answer the dry line. OPEN on Core carries only a control voltage. Check the sum before the delay because unequal loading can spoil cancellation.
 
 ## Compare the reach
 
@@ -74,3 +74,17 @@ Rear body area alone needs at least 8 HP. Below the choice, compress x positions
 - 11 HP · same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iKEY1 / iKEY2 fails column. iKEY1 / iKEY2 · 0 / 13.68 mm.
 - 12 HP · same bank at reduced pitch, 60.6 mm (architecture/dimensions.mdx · project panel table). iKEY1 / iKEY2 fails column. iKEY1 / iKEY2 · 0 / 13.68 mm.
 - 13 HP · same bank at reduced pitch, 65.64 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iKEY5 / iKEY6 fails column. iKEY5 / iKEY6 · 3 / 13.68 mm.
+
+### Play spacing
+
+Keep the left lane at 23 mm and the last nominal lane 8 mm from the right edge. The extra split in Keyholes shifts its right trio another 1.8 mm to the right. For this wider gesture allow 3 mm between 11 mm grips, or 5 mm on Guest List to distinguish four lever targets by touch. These are proposed comfort goals.
+
+Axis pitch test · sDEP1 / sDEP2 · target 14 mm.
+
+- 14 HP · 7.960 mm · too close
+- 15 HP · 8.960 mm · too close
+- 16 HP · 9.980 mm · too close
+- 17 HP · 10.992 mm · too close
+- 18 HP · 12.060 mm · too close
+- 19 HP · 13.024 mm · too close
+- 20 HP · 14.060 mm · meets target

@@ -6,7 +6,7 @@ Feed a slow 0–5 V triangle to WAVE and a grounded source to LAND1. Send CV to 
 
 Read the active AMT by its lamp. Each weight applies after selecting WAVE or the plugged LAND. A confirmed plug at entry gives a 2 ms FIX pulse even at zero volts. Mid-step changes can reroute CV without a new pulse.
 
-Lead with Core for a repeatable downbeat inside a drift. Relay waits for an event here, while Anchor changes the value and keeps time. A grounded plug must still register.
+**Curation.** Lead with Core for a repeatable downbeat inside a drift. Relay waits for an event here, while Anchor changes the value and keeps time. A grounded plug must still register.
 
 ## Compare the reach
 
@@ -73,3 +73,17 @@ Rear body area alone needs at least 7 HP. Below the choice, compress x positions
 - 9 HP · same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iLAND1 / iLAND2 fails column. iLAND1 / iLAND2 · 0 / 13.68 mm.
 - 10 HP · same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). iLAND1 / iLAND2 fails column. iLAND1 / iLAND2 · 0 / 13.68 mm.
 - 11 HP · same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sAMT2 / sAMT3 fails reach. sAMT2 / sAMT3 · -0.7921 / 0.1 mm.
+
+### Play spacing
+
+Keep the left lane at 23 mm and the last nominal lane 8 mm from the right edge. The extra split in Keyholes shifts its right trio another 1.8 mm to the right. For this wider gesture allow 3 mm between 11 mm grips, or 5 mm on Guest List to distinguish four lever targets by touch. These are proposed comfort goals.
+
+Axis pitch test · sAMT1 / sAMT2 · target 14 mm.
+
+- 12 HP · 7.400 mm · too close
+- 13 HP · 8.660 mm · too close
+- 14 HP · 9.950 mm · too close
+- 15 HP · 11.200 mm · too close
+- 16 HP · 12.475 mm · too close
+- 17 HP · 13.740 mm · too close
+- 18 HP · 15.075 mm · meets target

@@ -6,7 +6,7 @@ Clock a bass line and plug a silent lead into WAIT3. Set LIMIT near the centre o
 
 The lit V fader owns the live CV. A new CLK after an empty lane or NEXT anywhere can reserve another note. HIT follows playback by 1 ms and lasts 2 ms. With a WAIT cable, let that lane hear low after it starts, then a new rise. On overload the queue drains and the last lamp blinks at 4 Hz until reset.
 
-Keep B for a drummer who sometimes leaves space. Core would wait forever. A stopped CLK also stops the deadline, so keep NEXT within reach.
+**Curation.** Keep B for a drummer who sometimes leaves space. Core would wait forever. A stopped CLK also stops the deadline, so keep NEXT within reach. Standard drawings omit the eight sector numbers. Set by counting clocks pending scale review.
 
 ## Compare the reach
 
@@ -75,3 +75,17 @@ Rear body area alone needs at least 7 HP. Below the choice, compress x positions
 - 9 HP · same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iWAIT1 / iWAIT2 fails column. iWAIT1 / iWAIT2 · 0 / 13.68 mm.
 - 10 HP · same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). iWAIT1 / iWAIT2 fails column. iWAIT1 / iWAIT2 · 0 / 13.68 mm.
 - 11 HP · same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sV2 / sV3 fails reach. sV2 / sV3 · -0.7921 / 0.1 mm.
+
+### Play spacing
+
+Keep the left lane at 23 mm and the last nominal lane 8 mm from the right edge. The extra split in Keyholes shifts its right trio another 1.8 mm to the right. For this wider gesture allow 3 mm between 11 mm grips, or 5 mm on Guest List to distinguish four lever targets by touch. These are proposed comfort goals.
+
+Axis pitch test · sV1 / sV2 · target 14 mm.
+
+- 12 HP · 7.400 mm · too close
+- 13 HP · 8.660 mm · too close
+- 14 HP · 9.950 mm · too close
+- 15 HP · 11.200 mm · too close
+- 16 HP · 12.475 mm · too close
+- 17 HP · 13.740 mm · too close
+- 18 HP · 15.075 mm · meets target

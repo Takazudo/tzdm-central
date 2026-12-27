@@ -6,7 +6,7 @@ Admit only one. Take ALL high for two edges. Enable four as well as one and rele
 
 A high ASK admits a lane. Empty sockets follow YES up or NO down. Each CLK scans cyclically from the next lane, up to four tests. The winner lights and its V is captured. HIT marks a win, SKIP an empty scan. On SKIP the last lamp, cursor and CV stay put even if that fader moves.
 
-Choose B for short straight fills. Core would require four live permission changes. Resuming from a hidden cursor would repeat one early.
+**Curation.** Choose B for short straight fills. Core would require four live permission changes. Resuming from a hidden cursor would repeat one early.
 
 ## Compare the reach
 
@@ -74,3 +74,15 @@ Rear body area alone needs at least 6 HP. Below the choice, compress x positions
 - 9 HP · same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iASK1 / iASK2 fails column. iASK1 / iASK2 · 0 / 13.68 mm.
 - 10 HP · same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). iASK1 / iASK2 fails column. iASK1 / iASK2 · 0 / 13.68 mm.
 - 11 HP · same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iALL / iRST fails column. iALL / iRST · 3 / 13.68 mm.
+
+### Play spacing
+
+Keep the left lane at 23 mm and the last nominal lane 8 mm from the right edge. The extra split in Keyholes shifts its right trio another 1.8 mm to the right. For this wider gesture allow 3 mm between 11 mm grips, or 5 mm on Guest List to distinguish four lever targets by touch. These are proposed comfort goals.
+
+Axis pitch test · sV1 / sV2 · target 16 mm.
+
+- 12 HP · 9.867 mm · too close
+- 13 HP · 11.547 mm · too close
+- 14 HP · 13.267 mm · too close
+- 15 HP · 14.933 mm · too close
+- 16 HP · 16.633 mm · meets target

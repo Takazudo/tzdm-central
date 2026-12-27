@@ -6,7 +6,7 @@ Set only YES1 and YES3 up. Patch an irregular gate to ASK2 and send CV to a voic
 
 A high ASK admits a lane. Empty sockets follow YES up or NO down. Each CLK scans cyclically from the next lane, up to four tests. The winner lights and its V is captured. HIT marks a win, SKIP an empty scan. On SKIP the last lamp, cursor and CV stay put even if that fader moves.
 
-Use Core for omissions that keep the beat. Unlike Relay it can jump past a silent lane. A switch thrown too late may miss the snapshot.
+**Curation.** Use Core for omissions that keep the beat. Unlike Relay it can jump past a silent lane. A switch thrown too late may miss the snapshot.
 
 ## Compare the reach
 
@@ -73,3 +73,16 @@ Rear body area alone needs at least 6 HP. Below the choice, compress x positions
 - 8 HP · same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iASK1 / iASK2 fails column. iASK1 / iASK2 · 0 / 13.68 mm.
 - 9 HP · same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iASK1 / iASK2 fails column. iASK1 / iASK2 · 0 / 13.68 mm.
 - 10 HP · same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). sV2 / sV3 fails reach. sV2 / sV3 · -0.2356 / 0.1 mm.
+
+### Play spacing
+
+Keep the left lane at 23 mm and the last nominal lane 8 mm from the right edge. The extra split in Keyholes shifts its right trio another 1.8 mm to the right. For this wider gesture allow 3 mm between 11 mm grips, or 5 mm on Guest List to distinguish four lever targets by touch. These are proposed comfort goals.
+
+Axis pitch test · sV1 / sV2 · target 16 mm.
+
+- 11 HP · 8.160 mm · too close
+- 12 HP · 9.867 mm · too close
+- 13 HP · 11.547 mm · too close
+- 14 HP · 13.267 mm · too close
+- 15 HP · 14.933 mm · too close
+- 16 HP · 16.633 mm · meets target

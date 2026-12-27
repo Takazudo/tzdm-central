@@ -6,7 +6,7 @@ Leave IN5 empty and play a pad through BED. Start DARK down at BED. Raise MIX5, 
 
 Start at BED with all MIX faders down. The lamp follows the selected insert after a brief return to dry. Raise its fader for more insert. LAP gives a 2 ms pulse only across 6 → 1.
 
-Feature B for deliberate rests. Unlike Core a missing cable can mute a slice. A mode change also touches every other empty lane, with possible bleed or switching clicks.
+**Curation.** Feature B for deliberate rests. Unlike Core a missing cable can mute a slice. A mode change also touches every other empty lane, with possible bleed or switching clicks.
 
 ## Compare the reach
 
@@ -74,3 +74,17 @@ Rear body area alone needs at least 8 HP. Below the choice, compress x positions
 - 11 HP · same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iIN1 / iIN2 fails column. iIN1 / iIN2 · 0 / 13.68 mm.
 - 12 HP · same bank at reduced pitch, 60.6 mm (architecture/dimensions.mdx · project panel table). iIN1 / iIN2 fails column. iIN1 / iIN2 · 0 / 13.68 mm.
 - 13 HP · same bank at reduced pitch, 65.64 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iIN5 / iIN6 fails column. iIN5 / iIN6 · 3 / 13.68 mm.
+
+### Play spacing
+
+Keep the left lane at 23 mm and the last nominal lane 8 mm from the right edge. The extra split in Keyholes shifts its right trio another 1.8 mm to the right. For this wider gesture allow 3 mm between 11 mm grips, or 5 mm on Guest List to distinguish four lever targets by touch. These are proposed comfort goals.
+
+Axis pitch test · sMIX1 / sMIX2 · target 14 mm.
+
+- 14 HP · 7.960 mm · too close
+- 15 HP · 8.960 mm · too close
+- 16 HP · 9.980 mm · too close
+- 17 HP · 10.992 mm · too close
+- 18 HP · 12.060 mm · too close
+- 19 HP · 13.024 mm · too close
+- 20 HP · 14.060 mm · meets target

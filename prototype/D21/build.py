@@ -49,6 +49,7 @@ def value(m):
 
 def publish(rows):
     from .notes import BANK, NOTES
+    from .scale import guide
     ledger = ["# Which front fits?", "",
               "Both rows of sockets are in reach on Compact. Play puts common cables on the left. "
               "Click a version for the patch, gesture, matched artwork, exact limits and narrower trials. "
@@ -80,8 +81,10 @@ def publish(rows):
         names = ", ".join(f"{v} × {k}" for k, v in tally.items())
         history = json.loads((ROOT/row["width_history"]).read_text())
         lines = [f"# {name} · {variant}", "", "**Physical hold. All playing and bench checks are proposals.**",
-                 "", gesture, "", lamp, "", benefit, "", "## Compare the reach", "", choice, "", reject, ""]
+                 "", gesture, "", lamp, "", "**Curation.** " + benefit, "", "## Compare the reach", "", choice, "", reject, ""]
         if key == "P101-B":
+            for front in ("Compact", "Play"):
+                (ROOT/key/f"{front}-limit.svg").write_text(guide(c, front == "Play"))
             lines += ["[Eight-sector LIMIT guide](../limit.md) · Marking open on both standard drawings.", ""]
         screens = []
         for layout, route in zip(row["layouts"], (low, side)):
@@ -109,6 +112,19 @@ def publish(rows):
                   "Each failure applies to this arrangement only.", ""]
         for r in row["rejections"]:
             lines.append(f"- {r['hp']} HP · {r['why']} {value(r['limit'])} mm.")
+        # Preserve the outside lanes relative to the service stack and right edge.
+        sliders = [p for p in play["parts"] if p["control"].startswith("s")]
+        target = 16 if model == "P104" else 14
+        lines += ["", "### Play spacing", "",
+                  "Keep the left lane at 23 mm and the last nominal lane 8 mm from the right edge. "
+                  "The extra split in Keyholes shifts its right trio another 1.8 mm to the right. "
+                  "For this wider gesture allow 3 mm between 11 mm grips, or 5 mm on Guest List "
+                  "to distinguish four lever targets by touch. These are proposed comfort goals.", "",
+                  f"Axis pitch test · {sliders[0]['control']} / {sliders[1]['control']} · target {target} mm.", ""]
+        for trial in range(hp, play["hp"]+1):
+            pitch = (widths.WIDTHS[trial]-31)/(len(sliders)-1)
+            assert (pitch >= target) == (trial == play["hp"])
+            lines.append(f"- {trial} HP · {pitch:.3f} mm · " + ("meets target" if pitch >= target else "too close"))
         (ROOT/row["comparison"]).write_text("\n".join(lines)+"\n")
         ledger.append(f"| [{key}]({key}/README.md) | {len(c['controls'])} | **{hp}** | {play['hp']} | {old} | "
                       + " | ".join(value(s["reach"]) for s in screens)+" |")

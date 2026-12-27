@@ -6,7 +6,7 @@ Drive a second voice’s gate from PARK. Plug WAIT3 and WAIT4, clock into three 
 
 The lit V fader owns the live CV. A new CLK after an empty lane or NEXT anywhere can reserve another note. HIT follows playback by 1 ms and lasts 2 ms. With a WAIT cable, let that lane hear low after it starts, then a new rise. On overload the queue drains and the last lamp blinks at 4 Hz until reset.
 
-Keep A for sustained harmony. Core’s short HIT cannot hold that voice. Watch for a false release when two occupied lanes touch.
+**Curation.** Keep A for sustained harmony. Core’s short HIT cannot hold that voice. Watch for a false release when two occupied lanes touch.
 
 ## Compare the reach
 
@@ -48,16 +48,16 @@ Actual / required in mm using the [panel screens](../../panel-tools/README.md). 
 | --- | --- | --- |
 | adjacent | iCLK / neighbour · 0.25 / 0.05 | iCLK / neighbour · 2 / 0.05 |
 | body | iWAIT1 / iWAIT2 · 0.15 / 0.1 | iCLK / support · 2.15 / 0.05 |
-| column | iNEXT / iWAIT2 · 29 / 13.68 | iCLK / iRST · 18 / 13.68 |
+| column | iNEXT / iWAIT2 · 28 / 13.68 | iCLK / iRST · 18 / 13.68 |
 | drape | iWAIT3 / sV3 · 14.2505 / 0.1 | iCLK / sV1 · 8.5 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | iWAIT4 WAIT4 / iWAIT3 WAIT3 · 1.116 / 0.05 | oCV CV / iWAIT1 WAIT1 · 3.356 / 0.05 |
-| legend | oCV CV / oCV · 0.6044 / 0.05 | iWAIT1 WAIT1 / iWAIT1 · 0.6116 / 0.05 |
+| label | iWAIT2 WAIT2 / iWAIT1 WAIT1 · 2.116 / 0.05 | oCV CV / iWAIT1 WAIT1 · 3.356 / 0.05 |
+| legend | iWAIT4 WAIT4 / iWAIT3 · 0.372228 / 0.05 | iWAIT1 WAIT1 / iWAIT1 · 0.6116 / 0.05 |
 | motion | sV1 / sV2 · 4.45 / 0.1 | sV1 / sV2 · 8.375 / 0.1 |
 | pitch | sV1 / sV2 · 11.15 / 9.7 | sV1 / sV2 · 15.075 / 9.7 |
-| plug | iWAIT1 / iWAIT2 · 0.105568 / 0.1 | iWAIT1 / iWAIT2 · 5.075 / 0.1 |
+| plug | iWAIT1 / iWAIT2 · 0.446172 / 0.1 | iWAIT1 / iWAIT2 · 5.075 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | iWAIT1 / iWAIT2 · 0.105568 / 0.1 | sV1 / sV2 · 4.075 / 0.1 |
+| reach | sV1 / sV2 · 0.15 / 0.1 | sV1 / sV2 · 4.075 / 0.1 |
 | screw | iRST / M3-2 · 7.53841 / 0.05 | oPARK / M3-2 · 8.5 / 0.05 |
 | span | sV3 / iNEXT · 20.6012 / 0 | sV3 / iWAIT3 · 37.75 / 0 |
 | strip | M3 / rail · 2.495 / 0 | M3 / rail · 2.605 / 0 |
@@ -73,3 +73,17 @@ Rear body area alone needs at least 7 HP. Below the choice, compress x positions
 - 9 HP · same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLK / iRST fails column. iCLK / iRST · 3 / 13.68 mm.
 - 10 HP · same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). iCLK / iRST fails column. iCLK / iRST · 3 / 13.68 mm.
 - 11 HP · same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLK / iRST fails column. iCLK / iRST · 3 / 13.68 mm.
+
+### Play spacing
+
+Keep the left lane at 23 mm and the last nominal lane 8 mm from the right edge. The extra split in Keyholes shifts its right trio another 1.8 mm to the right. For this wider gesture allow 3 mm between 11 mm grips, or 5 mm on Guest List to distinguish four lever targets by touch. These are proposed comfort goals.
+
+Axis pitch test · sV1 / sV2 · target 14 mm.
+
+- 12 HP · 7.400 mm · too close
+- 13 HP · 8.660 mm · too close
+- 14 HP · 9.950 mm · too close
+- 15 HP · 11.200 mm · too close
+- 16 HP · 12.475 mm · too close
+- 17 HP · 13.740 mm · too close
+- 18 HP · 15.075 mm · meets target

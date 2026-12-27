@@ -58,11 +58,11 @@ def paths(model, a, b):
     return lines
 
 
-def panel(key, play, trial=None):
+def panel(key, play):
     number, version = key.split("-")
     n = int(number[1:])
     a, b = version == "A", version == "B"
-    hp = trial or {101: (12, 18), 102: (14, 20),
+    hp = {101: (12, 18), 102: (14, 20),
                    103: (12, 18), 104: (11 if not (a or b) else 12, 16),
                    105: (14, 20)}[n][play]
     w = widths.WIDTHS[hp]
@@ -164,7 +164,12 @@ def panel(key, play, trial=None):
             y, lower = (57, 101) if play else (35, 87)
             put(f"tYES{i}", x, 20 if play else 68, group)
         put(f, x, y, group)
-        bounce = 3 if not play and (count == 5 and len(common) == 6 and i % 2 == 0 or count == 6 and i == 6) else 0
+        bounce = 0
+        if not play:
+            if count == 5 and len(common) == 6 and i % 2 == 0:
+                bounce = 4
+            elif count == 6 and i == 6:
+                bounce = 3
         put(jack, x if play else jack_x[j], lower + bounce, group)
 
     return hp, parts, dict(signal=paths(n, a, b), offsets=offsets, pairs=pairs,
