@@ -74,11 +74,8 @@ function feedback() {
 }
 
 function select(item, module) {
-  if (item !== selected) {
-    selected?.hit.classList.remove('selected')
-    selected = item
-    item?.hit.classList.add('selected')
-  }
+  selected = item
+  view.mark(item)
   view.highlight(item?.part.address ?? null)
   const key = item?.part.address ?? item?.module ?? module ?? null
   if (state().mode === 'physical' && state().selection !== key) session.select(key)
@@ -491,13 +488,14 @@ function render(s) {
       selected = previousSource !== s.source ? null : [...view.items.values()].find(item =>
         item.module === prior.module && (prior.part.address ? item.part.address === prior.part.address : item.part.ref === prior.part.ref))
       if (selected) {
-        selected.hit.classList.add('selected')
+        view.mark(selected)
         view.highlight(selected.part.address)
         if (focused && !switched) focusPart(selected)
       }
     }
     previousSource = s.source
     if (switched) {
+      view.mark(selected)
       view.highlight(selected?.part.address ?? null)
       view.remember(s)
       meters.refresh()

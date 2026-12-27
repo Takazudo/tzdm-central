@@ -77,7 +77,6 @@ export function projections(session, index) {
     const next = layers[state.view]
     const changed = current !== next
     if (changed) {
-      current.world.querySelector('.selected')?.classList.remove('selected')
       next.world.classList.toggle('hide-cables', current.world.classList.contains('hide-cables'))
       // Retain each visited world's layout and paint resources. Reattaching
       // the SVG panels and all controls on every key press competes with audio.
@@ -92,7 +91,7 @@ export function projections(session, index) {
     // remember() already applied the last acknowledged revision to every
     // visited layer. Only a first visit or an edit needs a fresh projection.
     if (!changed || current.revision !== state.revision) current.render(state)
-    if (changed) current.resize()
+    if (changed) current.activate()
   }
   function remember(state) {
     for (const layer of Object.values(layers)) {
@@ -118,7 +117,11 @@ export function projections(session, index) {
       throw reason
     }
   }
-  new ResizeObserver(() => current.resize()).observe(stage)
+  // Both transforms stay valid between actual viewport changes. Switching
+  // alone must not refit the same layout or force synchronous measurement.
+  new ResizeObserver(() => {
+    for (const layer of Object.values(layers)) if (layer.initialized) layer.resize()
+  }).observe(stage)
   return {
     render, remember, prepare,
     // A processor reply can arrive after this layer has left the stage.
@@ -127,7 +130,7 @@ export function projections(session, index) {
     get ports() { return current.ports },
     get wire() { return current.wire },
     ...Object.fromEntries(['slot', 'onStage', 'previewLayout', 'navigate', 'fit', 'reveal', 'edgeScroll',
-      'snapshot', 'saveCamera', 'actual', 'offset', 'highlight', 'face'].map(key =>
+      'snapshot', 'saveCamera', 'actual', 'offset', 'highlight', 'face', 'mark'].map(key =>
       [key, (...args) => current[key](...args)])),
   }
 }
@@ -146,7 +149,7 @@ function projection(session, index, name, world) {
   const views = new WeakMap()
   let width, height, topology, source, camera, wire, previousEdges, focused
   const faces = new Map()
-  let rows, anchors
+  let rows, anchors, marked, revealed
   // Use identical bounds for the displayed rack and its next autosave.
   function measure(rack) {
     if (diagram) return diagramFrame(rack, index, source)
@@ -181,6 +184,7 @@ function projection(session, index, name, world) {
   }
   let frame
   function mount(rack) {
+    marked = revealed = null
     faces.clear()
     world.replaceChildren()
     items.clear()
@@ -377,8 +381,14 @@ function projection(session, index, name, world) {
     const scale = camera.zoom * unit
     const x = cx + (camera.panX - width / 2) * scale, y = cy + (camera.panY - height / 2) * scale
     world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale / (diagram ? 1 : 10) + ')'
-    if (!world.inert) byId('scale').textContent = Math.round(camera.zoom * 100) + '%'
-    if (persist && session.state.mode === 'physical') {
+    if (!world.inert) showScale()
+    if (persist) persistCamera()
+  }
+  function showScale() {
+    byId('scale').textContent = Math.round(camera.zoom * 100) + '%'
+  }
+  function persistCamera() {
+    if (session.state.mode === 'physical') {
       const saved = session.state.active.layout.cameras[name]
       if (saved.zoom !== camera.zoom || saved.panX !== camera.panX || saved.panY !== camera.panY)
         session.camera(name, camera)
@@ -481,17 +491,29 @@ function projection(session, index, name, world) {
     return true
   }
   function reveal(hit, enlarge = false) {
+    if (!enlarge && revealed?.hit === hit && revealed.camera === camera) return
     const rect = hit.getBoundingClientRect(), bounds = stage.getBoundingClientRect(), v = viewport()
     const dx = bounds.x + v.cx - rect.x - rect.width / 2, dy = bounds.y + v.cy - rect.y - rect.height / 2
     if (enlarge || Math.abs(dx) + rect.width / 2 > v.width / 2 || Math.abs(dy) + rect.height / 2 > v.height / 2) {
       navigate(dx, dy, enlarge ? Math.max(1, 48 / Math.min(rect.width, rect.height)) : 1, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 })
     }
+    revealed = { hit, camera }
+  }
+  function mark(item) {
+    if (marked === item) return
+    marked?.hit.classList.remove('selected')
+    marked = item
+    marked?.hit.classList.add('selected')
+  }
+  function activate() {
+    showScale()
+    if (views.get(source)?.fitted) persistCamera()
   }
   function resize() {
     if (views.get(source)?.fitted) fit(true)
     else set(camera)
   }
-  return { items, ports, world, render, remember, prepare, resize, highlight, offset, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
+  return { items, ports, world, render, remember, prepare, resize, activate, mark, highlight, offset, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
     get initialized() { return !!frame },
     get revision() { return revision },
     get wire() { return wire },
