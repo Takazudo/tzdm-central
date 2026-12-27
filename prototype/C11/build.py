@@ -97,8 +97,10 @@ def counts(row):
     p = row["population"]
     ch = p["channels"]
     gaps = {l["mpn"] for l in p["lines"] if any(g["field"]!="assembly" for g in l["gaps"])}
+    fields={"manufacturer evidence","order_code","model","suffix","pinout","key","contacts"}
+    identity={l["mpn"] for l in p["lines"] if any(g["field"] in fields for g in l["gaps"])}
     return [len(row["controls"]),p["fitted"],len(ch),sum(len(a["used"]) for a in ch),
-            sum(len(a["unused"]) for a in ch),len(p["links"]),len(gaps),
+            sum(len(a["unused"]) for a in ch),len(p["links"]),len(gaps),len(identity),
             sum(l["qty"] for l in p["lines"] if l["assembly"]=="unresolved"),
             *[round(m["result"],2) for m in row["calculations"][-3:-1]]]
 
@@ -168,9 +170,9 @@ def main(check):
 
 Follow a version to its playing states, signal path, controls, limiting calculations, package table and rejection experiment. Each row describes one instrument. A and B independently change Core. Compact and Play use the same population.
 
-**Physical hold. Hardware tests NOT RUN.** Rail estimates are continuous mA. Open counts distinct MPNs with unresolved questions beyond assembly. Route counts individual parts awaiting process confirmation. Neither number describes stock.
+**Physical hold. Hardware tests NOT RUN.** Rail estimates are continuous mA. Open counts distinct MPNs with unresolved questions beyond assembly. Identity counts the subset with manufacturer, order, model, suffix, pin, key or contact evidence gaps. Route counts individual parts awaiting process confirmation. Neither number describes stock.
 
-"""+table(["Study","Name","Front","Fitted","IC","Used","Parked","Pairs","Open","Route","+12","−12"],summary)+"""
+"""+table(["Study","Name","Front","Fitted","IC","Used","Parked","Pairs","Open","Identity","Route","+12","−12"],summary)+"""
 
 [Engineering notes and reuse limits](engineering.md) · [Interface manifest](interfaces.json) · [Version records](records.json) · [Recipe plans](recipes.json)
 

@@ -2,6 +2,7 @@
 import csv
 import json
 import re
+from itertools import product
 from copy import deepcopy
 from math import exp, log
 from collections import Counter
@@ -78,10 +79,16 @@ class State:
         self.logic={}
         self.reg={}
         self.state={}
+        self.switches={}
         names=set()
         for a in row["population"]["channels"]:
             for s in a["used"]:
                 f=s["function"]
+                switch=re.fullmatch(r"(.+) through switch high on (\w+) to (.+)",f)
+                if switch:
+                    src,enable,dest=switch.groups()
+                    assert (src,dest) not in self.switches
+                    self.switches[src,dest]=enable
                 gate=re.fullmatch(r"(\w+) = NAND\((\w+), (\w+)\)",f)
                 ff=re.fullmatch(r"(\w+) samples (\w+) on tick rise. /CLR (\w+), /PRE high, complement (\w+)",f)
                 if gate:
@@ -105,6 +112,9 @@ class State:
         a,b=self.logic[n]
         return not (self.value(a) and self.value(b))
 
+    def closed(self,src,dest):
+        return self.value(self.switches[src,dest])
+
     def step(self,num=6,**values):
         self.inputs.update(values)
         for _ in range(num):
@@ -127,6 +137,34 @@ def exercise(row):
             assert m.value("DELAYED")
         m.step(GATE=False)
         assert not m.value("START")
+    if k.startswith("P052"):
+        # Vary the actual shot levels independently of their unqualified RC widths.
+        for add,remove,clear,above,zero in product([False,True],repeat=5):
+            sub=remove and k.endswith("-A")
+            m.inputs.update(add=add,notadd=not add,remove=sub,notremove=not sub,
+                            CLEAR=clear,above=above,zero=zero,near=True,overMark=True)
+            positive=add and not (above or clear or sub)
+            assert m.closed("sourcelimited","bucket")==positive
+            assert m.closed("source","GND")!=positive
+            assert m.closed("catchIn","bucket")== (above and not clear)
+            assert m.value("LIMIT")== (not zero and not clear)
+            if k.endswith("-A"):
+                negative=sub and not (add or zero or clear)
+                assert m.closed("sinklimited","bucket")==negative
+                assert m.closed("sink","GND")!=negative
+            if k.endswith("-B"):
+                assert m.value("show")!=clear
+    if k.startswith("P053"):
+        for key,reset,zero,copy,mode in product([False,True],repeat=5):
+            copy=copy and k.endswith("-B")
+            m.inputs.update(GATE=key,RESET=reset,ZERO=zero,notZERO=not zero,
+                            COPY=copy,notCOPY=not copy,LAST=mode,INVERT=mode)
+            assert m.closed("ageInput","ageStore")== (key and not (reset or zero or copy))
+            assert m.closed("agedump","GND")== (zero or reset)
+            assert m.closed("fastRise","ENVE")== (key and not reset)
+            if k[-1] in "AB":
+                assert m.closed("effectiveAgeleg0","effectiveAgetap")==mode
+                assert m.closed("effectiveAgeleg1","effectiveAgetap")!=mode
     if k.startswith("P054"):
         m.step(GATE=True,peak=True,WAIT=True,REPEAT=True,separated=True)
         assert m.value("fall")
@@ -191,7 +229,7 @@ def main():
         audit(row,identities[k],manifest[k],plans[k])
         exercise(row)
     limits()
-    print("PASS 15 populations, 153 controls, 105 rejected mutations, clocked paths and calculated limits. Hardware NOT RUN.")
+    print("PASS 15 populations, 153 controls, 105 rejected mutations, 192 charge and age cases, clocked paths and calculated limits. Hardware NOT RUN.")
 
 
 if __name__=="__main__":
