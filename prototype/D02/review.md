@@ -1,6 +1,6 @@
 # Comparing the fronts under patch leads
 
-**Writer review of the artwork at `50350e615f18792359ff21a22f9c675e485363bb`. Independent review required.** The circuits and shared checks come from `e3086031935ee513bf7dfa60be53a52b2f46f6e8`. Physical development remains on hold. No bench, paper, cable or hand tests have run.
+**Writer review of the artwork at `2f0d073631ac0716033ec451aca41a12630455fc`. Independent review required.** The circuits and shared checks come from `499e2dc60b581d6f4444c25224964b96a2371773`. Physical development remains on hold. No bench, paper, cable or hand tests have run.
 
 ## What the drawings show
 
@@ -30,13 +30,47 @@ The earlier single-character 0 left 0.024 mm against its own lever sweep, below 
 
 The following are additional failures at the next smaller width, alongside the worst deficits in each guide. Core and A at 8 HP overlap the NOW and AGE1 finger envelopes by 0.9517 mm. B at 9 HP overlaps the CLEAR plug and MIN grip by 1.100512 mm. Both require a positive 0.1 mm gap. At 13 HP on Play Core and A the CLEAR plug leaves only 0.0064 mm to the neighbour. At 14 HP on Play B it leaves 0.0438 mm. Both fall short of 0.05 mm.
 
-The earlier 12 study files and 96 SVGs match `636dfa46a61ecde1f26ed5f5759db98c3659ed40` byte for byte. All earlier positions, signal paths, grip pairs, numerical limits and width trials remain unchanged. Only the P008 Core and A circuit digests changed within those 12 records. Their HIT descriptions now come directly from the clocked-move interfaces. B alone includes a forced return.
+## Where the cords can hang
+
+Patch the lower tier first. Bring the upper leads forward of the lower plug bodies before letting them drop. Lift the bundle for access to each lower jack. This route needs a depth test. The overlay checks names and hand travel under straight cords and excludes cord contact with plugs.
+
+For adjacent Ø10 mm plugs, the projected opening equals the pitch minus 10 mm. The following Compact combinations illustrate why the upper leads cannot be assumed to pass through the lower row. Each guide calculates its own closest lower pair from the jack centres.
+
+| Version | Lower plugs | Pitch in mm | Opening in mm | Shortfall for a 4 mm cord (mm) |
+| --- | --- | --- | --- | --- |
+| P006-A | CV and OPP | 13.7 | 3.7 | 0.3 |
+| P006-B | CLK and CV1 | 10.1 | 0.1 | 3.9 |
+| P007-Core, A and B | ACC and BEAT | 13.7 | 3.7 | 0.3 |
+| P008-Core and B | CV and HIT | 12.7 | 2.7 | 1.3 |
+| P009-B | CV and NEAR | 10.6 | 0.6 | 3.4 |
+| P010-A | HOME and MOVE | 12 | 2 | 2 |
+| P010-B | HIGH and SUM | 12 | 2 | 2 |
+
+On P006-B a centred cord would overlap each adjacent plug by 1.95 mm in projection. On P010-A five outputs leave four interior openings. None admits the proposed cord at plug depth. With a complete patch, check bend radius, strain relief, insertion and removal access, then sight the lower names from the playing position. Keep the front on hold if any lead must kink or cover a control. A wider opening on another front does not prove access either.
+
+## Fork Map feedback
+
+Compare P008-A with the earlier artwork at `0deb066cccb9d80e0671064310075f2730e29bc4`. Both drawings now send V1, V2, V3 and V4 through the decision path to LEAP. SELF selects the departing stage’s internal level plus BIAS in CV mode. EXT uses PATH. V2 remains the paired reach example. Removing a single feedback path failed the builder check for each stage on each arrangement.
+
+In Compact the diagonal contours below V1 and V3 now converge toward LEAP. Play gains a smaller enclosed contour between V1 and V2 and new diagonals below V3. Both views retain the CUT columns, BIAS signs and centre mark. The two cutouts are unchanged. The contour pattern shows the combined paths. Read the [signal diagram](../C02/P008-A.md) to follow a particular departure.
+
+## Holding the timing column still
+
+The standard width tables scale every x coordinate. The supplementary trials fix the incoming stack at 5.4 mm and scale only the remaining x coordinates. All three Sorted Arpeggio trials passed the full renderer. I compared each with its illustrated Play front in Chromium at 4 px/mm, using bare, cut, plugged and print views. The clock stack remains in place while the outer notes move inward.
+
+| Version | Trial HP | Limiting grip | Trial gap in mm | Illustrated Play HP | Play gap in mm |
+| --- | --- | --- | --- | --- | --- |
+| P006-Core | 13 | NOTE1 and NOTE2 | 2.5359 | 14 | 3.6 |
+| P006-A | 13 | NOTE1 and NOTE2 | 2.5359 | 14 | 3.6 |
+| P006-B | 14 | SPAN and SOURCE | 0.5105 | 15 | 1.5 |
+
+Keep the illustrated Play widths for the extra finger room. At 12 HP on Core and A, NOTE4 overlaps the neighbour by 0.3644 mm. At 13 HP on B, SPAN and SOURCE grips overlap by 0.5105 mm. The same fixed-column method fails on Peak Loop at 13 HP for Core and A and 14 HP for B. RESET lettering reaches the GAIN1 opening at 0.00 mm. The 15 Compact selections and their rejection history stand.
 
 ## Reproduction and limits
 
 - The 211 assignments across the 15 alternatives reconcile with 100 HYCW-PJ301CM-146B jacks, 67 PTL30-10R0-103B2 faders, 22 2MS1T1B1M2QES-5 levers, 21 PTV09A-4025F-B104 continuous controls and one PTV09A-4225F-B103 centre click. Each front joins back to the corresponding C02 physical instances and separate finish rows. These counts include mutually exclusive alternatives.
 - The 15 pairs produce 120 SVG views. The artist and the planar checks passed for both arrangements in each pair. There were 72 failed Compact trials and 148 failed Play trials. An opaque straight lead crossed no control legend. A curved lead can still hide letters, particularly around the left stack. The amber hand bands do not simulate three-dimensional fingers.
-- Chromium 156.0.8078.79 loaded all 15 pairs with 15 reference drawings at 1440 × 900 and 390 × 844, light and dark. All four views decoded in each case. The 48 light desktop captures for the earlier pairs matched the previous review byte for byte. Keyboard focus, switching versions and views, hash reload, scrolling across the reference strip and returning from the two documentation links worked. The comparison strip scrolled independently. The document stayed within the viewport. The narrower phone viewport requires panning to see both sides of Fork Map A in Play.
+- Chromium 156.0.8078.79 loaded all 15 pairs with 15 reference drawings at 1440 × 900 and 390 × 844, light and dark. All four views decoded in each case. Of 60 light desktop comparisons, 57 matched the earlier captures byte for byte. Only P008-A bare, plugged and print changed. All 30 cutouts and all calculated grip margins match the previous draft. Keyboard focus, switching versions and views, hash reload, scrolling across the reference strip and returning from the two documentation links worked. The comparison strip scrolled independently. The document stayed within the viewport. The narrower phone viewport requires panning to see both sides of Fork Map A in Play. Panning to the right brought SELF and BIAS into view in both themes while the document stayed at 390 px.
 - The expected 4 px/mm produced 514 px panel heights and 600 px scale sheets. Fork Map A widths were 283.1875 and 425.1875 px, within 0.02 px of the expected 283.2 and 425.2. All 30 sheets in each run resolved to 128.5 mm metal height and a 50 mm reference within 0.1 CSS px at 96 px/in. Print emulation hid the module references. Verify the physical line before any paper assessment.
 - Graphite supplied the foreground, background, accent and muted tokens. The computed foreground/background pairs were RGB (58,65,70) on (242,243,242) and (211,213,217) on (36,38,41). The panel grounds stayed black. Compared full-width and phone captures of the proposals, the reference strip, `/docs/panels/` and `/docs/project/`. Both reference pages opened their mobile sidebar and returned on Escape. The existing module filter is at `/docs/playground/`. An unmatched term displayed the empty result and clearing it restored 15 families.
-- The build has no `/docs/prototype/` route. It returned 404 in all four sessions. Site integration, detail links, set selection and export review remain open. This study changes no public route, navigation, stylesheet, breakpoint or existing panel.
+- The build returned 404 for `/docs/prototype/` and the proposed `/docs/prototype/p008-a/` detail path in all four sessions. Site integration, detail links, set selection and export review remain open. This study changes no public route, navigation, stylesheet, breakpoint or existing panel.
