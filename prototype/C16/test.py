@@ -4,13 +4,14 @@ import json
 import math
 from collections import Counter
 from copy import deepcopy
+from .regression import package_test, release, wire, insert, reject_bypass
 from .build import ROOT, API, main, catalog, check_circuit
 
 EXPECTED = {
-    76: ((248,254,262),(34,34,35),(12,12,12)),
-    77: ((219,226,242),(23,23,25),(11,12,12)),
+    76: ((246,252,260),(32,32,33),(12,12,12)),
+    77: ((224,231,247),(22,22,24),(11,12,12)),
     78: ((182,189,190),(12,12,12),(10,12,10)),
-    79: ((244,263,255),(26,30,26),(10,11,11)),
+    79: ((244,259,286),(26,28,30),(10,11,11)),
     80: ((266,282,285),(30,31,31),(10,11,11))
 }
 
@@ -45,11 +46,15 @@ def audit(row,i,front):
     assert len([a for a in csv_rows if a["role"]=="output limit"])==sum(c.startswith("o") for c in i["controls"])
     assert all(a["gaps"] and a["evidence"] for a in csv_rows)
     assert row["calculations"][-1]["result"]>0
+    functions=[u["function"] for a in channels for u in a["used"]]
+    package_test(channels,s)
     if s==76:
+        release(functions,by_id)
         request=next(u["function"] for a in channels for u in a["used"] if u["function"].startswith("request samples"))
-        assert ("on TOE rise" in request)==(v=="A")
+        assert ("on TOE rise" if v=="A" else "on notGATE rise") in request
         assert ("dampCVtop" in ledger)==(v=="B")
     elif s==77:
+        wire(functions,by_id,v)
         assert ("SKINsafe" in ledger)==(v=="A")
         assert ("raspenvC" in ledger)==(v=="B")
     elif s==78:
@@ -57,23 +62,19 @@ def audit(row,i,front):
         assert ("GP5" in row["behavior"]["processing"])==(v=="A")
     elif s==79:
         assert ("settledC" in ledger)==(v=="A")
-        assert ("RETURNsafe" in ledger)==(v=="B")
+        assert ("returnSense" in ledger)==(v=="B")
+        if v=="B":
+            insert(functions,by_id)
     else:
         assert all(n+"peakC" in ledger for n in ("ONE","TWO","THREE","FOUR"))
         assert ("boostfb" in ledger)==(v=="A")
         assert ("Lspillin" in ledger)==("Rspillin" in ledger)==(v=="B")
+    reject_bypass(key,functions,by_id)
     print(key,len(front),p["fitted"],len(channels),len(p["links"]),row["calculations"][-1]["result"])
 
 
 def arithmetic():
     # Nominal event counts only. Reject accidental interaction between duration and scheduling.
-    pitch=[159.155*10**(-(.47-.047*(2.5+.982*min(5,(t-.007)*5)))/.66)
-           for t in (.02,.1,.5,1,1.2,1.5)]
-    assert all(x<y for x,y in zip(pitch,pitch[1:5])) and pitch[4]==pitch[5]
-    assert 5*22/1022 < 5*51/1051
-    crests=[2*math.exp(-n/7) for n in range(80)]
-    counts=[sum(x>(250*i+255)/1051 for x in crests) for i in range(11)]
-    assert counts==sorted(counts,reverse=True) and counts[0]>counts[-1]==0
     for load in (1,8):
         for cup in (False,True):
             times=Counter()
@@ -97,7 +98,7 @@ def arithmetic():
         gap=(dial/20+5*22/122)/2
         spans=[-50*math.log(1-gap/(5+v/2)) for v in (0,2.5,5)]
         assert spans[0]>spans[1]>spans[2]>1.54
-    print("PASS · release saturation, crest count, one/eight grain bounds, tee stability, spacing and compression")
+    print("PASS · six duplicate drivers and seven path faults rejected, prior-note and aperture history, bipolar crests, full normal decay and cutoff, grain bounds, tee stability, spacing and compression")
 
 
 def mutations(r,i,plan):

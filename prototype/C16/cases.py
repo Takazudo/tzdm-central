@@ -68,10 +68,10 @@ CASES={
 "First mode reverses, LATE follows the second within 0.2 ms of its excitation and a mid-pair switch affects only the next pair."),
 "P079-B":(
 "Patch a sustained tone to RETURN. Move PLACE inward until a short slice of that tone just follows the edge.",
-"RETURN replaces the internal body by switched normal. Even the normal passes through a seven millisecond window. TUNE and WOOD lose influence when patched.",
+"Empty RETURN selects the full internal decay. A plug replaces it with a softened seven millisecond external slice. TUNE and WOOD then lose influence.",
 "External DC or a switching click may mask the intended slice.",
-"Compare open, grounded and 1 V peak 1 kHz RETURN at minimum gap. Sweep TUNE and WOOD while patched and inspect leakage.",
-"One 5…9 ms window after the edge. Grounded return removes the late knock. Outside the window require below −40 dB of the test tone after settling."),
+"Mute for insertion and allow 100 ms. Compare empty LATE to Core at full TAIL and TUNE through 27 ms. Try ground, 1 V DC and a 1 V peak 1 kHz tone at four phases. Scope both sides of closure while sweeping WOOD and TUNE.",
+"Empty decay matches Core within 5% with no step at 7 ms. Ground silences the knock. Require one 5…9 ms command, <10 mV step in 1 µs on DC at closure and tone below −40 dB after 1 ms."),
 "P080-Core":(
 "Set ONE and THREE high and mute the others. Listen to BURST before bringing up the room decay in CLAP.",
 "Restart discards old contours. The diffuse gate occurs one spacing after FOUR even if FOUR is silent.",

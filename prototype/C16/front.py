@@ -40,7 +40,7 @@ FUNCTION = {
         **{n:"Set the peak of tap "+str(i)+" independently" for i,n in enumerate("ONE TWO THREE FOUR".split(),1)})
 }
 GATES = {"GATE","TOE","CUT","HIT"}
-NORMALS = {"SKIN":"SHELL via 1.5 kΩ", "RETURN":"bodyMix via 1.5 kΩ"}
+NORMALS = {"SKIN":"SHELL via 1.5 kΩ", "RETURN":"contact sense selects full bodyMix decay when empty"}
 
 
 def panel(b):
@@ -62,8 +62,23 @@ def panel(b):
         args={}
         if p=="i":
             normal=NORMALS.get(n,"0 V")
-            if n in NORMALS:
-                src="SHELL" if n=="SKIN" else "bodyMix"
+            if n=="RETURN":
+                # Detect the contact itself. Tip voltage never decides whether an inserted plug is silent.
+                args=dict(normal=normal,reason="Separate plug detection keeps the natural unpatched decay outside the external window")
+                for key,val,ends in (
+                    ("returnSense","R1M","RETURN TN to plugPlus"),
+                    ("returnBiasA","R100","+REF to plugBias"),
+                    ("returnBiasB","R100","plugBias to plugPlus"),
+                    ("returnFilter","C10","plugPlus to GND"),
+                    ("returnTop","R4","+REF to plugMinus"),
+                    ("returnFoot","R100","plugMinus to GND"),
+                    ("returnPull","R10","5V to plugSense")):
+                    stress={"returnSense":20,"returnFilter":12}.get(key,6)
+                    b.rc(key,val,ends,stress,"hands")
+                b.job("cmp","plugSense open collector, + plugPlus and − plugMinus","hands")
+                routes["hands","time","5 V contact sense"].append("plugSense")
+            elif n=="SKIN":
+                src="SHELL"
                 b.rc(n+"safe","R15",src+" to "+n+" normal feed",24)
                 routes["path","hands","isolated normal"].append(n+"TN")
                 args=dict(normal=normal,reason="Plug insertion must replace "+src+" even for a silent cable")

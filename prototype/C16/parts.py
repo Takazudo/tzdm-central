@@ -1,4 +1,5 @@
 """Use the pilot logic library and the reviewed analog voice and low-current candidates."""
+import re
 from prototype.C07.parts import Voice, API, DEV
 from prototype.C09.parts import choose
 from .front import panel
@@ -7,7 +8,7 @@ PATHS={
 76:("Turn elapsed gate time into a second pitch","Start the age ramp and ring the low mode. Capture the ramp before sounding the softer reply.",
     "Saturated OTA current, stopped memory, quadrature integrators, noise gate","Arm one reply per rise","heel, reply, STOP, secondary mode","full"),
 77:("Separate shell motion from wire threshold","Ring once, detect positive crests, reopen only the noise path.",
-    "Damped two-integrator mode, precision half-wave peak detector, VCA returns","Qualify hits and threshold crossings","kick, bend enable, wire pulse, STOP","above"),
+    "Damped two-integrator mode, buffered, level-shifted crest detector, VCA returns","Qualify hits and threshold crossings","kick, bend enable, wire pulse, STOP","above"),
 78:("Convert collisions into a coloured pulse train","Smooth the PWM stream, reject DC and translate TICK to a patch pulse.",
     "Two buffered poles, active high-pass and gain","Schedule a bounded independent lifetime per grain","GP8 PWM, GP9 marker","none"),
 79:("Excite edge and body modes","Measure the delay then route two independent strikes.",
@@ -27,6 +28,9 @@ class Drum(Voice):
         self.fast=set()
         self.digital=self.s==78
         purpose,action,core,events,forward,back=PATHS[self.s]
+        if self.s==79 and self.v=="B":
+            core+=", plug selection and a filtered external gain window"
+            forward+=", plugged, notwindow"
         self.block("rack","engine","power","Protect both rails and establish local references",
             "Provide ±11.3 V assumed, ±5 V references and regulated logic","Keyed feed, separate fuses and diodes, reservoirs and filtered supplies")
         self.block("hands","front","mixed","Read the playing surface","Preserve the listed normals on unpatched tips",
@@ -61,7 +65,34 @@ class Drum(Voice):
     def number(self,title,formula,result,units,condition):
         self.math.append(dict(subject=title,formula=formula,result=round(result,6),units=units,assumptions=condition))
 
+    def park_logic(self):
+        # Collect actual consumers. A timer's own timing components do not load Q.
+        uses={"UP"}
+        for (block,family),jobs in self.jobs.items():
+            for desc in jobs:
+                if family in ("time","ff","nand"):
+                    desc=desc.split(" ",1)[1].split(", inverse ")[0].split(", complement ")[0]
+                uses.update(re.findall(r"\w+",desc))
+        for x in self.plan["local"]:
+            ends=x["need"]["terminals"]
+            if "RXCX" not in ends:
+                uses.update(re.findall(r"\w+",ends))
+        # Let the package allocator ground the inputs of wholly unneeded gates.
+        gates=self.jobs["time","nand"]
+        gates[:]=[g for g in gates if g.split()[0] in uses]
+        for family in ("time","ff"):
+            jobs=self.jobs["time",family]
+            for idx,desc in enumerate(jobs):
+                q,bar=desc.split()[0],desc.split()[-1]
+                if q not in uses:
+                    desc+=", Q open"
+                if bar not in uses:
+                    desc+=", /Q open"
+                jobs[idx]=desc
+
     def pack(self):
+        if self.s in (76,77,79):
+            self.park_logic()
         # Isolate slow buffers from the resonator quad. Never mutate the common pin table.
         for block in ("hands","path","time"):
             jobs=self.jobs.pop((block,"amp"),[])
@@ -141,8 +172,13 @@ class Drum(Voice):
         switch="stopped" if name=="age" else cmp
         self.mux(name+" source",self.neg(switch),name+" node")
         self.mux(name+" source",switch,"GND")
-        self.rc(name+"discharge","R15",name+" clear to ground",12)
-        self.mux(name+" node",clear,name+" clear")
+        if name=="age":
+            for branch in ("A","B","C"):
+                self.rc("ageDump"+branch,"R1","age clear "+branch+" to ground",5.25)
+                self.mux("age node",clear,"age clear "+branch)
+        else:
+            self.rc(name+"discharge","R15",name+" clear to ground",12)
+            self.mux(name+" node",clear,name+" clear")
         if cap=="precision":
             self.part(name+"C","path","laneStore","passive","Elapsed time",name+" node to ground",limits={"V":50},stress=12)
         else:

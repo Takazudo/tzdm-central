@@ -30,14 +30,16 @@ def strike(b,name,request,clear="RUN",r="R100",c="C10"):
 def heel(b):
     # Capture the release request on its edge. A contact change is never a clock.
     b.timer("heel","GATE","R100","C100")
+    # Register the dual-output timer before asking for its physical /Q.
+    releaseReady=b.both("RUN",b.neg("heel"))
+    strike(b,"reply","request",releaseReady,"R22","C100")
     b.reg("armed","5V","GATE",b.both("RUN",b.neg("reply")))
     b.reg("enabled","LIFTOn","GATE")
     event="TOE" if b.v=="A" else b.neg("GATE")
-    b.reg("request",b.both("armed","enabled"),event,b.both("RUN",b.neg("heel")))
+    b.reg("request",b.both("armed","enabled"),event,releaseReady)
     # Re-arm the request FF on the next strike. One reply per GATE.
-    strike(b,"reply","request",b.both("RUN",b.neg("heel")),"R22","C100")
-    b.reg("secondary","5V","reply",b.both("RUN",b.neg("heel")))
-    b.reg("stopped","5V","full",b.both("RUN",b.neg("heel")))
+    b.reg("secondary","5V","reply",releaseReady)
+    b.reg("stopped","5V","full",releaseReady)
     b.ramp("age",b.either("STOP","heel"),["R1M","R1M"],"+REF","full","C1u")
     b.store("stored","age","reply","precision")
     # Summing amplifier: 0.47 − 0.047(BASE + excursion).
@@ -50,8 +52,8 @@ def heel(b):
         b.diff("damping","fallCV","dampCV")
     b.timer("down",b.neg("heel"))
     b.timer("upRaw",b.neg("reply"))
-    up=b.both("upRaw","secondary")
-    b.gate(b.neg(up),b.neg(up),"UP")
+    inhibit=b.gate("upRaw","secondary")
+    b.gate(inhibit,inhibit,"UP")
     # Block spurious falling edges until a qualified pulse has finished.
     first=b.both("down",b.neg("secondary"))
     second="UP"
@@ -69,15 +71,18 @@ def heel(b):
     b.gate_signal("tap","edged",second)
     b.invert("DRUM",[("body","R20"),("knock","R51"),("tap","R100")],"R51")
     t=.5 if b.v=="Core" else .8 if b.v=="A" else .35
-    age=min(5,5*(t-.007))
-    b.number("Stored age",f"min(5,5 × ({t} − .007))",age,"V","Nominal 5 µA and 1 µF at the sample edge. Allow 1.54 ms acquisition")
+    age=min(5,.00225+5*(t-.007))
+    b.number("Stored age",f"min(5,.00225 + 5 × ({t} − .007))",age,"V","Nominal 5 µA and 1 µF at the sample edge. Allow 1.54 ms acquisition")
     b.number("Reply frequency",f"159.155 × 10^(−(.47 − .047 × (2.5 + .982 × {age}))/ .66)",
              1/(2*pi*.001)*10**(-(.47-.047*(2.5+.982*age))/.66),"Hz","BASE halfway, SPAN full, 350 Ω on resistance estimate")
     d=5/6-(.982*5*4.7/104.7 if b.v=="B" else 0)
     b.number("Decay time",f"100 / (1 + 10 × 10^(−{d:.5f}/.66))",100/(1+10*10**(-d/.66)),"ms",
              "FALL full, DAMP full when fitted. 1 MΩ leakage parallel to variable conductance")
-    b.number("Age reset residue","5 exp(−7/1.85) + .00925",5*exp(-7/1.85)+.00925,"V",
-             "Worst nominal transition from full with bias still applied. Short gates need a monotonicity test")
+    b.number("Age reset residue","2.25 + (5000 − 2.25) exp(−7/.45)",2.25+(5000-2.25)*exp(-7/.45),"mV",
+             "Three separate 1 kΩ + 350 Ω dump paths. Includes the 5 µA bias during reset")
+    b.number("Worst previous-note contribution","5250 exp(−6/((1.001+.5) × 1.1/3))",
+             5250*exp(-6/((1.001+.5)*1.1/3)),"mV","Conditional bounds of 6 ms minimum, 1.1 µF maximum, 500 Ω per switch. Verify over temperature")
+    b.number("Discharge branch peak","5.25/.999",5.25/.999,"mA","Zero switch resistance bound per branch. Local capacitor impulse, separate from continuous rack estimate")
 
 
 def wire(b):
@@ -101,8 +106,15 @@ def wire(b):
     b.rc("loadR","R22","crest to GND",12)
     b.div("wireFloor","WIRE","R100","R100")
     b.div("wireTrip","wireFloor","R51","R1M","+REF")
-    b.comparator("above","crest","wireTrip")
-    b.rc("hysteresis","R1M","above to crest",6)
+    # Buffer the signed standby lobe, translate both comparator pins and feed back only after isolation.
+    b.amp("detected","crest")
+    for node,src in (("wirePlus","detected"),("wireMinus","wireTrip")):
+        b.rc(node+"Signal","R100",src+" to "+node,20)
+        for j in (1,2):
+            b.rc(node+"Bias"+str(j),"R51","+REF to "+node,6)
+    b.comparator("above","wirePlus","wireMinus")
+    b.rc("hystA","R1M","above to wireFeedback",6)
+    b.rc("hystB","R1M","wireFeedback to wirePlus",6)
     b.timer("burst","above","R100","C10")
     b.noise()
     b.filter("bright","white","R10","C10",True)
@@ -117,8 +129,15 @@ def wire(b):
     b.invert("SNARE",terms,"R51")
     b.number("Settled frequency","338.63 × 10^(−(.46078 − .1175)/.66)",
              1/(2*pi*.00047)*10**(-(5*4.7/51-.1175)/.66),"Hz","Half TUNE after bend dies")
-    b.number("Detector threshold","(1000 × 1.25 + 255)/1051",1505/1051,"V","WIRE halfway, compare a 2 V crest with the threshold")
-    b.number("Tail window","τ ln(2/1.432)",100/(1+10*10**(-(5/6)/.66))*log(2/(1505/1051)),"ms",
+    gain=200/51
+    trip=1505/1051
+    rise=trip+.05*(trip+5*gain)/(1+gain)
+    b.number("Comparator low excursion","(−2.5 + 5 × 200/51)/(1 + 200/51 + .05)",(-2.5+5*gain)/(1+gain+.05),"V",
+             "−5 V shell, standby half, collector low. SKIN at −3 V has still more margin")
+    b.number("Crest rising threshold","T + .05 × (T + 5 × 200/51)/(1 + 200/51)",rise,"V",
+             "T = 1505/1051 V at half WIRE. Collector low, feedback isolated from shell")
+    b.number("Crest falling threshold","rising − 5 × .05",rise-.25,"V","Ideal 5 V high, zero low")
+    b.number("Tail window",f"τ ln(2/{rise:.5f})",100/(1+10*10**(-(5/6)/.66))*log(2/rise),"ms",
              "2 V starting shell, RING full. For SKIN use an external copy of this decay")
     b.number("Wire time constant",("1000" if b.v=="B" else "51")+" kΩ × 100 nF",100 if b.v=="B" else 5.1,"ms",
              "Slow branch when fitted. Gain falls exponentially in control volts, not linearly in elapsed time")
@@ -181,8 +200,8 @@ def twin(b,n,r,src):
 def rim(b):
     b.timer("first","HIT","R100","C1")
     b.timer("blank","HIT","R100","C10")
-    b.reg("pending","5V",b.neg("blank"),b.both("RUN",b.neg("second")))
     b.timer("second",b.both("pending","due"),"R100","C1")
+    b.reg("pending","5V",b.neg("blank"),b.both("RUN",b.neg("second")))
     b.diff("distance","+REF","PLACE")
     b.div("gapMix","distance","R100","R100","GAP")
     b.div("limit","gapMix","R10","R1M","+REF")
@@ -212,9 +231,19 @@ def rim(b):
     b.tia("bodyMix")
     body="bodyMix"
     if b.v=="B":
-        b.timer("window","second","R100","C100")
-        b.gate_signal("insert","RETURN","window")
-        body="insert"
+        b.delay("plugSense","plugged","R100","C100")
+        strike(b,"window","second",b.both("RUN","plugged"),"R100","C100")
+        # Only the external audio traverses this smoothed gain window. Select the internal decay directly at rest.
+        b.filter("windowShape",b.neg("window"),"R10","C100")
+        b.div("insertVC","windowShape","R100","R100")
+        b.cell("external","RETURN","insertVC","externalInvsum")
+        b.tia("externalInv")
+        b.invert("externalAudio",[("externalInv","R51")],"R51")
+        body=b.swap("insert","bodyMix","externalAudio","plugged")
+        b.number("Empty RETURN sense","5 × 2/2.2",5*2/2.2,"V","TN closed to the 1 MΩ tip load. With a plug the sense rises to +REF independently of audio")
+        b.number("Detection threshold","5 × 100/104.7",5*100/104.7,"V","Allow 100 ms for insertion and contact settling before HIT")
+        b.number("Internal return gain","1000/(1000 + 1.5 + .35)",1000/1001.85,"ratio","Held through the complete decay. At 7 ms the 8.99 ms envelope still has 46% left")
+        b.number("External attenuation after close","−2.5 × (1 − exp(−1))/.033",-2.5*(1-exp(-1))/.033,"dB","One millisecond after window ends, ideal 5 V control with 1 ms filter")
     if b.v=="A":
         b.swap("LATE",body,"edgeband","flip")
     else:

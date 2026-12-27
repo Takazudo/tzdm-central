@@ -62,7 +62,7 @@ def budget(b,p):
     cmp=.8*parts["LM393BIPWR"]
     ref=.625*n+.063*parts["PTV09A-4025F-B104"]+1.2
     lamps=2.31*n
-    out=1.21+.18+1.13*gates+.53*(len(b.jobs["path","cmp"])+int(any(c.startswith("t") for c in b.ids) and not b.digital))+10*parts["NOISE2"]+2.5
+    out=1.21+.18+1.13*gates+.53*(len(b.jobs["path","cmp"])+len(b.jobs["hands","cmp"])+int(any(c.startswith("t") for c in b.ids) and not b.digital))+10*parts["NOISE2"]+2.5
     feed=out+9
     cpu=4.5*65/(11.3*.8)+4 if b.digital else 0
     plus=analog+cmp+ref+1.2+lamps+feed+cpu+6
