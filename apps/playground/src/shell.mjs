@@ -5,6 +5,7 @@ import { createSession } from '@tzdm/editor/session'
 import { adjust } from '@tzdm/editor/commands'
 import { createAudioPort } from '@tzdm/web-audio/session'
 import { byId, rackView, valueText } from './rack.mjs'
+import { pickup, plugs } from './plugs.mjs'
 import { gestures } from './gestures.mjs'
 import { notes } from './notes.mjs'
 
@@ -23,14 +24,15 @@ const stage = byId('stage'), sheet = byId('sheet'), items = byId('items')
 const power = byId('power'), canvas = byId('strip').querySelector('canvas')
 const ctx = canvas.getContext('2d')
 const fine = () => byId('fine').ariaPressed === 'true'
-const input = gestures(session, view, { context, select, edit, reset, error, fine, dismiss })
+const wiring = plugs(session, view, { say, error, dismiss })
+const input = gestures(session, view, { context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
 let selected, returnTo, message, probe, lastRevision, previousPhase
 const state = () => session.state
-const locked = () => state().pending || state().audio.phase === 'starting'
+const locked = () => state().pending || state().gesture?.kind === 'plug' || state().audio.phase === 'starting'
 
 function error(reason) {
   if (reason?.name === 'AbortError') return
-  const text = reason?.message || 'Action unavailable'
+  const text = reason?.code === 'LOCKED' ? 'Unlock cables to change wiring or patches' : reason?.message || 'Action unavailable'
   if (!sheet.hidden) problem(text)
   else say(text)
 }
@@ -48,12 +50,13 @@ function say(text) {
 function feedback() {
   const s = state()
   const status = s.mode === 'legacy' ? 'Legacy playback · read only'
-    : s.storageError ? 'Unsaved · Download JSON' : s.recovery ? 'Local copy protected' : ''
+    : s.storageError ? 'Unsaved · Download JSON' : s.recovery ? 'Local copy protected' : s.cablesLocked ? 'Cables locked' : ''
   let value = ''
   if (selected?.param) value = selected.part.spec.label + ' · ' + selected.hit.ariaValueText
   else if (selected) value = selected.part.name + ' · ' + selected.reason
-  byId('message').textContent = [status, message || value || (s.pending ? 'Applying…' : '')].filter(Boolean).join(' · ')
-  byId('inspect').hidden = !selected
+  const detail = message || (s.pending ? 'Applying…' : value)
+  byId('message').textContent = [status, detail !== status && detail].filter(Boolean).join(' · ')
+  byId('inspect').hidden = !selected || s.gesture?.kind === 'plug'
   byId('cancel').hidden = !s.gesture
   byId('feedback').hidden = !byId('message').textContent && !selected && !s.gesture
 }
@@ -69,6 +72,8 @@ function select(item) {
 function dismiss(restore = true) {
   if (sheet.hidden) return
   sheet.hidden = true
+  sheet.classList.remove('choosing')
+  if (wiring.picking) wiring.pick(null)
   if (probe) {
     clearInterval(probe)
     probe = null
@@ -82,13 +87,15 @@ function dismiss(restore = true) {
   }
 }
 
-function show(heading, content, origin) {
+function show(heading, content, origin, compact = false) {
+  if (state().gesture?.kind === 'plug') input.cancel()
   const previous = sheet.hidden ? document.activeElement : returnTo
   dismiss(false)
   returnTo = origin ?? previous
   byId('heading').textContent = heading
   byId('problem').textContent = ''
   items.replaceChildren(...content)
+  sheet.classList.toggle('choosing', compact)
   sheet.hidden = false
   sheet.scrollTop = 0
   const focus = items.querySelector('input,button:enabled,a') ?? byId('close')
@@ -193,7 +200,27 @@ function binding(item) {
   show(item.label, rows, item.hit)
 }
 
-function context(item, module) {
+function disambiguate(choices) {
+  show('Choose a plug', choices.map(item => button(item.hit.ariaLabel, () => context(item))))
+}
+
+function picker(start) {
+  const rows = []
+  for (const [id, item] of view.ports) {
+    if (start.reason(item)) continue
+    rows.push(button(item.label + ' · ' + id, () => wiring.submit(start, id)))
+  }
+  if (!rows.length) rows.push(el('p', 'No free jack in this direction.'))
+  rows.push(el('p', 'Use B-MULT to split a signal or a mixer to combine signals.'))
+  show(start.address + ' · ' + start.hint, rows, start.item.hit)
+}
+
+function tap(item, first) {
+  if (first) return wiring.submit(first, item.part.address)
+  context(item, null, true)
+}
+
+function context(item, module, quick = false) {
   if (!item) return module ? partList(module) : menu()
   select(item)
   if (item.param) return valueEditor(item)
@@ -203,13 +230,37 @@ function context(item, module) {
   const port = part.spec?.direction && part.address
   const reading = el('p')
   if (port) {
-    const cables = state().active.sound.cables.filter(c => c.from === port || c.to === port)
-    rows.push(el('p', port), ...cables.map(c => el('p', c.from + ' → ' + c.to)))
-    if (!cables.length) rows.push(el('p', part.spec.normalFrom ? 'Normal from ' + part.spec.normalFrom : 'Unpatched'))
+    const start = pickup(state(), item)
+    quick = quick && !start.blocked
+    if (quick) {
+      rows.length = 0
+      rows.push(button('Choose jack', () => picker(start)))
+    } else {
+      const cables = state().active.sound.cables.filter(c => c.from === port || c.to === port)
+      rows.push(el('p', port), ...cables.map(c => el('p', c.from + ' → ' + c.to)))
+      if (!cables.length) rows.push(el('p', part.spec.normalFrom ? 'Normal from ' + part.spec.normalFrom : 'Unpatched'))
+      rows.push(el('p', start.blocked || 'One plug per jack. Use B-MULT to split or a mixer to combine.'))
+      if (!start.blocked) rows.push(button(start.cable ? 'Move this end' : 'Connect', () => picker(start)))
+      if (start.cable && state().mode === 'physical') {
+        rows.push(button('Follow ' + start.fixed, () => {
+          dismiss(false)
+          const peer = view.ports.get(start.fixed).hit
+          peer.focus({ preventScroll: true })
+          view.reveal(peer, true)
+        }))
+        if (!start.blocked) rows.push(button('Unplug', () => wiring.submit(start, 'unplug')))
+      }
+    }
     rows.push(reading)
+    if (quick) {
+      show(item.label, rows, item.hit, true)
+      wiring.pick(start)
+    }
   }
-  rows.push(button('Show on panel', () => { dismiss(); view.reveal(item.hit, true) }))
-  show(item.label, rows, item.hit)
+  if (!quick) {
+    rows.push(button('Show on panel', () => { dismiss(); view.reveal(item.hit, true) }))
+    show(item.label, rows, item.hit)
+  }
   if (port) {
     let generation
     function update() {
@@ -234,8 +285,9 @@ function partList(module) {
   const rows = []
   for (const item of view.items.values()) {
     if (module && item.module !== module) continue
-    const detail = item.param ? item.hit.ariaValueText : item.reason
-    rows.push(button(item.label + ' · ' + detail, () => context(item)))
+    const label = item.hit.dataset.port ? item.hit.ariaLabel :
+      item.label + ' · ' + (item.param ? item.hit.ariaValueText : item.reason)
+    rows.push(button(label, () => context(item)))
   }
   show(module ?? 'Controls & jacks', rows.length ? rows : [el('p', 'Empty rack')])
 }
@@ -248,12 +300,14 @@ function choose() {
 }
 
 async function replace(input, ticket) {
+  if (state().cablesLocked) return error(Error('Unlock cables before opening a patch'))
   if (state().dirty) {
     show('Replace unsaved patch?', [button('Keep editing', () => dismiss()), button('Download JSON', download),
       button('Replace patch', () => open(input, ticket))])
   } else await open(input, ticket)
 }
 async function open(input, ticket) {
+  if (state().cablesLocked) return error(Error('Unlock cables before opening a patch'))
   try {
     await session.dispatch({ type: 'open', input }, ticket)
     dismiss(false)
@@ -291,6 +345,8 @@ function help() {
     el('p', 'Start with the volume low. Lesson 01 loops. For 02, hold a note with a finger, Space or Enter. Panic mutes the rack. Resume explicitly. Escape stops audio.'),
     el('p', 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
     el('p', 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
+    el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Use B-MULT to split, or a mixer to combine.'),
+    el('p', 'Press Enter on a jack to choose a destination. Use Delete, drop on Unplug or open plug actions to disconnect. Lock cables in Rack actions to prevent rewiring.'),
     el('p', 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
     link('Read the patch book', '/docs/playground/#patch-book'),
   ])
@@ -298,14 +354,18 @@ function help() {
 function menu() {
   const s = state()
   const visible = !byId('strip').hidden
-  const wires = document.querySelector('.wire')
+  const world = byId('world')
   const rows = [
     actions(button('Undo', () => command({ type: 'undo' }), !s.undoDepth), button('Redo', () => command({ type: 'redo' }), !s.redoDepth)),
     button('Lessons', choose), button('Controls & jacks', () => partList()),
     button('Monitor output', monitor),
     actions(button('Fit all', () => { dismiss(false); view.fit(true) }), button('Actual size', () => { dismiss(false); view.actual() })),
     button(visible ? 'Hide notes & scope' : 'Show notes & scope', () => { byId('strip').hidden = visible; dismiss() }),
-    button(wires.style.display ? 'Show cables' : 'Hide cables', () => { wires.style.display = wires.style.display ? '' : 'none'; dismiss() }),
+    button(world.classList.contains('hide-cables') ? 'Show cables' : 'Hide cables', () => { world.classList.toggle('hide-cables'); dismiss() }),
+    button(s.cablesLocked ? 'Unlock cables' : 'Lock cables', () => {
+      session.lockCables(!s.cablesLocked).catch(error)
+      dismiss()
+    }, s.pending),
     button('Open JSON', () => byId('file').click()), button('Download JSON', download),
     button('Save locally', () => {
       try { session.save(); dismiss(); say(state().dirty ? 'Save failed' : 'Saved') } catch (reason) { error(reason) }
@@ -341,9 +401,11 @@ function render(s) {
   byId('audio').textContent = running ? muted ? 'Muted' : sampleRate + ' Hz' : phase
   keys.render(s)
   byId('undo').disabled = !s.undoDepth || locked()
+  byId('undo').title = s.undoDepth + ' to undo · ' + s.redoDepth + ' to redo'
   if (s.revision !== lastRevision || s.gesture || selected) view.render(s)
   if (s.revision !== lastRevision) {
     lastRevision = s.revision
+    if (wiring.picking) dismiss(false)
     if (!selected?.hit.isConnected) selected = null
     const { modules, cables, monitor } = s.active.sound
     const match = lessons.find(l => JSON.stringify(l.rack.sound.modules.map(m => [m.id, m.model, m.revision])) ===
@@ -406,8 +468,9 @@ window.addEventListener('keydown', e => {
   }
 })
 document.addEventListener('focusin', e => {
-  if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('header')) dismiss(false)
+  if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('header,#inspect')) dismiss(false)
 })
 document.addEventListener('pointerdown', e => {
+  if (wiring.picking && (stage.contains(e.target) || e.target.closest('#inspect'))) return
   if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('#panic,#power')) dismiss(false)
 }, true)

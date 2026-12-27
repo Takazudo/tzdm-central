@@ -1,4 +1,5 @@
 import { adjust } from '@tzdm/editor/commands'
+import { pickup } from './plugs.mjs'
 import { byId, clamp } from './rack.mjs'
 
 const point = e => ({ x: e.clientX, y: e.clientY })
@@ -6,7 +7,7 @@ const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 const centre = (a, b = a) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
 const arrows = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }
 
-export function gestures(session, view, { context, select, edit, reset, error, fine, dismiss }) {
+export function gestures(session, view, { context, select, edit, reset, error, fine, dismiss, plugs, tap, disambiguate }) {
   const stage = byId('stage')
   const pointers = new Map()
   let active, timer, firstTap, tapTimer
@@ -16,7 +17,15 @@ export function gestures(session, view, { context, select, edit, reset, error, f
   document.addEventListener('pointerdown', interruptTap, true)
   document.addEventListener('keydown', interruptTap, true)
   const getItem = node => view.items.get(node.closest('.hit'))
+  function pickupAt(e) {
+    const item = getItem(e.target)
+    if (item || session.state.mode !== 'physical') return item
+    const ids = view.wire.shoulder(point(e))
+    if (ids?.length > 1) return ids.map(id => view.ports.get(id))
+    return view.ports.get(ids?.[0])
+  }
   function clear() {
+    plugs.clear()
     clearTimeout(timer)
     active = null
     pointers.clear()
@@ -24,13 +33,16 @@ export function gestures(session, view, { context, select, edit, reset, error, f
   function cancel() {
     const g = active
     interruptTap()
+    if (plugs.picking) dismiss()
     clear()
     if (g?.ticket && session.state.gesture) session.cancel(g.ticket, g.id).catch(error)
   }
   function open(e) {
     e.preventDefault()
     cancel()
-    context(getItem(e.target), e.target.closest('.face')?.dataset.instance)
+    const item = e.type === 'contextmenu' ? pickupAt(e) : getItem(e.target)
+    if (Array.isArray(item)) return disambiguate(item)
+    context(item, e.target.closest('.face')?.dataset.instance)
   }
   stage.addEventListener('contextmenu', e => {
     e.preventDefault()
@@ -46,8 +58,15 @@ export function gestures(session, view, { context, select, edit, reset, error, f
   stage.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return
     const item = getItem(e.target)
+    if (active?.ticket) return
     if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) return open(e)
     if (active) return
+    if (item?.hit.dataset.port && e.key === 'Delete') {
+      e.preventDefault()
+      const start = pickup(session.state, item)
+      if (!e.repeat && start.cable) plugs.submit(start, 'unplug')
+      return
+    }
     if (e.key === '[' || e.key === ']') {
       const faces = [...stage.querySelectorAll('.face')]
       const i = faces.indexOf(e.target.closest('.face'))
@@ -91,12 +110,15 @@ export function gestures(session, view, { context, select, edit, reset, error, f
   // Keep click for keyboard and assistive activations.
   stage.addEventListener('click', e => {
     const item = getItem(e.target)
-    if (!e.detail && item && !active) context(item)
+    if (e.detail || !item || active) return
+    if (item.hit.dataset.port) tap(item, plugs.picking)
+    else context(item)
   })
   stage.addEventListener('pointerdown', e => {
     if (e.button !== 0 && e.button !== 1) return
     e.preventDefault()
     if (active?.ticket || pointers.size >= 2) return
+    const picking = plugs.picking
     dismiss(false)
     stage.setPointerCapture(e.pointerId)
     const start = point(e)
@@ -106,8 +128,17 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       active = { nav: true }
       return
     }
-    const item = getItem(e.target)
+    const item = pickupAt(e)
+    if (Array.isArray(item)) {
+      clear()
+      disambiguate(item)
+      return
+    }
     const g = active = {
+      picking,
+      // A second tap completes a choice. A fresh drag always lifts the
+      // actual jack under this contact, even with a prior choice open.
+      plug: item?.hit.dataset.port && pickup(session.state, item),
       item, id: e.pointerId, start, last: start, threshold: e.pointerType === 'touch' ? 8 : 4,
       module: e.target.closest('.face')?.dataset.instance,
     }
@@ -128,6 +159,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     }
     timer = setTimeout(() => {
       clear()
+      if (g.plug && (!item.hit.isConnected || g.plug.revision !== session.state.revision)) return
       context(item, g.module)
     }, 500)
   })
@@ -162,6 +194,10 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       clearTimeout(timer)
       if (travel < g.threshold) return
     }
+    if (g.plug) {
+      try { plugs.move(g, p) } catch (reason) { cancel(); error(reason) }
+      return
+    }
     if (g.item?.param) return moveControl(g, p, e.shiftKey)
     if (g.item) { g.moved = true; return }
     g.nav = true
@@ -177,6 +213,12 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     clearTimeout(timer)
     if (g.nav) {
       if (!pointers.size) clear()
+      return
+    }
+    if (g.plug) {
+      if (g.ticket) plugs.drop(g, point(e))
+      else if (g.plug.revision === session.state.revision && g.item.hit.isConnected) tap(g.item, g.picking)
+      clear()
       return
     }
     if (g.onTrack && !g.ticket) moveControl(g, g.start, e.shiftKey)

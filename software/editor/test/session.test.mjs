@@ -320,6 +320,54 @@ test('G5 one tether, both starts, explicit unplug, lock, refusal and stale or wr
   assert.equal(s.state.undoDepth, 0)
 })
 
+test('G5 the cable lock keeps history in this document even when wiring is identical', async () => {
+  const { s, storage, plans, actions } = setup(voice)
+  const open = { type: 'open', input: voice }
+  await s.dispatch(open)
+  s.save()
+  await s.start()
+  await s.lockCables(true)
+  await s.noteOn(0, 60)
+  const refused = async command => {
+    const before = s.state, bytes = s.exportText()
+    const counts = () => [plans.length, storage.writes.length, actions.length]
+    const prior = counts()
+    await assert.rejects(s.dispatch(command), code('LOCKED'))
+    assert.equal(s.state, before)
+    assert.equal(s.exportText(), bytes)
+    assert.deepEqual(counts(), prior)
+  }
+  await refused(undo)
+  await refused(open)
+  // Parameter and layout history stay usable on this side of the boundary.
+  await s.dispatch(tune(110))
+  await s.dispatch(undo)
+  assert.equal(modules(s)[0].params.hz, 220)
+  await refused(undo)
+  await s.dispatch(redo)
+  assert.equal(modules(s)[0].params.hz, 110)
+  await s.dispatch(undo)
+  const count = plans.length
+  await s.dispatch({ type: 'position', id: 'tone', x: 37, y: 42 })
+  await s.dispatch(undo)
+  await s.dispatch(redo)
+  await s.dispatch(undo)
+  assert.equal(plans.length, count)
+  assert.deepEqual(s.state.held, [{ owner: 0, note: 60 }])
+  await refused(undo)
+  await s.lockCables(false)
+  await s.dispatch(undo)
+  assert.equal(plans.at(-1).reset, true)
+  assert.equal(s.state.held.length, 0)
+  await s.lockCables(true)
+  await s.noteOn(1, 60)
+  await refused(redo)
+  await s.lockCables(false)
+  await s.dispatch(redo)
+  assert.equal(plans.at(-1).reset, true)
+  assert.equal(s.state.held.length, 0)
+})
+
 test('G6 rack insertion, locks, independent diagram, two FOLDs, binding orphans and empty reload', async () => {
   const { s, plans, storage } = setup(voice)
   await s.start()

@@ -1,3 +1,4 @@
+import { plugTests } from './test/plugs.mjs'
 import { synthetic } from './test/synthetic.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -193,6 +194,7 @@ test('private /playground/ · panels, input, live audio, recovery and navigation
   const errors = []
   console.log('Chromium', browser.version())
   await synthetic(browser)
+  await plugTests(browser, url, wasm, capture)
   for (const colorScheme of ['light', 'dark']) {
     for (const [width, height, deviceScaleFactor] of [[1440, 990, 1], [390, 844, 2]]) {
       const page = await browser.newPage({ viewport: { width, height }, colorScheme, deviceScaleFactor,

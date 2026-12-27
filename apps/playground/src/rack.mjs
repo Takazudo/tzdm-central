@@ -1,4 +1,5 @@
 import { descriptor, limits } from '@tzdm/contracts/rack-v3'
+import { wiring } from './wire.mjs'
 import { panelParts } from '@tzdm/editor/commands'
 
 export const byId = id => document.getElementById(id)
@@ -60,55 +61,39 @@ function position(item, value) {
   hit.ariaValueText = valueText(value, spec)
 }
 
-function drawCables(world, cables, anchors, width, height) {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-  svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height)
-  svg.setAttribute('class', 'wire')
-  svg.setAttribute('aria-hidden', 'true')
-  function draw(kind, attributes) {
-    const shape = document.createElementNS(svg.namespaceURI, kind)
-    for (const [key, value] of Object.entries(attributes)) shape.setAttribute(key, value)
-    svg.append(shape)
-  }
-  for (const { from, to } of cables) {
-    const a = anchors.get(from), b = anchors.get(to)
-    const slack = Math.max(a.y, b.y) + Math.min(22, 5 + Math.abs(b.x - a.x) / 4)
-    const d = ['M', a.x, a.y, 'C', a.x, slack, b.x, slack, b.x, b.y].join(' ')
-    const color = a.audio ? '#ffa447' : '#43e5bc'
-    draw('path', { d, fill: 'none', stroke: '#111620', 'stroke-width': 2.25 })
-    draw('path', { d, fill: 'none', stroke: color, 'stroke-width': 1.25 })
-    for (const p of [a, b]) {
-      draw('circle', { cx: p.x, cy: p.y, r: 2.55, fill: '#26272a', stroke: color, 'stroke-width': .75, 'data-plug': p.id })
-      draw('circle', { cx: p.x, cy: p.y, r: 1, fill: color })
-    }
-  }
-  world.append(svg)
-}
-
 // World coordinates are front-view millimetres. Draw at 10 CSS px/mm, then
 // transform the entire layer so cables, caps and hit targets cannot diverge.
 export function rackView(session, index) {
   const stage = byId('stage'), world = byId('world')
-  const items = new Map()
+  const items = new Map(), ports = new Map()
   // The editor retains the source object across history. Fit follows the
   // viewport for that document only. A v3 file stores a numeric snapshot.
   const views = new WeakMap()
-  let width, height, topology, source, camera
+  let width, height, topology, source, camera, wire, connections
   function mount(rack) {
     world.replaceChildren()
     items.clear()
     const anchors = new Map()
-    const rail = rack.sound.cables.some(c => c.from.startsWith('@test.'))
-    width = rail ? 122 : 0
+    ports.clear()
+    // Keep all four sources reachable, including after the last unplug.
+    const rail = rack.sound.modules.length > 0
+    const compact = rack.sound.modules.reduce((hp, m) => hp + index.faces[m.variant].hp, 0) <= 20
+    width = rail ? compact ? 101.6 : 122 : 0
     height = 0
     if (rail) {
       const strip = element('div', 'rail', world)
+      strip.style.width = width + 'em'
       Object.keys(descriptor.sources).forEach((id, i) => {
-        const x = [6, 40, 73, 102][i]
-        const socket = element('span', 'origin', strip)
+        const x = (compact ? [6, 31, 54, 84] : [6, 40, 73, 102])[i]
+        const socket = element('button', 'hit origin', strip)
+        const name = id.slice(6).toUpperCase()
+        const part = { address: id, name, spec: descriptor.sources[id] }
+        const label = 'Test · ' + name
+        socket.ariaLabel = label + ' · OUT'
+        items.set(socket, { hit: socket, module: '@test', label, reason: 'OUT', part })
         socket.dataset.port = id
         box(socket, x, 7)
-        element('span', '', socket).textContent = id.slice(6).toUpperCase()
+        element('span', '', socket).textContent = name
         anchors.set(id, { x, y: 7, id })
       })
     }
@@ -148,7 +133,9 @@ export function rackView(session, index) {
       element('div', 'empty', world).textContent = 'Empty rack · Choose a lesson'
     }
     box(world, 0, 0, width, height)
-    drawCables(world, rack.sound.cables, anchors, width, height)
+    for (const item of items.values()) if (item.hit.dataset.port) ports.set(item.part.address, item)
+    wire = wiring(world, anchors, width, height)
+    connections = null
     const saved = rack.layout?.cameras.rack
     // Older lessons acquire a placeholder camera during projection. Every
     // supplied v3 camera is explicit, including centred 1×.
@@ -170,13 +157,23 @@ export function rackView(session, index) {
 
   function render({ active, gesture, source: documentSource }) {
     const key = JSON.stringify([active.version, active.layout?.rack, active.sound.modules.map(m =>
-      [m.id, m.variant, m.revision, m.variantRevision, m.dspRevision]), active.sound.cables])
+      [m.id, m.variant, m.revision, m.variantRevision, m.dspRevision])])
     // Each open owns a distinct source, retained through edits and history.
-    // Restore its camera even when the panels and cables match exactly.
+    // A cable-only edit redraws the routes without replacing focused
+    // sockets or resetting the camera. Opening a document restores its view.
     if (key !== topology || documentSource !== source) {
       source = documentSource
       topology = key
       mount(active)
+    }
+    const next = JSON.stringify(active.sound.cables)
+    if (connections !== next) {
+      connections = next
+      wire.render(active.sound.cables)
+      for (const [id, item] of ports) {
+        const peer = active.sound.cables.find(c => c.from === id || c.to === id)
+        item.hit.ariaLabel = [item.label, item.reason, peer ? peer.from + ' → ' + peer.to : 'Free'].join(' · ')
+      }
     }
     for (const item of items.values()) {
       if (item.part.group !== 'params') continue
@@ -212,7 +209,7 @@ export function rackView(session, index) {
     set({ zoom: Math.min(v.width / width, v.height / (height + 5)) / 4.5, panX: 0, panY: 0 }, true, persist)
   }
   // Map the old centroid to the new one, including when zoom is clamped.
-  function navigate(dx, dy, factor = 1, anchor) {
+  function navigate(dx, dy, factor = 1, anchor, persist = true) {
     const { cx, cy } = viewport()
     const rect = stage.getBoundingClientRect()
     const zoom = clamp(camera.zoom * factor, limits.minZoom, limits.maxZoom)
@@ -220,7 +217,21 @@ export function rackView(session, index) {
     set({ zoom,
       panX: camera.panX + dx / (4.5 * zoom) + (anchor ? (anchor.x - rect.x - cx) * k : 0),
       panY: camera.panY + dy / (4.5 * zoom) + (anchor ? (anchor.y - rect.y - cy) * k : 0),
-    }, false, true)
+    }, false, persist)
+  }
+  // Keep auto-pan out of the acknowledged document until a real drop.
+  function edgeScroll({ x, y }) {
+    const r = stage.getBoundingClientRect(), w = world.getBoundingClientRect()
+    const step = (p, lo, hi, start, end) => {
+      if (p < lo + 24) return Math.min(8, Math.max(0, lo + 24 - start))
+      if (p > hi - 24) return -Math.min(8, Math.max(0, end - hi + 24))
+      return 0
+    }
+    const dx = step(x, r.left, r.right, w.left, w.right)
+    const dy = step(y, r.top, r.bottom, w.top, w.bottom)
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < .1) return false
+    navigate(dx, dy, 1, undefined, false)
+    return true
   }
   function reveal(hit, enlarge = false) {
     const rect = hit.getBoundingClientRect(), bounds = stage.getBoundingClientRect(), v = viewport()
@@ -230,5 +241,10 @@ export function rackView(session, index) {
     }
   }
   new ResizeObserver(() => views.get(source).fitted ? fit(true) : set(camera)).observe(stage)
-  return { items, render, navigate, fit, reveal, actual: () => set({ ...camera, zoom: 1 }, false, true) }
+  return { items, ports, render, navigate, fit, reveal, edgeScroll,
+    get wire() { return wire },
+    snapshot: () => views.get(source),
+    restore: saved => saved.fitted ? fit() : set(saved.camera),
+    saveCamera: () => session.camera('rack', camera),
+    actual: () => set({ ...camera, zoom: 1 }, false, true) }
 }

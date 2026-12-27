@@ -168,7 +168,47 @@ input { width: 100%; font-size: 16px; }
   header, main { display: none; }
   #print { display: block !important; overflow-wrap: anywhere; white-space: pre-wrap; }
 }
-.rail { width: 122em; height: 14em; background: #34393e; border-radius: .9em; color: white; }
+.rail { height: 14em; background: #34393e; border-radius: .9em; color: white; }
 .origin { position: absolute; width: 8em; height: 8em; border: .25em dashed #999; background: #17181a; border-radius: 50%; transform: translate(-50%, -50%); }
 .origin span { font: 600 2.7em monospace; position: absolute; left: 3.5em; top: 50%; transform: translateY(-50%); }
 .empty { font-size: 3em; text-align: center; }
+
+/* Socket actions use the same sheet as the controls. The two-tap picker
+   occupies the zoom toolbar's space so the second jack stays in reach. */
+.hit.origin { color: white; }
+.patching .wire { z-index: 2; }
+.hit[data-port] { cursor: crosshair; }
+.hide-cables [data-cable] { display: none; }
+.lifted { opacity: .25; }
+.hit.eligible { outline: .45em dashed #fff7d2; outline-offset: .15em; }
+.hit.hover-end { outline: .6em solid #ff9285; }
+.hit.eligible.hover-end { outline-color: #78f4d2; }
+#unplug {
+  position: absolute;
+  left: 50%; bottom: 10px; transform: translateX(-50%);
+  color: var(--danger); background: var(--paper); border: 2px dashed currentColor;
+  border-radius: 10px; padding: 12px 24px; font-weight: 700;
+}
+#unplug.hover-end { color: var(--paper); background: var(--danger); }
+.patching #tools, main:has(.choosing) #tools { display: none; }
+#sheet.choosing {
+  left: 50%; bottom: 10px; top: auto; right: auto; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 12px); padding: 3px;
+  display: flex; align-items: center; flex-direction: row-reverse;
+}
+.choosing h2 { position: absolute; clip-path: inset(100%); }
+.choosing .top { padding: 0; }
+.choosing #items { display: flex; align-items: center; }
+.choosing #items p { font: 12px ui-monospace, monospace; padding-inline: 4px; }
+.choosing #items button { white-space: nowrap; }
+@media (max-height: 510px) {
+  #feedback { max-width: 100px; flex-direction: column; }
+  #message { font-size: 12px; padding: 3px 4px; }
+  #sheet.choosing, #unplug {
+    left: auto; right: 6px; bottom: 6px; transform: none; width: 84px;
+    flex-direction: column-reverse; padding: 3px; text-align: center;
+  }
+  #unplug { min-height: 44px; padding-top: 10px; }
+  .choosing #items { flex-direction: column; }
+  .choosing #items button { white-space: normal; padding-inline: 4px; text-align: center; }
+}
