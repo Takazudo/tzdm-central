@@ -6,9 +6,9 @@ Start with Core for four distinct delays and a freely weighted fifth contour. A 
 
 ## Play the difference
 
-Send Q1 through Q4 to four filter inputs and SUM to a fifth. Hold CLEAR for 5 ms. Release with CLK low, then clock in 4, 0, 0 and 0 V. Expect a single brightening to pass from left to right and about 1 V on SUM each time. Fade TAP1 down against TAP4 up and listen for the last filter to take over the mix.
+Send Q1 through Q4 to four filter inputs and SUM to a fifth. Turn LEVEL and all four weights fully up. Hold CLEAR for 5 ms and release with CLK low. Clock in 4, 0, 0 and 0 V. Expect one brightening to travel from left to right and about 1 V on SUM each tick. After tick four only Q4 holds the accent.
 
-Turn LEVEL fully up, bring up the four weights and watch the red light travel. Each lamp reports the weighted voltage, so a dark fader can still have a live Q output.
+For a separate crossfade, clear again and clock in 4, 0, 0 and 2 V. Pause after tick four with Q1 at 2 V and Q4 at 4 V. Leave LEVEL and TAP1 full. Lower TAP4 fully before you start. Monitor SUM alone on the fifth filter. Sweep TAP1 down as TAP4 rises, then reverse. Expect SUM to move from about 0.5 V to 1 V and back. The two red lamps follow their weighted voltages while the individual Q outputs hold their values.
 
 **Listen for trouble.** An early copy could put the accent in two voices at once. Pause with a populated tap and check for droop separately.
 

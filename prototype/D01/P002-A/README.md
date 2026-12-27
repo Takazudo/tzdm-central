@@ -8,7 +8,7 @@ Keep A for rhythmic interruption. Core gives both hands a turn immediately and c
 
 Patch CV to the bass, HIT to its attack and LOST to a rim sound. Put LOCK halfway and GLIDE low. After RESET, request A at zero and B at 100 and 251 ms. Expect the rim alone on the early B. The later B still plays B1. Repeat with LOCK at zero to hear both answers.
 
-Find the lower B1 after A3. Keep fingers on GLIDE and LOCK together, listening for a slower slide versus a missing answer. The red caps show programmed heights even on discarded notes.
+Start with both caps at mid travel. From A3, reach down and right to B1 on Compact. On Play, lift across the GLIDE and LOCK column to B1 at the same height. Use one finger on each knob to compare a slower slide with a missing answer. The red caps show programmed heights even on discarded notes.
 
 **Listen for trouble.** A second win by the owner renews the lock. A mistaken retrigger can make a sensible setting sound like a stuck lane.
 
@@ -19,15 +19,15 @@ Find the lower B1 after A3. Keep fingers on GLIDE and LOCK together, listening f
 | Compact | 14 HP · 70.8 mm | [Bare](Compact-visual_evidence.svg) · [Cut](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg) |
 | Play | 19 HP · 96.12 mm | [Bare](Play-visual_evidence.svg) · [Cut](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg) |
 
-**Compact.** Separate time controls across the top, above the staggered triplets. LOCK sits on the answer side. Both phrases can still win.
+**Compact.** From the middle of A3 move 14 mm right and 15 mm down to the middle of B1. The two time controls sit above the staggered phrases, with LOCK over the answering hand.
 
-**Play.** Use the central column like a break between hands. Its upper knob shapes the slide and the lower knob sets exclusion time, directly above LOST.
+**Play.** From the middle of A3 reach 31.72 mm straight right to the middle of B1. Cross between GLIDE above and LOCK below. Find LOST directly under LOCK.
 
 Take the compact trigger pair down at left and LOST at the far right. On Play bring LOST straight down under LOCK and keep the two outside trigger leads apart.
 
 **Selection.** Compact saves 5 HP against Play. The two upper knobs share a sight line and leave the dropped answer easy to find. Play buys a stronger divider for performers prone to grabbing the wrong time control. The earlier width study allowed 18 HP.
 
-**Proposed hand test.** Fit TRIGA, TRIGB and LOST. With A3 under one finger, land on B1. Turn LOCK without altering GLIDE. Reject a missed lane, a moved neighbor or B2 after just one rejected B.
+**Proposed hand test.** Fit TRIGA, TRIGB and LOST. Centre both caps by eye, then find B1 by feel from A3. Turn LOCK without altering GLIDE. Reject a missed lane, a moved neighbor or B2 after just one rejected B.
 
 ## Width and reach ledger
 

@@ -6,9 +6,9 @@ Keep A for a repeating ghost on a dry source. Core gives one pass and has no rec
 
 ## Play the difference
 
-Patch a single 4 V accent followed by zeros to IN. Clear, then clock at 50 Hz with RETURN full. Listen to Q1 as modulation and compare SUM. Expect about 2.04 V on Q1 at tick 5 and 1.04 V at 9. Pull TAP4 down. Its contribution to SUM should vanish while the return from Q4 continues.
+Set LEVEL and all four weights high. Hold CLEAR for 5 ms and release with CLK low. Clock a single 4 V accent followed by zeros into IN at 50 Hz with RETURN full. Listen to Q1 as modulation and compare SUM. Expect about 2.04 V on Q1 at tick 5 and 1.04 V at tick 9. Pull TAP4 down. Its contribution to SUM should vanish while the return from Q4 continues.
 
-Set the four weights high. Take RETURN and LEVEL together and compare a longer echo with a louder mix. The red lamps show how much of each stored voltage reaches the mean.
+Repeat the accent with RETURN halfway. Expect a quieter first repeat of about 1.02 V and faster decay. At 50 Hz the repeats still arrive every four clocks (80 ms) at either setting. Keep one hand on RETURN and change LEVEL with the other. LEVEL changes SUM alone. The red lamps show each tap’s contribution before LEVEL.
 
 **Listen for trouble.** Sustained input can pin the write summer at its upper limit. Listen for decay with the source at zero before interpreting a long plateau as feedback.
 

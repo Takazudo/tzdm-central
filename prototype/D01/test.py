@@ -33,9 +33,15 @@ def main():
             line, = [item for item in lines if p["id"] in item["controls"]]
             require(p["instance"] in line["instances"], p["id"])
         artifacts(ROOT, d)
+        guide = (ROOT / d["comparison"]).read_text()
+        for field in ("gesture", "reject_test"):
+            require(d[field] in guide, f"{key} playing guide and {field} disagree")
         history = decode((ROOT / d["width_history"]).read_text())
         for layout in d["layouts"]:
             name = layout["id"]
+            group = layout["grouping"]
+            require(f"**{name}.** {group}" in guide, f"{key} {name} grouping")
+            require(layout["reach"] == group + " " + d["reject_test"], f"{key} {name} reach")
             hp, points, study = panel(key, name == "Play")
             require((hp, points, study) == (layout["hp"], layout["parts"], history[name]), key)
             require({x for path in study["signal"] for x in path} >= set(assignments), key)
