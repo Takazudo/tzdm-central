@@ -10,20 +10,20 @@ Interrupt the five live pitches with a cue or a manual override. Change from the
 
 | Stable ID | Legend | Gesture or signal | Range | Default or inactive | Interface | Lamp or up / down |
 | --- | --- | --- | --- | --- | --- | --- |
-| iCLK | CLK | Start or advance an empty lane, ignore on a patched lane | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iCLK | CLK | Start or reserve after an empty tail, ignore on a patched lane | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
 | iRST | RST | High cancels pending actions and holds reset | 0–5 V sampled level | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
-| sV1 | V1 | Raise to increase note voltage on 1 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 1 owns the beat, independent of level |
-| sV2 | V2 | Raise to increase note voltage on 2 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 2 owns the beat, independent of level |
-| sV3 | V3 | Raise to increase note voltage on 3 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 3 owns the beat, independent of level |
-| sV4 | V4 | Raise to increase note voltage on 4 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 4 owns the beat, independent of level |
-| sV5 | V5 | Raise to increase note voltage on 5 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 5 owns the beat, independent of level |
-| iWAIT1 | WAIT1 | Advance on a fresh rise after low on this active lane | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
-| iWAIT2 | WAIT2 | Advance on a fresh rise after low on this active lane | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
-| iWAIT3 | WAIT3 | Advance on a fresh rise after low on this active lane | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
-| iWAIT4 | WAIT4 | Advance on a fresh rise after low on this active lane | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
-| iWAIT5 | WAIT5 | Advance on a fresh rise after low on this active lane | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
-| iNEXT | NEXT | Advance once regardless of cue | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
-| oHIT | HIT | Request 2 ms per arrival. Separate HIT timing on HOLD below 3.2 ms spacing | 0 or nominal +5 V | Low outside event | ≥100 kΩ, ≤500 pF including cable, one destination | — |
+| sV1 | V1 | Raise to increase note voltage on 1 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 1 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload |
+| sV2 | V2 | Raise to increase note voltage on 2 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 2 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload |
+| sV3 | V3 | Raise to increase note voltage on 3 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 3 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload |
+| sV4 | V4 | Raise to increase note voltage on 4 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 4 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload |
+| sV5 | V5 | Raise to increase note voltage on 5 | 0 to full | physical position, no detent | 10 kΩ linear | Lit while lane 5 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload |
+| iWAIT1 | WAIT1 | Reserve once after low then rise on this playing wait | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iWAIT2 | WAIT2 | Reserve once after low then rise on this playing wait | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iWAIT3 | WAIT3 | Reserve once after low then rise on this playing wait | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iWAIT4 | WAIT4 | Reserve once after low then rise on this playing wait | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iWAIT5 | WAIT5 | Reserve once after low then rise on this playing wait | 0–5 V rising logic | pilot via 1 MΩ to 5V, empty selects CLK | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| iNEXT | NEXT | Reserve one advance regardless of cue | 0–5 V rising logic | 0 V | 100 kΩ shunt plus hysteresis path, source ≤100 Ω | — |
+| oHIT | HIT | One 2 ms pulse per played arrival, starting 1 ms after selection begins | 0 or nominal +5 V | Low outside event | ≥100 kΩ, ≤500 pF including cable, one destination | — |
 | oCV | CV | Selected live weight | 0–5 V | Remain on active note | ≥100 kΩ, ≤500 pF including cable, one destination | — |
 
 ## Routing
@@ -52,38 +52,39 @@ flowchart LR
 | Block | Board | Purpose | Operation | Topology |
 | --- | --- | --- | --- | --- |
 | rack | Rear | Reject reverse power | Feed both boards from keyed ±12 V | Diodes, PTCs and reservoirs |
-| time | Rear | Choose the active lane | Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT. | Atomic digital snapshot and scheduled analog switching |
+| time | Rear | Choose the active lane | One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms. | Atomic digital snapshot and scheduled analog switching |
 | sense | Front | Condition patch inputs | Clamp and compare gates, buffer signal tips | Grounded sleeve, normal switch, local limit and clamp |
 | hand | Front | Show which lane owns the beat | Interrupt the five live pitches with a cue or a manual override. | Independent red lamps, linear tracks and local control nodes |
-| route | Front | Transfer the active signal | SEL drives CV. Each arrival requests a delayed HIT. | One live wiper switch per stage and separate pilot comparators |
+| route | Front | Transfer the active signal | Play each reserved lane in order. SEL drives CV and each played arrival generates one HIT. | One live wiper switch per stage and separate pilot comparators |
 | out | Front | Isolate cables | CV, HIT | HIT local unity, CV split feedback, 1.5 kΩ per jack |
 
-SEL drives CV. Each arrival requests a delayed HIT. TN carries a pilot instead of a copy of the clock. The controller supplies the same empty-jack action and can ignore false cue levels. The active fader remains live while waiting. Qualify each input on two equal samples. Commit on the confirming read. Arm a patched WAIT only after two low samples following entry. At 0 ms enter it via NEXT. A fresh cue or a second NEXT at 5 ms must advance with HIT windows 1–3 and 6–8 ms. Scope both edges and the selected CV. Require ≥1 ms receiver low plus 0.2 ms guard for release and timing scatter. Below 3.2 ms aggregate arrival spacing, separate HIT edges and pitch association remain on HOLD. Overlapping or touching requests form one high interval on a single jack and fail the distinct pulse test. Do not queue a stale note or inhibit an advance to conceal that failure. A 1 MΩ pull leaves the 12 kΩ worst midpoint low by 16 mV at most in the 210 Ω switch scenario at 5 V. Use as a modulation pitch proposal pending tracking tests.
+Play each reserved lane in order. SEL drives CV and each played arrival generates one HIT. TN carries a pilot. The controller provides the empty-jack clock action. Qualify each input on two equal samples and accept on the confirming read. A reservation fixes the lane only. The lamp, live CV and gate outputs follow the playing owner until the next playback start. For NEXT at 0 and CLK at 0.02 ms on empty 1, play 1 at 0 and 2 at 3.2 ms. Scope two HIT highs at 1–3 and 4.2–6.2 ms, each over its own CV. A fresh WAIT or NEXT at 5 ms after an isolated arrival starts the next lane at 5 ms with HIT at 6–8 ms. Reject merged, missing or extra edges. Require ≥1 ms low at the receiver after allowing 0.2 ms for release and timing scatter. The burst tradeoff is up to 9.6 ms of playback delay, then 1 ms to HIT. See the queue proof and overload test in the operating evidence. A 1 MΩ pull leaves the 12 kΩ worst midpoint low by 16 mV at most in the 210 Ω switch scenario at 5 V. Use as a modulation pitch proposal pending tracking tests.
 
 | State or action | Consequence |
 | --- | --- |
-| Ready | No stage. First CLK or NEXT enters 1, ignoring all prior cues. Each edge input must first be observed low after reset. |
-| Empty lane | Only qualified CLK or NEXT advances. Ignore WAIT while the stage remains empty. |
-| Occupied lane | Require a low observed after entry then a rise on this WAIT alone. No held or off-lane edge counts. |
-| Advance | Commit the next owner modulo five. Blank SEL for 10 µs then connect its wiper. Request HIT from +1 to +3 ms relative to acceptance. Never replay a losing request on the new owner. |
-| Repatch | Inhibit WAIT and CLK during contact qualification. Re-arm from low, retaining the stage. NEXT remains live. |
+| Ready | No owner. First CLK or NEXT starts 1. Require low before a rise on each input after reset. |
+| Reservation | The tail is the last reserved lane, or the playing lane if nothing is pending. NEXT reserves its successor modulo five. CLK also reserves after an empty tail. Never replay a losing request. |
+| Occupied lane | WAIT can reserve a departure only for the playing owner with no pending departure. Require two low samples after playback starts and then a confirmed rise on that WAIT. Ignore earlier, held and off-lane cues. |
+| Playback | Start at the later of acceptance and previous start + 3.2 ms. At start change owner and lamp, blank SEL for 10 µs then connect its live wiper. Raise HIT from +1 to +3 ms relative to this start. No new clock is needed to drain reservations. |
+| Repatch | During disputed contact qualification inhibit affected WAIT and CLK decisions. Retain accepted lanes. NEXT remains live. On stable change sample occupancy anew and re-arm WAIT from low. |
+| Full queue | When three starts still lie ahead, reject the next winning request before reservation. Latch overload, ignore further requests and drain in order. After the last HIT falls hold that live lane, HIT low, and blink only its lamp at 4 Hz, 50% duty, until RST. |
 
 | Event or condition | Response |
 | --- | --- |
-| Timing | Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Separate HIT qualification requires ≥3.2 ms between arrivals. |
+| Timing | One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Guarantee up to four winning words in any rolling 12.8 ms interval [t, t+12.8 ms). Accept closer bursts while a pending slot is free. |
 | Startup | Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse. |
-| Reset | RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table. |
-| Simultaneous | Reset wins, then NEXT, fresh WAIT, clock. Collapse same-sample events. |
+| Reset | RST high overrides even a due start. Cancel pending starts, truncate HIT and clear all selectors, lamps, counters, arm flags and overload. Rearm after RST and CLK both stay low for 1 ms. Start again at 1. |
+| Simultaneous | Reset wins, then service any due playback before arbitration. Priority is NEXT, fresh WAIT, clock. Collapse same-sample events. |
 | Clipping | Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset. |
-| Inactive | Off-stage edges are discarded. CV returns toward ground with no selector. |
-| Failure | Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes. |
-| Recovery | Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Without CLK, NEXT and fresh active cues still work. |
+| Inactive | Ignore WAIT on any lane except a playing wait with no departure reserved. CV returns toward ground with no selector. |
+| Failure | A full musical queue latches overload on the first rejected winner. Finish accepted notes and blink the final lamp. On a timing, internal storage or power fault invalidate outputs immediately, cancel commands and mute externally. |
+| Recovery | For musical overload reduce the request rate and reset with RST. No automatic replay. For a hardware or timing fault remove the cause, check rails and restart with RUN. Without CLK, NEXT and fresh active cues still work. |
 | Impedance | Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns. |
 | Depth with cable | Two boards with 12 mm posts. Allow 43.3 mm to mated plug and about 53 mm with ribbon bend, pending cable and header checks. |
 
 ## Timing and electrical budget
 
-RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT. ADC and DAC unused. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits.
+RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT. ADC and DAC unused. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits. Reserve three 16-byte lane and timestamp entries (48 bytes within the existing 64-event pool). Use bounded comparison and one insertion per word. Cancel all queued starts and pulse timers on reset.
 
 | Calculated quantity | Expression | Result | Assumptions |
 | --- | --- | --- | --- |
@@ -94,7 +95,10 @@ RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Us
 | Output fault | 24² / 1485 | 0.38788 W | opposed ±12 V, minimum resistance |
 | HIT loaded tip | 5 × 100000/100210 × 100/101.5 | 4.91579 V | 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ |
 | CV split driver | 5 × (1 + 1.5/100) | 5.075 V | driver for nominal tip at 100 kΩ, compare 11.3 V rails |
-| Distinct HIT spacing | 2 + 1 + 0.2 | 3.2 ms | pulse, receiver low and guard. No veto on stage changes |
+| Distinct HIT spacing | 2 + 1 + 0.2 | 3.2 ms | playback interval includes pulse, receiver low and guard |
+| Maximum playback delay | 3 × 3.2 | 9.6 ms | three pending starts after servicing any due arrival |
+| Sustained playback | 1000 / 3.2 | 312.5 Hz | upper service rate, burst envelope also applies |
+| Guaranteed four-request span | 4 × 3.2 | 12.8 ms | at most four winning words per rolling half-open interval |
 | Occupied pilot leakage limit | (4.75−1.8)/1.01 | 2.921 µA | 1 MΩ pull, worst high threshold allowance |
 
 Allocated per rail in mA — 6 per quad, 0.05 per switch package, 6 per product, 2 for cable, ladder and signal drive. On positive only add 19.6 for the 5 V path including regulator, 23 for the converter input, one per comparator package and 6 for the reference including tracks. Include parked channels. Maximum estimated 5 V regulator heating below 235.20000000000002 mW at 12 V input under this allocation. Check hot PTC margin and rail heating against [common assumptions](evidence.md) before accepting any option. The remaining negative margin after one saturated short is 79.82 mA.

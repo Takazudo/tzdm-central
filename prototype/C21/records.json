@@ -18,7 +18,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Start or advance an empty lane, ignore on a patched lane",
+        "function": "Start or reserve after an empty tail, ignore on a patched lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
@@ -58,7 +58,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 1 owns the beat, independent of level",
+        "lamp": "Lit while lane 1 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV1"
@@ -75,7 +75,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 2 owns the beat, independent of level",
+        "lamp": "Lit while lane 2 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV2"
@@ -92,7 +92,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 3 owns the beat, independent of level",
+        "lamp": "Lit while lane 3 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV3"
@@ -109,7 +109,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 4 owns the beat, independent of level",
+        "lamp": "Lit while lane 4 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV4"
@@ -126,7 +126,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 5 owns the beat, independent of level",
+        "lamp": "Lit while lane 5 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV5"
@@ -137,7 +137,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -154,7 +154,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -171,7 +171,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -188,7 +188,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -205,7 +205,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -222,7 +222,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance once regardless of cue",
+        "function": "Reserve one advance regardless of cue",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
@@ -239,7 +239,7 @@
         "role": "output",
         "role_alias": null,
         "reason": null,
-        "function": "Request 2 ms per arrival. Separate HIT timing on HOLD below 3.2 ms spacing",
+        "function": "One 2 ms pulse per played arrival, starting 1 ms after selection begins",
         "priority": "patch",
         "range": "0 or nominal +5 V",
         "normal": "Low outside event",
@@ -312,7 +312,7 @@
           "domain": "mixed",
           "board": "Rear",
           "purpose": "Choose the active lane",
-          "behavior": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT.",
+          "behavior": "One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms.",
           "topology": "Atomic digital snapshot and scheduled analog switching",
           "instances": [
             "brain.filter",
@@ -544,7 +544,7 @@
           "domain": "analog",
           "board": "Front",
           "purpose": "Transfer the active signal",
-          "behavior": "SEL drives CV. Each arrival requests a delayed HIT.",
+          "behavior": "Play each reserved lane in order. SEL drives CV and each played arrival generates one HIT.",
           "topology": "One live wiper switch per stage and separate pilot comparators",
           "instances": [
             "SEL1Low",
@@ -9741,7 +9741,28 @@
         "formula": "2 + 1 + 0.2",
         "result": 3.2,
         "units": "ms",
-        "assumptions": "pulse, receiver low and guard. No veto on stage changes"
+        "assumptions": "playback interval includes pulse, receiver low and guard"
+      },
+      {
+        "subject": "Maximum playback delay",
+        "formula": "3 × 3.2",
+        "result": 9.6,
+        "units": "ms",
+        "assumptions": "three pending starts after servicing any due arrival"
+      },
+      {
+        "subject": "Sustained playback",
+        "formula": "1000 / 3.2",
+        "result": 312.5,
+        "units": "Hz",
+        "assumptions": "upper service rate, burst envelope also applies"
+      },
+      {
+        "subject": "Guaranteed four-request span",
+        "formula": "4 × 3.2",
+        "result": 12.8,
+        "units": "ms",
+        "assumptions": "at most four winning words per rolling half-open interval"
       },
       {
         "subject": "Occupied pilot leakage limit",
@@ -9752,17 +9773,17 @@
       }
     ],
     "behavior": {
-      "timing": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Separate HIT qualification requires ≥3.2 ms between arrivals.",
+      "timing": "One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Guarantee up to four winning words in any rolling 12.8 ms interval [t, t+12.8 ms). Accept closer bursts while a pending slot is free.",
       "startup": "Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse.",
-      "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
-      "simultaneous": "Reset wins, then NEXT, fresh WAIT, clock. Collapse same-sample events.",
+      "reset": "RST high overrides even a due start. Cancel pending starts, truncate HIT and clear all selectors, lamps, counters, arm flags and overload. Rearm after RST and CLK both stay low for 1 ms. Start again at 1.",
+      "simultaneous": "Reset wins, then service any due playback before arbitration. Priority is NEXT, fresh WAIT, clock. Collapse same-sample events.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
-      "inactive": "Off-stage edges are discarded. CV returns toward ground with no selector.",
-      "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
-      "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Without CLK, NEXT and fresh active cues still work.",
+      "inactive": "Ignore WAIT on any lane except a playing wait with no departure reserved. CV returns toward ground with no selector.",
+      "failure": "A full musical queue latches overload on the first rejected winner. Finish accepted notes and blink the final lamp. On a timing, internal storage or power fault invalidate outputs immediately, cancel commands and mute externally.",
+      "recovery": "For musical overload reduce the request rate and reset with RST. No automatic replay. For a hardware or timing fault remove the cause, check rails and restart with RUN. Without CLK, NEXT and fresh active cues still work.",
       "impedance": "Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns.",
       "depth_with_cable": "Two boards with 12 mm posts. Allow 43.3 mm to mated plug and about 53 mm with ribbon bend, pending cable and header checks.",
-      "processing": "RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT. ADC and DAC unused. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits."
+      "processing": "RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT. ADC and DAC unused. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits. Reserve three 16-byte lane and timestamp entries (48 bytes within the existing 64-event pool). Use bounded comparison and one insertion per word. Cancel all queued starts and pulse timers on reset."
     }
   },
   {
@@ -9786,7 +9807,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Start or advance an empty lane, ignore on a patched lane",
+        "function": "Start or reserve after an empty tail, ignore on a patched lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
@@ -9826,7 +9847,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 1 owns the beat, independent of level",
+        "lamp": "Lit while lane 1 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV1"
@@ -9843,7 +9864,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 2 owns the beat, independent of level",
+        "lamp": "Lit while lane 2 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV2"
@@ -9860,7 +9881,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 3 owns the beat, independent of level",
+        "lamp": "Lit while lane 3 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV3"
@@ -9877,7 +9898,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 4 owns the beat, independent of level",
+        "lamp": "Lit while lane 4 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV4"
@@ -9894,7 +9915,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 5 owns the beat, independent of level",
+        "lamp": "Lit while lane 5 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV5"
@@ -9905,7 +9926,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -9922,7 +9943,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -9939,7 +9960,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -9956,7 +9977,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -9973,7 +9994,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -9990,7 +10011,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance once regardless of cue",
+        "function": "Reserve one advance regardless of cue",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
@@ -10007,7 +10028,7 @@
         "role": "output",
         "role_alias": null,
         "reason": null,
-        "function": "Request 2 ms per arrival. Separate HIT timing on HOLD below 3.2 ms spacing",
+        "function": "One 2 ms pulse per played arrival, starting 1 ms after selection begins",
         "priority": "patch",
         "range": "0 or nominal +5 V",
         "normal": "Low outside event",
@@ -10097,7 +10118,7 @@
           "domain": "mixed",
           "board": "Rear",
           "purpose": "Choose the active lane",
-          "behavior": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT.",
+          "behavior": "One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms.",
           "topology": "Atomic digital snapshot and scheduled analog switching",
           "instances": [
             "brain.filter",
@@ -10329,7 +10350,7 @@
           "domain": "analog",
           "board": "Front",
           "purpose": "Transfer the active signal",
-          "behavior": "SEL drives CV. Each arrival requests a delayed HIT.",
+          "behavior": "Play each reserved lane in order. SEL drives CV and each played arrival generates one HIT.",
           "topology": "One live wiper switch per stage and separate pilot comparators",
           "instances": [
             "SEL1Low",
@@ -19580,7 +19601,7 @@
     "experiment": {
       "risk": "Patched low can look like the empty normal, or two patched neighbours can notch PARK.",
       "procedure": "Ground WAIT2 and WAIT3 with plugs. After two seconds at 2 force 3 with NEXT, then force empty 4.",
-      "criterion": "One continuous high above 4.7 V for both waits. Drop below 0.2 V by 0.2 ms after the final NEXT."
+      "criterion": "One continuous high above 4.7 V for both waits. For an isolated final NEXT drop below 0.2 V within 0.2 ms of that command. In a burst apply the same bound from playback of 4."
     },
     "calculations": [
       {
@@ -19644,7 +19665,28 @@
         "formula": "2 + 1 + 0.2",
         "result": 3.2,
         "units": "ms",
-        "assumptions": "pulse, receiver low and guard. No veto on stage changes"
+        "assumptions": "playback interval includes pulse, receiver low and guard"
+      },
+      {
+        "subject": "Maximum playback delay",
+        "formula": "3 × 3.2",
+        "result": 9.6,
+        "units": "ms",
+        "assumptions": "three pending starts after servicing any due arrival"
+      },
+      {
+        "subject": "Sustained playback",
+        "formula": "1000 / 3.2",
+        "result": 312.5,
+        "units": "Hz",
+        "assumptions": "upper service rate, burst envelope also applies"
+      },
+      {
+        "subject": "Guaranteed four-request span",
+        "formula": "4 × 3.2",
+        "result": 12.8,
+        "units": "ms",
+        "assumptions": "at most four winning words per rolling half-open interval"
       },
       {
         "subject": "Occupied pilot leakage limit",
@@ -19655,17 +19697,17 @@
       }
     ],
     "behavior": {
-      "timing": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Separate HIT qualification requires ≥3.2 ms between arrivals.",
+      "timing": "One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Guarantee up to four winning words in any rolling 12.8 ms interval [t, t+12.8 ms). Accept closer bursts while a pending slot is free.",
       "startup": "Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse.",
-      "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
-      "simultaneous": "Reset wins, then NEXT, fresh WAIT, clock. Collapse same-sample events.",
+      "reset": "RST high overrides even a due start. Cancel pending starts, truncate HIT and clear all selectors, lamps, counters, arm flags and overload. Rearm after RST and CLK both stay low for 1 ms. Start again at 1.",
+      "simultaneous": "Reset wins, then service any due playback before arbitration. Priority is NEXT, fresh WAIT, clock. Collapse same-sample events.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
-      "inactive": "Off-stage edges are discarded. CV returns toward ground with no selector.",
-      "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
-      "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Without CLK, NEXT and fresh active cues still work.",
+      "inactive": "Ignore WAIT on any lane except a playing wait with no departure reserved. CV returns toward ground with no selector.",
+      "failure": "A full musical queue latches overload on the first rejected winner. Finish accepted notes and blink the final lamp. On a timing, internal storage or power fault invalidate outputs immediately, cancel commands and mute externally.",
+      "recovery": "For musical overload reduce the request rate and reset with RST. No automatic replay. For a hardware or timing fault remove the cause, check rails and restart with RUN. Without CLK, NEXT and fresh active cues still work.",
       "impedance": "Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns.",
       "depth_with_cable": "Two boards with 12 mm posts. Allow 43.3 mm to mated plug and about 53 mm with ribbon bend, pending cable and header checks.",
-      "processing": "RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT, GP24 PARK. ADC and DAC unused. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits."
+      "processing": "RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT, GP24 PARK. ADC and DAC unused. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits. Reserve three 16-byte lane and timestamp entries (48 bytes within the existing 64-event pool). Use bounded comparison and one insertion per word. Cancel all queued starts and pulse timers on reset."
     }
   },
   {
@@ -19689,7 +19731,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Start or advance an empty lane, count LIMIT on a patched lane",
+        "function": "Start or reserve after an empty tail, count LIMIT only on a playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
@@ -19729,7 +19771,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 1 owns the beat, independent of level",
+        "lamp": "Lit while lane 1 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV1"
@@ -19746,7 +19788,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 2 owns the beat, independent of level",
+        "lamp": "Lit while lane 2 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV2"
@@ -19763,7 +19805,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 3 owns the beat, independent of level",
+        "lamp": "Lit while lane 3 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV3"
@@ -19780,7 +19822,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 4 owns the beat, independent of level",
+        "lamp": "Lit while lane 4 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV4"
@@ -19797,7 +19839,7 @@
         "normal": "physical position, no detent",
         "load": "10 kΩ linear",
         "states": [],
-        "lamp": "Lit while lane 5 owns the beat, independent of level",
+        "lamp": "Lit while lane 5 owns the beat, independent of level. Final owner blinks at 4 Hz after queue overload",
         "centre_zero": false,
         "block": "hand",
         "instance": "sV5"
@@ -19808,7 +19850,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -19825,7 +19867,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -19842,7 +19884,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -19859,7 +19901,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -19876,7 +19918,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a fresh rise after low on this active lane",
+        "function": "Reserve once after low then rise on this playing wait",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -19893,7 +19935,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance once regardless of cue",
+        "function": "Reserve one advance regardless of cue",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
@@ -19910,7 +19952,7 @@
         "role": "output",
         "role_alias": null,
         "reason": null,
-        "function": "Request 2 ms per arrival. Separate HIT timing on HOLD below 3.2 ms spacing",
+        "function": "One 2 ms pulse per played arrival, starting 1 ms after selection begins",
         "priority": "patch",
         "range": "0 or nominal +5 V",
         "normal": "Low outside event",
@@ -20000,7 +20042,7 @@
           "domain": "mixed",
           "board": "Rear",
           "purpose": "Choose the active lane",
-          "behavior": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT.",
+          "behavior": "One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms.",
           "topology": "Atomic digital snapshot and scheduled analog switching",
           "instances": [
             "brain.filter",
@@ -20235,7 +20277,7 @@
           "domain": "analog",
           "board": "Front",
           "purpose": "Transfer the active signal",
-          "behavior": "SEL drives CV. Each arrival requests a delayed HIT.",
+          "behavior": "Play each reserved lane in order. SEL drives CV and each played arrival generates one HIT.",
           "topology": "One live wiper switch per stage and separate pilot comparators",
           "instances": [
             "SEL1Low",
@@ -29642,7 +29684,28 @@
         "formula": "2 + 1 + 0.2",
         "result": 3.2,
         "units": "ms",
-        "assumptions": "pulse, receiver low and guard. No veto on stage changes"
+        "assumptions": "playback interval includes pulse, receiver low and guard"
+      },
+      {
+        "subject": "Maximum playback delay",
+        "formula": "3 × 3.2",
+        "result": 9.6,
+        "units": "ms",
+        "assumptions": "three pending starts after servicing any due arrival"
+      },
+      {
+        "subject": "Sustained playback",
+        "formula": "1000 / 3.2",
+        "result": 312.5,
+        "units": "Hz",
+        "assumptions": "upper service rate, burst envelope also applies"
+      },
+      {
+        "subject": "Guaranteed four-request span",
+        "formula": "4 × 3.2",
+        "result": 12.8,
+        "units": "ms",
+        "assumptions": "at most four winning words per rolling half-open interval"
       },
       {
         "subject": "Occupied pilot leakage limit",
@@ -29653,17 +29716,17 @@
       }
     ],
     "behavior": {
-      "timing": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Separate HIT qualification requires ≥3.2 ms between arrivals.",
+      "timing": "One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Guarantee up to four winning words in any rolling 12.8 ms interval [t, t+12.8 ms). Accept closer bursts while a pending slot is free.",
       "startup": "Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse.",
-      "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
-      "simultaneous": "Reset wins, then NEXT, fresh WAIT, deadline, clock. Collapse same-sample events.",
+      "reset": "RST high overrides even a due start. Cancel pending starts, truncate HIT and clear all selectors, lamps, counters, arm flags and overload. Rearm after RST and CLK both stay low for 1 ms. Start again at 1.",
+      "simultaneous": "Reset wins, then service any due playback before arbitration. Priority is NEXT, fresh WAIT, deadline, clock. Collapse same-sample events.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
-      "inactive": "Off-stage edges are discarded. CV returns toward ground with no selector.",
-      "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
-      "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Without CLK, NEXT and fresh active cues still work.",
+      "inactive": "Ignore WAIT on any lane except a playing wait with no departure reserved. CV returns toward ground with no selector.",
+      "failure": "A full musical queue latches overload on the first rejected winner. Finish accepted notes and blink the final lamp. On a timing, internal storage or power fault invalidate outputs immediately, cancel commands and mute externally.",
+      "recovery": "For musical overload reduce the request rate and reset with RST. No automatic replay. For a hardware or timing fault remove the cause, check rails and restart with RUN. Without CLK, NEXT and fresh active cues still work.",
       "impedance": "Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns.",
       "depth_with_cable": "Two boards with 12 mm posts. Allow 43.3 mm to mated plug and about 53 mm with ribbon bend, pending cable and header checks.",
-      "processing": "RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT, GP40 LIMIT. LIMIT ADC 12 bits, 0–3V2, 250 samples/s. No DAC. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits."
+      "processing": "RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT, GP40 LIMIT. LIMIT ADC 12 bits, 0–3V2, 250 samples/s. No DAC. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits. Reserve three 16-byte lane and timestamp entries (48 bytes within the existing 64-event pool). Use bounded comparison and one insertion per word. Cancel all queued starts and pulse timers on reset."
     }
   },
   {

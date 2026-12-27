@@ -13,84 +13,179 @@ if not __debug__:
     sys.exit("Assertions required")
 
 
-def relay_trace(words, plugged, limit=None):
-    """Qualified snapshots in µs. LOWn means two confirmed post-entry lows.
-    Edge tokens are rises, and a reset terminates this single armed run.
+def relay_trace(words, plugged=(), limit=None):
+    """Offline reservation schedule, in µs, for stable jack configurations.
+    Input tokens are qualified rises. LOWn certifies two observed lows. QUIET
+    begins a continuous RST/CLK low interval. Return even a partial reset run.
     """
-    lane = beats = 0
-    armed = False
-    arrivals, windows = [], []
+    tail = beats = 0
+    armed = resetting = False
+    quiet = overload = None
+    reservations, starts, windows, rejected, blinks = [], [], [], [], []
     previous = -20
+    last = None
     for t, *signals in words:
         assert t > previous and t % 20 == 0
         previous = t
         if "RST" in signals:
+            starts = [x for x in starts if x[0] < t]
             windows = [(start, min(stop, t)) for start, stop in windows if start < t]
-            lane = 0
-            break
-        active = lane in plugged
-        armed |= active and f"LOW{lane}" in signals
-        beats += int(active and "CLK" in signals)
+            blinks = [(start, t if end is None else end) for start, end in blinks if start < t]
+            tail = beats = 0
+            armed, resetting = False, True
+            last = overload = quiet = None
+            continue
+        if resetting:
+            if "QUIET" in signals:
+                quiet = t
+            if quiet is None or t - quiet < 1000:
+                if "CLK" in signals:
+                    quiet = None
+                continue
+            resetting = False
+        if overload is not None:
+            continue
+        active = tail in plugged
+        # Input eligibility for a plugged lane begins only on actual playback.
+        if active and t >= last + 40 and f"LOW{tail}" in signals:
+            armed = True
+        beats += int(active and t > last and "CLK" in signals)
         choices = [
             ("NEXT", "NEXT" in signals),
-            ("WAIT", armed and f"WAIT{lane}" in signals),
+            ("WAIT", armed and f"WAIT{tail}" in signals),
             ("LIMIT", active and limit is not None and beats == limit),
             ("CLK", not active and "CLK" in signals),
         ]
         cause = next((name for name, yes in choices if yes), None)
-        if cause:
-            lane = lane % 5 + 1
-            arrivals.append((t, lane, cause, lane in plugged))
-            beats, armed = 0, False
-            windows.append((t + 1000, t + 3000))
-    distinct = all(b[0] - a[1] >= 1200 for a, b in zip(windows, windows[1:]))
-    return arrivals, windows, distinct, lane
+        if cause is None:
+            continue
+        # Future starts only. A slot due at this timestamp is already free.
+        if sum(start > t for start, *_ in starts) == 3:
+            overload = t
+            rejected.append(t)
+            blinks.append((last + 3000, None))
+            continue
+        tail = tail % 5 + 1
+        beats, armed = 0, False
+        last = t if last is None else max(t, last + 3200)
+        reservations.append((t, tail, cause))
+        starts.append((last, tail, tail in plugged))
+        windows.append((last + 1000, last + 3000))
+    return reservations, starts, windows, rejected, blinks
+
+
+def played(words, plugged=(), limit=None):
+    """Independent one-to-one timing and capacity checks for uninterrupted runs."""
+    winners, starts, pulses, rejected, blinks = relay_trace(words, plugged, limit)
+    assert not rejected and not blinks
+    assert len(winners) == len(starts) == len(pulses)
+    for i, ((t, lane, _), (time, owner, park), window) in enumerate(zip(winners, starts, pulses)):
+        assert owner == lane == i % 5 + 1 and park == (lane in plugged)
+        assert 0 <= time - t <= 9600 and window == (time + 1000, time + 3000)
+        if i:
+            assert window[0] - pulses[i - 1][1] >= 1200
+            assert time - pulses[i - 1][1] >= 200
+    return winners, starts, pulses
 
 
 def relay_cases():
     enter = [(0, "NEXT"), (40, "LOW1")]
     for limit in (None, 1):
         for trigger, cause in [("NEXT", "NEXT"), ("WAIT1", "WAIT"), ("CLK", "LIMIT")]:
-            advances, pulses, distinct, owner = relay_trace(enter + [(5000, trigger)], {1, 2}, limit)
+            winners, starts, pulses = played(enter + [(5000, trigger)], {1, 2}, limit)
             if trigger == "CLK" and limit is None:
-                assert owner == 1 and len(advances) == 1
+                assert starts == [(0, 1, True)]
                 continue
-            assert advances == [(0, 1, "NEXT", True), (5000, 2, cause, True)]
-            assert pulses == [(1000, 3000), (6000, 8000)] and distinct and owner == 2
-    # Held high on entry and an off-lane edge cannot release a waiting lane.
+            assert winners == [(0, 1, "NEXT"), (5000, 2, cause)]
+            assert starts == [(0, 1, True), (5000, 2, True)]
+            assert pulses == [(1000, 3000), (6000, 8000)]
+    # The old touching-window case and independent sources in either order.
+    for first, second in (("NEXT", "CLK"), ("CLK", "NEXT")):
+        for delta in (20, 1000, 2000, 3000, 3180, 3200, 3220, 5000):
+            wins, starts, pulses = played([(0, first), (delta, second)], {2})
+            assert wins == [(0, 1, first), (delta, 2, second)]
+            second_start = max(3200, delta)
+            assert starts == [(0, 1, False), (second_start, 2, True)]
+            assert pulses == [(1000, 3000), (second_start + 1000, second_start + 3000)]
+    assert played(enter + [(2000, "WAIT1")], {1})[2] == [(1000, 3000), (4200, 6200)]
+    # A reservation neither changes PARK early nor opens the next WAIT.
+    early = [(0, "NEXT"), (20, "CLK"), (80, "LOW2"), (1800, "WAIT2")]
+    assert played(early, {2})[1] == [(0, 1, False), (3200, 2, True)]
+    assert played(early + [(5400, "LOW2"), (6600, "WAIT2")], {2})[0][-1] == (6600, 3, "WAIT")
+    # A closed wait cannot advance again. NEXT can still reserve through it.
+    chain = enter + [(1600, "WAIT1"), (2000, "NEXT"), (2040, "LOW2"), (3100, "WAIT2"), (5000, "CLK")]
+    wins, starts, pulses = played(chain, {1, 2})
+    assert wins == [(0, 1, "NEXT"), (1600, 2, "WAIT"), (2000, 3, "NEXT"), (5000, 4, "CLK")]
+    assert starts == [(0, 1, True), (3200, 2, True), (6400, 3, False), (9600, 4, False)]
+    assert played(enter + [(60, "CLK")], {1}, 1)[2] == [(1000, 3000), (4200, 6200)]
+    # No deadline on a pending note or on the service word itself.
+    for edge in (3000, 3200):
+        trace = [(0, "NEXT"), (2000, "NEXT"), (edge, "CLK"), (edge + 10000, "CLK")]
+        assert played(trace, {2}, 1)[0] == [
+            (0, 1, "NEXT"),
+            (2000, 2, "NEXT"),
+            (edge + 10000, 3, "LIMIT"),
+        ]
     hold = [(0, "NEXT", "WAIT1"), (1000, "WAIT2")] + [(5000 + i * 10000, "CLK") for i in range(8)]
-    assert relay_trace(hold, {1})[3] == 1
+    assert len(played(hold, {1})[0]) == 1
     fresh = hold[:6] + [(37000, "LOW1"), (39000, "WAIT1")]
-    assert relay_trace(fresh, {1})[0][-1] == (39000, 2, "WAIT", False)
+    assert played(fresh, {1})[0][-1] == (39000, 2, "WAIT")
     for limit in range(1, 9):
-        assert relay_trace(hold[: limit + 2], {1}, limit)[0][-1] == (
+        assert played(hold[: limit + 2], {1}, limit)[0][-1] == (
             5000 + (limit - 1) * 10000,
             2,
             "LIMIT",
-            False,
         )
-        assert relay_trace(hold[:2], {1}, limit)[3] == 1
+        assert len(played(hold[:2], {1}, limit)[0]) == 1
     for signals, cause in [(("NEXT", "WAIT1", "CLK"), "NEXT"), (("WAIT1", "CLK"), "WAIT")]:
-        result = relay_trace(enter + [(5000, *signals), (5020, "LOW2")], {1, 2}, 1)
-        assert result[0][-1] == (5000, 2, cause, True) and len(result[0]) == 2
-    assert relay_trace([(0, "NEXT", "CLK"), (10000, "CLK")], {1}, 1)[0][-1] == (
-        10000,
-        2,
-        "LIMIT",
-        False,
-    )
-    assert relay_trace(enter + [(2000, "NEXT", "CLK", "WAIT1", "RST")], {1}, 1)[1:] == (
-        [(1000, 2000)],
-        True,
-        0,
-    )
-    # Later words still act before a HIT starts or while it is high.
-    for delta in (20, 1000, 2000, 3000, 3180, 3200, 5000):
-        arrivals, windows, distinct, owner = relay_trace([(0, "NEXT"), (delta, "CLK")], {2})
-        assert owner == 2 and arrivals[-1] == (delta, 2, "CLK", True)
-        assert windows[-1] == (delta + 1000, delta + 3000)
-        assert distinct == (delta >= 3200)
-    assert relay_trace(enter + [(2000, "WAIT1")], {1})[2:] == (False, 2)
+        wins, starts, _ = played(enter + [(2000, *signals), (2020, "LOW2")], {1, 2}, 1)
+        assert wins == [(0, 1, "NEXT"), (2000, 2, cause)] and starts[-1] == (3200, 2, True)
+    assert played([(0, "NEXT", "CLK"), (10000, "CLK")], {1}, 1)[0] == [
+        (0, 1, "NEXT"),
+        (10000, 2, "LIMIT"),
+    ]
+    # Repeated bursts exactly at the guaranteed envelope and sustained independent streams.
+    burst = [(0, "NEXT"), (20, "CLK"), (2000, "NEXT"), (4000, "NEXT")]
+    repeated = [(base + t, signal) for base in range(0, 128000, 12800) for t, signal in burst]
+    assert [x[0] for x in played(repeated)[1]] == list(range(0, 128000, 3200))
+    for phase in range(20, 10000, 20):
+        pair = [
+            event
+            for base in range(0, 50000, 10000)
+            for event in ((base, "CLK"), (base + phase, "NEXT"))
+        ]
+        assert len(played(pair)[2]) == 10
+    # Overload: first refused winner cannot change the tail. Drain, latch and await reset.
+    fast = burst + [(t, "NEXT") for t in range(6000, 12001, 2000)]
+    ignored = [(14000, "NEXT"), (24000, "CLK"), (30000, "NEXT")]
+    wins, starts, pulses, refused, blink = relay_trace(fast + ignored)
+    assert len(wins) == 7 and refused == [12000] and blink == [(22200, None)]
+    assert [x[1] for x in starts] == [1, 2, 3, 4, 5, 1, 2]
+    assert pulses == [(t + 1000, t + 3000) for t in range(0, 22400, 3200)]
+    # A winner on a due slot can take the freed entry with all three pending again.
+    assert played(fast[:-1] + [(12800, "NEXT")])[1][-1] == (22400, 3, False)
+    # Reset during the drain truncates the active pulse and cancels future reservations.
+    cut = relay_trace(fast + [(12100, "RST", "CLK")])
+    assert cut[1][-1][:2] == (9600, 4) and cut[2][-1] == (10600, 12100) and not cut[4]
+    reset = [(32000, "RST", "NEXT"), (34000, "QUIET"), (34980, "NEXT"), (37000, "NEXT")]
+    recovered = relay_trace(fast + ignored + reset)
+    assert recovered[4] == [(22200, 32000)] and recovered[1] == starts + [(37000, 1, False)]
+    assert recovered[2] == pulses + [(38000, 40000)]
+    # Clock interrupting the reset release invalidates the first quiet period.
+    interrupted = [
+        (0, "RST"),
+        (1000, "QUIET"),
+        (1980, "CLK"),
+        (2200, "NEXT"),
+        (3000, "QUIET"),
+        (4200, "NEXT"),
+    ]
+    assert relay_trace(interrupted)[2] == [(5200, 7200)]
+    # Reset outranks a due service and all simultaneous input sources.
+    assert relay_trace(enter + [(2000, "WAIT1"), (3200, "RST", "NEXT", "CLK")], {1}, 1)[1] == [
+        (0, 1, True)
+    ]
+    assert relay_trace(enter + [(2000, "RST", "NEXT", "WAIT1", "CLK")], {1}, 1)[2] == [(1000, 2000)]
 
 
 def glide_cases():
@@ -184,7 +279,7 @@ def musical_cases():
     assert 6 * 10.1 / 20 < 3.14
     assert 3 * 36 + 45 + 15 + 10 + 28 < 250
     print(
-        "PASS · Relay timed collisions and deadlines, 909 mix points, 16 glide corners, "
+        "PASS · Relay 499 phases, bursts, overload, reset, priority and deadlines, 909 mix points, 16 glide corners, "
         "160 scans, 60701 depth/key points"
     )
 
@@ -270,7 +365,7 @@ def records():
         # The numerical budget must agree with both channel and passive allocation.
         mutations = []
         if key.startswith("P101"):
-            mutations.append("recovery")
+            mutations.extend(["recovery", "capacity", "merged", "abort"])
         if key.startswith("P102"):
             mutations.extend(
                 [
@@ -296,6 +391,14 @@ def records():
             numbers = {r["subject"]: r for r in bad["calculations"]}
             if mutation == "recovery":
                 bad["behavior"]["timing"] = "Discard requests within 10 ms"
+            elif mutation == "capacity":
+                numbers["Maximum playback delay"]["result"] = 6.4
+            elif mutation == "merged":
+                next(c for c in bad["controls"] if c["id"] == "oHIT")[
+                    "function"
+                ] = "Merge touching pulses"
+            elif mutation == "abort":
+                bad["behavior"]["failure"] = "Drop all reserved notes on overload"
             elif mutation == "diagram":
                 next(block for block in bad["diagram"]["blocks"] if block["id"] == "out")[
                     "topology"

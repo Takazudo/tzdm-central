@@ -259,6 +259,8 @@ class Build:
     def slider(self, i, prefix, action, ends, span):
         cid = "s" + prefix + str(i)
         lamp = "Lit while lane " + str(i) + " owns the beat, independent of level"
+        if self.num == 101:
+            lamp += ". Final owner blinks at 4 Hz after queue overload"
         self.control(
             cid, "hand", action, span, "physical position, no detent", "10 kΩ linear", lamp=lamp
         )
@@ -342,8 +344,8 @@ class Build:
         self.path("route", "out", self.details["outputs"], "buffered audio, voltage or event")
         clock = "Advance on a qualified rise"
         if self.num == 101:
-            clock = "Start or advance an empty lane" + (
-                ", count LIMIT on a patched lane" if self.b else ", ignore on a patched lane"
+            clock = "Start or reserve after an empty tail" + (
+                ", count LIMIT only on a playing wait" if self.b else ", ignore on a patched lane"
             )
         self.sense("CLK", clock, gate=True)
         self.sense("RST", "High cancels pending actions and holds reset", gate=True)
@@ -445,7 +447,7 @@ class Build:
             self.sense(
                 name,
                 (
-                    "Advance on a fresh rise after low on this active lane"
+                    "Reserve once after low then rise on this playing wait"
                     if prefix == "WAIT"
                     else "Substitute voltage before scaling"
                 ),
@@ -495,10 +497,8 @@ class Build:
     def p101(self):
         self.tracks("V", "note voltage")
         self.presence("WAIT")
-        self.sense("NEXT", "Advance once regardless of cue", gate=True)
-        self.event(
-            "HIT", "Request 2 ms per arrival. Separate HIT timing on HOLD below 3.2 ms spacing"
-        )
+        self.sense("NEXT", "Reserve one advance regardless of cue", gate=True)
+        self.event("HIT", "One 2 ms pulse per played arrival, starting 1 ms after selection begins")
         self.output("CV", "Selected live weight", "Remain on active note", "0–5 V", True)
         if self.a:
             self.event("PARK", "High continuously for an occupied waiting step")

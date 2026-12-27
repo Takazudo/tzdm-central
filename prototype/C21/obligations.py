@@ -135,8 +135,16 @@ def verify(row):
     require(not budgets, "extra driver budget")
     if n == 101:
         require(
-            "No interstage veto" in row["behavior"]["timing"]
-            and calc["Distinct HIT spacing"]["result"] == 3.2,
+            "Queue whole arrivals" in row["behavior"]["timing"]
+            and "four winning words" in row["behavior"]["timing"]
+            and "Finish accepted notes" in row["behavior"]["failure"]
+            and "Cancel pending starts" in row["behavior"]["reset"]
+            and "One 2 ms pulse per played arrival"
+            in next(c["function"] for c in row["controls"] if c["id"] == "oHIT")
+            and calc["Distinct HIT spacing"]["result"] == 3.2
+            and calc["Maximum playback delay"]["result"] == 9.6
+            and calc["Sustained playback"]["result"] == 312.5
+            and calc["Guaranteed four-request span"]["result"] == 12.8,
             "Relay timing",
         )
     require(all("GND" in link["signals"] for link in pop["links"]), "return per mate")

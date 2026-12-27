@@ -20,7 +20,7 @@ CASES = {
             "Hold a second voice open with PARK while the drummer delays the third note.",
             "Patched low can look like the empty normal, or two patched neighbours can notch PARK.",
             "Ground WAIT2 and WAIT3 with plugs. After two seconds at 2 force 3 with NEXT, then force empty 4.",
-            "One continuous high above 4.7 V for both waits. Drop below 0.2 V by 0.2 ms after the final NEXT.",
+            "One continuous high above 4.7 V for both waits. For an isolated final NEXT drop below 0.2 V within 0.2 ms of that command. In a burst apply the same bound from playback of 4.",
             "Loaded PARK",
             "5 × 100000/100210 × 100/101.5",
             5 * 100000 / 100210 * 100 / 101.5,
@@ -188,37 +188,49 @@ def study(n, v):
     if n == 101:
         gesture = "Interrupt the five live pitches with a cue or a manual override."
         topology = "One live wiper switch per stage and separate pilot comparators"
-        route = "SEL drives CV. Each arrival requests a delayed HIT."
+        route = "Play each reserved lane in order. SEL drives CV and each played arrival generates one HIT."
         outputs = "CV, HIT" + (", PARK" if a else "")
-        timing = "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT."
+        timing = "One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms."
         states = [
             (
                 "Ready",
-                "No stage. First CLK or NEXT enters 1, ignoring all prior cues. Each edge input must first be observed low after reset.",
+                "No owner. First CLK or NEXT starts 1. Require low before a rise on each input after reset.",
             ),
             (
-                "Empty lane",
-                "Only qualified CLK or NEXT advances. Ignore WAIT while the stage remains empty.",
+                "Reservation",
+                "The tail is the last reserved lane, or the playing lane if nothing is pending. NEXT reserves its successor modulo five. CLK also reserves after an empty tail. Never replay a losing request.",
             ),
             (
                 "Occupied lane",
-                "Require a low observed after entry then a rise on this WAIT alone. No held or off-lane edge counts.",
+                "WAIT can reserve a departure only for the playing owner with no pending departure. Require two low samples after playback starts and then a confirmed rise on that WAIT. Ignore earlier, held and off-lane cues.",
             ),
             (
-                "Advance",
-                "Commit the next owner modulo five. Blank SEL for 10 µs then connect its wiper. Request HIT from +1 to +3 ms relative to acceptance. Never replay a losing request on the new owner.",
+                "Playback",
+                "Start at the later of acceptance and previous start + 3.2 ms. At start change owner and lamp, blank SEL for 10 µs then connect its live wiper. Raise HIT from +1 to +3 ms relative to this start. No new clock is needed to drain reservations.",
             ),
             (
                 "Repatch",
-                "Inhibit WAIT and CLK during contact qualification. Re-arm from low, retaining the stage. NEXT remains live.",
+                "During disputed contact qualification inhibit affected WAIT and CLK decisions. Retain accepted lanes. NEXT remains live. On stable change sample occupancy anew and re-arm WAIT from low.",
+            ),
+            (
+                "Full queue",
+                "When three starts still lie ahead, reject the next winning request before reservation. Latch overload, ignore further requests and drain in order. After the last HIT falls hold that live lane, HIT low, and blink only its lamp at 4 Hz, 50% duty, until RST.",
             ),
         ]
-        detail = "TN carries a pilot instead of a copy of the clock. The controller supplies the same empty-jack action and can ignore false cue levels. The active fader remains live while waiting. Qualify each input on two equal samples. Commit on the confirming read. Arm a patched WAIT only after two low samples following entry. At 0 ms enter it via NEXT. A fresh cue or a second NEXT at 5 ms must advance with HIT windows 1–3 and 6–8 ms. Scope both edges and the selected CV. Require ≥1 ms receiver low plus 0.2 ms guard for release and timing scatter. Below 3.2 ms aggregate arrival spacing, separate HIT edges and pitch association remain on HOLD. Overlapping or touching requests form one high interval on a single jack and fail the distinct pulse test. Do not queue a stale note or inhibit an advance to conceal that failure. A 1 MΩ pull leaves the 12 kΩ worst midpoint low by 16 mV at most in the 210 Ω switch scenario at 5 V. Use as a modulation pitch proposal pending tracking tests."
+        detail = (
+            "TN carries a pilot. The controller provides the empty-jack clock action. Qualify each input on two equal samples and accept on the confirming read. "
+            "A reservation fixes the lane only. The lamp, live CV and gate outputs follow the playing owner until the next playback start. "
+            "For NEXT at 0 and CLK at 0.02 ms on empty 1, play 1 at 0 and 2 at 3.2 ms. Scope two HIT highs at 1–3 and 4.2–6.2 ms, each over its own CV. "
+            "A fresh WAIT or NEXT at 5 ms after an isolated arrival starts the next lane at 5 ms with HIT at 6–8 ms. "
+            "Reject merged, missing or extra edges. Require ≥1 ms low at the receiver after allowing 0.2 ms for release and timing scatter. "
+            "The burst tradeoff is up to 9.6 ms of playback delay, then 1 ms to HIT. See the queue proof and overload test in the operating evidence. "
+            "A 1 MΩ pull leaves the 12 kΩ worst midpoint low by 16 mV at most in the 210 Ω switch scenario at 5 V. Use as a modulation pitch proposal pending tracking tests."
+        )
         if a:
             states.append(
                 (
                     "PARK",
-                    "Set with a stable plugged owner. Update only at commit or qualified contact change. Preserve high across adjacent plugged owners.",
+                    "High throughout a plugged playback. Update only at playback start or qualified contact change. Preserve high across adjacent plugged owners.",
                 )
             )
             detail += " PARK has its own switch and 100 kΩ return. With at most 100 pF, fall to 1% takes 46 µs. Keep the pin independent of the selector break and HIT delay."
@@ -226,7 +238,7 @@ def study(n, v):
             states.append(
                 (
                     "Deadline",
-                    "Latch LIMIT on entering a plugged wait. Exclude CLK in the entry word. Count each subsequent qualified CLK rise including during cue high. LIMIT 1 must leave on the first CLK even 5 ms after NEXT. Reaching N advances once, clear count on departure. A new plug starts a new count.",
+                    "Latch LIMIT on playback of a plugged wait. Ignore earlier CLK and the start word. Count subsequent CLK rises even during cue high until departure is reserved. Clock N reserves one advance. LIMIT 1 at +5 ms plays the next lane immediately. Clear on departure. A stable new plug starts a new count.",
                 )
             )
             detail += " Use 1 + floor(code/512), retaining the old sector within ±32 codes of a boundary. Refresh each 4 ms, require two matching sectors. At 120 kΩ full track the slow corner is (30+1.01) kΩ × 10.5 nF ≈326 µs, settling in 2.94 ms to 1/8192. Use the last stable setting during motion. No clock means no timeout."
@@ -522,8 +534,33 @@ def report(row, b):
                 "2 + 1 + 0.2",
                 3.2,
                 "ms",
-                "pulse, receiver low and guard. No veto on stage changes",
+                "playback interval includes pulse, receiver low and guard",
             )
+        )
+        calcs.extend(
+            [
+                (
+                    "Maximum playback delay",
+                    "3 × 3.2",
+                    9.6,
+                    "ms",
+                    "three pending starts after servicing any due arrival",
+                ),
+                (
+                    "Sustained playback",
+                    "1000 / 3.2",
+                    312.5,
+                    "Hz",
+                    "upper service rate, burst envelope also applies",
+                ),
+                (
+                    "Guaranteed four-request span",
+                    "4 × 3.2",
+                    12.8,
+                    "ms",
+                    "at most four winning words per rolling half-open interval",
+                ),
+            ]
         )
     if n == 103 and b.a:
         calcs.extend(
@@ -604,10 +641,12 @@ def report(row, b):
     else:
         process += "ADC and DAC unused. "
     process += "Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits."
+    if n == 101:
+        process += " Reserve three 16-byte lane and timestamp entries (48 bytes within the existing 64-event pool). Use bounded comparison and one insertion per word. Cancel all queued starts and pulse timers on reset."
     row["behavior"] = dict(
         timing=d["timing"]
         + (
-            " CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Separate HIT qualification requires ≥3.2 ms between arrivals."
+            " CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Guarantee up to four winning words in any rolling 12.8 ms interval [t, t+12.8 ms). Accept closer bursts while a pending slot is free."
             if n == 101
             else " Accept 0–100 Hz with high and low each ≥1 ms."
         ),
@@ -615,7 +654,7 @@ def report(row, b):
         reset="RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
         simultaneous="Reset wins, then "
         + (
-            "NEXT, fresh WAIT, "
+            "service any due playback before arbitration. Priority is NEXT, fresh WAIT, "
             + ("deadline, " if b.b else "")
             + "clock. Collapse same-sample events."
             if n == 101
@@ -623,7 +662,7 @@ def report(row, b):
         ),
         clipping="Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
         inactive={
-            101: "Off-stage edges are discarded. CV returns toward ground with no selector.",
+            101: "Ignore WAIT on any lane except a playing wait with no departure reserved. CV returns toward ground with no selector.",
             102: "Idle routes disconnected. Armed dry state follows BED. Allow 50 ms on reset for the 1 MΩ bleeds to park the slew nodes.",
             103: "Other landings cannot fire FIX. CV decays to zero without selection.",
             104: "Unselected faders cannot change outputs. DAC isolated on reset.",
@@ -640,6 +679,12 @@ def report(row, b):
         depth_with_cable="Two boards with 12 mm posts. Allow 43.3 mm to mated plug and about 53 mm with ribbon bend, pending cable and header checks.",
         processing=process,
     )
+    if n == 101:
+        row["behavior"].update(
+            reset="RST high overrides even a due start. Cancel pending starts, truncate HIT and clear all selectors, lamps, counters, arm flags and overload. Rearm after RST and CLK both stay low for 1 ms. Start again at 1.",
+            failure="A full musical queue latches overload on the first rejected winner. Finish accepted notes and blink the final lamp. On a timing, internal storage or power fault invalidate outputs immediately, cancel commands and mute externally.",
+            recovery="For musical overload reduce the request rate and reset with RST. No automatic replay. For a hardware or timing fault remove the cause, check rails and restart with RUN. Without CLK, NEXT and fresh active cues still work.",
+        )
     diag = row["diagram"]
     pins = table(
         ["From", "To", "Signal", "Domain", "Mate"],
