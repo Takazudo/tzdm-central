@@ -28,7 +28,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | rack | Supply the two boards | Series Schottky and PTC, reservoirs, 5 V regulator, precision positive reference and inverter | 28 |
 | hands | Read TRIG, PACE, SPAN, SMOOTH, LINK | Protected followers, metered sliders and switch conditioning as listed | 29 |
-| path | Pair a shared draw with a later independent draw | Relaxation oscillator, staggered stores, signed multiplier and complementary private gain followed by two tracking loops | 113 |
+| path | Pair a shared draw with a later independent draw | Relaxation oscillator, staggered stores, signed multiplier and complementary private gain followed by two tracking loops | 116 |
 | time | Arbitrate First and second apertures, reset, optional save and release | RC power clear and Schmitt NAND logic with registered decisions and timed events | 35 |
 | send | Drive A, B | Split DC feedback on CV and simple series isolation on logic | 12 |
 
@@ -49,7 +49,7 @@ A plugged TRIG opens the oscillator feed. The shared aperture closes before the 
 
 | Condition | Response |
 | --- | --- |
-| Timing | First and second apertures each last about 2.618 ms. External ceiling 10 Hz or 4 Hz with delayed transfer. Drop busy edges. |
+| Timing | First and second apertures each last about 2.618 ms. External ceiling 10 Hz or 4 Hz with delayed transfer. Drop busy edges, including B discharge guard until time and voltage qualify. |
 | Startup | Apply both rails with gates low. Allow 5 s for bias and initial state. Discard partial cycles. |
 | Reset | Empty both draw capacitors on power clear. Discard any partial oscillator cycle and wait for a rising edge. |
 | Simultaneous | A plugged TRIG opens the oscillator feed. The shared aperture closes before the private sample starts. |
@@ -84,11 +84,11 @@ Original legend retained for each ID. Toggle order is open then grounded.
 | Half-link RMS loss | 20 log10(sqrt(0.5)) | -3.0103 dB | Equal independent inputs and ideal weighting, no loudness correction |
 | Red meters | 2 × 2.31 | 4.62 mA | 5.01 V and 2.178 kΩ, rounded upward |
 | Positive reference | 2 × 0.63 + 1 × 0.064 + 1 × 1.26 + 0 × 0.68 + 1.3 | 3.884 mA | Track minimums, bipolar trims and divider allowance |
-| Package reserve | 3 × 6 + 6 × 0.64 + 1 × 5.4 + 4 × 6 + 2 × 0.05 + 2 × 1 | 53.34 mA | Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR |
+| Package reserve | 3 × 6 + 7 × 0.64 + 1 × 5.4 + 4 × 6 + 2 × 0.05 + 2 × 1 | 53.98 mA | Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR |
 | Regulator input | 7 + 2 + 1 × 5 + 1 × 1.14 + 2 × 0.54 | 16.22 mA | Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls |
 | 5 V heat | 7 × 12 + (input − 7) × 7 | 148.54 mW | 12 V upper rail ignoring feed loss |
-| Positive rail | Packages + regulator + meters + reference + 1.2 + 7 | 86.264 mA | Active estimate. Verify 7 mA network and tip allocation plus reference quiescence |
-| Negative rail | Packages + reference + 7 | 64.224 mA | Mirror full reference load to cover inverter and bipolar returns |
+| Positive rail | Packages + regulator + meters + reference + 1.2 + 7 | 86.904 mA | Active estimate. Verify 7 mA network and tip allocation plus reference quiescence |
+| Negative rail | Packages + reference + 7 | 64.864 mA | Mirror full reference load to cover inverter and bipolar returns |
 
 ## Rejection test
 
@@ -100,7 +100,7 @@ Pass if the following holds. Pearson r exceeds +0.9 on the right, falls below �
 
 ## Package audit
 
-217 proposed instances across 188 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAT54S,215, BAV99,215, DS1001-01-08BT1NSF6X-JKB, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, NOISE2, PM254V-11-03-H85. See CSV for the consequence and next check per line.
+220 proposed instances across 191 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAT54S,215, BAV99,215, DS1001-01-08BT1NSF6X-JKB, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, NOISE2, PM254V-11-03-H85. See CSV for the consequence and next check per line.
 
 | IC | Assigned sections | Parked sections | Bypass |
 | --- | --- | --- | --- |
@@ -122,7 +122,8 @@ Pass if the following holds. Pearson r exceeds +0.9 on the right, falls below �
 | pathamp2 | 1/2/3 hi from + hi plus and − hi minus · 7/6/5 threshold from + threshold tap and − threshold unity feedback · 8/9/10 ramp from + clock cap and − ramp unity feedback · 14/13/12 private from + private cap and − private unity feedback | — | pathamp2VCC, pathamp2VEE |
 | pathamp3 | 1/2/3 shared from + shared cap and − shared unity feedback · 7/6/5 reverse from + GND and − reverse virtual ground · 8/9/10 absolute from + absolute tap and − absolute unity feedback · 14/13/12 residual from + residual plus and − residual minus | — | pathamp3VCC, pathamp3VEE |
 | pathamp4 | 1/2/3 blend from + mix and − blend feedback divider · 7/6/5 goalA from + rawA and − goalA feedback divider · 8/9/10 goalB from + rawB and − goalB feedback divider · 14/13/12 smoothBias from + GND and − smoothBias virtual ground | — | pathamp4VCC, pathamp4VEE |
-| pathamp5 | 1/2/3 Asteer from + goalA and − A feedback · 7/6/5 A from + A node and − A unity feedback · 8/9/10 Bsteer from + goalB and − B feedback · 14/13/12 B from + B node and − B unity feedback | — | pathamp5VCC, pathamp5VEE |
+| pathamp5 | 1/2/3 Asense from + A damping and − Asense unity feedback · 7/6/5 Asteer from + goalA and − A feedback · 8/9/10 A from + A node and − A unity feedback · 14/13/12 Bsense from + B damping and − Bsense unity feedback | — | pathamp5VCC, pathamp5VEE |
+| pathamp6 | 1/2/3 Bsteer from + goalB and − B feedback · 7/6/5 B from + B node and − B unity feedback | 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | pathamp6VCC, pathamp6VEE |
 | pathmux1 | 3/1/2 threshold low branch through switch high on notosc to threshold tap · 14/16/15 threshold high branch through switch high on osc to threshold tap · 11/9/10 privatewrite source through switch high on second to private cap · 6/8/7 privateclear source through switch high on STOP to private cap | — | pathmux1VCC, pathmux1VEE |
 | pathmux2 | 3/1/2 sharedwrite source through switch high on first to shared cap · 14/16/15 sharedclear source through switch high on STOP to shared cap · 11/9/10 absolute low branch through switch high on notdirect to absolute tap · 6/8/7 absolute high branch through switch high on direct to absolute tap | — | pathmux2VCC, pathmux2VEE |
 | pathcmp1 | 1/2/3 osc open collector, + threshold and − ramp · 7/6/5 direct open collector, + directP and − directN | — | pathcmp1VCC |

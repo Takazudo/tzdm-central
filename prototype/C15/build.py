@@ -16,11 +16,11 @@ from .studies import STORY,CASES,CHANGES
 
 ROOT=Path(__file__).resolve().parent
 TIMING={
-71:'Continuous. Allow 5 s for the DC block. B rest lasts about 0.405…1.099 s and requires 12 ms of rearm.',
+71:'Continuous. Allow 5 s for the DC block. B rest lasts about 0.405…1.099 s and ignores new contacts until the 16.8 ms nominal guard ends and the ramp drains below 49.5 mV.',
 72:'Rising edges up to 20 Hz. Nominal 2.618 ms capture, 262 µs wait, 262 µs decision guard and 2.618 ms copy. Ignore busy clocks.',
-73:'First and second apertures each last about 2.618 ms. External ceiling 10 Hz or 4 Hz with delayed transfer. Drop busy edges.',
+73:'First and second apertures each last about 2.618 ms. External ceiling 10 Hz or 4 Hz with delayed transfer. Drop busy edges, including B discharge guard until time and voltage qualify.',
 74:'Continuous. Use RESET high ≥20 ms and allow 250 ms recovery. Coordinate limit automatically stretches clear. Allow 10 ms between clean peak crossings.',
-75:'Asynchronous. Fixed blanking about 7 ms inside an adjustable dwell of roughly 40…110 ms. Hold PUSH through the desired transition.'
+75:'Asynchronous. Fixed blanking about 7 ms inside an adjustable dwell of roughly 40…110 ms. Add a nominal 16.8 ms discharge guard and require ramp below 49.5 mV before rechecking PUSH.'
 }
 WORST={
 71:('Untrimmed input error referred to displacement','4 mV × 500',2,'V','OTA example before parallel leak. Verify null across bias range'),

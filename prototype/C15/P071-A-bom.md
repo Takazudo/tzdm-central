@@ -77,8 +77,11 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | upper plus to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | upperbase | assembly |
 | engine | bound to upper minus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | upperminus | assembly |
 | engine | upper to minus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | upperfb | assembly |
+| engine | bound to negBound virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negBoundin0 | assembly |
+| engine | negBound to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negBoundfb | assembly |
+| engine | negBound across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | negBoundcomp | assembly |
 | engine | minusError to lower virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | lowerin0 | assembly |
-| engine | bound to lower virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | lowerin1 | assembly |
+| engine | negBound to lower virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | lowerin1 | assembly |
 | engine | lower to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | lowerfb | assembly |
 | engine | lower across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | lowercomp | assembly |
 | engine | clamp common to soft current | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | soft | assembly |
@@ -136,7 +139,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pathota1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathota1VEE | assembly |
 | engine | ota function | Dual OTA | IC limits by parameter | Dual ±4.75 to ±16 V, 0 to 70 °C | Texas Instruments | LM13700MX/NOPB | SOIC-16 (D) | C174050 | unresolved | 1 | pathota1 | assembly |
 
-Proposed fitted total 161
+Proposed fitted total 164
 
 - Separate finish · 2 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

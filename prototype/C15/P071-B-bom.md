@@ -71,8 +71,11 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | upper plus to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | upperbase | assembly |
 | engine | bound to upper minus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | upperminus | assembly |
 | engine | upper to minus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | upperfb | assembly |
+| engine | bound to negBound virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negBoundin0 | assembly |
+| engine | negBound to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negBoundfb | assembly |
+| engine | negBound across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | negBoundcomp | assembly |
 | engine | minusError to lower virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | lowerin0 | assembly |
-| engine | bound to lower virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | lowerin1 | assembly |
+| engine | negBound to lower virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | lowerin1 | assembly |
 | engine | lower to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | lowerfb | assembly |
 | engine | lower across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | lowercomp | assembly |
 | engine | clamp common to soft current | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | soft | assembly |
@@ -97,13 +100,20 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | +REF to lowN | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | lowN1 | assembly |
 | engine | +REF to lowN | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | lowN2 | assembly |
 | engine | 5V to low | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | lowpull | assembly |
-| engine | +REF to rest ramp | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | restfeed | assembly |
+| engine | +REF to rest charge | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | restfeed | assembly |
 | engine | rest ramp to rest sink | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | restdrain | assembly |
 | engine | rest ramp to ground | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | restcap | assembly |
 | engine | REST to restlevel tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | restlevel0 | assembly |
 | engine | +REF to restlevel tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | restlevel1 | assembly |
 | engine | GND to restlevel tap | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | restlevel2 | assembly |
 | engine | 5V to restearly | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | restearlypull | assembly |
+| engine | +REF to rest threshold | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | resttop | assembly |
+| engine | rest threshold to GND | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | restbase | assembly |
+| engine | 5V to restempty | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | restemptypull | assembly |
+| engine | restguard RXCX to 5V | 24000 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-0724KL | 0603 | C137760 | unresolved | 1 | restguardR | assembly |
+| engine | restguard CX to RXCX | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | restguardC | assembly |
+| engine | restguard to restguardackRC | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | restguardackR | assembly |
+| engine | restguardackRC to GND | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | restguardackC | assembly |
 | engine | ERROR to decay feed | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | leak | assembly |
 | engine | wind to centred tap | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | centredseries | assembly |
 | engine | centred tap to GND | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | centredreturn | assembly |
@@ -134,6 +144,8 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand3 | assembly |
 | engine | timenand4 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timenand45V | assembly |
 | engine | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand4 | assembly |
+| engine | timenand5 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timenand55V | assembly |
+| engine | nand function | Quad Schmitt NAND | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC132PWR | TSSOP-14 (PW) | C132995 | unresolved | 1 | timenand5 | assembly |
 | engine | pathnoise1 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathnoise15V | assembly |
 | engine | noise function | Fixed white and pink generator | Parameter limits, see cited conditions | 5 V application | Electric Druid | NOISE2 | DIP-8 | NOISE2 | unresolved | 1 | pathnoise1 | assembly, supplier suffix |
 | engine | pathamp1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathamp1VCC | assembly |
@@ -163,6 +175,8 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | mux function | Four active-high SPST | IC limits by parameter | Dual ±5 to ±17 V | Texas Instruments | TMUX6112PWR | TSSOP-16 (PW) | C2673384 | unresolved | 1 | pathmux2 | assembly |
 | engine | timeff1 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timeff15V | assembly |
 | engine | ff function | Dual positive-edge D register | IC limits by parameter | 2 to 6 V | Texas Instruments | SN74HC74PWR | TSSOP-14 (PW) | C6761 | unresolved | 1 | timeff1 | assembly |
+| engine | timetime1 5V bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | timetime15V | assembly |
+| engine | time function | CD74HC221M96 | See limits, no nominal passive tolerance | 2 to 6 V supply | Texas Instruments | CD74HC221M96 | SOIC-16 (D) | C133954 | unresolved | 1 | timetime1 | assembly |
 | engine | pathmul1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmul1VCC | assembly |
 | engine | pathmul1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmul1VEE | assembly |
 | engine | mul function | XY/10 V + Z | Parameter limits, see cited conditions | ±8…18 V operating, rated at ±15 V | Analog Devices | AD633ARZ-R7 | SOIC_N-8 R-8 | C77810 | unresolved | 1 | pathmul1 | assembly |
@@ -170,7 +184,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pathota1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathota1VEE | assembly |
 | engine | ota function | Dual OTA | IC limits by parameter | Dual ±4.75 to ±16 V, 0 to 70 °C | Texas Instruments | LM13700MX/NOPB | SOIC-16 (D) | C174050 | unresolved | 1 | pathota1 | assembly |
 
-Proposed fitted total 197
+Proposed fitted total 211
 
 - Separate finish · 2 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 1 × Black jack nuts

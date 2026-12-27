@@ -13,6 +13,10 @@
 * One 100 nF bypass per local package rail, with regulator and reference exceptions itemised separately. Logic operates from 5 V. A named gate drives the corresponding switch select high. An inverse named in a register or timer uses its complementary terminal. POR charges through 100 kΩ into 1 µF, so its nominal RC is 100 ms. RUN is qualified by reset when present. STOP in the ledger means internal clear, distinct from the external freeze command HALT. The POR circuit cannot guarantee brownout recovery. Discharge to below 0.2 V before a repeat start.
 * The [NOISE2 sheet](https://electricdruid.net/datasheets/NOISE2Datasheet.pdf) gives approximately 100 kHz digital white pulses on pin 3. The [noise module](https://github.com/Takazudo/tzdm-noise/blob/f4365593945ff5dc57469019b675503bef7e31ef/hardware/shared/gen/spec.py) uses 5.6 kΩ and 1 nF before an AC block. Here 10 kΩ and 1 nF set 15.9 kHz, then a follower, 100 nF and 1 MΩ set 1.59 Hz. WHITE is centred statistically. Neither amplitude distribution nor independence is assured. Pink is unused. Check restart and current before inserting an installed chip into the counted socket. There is no user processor, sample converter, external code store or programming step.
 
+### Tracking a target
+
+KEPT, A, B and SHADE use the same compensated steering circuit. Follow the OTA current output through 22 kΩ into 1 µF. The output follower reads the capacitor. A separate unity follower reads the **OTA side** of the resistor, as motivated by the MOVE node of the [sh signal circuit](https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/shared/gen/spec.py#L171-L181). Its 10 kΩ return to the steering amplifier leaves the current path unloaded. The voltage across 22 kΩ supplies damping while the capacitor moves. The 10 nF compensation remains local to the amplifier. See [calculated settling](review.md#steering-response).
+
 ## P071
 
 Follow ERROR before tuning PATH. With E the stored displacement, H = HOME/2 and B = BOUND/2, PATH = H + E. A adds TARGET/2 to H through a separate buffered divider. No term in the feedback sum uses H. The 1 µF feedback capacitor integrates the negative of the currents arriving at virtual ground.
@@ -23,9 +27,9 @@ Follow ERROR before tuning PATH. With E the stored displacement, H = HOME/2 and 
 | Run | AC product WHITE × WANDER / 10 V through 1.5 kΩ, E through 1 MΩ, plus OTA | A 100 mV drive alone gives about −61.7 V/s at 120 Ω switch resistance |
 | MUTE high | Drive switch opens, feedback stays active | Both signs return toward H |
 | E beyond either knee | E−B drives the upper diode or E+B sinks the lower one, common through 1.5 kΩ | At 0.1 V excess beyond forward drop the extra return is about 62 µA |
-| B contact | Compare ±E−B to 5/11 V. Rising contact sets rest | Drive, leak and soft branch open, OTA diverted until timeout |
+| B contact | Compare ±E−B to 5/11 V. An armed rising contact sets rest | Drive, leak and soft branch open, OTA diverted until timeout |
 
-The WANDER product is AC coupled again to remove multiplier offset. The extra follower separates the 1 MΩ return and 1 µF coupling capacitor from the 1.5 kΩ summing feed. Their 1 s time constant remains active during MUTE. Check for a reconnect transient and inadequate low-frequency excursion. The soft return is continuous and its threshold depends on diode current and temperature. At large B the walk may never reach REST. A held high detector does not retrigger until the contact clears and rises again.
+The WANDER product is AC coupled again to remove multiplier offset. The extra follower separates the 1 MΩ return and 1 µF coupling capacitor from the 1.5 kΩ summing feed. Their 1 s time constant remains active during MUTE. Check for a reconnect transient and inadequate low-frequency excursion. The soft return is continuous and its threshold depends on diode current and temperature. At large B the walk may never reach REST. After timeout the walk resumes immediately. The register samples active OR qualified on each contact edge. A second edge cannot truncate an active pause. Edges during recovery are discarded, including a contact held through rearm. Wait for a fresh crossing after the [time and voltage checks](review.md#discharge-permission).
 
 ## P072
 
@@ -50,9 +54,9 @@ The internal comparator charges a buffered 100 nF node through 1 MΩ from its co
 | First aperture | Sample WHITE or the WIND follower in A | Update A while B keeps its old destination |
 | Second aperture | Sample private WHITE, independently of WIND | Form B after both draws |
 | Save | Mix remains live as knobs move | Capture the new mixed and scaled target in a third cell |
-| Lag ends | No deferred operation | Copy that frozen value into a fourth cell, release busy |
+| Lag ends | No deferred operation | Copy that frozen value into a fourth cell and start a recovery guard. Clear busy at guard end and require an empty lag capacitor for the next trigger |
 
-Write l = LINK/5, s = SPAN/5. A aims at s × shared. A polarity switch selects the absolute LINK voltage. One product computes shared × LINK/10 and a second adds private × (5 − absolute)/10 through its Z terminal. Gain two restores the weighted range. Two more products followed by gain two apply SPAN. Thus B aims at s × (l × shared + (1−abs(l)) × private). The 1 MΩ bleed and 1.5 kΩ paths leave a small private residual at full link. The linear blend deliberately preserves bounded peaks. It has a predictable RMS dip. A common aperture replaced by WIND also changes A. At centre the second draw should still be independent.
+Write l = LINK/5, s = SPAN/5. A aims at s × shared. A polarity switch selects the absolute LINK voltage. One product computes shared × LINK/10 and a second adds private × (5 − absolute)/10 through its Z terminal. Gain two restores the weighted range. Two more products followed by gain two apply SPAN. Thus B aims at s × (l × shared + (1−abs(l)) × private). The 1 MΩ bleed and 1.5 kΩ paths leave a small private residual at full link. The linear blend deliberately preserves bounded peaks. It has a predictable RMS dip. A common aperture replaced by WIND also changes A. At centre the second draw should still be independent. Select the three gain-two stages with 100 kΩ 0.1% legs. Link endpoints require the [loaded gain screen](review.md#p073), including the remaining private contribution.
 
 ## P074
 
@@ -77,13 +81,14 @@ A smaller LIMIT can deliberately cut off a flare. The range study in [review](re
 
 ## P075
 
-Set D = 0.5 × (PUSH + BIAS) + AC(WHITE × NOISE / 10) and T = WALL/2 + 5 × 20/1020 V. Use a state-selected pair of thresholds as a Schmitt decision. Request a transition only from low with D above T or from high with D below −T. The register samples its own complement. XOR with a copy delayed by 10 kΩ and 10 nF detects either transition. The 7 ms one-shot and the adjustable timer both inhibit the decision.
+Set D = 0.5 × (PUSH + BIAS) + AC(WHITE × NOISE / 10) and T = WALL/2 + 5 × 20/1020 V. Use a state-selected pair of thresholds as a Schmitt decision. Request a transition only from low with D above T or from high with D below −T. The register samples its own complement. XOR with a copy delayed by 10 kΩ and 10 nF detects either transition. The 7 ms one-shot and the adjustable timer both inhibit the decision. A separate registered one-shot starts when dwell falls. Its nominal 16.8 ms guard overlaps discharge. Even after the guard, a high timing voltage keeps the decision inhibited. This adds recovery time to the minimum interval between flips. LOCK still changes dwell and GLIDE still changes only the output motion.
 
 | State or event | Accepted action | SHADE |
 | --- | --- | --- |
 | Startup | Clear STATE low | Start tracking the low target |
 | Unlocked and beyond the opposite threshold | Toggle and start both intervals | Approach the new target |
 | Locked | Retain STATE, discard intermediate demands | Continue moving |
-| Release | Re-evaluate persistent demand | Change direction only if the state flips |
+| Dwell expires | Open the charge feed, close the drain, start guard. Ignore further crossings | Continue toward the same target |
+| Blanking, dwell and guard low, ramp below threshold | Re-evaluate the current demand once, including any remaining recoil. A vanished demand is lost | Change direction only if the state flips |
 
 Core and B select ground or +REF through separate 1.5 kΩ paths. A substitutes LOW and HIGH live wipers after buffering. Their names refer to the logic state, so decreasing voltage on a rising gate is valid. B subtracts a 100 kΩ/1 µF high-pass copy of STATE multiplied by RECOIL/10. It favours the state just left. The voltage can remain sufficient to provoke an immediate reversal when lock ends. A held demand and self-oscillation are different tests.

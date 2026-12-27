@@ -33,7 +33,7 @@ STORY={
     'AC noise multiplier and bipolar summer, state-selected comparator pair, toggle register, two dwell intervals and controlled slew',
     'STATE, dwell and clear','up and down crossings, timing completion',
     'Power clear chooses low. A demand already present at release may immediately set high.',
-    'Only the opposite crossing counts. Inhibit wins while either interval is high. Evaluate the current demand again on release.',
+    'Only the opposite crossing counts. Wait for blanking, dwell, discharge guard and the empty comparator. Evaluate the present demand once on release.',
     'Bias or WALL can put a threshold outside the available drive. Return both toward minimum bias and width to recover.',
     'Locked excursions are discarded. GLIDE never feeds back to the decision.')
 }
@@ -70,7 +70,7 @@ CASES={
  'Pearson r exceeds +0.9 on the right, falls below −0.9 on the left and stays within ±0.1 at centre. Half-link RMS ratio is 0.60…0.82.'),
 'P073-A':('Patch a slow alternating gesture to WIND, then move LINK left. Use TRIG to sample each plateau.',
  'Inverted gesture','3 × (−1) × 4/5',-2.4,'V','WIND +3 V, SPAN 4 V, LINK fully negative',
- 'The replacement may also disturb the private source.','Compare alternating ±3 V and a grounded plug at 1 Hz over 1,000 pairs. Repeat at centre.',
+ 'The replacement may also disturb the private source.','Set SMOOTH fastest and SPAN to 4 V. Compare alternating ±3 V and a grounded plug at 1 Hz over 1,000 pairs. Require the loaded LINK endpoint screen and repeat at centre.',
  'A and B oppose within 0.15 V at the endpoint. Ground suppresses A and leaves private B RMS within 15% at centre.'),
 'P073-B':('Set LINK positive, drive both voices from the same draw and spread their entrances with LAG.',
  'Delay after save','−100 × ln(1 − 2/3)',109.861,'ms','LAG at full and discharged timing capacitor',
@@ -104,11 +104,11 @@ CASES={
 
 CHANGES={
 'P071-A':'TARGET changes the centre even under MUTE. Empty contact contributes zero.',
-'P071-B':'First rising edge at either knee starts the rest. Isolate all currents until timeout, then obey MUTE. Require a fall before another contact.',
+'P071-B':'A fresh rising contact while armed starts rest. Isolate all currents until timeout, then obey MUTE. Ignore edges during discharge. A held contact must fall then rise again.',
 'P072-A':'Expired age overrides both endpoints on the next draw. Restart the ramp on accepted copy only.',
 'P072-B':'UP applies after the sorted comparison. HOME clears the whole transaction even with TRIG high. Keep mode stable for 50 ms.',
 'P073-A':'WIND takes over only the first aperture. The private draw still uses internal white.',
-'P073-B':'Freeze B target after the second aperture. Later SPAN and LINK moves wait for the next saved value. A remains live.',
+'P073-B':'Freeze B target after the second aperture. Later SPAN and LINK moves wait for the next saved value. A remains live. Rearm only after the lag guard and discharge check.',
 'P074-A':'First upward crossing starts PEAK. Ignore retriggers during its high interval and suppress output during reseed.',
 'P074-B':'HALT is the internal name for iSTOP. Dump all currents during a freeze. A reduced LIMIT still initiates reset.',
 'P075-A':'Use the selected fader live even during lock. The two targets may cross.',

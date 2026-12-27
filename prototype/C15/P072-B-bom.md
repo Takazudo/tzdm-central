@@ -123,13 +123,13 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | SLEW to negativeSlew virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negativeSlewin0 | assembly |
 | engine | negativeSlew to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | negativeSlewfb | assembly |
 | engine | negativeSlew across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | negativeSlewcomp | assembly |
-| engine | KEPT to KEPT feedback | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | KEPTfeedback | assembly |
+| engine | KEPTsense to KEPT feedback | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | KEPTfeedback | assembly |
 | engine | KEPTsteer to KEPT feedback | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | KEPTcomp | assembly |
 | engine | KEPTsteer to KEPT positive | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | KEPTfeed | assembly |
 | engine | KEPT positive to GND | 470 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07470RL | 0603 | C114669 | unresolved | 1 | KEPTpositive | assembly |
 | engine | KEPT negative to GND | 470 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07470RL | 0603 | C114669 | unresolved | 1 | KEPTnegative | assembly |
 | engine | negativeSlew to KEPT IABC | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | KEPTabc | assembly |
-| engine | KEPT damping to KEPT node | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | KEPTdamp | assembly |
+| engine | KEPT damping to KEPT node | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | KEPTdamp | assembly |
 | engine | KEPT node to GND | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | KEPTstate | assembly |
 | front | handsamp1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsamp1VCC | assembly |
 | front | handsamp1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsamp1VEE | assembly |

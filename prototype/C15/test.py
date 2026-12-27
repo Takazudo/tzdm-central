@@ -143,4 +143,6 @@ def calculations(rows):
 if __name__=='__main__':
     main(True)
     calculations(audit())
+    from .feedback_test import check
+    check(json.loads((ROOT/"recipes.json").read_text()))
     print('C15 ledgers, independent deltas, decision truth tables and numerical checks passed. Hardware NOT RUN.')

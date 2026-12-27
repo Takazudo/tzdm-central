@@ -12,8 +12,8 @@ def drift(b,v):
     b.diff('PATH','ERROR','minusHome')
     b.div('bound','BOUND','R100','R100')
     b.diff('upper','ERROR','bound')
-    b.invsum('lower','minusError','bound')
-    # The lower clamp sees E+B via -(−E−B) implemented below.
+    b.invsum('negBound','bound')
+    b.invsum('lower','minusError','negBound')
     b.rc('soft','R15','clamp common to soft current',12)
     b.part('edge','path','C2500','discrete','Opposed soft limits',
            '1 upper anode, 3 clamp common, 2 lower cathode')
@@ -85,7 +85,8 @@ def weather(b,v):
     b.amp('ramp','clock cap')
     b.above('osc','threshold','ramp',False)
     b.rc('internal','R15','osc to LOCAL normal',12)
-    b.phase(b.admission('release' if v=='B' else 'second'),'first')
+    request=b.admission('lagguard','lagReady') if v=='B' else b.admission('second')
+    b.phase(request,'first')
     b.phase(b.neg('first'),'second')
     b.memory('private','WHITE','second')
     if v=='A':
@@ -96,11 +97,11 @@ def weather(b,v):
     b.diff('residual','+REF','absolute')
     b.product('common','shared','LINK')
     b.product('mix','private','residual','common')
-    b.gain('blend','mix')
+    b.gain('blend','mix','R100','R100')
     b.product('rawA','shared','SPAN')
     b.product('rawB','blend','SPAN')
-    b.gain('goalA','rawA')
-    b.gain('goalB','rawB')
+    b.gain('goalA','rawA','R100','R100')
+    b.gain('goalB','rawB','R100','R100')
     if v=='B':
         b.phase(b.neg('second'),'save')
         b.memory('waiting','goalB','save')
@@ -180,7 +181,8 @@ def latch(b,v):
     change=b.either(b.both('STATE',b.neg('echo')),b.both('notSTATE','echo'))
     b.phase(change,'blank','R100','C100')
     b.window('dwell',change,'LOCK','R100')
-    b.gate(b.neg('blank'),b.neg('dwell'),'inhibit')
+    idle=b.both(b.neg('blank'),b.neg('dwell'))
+    b.gate(idle,'dwellReady','inhibit')
     b.swap('goal','LOW' if v=='A' else 'GND','HIGH' if v=='A' else '+REF','STATE')
     b.steering('SHADE','goal',b.invsum('slewBias','GLIDE'))
 

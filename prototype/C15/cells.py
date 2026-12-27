@@ -69,22 +69,35 @@ class Weather(Voice):
                   name+' cap to GND',limits={'V':50},stress=10)
         return self.amp(name,name+' cap')
 
-    def admission(self, final):
+    def admission(self, final, ready=None):
         # A held trigger cannot pass through the gate when a cycle finishes.
-        self.reg('busy','5V','TRIG',self.both('RUN','notdone'))
+        data=self.gate('notbusy',self.neg(ready)) if ready else '5V'
+        self.reg('busy',data,'TRIG',self.both('RUN','notdone'))
         self.phase('not'+final,'done','R37','C10')
         return 'busy'
 
     def window(self, name, event, control, r='R1M'):
-        """Idle drains the timing cap. Rising event sets the register until threshold."""
-        self.rc(name+'feed',r,'+REF to '+name+' ramp',5.1)
+        """Switch off the feed during discharge. Require both time and voltage clearance."""
+        self.rc(name+'feed',r,'+REF to '+name+' charge',5.1)
+        self.mux(name+' charge',name,name+' ramp')
         self.rc(name+'drain','R15',name+' ramp to '+name+' sink',5.1)
         self.mux(name+' sink','not'+name,'GND')
         self.rc(name+'cap','C1u',name+' ramp to ground')
         self.level(name+'level',control)
         self.amp(name+'read',name+' ramp')
         ok=self.above(name+'early',name+'level',name+'read',False)
-        self.reg(name,'5V',event,self.both('RUN',ok))
+        # Empty falls well before expiry, bridging the delay to the guard pulse.
+        self.rc(name+'top','R100','+REF to '+name+' threshold')
+        self.rc(name+'base','R1',name+' threshold to GND',.1)
+        empty=self.above(name+'empty',name+' threshold',name+'read',False)
+        guard=self.phase('not'+name,name+'guard','R24','C1u')
+        blocked=self.gate(empty,self.neg(guard))
+        if name!='rest':
+            self.gate(blocked,blocked,name+'Ready')
+        # REST clocks directly on contact. Sample permission on that edge only.
+        # Q feedback keeps another hit from truncating an active rest.
+        data=self.gate('notrest',blocked) if name=='rest' else '5V'
+        self.reg(name,data,event,self.both('RUN',ok))
         return name
 
     def level(self, name, control):
@@ -102,8 +115,9 @@ class Weather(Voice):
         return name
 
     def steering(self, name, target, control):
-        # Current servo with local feedback from the buffered capacitor
-        self.rc(name+'feedback','R10',name+' to '+name+' feedback')
+        # Buffer the OTA side so the error network cannot shunt the state.
+        self.amp(name+'sense',name+' damping')
+        self.rc(name+'feedback','R10',name+'sense to '+name+' feedback')
         self.rc(name+'comp','C10',name+'steer to '+name+' feedback',18)
         self.amp(name+'steer',target,name+' feedback')
         self.rc(name+'feed','R100',name+'steer to '+name+' positive',12)
@@ -112,7 +126,7 @@ class Weather(Voice):
         self.rc(name+'abc','R1M',control+' to '+name+' IABC',18)
         self.job('ota',name+' IABC, diode open, + positive and − negative of '+name+
                  ', current to '+name+' damping, both buffer pins open')
-        self.rc(name+'damp','R1',name+' damping to '+name+' node',2)
+        self.rc(name+'damp','R22',name+' damping to '+name+' node',2)
         self.rc(name+'state','C1u',name+' node to GND',10)
         self.amp(name,name+' node')
         return name

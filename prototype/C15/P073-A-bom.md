@@ -108,30 +108,30 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | residual plus to GND | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | residualbase | assembly |
 | engine | absolute to residual minus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | residualminus | assembly |
 | engine | residual to minus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | residualfb | assembly |
-| engine | blend to minus | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | blendfb | assembly |
-| engine | blend minus to ground | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | blendground | assembly |
-| engine | goalA to minus | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | goalAfb | assembly |
-| engine | goalA minus to ground | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | goalAground | assembly |
-| engine | goalB to minus | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | goalBfb | assembly |
-| engine | goalB minus to ground | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | goalBground | assembly |
+| engine | blend to minus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | blendfb | assembly |
+| engine | blend minus to ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | blendground | assembly |
+| engine | goalA to minus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | goalAfb | assembly |
+| engine | goalA minus to ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | goalAground | assembly |
+| engine | goalB to minus | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | goalBfb | assembly |
+| engine | goalB minus to ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | goalBground | assembly |
 | engine | SMOOTH to smoothBias virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | smoothBiasin0 | assembly |
 | engine | smoothBias to virtual ground | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | smoothBiasfb | assembly |
 | engine | smoothBias across feedback | 22p 50V C0G | 5% | 50 V | YAGEO | CC0603JRNPO9BN220 | 0603 | C105620 | unresolved | 1 | smoothBiascomp | assembly |
-| engine | A to A feedback | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | Afeedback | assembly |
+| engine | Asense to A feedback | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | Afeedback | assembly |
 | engine | Asteer to A feedback | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | Acomp | assembly |
 | engine | Asteer to A positive | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | Afeed | assembly |
 | engine | A positive to GND | 470 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07470RL | 0603 | C114669 | unresolved | 1 | Apositive | assembly |
 | engine | A negative to GND | 470 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07470RL | 0603 | C114669 | unresolved | 1 | Anegative | assembly |
 | engine | smoothBias to A IABC | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Aabc | assembly |
-| engine | A damping to A node | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | Adamp | assembly |
+| engine | A damping to A node | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | Adamp | assembly |
 | engine | A node to GND | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | Astate | assembly |
-| engine | B to B feedback | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | Bfeedback | assembly |
+| engine | Bsense to B feedback | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | Bfeedback | assembly |
 | engine | Bsteer to B feedback | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | Bcomp | assembly |
 | engine | Bsteer to B positive | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | Bfeed | assembly |
 | engine | B positive to GND | 470 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07470RL | 0603 | C114669 | unresolved | 1 | Bpositive | assembly |
 | engine | B negative to GND | 470 Ω | ±1% | 100 mW, 75 V | YAGEO | RC0603FR-07470RL | 0603 | C114669 | unresolved | 1 | Bnegative | assembly |
 | engine | smoothBias to B IABC | 1M 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071ML | 0603 | C105578 | unresolved | 1 | Babc | assembly |
-| engine | B damping to B node | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | Bdamp | assembly |
+| engine | B damping to B node | 22k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0722KL | 0603 | C114065 | unresolved | 1 | Bdamp | assembly |
 | engine | B node to GND | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | Bstate | assembly |
 | front | handsamp1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsamp1VCC | assembly |
 | front | handsamp1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | handsamp1VEE | assembly |
@@ -165,6 +165,9 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pathamp5 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathamp5VCC | assembly |
 | engine | pathamp5 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathamp5VEE | assembly |
 | engine | amp function | Quad 1.1 MHz amplifier | Input offset ±1.75 mV over temperature at VCM = V− | 2.7…40 V supply, −40…125 °C | Texas Instruments | OPA4990IPWR | TSSOP-14 (PW) | OPA4990IPWR | unresolved | 1 | pathamp5 | assembly, dynamic load |
+| engine | pathamp6 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathamp6VCC | assembly |
+| engine | pathamp6 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathamp6VEE | assembly |
+| engine | amp function | Quad 1.1 MHz amplifier | Input offset ±1.75 mV over temperature at VCM = V− | 2.7…40 V supply, −40…125 °C | Texas Instruments | OPA4990IPWR | TSSOP-14 (PW) | OPA4990IPWR | unresolved | 1 | pathamp6 | assembly, dynamic load |
 | engine | pathmux1 VCC bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmux1VCC | assembly |
 | engine | pathmux1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathmux1VEE | assembly |
 | engine | mux function | Four active-high SPST | IC limits by parameter | Dual ±5 to ±17 V | Texas Instruments | TMUX6112PWR | TSSOP-16 (PW) | C2673384 | unresolved | 1 | pathmux1 | assembly |
@@ -197,7 +200,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | pathota1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pathota1VEE | assembly |
 | engine | ota function | Dual OTA | IC limits by parameter | Dual ±4.75 to ±16 V, 0 to 70 °C | Texas Instruments | LM13700MX/NOPB | SOIC-16 (D) | C174050 | unresolved | 1 | pathota1 | assembly |
 
-Proposed fitted total 224
+Proposed fitted total 227
 
 - Separate finish · 2 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

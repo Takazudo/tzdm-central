@@ -27,7 +27,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | rack | Supply the two boards | Series Schottky and PTC, reservoirs, 5 V regulator, precision positive reference and inverter | 28 |
 | hands | Read WANDER, PULL, BOUND, HOME, MUTE | Protected followers, metered sliders and switch conditioning as listed | 28 |
-| path | Return displacement toward zero, then add the home voltage | White AC product into a leaky summing integrator with variable OTA return and opposed diode feedback | 77 |
+| path | Return displacement toward zero, then add the home voltage | White AC product into a leaky summing integrator with variable OTA return and opposed diode feedback | 80 |
 | time | Arbitrate RUN, STOP, drive and feedback enables | RC power clear and Schmitt NAND logic | 7 |
 | send | Drive PATH, ERROR | Split DC feedback on CV and simple series isolation on logic | 12 |
 
@@ -47,7 +47,7 @@ MUTE disconnects the disturbance only. Tuning changes affect PATH immediately.
 
 | Condition | Response |
 | --- | --- |
-| Timing | Continuous. Allow 5 s for the DC block. B rest lasts about 0.405…1.099 s and requires 12 ms of rearm. |
+| Timing | Continuous. Allow 5 s for the DC block. B rest lasts about 0.405…1.099 s and ignores new contacts until the 16.8 ms nominal guard ends and the ramp drains below 49.5 mV. |
 | Startup | Apply both rails with gates low. Allow 5 s for bias and initial state. Discard partial cycles. |
 | Reset | Power clear shorts the feedback capacitor through a limiter. Start at the current centre. |
 | Simultaneous | MUTE disconnects the disturbance only. Tuning changes affect PATH immediately. |
@@ -98,7 +98,7 @@ Pass if the following holds. Both signs converge within 50 mV of home and the hi
 
 ## Package audit
 
-152 proposed instances across 125 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAT54S,215, BAV99,215, DS1001-01-08BT1NSF6X-JKB, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, NOISE2, PM254V-11-03-H85, TC33X-2-203E. See CSV for the consequence and next check per line.
+155 proposed instances across 128 groups. Assembly remains unconfirmed for every group. Open manufacturer or suffix evidence covers 1206L016WR, BAT54S,215, BAV99,215, DS1001-01-08BT1NSF6X-JKB, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, NOISE2, PM254V-11-03-H85, TC33X-2-203E. See CSV for the consequence and next check per line.
 
 | IC | Assigned sections | Parked sections | Bypass |
 | --- | --- | --- | --- |
@@ -114,8 +114,8 @@ Pass if the following holds. Both signs converge within 50 mV of home and the hi
 | pathnoise1 | source White pulses into WHITEband, pink unused | — | pathnoise15V |
 | pathamp1 | 1/2/3 centre from + centre tap and − centre unity feedback · 7/6/5 minusHome from + GND and − minusHome virtual ground · 8/9/10 PATH from + PATH plus and − PATH minus · 14/13/12 centred from + centred tap and − centred unity feedback | — | pathamp1VCC, pathamp1VEE |
 | pathamp2 | 1/2/3 ERROR from + GND and − ERROR virtual ground · 7/6/5 WHITEband from + WHITEband tap and − WHITEband unity feedback · 8/9/10 WHITE from + WHITE tap and − WHITE unity feedback · 14/13/12 minusError from + GND and − minusError virtual ground | — | pathamp2VCC, pathamp2VEE |
-| pathamp3 | 1/2/3 bound from + bound tap and − bound unity feedback · 7/6/5 upper from + upper plus and − upper minus · 8/9/10 lower from + GND and − lower virtual ground · 14/13/12 pullDrive from + GND and − pullDrive virtual ground | — | pathamp3VCC, pathamp3VEE |
-| pathamp4 | 1/2/3 pull from + GND and − pull virtual ground | 7/6/5 Ground plus, feedback minus, output isolated · 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | pathamp4VCC, pathamp4VEE |
+| pathamp3 | 1/2/3 bound from + bound tap and − bound unity feedback · 7/6/5 upper from + upper plus and − upper minus · 8/9/10 negBound from + GND and − negBound virtual ground · 14/13/12 lower from + GND and − lower virtual ground | — | pathamp3VCC, pathamp3VEE |
+| pathamp4 | 1/2/3 pullDrive from + GND and − pullDrive virtual ground · 7/6/5 pull from + GND and − pull virtual ground | 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | pathamp4VCC, pathamp4VEE |
 | pathmux1 | 3/1/2 soft current through switch high on RUN to ERROR virtual ground · 14/16/15 decay feed through switch high on RUN to ERROR virtual ground · 11/9/10 drive feed through switch high on notN5 to ERROR virtual ground · 6/8/7 restore current through switch high on RUN to ERROR virtual ground | — | pathmux1VCC, pathmux1VEE |
 | pathmux2 | 3/1/2 restore current through switch high on STOP to GND · 14/16/15 ERROR reset feed through switch high on STOP to ERROR virtual ground | 11/9/10 S, SEL and D grounded · 6/8/7 S, SEL and D grounded | pathmux2VCC, pathmux2VEE |
 | pathmul1 | product wind = (WHITE − GND) × (WANDER − GND) / 10 V + GND | — | pathmul1VCC, pathmul1VEE |
