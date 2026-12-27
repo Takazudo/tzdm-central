@@ -16,11 +16,11 @@ Disarm a written note while sliding its live reference. Prime all five slots fro
 | Simultaneous | RST above all. Take qualified gate levels or queued requests before the same timestamp CLK. Require levers stable for 8 ms. A bouncing lever retains its preceding state. |
 | Clipping | Saturate calibrated captures at 0 and 5 V. Use unipolar slow CV only. Exclude 12 V gates. After overload disconnect, reset and re-prime. |
 | Inactive | Unaddressed slots retain bits. ALLOW low opens DAC switches into 1 MΩ returns. An unarmed slot ignores PEN. |
-| Failure | Missing ACK, bad monitor, stale conversion or queue overflow inhibits writes and drops ALLOW and lamp/select outputs. Dead logic may leave the last value. |
+| Failure | Stage only after RVS ready, 32 local clocks and two in-band AVCheck samples within 300 µs. Missing ACK, bad monitor, interrupted frame or queue overflow aborts commit and drops ALLOW and lamp/select outputs. A repeated valid word has no freshness tag and may commit stale data. Dead logic may leave the last value. |
 | Recovery | Require explicit reset and repeat isolated converter checks before accepting another edge. |
 | Impedance | Signal source ≤100 Ω into 1 MΩ. Gate shunt 100 kΩ with hysteresis. One load ≥100 kΩ and cable ≤500 pF per jack. |
 | Depth with cable | Front controls and high impedance nodes, rear power and timing. 10 + 1.6 + 12 + 1.6 + 18.1 mm mated estimate plus ≈10 mm bend ≈53 mm. Engagement and cable uncertain. |
-| Processing | L1–5 GPIO6–10, INK1–5 GPIO11–15, R1–5 GPIO16–20, PENEN GPIO21. CLK/RST GPIO0/1, CNV/SCK/BIT GPIO23/24/25, SDA/SCL GPIO26/27, ALLOW GPIO28, DA monitor GPIO45. 48 MHz control proposal, 2 ms update deadline, 16 KiB state budget. Use the conversion, watchdog and SWD sequence in evidence.md. No firmware. |
+| Processing | L1–5 GPIO6–10, INK1–5 GPIO11–15, R1–5 GPIO16–20, PENEN GPIO21. CLK/RST GPIO0/1, CNV/SCK/BIT GPIO23/24/25, SDA/SCL GPIO26/27, ALLOW GPIO28, SAR_RUN/RVS GPIO29/30, AVCheck ADC7 GPIO47, DA monitor GPIO45. 48 MHz control proposal, 2 ms update deadline, 16 KiB state budget. Use the conversion, watchdog and SWD sequence in evidence.md. No firmware. |
 
 ## Signal flow
 
@@ -49,14 +49,14 @@ flowchart LR
   rack -->|"VCC, GND"| time
   rack -->|"VCC, VEE, GND, 5V"| sense
   sense -->|"protected rails and return"| out
-  sense -->|"protected rails and return, PEN, 3V2"| route
+  sense -->|"protected rails and return, PEN, 3V2, 5V"| route
   sense -->|"protected rails and return, 3V2"| hand
   sense -->|"CLK, RST"| time
   route -->|"LIVE and COPY"| out
   time -->|"3V2"| sense
   time -->|"L1, L2, L3, L4, L5"| hand
-  time -->|"CNV, SCK, SDA, SCL, ALLOW, R1, R2, R3, R4, R5, PENEN"| route
-  route -->|"BIT, SDA, DACheck"| time
+  time -->|"CNV, SCK, SAR_RUN, SDA, SCL, ALLOW, R1, R2, R3, R4, R5, PENEN"| route
+  route -->|"RVS, BIT, AVCheck, SDA, DACheck"| time
   route -->|"ROWREF"| hand
   hand -->|"V1–5, L1–5"| route
   hand -->|"INK1, INK2, INK3, INK4, INK5"| time
@@ -98,13 +98,15 @@ flowchart LR
 | Check | Expression | Calculated | Assumptions |
 | --- | --- | --- | --- |
 | Worked visit | COPY2 = PEN = 3 while LIVE2 can move to 0 | 3 V | Ideal values for the patch below |
-| Positive rail | 6×3 + 0.025×3 + 1 + 14 + 30 + 2 + 5 | 70.075 mA | Allocated ceilings in evidence.md, no continuous faults |
-| Negative magnitude | 6×3 + 0.025×3 + 5 | 23.075 mA | Includes unused sections and load allowance |
+| Positive rail | 6×2 + 0.025×3 + 1 + 20 + 30 + 2 + 5 | 70.075 mA | Allocated ceilings in evidence.md, no continuous faults |
+| Negative magnitude | 6×2 + 0.025×3 + 5 | 17.075 mA | Includes unused sections and load allowance |
 | Hot positive reserve | 96 − positive demand − 12/1.485 | 17.844 mA | One grounded short, excludes inrush and capacitive peaks |
 | One output fault | 24²/1485 | 0.38788 W | Opposing rail fault, check 0.5 W derating |
 | Cable pole | 1515 × 500 pF | 0.7575 µs | Fast path, verify full loop stability separately |
-| Input scale | 7 × (5 × 5/6) / 65536 × 1000 | 0.44505 mV/code | After removing reference bias |
-| Acquisition time | 12 × 1.01 kΩ × 10.5 nF | 127.26 µs | 200 µs wait. Test kickback and driver stability |
+| Input scale | 6 × 4096 / 65536 | 0.375 mV/code | Bipolar default, subtract 32768 codes before calibration |
+| Input fault margin | 15 − 12 | 3 V | Protected input, even with reference at zero. Verify transients and return continuity |
+| Acquisition time | 12 × 1.515 kΩ × 1.05 nF | 19.089 µs | External RC only. Qualify internal settling within 200 µs |
+| AVDD monitor pole | 25.5255 kΩ × 1.05 nF | 26.802 µs | Fast dips may escape sampled supervision |
 | DAC ideal scale | 5000 / 65536 | 0.076294 mV/code | Twofold buffer, before offset and loading |
 | Paired bus reserve | 2000 − 300 − 153/0.4 − 250 | 1067.5 µs | 300 µs sample, three writes and one status read, 250 µs guards, monitors and compute |
 | Prime reservation | 5 × 300 | 1500 µs | Five independent conversions, publish only after slot five |
@@ -143,27 +145,31 @@ Interrupt the prime after each scan position. Retry at 1 V and arm only 2 and 4 
 | time | hand | L3 | 3V2 output, cold low | link5 |
 | time | hand | L4 | 3V2 output, cold low | link6 |
 | time | hand | L5 | 3V2 output, cold low | link6 |
+| sense | route | 5V | ADC analog supply | local |
 | time | route | CNV | 3V2 output, cold low | link7 |
 | time | route | SCK | 3V2 output, cold low | link7 |
-| route | time | BIT | 3V2 SAR result, MSB first | link8 |
-| time | route | SDA | open drain I²C at 3V2 | link8 |
-| time | route | SCL | open drain I²C at 3V2 | link9 |
-| route | time | SDA | ACK and readback | link8 |
-| time | route | ALLOW | 3V2 output, cold low | link9 |
-| route | time | DACheck | 0–2.5 V monitor | link10 |
+| time | route | SAR_RUN | 3V2, low resets ADC | link8 |
+| route | time | RVS | 3V2 conversion status | link8 |
+| route | time | BIT | 3V2 SAR result, MSB first | link9 |
+| route | time | AVCheck | half AVDD monitor | link9 |
+| time | route | SDA | open drain I²C at 3V2 | link10 |
+| time | route | SCL | open drain I²C at 3V2 | link10 |
+| route | time | SDA | ACK and readback | link10 |
+| time | route | ALLOW | 3V2 output, cold low | link11 |
+| route | time | DACheck | 0–2.5 V monitor | link11 |
 | route | hand | ROWREF | buffered 5 V for five tracks | local |
 | hand | route | V1–5, L1–5 | wipers and live one-hot | local |
-| hand | time | INK1 | active low, 1 kΩ to GPIO | link10 |
-| time | route | R1 | 3V2 output, cold low | link11 |
-| hand | time | INK2 | active low, 1 kΩ to GPIO | link11 |
-| time | route | R2 | 3V2 output, cold low | link12 |
-| hand | time | INK3 | active low, 1 kΩ to GPIO | link12 |
-| time | route | R3 | 3V2 output, cold low | link13 |
-| hand | time | INK4 | active low, 1 kΩ to GPIO | link13 |
-| time | route | R4 | 3V2 output, cold low | link14 |
-| hand | time | INK5 | active low, 1 kΩ to GPIO | link14 |
-| time | route | R5 | 3V2 output, cold low | link15 |
-| time | route | PENEN | 3V2 output, cold low | link15 |
+| hand | time | INK1 | active low, 1 kΩ to GPIO | link12 |
+| time | route | R1 | 3V2 output, cold low | link12 |
+| hand | time | INK2 | active low, 1 kΩ to GPIO | link13 |
+| time | route | R2 | 3V2 output, cold low | link13 |
+| hand | time | INK3 | active low, 1 kΩ to GPIO | link14 |
+| time | route | R3 | 3V2 output, cold low | link14 |
+| hand | time | INK4 | active low, 1 kΩ to GPIO | link15 |
+| time | route | R4 | 3V2 output, cold low | link15 |
+| hand | time | INK5 | active low, 1 kΩ to GPIO | link16 |
+| time | route | R5 | 3V2 output, cold low | link16 |
+| time | route | PENEN | 3V2 output, cold low | link17 |
 | rack | sense | GND | return | link1 |
 | rack | sense | GND | return | link3 |
 | rack | sense | GND | return | link4 |
@@ -178,6 +184,8 @@ Interrupt the prime after each scan position. Retry at 1 V and arm only 2 and 4 
 | rack | sense | GND | return | link13 |
 | rack | sense | GND | return | link14 |
 | rack | sense | GND | return | link15 |
+| rack | sense | GND | return | link16 |
+| rack | sense | GND | return | link17 |
 
 | Package | Occupied terminals and functions | Parked | Bypass |
 | --- | --- | --- | --- |
@@ -188,10 +196,9 @@ Interrupt the prime after each scan position. Retry at 1 V and arm only 2 and 4 
 | precision.ic | 1 reference | — | precision.ic.VCC |
 | pool.Front.cmp.1 | 1/2/3 sense/iCLK plus conditioned tip, minus CREF, collector 5 V logic · 7/6/5 sense/iRST plus conditioned tip, minus CREF, collector 5 V logic | — | pool.Front.cmp.1.VCC |
 | pool.Front.amp.1 | 1/2/3 route/precision invert +REF to −REF, plus grounded · 7/6/5 out/oCOPY plus CV, split feedback at tip and driver · 8/9/10 sense/iPEN sense follower, local feedback · 14/13/12 out/oLIVE plus CV, split feedback at tip and driver | — | pool.Front.amp.1.VCC, pool.Front.amp.1.VEE |
-| sar16 | 3/4 PICK via MIX | — | AVDD, DVDD |
+| sar16 | 7/8 PICK via AcqLimit | — | AVDD, DVDD |
 | pair | 2 COPY | 9 zero shadow, output isolated | pairBy0 |
-| routeC20573271 | 1/2/3 REFBUF unity, minus at output, plus tap1 · 7/6/5 ACQ unity, minus at output, plus MIX · 8/9/10 XCOPY gain two, plus DA, minus local feedback divider · 14/13/12 ROWREF unity, minus at output, plus +REF | — | routeC20573271By0, routeC20573271By1 |
-| routeC20573272 | 1/2/3 PICK unity, minus at output, plus INITBUS | 7/6/5 plus ground, local unity feedback, OUT isolated · 8/9/10 plus ground, local unity feedback, OUT isolated · 14/13/12 plus ground, local unity feedback, OUT isolated | routeC20573272By0, routeC20573272By1 |
+| routeC20573271 | 1/2/3 XCOPY gain two, plus DA, minus local feedback divider · 7/6/5 ROWREF unity, minus at output, plus +REF · 8/9/10 PICK unity, minus at output, plus INITBUS | 14/13/12 plus ground, local unity feedback, OUT isolated | routeC20573271By0, routeC20573271By1 |
 | routemux1 | 3/1/2 XCOPY / ALLOW / COPY · 14/16/15 V1 / L1 / LIVE · 11/9/10 V1 / R1 / INITBUS · 6/8/7 V2 / L2 / LIVE | — | routemux1By0, routemux1By1 |
 | routemux2 | 3/1/2 V2 / R2 / INITBUS · 14/16/15 V3 / L3 / LIVE · 11/9/10 V3 / R3 / INITBUS · 6/8/7 V4 / L4 / LIVE | — | routemux2By0, routemux2By1 |
 | routemux3 | 3/1/2 V4 / R4 / INITBUS · 14/16/15 V5 / L5 / LIVE · 11/9/10 V5 / R5 / INITBUS · 6/8/7 buffered PEN / PENEN / INITBUS | — | routemux3By0, routemux3By1 |
@@ -284,8 +291,8 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | Front | two-state toggle | ON-ON | See limits, no nominal passive tolerance | 3 A at 28 V DC resistive, low current open | Dailywell | 2MS1T1B1M2QES-5 | miniature toggle, SPDT ON-ON, 10-48 bushing (THT) | C908280 | unresolved | 5 | tINK1.panel, tINK2.panel, tINK3.panel, tINK4.panel, tINK5.panel | assembly, manufacturer evidence, contacts |
 | Front | input pull-up | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 5 | tINK1.pull, tINK2.pull, tINK3.pull, tINK4.pull, tINK5.pull | assembly |
 | Front | GPIO isolation | 1k 1% | 1% | 0.0625 W, 50 V ceiling | YAGEO | RC0402FR-071KL | 0402 | C106235 | unresolved | 5 | tINK1.series, tINK2.series, tINK3.series, tINK4.series, tINK5.series | assembly |
-| Rear | plug | 1x3 plug | See limits, no nominal passive tolerance | 3 A contact (mirror), mating open | hanxia | HX PZ2.54-1x3P TP-YQ | 1x3 pin header, 2.54 mm, staggered SMD feet, vertical | C41417360 | unresolved | 15 | link1.plug, link2.plug, link3.plug, link4.plug, link5.plug, link6.plug, link7.plug, link8.plug, link9.plug, link10.plug, link11.plug, link12.plug, link13.plug, link14.plug, link15.plug | assembly, manufacturer evidence |
-| Front | socket | 1x3 socket | See limits, no nominal passive tolerance | 3 A contact (mirror), mating open | XFCN | PM254V-11-03-H85 | 1x3 socket, 2.54 mm, 8.5 mm high (THT) | C541850 | unresolved | 15 | link1.socket, link2.socket, link3.socket, link4.socket, link5.socket, link6.socket, link7.socket, link8.socket, link9.socket, link10.socket, link11.socket, link12.socket, link13.socket, link14.socket, link15.socket | assembly, manufacturer evidence |
+| Rear | plug | 1x3 plug | See limits, no nominal passive tolerance | 3 A contact (mirror), mating open | hanxia | HX PZ2.54-1x3P TP-YQ | 1x3 pin header, 2.54 mm, staggered SMD feet, vertical | C41417360 | unresolved | 17 | link1.plug, link2.plug, link3.plug, link4.plug, link5.plug, link6.plug, link7.plug, link8.plug, link9.plug, link10.plug, link11.plug, link12.plug, link13.plug, link14.plug, link15.plug, link16.plug, link17.plug | assembly, manufacturer evidence |
+| Front | socket | 1x3 socket | See limits, no nominal passive tolerance | 3 A contact (mirror), mating open | XFCN | PM254V-11-03-H85 | 1x3 socket, 2.54 mm, 8.5 mm high (THT) | C541850 | unresolved | 17 | link1.socket, link2.socket, link3.socket, link4.socket, link5.socket, link6.socket, link7.socket, link8.socket, link9.socket, link10.socket, link11.socket, link12.socket, link13.socket, link14.socket, link15.socket, link16.socket, link17.socket | assembly, manufacturer evidence |
 | Front | cmp | LM393BIPWR | See limits, no nominal passive tolerance | 36 V supply limit, common mode ≤ VCC minus 2 V over temperature | Texas Instruments | LM393BIPWR | TSSOP-8 (PW) | C2869777 | unresolved | 1 | pool.Front.cmp.1 | assembly |
 | Front | local bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 3 | pool.Front.cmp.1.VCC, pool.Front.amp.1.VCC, pool.Front.amp.1.VEE | assembly |
 | Front | amp | OPA4197IPWR | See limits, no nominal passive tolerance | dual ±2.25 to ±18 V recommended | Texas Instruments | OPA4197IPWR | TSSOP-14 (PW) | C2057327 | unresolved | 1 | pool.Front.amp.1 | assembly |
@@ -302,30 +309,29 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | Front | reset low | 100k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-07100KL | 0603 | C14675 | unresolved | 1 | L3Idle | assembly |
 | Front | reset low | 100k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-07100KL | 0603 | C14675 | unresolved | 1 | L4Idle | assembly |
 | Front | reset low | 100k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-07100KL | 0603 | C14675 | unresolved | 1 | L5Idle | assembly |
-| Front | offset and attenuation | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Scale0 | assembly |
-| Front | offset and attenuation | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Scale1 | assembly |
-| Front | offset and attenuation | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Scale2 | assembly |
-| Front | offset and attenuation | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Scale3 | assembly |
-| Front | offset and attenuation | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Scale4 | assembly |
-| Front | offset and attenuation | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Scale5 | assembly |
-| Front | offset and attenuation | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Scale6 | assembly |
-| Front | five sixths reference | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Ref0 | assembly |
-| Front | five sixths reference | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Ref1 | assembly |
-| Front | five sixths reference | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Ref2 | assembly |
-| Front | five sixths reference | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Ref3 | assembly |
-| Front | five sixths reference | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Ref4 | assembly |
-| Front | five sixths reference | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | Ref5 | assembly |
-| Front | reference isolation | 1.2 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-071R2L | 0603 | C137771 | unresolved | 1 | RefIso | assembly |
-| Front | reference charge | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | RefTank1 | assembly |
-| Front | reference charge | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | RefTank2 | assembly |
-| Front | kickback isolation | 1k 1% | 1% | 0.0625 W, 50 V ceiling | YAGEO | RC0402FR-071KL | 0402 | C106235 | unresolved | 1 | AcqLimit | assembly |
-| Front | charge reservoir | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | AcqTank | assembly |
-| Front | SAR supply | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | AVDD | assembly |
-| Front | SAR supply | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | DVDD | assembly |
-| Front | capture PICK on CNV rise | 16-bit 100 kSPS single-ended SAR | INL ±2 LSB max under specified conditions | AVDD 2.7–3.6 V, DVDD 1.65–3.6 V, REF 2.5–5 V | Texas Instruments | ADS8866IDGSR | VSSOP-10 (DGS) | 296-39885-2-ND | unresolved | 1 | sar16 | assembly, application |
+| Front | input isolation | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | AcqLimit | assembly |
+| Front | input filter | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | AcqTank | assembly |
+| Front | unpowered AVDD return | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | avBleed | assembly |
+| Front | SAR high frequency bypass | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | AVDD | assembly |
+| Front | SAR reservoir | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | AVDDBulk0 | assembly |
+| Front | SAR reservoir | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | AVDDBulk1 | assembly |
+| Front | SAR high frequency bypass | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | DVDD | assembly |
+| Front | SAR reservoir | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | DVDDBulk0 | assembly |
+| Front | SAR reservoir | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | DVDDBulk1 | assembly |
+| Front | SAR high frequency bypass | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | REFCAP | assembly |
+| Front | SAR reservoir | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | REFCAPBulk0 | assembly |
+| Front | SAR reservoir | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | REFCAPBulk1 | assembly |
+| Front | SAR reservoir | 10u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL31A106KBHNNNE | 1206 | C13585 | unresolved | 1 | REFIOBulk0 | assembly |
+| Front | capture PICK on CNV rise | 16-bit 100 kSPS single-ended SAR | INL ±1.2 LSB max under specified conditions | AVDD 4.75–5.25 V, DVDD 1.65 V to AVDD, internal 4.096 V | Texas Instruments | ADS8689IPWR | TSSOP-16 (PW) | 296-48486-2-ND | unresolved | 1 | sar16 | assembly, application |
 | Front | reset low | 100k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-07100KL | 0603 | C14675 | unresolved | 1 | CNVIdle | assembly |
 | Front | reset low | 100k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-07100KL | 0603 | C14675 | unresolved | 1 | SCKIdle | assembly |
+| Front | power-on reset | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | sarReset | assembly |
+| Rear | idle status | 100k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-07100KL | 0603 | C14675 | unresolved | 1 | rvsBias | assembly |
 | Rear | idle data | 100k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-07100KL | 0603 | C14675 | unresolved | 1 | bitBias | assembly |
+| Front | AVDD sense | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | avTop | assembly |
+| Front | AVDD sense | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | avFoot | assembly |
+| Rear | monitor reservoir | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | avC | assembly |
+| Rear | GPIO clamp | BAT54S | See limits, no nominal passive tolerance | 30 V reverse, suffix open | Nexperia | BAT54S,215 | SOT23 | C47546 | unresolved | 1 | avClamp | assembly, suffix |
 | Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pairBy0 | assembly |
 | Front | pair · route | dual 16 bit DAC | See limits at operating supply and temperature | 2.7–5.5 V | Texas Instruments | DAC80502DRXR | WSON-10 (DRX) | C1880990 | unresolved | 1 | pair | assembly, application |
 | Front | DAC local supply | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | DACbulk | assembly |
@@ -359,9 +365,6 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | routeC20573271By0 | assembly |
 | Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | routeC20573271By1 | assembly |
 | Front | routeC20573271 · route | OPA4197IPWR | See limits, no nominal passive tolerance | dual ±2.25 to ±18 V recommended | Texas Instruments | OPA4197IPWR | TSSOP-14 (PW) | C2057327 | unresolved | 1 | routeC20573271 | assembly |
-| Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | routeC20573272By0 | assembly |
-| Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | routeC20573272By1 | assembly |
-| Front | routeC20573272 · route | OPA4197IPWR | See limits, no nominal passive tolerance | dual ±2.25 to ±18 V recommended | Texas Instruments | OPA4197IPWR | TSSOP-14 (PW) | C2057327 | unresolved | 1 | routeC20573272 | assembly |
 | Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | routemux1By0 | assembly |
 | Front | package bypass | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | routemux1By1 | assembly |
 | Front | routemux1 · route | four active-high SPST | Ron depends on rails and temperature | ±5 to ±17 V dual, 25 mA continuous channel | Texas Instruments | TMUX6112PWR | TSSOP-16 (PW) | C2673384 | unresolved | 1 | routemux1 | assembly, application |

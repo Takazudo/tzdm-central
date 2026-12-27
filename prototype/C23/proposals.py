@@ -145,7 +145,7 @@ def behavior(b):
         pins={111:"L1–4 GPIO6–9"+(", KEEP1–4 GPIO11–14" if b.a else ""),
               112:"L1–5 GPIO6–10, INK1–5 GPIO11–15, R1–5 GPIO16–20, PENEN GPIO21"+(", WIPE GPIO2" if b.a else ", WROTE GPIO22" if b.b else ""),
               114:"HOLD GPIO2, L1–5 GPIO6–10, WEIGHT1–5 ADC0–4 GPIO40–44"+(", UNDO GPIO3" if b.a else ", ODD GPIO11" if b.b else "")}[n]
-        proc=(pins+". CLK/RST GPIO0/1, CNV/SCK/BIT GPIO23/24/25, SDA/SCL GPIO26/27, ALLOW GPIO28, DA monitor GPIO45"+
+        proc=(pins+". CLK/RST GPIO0/1, CNV/SCK/BIT GPIO23/24/25, SDA/SCL GPIO26/27, ALLOW GPIO28, SAR_RUN/RVS GPIO29/30, AVCheck ADC7 GPIO47, DA monitor GPIO45"+
               ("" if n==112 else ", DB monitor GPIO46")+
               ". 48 MHz control proposal, 2 ms update deadline, 16 KiB state budget. Use the conversion, watchdog and SWD sequence in evidence.md. No firmware.")
     return dict(timing=b.details["timing"]+(" Require 2 ms after accepted edge for stable outputs. Hold analog source steady through +0.5 ms." if b.cpu else " Allow 0.5–1 ms blank on every clock and ≥2 ms tracking for a settled DC acquisition."),
@@ -156,7 +156,7 @@ def behavior(b):
                          "Exclude 12 V gates. After overload disconnect, reset and re-prime.",
                 inactive=("Unaddressed slots retain bits. ALLOW low opens DAC switches into 1 MΩ returns. " if b.cpu else "Unselected track gates open. Individual taps remain live, selection bus returns through 1 MΩ during break. ")+
                          {111:"LAST is zero for an empty slot.",112:"An unarmed slot ignores PEN.",113:"Loss continues with no clock.",114:"HOLD preserves the stored row during visits.",115:"Hold droop continues after SHUT."}[n],
-                failure=("Missing ACK, bad monitor, stale conversion or queue overflow inhibits writes and drops ALLOW and lamp/select outputs. Dead logic may leave the last value." if b.cpu else "Missing clock stops selection, not analog time. Slow supply dips can miscount or leave retained charge. Ignore outputs on rail loss."),
+                failure=("Stage only after RVS ready, 32 local clocks and two in-band AVCheck samples within 300 µs. Missing ACK, bad monitor, interrupted frame or queue overflow aborts commit and drops ALLOW and lamp/select outputs. A repeated valid word has no freshness tag and may commit stale data. Dead logic may leave the last value." if b.cpu else "Missing clock stops selection, not analog time. Slow supply dips can miscount or leave retained charge. Ignore outputs on rail loss."),
                 recovery=("Require explicit reset and repeat isolated converter checks before accepting another edge." if b.cpu else "Restore both rails then reset with clock low. Verify discharged taps and first address before reconnecting destinations."),
                 impedance="Signal source ≤100 Ω into 1 MΩ. Gate shunt 100 kΩ with hysteresis. One load ≥100 kΩ and cable ≤500 pF per jack.",
                 depth_with_cable="Front controls and high impedance nodes, rear power and timing. 10 + 1.6 + 12 + 1.6 + 18.1 mm mated estimate plus ≈10 mm bend ≈53 mm. Engagement and cable uncertain.",
@@ -177,20 +177,23 @@ def budgets(row,b):
     amps=mpns["OPA4197IPWR"]
     mux=mpns["TMUX6112PWR"]
     compare=mpns["LM393BIPWR"]
-    plus=6*amps+.025*mux+compare+(14+30+2 if b.cpu else 20)+5
+    overhead=20+30*int(b.cpu)+2*int(b.num==112)
+    plus=6*amps+.025*mux+compare+overhead+5
     minus=6*amps+.025*mux+5
     calculations=[]
     def add(subject, formula, value, unit, basis):
         calculations.append(dict(subject=subject,formula=formula,result=round(value,7),units=unit,assumptions=basis))
     add("Worked visit",*b.details["example"],"Ideal values for the patch below")
-    add("Positive rail",f"6×{amps} + 0.025×{mux} + {compare} + "+("14 + 30 + 2" if b.cpu else "20")+" + 5",plus,"mA","Allocated ceilings in evidence.md, no continuous faults")
+    add("Positive rail",f"6×{amps} + 0.025×{mux} + {compare} + "+("20 + 30 + 2" if b.num==112 else "20 + 30" if b.cpu else "20")+" + 5",plus,"mA","Allocated ceilings in evidence.md, no continuous faults")
     add("Negative magnitude",f"6×{amps} + 0.025×{mux} + 5",minus,"mA","Includes unused sections and load allowance")
     add("Hot positive reserve", "96 − positive demand − 12/1.485",96-plus-12/1.485,"mA","One grounded short, excludes inrush and capacitive peaks")
     add("One output fault","24²/1485",24**2/1485,"W","Opposing rail fault, check 0.5 W derating")
     add("Cable pole","1515 × 500 pF",.7575,"µs","Fast path, verify full loop stability separately")
     if b.cpu:
-        add("Input scale","7 × (5 × 5/6) / 65536 × 1000",7*25/6/65536*1000,"mV/code","After removing reference bias")
-        add("Acquisition time","12 × 1.01 kΩ × 10.5 nF",127.26,"µs","200 µs wait. Test kickback and driver stability")
+        add("Input scale","6 × 4096 / 65536",6*4096/65536,"mV/code","Bipolar default, subtract 32768 codes before calibration")
+        add("Input fault margin","15 − 12",3,"V","Protected input, even with reference at zero. Verify transients and return continuity")
+        add("Acquisition time","12 × 1.515 kΩ × 1.05 nF",12*1.515*1.05,"µs","External RC only. Qualify internal settling within 200 µs")
+        add("AVDD monitor pole","25.5255 kΩ × 1.05 nF",25.5255*1.05,"µs","Fast dips may escape sampled supervision")
         add("DAC ideal scale","5000 / 65536",5000/65536,"mV/code","Twofold buffer, before offset and loading")
         add("Paired bus reserve","2000 − 300 − 153/0.4 − 250",1067.5,"µs","300 µs sample, three writes and one status read, 250 µs guards, monitors and compute")
         if b.num==111:
@@ -329,7 +332,7 @@ def summary(rows):
         key=row["key"]
         issues=sorted({l["order_code"] for l in p["lines"] if any(g["field"] not in ("application","assembly","warm insulation") for g in l["gaps"])})
         rails=[str(round(item["result"],3)) for item in row["calculations"][1:3]]
-        highlights=", ".join(f"{name} ×{mpns[name]}" for name in ("OPA4197IPWR","TMUX6112PWR","SN74HC132PWR","ADS8866IDGSR","DAC80502DRXR") if mpns[name])
+        highlights=", ".join(f"{name} ×{mpns[name]}" for name in ("OPA4197IPWR","TMUX6112PWR","SN74HC132PWR","ADS8689IPWR","DAC80502DRXR") if mpns[name])
         lines.append([f"[{key}]({key}.md)",len(row["controls"]),p["fitted"],len(p["lines"]),len(p["links"]),"/".join(map(str,channels)),highlights,", ".join(issues)," / ".join(rails)])
     return """# Five ways to remember a voltage
 

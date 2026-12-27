@@ -22,24 +22,24 @@ AMP, SW, NAND = "C2057327", "mux", "nand"
 
 
 def sar():
-    item = dict(manufacturer="Texas Instruments", mpn="ADS8866IDGSR", suffix="ADS8866IDGSR",
-                supplier="DigiKey", order_code="296-39885-2-ND", package="VSSOP-10 (DGS)",
-                value_spec="16-bit 100 kSPS single-ended SAR", rating="AVDD 2.7–3.6 V, DVDD 1.65–3.6 V, REF 2.5–5 V",
-                tolerance="INL ±2 LSB max under specified conditions", assembly="unresolved",
-                rationale="Separate slow precision sample port, 3-wire read and external reference",
+    item = dict(manufacturer="Texas Instruments", mpn="ADS8689IPWR", suffix="ADS8689IPWR",
+                supplier="DigiKey", order_code="296-48486-2-ND", package="TSSOP-16 (PW)",
+                value_spec="16-bit 100 kSPS single-ended SAR", rating="AVDD 4.75–5.25 V, DVDD 1.65 V to AVDD, internal 4.096 V",
+                tolerance="INL ±1.2 LSB max under specified conditions", assembly="unresolved",
+                rationale="Protected bipolar input, internal reference and SPI with conversion status",
                 gaps=[dict(field="assembly", consequence="No standard process confirmed",
                            resolve="Check JLCPCB exact suffix then Global Sourcing then consignment"),
-                      dict(field="application", consequence="Switched charge can corrupt the low-rate reading",
-                           resolve="Verify biased reference capacitance, burst settling and calibration")])
+                      dict(field="application", consequence="Loss of reference can invalidate data despite input protection",
+                           resolve="Verify sequencing, biased capacitance, reference faults, settling and calibration")])
     def claim(keys):
         return " · ".join(k+"="+item[k] for k in keys.split())
     return item, [
-        dict(id="sar-ti", authority="manufacturer", url="https://www.ti.com/lit/ds/symlink/ads8866.pdf",
-             revision="SBAS614C, March 2019", locator="§6 pins, §§7.3–7.6 limits, §9.4.1.1 timing, §11, DGS addendum",
-             conditions=claim("manufacturer mpn package suffix value_spec tolerance rating")+" · nominal 3 V supplies and 5 V reference for performance table",
+        dict(id="sar-ti", authority="manufacturer", url="https://www.ti.com/lit/ds/symlink/ads8689.pdf",
+             revision="SBAS633E, August 2022", locator="Table 5-1, §§6.1–6.8, 7.3.2–3, 7.4–5, 8.3–4, PW addendum",
+             conditions=claim("manufacturer mpn package suffix value_spec tolerance rating")+" · nominal 5 V analog and 3.3 V digital with internal reference for performance table",
              date="2026-12-27", verdict="NEEDS BENCH"),
         dict(id="sar-order", authority="supplier",
-             url="https://www.digikey.com/en/products/detail/texas-instruments/ADS8866IDGSR/4571642",
+             url="https://www.digikey.de/en/products/detail/texas-instruments/ADS8689IPWR/6600062",
              revision="Product page 2026-12-27", locator="Manufacturer product number, tape and reel, supplier device package",
              conditions=claim("manufacturer mpn package supplier order_code")+" · identity only",
              date="2026-12-27", verdict="CONFIRMED - distributor identity only")]
@@ -87,7 +87,8 @@ class Memory(pilot["Build"]):
 
     def processor(self):
         self.call("processor", "time", "brain")
-        self.call("reference", "route", "precision")
+        if self.num == 112:
+            self.call("reference", "route", "precision")  # ROWREF only
         self.path("time", "sense", "3V2", "GPIO clamps and converter supply")
         self.path("sense", "hand", "3V2", "control supply")
         self.path("sense", "route", "3V2", "converter supply")
@@ -97,30 +98,37 @@ class Memory(pilot["Build"]):
         self.dac()
 
     def adc(self):
-        # Bound both ends of the converter input even with the upstream amp saturated.
-        for i, net in enumerate(["PICK"]+["+REF"]*3+["ground"]*3):
-            self.rc("Scale"+str(i), "route", R51, "offset and attenuation", net+" to MIX", 16)
-        for i in range(6):
-            self.rc("Ref"+str(i), "route", R51, "five sixths reference",
-                    ("+REF" if i == 0 else "tap"+str(i))+" to "+("ground" if i == 5 else "tap"+str(i+1)))
-        self.follower("tap1", "REFBUF")
-        self.rc("RefIso", "route", "C137771", "reference isolation", "REFBUF to SARREF, steady drop", .2)
-        for i in (1, 2):
-            self.rc("RefTank"+str(i), "route", BULK, "reference charge", "SARREF to ground")
-        self.follower("MIX", "ACQ")
-        self.rc("AcqLimit", "route", R1, "kickback isolation", "ACQ to AINP")
-        self.rc("AcqTank", "route", TEN, "charge reservoir", "AINP to ground")
-        for pin in ("AVDD", "DVDD"):
-            self.rc(pin, "route", UF, "SAR supply", pin+" at 3V2 to ground", 3.4)
-        self.local("sar16", "route", "sar", "ic", "capture PICK on CNV rise",
-                   "1 SARREF, 2 AVDD, 3 AINP, 4/5 ground, 6 CNV, 7 BIT, 8 SCK, 9/10 DVDD",
-                   rails={"AVDD":"AVDD", "DVDD":"DVDD"}, programming=None,
-                   allocation=dict(instance="sar16", capacity=1, used=[dict(slot="3/4",function="PICK via MIX")],
-                                   unused=[], bypass=["AVDD","DVDD"]))
+        # The protected input rating is independent of the converter reference.
+        self.path("sense","route","5V","ADC analog supply")
+        self.rc("AcqLimit","route","C4049550","input isolation","PICK to AIN_P",24)
+        self.rc("AcqTank","route",NF,"input filter","AIN_P to AIN_GND",12)
+        self.rc("avBleed","route",R10,"unpowered AVDD return","5V to ground")
+        for pin, supply in (("AVDD","5V"),("DVDD","3V2"),("REFCAP","REFCAP"),("REFIO","REFIO")):
+            ends = supply+" to "+dict(AVDD="AGND",DVDD="DGND").get(pin,"REFGND")
+            if pin != "REFIO":
+                self.rc(pin,"route",UF,"SAR high frequency bypass",ends)
+            for i in range(1 if pin=="REFIO" else 2):
+                self.rc(pin+"Bulk"+str(i),"route",BULK,"SAR reservoir",ends)
+        self.local("sar16","route","sar","ic","capture PICK on CNV rise",
+                   "1 DGND, 2 AVDD 5V, 3 AGND, 4 REFIO, 5 REFGND, 6 REFCAP, 7 AIN_P, "
+                   "8 AIN_GND, 9 SAR_RUN active low reset, 10 SDI ground, 11 CNV, 12 SCK, "
+                   "13 BIT, 14 open, 15 RVS, 16 DVDD 3V2, all grounds common",
+                   rails={"AVDD":"AVDD","DVDD":"DVDD"}, programming=None,
+                   allocation=dict(instance="sar16",capacity=1,used=[dict(slot="7/8",function="PICK via AcqLimit")],
+                                   unused=[],bypass=["AVDD","DVDD"]))
         for name in ("CNV","SCK"):
             self.digital_line(name)
+        self.path("time","route","SAR_RUN","3V2, low resets ADC")
+        self.rc("sarReset","route",R10,"power-on reset","SAR_RUN to ground",3.4)
+        self.path("route","time","RVS","3V2 conversion status")
+        self.rc("rvsBias","time",R100,"idle status","RVS to ground",3.4)
         self.path("route","time","BIT","3V2 SAR result, MSB first")
         self.rc("bitBias","time",R100,"idle data","BIT to ground",3.4)
+        self.path("route","time","AVCheck","half AVDD monitor")
+        self.rc("avTop","route",R51,"AVDD sense","5V to AVCheck")
+        self.rc("avFoot","route",R51,"AVDD sense","AVCheck to ground")
+        self.rc("avC","time",NF,"monitor reservoir","AVCheck to ground",3.4)
+        self.local("avClamp","time","C47546","discrete","GPIO clamp","1 ground, 2 3V2, 3 AVCheck")
 
     def dac(self):
         pair = {111:["NOW","LAST"],112:["COPY"],114:["LOOP","OLD"]}[self.num]
