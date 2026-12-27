@@ -25,6 +25,10 @@ def path_map(n, variant):
             route("iSTART", "time path oCV")
             route("tONCE", "time oDONE")
         pairs = [["kLEN2", "sLV2"], ["sLV2", "sLV3"]]
+        if variant == "A":
+            pairs.append(["sLV2", "tTIE2"])
+        if variant == "B":
+            pairs.append(["sLV4", "tONCE"])
     elif n == 2:
         for lane in "AB":
             route("iTRIG"+lane, "time oHIT")
@@ -61,6 +65,8 @@ def path_map(n, variant):
         if variant == "B":
             route("iADD", "path bDEPTH path oCV")
         pairs = [["bINC2", "bINC3"], ["bINC3", "bDEPTH" if variant == "B" else "sSPAN"]]
+        if variant == "A":
+            pairs.append(["sHOME", "tREHOME"])
     else:
         route("iSCAN bSHIFT kHYST", "path time oSTEP")
         route("iSCAN", "path time oTOP")
@@ -70,13 +76,13 @@ def path_map(n, variant):
         if variant == "B":
             route("iCLOCK", "time path oCV")
         pairs = [["sBAND4", "sBAND5"], ["bSHIFT", "sBAND5"]]
+        if variant == "A":
+            pairs.append(["tFALL", "bSHIFT"])
     return paths, pairs
 
 
 def panel(key, play):
     n, v = int(key[1:4]), key[5:]
-    if key in {"P001-A", "P001-B", "P004-A", "P005-A"}:
-        raise ValueError(f"{key} needs reviewed switch legends before panel fitting")
     points = []
     offsets = []
 
@@ -92,7 +98,38 @@ def panel(key, play):
         for i, name in enumerate(names.split()):
             put(name, x, y+step*i, group)
 
-    if n == 1:
+    if key == "P001-A":
+        hp = 16 if play else 11
+        for i in range(4):
+            x = 10.45 + 20*i if play else 9.1 + 12.42*i
+            group = f"Source {i+1}"
+            put(f"sLV{i+1}", x, 34 if play else 53, group, i%2)
+            put(f"kLEN{i+1}", x, 67 if play else (91.5 if i%2 else 15), group)
+            put(f"tTIE{i+1}", x, 89 if play else (24 if i%2 else 82), group)
+            if not play and i%2 == 0:
+                offsets.append(dict(control=f"tTIE{i+1}", dx=0, dy=7.7))
+        inset = 6 if play else 5.4
+        row("iCLK iRESET oCV oENTER oWRAP", 109 if play else 110, inset,
+            widths.WIDTHS[hp]-inset, "Clock and events")
+    elif key == "P001-B":
+        hp = 17 if play else 10
+        for i in range(4):
+            x = 21 + 18.4*i if play else 8.45 + 11.2*i
+            group = f"Cue {i+1}"
+            put(f"sLV{i+1}", x, 40 if play else 52, group, i%2)
+            dial = x if play else (9.15, 20.75, 30.85, 41.35)[i]
+            put(f"kLEN{i+1}", dial, 78 if play else (82 if i%2 else 19), group)
+        if play:
+            put("tONCE", 6, 60, "Launch")
+            row("iSTART iCLK iRESET oENTER oCV oWRAP oDONE", 107, 6, 80, "Cue transport")
+        else:
+            put("tONCE", 45.25, 19, "End mode")
+            put("iSTART", 9.7, 96.5, "Launch")
+            put("oDONE", 29.9, 96.5, "End cue")
+            row("iCLK iRESET oCV oENTER oWRAP", 110.5, 5.05, 45.45, "Clock and events")
+            for name in ("iRESET", "oENTER"):
+                offsets.append(dict(control=name, dx=1.25, dy=-6.55))
+    elif n == 1:
         hp = 16 if play else 10
         for i in range(4):
             x = 10.45+20*i if play else 8.45+11.2*i
@@ -167,6 +204,8 @@ def panel(key, play):
         if play:
             put("sHOME", 12, 39, "Origin")
             put("sSPAN", 29, 39, "Range", True)
+            if v == "A":
+                put("tREHOME", 49, 37, "Boundary action")
             row("bINC1 bINC2 bINC3", 78, 10, w-10, "Signed steps")
             if v=="B":
                 put("bDEPTH", w-11, 38, "Second hand")
@@ -181,14 +220,22 @@ def panel(key, play):
                 put("bDEPTH", 17, 72, "Second hand")
                 row("iCLK iRESET iADD", 91, 5.6, 29.2, "Clock and steering")
             else:
-                row("iCLK iRESET", 81, 12, w-12, "Timing")
+                if v == "A":
+                    put("tREHOME", 12, 72, "Boundary action")
+                row("iCLK iRESET", 90 if v == "A" else 81, 12, w-12, "Timing")
             row("oLAP oEDGE oCV", 108, 11.2 if v=="B" else 6, 35.2 if v=="B" else w-6, "Walk")
     else:
         hp = 16 if play else 12
         w = widths.WIDTHS[hp]
         for i in range(5):
             put(f"sBAND{i+1}", 6.3+i*(11.8 if play else 12), 51 if not play else 48, "Low to high", i%2)
-        if play:
+        if v == "A" and play:
+            stack("bSHIFT kHYST tFALL", w-10, 24, 27, "Scan adjustment")
+        elif v == "A":
+            put("tFALL", 7, 18, "Descending lookup")
+            put("kHYST", 25, 17, "Release width")
+            put("bSHIFT", 46, 17, "Scan offset")
+        elif play:
             stack("bSHIFT kHYST", w-10, 32, 37, "Scan adjustment")
         else:
             put("bSHIFT", 40, 17, "Scan offset")
