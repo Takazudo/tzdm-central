@@ -4883,7 +4883,7 @@
     "hold": true,
     "tests": "NOT RUN",
     "circuit_sha256": "c3b97d228a1ad0d15d6c29902183aba23f4d31514f6e80b7f26f3e59debe79fb",
-    "gesture": "Feed a 120 ms note to GATE. Set CEIL high and SCALE fully up. Select END on REST before the next attack. Send COPY to a rim and CUT to a contrasting tick. The rim should wait about 181 ms after the next rise. Interrupt a repeat at 90 ms and expect CUT alone.",
+    "gesture": "Send COPY to a rim and CUT to a contrasting tick. Set CEIL high, raise SCALE fully and select END on REST. Start each run by recording a 120 ms note at GATE. Wait 300 ms after its release. Send a 20 ms gate and time the rest from its rising edge. In the first run leave GATE low after that pulse and listen for the rim at about 181 ms. In a separate run follow the 20 ms gate with 70 ms low and attack again at 90 ms. Expect CUT alone at that attack and no rim from the interrupted rest.",
     "reject_test": "Hold SCALE, switch REST between phrases and lower CEIL for the next recording. Return to GATE mode and reset. Reject a shifted FIRST, a marker on an interrupted rest or a double strike.",
     "layouts": [
       {
@@ -5332,7 +5332,7 @@
     "hold": true,
     "tests": "NOT RUN",
     "circuit_sha256": "3e451fa5c183dc136006ce0c0459dc164e8bd5342a5a515f7c88b6d8538e7773",
-    "gesture": "Record 40, 120 and 80 ms gates 300 ms apart at high CEIL. Send COPY to a voice and CHANGE to a bipolar accent input. Read LEN alongside CHANGE 5 ms after each release. Expect +1, +2 then −1 V on CHANGE. Limit to 100 ms and repeat for +1, +1.5 and −0.5 V.",
+    "gesture": "Send COPY to a voice and CHANGE to a bipolar accent input. Set CEIL high. With GATE low, pulse RESET to clear both memories before each run. Play 40, 120 and 80 ms gates with attacks 300 ms apart. Read LEN and CHANGE 5 ms after each release. Expect +1, +2 then −1 V on CHANGE. Set CEIL to 100 ms, reset both memories again and repeat the sequence for +1, +1.5 and −0.5 V.",
     "reject_test": "Ride SCALE while lowering CEIL before the long gate. Trace the signed output separately from CUT and reset both memories. Reject a changed FIRST or an old difference surviving reset.",
     "layouts": [
       {
@@ -6262,7 +6262,7 @@
     "hold": true,
     "tests": "NOT RUN",
     "circuit_sha256": "af122fca457a5d1b5c90cac1bdfe71dae8533a52e4f4347c3b730acdb2f40c88",
-    "gesture": "Use equal full weights with THRESH at 1.875 V. Patch BASE to a click and HIT to a low drum. Reset, then send two SHIFT rises before clock four. Expect one queued move. Beat four combines 2 and 5, beat six combines 2, 3 and 7. Listen for the earlier accent.",
+    "gesture": "Use equal full weights with THRESH at 1.875 V. Patch BASE to a click and HIT to a low drum. Reset and count the next CLK rise as beat one. Send both SHIFT pulses between beats three and four, with a low gap between them. Expect one queued move. Beat four combines 2 and 5. Beat six combines 2, 3 and 7. Listen for the earlier accent.",
     "reject_test": "Raise DIV7 while turning THRESH and watch ACC. Verify DIV5 stays put. Queue another move then reset before CLK. Reject a carried shift or an extra BASE pulse.",
     "layouts": [
       {

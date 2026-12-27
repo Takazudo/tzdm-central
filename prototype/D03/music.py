@@ -75,13 +75,13 @@ GUIDES = {
     "Set FIRST in the lower of the two lanes and lift the right finger from SCALE to CEIL. Read COPY, LEN and CUT down the left.",
     "Park FIRST high on the left. Turn CEIL from the right while riding SCALE in the centre. The full record and playback group sits over the output row."),
 "P014-A": (
-    "Feed a 120 ms note to GATE. Set CEIL high and SCALE fully up. Select END on REST before the next attack. Send COPY to a rim and CUT to a contrasting tick. The rim should wait about 181 ms after the next rise. Interrupt a repeat at 90 ms and expect CUT alone.",
+    "Send COPY to a rim and CUT to a contrasting tick. Set CEIL high, raise SCALE fully and select END on REST. Start each run by recording a 120 ms note at GATE. Wait 300 ms after its release. Send a 20 ms gate and time the rest from its rising edge. In the first run leave GATE low after that pulse and listen for the rim at about 181 ms. In a separate run follow the 20 ms gate with 70 ms low and attack again at 90 ms. Expect CUT alone at that attack and no rim from the interrupted rest.",
     "Hold SCALE, switch REST between phrases and lower CEIL for the next recording. Return to GATE mode and reset. Reject a shifted FIRST, a marker on an interrupted rest or a double strike.",
     "Choose A to play the silence left by the preceding note. Core sustains the borrowed gate instead. Leave REST settled across loading to avoid an ambiguous mode.",
     "Reach from CEIL through SCALE to REST below it. Leave FIRST on the other side and verify the lower throw with CUT patched.",
     "Set REST above CEIL before playing. The lever is clear of the bottom leads, useful for alternating full gates and delayed ticks."),
 "P014-B": (
-    "Record 40, 120 and 80 ms gates 300 ms apart at high CEIL. Send COPY to a voice and CHANGE to a bipolar accent input. Read LEN alongside CHANGE 5 ms after each release. Expect +1, +2 then −1 V on CHANGE. Limit to 100 ms and repeat for +1, +1.5 and −0.5 V.",
+    "Send COPY to a voice and CHANGE to a bipolar accent input. Set CEIL high. With GATE low, pulse RESET to clear both memories before each run. Play 40, 120 and 80 ms gates with attacks 300 ms apart. Read LEN and CHANGE 5 ms after each release. Expect +1, +2 then −1 V on CHANGE. Set CEIL to 100 ms, reset both memories again and repeat the sequence for +1, +1.5 and −0.5 V.",
     "Ride SCALE while lowering CEIL before the long gate. Trace the signed output separately from CUT and reset both memories. Reject a changed FIRST or an old difference surviving reset.",
     "Choose B to accent a jump in length even when Core would play the same final width. The first reading subtracts zero. Ignore the brief transfer through zero at release.",
     "Reach for CEIL above SCALE while CHANGE leaves at the very foot of the stack. Locate its long label below FIRST before inserting the lead.",
@@ -93,7 +93,7 @@ GUIDES = {
     "Pull down from DIV7 to THRESH. Stagger the plugs below the turn so each label can be read past the next cord.",
     "Approach THRESH from beyond DIV7. The left column keeps both outgoing rhythm leads away from the moving hand."),
 "P015-A": (
-    "Use equal full weights with THRESH at 1.875 V. Patch BASE to a click and HIT to a low drum. Reset, then send two SHIFT rises before clock four. Expect one queued move. Beat four combines 2 and 5, beat six combines 2, 3 and 7. Listen for the earlier accent.",
+    "Use equal full weights with THRESH at 1.875 V. Patch BASE to a click and HIT to a low drum. Reset and count the next CLK rise as beat one. Send both SHIFT pulses between beats three and four, with a low gap between them. Expect one queued move. Beat four combines 2 and 5. Beat six combines 2, 3 and 7. Listen for the earlier accent.",
     "Raise DIV7 while turning THRESH and watch ACC. Verify DIV5 stays put. Queue another move then reset before CLK. Reject a carried shift or an extra BASE pulse.",
     "Choose A to roll the slow accents over an unchanged two and three. The skipped phase does not make an intermediate strike. Leave time to distinguish a queued request from the clock edge.",
     "Find SHIFT as the third jack from the left on the lower zigzag. Keep the two slow faders visible while turning the dial underneath.",

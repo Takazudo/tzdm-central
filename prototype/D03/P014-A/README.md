@@ -2,7 +2,7 @@
 
 **Proposal on physical hold. All hand and bench tests unrun.**
 
-Feed a 120 ms note to GATE. Set CEIL high and SCALE fully up. Select END on REST before the next attack. Send COPY to a rim and CUT to a contrasting tick. The rim should wait about 181 ms after the next rise. Interrupt a repeat at 90 ms and expect CUT alone.
+Send COPY to a rim and CUT to a contrasting tick. Set CEIL high, raise SCALE fully and select END on REST. Start each run by recording a 120 ms note at GATE. Wait 300 ms after its release. Send a 20 ms gate and time the rest from its rising edge. In the first run leave GATE low after that pulse and listen for the rim at about 181 ms. In a separate run follow the 20 ms gate with 70 ms low and attack again at 90 ms. Expect CUT alone at that attack and no rim from the interrupted rest.
 
 FIRST lights with its setting. SCALE lights with the selected duration times wiper fraction. A short source can make a high setting look dim.
 

@@ -2,7 +2,7 @@
 
 **Proposal on physical hold. All hand and bench tests unrun.**
 
-Use equal full weights with THRESH at 1.875 V. Patch BASE to a click and HIT to a low drum. Reset, then send two SHIFT rises before clock four. Expect one queued move. Beat four combines 2 and 5, beat six combines 2, 3 and 7. Listen for the earlier accent.
+Use equal full weights with THRESH at 1.875 V. Patch BASE to a click and HIT to a low drum. Reset and count the next CLK rise as beat one. Send both SHIFT pulses between beats three and four, with a low gap between them. Expect one queued move. Beat four combines 2 and 5. Beat six combines 2, 3 and 7. Listen for the earlier accent.
 
 The four lamps indicate weights, fading near zero. A bright track can be silent for several beats. Watch ACC to see which terms are contributing.
 

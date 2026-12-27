@@ -2,7 +2,7 @@
 
 **Proposal on physical hold. All hand and bench tests unrun.**
 
-Record 40, 120 and 80 ms gates 300 ms apart at high CEIL. Send COPY to a voice and CHANGE to a bipolar accent input. Read LEN alongside CHANGE 5 ms after each release. Expect +1, +2 then −1 V on CHANGE. Limit to 100 ms and repeat for +1, +1.5 and −0.5 V.
+Send COPY to a voice and CHANGE to a bipolar accent input. Set CEIL high. With GATE low, pulse RESET to clear both memories before each run. Play 40, 120 and 80 ms gates with attacks 300 ms apart. Read LEN and CHANGE 5 ms after each release. Expect +1, +2 then −1 V on CHANGE. Set CEIL to 100 ms, reset both memories again and repeat the sequence for +1, +1.5 and −0.5 V.
 
 FIRST lights with its setting. SCALE lights with the selected duration times wiper fraction. A short source can make a high setting look dim.
 
