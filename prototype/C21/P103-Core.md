@@ -55,10 +55,10 @@ flowchart LR
 | time | Rear | Choose the active lane | Sample contact state at entry and advance modulo five. On a stable mid-step replacement reroute without a new FIX. | Atomic digital snapshot and scheduled analog switching |
 | sense | Front | Condition patch inputs | Clamp and compare gates, buffer signal tips | Grounded sleeve, normal switch, local limit and clamp |
 | hand | Front | Show which lane owns the beat | Scale a replacement instead of losing an amount control to a fixed note. | Independent red lamps, linear tracks and local control nodes |
-| route | Front | Transfer the active signal | CV = selected × amount / 5 | Independent one-hot source and AMT banks, analog product and plug pilot |
-| out | Front | Isolate cables | CV, FIX | Local unity or split feedback, 1.5 kΩ series per jack |
+| route | Front | Transfer the active signal | CV = selected × amount / 5. | Independent one-hot source and AMT banks, analog product and plug pilot |
+| out | Front | Isolate cables | CV, FIX | FIX local unity, CV split feedback, 1.5 kΩ per jack |
 
-CV = selected × amount / 5 WAVE and LAND use separate followers. On an empty LAND its pilot is never selected. The weight drives 10 nF through 1 kΩ. Across a 10 µs break the 1 MΩ return costs about 0.1%. With 12 kΩ track and 210 Ω switch the new setting settles to 0.1% in about 0.31 ms. Verify actual leakage and charge injection.
+CV = selected × amount / 5. WAVE and LAND use separate followers. On an empty LAND its pilot is never selected. The weight drives 10 nF through 1 kΩ. Across a 10 µs break the 1 MΩ return costs about 0.1%. With 12 kΩ track and 210 Ω switch the new setting settles to 0.1% in about 0.31 ms. Verify actual leakage and charge injection.
 
 | State or action | Consequence |
 | --- | --- |
@@ -90,7 +90,8 @@ RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Us
 | Negative magnitude | 4 × 6 + 3 × 0.05 + 1 × 6 + 4 | 34.15 mA | allocation, no faults |
 | Hot single short margin | 96 − 80.150 − 12/1.485 | 7.769 mA | positive rail, 80% of provisional 50 °C hold |
 | Output fault | 24² / 1485 | 0.38788 W | opposed ±12 V, minimum resistance |
-| Loaded full scale | 5 × (1 + 1.5/100) | 5.075 V | split feedback driver into 100 kΩ, compare 11.3 V rails |
+| FIX loaded tip | 5 × 100000/100210 × 100/101.5 | 4.91579 V | 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ |
+| CV split driver | 5 × (1 + 1.5/100) | 5.075 V | driver for nominal tip at 100 kΩ, compare 11.3 V rails |
 | Occupied pilot leakage limit | (4.75−1.8)/1.01 | 2.921 µA | 1 MΩ pull, worst high threshold allowance |
 | Product error example | 2 × 10 × 0.02 | 0.4 V | rated full-scale error with doubled output at ±15 V only |
 

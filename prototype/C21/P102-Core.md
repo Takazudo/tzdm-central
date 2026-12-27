@@ -58,7 +58,7 @@ flowchart LR
 | sense | Front | Condition patch inputs | Clamp and compare gates, buffer signal tips | Grounded sleeve, normal switch, local limit and clamp |
 | hand | Front | Show which lane owns the beat | Separate six independent mixes from their common dry source. | Independent red lamps, linear tracks and local control nodes |
 | route | Front | Transfer the active signal | OUT = BED + q × (insert − BED) with q = wetQ / 5. | Distinct insert and weight switches with two-phase handoff and differential product |
-| out | Front | Isolate cables | OUT, LAP | Local unity or split feedback, 1.5 kΩ series per jack |
+| out | Front | Isolate cables | OUT, LAP | OUT local unity, LAP local unity, 1.5 kΩ per jack |
 
 OUT = BED + q × (insert − BED) with q = wetQ / 5. An exponential gain cell would need a separate transfer correction. The differential product cancels equal inputs directly. The 10 kΩ plus switch into 10 nF gives ≤109 µs with 1% and 5% tolerances and assumed 210 Ω. After 1 ms the previous contribution is under 0.011% in that model. The 1 MΩ startup bleed costs about 1% at full wet. Measure end loss, DC thump and charge injection.
 
@@ -93,7 +93,8 @@ RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Us
 | Negative magnitude | 4 × 6 + 4 × 0.05 + 1 × 6 + 5 | 35.2 mA | allocation, no faults |
 | Hot single short margin | 96 − 78.200 − 12/1.485 | 9.719 mA | positive rail, 80% of provisional 50 °C hold |
 | Output fault | 24² / 1485 | 0.38788 W | opposed ±12 V, minimum resistance |
-| Loaded full scale | 5 × (1 + 1.5/100) | 5.075 V | split feedback driver into 100 kΩ, compare 11.3 V rails |
+| OUT loaded tip | 4 × 100/101.5 | 3.94089 V peak | local unity before 1.5 kΩ, 100 kΩ load |
+| LAP loaded tip | 5 × 100000/100210 × 100/101.5 | 4.91579 V | 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ |
 | Product error example | 2 × 10 × 0.02 | 0.4 V | rated full-scale error with doubled output at ±15 V only |
 
 Allocated per rail in mA — 6 per quad, 0.05 per switch package, 6 per product, 5 for cable, ladder and signal drive. On positive only add 13 for the 5 V path including regulator, 23 for the converter input, one per comparator package and 6 for the reference including tracks. Include parked channels. Maximum estimated 5 V regulator heating below 156 mW at 12 V input under this allocation. Check hot PTC margin and rail heating against [common assumptions](evidence.md) before accepting any option. The remaining negative margin after one saturated short is 52.72 mA.

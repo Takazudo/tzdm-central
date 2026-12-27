@@ -89,8 +89,8 @@ CASES = {
         (
             "Keep the attack into LAND1 hard and let the return to WAVE smear with GLIDE.",
             "Slew left enabled can delay the next fixed note.",
-            "Set WAVE to 2 V, LAND1 and LAND3 to zero, AMT full, GLIDE maximum. Measure the return at 2 and attack at 3.",
-            "At 10 ms on 2 expect 0.9–1.65 V. Within 2 ms of 3 settle below 0.15 V. A moving-to-moving step must also be sharp.",
+            "Set WAVE to 2 V, LAND1 and LAND3 to zero, AMT full, GLIDE maximum. Measure the return at 2 and attack at 3. Repeat both attack polarities at 5 V with both end settings, 90–110 nF and 100 kΩ ∥ 500 pF on CV. Probe weighted, glideDrive, glideC and CV for ringing and measure both rail peaks. Include FIX with a 100 kΩ ∥ 500 pF load.",
+            "At 10 ms on 2 expect 0.9–1.65 V. Within 2 ms of 3 settle below 0.15 V. A moving-to-moving step must also be sharp. For full steps require ≤0.15 V residual vs final at 2 ms, ≤0.15 V overshoot, no sustained ringing and ≤10.5 mA signal load on either rail.",
             "Return at 10 ms",
             "2 × (1−exp(−10/10.1))",
             1.25692,
@@ -188,9 +188,9 @@ def study(n, v):
     if n == 101:
         gesture = "Interrupt the five live pitches with a cue or a manual override."
         topology = "One live wiper switch per stage and separate pilot comparators"
-        route = "SEL drives CV. HIT follows the selected voltage."
+        route = "SEL drives CV. Each arrival requests a delayed HIT."
         outputs = "CV, HIT" + (", PARK" if a else "")
-        timing = "NEXT wins over cue, cue over master. Merge coincident requests and enforce 10 ms between advances."
+        timing = "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT."
         states = [
             (
                 "Ready",
@@ -206,14 +206,14 @@ def study(n, v):
             ),
             (
                 "Advance",
-                "Blank SEL for 10 µs. Connect the next wiper modulo five. Emit HIT 1 ms after acceptance for 2 ms.",
+                "Commit the next owner modulo five. Blank SEL for 10 µs then connect its wiper. Request HIT from +1 to +3 ms relative to acceptance. Never replay a losing request on the new owner.",
             ),
             (
                 "Repatch",
                 "Inhibit WAIT and CLK during contact qualification. Re-arm from low, retaining the stage. NEXT remains live.",
             ),
         ]
-        detail = "TN carries a pilot instead of a copy of the clock. The controller supplies the same empty-jack action and can ignore false cue levels. The active fader remains live while waiting. Discard further requests inside the 10 ms recovery interval. A 1 MΩ pull leaves the 12 kΩ worst midpoint low by 16 mV at most in the 210 Ω switch scenario at 5 V. Use as a modulation pitch proposal pending tracking tests."
+        detail = "TN carries a pilot instead of a copy of the clock. The controller supplies the same empty-jack action and can ignore false cue levels. The active fader remains live while waiting. Qualify each input on two equal samples. Commit on the confirming read. Arm a patched WAIT only after two low samples following entry. At 0 ms enter it via NEXT. A fresh cue or a second NEXT at 5 ms must advance with HIT windows 1–3 and 6–8 ms. Scope both edges and the selected CV. Require ≥1 ms receiver low plus 0.2 ms guard for release and timing scatter. Below 3.2 ms aggregate arrival spacing, separate HIT edges and pitch association remain on HOLD. Overlapping or touching requests form one high interval on a single jack and fail the distinct pulse test. Do not queue a stale note or inhibit an advance to conceal that failure. A 1 MΩ pull leaves the 12 kΩ worst midpoint low by 16 mV at most in the 210 Ω switch scenario at 5 V. Use as a modulation pitch proposal pending tracking tests."
         if a:
             states.append(
                 (
@@ -226,7 +226,7 @@ def study(n, v):
             states.append(
                 (
                     "Deadline",
-                    "Latch LIMIT on entering a plugged wait. Count subsequent CLK rises including during cue high. Reaching N advances once, clear count on departure. A new plug starts a new count.",
+                    "Latch LIMIT on entering a plugged wait. Exclude CLK in the entry word. Count each subsequent qualified CLK rise including during cue high. LIMIT 1 must leave on the first CLK even 5 ms after NEXT. Reaching N advances once, clear count on departure. A new plug starts a new count.",
                 )
             )
             detail += " Use 1 + floor(code/512), retaining the old sector within ±32 codes of a boundary. Refresh each 4 ms, require two matching sectors. At 120 kΩ full track the slow corner is (30+1.01) kΩ × 10.5 nF ≈326 µs, settling in 2.94 ms to 1/8192. Use the last stable setting during motion. No clock means no timeout."
@@ -276,7 +276,11 @@ def study(n, v):
     elif n == 103:
         gesture = "Scale a replacement instead of losing an amount control to a fixed note."
         topology = "Independent one-hot source and AMT banks, analog product and plug pilot"
-        route = "CV = selected × amount / 5"
+        route = (
+            "CV follows the buffered glide of selected × amount / 5."
+            if a
+            else "CV = selected × amount / 5."
+        )
         outputs = "CV, FIX" + (", FREE" if b else "")
         timing = "Sample contact state at entry and advance modulo five. On a stable mid-step replacement reroute without a new FIX."
         states = [
@@ -301,7 +305,7 @@ def study(n, v):
                     "Open SHARP just before switching from fixed to moving. Keep it open until the next step. Close only after the next source has made. Otherwise shunt GLIDE.",
                 )
             )
-            detail += " GLIDE puts 0–100 kΩ in series with 1 kΩ and 100 nF. The 210 Ω shunt gives about 121 µs on fixed attacks. With ±20% track and ±10% C, full return τ is about 7.29–13.32 ms before bias loss. At 100 Hz the glide can be interrupted. Allow 70 ms per step for near-complete returns. Repatch outside a step transition uses sharp mode."
+            detail += " Use the route follower at 8/9/10 to isolate weighted from GLIDE. Keep local feedback before 1 kΩ in series with 0–100 kΩ and 100 nF. SHARP bypasses only the track. See the pulse and stability screen in the operating evidence. The 210 Ω shunt gives about 121 µs on fixed attacks. With ±20% track and ±10% C, full return τ is about 7.29–13.32 ms before bias loss. At 100 Hz the glide can be interrupted. Allow 70 ms per step for near-complete returns. Repatch outside a step transition uses sharp mode."
         if b:
             states.append(
                 (
@@ -447,7 +451,7 @@ def report(row, b):
     logic = {101: 19.6, 102: 13, 103: 13, 104: 19.6, 105: 13}[n]
     converter = 30 if n >= 104 else 23
     ref = 6 if n < 104 else 2
-    load = 5 if n == 102 else 4 if mul else 2
+    load = 10.5 if n == 103 and b.a else 5 if n == 102 else 4 if mul else 2
     minus = p * 6 + sw * 0.05 + mul * 6 + load
     plus = minus + logic + converter + cmp + ref
     formula = f"{p} × 6 + {sw} × 0.05 + {mul} × 6 + {load}"
@@ -475,14 +479,85 @@ def report(row, b):
             "W",
             "opposed ±12 V, minimum resistance",
         ),
-        (
-            "Loaded full scale",
-            "5 × (1 + 1.5/100)",
-            5.075,
-            "V",
-            "split feedback driver into 100 kΩ, compare 11.3 V rails",
-        ),
     ]
+    for call in b.plan["calls"]:
+        if call["recipe"] not in ("cv", "audio"):
+            continue
+        label = call["control"][1:]
+        if call["recipe"] == "cv":
+            target = 4 if label == "WHO" else 5
+            calcs.append(
+                (
+                    label + " split driver",
+                    f"{target} × (1 + 1.5/100)",
+                    target * 1.015,
+                    "V",
+                    "driver for nominal tip at 100 kΩ, compare 11.3 V rails",
+                )
+            )
+        elif label in ("OUT", "REST", "TAKE"):
+            calcs.append(
+                (
+                    label + " loaded tip",
+                    "4 × 100/101.5",
+                    400 / 101.5,
+                    "V peak",
+                    "local unity before 1.5 kΩ, 100 kΩ load",
+                )
+            )
+        else:
+            calcs.append(
+                (
+                    label + " loaded tip",
+                    "5 × 100000/100210 × 100/101.5",
+                    5 * 100000 / 100210 * 100 / 101.5,
+                    "V",
+                    "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ",
+                )
+            )
+    if n == 101:
+        calcs.append(
+            (
+                "Distinct HIT spacing",
+                "2 + 1 + 0.2",
+                3.2,
+                "ms",
+                "pulse, receiver low and guard. No veto on stage changes",
+            )
+        )
+    if n == 103 and b.a:
+        calcs.extend(
+            [
+                (
+                    "Glide follower peak",
+                    "5.25 / 0.990",
+                    5.25 / 0.99,
+                    "mA",
+                    "full differential stress step, SHARP and track at zero resistance",
+                ),
+                (
+                    "Weighted feedback peak",
+                    "5.25 / (6.02 × 0.999)",
+                    5.25 / (6.02 * 0.999),
+                    "mA",
+                    "multiplier drives divider and high impedance follower",
+                ),
+                (
+                    "Signal allowance remaining",
+                    "10.5 − 5.25/0.990 − 5.25/(6.02 × 0.999) − 5.25/1.485",
+                    load - 5.25 / 0.99 - 5.25 / (6.02 * 0.999) - 5.25 / 1.485,
+                    "mA",
+                    "after simultaneous FIX cable charging, either rail",
+                ),
+                (
+                    "Sharp time constant",
+                    "(1010 + 210) × 0.110",
+                    (1010 + 210) * 0.110,
+                    "µs",
+                    "upper RC scenario, shunt closed, verify Ron on applied rails",
+                ),
+            ]
+        )
     if n in (101, 103):
         calcs.append(
             (
@@ -530,7 +605,12 @@ def report(row, b):
         process += "ADC and DAC unused. "
     process += "Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits."
     row["behavior"] = dict(
-        timing=d["timing"] + " Accept 0–100 Hz with high and low each ≥1 ms.",
+        timing=d["timing"]
+        + (
+            " CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Separate HIT qualification requires ≥3.2 ms between arrivals."
+            if n == 101
+            else " Accept 0–100 Hz with high and low each ≥1 ms."
+        ),
         startup="Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse.",
         reset="RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
         simultaneous="Reset wins, then "
@@ -550,7 +630,12 @@ def report(row, b):
             105: "Only the selected envelope controls gain. Reset isolates gain, OPEN and OUT decay toward zero.",
         }[n],
         failure="Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
-        recovery="Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Missing musical clock alone freezes progression.",
+        recovery="Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. "
+        + (
+            "Without CLK, NEXT and fresh active cues still work."
+            if n == 101
+            else "Missing musical clock alone freezes progression."
+        ),
         impedance="Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns.",
         depth_with_cable="Two boards with 12 mm posts. Allow 43.3 mm to mated plug and about 53 mm with ribbon bend, pending cable and header checks.",
         processing=process,

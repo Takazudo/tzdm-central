@@ -13,26 +13,108 @@ if not __debug__:
     sys.exit("Assertions required")
 
 
-def musical_cases():
-    # Relay. Edges already high at entry are never events. Time advances on CLK only.
-    def waited(entry_high, sequence, limit=None):
-        count = 0
-        old = entry_high
-        for i, (master, cue, override) in enumerate(sequence, 1):
-            count += master
-            if override or (cue and not old) or count == limit:
-                return i
-            old = cue
-        return None
+def relay_trace(words, plugged, limit=None):
+    """Qualified snapshots in µs. LOWn means two confirmed post-entry lows.
+    Edge tokens are rises, and a reset terminates this single armed run.
+    """
+    lane = beats = 0
+    armed = False
+    arrivals, windows = [], []
+    previous = -20
+    for t, *signals in words:
+        assert t > previous and t % 20 == 0
+        previous = t
+        if "RST" in signals:
+            windows = [(start, min(stop, t)) for start, stop in windows if start < t]
+            lane = 0
+            break
+        active = lane in plugged
+        armed |= active and f"LOW{lane}" in signals
+        beats += int(active and "CLK" in signals)
+        choices = [
+            ("NEXT", "NEXT" in signals),
+            ("WAIT", armed and f"WAIT{lane}" in signals),
+            ("LIMIT", active and limit is not None and beats == limit),
+            ("CLK", not active and "CLK" in signals),
+        ]
+        cause = next((name for name, yes in choices if yes), None)
+        if cause:
+            lane = lane % 5 + 1
+            arrivals.append((t, lane, cause, lane in plugged))
+            beats, armed = 0, False
+            windows.append((t + 1000, t + 3000))
+    distinct = all(b[0] - a[1] >= 1200 for a, b in zip(windows, windows[1:]))
+    return arrivals, windows, distinct, lane
 
-    stalled = [(1, 1, 0)] * 8
-    assert waited(True, stalled) is None
-    assert waited(True, stalled[:4] + [(0, 0, 0), (0, 1, 0)]) == 6
-    assert waited(False, [(0, 0, 0), (0, 0, 1)]) == 2
-    assert waited(False, [(1, 1, 1)], 1) == 1
-    for cap in range(1, 9):
-        assert waited(True, stalled, cap) == cap
-        assert waited(False, [(0, 0, 0)] * 8, cap) is None
+
+def relay_cases():
+    enter = [(0, "NEXT"), (40, "LOW1")]
+    for limit in (None, 1):
+        for trigger, cause in [("NEXT", "NEXT"), ("WAIT1", "WAIT"), ("CLK", "LIMIT")]:
+            advances, pulses, distinct, owner = relay_trace(enter + [(5000, trigger)], {1, 2}, limit)
+            if trigger == "CLK" and limit is None:
+                assert owner == 1 and len(advances) == 1
+                continue
+            assert advances == [(0, 1, "NEXT", True), (5000, 2, cause, True)]
+            assert pulses == [(1000, 3000), (6000, 8000)] and distinct and owner == 2
+    # Held high on entry and an off-lane edge cannot release a waiting lane.
+    hold = [(0, "NEXT", "WAIT1"), (1000, "WAIT2")] + [(5000 + i * 10000, "CLK") for i in range(8)]
+    assert relay_trace(hold, {1})[3] == 1
+    fresh = hold[:6] + [(37000, "LOW1"), (39000, "WAIT1")]
+    assert relay_trace(fresh, {1})[0][-1] == (39000, 2, "WAIT", False)
+    for limit in range(1, 9):
+        assert relay_trace(hold[: limit + 2], {1}, limit)[0][-1] == (
+            5000 + (limit - 1) * 10000,
+            2,
+            "LIMIT",
+            False,
+        )
+        assert relay_trace(hold[:2], {1}, limit)[3] == 1
+    for signals, cause in [(("NEXT", "WAIT1", "CLK"), "NEXT"), (("WAIT1", "CLK"), "WAIT")]:
+        result = relay_trace(enter + [(5000, *signals), (5020, "LOW2")], {1, 2}, 1)
+        assert result[0][-1] == (5000, 2, cause, True) and len(result[0]) == 2
+    assert relay_trace([(0, "NEXT", "CLK"), (10000, "CLK")], {1}, 1)[0][-1] == (
+        10000,
+        2,
+        "LIMIT",
+        False,
+    )
+    assert relay_trace(enter + [(2000, "NEXT", "CLK", "WAIT1", "RST")], {1}, 1)[1:] == (
+        [(1000, 2000)],
+        True,
+        0,
+    )
+    # Later words still act before a HIT starts or while it is high.
+    for delta in (20, 1000, 2000, 3000, 3180, 3200, 5000):
+        arrivals, windows, distinct, owner = relay_trace([(0, "NEXT"), (delta, "CLK")], {2})
+        assert owner == 2 and arrivals[-1] == (delta, 2, "CLK", True)
+        assert windows[-1] == (delta + 1000, delta + 3000)
+        assert distinct == (delta >= 3200)
+    assert relay_trace(enter + [(2000, "WAIT1")], {1})[2:] == (False, 2)
+
+
+def glide_cases():
+    # Rejection witnesses for the former direct multiplier load.
+    for r in (1000, 1210):
+        parallel = 1 / (1 / 6020 + 1 / r)
+        assert parallel < 2000 and 5 / parallel > 0.004
+    for r, shunt, nf, direction in product((990, 1010), (0, 210), (90, 110), (-1, 1)):
+        tau = (r + shunt) * nf / 1000  # µs
+        peak = direction * 5250 / (r + shunt)
+        assert abs(peak) + 5250 / 6013.98 + 5250 / 1485 < 10.5
+        assert abs(peak) ** 2 * r / 1000 < 28
+        assert 0 < tau <= 134.2
+        # RC stability and settling screen only. Both model poles decay.
+        slow = max(tau, 110)
+        x = (2000 - 310) / slow
+        assert 0 < 5.25 * (1 + x) * math.exp(-x) < 0.0003
+        assert all(0 < math.exp(-20 / us) < 1 for us in (tau, 110))
+    assert 110e-9 * 5.25 * 100 < 58e-6
+
+
+def musical_cases():
+    relay_cases()
+    glide_cases()
     assert 4.7 < 5 * 100000 / 100210 * 100 / 101.5 < 5
     # With the 1.1 MΩ feedback path and collector pessimistically high.
     assert 5.25 * (1 / 0.99 + 1 / 1.089) / (1 / 0.99 + 1 / 1.089 + 1 / 0.101) < 0.86
@@ -102,7 +184,7 @@ def musical_cases():
     assert 6 * 10.1 / 20 < 3.14
     assert 3 * 36 + 45 + 15 + 10 + 28 < 250
     print(
-        "PASS · Relay edge/deadline cases, 909 mix points, landing and slew limits, "
+        "PASS · Relay timed collisions and deadlines, 909 mix points, 16 glide corners, "
         "160 scans, 60701 depth/key points"
     )
 
@@ -184,6 +266,75 @@ def records():
                 reject(api["reconcile"], bad, plan)
             else:
                 reject(check_circuit, bad, expected[key])
+            tests += 1
+        # The numerical budget must agree with both channel and passive allocation.
+        mutations = []
+        if key.startswith("P101"):
+            mutations.append("recovery")
+        if key.startswith("P102"):
+            mutations.extend(
+                [
+                    "diagram",
+                    "split",
+                    "old budget",
+                    "LAP",
+                    "selector",
+                    "limit",
+                    "missing budget",
+                    "duplicate budget",
+                ]
+            )
+            if key == "P102-A":
+                mutations.append("REST")
+        if key == "P103-A":
+            mutations.extend(["direct", "buffer", "pulse", "rail", "shunt", "peak"])
+        for mutation in mutations:
+            bad = deepcopy(row)
+            p = bad["population"]
+            parts = {r["id"]: r for r in p["needs"]}
+            slots = [j for ic in p["channels"] for j in ic["used"]]
+            numbers = {r["subject"]: r for r in bad["calculations"]}
+            if mutation == "recovery":
+                bad["behavior"]["timing"] = "Discard requests within 10 ms"
+            elif mutation == "diagram":
+                next(block for block in bad["diagram"]["blocks"] if block["id"] == "out")[
+                    "topology"
+                ] = "split feedback"
+            elif mutation == "peak":
+                numbers["Glide follower peak"]["result"] = 4
+            elif mutation == "split":
+                next(j for j in slots if j["function"].startswith("out/oOUT "))[
+                    "function"
+                ] = "out/oOUT plus CV, split feedback at tip and driver"
+            elif mutation == "old budget":
+                bad["calculations"].append(dict(subject="Loaded full scale", result=5.075))
+            elif mutation in ("LAP", "REST"):
+                numbers[mutation + " loaded tip"]["result"] = 5.075
+            elif mutation == "selector":
+                next(j for j in slots if "/ LAP /" in j["function"])[
+                    "function"
+                ] = "wrong / LAP / LAP driver input"
+            elif mutation == "limit":
+                parts["oOUT.limit"]["terminals"] = "tip to ground"
+            elif mutation == "missing budget":
+                bad["calculations"].remove(numbers["OUT loaded tip"])
+            elif mutation == "duplicate budget":
+                bad["calculations"].append(numbers["LAP loaded tip"])
+            elif mutation == "direct":
+                parts["glideR"]["terminals"] = "weighted to GLIDE 1"
+            elif mutation == "buffer":
+                next(j for j in slots if j["function"].startswith("glideDrive "))[
+                    "function"
+                ] = "parked"
+            elif mutation == "pulse":
+                numbers["Signal allowance remaining"]["result"] -= 6.5
+            elif mutation == "rail":
+                numbers["Positive rail"]["result"] = 80.2
+            elif mutation == "shunt":
+                next(j for j in slots if "/ SHARP /" in j["function"])[
+                    "function"
+                ] = "glideDrive / SHARP / glideC"
+            reject(verify, bad)
             tests += 1
         wrong = deepcopy(row)
         for line in wrong["population"]["lines"]:

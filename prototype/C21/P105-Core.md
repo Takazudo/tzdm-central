@@ -60,7 +60,7 @@ flowchart LR
 | sense | Front | Condition patch inputs | Clamp and compare gates, buffer signal tips | Grounded sleeve, normal switch, local limit and clamp |
 | hand | Front | Show which lane owns the beat | Set each duck depth independently of the shared input level. | Independent red lamps, linear tracks and local control nodes |
 | route | Front | Transfer the active signal | d = clamp(DEP,0,1) × clamp(KEY/5,0,1). Gain g = 1−d. | Two selected controls, clipped numerical coefficient, monitored DAC and one analog product |
-| out | Front | Isolate cables | OUT, OPEN | Local unity or split feedback, 1.5 kΩ series per jack |
+| out | Front | Isolate cables | OUT, OPEN | OUT local unity, OPEN split feedback, 1.5 kΩ per jack |
 
 d = clamp(DEP,0,1) × clamp(KEY/5,0,1). Gain g = 1−d. A raw transconductance command can cross zero. Here a bounded coefficient precedes the analog multiplier. The divider maps 6 V to at most 3.03 V before leakage. Calibrate zero and five, flatten below 1% and above 99%, interpolate the rest. The 10 kΩ divider sees the buffered key. With 1 kΩ series and 1 nF the nominal ADC time constant is 6 µs. The gain filter adds about 102 µs. Allow four frames plus input, scheduling and settling, 3 ms total. A stuck analog path still needs external muting.
 
@@ -95,7 +95,8 @@ RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Us
 | Negative magnitude | 4 × 6 + 4 × 0.05 + 1 × 6 + 4 | 34.2 mA | allocation, no faults |
 | Hot single short margin | 96 − 81.200 − 12/1.485 | 6.719 mA | positive rail, 80% of provisional 50 °C hold |
 | Output fault | 24² / 1485 | 0.38788 W | opposed ±12 V, minimum resistance |
-| Loaded full scale | 5 × (1 + 1.5/100) | 5.075 V | split feedback driver into 100 kΩ, compare 11.3 V rails |
+| OUT loaded tip | 4 × 100/101.5 | 3.94089 V peak | local unity before 1.5 kΩ, 100 kΩ load |
+| OPEN split driver | 5 × (1 + 1.5/100) | 5.075 V | driver for nominal tip at 100 kΩ, compare 11.3 V rails |
 | Product error example | 2 × 10 × 0.02 | 0.4 V | rated full-scale error with doubled output at ±15 V only |
 | Converter frame slack | 250−3 × 36−45−15−10−28 | 44 µs | 1 MHz, two words, latch, status, guards, settling and seven ADC pairs |
 

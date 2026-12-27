@@ -18,7 +18,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a qualified rise",
+        "function": "Start or advance an empty lane, ignore on a patched lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
@@ -137,7 +137,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -154,7 +154,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -171,7 +171,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -188,7 +188,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -205,7 +205,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -239,7 +239,7 @@
         "role": "output",
         "role_alias": null,
         "reason": null,
-        "function": "2 ms on every new arrival",
+        "function": "Request 2 ms per arrival. Separate HIT timing on HOLD below 3.2 ms spacing",
         "priority": "patch",
         "range": "0 or nominal +5 V",
         "normal": "Low outside event",
@@ -312,7 +312,7 @@
           "domain": "mixed",
           "board": "Rear",
           "purpose": "Choose the active lane",
-          "behavior": "NEXT wins over cue, cue over master. Merge coincident requests and enforce 10 ms between advances.",
+          "behavior": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT.",
           "topology": "Atomic digital snapshot and scheduled analog switching",
           "instances": [
             "brain.filter",
@@ -544,7 +544,7 @@
           "domain": "analog",
           "board": "Front",
           "purpose": "Transfer the active signal",
-          "behavior": "SEL drives CV. HIT follows the selected voltage.",
+          "behavior": "SEL drives CV. Each arrival requests a delayed HIT.",
           "topology": "One live wiper switch per stage and separate pilot comparators",
           "instances": [
             "SEL1Low",
@@ -569,7 +569,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "CV, HIT",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "HIT local unity, CV split feedback, 1.5 kΩ per jack",
           "instances": [
             "oHIT.panel",
             "oHIT.limit",
@@ -9723,11 +9723,25 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
-        "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "subject": "HIT loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "CV split driver",
+        "formula": "5 × (1 + 1.5/100)",
+        "result": 5.074999999999999,
+        "units": "V",
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
+      },
+      {
+        "subject": "Distinct HIT spacing",
+        "formula": "2 + 1 + 0.2",
+        "result": 3.2,
+        "units": "ms",
+        "assumptions": "pulse, receiver low and guard. No veto on stage changes"
       },
       {
         "subject": "Occupied pilot leakage limit",
@@ -9738,14 +9752,14 @@
       }
     ],
     "behavior": {
-      "timing": "NEXT wins over cue, cue over master. Merge coincident requests and enforce 10 ms between advances. Accept 0–100 Hz with high and low each ≥1 ms.",
+      "timing": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Separate HIT qualification requires ≥3.2 ms between arrivals.",
       "startup": "Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse.",
       "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
       "simultaneous": "Reset wins, then NEXT, fresh WAIT, clock. Collapse same-sample events.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
       "inactive": "Off-stage edges are discarded. CV returns toward ground with no selector.",
       "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
-      "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Missing musical clock alone freezes progression.",
+      "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Without CLK, NEXT and fresh active cues still work.",
       "impedance": "Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns.",
       "depth_with_cable": "Two boards with 12 mm posts. Allow 43.3 mm to mated plug and about 53 mm with ribbon bend, pending cable and header checks.",
       "processing": "RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT. ADC and DAC unused. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits."
@@ -9772,7 +9786,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a qualified rise",
+        "function": "Start or advance an empty lane, ignore on a patched lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
@@ -9891,7 +9905,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -9908,7 +9922,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -9925,7 +9939,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -9942,7 +9956,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -9959,7 +9973,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -9993,7 +10007,7 @@
         "role": "output",
         "role_alias": null,
         "reason": null,
-        "function": "2 ms on every new arrival",
+        "function": "Request 2 ms per arrival. Separate HIT timing on HOLD below 3.2 ms spacing",
         "priority": "patch",
         "range": "0 or nominal +5 V",
         "normal": "Low outside event",
@@ -10083,7 +10097,7 @@
           "domain": "mixed",
           "board": "Rear",
           "purpose": "Choose the active lane",
-          "behavior": "NEXT wins over cue, cue over master. Merge coincident requests and enforce 10 ms between advances.",
+          "behavior": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT.",
           "topology": "Atomic digital snapshot and scheduled analog switching",
           "instances": [
             "brain.filter",
@@ -10315,7 +10329,7 @@
           "domain": "analog",
           "board": "Front",
           "purpose": "Transfer the active signal",
-          "behavior": "SEL drives CV. HIT follows the selected voltage.",
+          "behavior": "SEL drives CV. Each arrival requests a delayed HIT.",
           "topology": "One live wiper switch per stage and separate pilot comparators",
           "instances": [
             "SEL1Low",
@@ -10342,7 +10356,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "CV, HIT, PARK",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "HIT local unity, CV split feedback, PARK local unity, 1.5 kΩ per jack",
           "instances": [
             "oHIT.panel",
             "oHIT.limit",
@@ -19605,11 +19619,32 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
-        "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "subject": "HIT loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "CV split driver",
+        "formula": "5 × (1 + 1.5/100)",
+        "result": 5.074999999999999,
+        "units": "V",
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
+      },
+      {
+        "subject": "PARK loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
+        "units": "V",
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "Distinct HIT spacing",
+        "formula": "2 + 1 + 0.2",
+        "result": 3.2,
+        "units": "ms",
+        "assumptions": "pulse, receiver low and guard. No veto on stage changes"
       },
       {
         "subject": "Occupied pilot leakage limit",
@@ -19620,14 +19655,14 @@
       }
     ],
     "behavior": {
-      "timing": "NEXT wins over cue, cue over master. Merge coincident requests and enforce 10 ms between advances. Accept 0–100 Hz with high and low each ≥1 ms.",
+      "timing": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Separate HIT qualification requires ≥3.2 ms between arrivals.",
       "startup": "Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse.",
       "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
       "simultaneous": "Reset wins, then NEXT, fresh WAIT, clock. Collapse same-sample events.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
       "inactive": "Off-stage edges are discarded. CV returns toward ground with no selector.",
       "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
-      "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Missing musical clock alone freezes progression.",
+      "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Without CLK, NEXT and fresh active cues still work.",
       "impedance": "Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns.",
       "depth_with_cable": "Two boards with 12 mm posts. Allow 43.3 mm to mated plug and about 53 mm with ribbon bend, pending cable and header checks.",
       "processing": "RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT, GP24 PARK. ADC and DAC unused. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits."
@@ -19654,7 +19689,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Advance on a qualified rise",
+        "function": "Start or advance an empty lane, count LIMIT on a patched lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "0 V",
@@ -19773,7 +19808,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -19790,7 +19825,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -19807,7 +19842,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -19824,7 +19859,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -19841,7 +19876,7 @@
         "role": "input",
         "role_alias": null,
         "reason": null,
-        "function": "Fresh release edge",
+        "function": "Advance on a fresh rise after low on this active lane",
         "priority": "patch",
         "range": "0–5 V rising logic",
         "normal": "pilot via 1 MΩ to 5V, empty selects CLK",
@@ -19875,7 +19910,7 @@
         "role": "output",
         "role_alias": null,
         "reason": null,
-        "function": "2 ms on every new arrival",
+        "function": "Request 2 ms per arrival. Separate HIT timing on HOLD below 3.2 ms spacing",
         "priority": "patch",
         "range": "0 or nominal +5 V",
         "normal": "Low outside event",
@@ -19965,7 +20000,7 @@
           "domain": "mixed",
           "board": "Rear",
           "purpose": "Choose the active lane",
-          "behavior": "NEXT wins over cue, cue over master. Merge coincident requests and enforce 10 ms between advances.",
+          "behavior": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT.",
           "topology": "Atomic digital snapshot and scheduled analog switching",
           "instances": [
             "brain.filter",
@@ -20200,7 +20235,7 @@
           "domain": "analog",
           "board": "Front",
           "purpose": "Transfer the active signal",
-          "behavior": "SEL drives CV. HIT follows the selected voltage.",
+          "behavior": "SEL drives CV. Each arrival requests a delayed HIT.",
           "topology": "One live wiper switch per stage and separate pilot comparators",
           "instances": [
             "SEL1Low",
@@ -20225,7 +20260,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "CV, HIT",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "HIT local unity, CV split feedback, 1.5 kΩ per jack",
           "instances": [
             "oHIT.panel",
             "oHIT.limit",
@@ -29589,11 +29624,25 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
-        "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "subject": "HIT loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "CV split driver",
+        "formula": "5 × (1 + 1.5/100)",
+        "result": 5.074999999999999,
+        "units": "V",
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
+      },
+      {
+        "subject": "Distinct HIT spacing",
+        "formula": "2 + 1 + 0.2",
+        "result": 3.2,
+        "units": "ms",
+        "assumptions": "pulse, receiver low and guard. No veto on stage changes"
       },
       {
         "subject": "Occupied pilot leakage limit",
@@ -29604,14 +29653,14 @@
       }
     ],
     "behavior": {
-      "timing": "NEXT wins over cue, cue over master. Merge coincident requests and enforce 10 ms between advances. Accept 0–100 Hz with high and low each ≥1 ms.",
+      "timing": "Decide once per qualified 20 µs word against the outgoing stage. No interstage veto. Accept later words even during HIT. CLK 0–100 Hz. CLK, NEXT and WAIT need ≥1 ms high and ≥1 ms low. Separate HIT qualification requires ≥3.2 ms between arrivals.",
       "startup": "Blank commands and lamps for ≥500 ms and until rails and inputs settle. Arm only after low CLK and released RST. No startup pulse.",
       "reset": "RST high cancels timers and pulses, clears ownership and selectors, lamps dark. Rearm after 1 ms stable low on RST and CLK. First action follows the table.",
       "simultaneous": "Reset wins, then NEXT, fresh WAIT, deadline, clock. Collapse same-sample events.",
       "clipping": "Constrain sources to the front table. Excess can saturate the buffers. Ignore out-of-range results and remove overload before reset.",
       "inactive": "Off-stage edges are discarded. CV returns toward ground with no selector.",
       "failure": "Overload, bad clock, queue overflow or supply loss invalidates outputs. On detected fault inhibit events and release all enables. External mute required during faults or power changes.",
-      "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Missing musical clock alone freezes progression.",
+      "recovery": "Remove fault. Check rails and outputs, restart with RUN and repeat cold qualification. Without CLK, NEXT and fresh active cues still work.",
       "impedance": "Keep analog selectors, contact pilots and feedback on Front. Only conditioned logic, filtered ADC signals and supplies cross with returns.",
       "depth_with_cable": "Two boards with 12 mm posts. Allow 43.3 mm to mated plug and about 53 mm with ribbon bend, pending cable and header checks.",
       "processing": "RP2354B at 48 MHz from 12 MHz crystal. Reserve 16 KiB SRAM and 256 KiB flash. Use 20 µs gate samples, no audio processing. GP0 CLK, GP1 RST, GP2 L1, GP3 L2, GP4 L3, GP5 L4, GP6 L5, GP7 SEL1, GP8 SEL2, GP9 SEL3, GP10 SEL4, GP11 SEL5, GP12 WAIT1, GP13 P1, GP14 WAIT2, GP15 P2, GP16 WAIT3, GP17 P3, GP18 WAIT4, GP19 P4, GP20 WAIT5, GP21 P5, GP22 NEXT, GP23 HIT, GP40 LIMIT. LIMIT ADC 12 bits, 0–3V2, 250 samples/s. No DAC. Use regulated 3V2, internal core converter, SWD service and RUN reset. See the linked operating limits."
@@ -30204,7 +30253,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "OUT, LAP",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "OUT local unity, LAP local unity, 1.5 kΩ per jack",
           "instances": [
             "oOUT.panel",
             "oOUT.limit",
@@ -39175,11 +39224,18 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
-        "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "subject": "OUT loaded tip",
+        "formula": "4 × 100/101.5",
+        "result": 3.9408866995073892,
+        "units": "V peak",
+        "assumptions": "local unity before 1.5 kΩ, 100 kΩ load"
+      },
+      {
+        "subject": "LAP loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
       },
       {
         "subject": "Product error example",
@@ -39820,7 +39876,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "OUT, LAP, REST",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "OUT local unity, LAP local unity, REST local unity, 1.5 kΩ per jack",
           "instances": [
             "oOUT.panel",
             "oOUT.limit",
@@ -49300,11 +49356,25 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
-        "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "subject": "OUT loaded tip",
+        "formula": "4 × 100/101.5",
+        "result": 3.9408866995073892,
+        "units": "V peak",
+        "assumptions": "local unity before 1.5 kΩ, 100 kΩ load"
+      },
+      {
+        "subject": "LAP loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "REST loaded tip",
+        "formula": "4 × 100/101.5",
+        "result": 3.9408866995073892,
+        "units": "V peak",
+        "assumptions": "local unity before 1.5 kΩ, 100 kΩ load"
       },
       {
         "subject": "Product error example",
@@ -49938,7 +50008,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "OUT, LAP",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "OUT local unity, LAP local unity, 1.5 kΩ per jack",
           "instances": [
             "oOUT.panel",
             "oOUT.limit",
@@ -59040,11 +59110,18 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
-        "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "subject": "OUT loaded tip",
+        "formula": "4 × 100/101.5",
+        "result": 3.9408866995073892,
+        "units": "V peak",
+        "assumptions": "local unity before 1.5 kΩ, 100 kΩ load"
+      },
+      {
+        "subject": "LAP loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
       },
       {
         "subject": "Product error example",
@@ -59579,7 +59656,7 @@
           "domain": "analog",
           "board": "Front",
           "purpose": "Transfer the active signal",
-          "behavior": "CV = selected × amount / 5",
+          "behavior": "CV = selected × amount / 5.",
           "topology": "Independent one-hot source and AMT banks, analog product and plug pilot",
           "instances": [
             "SEL1Low",
@@ -59624,7 +59701,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "CV, FIX",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "FIX local unity, CV split feedback, 1.5 kΩ per jack",
           "instances": [
             "oFIX.panel",
             "oFIX.limit",
@@ -68962,11 +69039,18 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
-        "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "subject": "FIX loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "CV split driver",
+        "formula": "5 × (1 + 1.5/100)",
+        "result": 5.074999999999999,
+        "units": "V",
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
       },
       {
         "subject": "Occupied pilot leakage limit",
@@ -69530,7 +69614,7 @@
           "domain": "analog",
           "board": "Front",
           "purpose": "Transfer the active signal",
-          "behavior": "CV = selected × amount / 5",
+          "behavior": "CV follows the buffered glide of selected × amount / 5.",
           "topology": "Independent one-hot source and AMT banks, analog product and plug pilot",
           "instances": [
             "SEL1Low",
@@ -69579,7 +69663,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "CV, FIX",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "FIX local unity, CV split feedback, 1.5 kΩ per jack",
           "instances": [
             "oFIX.panel",
             "oFIX.limit",
@@ -69948,10 +70032,10 @@
         {
           "source": "route",
           "destination": "hand",
-          "signal": "weighted",
+          "signal": "glideDrive",
           "kind": "0–5 V",
-          "output": "route weighted",
-          "input": "hand weighted",
+          "output": "route glideDrive",
+          "input": "hand glideDrive",
           "link": null
         },
         {
@@ -71681,7 +71765,7 @@
           "block": "hand",
           "kind": "passive",
           "role": "minimum time",
-          "terminals": "weighted to GLIDE 1 · screened at 5.25 V, 0.0278409 W at Rmin"
+          "terminals": "glideDrive to GLIDE 1 · screened at 5.25 V, 0.0278409 W at Rmin"
         },
         {
           "id": "glideC",
@@ -72184,13 +72268,13 @@
             {
               "slot": "7/6/5",
               "function": "amount follower of memory"
+            },
+            {
+              "slot": "8/9/10",
+              "function": "glideDrive follower of weighted, local feedback before glideR"
             }
           ],
           "unused": [
-            {
-              "slot": "8/9/10",
-              "function": "plus ground, local unity feedback, OUT isolated"
-            },
             {
               "slot": "14/13/12",
               "function": "plus ground, local unity feedback, OUT isolated"
@@ -79258,8 +79342,8 @@
     "patch": "Keep the attack into LAND1 hard and let the return to WAVE smear with GLIDE.",
     "experiment": {
       "risk": "Slew left enabled can delay the next fixed note.",
-      "procedure": "Set WAVE to 2 V, LAND1 and LAND3 to zero, AMT full, GLIDE maximum. Measure the return at 2 and attack at 3.",
-      "criterion": "At 10 ms on 2 expect 0.9–1.65 V. Within 2 ms of 3 settle below 0.15 V. A moving-to-moving step must also be sharp."
+      "procedure": "Set WAVE to 2 V, LAND1 and LAND3 to zero, AMT full, GLIDE maximum. Measure the return at 2 and attack at 3. Repeat both attack polarities at 5 V with both end settings, 90–110 nF and 100 kΩ ∥ 500 pF on CV. Probe weighted, glideDrive, glideC and CV for ringing and measure both rail peaks. Include FIX with a 100 kΩ ∥ 500 pF load.",
+      "criterion": "At 10 ms on 2 expect 0.9–1.65 V. Within 2 ms of 3 settle below 0.15 V. A moving-to-moving step must also be sharp. For full steps require ≤0.15 V residual vs final at 2 ms, ≤0.15 V overshoot, no sustained ringing and ≤10.5 mA signal load on either rail."
     },
     "calculations": [
       {
@@ -79271,22 +79355,22 @@
       },
       {
         "subject": "Positive rail",
-        "formula": "4 × 6 + 4 × 0.05 + 1 × 6 + 4 + 13 + 23 + 4 + 6",
-        "result": 80.2,
+        "formula": "4 × 6 + 4 × 0.05 + 1 × 6 + 10.5 + 13 + 23 + 4 + 6",
+        "result": 86.7,
         "units": "mA",
         "assumptions": "allocation, no faults"
       },
       {
         "subject": "Negative magnitude",
-        "formula": "4 × 6 + 4 × 0.05 + 1 × 6 + 4",
-        "result": 34.2,
+        "formula": "4 × 6 + 4 × 0.05 + 1 × 6 + 10.5",
+        "result": 40.7,
         "units": "mA",
         "assumptions": "allocation, no faults"
       },
       {
         "subject": "Hot single short margin",
-        "formula": "96 − 80.200 − 12/1.485",
-        "result": 7.719,
+        "formula": "96 − 86.700 − 12/1.485",
+        "result": 1.219,
         "units": "mA",
         "assumptions": "positive rail, 80% of provisional 50 °C hold"
       },
@@ -79298,11 +79382,46 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
-        "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "subject": "FIX loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "CV split driver",
+        "formula": "5 × (1 + 1.5/100)",
+        "result": 5.074999999999999,
+        "units": "V",
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
+      },
+      {
+        "subject": "Glide follower peak",
+        "formula": "5.25 / 0.990",
+        "result": 5.303030303030303,
+        "units": "mA",
+        "assumptions": "full differential stress step, SHARP and track at zero resistance"
+      },
+      {
+        "subject": "Weighted feedback peak",
+        "formula": "5.25 / (6.02 × 0.999)",
+        "result": 0.8729659892450591,
+        "units": "mA",
+        "assumptions": "multiplier drives divider and high impedance follower"
+      },
+      {
+        "subject": "Signal allowance remaining",
+        "formula": "10.5 − 5.25/0.990 − 5.25/(6.02 × 0.999) − 5.25/1.485",
+        "result": 0.7886501723711032,
+        "units": "mA",
+        "assumptions": "after simultaneous FIX cable charging, either rail"
+      },
+      {
+        "subject": "Sharp time constant",
+        "formula": "(1010 + 210) × 0.110",
+        "result": 134.2,
+        "units": "µs",
+        "assumptions": "upper RC scenario, shunt closed, verify Ron on applied rails"
       },
       {
         "subject": "Occupied pilot leakage limit",
@@ -79863,7 +79982,7 @@
           "domain": "analog",
           "board": "Front",
           "purpose": "Transfer the active signal",
-          "behavior": "CV = selected × amount / 5",
+          "behavior": "CV = selected × amount / 5.",
           "topology": "Independent one-hot source and AMT banks, analog product and plug pilot",
           "instances": [
             "SEL1Low",
@@ -79913,7 +80032,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "CV, FIX, FREE",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "FIX local unity, CV split feedback, FREE split feedback, 1.5 kΩ per jack",
           "instances": [
             "oFIX.panel",
             "oFIX.limit",
@@ -89508,11 +89627,25 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
-        "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "subject": "FIX loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "CV split driver",
+        "formula": "5 × (1 + 1.5/100)",
+        "result": 5.074999999999999,
+        "units": "V",
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
+      },
+      {
+        "subject": "FREE split driver",
+        "formula": "5 × (1 + 1.5/100)",
+        "result": 5.074999999999999,
+        "units": "V",
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
       },
       {
         "subject": "Occupied pilot leakage limit",
@@ -90151,7 +90284,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "CV, HIT, SKIP",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "CV split feedback, HIT local unity, SKIP local unity, 1.5 kΩ per jack",
           "instances": [
             "oCV.panel",
             "oCV.limit",
@@ -99598,11 +99731,25 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
+        "subject": "CV split driver",
         "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "result": 5.074999999999999,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
+      },
+      {
+        "subject": "HIT loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
+        "units": "V",
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "SKIP loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
+        "units": "V",
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
       },
       {
         "subject": "Converter frame slack",
@@ -100256,7 +100403,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "CV, HIT, SKIP, WHO",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "CV split feedback, HIT local unity, SKIP local unity, WHO split feedback, 1.5 kΩ per jack",
           "instances": [
             "oCV.panel",
             "oCV.limit",
@@ -109914,11 +110061,32 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
+        "subject": "CV split driver",
         "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "result": 5.074999999999999,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
+      },
+      {
+        "subject": "HIT loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
+        "units": "V",
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "SKIP loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
+        "units": "V",
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "WHO split driver",
+        "formula": "4 × (1 + 1.5/100)",
+        "result": 4.06,
+        "units": "V",
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
       },
       {
         "subject": "Converter frame slack",
@@ -110583,7 +110751,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "CV, HIT, SKIP",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "CV split feedback, HIT local unity, SKIP local unity, 1.5 kΩ per jack",
           "instances": [
             "oCV.panel",
             "oCV.limit",
@@ -120323,11 +120491,25 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
+        "subject": "CV split driver",
         "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "result": 5.074999999999999,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
+      },
+      {
+        "subject": "HIT loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
+        "units": "V",
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
+      },
+      {
+        "subject": "SKIP loaded tip",
+        "formula": "5 × 100000/100210 × 100/101.5",
+        "result": 4.915785225410874,
+        "units": "V",
+        "assumptions": "210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ"
       },
       {
         "subject": "Converter frame slack",
@@ -120957,7 +121139,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "OUT, OPEN",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "OUT local unity, OPEN split feedback, 1.5 kΩ per jack",
           "instances": [
             "oOUT.panel",
             "oOUT.limit",
@@ -130923,11 +131105,18 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
+        "subject": "OUT loaded tip",
+        "formula": "4 × 100/101.5",
+        "result": 3.9408866995073892,
+        "units": "V peak",
+        "assumptions": "local unity before 1.5 kΩ, 100 kΩ load"
+      },
+      {
+        "subject": "OPEN split driver",
         "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "result": 5.074999999999999,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
       },
       {
         "subject": "Product error example",
@@ -131591,7 +131780,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "OUT, OPEN",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "OUT local unity, OPEN split feedback, 1.5 kΩ per jack",
           "instances": [
             "oOUT.panel",
             "oOUT.limit",
@@ -141793,11 +141982,18 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
+        "subject": "OUT loaded tip",
+        "formula": "4 × 100/101.5",
+        "result": 3.9408866995073892,
+        "units": "V peak",
+        "assumptions": "local unity before 1.5 kΩ, 100 kΩ load"
+      },
+      {
+        "subject": "OPEN split driver",
         "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "result": 5.074999999999999,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
       },
       {
         "subject": "Product error example",
@@ -142457,7 +142653,7 @@
           "board": "Front",
           "purpose": "Isolate cables",
           "behavior": "OUT, OPEN, TAKE",
-          "topology": "Local unity or split feedback, 1.5 kΩ series per jack",
+          "topology": "OUT local unity, OPEN split feedback, TAKE local unity, 1.5 kΩ per jack",
           "instances": [
             "oOUT.panel",
             "oOUT.limit",
@@ -152602,11 +152798,25 @@
         "assumptions": "opposed ±12 V, minimum resistance"
       },
       {
-        "subject": "Loaded full scale",
+        "subject": "OUT loaded tip",
+        "formula": "4 × 100/101.5",
+        "result": 3.9408866995073892,
+        "units": "V peak",
+        "assumptions": "local unity before 1.5 kΩ, 100 kΩ load"
+      },
+      {
+        "subject": "OPEN split driver",
         "formula": "5 × (1 + 1.5/100)",
-        "result": 5.075,
+        "result": 5.074999999999999,
         "units": "V",
-        "assumptions": "split feedback driver into 100 kΩ, compare 11.3 V rails"
+        "assumptions": "driver for nominal tip at 100 kΩ, compare 11.3 V rails"
+      },
+      {
+        "subject": "TAKE loaded tip",
+        "formula": "4 × 100/101.5",
+        "result": 3.9408866995073892,
+        "units": "V peak",
+        "assumptions": "local unity before 1.5 kΩ, 100 kΩ load"
       },
       {
         "subject": "Product error example",

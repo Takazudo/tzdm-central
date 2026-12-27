@@ -18,7 +18,7 @@ def verify(row):
     lanes, signals, gates, events, products, switches, ops = {
         101: (5, 0, 8, 1 + a, 0, 6 + a, 0),
         102: (6, 7, 2, 1, 1 + a, 15 + 2 * a, 3 + a),
-        103: (5, 6, 2, 1, 1 + b, 12 + a, 2),
+        103: (5, 6, 2, 1, 1 + b, 12 + a, 2 + a),
         104: (4, 0, 6 + b, 2, 0, 3 + a, 1 + a),
         105: (6, 7, 2, 0, 1, 13, 3 + b),
     }[n]
@@ -46,6 +46,23 @@ def verify(row):
         "C47546": 2 * gates + (n == 105),
     }.items():
         require(counts[code] == count, f"{code} expected {count} pieces, got {counts[code]}")
+    amps = [
+        slot["function"]
+        for pkg in pop["channels"]
+        if ids[pkg["instance"]] == "C2057327"
+        for slot in pkg["used"]
+    ]
+    calc = {c["subject"]: c for c in row["calculations"]}
+    require(len(calc) == len(row["calculations"]), "duplicate calculation")
+    require("Loaded full scale" not in calc, "unbound output calculation")
+    budgets = {k for k in calc if k.endswith((" split driver", " loaded tip"))}
+
+    topology = next(block for block in row["diagram"]["blocks"] if block["id"] == "out")["topology"]
+    roles = []
+
+    def terminal(name):
+        return need[name]["terminals"].split(" · screened", 1)[0]
+
     for c in row["controls"]:
         tag = c["id"]
         require(
@@ -64,7 +81,64 @@ def verify(row):
                 "presence bias",
             )
         if tag.startswith("o"):
-            require(ids[tag + ".limit"] == "C4049550", "output protection")
+            require(
+                ids[tag + ".limit"] == "C4049550" and terminal(tag + ".limit") == "driver to tip",
+                "output protection",
+            )
+            name = tag[1:]
+            split = name in ("CV", "WHO", "FREE", "OPEN")
+            roles.append(name + (" split feedback" if split else " local unity"))
+            feedback = (
+                "CV, split feedback at tip and driver"
+                if split
+                else "audio, unity feedback before limit"
+            )
+            require(amps.count("out/" + tag + " plus " + feedback) == 1, "wrong output stage " + name)
+            key = name + (" split driver" if split else " loaded tip")
+            require(key in budgets, "missing driver budget " + name)
+            budgets.remove(key)
+            if split:
+                require(
+                    ids[tag + ".sense"] == "C122538" and terminal(tag + ".sense") == "tip to minus",
+                    "remote feedback",
+                )
+                require(
+                    ids[tag + ".fast"] == "C163508" and terminal(tag + ".fast") == "driver to minus",
+                    "fast feedback",
+                )
+                target = 4 if name == "WHO" else 5
+                expected = target + target / 100000 * 1500
+                formula = f"{target} × (1 + 1.5/100)"
+            else:
+                require(
+                    all(tag + end not in ids for end in (".sense", ".fast")),
+                    "unexpected remote feedback",
+                )
+                if name in ("HIT", "SKIP", "FIX", "PARK", "LAP"):
+                    require(
+                        terminal(name + "Zero") == name + " driver input to ground", "event return"
+                    )
+                    expected = 5 / (1 + 210 / 100000) / (1 + 1500 / 100000)
+                    formula = "5 × 100000/100210 × 100/101.5"
+                else:
+                    require(c["range"] == "±4 V peak", "audio range")
+                    expected = 4 / (1 + 1500 / 100000)
+                    formula = "4 × 100/101.5"
+            units = "V peak" if name in ("OUT", "REST", "TAKE") else "V"
+            require(
+                abs(calc[key]["result"] - expected) < 1e-9
+                and calc[key]["units"] == units
+                and calc[key]["formula"] == formula,
+                "load budget " + name,
+            )
+    require(topology == ", ".join(roles + ["1.5 kΩ per jack"]), "driver diagram")
+    require(not budgets, "extra driver budget")
+    if n == 101:
+        require(
+            "No interstage veto" in row["behavior"]["timing"]
+            and calc["Distinct HIT spacing"]["result"] == 3.2,
+            "Relay timing",
+        )
     require(all("GND" in link["signals"] for link in pop["links"]), "return per mate")
 
     # Check the local signal networks independently of package and line totals.
@@ -107,6 +181,32 @@ def verify(row):
             expect("C106235", "glideR")
             expect("C14663", "glideC")
             expect("C14675", "SHARPLow")
+            require(
+                terminal("glideR") == "glideDrive to GLIDE 1"
+                and terminal("glideC") == "glideC to ground",
+                "glide isolation",
+            )
+            require(
+                amps.count("glideDrive follower of weighted, local feedback before glideR") == 1,
+                "glide follower",
+            )
+            require(
+                abs(calc["Glide follower peak"]["result"] - 5250 / 990) < 1e-8
+                and abs(calc["Weighted feedback peak"]["result"] - 5250 / 6013.98) < 1e-8
+                and abs(calc["Sharp time constant"]["result"] - 134.2) < 1e-8,
+                "glide stress",
+            )
+            signal = 5.25 / 0.990 + 5.25 / 6.01398 + 5.25 / 1.485
+            require(
+                abs(calc["Signal allowance remaining"]["result"] + signal - 10.5) < 1e-8
+                and calc["Signal allowance remaining"]["result"] > 0,
+                "pulse allowance",
+            )
+            require(
+                calc["Negative magnitude"]["result"] == 40.7
+                and calc["Positive rail"]["result"] == 86.7,
+                "glide rail load",
+            )
     if n >= 104:
         expect("C4049550", "SDABias", "SCLBias")
         expect("C106235", "armLimit", "VREFIOProbe", "DAProbe", "DBProbe")
@@ -175,6 +275,12 @@ def verify(row):
         for slot in ic["used"]
     ]
     require(len(set(jobs)) == switches, "duplicate switch job")
+    for c in row["controls"]:
+        if c["id"] in ("oHIT", "oSKIP", "oFIX", "oPARK", "oLAP"):
+            name = c["id"][1:]
+            require(f"+REF / {name} / {name} driver input" in jobs, "event selector")
+    if n == 103 and a:
+        require("after glideR / SHARP / glideC" in jobs, "SHARP must leave glideR in series")
     for i in range(1, lanes + 1):
         if n != 104:
             track = {101: "V", 102: "MIX", 103: "AMT", 105: "DEP"}[n]

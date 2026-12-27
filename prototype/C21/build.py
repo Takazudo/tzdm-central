@@ -321,7 +321,7 @@ class Build:
             "analog",
             "Isolate cables",
             self.details["outputs"],
-            "Local unity or split feedback, 1.5 kΩ series per jack",
+            "Output roles assigned below",
         )
         self.call("power", "rack", "bus")
         self.call("logic", "rack", "logic")
@@ -340,7 +340,12 @@ class Build:
         if self.num != 105:
             self.path("hand", "route", "+REF", "5 V reference for events or gain")
         self.path("route", "out", self.details["outputs"], "buffered audio, voltage or event")
-        self.sense("CLK", "Advance on a qualified rise", gate=True)
+        clock = "Advance on a qualified rise"
+        if self.num == 101:
+            clock = "Start or advance an empty lane" + (
+                ", count LIMIT on a patched lane" if self.b else ", ignore on a patched lane"
+            )
+        self.sense("CLK", clock, gate=True)
         self.sense("RST", "High cancels pending actions and holds reset", gate=True)
         self.rc("preload", "sense", "C99782", "regulator minimum load", "5V to ground")
         for i in self.lanes:
@@ -349,6 +354,14 @@ class Build:
                 "lampDown" + str(i), "hand", R100, "startup dark", "L" + str(i) + " to ground", 3.4
             )
         getattr(self, "p" + str(self.num))()
+        drivers = []
+        for call in self.plan["calls"]:
+            if call["recipe"] in ("cv", "audio"):
+                feedback = "split feedback" if call["recipe"] == "cv" else "local unity"
+                drivers.append(call["control"][1:] + " " + feedback)
+        next(block for block in self.blocks if block["id"] == "out")["topology"] = ", ".join(
+            drivers + ["1.5 kΩ per jack"]
+        )
 
     def dac(self, second):
         assert self.num in (104, 105)
@@ -431,7 +444,11 @@ class Build:
             name = prefix + str(i)
             self.sense(
                 name,
-                "Fresh release edge" if prefix == "WAIT" else "Substitute voltage before scaling",
+                (
+                    "Advance on a fresh rise after low on this active lane"
+                    if prefix == "WAIT"
+                    else "Substitute voltage before scaling"
+                ),
                 "pilot via 1 MΩ to 5V, empty selects " + ("CLK" if prefix == "WAIT" else "WAVE"),
                 gate=prefix == "WAIT",
                 span="0–5 V",
@@ -479,7 +496,9 @@ class Build:
         self.tracks("V", "note voltage")
         self.presence("WAIT")
         self.sense("NEXT", "Advance once regardless of cue", gate=True)
-        self.event("HIT", "2 ms on every new arrival")
+        self.event(
+            "HIT", "Request 2 ms per arrival. Separate HIT timing on HOLD below 3.2 ms spacing"
+        )
         self.output("CV", "Selected live weight", "Remain on active note", "0–5 V", True)
         if self.a:
             self.event("PARK", "High continuously for an occupied waiting step")
@@ -587,11 +606,12 @@ class Build:
                 "1 after glideR, 2 and 3 tied to glideC",
                 control="kGLIDE",
             )
-            self.rc("glideR", "hand", R1, "minimum time", "weighted to GLIDE 1")
+            self.job("route", AMP, "glideDrive follower of weighted, local feedback before glideR")
+            self.rc("glideR", "hand", R1, "minimum time", "glideDrive to GLIDE 1")
             self.rc("glideC", "hand", C100, "glide storage", "glideC to ground")
             self.select("SHARP")
             self.job("route", SW, "after glideR / SHARP / glideC")
-            self.path("route", "hand", "weighted", "0–5 V")
+            self.path("route", "hand", "glideDrive", "0–5 V")
             self.path("hand", "route", "glideC and after glideR", "local slew and shunt nodes")
         self.output(
             "CV",
