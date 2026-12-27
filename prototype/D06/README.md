@@ -4,7 +4,7 @@
 
 Follow one change by ear. For two pitches trading resets, start with Alternating Sync Duet. For a separate vowel and attack, use Vowel Packets. To draw the sound itself, try Drawn Cycle. Harmonic Lock takes its reference from an incoming note. Mutual Pull Drone lets the players disturb one another.
 
-**Physical hold.** These are proposals for comparison. P030-A fails the degraded-supply reserve calculation. Hardware, printing, listening and hand tests remain unrun. Harmonic Lock awaits supported division legends before either drawing can be checked.
+**Physical hold.** These are proposals for comparison. P030-A fails the degraded-supply reserve calculation. Hardware, printing, listening and hand tests remain unrun. Harmonic Lock uses the same X3 switch on all three versions. The upper 2X position selects the second harmonic and the lower 3X position selects the third.
 
 ## Reading the fronts
 

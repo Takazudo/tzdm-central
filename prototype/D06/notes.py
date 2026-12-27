@@ -24,7 +24,7 @@ FAMILIES = {
         "Harmonic Lock", (14, 10, 14),
         "Read the division switch at the left of CENTER and RANGE. GLIDE starts directly below the switch. Monitor leads exit above the source row.",
         "Find X3 beside the moving GLIDE hand, well below the separate capture knobs. Follow the patch column down to MIX.",
-        "Use a clean ±2 V sine. Mark CENTER and RANGE once. Read X3 before each step and watch ERROR while listening to MIX. GLIDE plus G-CV selects three response regions.",
+        "Use a clean ±2 V sine. Mark CENTER and RANGE once. Flip X3 up for 2X or down for 3X. Watch ERROR while listening to MIX. GLIDE plus G-CV selects three response regions.",
         "Loss of edges can drive ERROR positive and stall tracking. A zero crossing on ERROR alone cannot prove a lock."),
     "P030": (
         "Mutual Pull Drone", (12, 12, 14),
@@ -91,19 +91,19 @@ SCORES = {
         "Keep for modulation with a scope. MARK has no detents or printed sectors. Approach sector four from both directions and verify its centre on DRAW before relying on recall.",
         "The staggered dials place MARK above H4.", "Find MARK between the fine dial and bandwidth."),
     "P029-Core": (
-        "Feed 110 Hz into AUDIO. Raise RANGE and listen to TRACK at twice then three times the input. Extend GLIDE, step to 165 Hz and listen for the approach to 495 Hz through MIX.",
+        "Feed 110 Hz into AUDIO. Raise RANGE and listen to TRACK at 220 Hz in 2X, then 330 Hz in 3X. Raise BLEND towards wet and extend GLIDE. Step to 165 Hz and listen for the approach to 495 Hz through MIX.",
         "The chase follows a played reference. Unlike hard sync, the route to a new harmonic is itself audible.",
         "Connect AUDIO and G-CV. Lower GLIDE as you flip X3, then raise BLEND while holding GLIDE. Reject a moved RANGE mark or an unreadable throw.",
         "Keep for monophonic lines. Time capture, overshoot and loss of lock against the expected 220 and 330 Hz plateaux.",
         "Use the outside left finger for X3.", "Approach the lever sideways below CENTER."),
     "P029-A": (
-        "Catch the third harmonic of 110 Hz. Raise HOLD before a rest, mute AUDIO and compare the held TRACK with moving ERROR. Restore AUDIO before releasing the gate.",
+        "Select 3X and catch 330 Hz from a 110 Hz input. Raise HOLD before a rest, mute AUDIO and compare the held TRACK with moving ERROR. Restore AUDIO before releasing the gate.",
         "The store freezes tuning after the capture range control. A long glide would continue following the live filter.",
         "Patch HOLD, AUDIO and G-CV. Flip X3 against a falling GLIDE before the rest. Release HOLD as BLEND rises, with RANGE still at its mark.",
         "Keep for rests only if drift and the reacquisition jump are acceptable. Startup reset takes precedence over HOLD.",
         "The gate ends the low row.", "Find HOLD immediately above TRACK."),
     "P029-B": (
-        "Catch 220 Hz from a 110 Hz input. Let the square settle for one second. Raise BLEND fully wet and sweep FOLD. Compare the returning corners in MIX with the direct square on TRACK.",
+        "Select 2X and catch 220 Hz from a 110 Hz input. Let the square settle for one second. Raise BLEND fully wet and sweep FOLD. Compare the returning corners in MIX with the direct square on TRACK.",
         "The wet path integrates and bends the square. The independent monitor keeps the original timing available.",
         "Patch AUDIO and G-CV. Flip X3 while lowering GLIDE. Move FOLD against BLEND without nudging RANGE or losing sight of ERROR.",
         "Keep if both knees are visible after settling. A clipped square or a level change alone fails the test.",
