@@ -361,7 +361,11 @@ Disable the changing bank for 10 µs, then set one new gate. Require edge-to-add
 NOTES = {
     121: """The 100 kΩ RATE rheostat has wiper tied to end 1 for open-wiper fallback. The buffered square drives the ramp through 10 kΩ plus the remaining resistance to end 3. The comparator sees (5+square)/3 on plus, ramp on minus. Thus T = 2 ln(2) × (10–110 kΩ) × 4.7 µF or 65–717 ms nominal. Confirm actual timing under capacitor bias, rail and rheostat tolerance. Hard switching at TN can add one clock. Keep RST high while repatching. Sweep the separate TIDE control to check accidental tempo change.
 
-Two 51 kΩ positive feeds from CV and one to ground set 2CV/3. Equal negative arms from TIDE, SEA and feedback give DEPTH. Both comparison nodes see two +REF feeds and one signal through 0.1% 51 kΩ. Use ground as the reference signal with an extra four series megohms to ground. Decision voltage is (10+DEPTH)/3 between 0.83 and 5.83 V. The opposite node is 10/(3+51/4000) V. Budget 7.5 mV input-referred comparator offset, 2.6 mV for two 25 nA input currents, about 14 mV divider mismatch and up to 30 mV summer error at the extremes. Check the true crossover with a differential sweep before marking a calibrated tie. External settings alone cannot guarantee exact ties.""",
+One 51 kΩ arm from buffered CV and two equal arms to ground set DEPTHP = CV/3. At DEPTHM the equal TIDE, SEA and feedback arms impose (TIDE + SEA + DEPTH)/3 = DEPTHP. Thus DEPTH = CV − TIDE − SEA. With SEA grounded and TIDE at 3 V the sequence 1,4,2,5,3 V yields −2,+1,−1,+2,0 V before sign capture. In particular the 2 V visit is LOW. Taking a second CV feed instead of a ground arm would incorrectly make it HIGH.
+
+With each of the six arms independently at ±0.1%, the most positive input corner (+5,0,−2.5 V) gives 7.4816 to 7.5184 V. The negative corner (0,+5,+2.5 V) gives −7.5151 to −7.4850 V. For the signed output option even 7.519 V × (1 + 1515/100000) < 7.634 V at the driver, leaving over 3.16 V to an assumed 10.8 V rail before offsets. For the other options only the internal difference is required. Control end error, bias, sampling and thermal shift remain bench questions.
+
+Both comparison nodes see two +REF feeds and one signal through 0.1% 51 kΩ. Use ground as the reference signal with an extra four series megohms to ground. Decision voltage is (10+DEPTH)/3 between 0.83 and 5.83 V. The opposite node is 10/(3+51/4000) V. Budget 7.5 mV input-referred comparator offset, 2.6 mV for two 25 nA input currents, about 14 mV divider mismatch and up to 30 mV summer error at the extremes. Check the true crossover with a differential sweep before marking a calibrated tie. External settings alone cannot guarantee exact ties.""",
     122: """With an odd length a mirrored meeting solves 2h=N−1. An even length cannot satisfy it with zero offset. Equal voltages on different faders are irrelevant. Both banks see a separate 1 kΩ arm from the same source follower. The two sets of five switches occupy separate pairs of packages, keeping the three remaining channels of each second package grounded. HEAD alone lights the row. Duplicating a lamp indication would obscure which reader controls GO. At 3.4 V and Vf=1.6 V one H output supplies 1.82 mA plus bias. Check VIH ≥2 V at the selector. A divided gate sees a 20 kΩ upper and 30 kΩ lower plus the 4.7 kΩ pull. Nominal GPIO high = 5 × 30/54.7 = 2.74 V. Verify roughly 2.58–2.91 V at corners against pad thresholds and temperature. Check pull leakage and reset behavior.""",
     123: """For each extreme two amplifiers sense the candidates at plus. Each minus returns to the common bus through 22 kΩ with 47 pF local compensation from its own drive. The conducting diode connects drive to bus in MAX, reversed in MIN. The other diode closes local feedback for the losing input. Pull MAX toward VEE and MIN toward VCC with 22 kΩ and buffer the bus. A losing 10 V difference adds ≤0.46 mA through its 22 kΩ path. Budget 1.25 mA per active cell and verify stability at crossings. The local RC is 1.03 µs per arm. Allow recovery through both levels of limiting. Compare three translated levels (signal+10)/3, so −5 V stays at 1.67 V. The window is live without hysteresis. Each 0.1% ladder can move by about 4.5 mV before comparator offset and bias. Do not infer a noiseless switching point. Test four fader columns with cables on all outputs.""",
     124: """The SOIC multiplier takes B and A at differential X1/X2 and the blend voltage at Y1 relative to ground. Z is zero. Doubling its output in a noninverting stage permits a 0–5 V weight without a 10 V drive. LEFT doubles the mean of A and trade. RIGHT subtracts trade from B via B/2 on plus. Use four equal nominal 51 kΩ ratios where a difference is needed. For |trade|≤5.4 V, independent 0.1% weights can perturb each output by about 22 mV before offset. Cancellation requires the same product and matched paths. Measure both sum and individual errors. Reject excessive feedthrough even with perfect sum. The valid endpoints are input limits. Beyond them the multiplier extrapolates and can saturate, with no guaranteed sum.
@@ -393,7 +397,7 @@ def report(row, b):
     paired = n in [123, 124]
     amps = ch["OPA4197IPWR"]
     dual = amps * 6 + ch["TMUX6112PWR"] * 0.05 + ch["AD633ARZ"] * 6
-    logic = 11 if b.cpu else 20
+    logic = (13.8 if b.b else 12.7) if b.cpu else 20
     ref = round(b.n * (2 if paired else 1) * 5.1 / 8 + 1.5 + (1.5 if n == 121 else 0), 3)
     cpu = 33 if b.cpu else 0
     comp = ch["LM393BIPWR"]
@@ -457,6 +461,42 @@ def report(row, b):
             "One saturated grounded short at 50 °C",
         ),
     ]
+    if b.cpu:
+        pulls = 3 if b.b else 2
+        full = 5.25 * ((1 + pulls) / (4.7 * 0.98) + 1 / (30 * 0.98))
+        assert full + 9 < logic
+        data.extend(
+            [
+                (
+                    "Output load floor",
+                    "4.75/(4.7×1.02) + 4.75/(30×1.02) − 0.005",
+                    1.141,
+                    "mA",
+                    "Fixed load plus CREF, ±2% screen, 5 µA injection allowance. No credit for gate pulls or regulator bias.",
+                ),
+                (
+                    "Output load ceiling",
+                    f"5.25 × ({pulls+1}/(4.7×0.98) + 1/(30×0.98))",
+                    round(full, 4),
+                    "mA",
+                    "All collectors sinking, including the additional load resistor in the arm count. Add 9 mA bias on input only.",
+                ),
+                (
+                    "Minimum regulator input",
+                    f"10.8 − 102 × {logic}/1000",
+                    round(10.8 - 0.102 * logic, 4),
+                    "V",
+                    "Protected bus minimum less worst 100 Ω feed drop.",
+                ),
+                (
+                    "Regulator rise ceiling",
+                    f"115 × 12 × {logic}/1000",
+                    round(115 * 12 * logic / 1000, 3),
+                    "°C",
+                    "SOIC D screen charging all input power to the regulator. Verify at 50 °C ambient.",
+                ),
+            ]
+        )
     row["calculations"] = [
         dict(zip(("subject", "formula", "result", "units", "assumptions"), x)) for x in data
     ]
@@ -519,13 +559,26 @@ def report(row, b):
             [[k.replace("_", " "), v] for k, v in row["behavior"].items() if k != "processing"],
         ),
         PROCESS if b.cpu else ANALOG,
+        (
+            (
+                "The comparator pull-ups alone cannot assure regulation. With CLK, RST and any SHIFT high, the loaded collectors plus CREF draw only about "
+                + ("0.441" if b.b else "0.349")
+                + " mA nominal before the change. Add logicLoad across the regulator output on Rear. Keep both recipe bypass capacitors. "
+                "The local processor rail and integral lamps do not load +5 V. Check all inputs at both levels during reset, startup and playback. "
+                "Reject a settled rail outside 4.75–5.25 V, less than 1 mA output load, more than "
+                + str(logic)
+                + " mA total regulator input or a hot margin at or below zero. See the supply screen in evidence.md."
+            )
+            if b.cpu
+            else ""
+        ),
         WINDOW if n not in (122, 123) else "",
         NOTES[n],
         HOLD if n == 125 else "",
         extra,
         "## Calculations for one instrument",
         table(["Constraint", "Calculation", "Result", "Unit", "Basis"], data),
-        f"Use {amps} quad packages at 6 mA each, {ch['TMUX6112PWR']} switches at 0.05 mA per package and {ch['AD633ARZ']} multiplier at 6 mA. Add 1 mA per comparator package to VCC. The {ref} mA reference allowance includes {b.n*(2 if paired else 1)} tracks at 5.1 V / 8 kΩ, reference overhead and bias. Reserve {load} mA per rail for signal drive. The {logic} mA regulator envelope bounds dissipation by {12*logic} mW at 12 V. Check hot current and acceptable cable load as detailed in the evidence.",
+        f"Use {amps} quad packages at 6 mA each, {ch['TMUX6112PWR']} switches at 0.05 mA per package and {ch['AD633ARZ']} multiplier at 6 mA. Add 1 mA per comparator package to VCC. The {ref} mA reference allowance includes {b.n*(2 if paired else 1)} tracks at 5.1 V / 8 kΩ, reference overhead and bias. Reserve {load} mA per rail for signal drive. The {logic} mA regulator envelope bounds dissipation by {12*logic:g} mW at 12 V. Check hot current and acceptable cable load as detailed in the evidence.",
         "## Rejection test · NOT RUN",
         e["risk"],
         e["procedure"],
@@ -576,7 +629,7 @@ def summary(rows):
                     )
                 ),
                 ", ".join(gaps),
-                "/".join(str(c["result"]) for c in r["calculations"][1:]),
+                "/".join(str(c["result"]) for c in r["calculations"][1:4]),
                 r["calculations"][0]["subject"],
             ]
         )

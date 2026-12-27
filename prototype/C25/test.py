@@ -1,6 +1,7 @@
 """Separate population expectations, bounded calculations and counterexamples."""
 
 import copy
+from constraints import bookends, shoreline
 import csv
 import json
 import math
@@ -78,7 +79,11 @@ def audit(row):
     ):
         assert all(timer + t in needs for t in ["ArmR", "ArmC", "C", "R"])
     assert all(l["order_code"] and l["mpn"] and l["evidence"] for l in p["lines"])
-    assert row["calculations"][-1]["result"] > 0
+    assert next(x for x in row["calculations"] if x["subject"] == "Hot margin")["result"] > 0
+    if n == 121:
+        shoreline(row)
+    if n == 122:
+        bookends(row)
 
 
 def witnesses():
@@ -184,6 +189,19 @@ def main():
             except (ValueError, AssertionError):
                 continue
             raise RuntimeError("invalid population accepted")
+    for row in rows[:6]:
+        for failure in (
+            ["DEPTHP1"] if row["key"].startswith("P121") else ["logicLoad", "supply.ic.output"]
+        ):
+            sample = copy.deepcopy(row)
+            part = next(x for x in sample["population"]["needs"] if x["id"] == failure)
+            part["terminals"] = "CV to DEPTHP" if failure == "DEPTHP1" else "VCC to ground"
+            try:
+                audit(sample)
+            except AssertionError:
+                continue
+            raise RuntimeError("terminal mutation survived: " + failure)
+    print("PASS 9 terminal mutations, six populated transfer and supply checks")
     witnesses()
     print(
         "PASS 8 population mutations,",

@@ -3954,14 +3954,14 @@
       },
       {
         "id": "DEPTHP1",
-        "reason": "ratio weight needs CV to DEPTHP",
+        "reason": "ratio weight needs ground to DEPTHP",
         "test": "Check DEPTHP1 under At 10 Hz use 1,4,2,5,3 V, TIDE 3 V, SEA grounded. Sweep the last step through ±100 mV around the boundary. Reject on incorrect polarity, overload or failed criterion.",
         "need": {
           "id": "DEPTHP1",
           "block": "route",
           "kind": "passive",
           "role": "ratio weight",
-          "terminals": "CV to DEPTHP"
+          "terminals": "ground to DEPTHP"
         },
         "selection": {
           "manufacturer": "YAGEO",
@@ -12763,14 +12763,14 @@
       },
       {
         "id": "DEPTHP1",
-        "reason": "ratio weight needs CV to DEPTHP",
+        "reason": "ratio weight needs ground to DEPTHP",
         "test": "Check DEPTHP1 under At 10 Hz use 1,4,2,5,3 V, TIDE 3 V, SEA grounded. Sweep the last step through ±100 mV around the boundary. Move SEA from 0 to +0.5 V at V3 and measure DEPTH. Reject on incorrect polarity, overload or failed criterion.",
         "need": {
           "id": "DEPTHP1",
           "block": "route",
           "kind": "passive",
           "role": "ratio weight",
-          "terminals": "CV to DEPTHP"
+          "terminals": "ground to DEPTHP"
         },
         "selection": {
           "manufacturer": "YAGEO",
@@ -21567,14 +21567,14 @@
       },
       {
         "id": "DEPTHP1",
-        "reason": "ratio weight needs CV to DEPTHP",
+        "reason": "ratio weight needs ground to DEPTHP",
         "test": "Check DEPTHP1 under At 10 Hz use 1,4,2,5,3 V, TIDE 3 V, SEA grounded. Sweep the last step through ±100 mV around the boundary. Repeat with REST3 and REST5 raised before the lap. Reject on incorrect polarity, overload or failed criterion.",
         "need": {
           "id": "DEPTHP1",
           "block": "route",
           "kind": "passive",
           "role": "ratio weight",
-          "terminals": "CV to DEPTHP"
+          "terminals": "ground to DEPTHP"
         },
         "selection": {
           "manufacturer": "YAGEO",
@@ -28310,6 +28310,77 @@
         ]
       },
       {
+        "id": "logicLoad",
+        "reason": "5 V minimum load needs +5 V to ground",
+        "test": "Check logicLoad under Request four during beat 3 of five. Log both readers and triggers for 13 clocks with HIT3 off and all faders distinct. Reject on incorrect polarity, overload or failed criterion.",
+        "need": {
+          "id": "logicLoad",
+          "block": "rack",
+          "kind": "passive",
+          "role": "5 V minimum load",
+          "terminals": "+5 V to ground"
+        },
+        "selection": {
+          "manufacturer": "YAGEO",
+          "mpn": "RC0603FR-074K7L",
+          "package": "0603",
+          "value_spec": "4.7k 1%",
+          "tolerance": "1%",
+          "rating": "0.1 W, 75 V ceiling",
+          "suffix": "RC0603FR-074K7L",
+          "supplier": "JLCPCB",
+          "order_code": "C99782",
+          "assembly": "unresolved",
+          "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+          "gaps": [
+            {
+              "field": "assembly",
+              "consequence": "No assembly commitment for RC0603FR-074K7L",
+              "resolve": "Confirm exact package, process and service for C99782 before route selection"
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "src-rc0603fr-074k7l-ds",
+            "authority": "manufacturer",
+            "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+            "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+            "date": "2026-12-17",
+            "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+            "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+            "verdict": "PASS - primary-source confirmed"
+          },
+          {
+            "id": "src-rc0603fr-074k7l-jlcpcb",
+            "authority": "supplier",
+            "url": "https://jlcpcb.com/partdetail/C99782",
+            "revision": "C99782 live listing read 2026-12-23",
+            "date": "2026-12-23",
+            "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+            "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+            "verdict": "CONFIRMED - distributor identity only"
+          },
+          {
+            "id": "design-C99782",
+            "authority": "project",
+            "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+            "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+            "locator": "R3 / RC0603FR-074K7L / C99782",
+            "date": "2026-12-26",
+            "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+            "verdict": "NEEDS BENCH"
+          }
+        ],
+        "limits": {
+          "ohm": 4700,
+          "pct": 1,
+          "W": 0.1,
+          "V": 75
+        },
+        "stress": 5.25
+      },
+      {
         "id": "oscLow",
         "reason": "boot silence needs local square to ground",
         "test": "Check oscLow under Request four during beat 3 of five. Log both readers and triggers for 13 clocks with HIT3 off and all faders distinct. Reject on incorrect polarity, overload or failed criterion.",
@@ -33787,6 +33858,77 @@
             "verdict": "NEEDS BENCH"
           }
         ]
+      },
+      {
+        "id": "logicLoad",
+        "reason": "5 V minimum load needs +5 V to ground",
+        "test": "Check logicLoad under Request four during beat 3 of five. Log both readers and triggers for 13 clocks with HIT3 off and all faders distinct. Set only HIT2 on. Reject on incorrect polarity, overload or failed criterion.",
+        "need": {
+          "id": "logicLoad",
+          "block": "rack",
+          "kind": "passive",
+          "role": "5 V minimum load",
+          "terminals": "+5 V to ground"
+        },
+        "selection": {
+          "manufacturer": "YAGEO",
+          "mpn": "RC0603FR-074K7L",
+          "package": "0603",
+          "value_spec": "4.7k 1%",
+          "tolerance": "1%",
+          "rating": "0.1 W, 75 V ceiling",
+          "suffix": "RC0603FR-074K7L",
+          "supplier": "JLCPCB",
+          "order_code": "C99782",
+          "assembly": "unresolved",
+          "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+          "gaps": [
+            {
+              "field": "assembly",
+              "consequence": "No assembly commitment for RC0603FR-074K7L",
+              "resolve": "Confirm exact package, process and service for C99782 before route selection"
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "src-rc0603fr-074k7l-ds",
+            "authority": "manufacturer",
+            "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+            "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+            "date": "2026-12-17",
+            "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+            "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+            "verdict": "PASS - primary-source confirmed"
+          },
+          {
+            "id": "src-rc0603fr-074k7l-jlcpcb",
+            "authority": "supplier",
+            "url": "https://jlcpcb.com/partdetail/C99782",
+            "revision": "C99782 live listing read 2026-12-23",
+            "date": "2026-12-23",
+            "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+            "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+            "verdict": "CONFIRMED - distributor identity only"
+          },
+          {
+            "id": "design-C99782",
+            "authority": "project",
+            "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+            "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+            "locator": "R3 / RC0603FR-074K7L / C99782",
+            "date": "2026-12-26",
+            "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+            "verdict": "NEEDS BENCH"
+          }
+        ],
+        "limits": {
+          "ohm": 4700,
+          "pct": 1,
+          "W": 0.1,
+          "V": 75
+        },
+        "stress": 5.25
       },
       {
         "id": "oscLow",
@@ -39338,6 +39480,77 @@
             "verdict": "NEEDS BENCH"
           }
         ]
+      },
+      {
+        "id": "logicLoad",
+        "reason": "5 V minimum load needs +5 V to ground",
+        "test": "Check logicLoad under Request four during beat 3 of five. Log both readers and triggers for 13 clocks with HIT3 off and all faders distinct. Separately restore five, reset, clock, shift and clock. Then apply RST with both requests. Reject on incorrect polarity, overload or failed criterion.",
+        "need": {
+          "id": "logicLoad",
+          "block": "rack",
+          "kind": "passive",
+          "role": "5 V minimum load",
+          "terminals": "+5 V to ground"
+        },
+        "selection": {
+          "manufacturer": "YAGEO",
+          "mpn": "RC0603FR-074K7L",
+          "package": "0603",
+          "value_spec": "4.7k 1%",
+          "tolerance": "1%",
+          "rating": "0.1 W, 75 V ceiling",
+          "suffix": "RC0603FR-074K7L",
+          "supplier": "JLCPCB",
+          "order_code": "C99782",
+          "assembly": "unresolved",
+          "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+          "gaps": [
+            {
+              "field": "assembly",
+              "consequence": "No assembly commitment for RC0603FR-074K7L",
+              "resolve": "Confirm exact package, process and service for C99782 before route selection"
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "src-rc0603fr-074k7l-ds",
+            "authority": "manufacturer",
+            "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+            "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+            "date": "2026-12-17",
+            "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+            "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-manufacturer, fact-rc0603fr-074k7l-code, fact-rc0603fr-074k7l-resistance, fact-rc0603fr-074k7l-tolerance, fact-rc0603fr-074k7l-tcr, fact-rc0603fr-074k7l-power, fact-rc0603fr-074k7l-working-voltage, fact-rc0603fr-074k7l-dimensions, fact-rc0603fr-074k7l-rcwv-squared",
+            "verdict": "PASS - primary-source confirmed"
+          },
+          {
+            "id": "src-rc0603fr-074k7l-jlcpcb",
+            "authority": "supplier",
+            "url": "https://jlcpcb.com/partdetail/C99782",
+            "revision": "C99782 live listing read 2026-12-23",
+            "date": "2026-12-23",
+            "locator": "index 0, label web listing · Section: own record of C99782 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+            "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-074K7L · C99782 · fact-rc0603fr-074k7l-lcsc-identity",
+            "verdict": "CONFIRMED - distributor identity only"
+          },
+          {
+            "id": "design-C99782",
+            "authority": "project",
+            "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
+            "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
+            "locator": "R3 / RC0603FR-074K7L / C99782",
+            "date": "2026-12-26",
+            "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-074k7l",
+            "verdict": "NEEDS BENCH"
+          }
+        ],
+        "limits": {
+          "ohm": 4700,
+          "pct": 1,
+          "W": 0.1,
+          "V": 75
+        },
+        "stress": 5.25
       },
       {
         "id": "oscLow",

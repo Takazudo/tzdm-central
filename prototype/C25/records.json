@@ -1635,7 +1635,7 @@
           "block": "route",
           "kind": "passive",
           "role": "ratio weight",
-          "terminals": "CV to DEPTHP · screened at 12 V, 0.00282636 W at Rmin"
+          "terminals": "ground to DEPTHP · screened at 12 V, 0.00282636 W at Rmin"
         },
         {
           "id": "DEPTHP2",
@@ -11080,7 +11080,7 @@
           "block": "route",
           "kind": "passive",
           "role": "ratio weight",
-          "terminals": "CV to DEPTHP · screened at 12 V, 0.00282636 W at Rmin"
+          "terminals": "ground to DEPTHP · screened at 12 V, 0.00282636 W at Rmin"
         },
         {
           "id": "DEPTHP2",
@@ -20608,7 +20608,7 @@
           "block": "route",
           "kind": "passive",
           "role": "ratio weight",
-          "terminals": "CV to DEPTHP · screened at 12 V, 0.00282636 W at Rmin"
+          "terminals": "ground to DEPTHP · screened at 12 V, 0.00282636 W at Rmin"
         },
         {
           "id": "DEPTHP2",
@@ -29437,7 +29437,8 @@
             "link11.plug",
             "link12.plug",
             "link13.plug",
-            "link14.plug"
+            "link14.plug",
+            "logicLoad"
           ]
         },
         {
@@ -31246,6 +31247,13 @@
           "kind": "discrete",
           "role": "GPIO clamp",
           "terminals": "1 ground, 2 3V2, 3 divided RST"
+        },
+        {
+          "id": "logicLoad",
+          "block": "rack",
+          "kind": "passive",
+          "role": "5 V minimum load",
+          "terminals": "+5 V to ground · screened at 5.25 V, 0.0059236 W at Rmin"
         },
         {
           "id": "oscLow",
@@ -34862,6 +34870,39 @@
         },
         {
           "id": "L0076",
+          "board_role": "Rear",
+          "description": "5 V minimum load",
+          "instances": [
+            "logicLoad"
+          ],
+          "controls": [],
+          "qty": 1,
+          "evidence": [
+            "src-rc0603fr-074k7l-ds",
+            "src-rc0603fr-074k7l-jlcpcb",
+            "design-C99782"
+          ],
+          "manufacturer": "YAGEO",
+          "mpn": "RC0603FR-074K7L",
+          "package": "0603",
+          "value_spec": "4.7k 1%",
+          "tolerance": "1%",
+          "rating": "0.1 W, 75 V ceiling",
+          "suffix": "RC0603FR-074K7L",
+          "supplier": "JLCPCB",
+          "order_code": "C99782",
+          "assembly": "unresolved",
+          "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+          "gaps": [
+            {
+              "field": "assembly",
+              "consequence": "No assembly commitment for RC0603FR-074K7L",
+              "resolve": "Confirm exact package, process and service for C99782 before route selection"
+            }
+          ]
+        },
+        {
+          "id": "L0077",
           "board_role": "Front",
           "description": "boot silence",
           "instances": [
@@ -34894,7 +34935,7 @@
           ]
         },
         {
-          "id": "L0077",
+          "id": "L0078",
           "board_role": "Front",
           "description": "continuous",
           "instances": [
@@ -34929,7 +34970,7 @@
           ]
         },
         {
-          "id": "L0078",
+          "id": "L0079",
           "board_role": "Front",
           "description": "ADC isolation",
           "instances": [
@@ -34962,7 +35003,7 @@
           ]
         },
         {
-          "id": "L0079",
+          "id": "L0080",
           "board_role": "Rear",
           "description": "ADC acquisition",
           "instances": [
@@ -34995,7 +35036,7 @@
           ]
         },
         {
-          "id": "L0080",
+          "id": "L0081",
           "board_role": "Front",
           "description": "continuous",
           "instances": [
@@ -35030,7 +35071,7 @@
           ]
         },
         {
-          "id": "L0081",
+          "id": "L0082",
           "board_role": "Front",
           "description": "ADC isolation",
           "instances": [
@@ -35063,7 +35104,7 @@
           ]
         },
         {
-          "id": "L0082",
+          "id": "L0083",
           "board_role": "Rear",
           "description": "ADC acquisition",
           "instances": [
@@ -35096,7 +35137,7 @@
           ]
         },
         {
-          "id": "L0083",
+          "id": "L0084",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -35129,7 +35170,7 @@
           ]
         },
         {
-          "id": "L0084",
+          "id": "L0085",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -35162,7 +35203,7 @@
           ]
         },
         {
-          "id": "L0085",
+          "id": "L0086",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -35195,7 +35236,7 @@
           ]
         },
         {
-          "id": "L0086",
+          "id": "L0087",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -35228,7 +35269,7 @@
           ]
         },
         {
-          "id": "L0087",
+          "id": "L0088",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -35261,7 +35302,7 @@
           ]
         },
         {
-          "id": "L0088",
+          "id": "L0089",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -35294,7 +35335,7 @@
           ]
         },
         {
-          "id": "L0089",
+          "id": "L0090",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -35327,7 +35368,7 @@
           ]
         },
         {
-          "id": "L0090",
+          "id": "L0091",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -35360,7 +35401,7 @@
           ]
         },
         {
-          "id": "L0091",
+          "id": "L0092",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -35393,7 +35434,7 @@
           ]
         },
         {
-          "id": "L0092",
+          "id": "L0093",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -35426,7 +35467,7 @@
           ]
         },
         {
-          "id": "L0093",
+          "id": "L0094",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -35466,7 +35507,7 @@
           ]
         },
         {
-          "id": "L0094",
+          "id": "L0095",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -35499,7 +35540,7 @@
           ]
         },
         {
-          "id": "L0095",
+          "id": "L0096",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -35532,7 +35573,7 @@
           ]
         },
         {
-          "id": "L0096",
+          "id": "L0097",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -35572,7 +35613,7 @@
           ]
         },
         {
-          "id": "L0097",
+          "id": "L0098",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -35605,7 +35646,7 @@
           ]
         },
         {
-          "id": "L0098",
+          "id": "L0099",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -35638,7 +35679,7 @@
           ]
         },
         {
-          "id": "L0099",
+          "id": "L0100",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -35678,7 +35719,7 @@
           ]
         },
         {
-          "id": "L0100",
+          "id": "L0101",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -35711,7 +35752,7 @@
           ]
         },
         {
-          "id": "L0101",
+          "id": "L0102",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -35744,7 +35785,7 @@
           ]
         },
         {
-          "id": "L0102",
+          "id": "L0103",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -35784,7 +35825,7 @@
           ]
         },
         {
-          "id": "L0103",
+          "id": "L0104",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -35817,7 +35858,7 @@
           ]
         },
         {
-          "id": "L0104",
+          "id": "L0105",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -35850,7 +35891,7 @@
           ]
         },
         {
-          "id": "L0105",
+          "id": "L0106",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -35890,7 +35931,7 @@
           ]
         },
         {
-          "id": "L0106",
+          "id": "L0107",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -35923,7 +35964,7 @@
           ]
         },
         {
-          "id": "L0107",
+          "id": "L0108",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -35956,7 +35997,7 @@
           ]
         },
         {
-          "id": "L0108",
+          "id": "L0109",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -35989,7 +36030,7 @@
           ]
         },
         {
-          "id": "L0109",
+          "id": "L0110",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36022,7 +36063,7 @@
           ]
         },
         {
-          "id": "L0110",
+          "id": "L0111",
           "board_role": "Front",
           "description": "HEADBank0 · route",
           "instances": [
@@ -36059,7 +36100,7 @@
           ]
         },
         {
-          "id": "L0111",
+          "id": "L0112",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36092,7 +36133,7 @@
           ]
         },
         {
-          "id": "L0112",
+          "id": "L0113",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36125,7 +36166,7 @@
           ]
         },
         {
-          "id": "L0113",
+          "id": "L0114",
           "board_role": "Front",
           "description": "HEADBank1 · route",
           "instances": [
@@ -36162,7 +36203,7 @@
           ]
         },
         {
-          "id": "L0114",
+          "id": "L0115",
           "board_role": "Front",
           "description": "bank release",
           "instances": [
@@ -36195,7 +36236,7 @@
           ]
         },
         {
-          "id": "L0115",
+          "id": "L0116",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -36228,7 +36269,7 @@
           ]
         },
         {
-          "id": "L0116",
+          "id": "L0117",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -36261,7 +36302,7 @@
           ]
         },
         {
-          "id": "L0117",
+          "id": "L0118",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -36294,7 +36335,7 @@
           ]
         },
         {
-          "id": "L0118",
+          "id": "L0119",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -36327,7 +36368,7 @@
           ]
         },
         {
-          "id": "L0119",
+          "id": "L0120",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -36360,7 +36401,7 @@
           ]
         },
         {
-          "id": "L0120",
+          "id": "L0121",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36393,7 +36434,7 @@
           ]
         },
         {
-          "id": "L0121",
+          "id": "L0122",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36426,7 +36467,7 @@
           ]
         },
         {
-          "id": "L0122",
+          "id": "L0123",
           "board_role": "Front",
           "description": "TAILBank0 · route",
           "instances": [
@@ -36463,7 +36504,7 @@
           ]
         },
         {
-          "id": "L0123",
+          "id": "L0124",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36496,7 +36537,7 @@
           ]
         },
         {
-          "id": "L0124",
+          "id": "L0125",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36529,7 +36570,7 @@
           ]
         },
         {
-          "id": "L0125",
+          "id": "L0126",
           "board_role": "Front",
           "description": "TAILBank1 · route",
           "instances": [
@@ -36566,7 +36607,7 @@
           ]
         },
         {
-          "id": "L0126",
+          "id": "L0127",
           "board_role": "Front",
           "description": "bank release",
           "instances": [
@@ -36599,7 +36640,7 @@
           ]
         },
         {
-          "id": "L0127",
+          "id": "L0128",
           "board_role": "Front",
           "description": "startup silence",
           "instances": [
@@ -36632,7 +36673,7 @@
           ]
         },
         {
-          "id": "L0128",
+          "id": "L0129",
           "board_role": "Front",
           "description": "startup silence",
           "instances": [
@@ -36665,7 +36706,7 @@
           ]
         },
         {
-          "id": "L0129",
+          "id": "L0130",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36698,7 +36739,7 @@
           ]
         },
         {
-          "id": "L0130",
+          "id": "L0131",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36731,7 +36772,7 @@
           ]
         },
         {
-          "id": "L0131",
+          "id": "L0132",
           "board_role": "Front",
           "description": "handC20573271 · hand",
           "instances": [
@@ -36764,7 +36805,7 @@
           ]
         },
         {
-          "id": "L0132",
+          "id": "L0133",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36797,7 +36838,7 @@
           ]
         },
         {
-          "id": "L0133",
+          "id": "L0134",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36830,7 +36871,7 @@
           ]
         },
         {
-          "id": "L0134",
+          "id": "L0135",
           "board_role": "Front",
           "description": "handC20573272 · hand",
           "instances": [
@@ -36863,7 +36904,7 @@
           ]
         },
         {
-          "id": "L0135",
+          "id": "L0136",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36896,7 +36937,7 @@
           ]
         },
         {
-          "id": "L0136",
+          "id": "L0137",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -36929,7 +36970,7 @@
           ]
         },
         {
-          "id": "L0137",
+          "id": "L0138",
           "board_role": "Front",
           "description": "routeC20573271 · route",
           "instances": [
@@ -36962,7 +37003,7 @@
           ]
         }
       ],
-      "fitted": 221,
+      "fitted": 222,
       "extras": [
         {
           "id": "iFinish",
@@ -38625,8 +38666,8 @@
       },
       {
         "subject": "Positive rail",
-        "formula": "30.2 + 1 + 11 + 4.688 + 4 + 33",
-        "result": 83.888,
+        "formula": "30.2 + 1 + 12.7 + 4.688 + 4 + 33",
+        "result": 85.588,
         "units": "mA",
         "assumptions": "Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input"
       },
@@ -38640,9 +38681,37 @@
       {
         "subject": "Hot margin",
         "formula": "96 − positive − 12/1.485",
-        "result": 4.031,
+        "result": 2.331,
         "units": "mA",
         "assumptions": "One saturated grounded short at 50 °C"
+      },
+      {
+        "subject": "Output load floor",
+        "formula": "4.75/(4.7×1.02) + 4.75/(30×1.02) − 0.005",
+        "result": 1.141,
+        "units": "mA",
+        "assumptions": "Fixed load plus CREF, ±2% screen, 5 µA injection allowance. No credit for gate pulls or regulator bias."
+      },
+      {
+        "subject": "Output load ceiling",
+        "formula": "5.25 × (3/(4.7×0.98) + 1/(30×0.98))",
+        "result": 3.598,
+        "units": "mA",
+        "assumptions": "All collectors sinking, including the additional load resistor in the arm count. Add 9 mA bias on input only."
+      },
+      {
+        "subject": "Minimum regulator input",
+        "formula": "10.8 − 102 × 12.7/1000",
+        "result": 9.5046,
+        "units": "V",
+        "assumptions": "Protected bus minimum less worst 100 Ω feed drop."
+      },
+      {
+        "subject": "Regulator rise ceiling",
+        "formula": "115 × 12 × 12.7/1000",
+        "result": 17.526,
+        "units": "°C",
+        "assumptions": "SOIC D screen charging all input power to the regulator. Verify at 50 °C ambient."
       }
     ]
   },
@@ -39035,7 +39104,8 @@
             "link11.plug",
             "link12.plug",
             "link13.plug",
-            "link14.plug"
+            "link14.plug",
+            "logicLoad"
           ]
         },
         {
@@ -40870,6 +40940,13 @@
           "kind": "discrete",
           "role": "GPIO clamp",
           "terminals": "1 ground, 2 3V2, 3 divided RST"
+        },
+        {
+          "id": "logicLoad",
+          "block": "rack",
+          "kind": "passive",
+          "role": "5 V minimum load",
+          "terminals": "+5 V to ground · screened at 5.25 V, 0.0059236 W at Rmin"
         },
         {
           "id": "oscLow",
@@ -44497,6 +44574,39 @@
         },
         {
           "id": "L0076",
+          "board_role": "Rear",
+          "description": "5 V minimum load",
+          "instances": [
+            "logicLoad"
+          ],
+          "controls": [],
+          "qty": 1,
+          "evidence": [
+            "src-rc0603fr-074k7l-ds",
+            "src-rc0603fr-074k7l-jlcpcb",
+            "design-C99782"
+          ],
+          "manufacturer": "YAGEO",
+          "mpn": "RC0603FR-074K7L",
+          "package": "0603",
+          "value_spec": "4.7k 1%",
+          "tolerance": "1%",
+          "rating": "0.1 W, 75 V ceiling",
+          "suffix": "RC0603FR-074K7L",
+          "supplier": "JLCPCB",
+          "order_code": "C99782",
+          "assembly": "unresolved",
+          "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+          "gaps": [
+            {
+              "field": "assembly",
+              "consequence": "No assembly commitment for RC0603FR-074K7L",
+              "resolve": "Confirm exact package, process and service for C99782 before route selection"
+            }
+          ]
+        },
+        {
+          "id": "L0077",
           "board_role": "Front",
           "description": "boot silence",
           "instances": [
@@ -44529,7 +44639,7 @@
           ]
         },
         {
-          "id": "L0077",
+          "id": "L0078",
           "board_role": "Front",
           "description": "continuous",
           "instances": [
@@ -44564,7 +44674,7 @@
           ]
         },
         {
-          "id": "L0078",
+          "id": "L0079",
           "board_role": "Front",
           "description": "ADC isolation",
           "instances": [
@@ -44597,7 +44707,7 @@
           ]
         },
         {
-          "id": "L0079",
+          "id": "L0080",
           "board_role": "Rear",
           "description": "ADC acquisition",
           "instances": [
@@ -44630,7 +44740,7 @@
           ]
         },
         {
-          "id": "L0080",
+          "id": "L0081",
           "board_role": "Front",
           "description": "continuous",
           "instances": [
@@ -44665,7 +44775,7 @@
           ]
         },
         {
-          "id": "L0081",
+          "id": "L0082",
           "board_role": "Front",
           "description": "ADC isolation",
           "instances": [
@@ -44698,7 +44808,7 @@
           ]
         },
         {
-          "id": "L0082",
+          "id": "L0083",
           "board_role": "Rear",
           "description": "ADC acquisition",
           "instances": [
@@ -44731,7 +44841,7 @@
           ]
         },
         {
-          "id": "L0083",
+          "id": "L0084",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -44764,7 +44874,7 @@
           ]
         },
         {
-          "id": "L0084",
+          "id": "L0085",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -44797,7 +44907,7 @@
           ]
         },
         {
-          "id": "L0085",
+          "id": "L0086",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -44830,7 +44940,7 @@
           ]
         },
         {
-          "id": "L0086",
+          "id": "L0087",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -44863,7 +44973,7 @@
           ]
         },
         {
-          "id": "L0087",
+          "id": "L0088",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -44896,7 +45006,7 @@
           ]
         },
         {
-          "id": "L0088",
+          "id": "L0089",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -44929,7 +45039,7 @@
           ]
         },
         {
-          "id": "L0089",
+          "id": "L0090",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -44962,7 +45072,7 @@
           ]
         },
         {
-          "id": "L0090",
+          "id": "L0091",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -44995,7 +45105,7 @@
           ]
         },
         {
-          "id": "L0091",
+          "id": "L0092",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -45028,7 +45138,7 @@
           ]
         },
         {
-          "id": "L0092",
+          "id": "L0093",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -45061,7 +45171,7 @@
           ]
         },
         {
-          "id": "L0093",
+          "id": "L0094",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -45101,7 +45211,7 @@
           ]
         },
         {
-          "id": "L0094",
+          "id": "L0095",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -45134,7 +45244,7 @@
           ]
         },
         {
-          "id": "L0095",
+          "id": "L0096",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -45167,7 +45277,7 @@
           ]
         },
         {
-          "id": "L0096",
+          "id": "L0097",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -45207,7 +45317,7 @@
           ]
         },
         {
-          "id": "L0097",
+          "id": "L0098",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -45240,7 +45350,7 @@
           ]
         },
         {
-          "id": "L0098",
+          "id": "L0099",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -45273,7 +45383,7 @@
           ]
         },
         {
-          "id": "L0099",
+          "id": "L0100",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -45313,7 +45423,7 @@
           ]
         },
         {
-          "id": "L0100",
+          "id": "L0101",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -45346,7 +45456,7 @@
           ]
         },
         {
-          "id": "L0101",
+          "id": "L0102",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -45379,7 +45489,7 @@
           ]
         },
         {
-          "id": "L0102",
+          "id": "L0103",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -45419,7 +45529,7 @@
           ]
         },
         {
-          "id": "L0103",
+          "id": "L0104",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -45452,7 +45562,7 @@
           ]
         },
         {
-          "id": "L0104",
+          "id": "L0105",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -45485,7 +45595,7 @@
           ]
         },
         {
-          "id": "L0105",
+          "id": "L0106",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -45525,7 +45635,7 @@
           ]
         },
         {
-          "id": "L0106",
+          "id": "L0107",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -45558,7 +45668,7 @@
           ]
         },
         {
-          "id": "L0107",
+          "id": "L0108",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -45591,7 +45701,7 @@
           ]
         },
         {
-          "id": "L0108",
+          "id": "L0109",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -45624,7 +45734,7 @@
           ]
         },
         {
-          "id": "L0109",
+          "id": "L0110",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -45657,7 +45767,7 @@
           ]
         },
         {
-          "id": "L0110",
+          "id": "L0111",
           "board_role": "Front",
           "description": "HEADBank0 · route",
           "instances": [
@@ -45694,7 +45804,7 @@
           ]
         },
         {
-          "id": "L0111",
+          "id": "L0112",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -45727,7 +45837,7 @@
           ]
         },
         {
-          "id": "L0112",
+          "id": "L0113",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -45760,7 +45870,7 @@
           ]
         },
         {
-          "id": "L0113",
+          "id": "L0114",
           "board_role": "Front",
           "description": "HEADBank1 · route",
           "instances": [
@@ -45797,7 +45907,7 @@
           ]
         },
         {
-          "id": "L0114",
+          "id": "L0115",
           "board_role": "Front",
           "description": "bank release",
           "instances": [
@@ -45830,7 +45940,7 @@
           ]
         },
         {
-          "id": "L0115",
+          "id": "L0116",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -45863,7 +45973,7 @@
           ]
         },
         {
-          "id": "L0116",
+          "id": "L0117",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -45896,7 +46006,7 @@
           ]
         },
         {
-          "id": "L0117",
+          "id": "L0118",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -45929,7 +46039,7 @@
           ]
         },
         {
-          "id": "L0118",
+          "id": "L0119",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -45962,7 +46072,7 @@
           ]
         },
         {
-          "id": "L0119",
+          "id": "L0120",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -45995,7 +46105,7 @@
           ]
         },
         {
-          "id": "L0120",
+          "id": "L0121",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46028,7 +46138,7 @@
           ]
         },
         {
-          "id": "L0121",
+          "id": "L0122",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46061,7 +46171,7 @@
           ]
         },
         {
-          "id": "L0122",
+          "id": "L0123",
           "board_role": "Front",
           "description": "TAILBank0 · route",
           "instances": [
@@ -46098,7 +46208,7 @@
           ]
         },
         {
-          "id": "L0123",
+          "id": "L0124",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46131,7 +46241,7 @@
           ]
         },
         {
-          "id": "L0124",
+          "id": "L0125",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46164,7 +46274,7 @@
           ]
         },
         {
-          "id": "L0125",
+          "id": "L0126",
           "board_role": "Front",
           "description": "TAILBank1 · route",
           "instances": [
@@ -46201,7 +46311,7 @@
           ]
         },
         {
-          "id": "L0126",
+          "id": "L0127",
           "board_role": "Front",
           "description": "bank release",
           "instances": [
@@ -46234,7 +46344,7 @@
           ]
         },
         {
-          "id": "L0127",
+          "id": "L0128",
           "board_role": "Front",
           "description": "startup silence",
           "instances": [
@@ -46267,7 +46377,7 @@
           ]
         },
         {
-          "id": "L0128",
+          "id": "L0129",
           "board_role": "Front",
           "description": "startup silence",
           "instances": [
@@ -46300,7 +46410,7 @@
           ]
         },
         {
-          "id": "L0129",
+          "id": "L0130",
           "board_role": "Front",
           "description": "startup silence",
           "instances": [
@@ -46333,7 +46443,7 @@
           ]
         },
         {
-          "id": "L0130",
+          "id": "L0131",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46366,7 +46476,7 @@
           ]
         },
         {
-          "id": "L0131",
+          "id": "L0132",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46399,7 +46509,7 @@
           ]
         },
         {
-          "id": "L0132",
+          "id": "L0133",
           "board_role": "Front",
           "description": "handC20573271 · hand",
           "instances": [
@@ -46432,7 +46542,7 @@
           ]
         },
         {
-          "id": "L0133",
+          "id": "L0134",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46465,7 +46575,7 @@
           ]
         },
         {
-          "id": "L0134",
+          "id": "L0135",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46498,7 +46608,7 @@
           ]
         },
         {
-          "id": "L0135",
+          "id": "L0136",
           "board_role": "Front",
           "description": "handC20573272 · hand",
           "instances": [
@@ -46531,7 +46641,7 @@
           ]
         },
         {
-          "id": "L0136",
+          "id": "L0137",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46564,7 +46674,7 @@
           ]
         },
         {
-          "id": "L0137",
+          "id": "L0138",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -46597,7 +46707,7 @@
           ]
         },
         {
-          "id": "L0138",
+          "id": "L0139",
           "board_role": "Front",
           "description": "routeC20573271 · route",
           "instances": [
@@ -46630,7 +46740,7 @@
           ]
         }
       ],
-      "fitted": 224,
+      "fitted": 225,
       "extras": [
         {
           "id": "iFinish",
@@ -48294,8 +48404,8 @@
       },
       {
         "subject": "Positive rail",
-        "formula": "30.2 + 1 + 11 + 4.688 + 4 + 33",
-        "result": 83.888,
+        "formula": "30.2 + 1 + 12.7 + 4.688 + 4 + 33",
+        "result": 85.588,
         "units": "mA",
         "assumptions": "Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input"
       },
@@ -48309,9 +48419,37 @@
       {
         "subject": "Hot margin",
         "formula": "96 − positive − 12/1.485",
-        "result": 4.031,
+        "result": 2.331,
         "units": "mA",
         "assumptions": "One saturated grounded short at 50 °C"
+      },
+      {
+        "subject": "Output load floor",
+        "formula": "4.75/(4.7×1.02) + 4.75/(30×1.02) − 0.005",
+        "result": 1.141,
+        "units": "mA",
+        "assumptions": "Fixed load plus CREF, ±2% screen, 5 µA injection allowance. No credit for gate pulls or regulator bias."
+      },
+      {
+        "subject": "Output load ceiling",
+        "formula": "5.25 × (3/(4.7×0.98) + 1/(30×0.98))",
+        "result": 3.598,
+        "units": "mA",
+        "assumptions": "All collectors sinking, including the additional load resistor in the arm count. Add 9 mA bias on input only."
+      },
+      {
+        "subject": "Minimum regulator input",
+        "formula": "10.8 − 102 × 12.7/1000",
+        "result": 9.5046,
+        "units": "V",
+        "assumptions": "Protected bus minimum less worst 100 Ω feed drop."
+      },
+      {
+        "subject": "Regulator rise ceiling",
+        "formula": "115 × 12 × 12.7/1000",
+        "result": 17.526,
+        "units": "°C",
+        "assumptions": "SOIC D screen charging all input power to the regulator. Verify at 50 °C ambient."
       }
     ]
   },
@@ -48704,7 +48842,8 @@
             "link11.plug",
             "link12.plug",
             "link13.plug",
-            "link14.plug"
+            "link14.plug",
+            "logicLoad"
           ]
         },
         {
@@ -50590,6 +50729,13 @@
           "kind": "discrete",
           "role": "GPIO clamp",
           "terminals": "1 ground, 2 3V2, 3 divided RST"
+        },
+        {
+          "id": "logicLoad",
+          "block": "rack",
+          "kind": "passive",
+          "role": "5 V minimum load",
+          "terminals": "+5 V to ground · screened at 5.25 V, 0.0059236 W at Rmin"
         },
         {
           "id": "oscLow",
@@ -54263,6 +54409,39 @@
         },
         {
           "id": "L0076",
+          "board_role": "Rear",
+          "description": "5 V minimum load",
+          "instances": [
+            "logicLoad"
+          ],
+          "controls": [],
+          "qty": 1,
+          "evidence": [
+            "src-rc0603fr-074k7l-ds",
+            "src-rc0603fr-074k7l-jlcpcb",
+            "design-C99782"
+          ],
+          "manufacturer": "YAGEO",
+          "mpn": "RC0603FR-074K7L",
+          "package": "0603",
+          "value_spec": "4.7k 1%",
+          "tolerance": "1%",
+          "rating": "0.1 W, 75 V ceiling",
+          "suffix": "RC0603FR-074K7L",
+          "supplier": "JLCPCB",
+          "order_code": "C99782",
+          "assembly": "unresolved",
+          "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+          "gaps": [
+            {
+              "field": "assembly",
+              "consequence": "No assembly commitment for RC0603FR-074K7L",
+              "resolve": "Confirm exact package, process and service for C99782 before route selection"
+            }
+          ]
+        },
+        {
+          "id": "L0077",
           "board_role": "Front",
           "description": "boot silence",
           "instances": [
@@ -54295,7 +54474,7 @@
           ]
         },
         {
-          "id": "L0077",
+          "id": "L0078",
           "board_role": "Front",
           "description": "continuous",
           "instances": [
@@ -54330,7 +54509,7 @@
           ]
         },
         {
-          "id": "L0078",
+          "id": "L0079",
           "board_role": "Front",
           "description": "ADC isolation",
           "instances": [
@@ -54363,7 +54542,7 @@
           ]
         },
         {
-          "id": "L0079",
+          "id": "L0080",
           "board_role": "Rear",
           "description": "ADC acquisition",
           "instances": [
@@ -54396,7 +54575,7 @@
           ]
         },
         {
-          "id": "L0080",
+          "id": "L0081",
           "board_role": "Front",
           "description": "continuous",
           "instances": [
@@ -54431,7 +54610,7 @@
           ]
         },
         {
-          "id": "L0081",
+          "id": "L0082",
           "board_role": "Front",
           "description": "ADC isolation",
           "instances": [
@@ -54464,7 +54643,7 @@
           ]
         },
         {
-          "id": "L0082",
+          "id": "L0083",
           "board_role": "Rear",
           "description": "ADC acquisition",
           "instances": [
@@ -54497,7 +54676,7 @@
           ]
         },
         {
-          "id": "L0083",
+          "id": "L0084",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -54530,7 +54709,7 @@
           ]
         },
         {
-          "id": "L0084",
+          "id": "L0085",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -54563,7 +54742,7 @@
           ]
         },
         {
-          "id": "L0085",
+          "id": "L0086",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -54596,7 +54775,7 @@
           ]
         },
         {
-          "id": "L0086",
+          "id": "L0087",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -54629,7 +54808,7 @@
           ]
         },
         {
-          "id": "L0087",
+          "id": "L0088",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -54662,7 +54841,7 @@
           ]
         },
         {
-          "id": "L0088",
+          "id": "L0089",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -54695,7 +54874,7 @@
           ]
         },
         {
-          "id": "L0089",
+          "id": "L0090",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -54728,7 +54907,7 @@
           ]
         },
         {
-          "id": "L0090",
+          "id": "L0091",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -54761,7 +54940,7 @@
           ]
         },
         {
-          "id": "L0091",
+          "id": "L0092",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -54794,7 +54973,7 @@
           ]
         },
         {
-          "id": "L0092",
+          "id": "L0093",
           "board_role": "Front",
           "description": "startup isolate",
           "instances": [
@@ -54827,7 +55006,7 @@
           ]
         },
         {
-          "id": "L0093",
+          "id": "L0094",
           "board_role": "Front",
           "description": "logic scaling",
           "instances": [
@@ -54860,7 +55039,7 @@
           ]
         },
         {
-          "id": "L0094",
+          "id": "L0095",
           "board_role": "Front",
           "description": "logic scaling",
           "instances": [
@@ -54893,7 +55072,7 @@
           ]
         },
         {
-          "id": "L0095",
+          "id": "L0096",
           "board_role": "Front",
           "description": "logic scaling",
           "instances": [
@@ -54926,7 +55105,7 @@
           ]
         },
         {
-          "id": "L0096",
+          "id": "L0097",
           "board_role": "Front",
           "description": "GPIO clamp",
           "instances": [
@@ -54964,7 +55143,7 @@
           ]
         },
         {
-          "id": "L0097",
+          "id": "L0098",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -55004,7 +55183,7 @@
           ]
         },
         {
-          "id": "L0098",
+          "id": "L0099",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -55037,7 +55216,7 @@
           ]
         },
         {
-          "id": "L0099",
+          "id": "L0100",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -55070,7 +55249,7 @@
           ]
         },
         {
-          "id": "L0100",
+          "id": "L0101",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -55110,7 +55289,7 @@
           ]
         },
         {
-          "id": "L0101",
+          "id": "L0102",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -55143,7 +55322,7 @@
           ]
         },
         {
-          "id": "L0102",
+          "id": "L0103",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -55176,7 +55355,7 @@
           ]
         },
         {
-          "id": "L0103",
+          "id": "L0104",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -55216,7 +55395,7 @@
           ]
         },
         {
-          "id": "L0104",
+          "id": "L0105",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -55249,7 +55428,7 @@
           ]
         },
         {
-          "id": "L0105",
+          "id": "L0106",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -55282,7 +55461,7 @@
           ]
         },
         {
-          "id": "L0106",
+          "id": "L0107",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -55322,7 +55501,7 @@
           ]
         },
         {
-          "id": "L0107",
+          "id": "L0108",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -55355,7 +55534,7 @@
           ]
         },
         {
-          "id": "L0108",
+          "id": "L0109",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -55388,7 +55567,7 @@
           ]
         },
         {
-          "id": "L0109",
+          "id": "L0110",
           "board_role": "Front",
           "description": "unipolar fader",
           "instances": [
@@ -55428,7 +55607,7 @@
           ]
         },
         {
-          "id": "L0110",
+          "id": "L0111",
           "board_role": "Front",
           "description": "step lamp",
           "instances": [
@@ -55461,7 +55640,7 @@
           ]
         },
         {
-          "id": "L0111",
+          "id": "L0112",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -55494,7 +55673,7 @@
           ]
         },
         {
-          "id": "L0112",
+          "id": "L0113",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -55527,7 +55706,7 @@
           ]
         },
         {
-          "id": "L0113",
+          "id": "L0114",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -55560,7 +55739,7 @@
           ]
         },
         {
-          "id": "L0114",
+          "id": "L0115",
           "board_role": "Front",
           "description": "HEADBank0 · route",
           "instances": [
@@ -55597,7 +55776,7 @@
           ]
         },
         {
-          "id": "L0115",
+          "id": "L0116",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -55630,7 +55809,7 @@
           ]
         },
         {
-          "id": "L0116",
+          "id": "L0117",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -55663,7 +55842,7 @@
           ]
         },
         {
-          "id": "L0117",
+          "id": "L0118",
           "board_role": "Front",
           "description": "HEADBank1 · route",
           "instances": [
@@ -55700,7 +55879,7 @@
           ]
         },
         {
-          "id": "L0118",
+          "id": "L0119",
           "board_role": "Front",
           "description": "bank release",
           "instances": [
@@ -55733,7 +55912,7 @@
           ]
         },
         {
-          "id": "L0119",
+          "id": "L0120",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -55766,7 +55945,7 @@
           ]
         },
         {
-          "id": "L0120",
+          "id": "L0121",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -55799,7 +55978,7 @@
           ]
         },
         {
-          "id": "L0121",
+          "id": "L0122",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -55832,7 +56011,7 @@
           ]
         },
         {
-          "id": "L0122",
+          "id": "L0123",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -55865,7 +56044,7 @@
           ]
         },
         {
-          "id": "L0123",
+          "id": "L0124",
           "board_role": "Front",
           "description": "overlap isolation",
           "instances": [
@@ -55898,7 +56077,7 @@
           ]
         },
         {
-          "id": "L0124",
+          "id": "L0125",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -55931,7 +56110,7 @@
           ]
         },
         {
-          "id": "L0125",
+          "id": "L0126",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -55964,7 +56143,7 @@
           ]
         },
         {
-          "id": "L0126",
+          "id": "L0127",
           "board_role": "Front",
           "description": "TAILBank0 · route",
           "instances": [
@@ -56001,7 +56180,7 @@
           ]
         },
         {
-          "id": "L0127",
+          "id": "L0128",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -56034,7 +56213,7 @@
           ]
         },
         {
-          "id": "L0128",
+          "id": "L0129",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -56067,7 +56246,7 @@
           ]
         },
         {
-          "id": "L0129",
+          "id": "L0130",
           "board_role": "Front",
           "description": "TAILBank1 · route",
           "instances": [
@@ -56104,7 +56283,7 @@
           ]
         },
         {
-          "id": "L0130",
+          "id": "L0131",
           "board_role": "Front",
           "description": "bank release",
           "instances": [
@@ -56137,7 +56316,7 @@
           ]
         },
         {
-          "id": "L0131",
+          "id": "L0132",
           "board_role": "Front",
           "description": "startup silence",
           "instances": [
@@ -56170,7 +56349,7 @@
           ]
         },
         {
-          "id": "L0132",
+          "id": "L0133",
           "board_role": "Front",
           "description": "startup silence",
           "instances": [
@@ -56203,7 +56382,7 @@
           ]
         },
         {
-          "id": "L0133",
+          "id": "L0134",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -56236,7 +56415,7 @@
           ]
         },
         {
-          "id": "L0134",
+          "id": "L0135",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -56269,7 +56448,7 @@
           ]
         },
         {
-          "id": "L0135",
+          "id": "L0136",
           "board_role": "Front",
           "description": "handC20573271 · hand",
           "instances": [
@@ -56302,7 +56481,7 @@
           ]
         },
         {
-          "id": "L0136",
+          "id": "L0137",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -56335,7 +56514,7 @@
           ]
         },
         {
-          "id": "L0137",
+          "id": "L0138",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -56368,7 +56547,7 @@
           ]
         },
         {
-          "id": "L0138",
+          "id": "L0139",
           "board_role": "Front",
           "description": "handC20573272 · hand",
           "instances": [
@@ -56401,7 +56580,7 @@
           ]
         },
         {
-          "id": "L0139",
+          "id": "L0140",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -56434,7 +56613,7 @@
           ]
         },
         {
-          "id": "L0140",
+          "id": "L0141",
           "board_role": "Front",
           "description": "package bypass",
           "instances": [
@@ -56467,7 +56646,7 @@
           ]
         },
         {
-          "id": "L0141",
+          "id": "L0142",
           "board_role": "Front",
           "description": "routeC20573271 · route",
           "instances": [
@@ -56500,7 +56679,7 @@
           ]
         }
       ],
-      "fitted": 233,
+      "fitted": 234,
       "extras": [
         {
           "id": "iFinish",
@@ -58164,8 +58343,8 @@
       },
       {
         "subject": "Positive rail",
-        "formula": "30.2 + 2 + 11 + 4.688 + 4 + 33",
-        "result": 84.888,
+        "formula": "30.2 + 2 + 13.8 + 4.688 + 4 + 33",
+        "result": 87.688,
         "units": "mA",
         "assumptions": "Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input"
       },
@@ -58179,9 +58358,37 @@
       {
         "subject": "Hot margin",
         "formula": "96 − positive − 12/1.485",
-        "result": 3.031,
+        "result": 0.231,
         "units": "mA",
         "assumptions": "One saturated grounded short at 50 °C"
+      },
+      {
+        "subject": "Output load floor",
+        "formula": "4.75/(4.7×1.02) + 4.75/(30×1.02) − 0.005",
+        "result": 1.141,
+        "units": "mA",
+        "assumptions": "Fixed load plus CREF, ±2% screen, 5 µA injection allowance. No credit for gate pulls or regulator bias."
+      },
+      {
+        "subject": "Output load ceiling",
+        "formula": "5.25 × (4/(4.7×0.98) + 1/(30×0.98))",
+        "result": 4.7378,
+        "units": "mA",
+        "assumptions": "All collectors sinking, including the additional load resistor in the arm count. Add 9 mA bias on input only."
+      },
+      {
+        "subject": "Minimum regulator input",
+        "formula": "10.8 − 102 × 13.8/1000",
+        "result": 9.3924,
+        "units": "V",
+        "assumptions": "Protected bus minimum less worst 100 Ω feed drop."
+      },
+      {
+        "subject": "Regulator rise ceiling",
+        "formula": "115 × 12 × 13.8/1000",
+        "result": 19.044,
+        "units": "°C",
+        "assumptions": "SOIC D screen charging all input power to the regulator. Verify at 50 °C ambient."
       }
     ]
   },

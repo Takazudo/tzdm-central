@@ -590,7 +590,8 @@ class Build:
         self.sense("SEA", "Add to TIDE without moving RATE", span="±2.5 V")
         self.path("sense", "route", "SEA", "bipolar CV")
         self.path("hand", "route", "TIDE", "buffered threshold")
-        self.math("DEPTH", ["CV", "CV", "ground"], ["TIDE", "SEA"])
+        # The negative arms give noise gain three. Present CV/3 at the plus input.
+        self.math("DEPTH", ["CV", "ground", "ground"], ["TIDE", "SEA"])
         for k, xs in [("decision", ["DEPTH", "+REF", "+REF"]), ("tie", ["ground", "+REF", "+REF"])]:
             for j, x in enumerate(xs):
                 self.rc(k + str(j), "route", R51, "comparison translation", x + " to " + k, 12)
@@ -611,6 +612,8 @@ class Build:
             self.cv("DEPTH", "Live CV minus TIDE minus SEA", "live signed distance", "±7.5 V")
 
     def processor(self):
+        # Gate collectors can all be high, including while RST is held.
+        self.rc("logicLoad", "rack", "C99782", "5 V minimum load", "+5 V to ground")
         self.call("processor", "time", "cpu")
         self.path("time", "sense", "3V2", "clamp supply")
         self.path("sense", "hand", "3V2", "switch and knob rail")
