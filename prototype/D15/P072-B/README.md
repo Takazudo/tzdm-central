@@ -18,7 +18,7 @@ Choose Compact at 7 HP. It saves 3 HP against the 10 HP sketch and 6 HP against 
 
 Simultaneous reaches through full travel · MIN + MAX.
 
-The upper UP names the switch. Read BOTH at the upper end and UP at the lower end. Test the distinction with the lever in each position before accepting this legend.
+The UP at the right names the switch. Read BOTH at the upper end and UP at the lower end. Test the distinction with the lever in each position before accepting this legend.
 
 ### Compact · 7 HP · 35.16 × 128.5 mm
 
@@ -61,7 +61,7 @@ Each entry shows the limiting pair and actual / required mm. Span reports reserv
 | column | iHOME / iTRIG · 17 / 13.68 | — |
 | drape | iSOURCE / sMIN · 4.7 / 0.1 | iHOME / kSLEW · 17.4788 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | tUP BOTH / tUP UP · 0.6881 / 0.05 | tUP BOTH / tUP UP · 0.6881 / 0.05 |
+| label | oSPARE SPARE / kSLEW SLEW · 3.028 / 0.05 | iSOURCE SOURCE / iHOME HOME · 1.4324 / 0.05 |
 | legend | tUP BOTH / tUP · 0.1362 / 0.05 | tUP BOTH / tUP · 0.1362 / 0.05 |
 | motion | sMAX / sMIN · 4.8 / 0.1 | sMAX / sMIN · 14.3 / 0.1 |
 | pitch | sMAX / sMIN · 11.5 / 9.7 | sMAX / sMIN · 21 / 9.7 |

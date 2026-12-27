@@ -173,6 +173,9 @@ def arrange(key, play):
         ratio = widths.WIDTHS[hp-1] / widths.WIDTHS[hp]
         hp -= 1
         pts = [dict(p, x=round(p["x"]*ratio, 4)) for p in pts]
+    if key == "P072-B":
+        # Leave only the two state legends along the lever throw.
+        offsets.append(dict(control="tUP", dx=7.25, dy=0))
     paths = PATHS[n] + EXTRA.get(key, ())
     pairs = [PAIRS[n]] + ([SECOND[key]] if key in SECOND else [])
     return hp, pts, dict(signal=[s.split() for s in paths], pairs=[s.split() for s in pairs],

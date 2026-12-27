@@ -91,7 +91,7 @@ def study(c):
              "Simultaneous reaches through full travel · "+" and ".join(" + ".join(k[1:] for k in pair)
                                                                       for pair in history["Compact"]["pairs"])+".", ""]
     if key == "P072-B":
-        notes += ["The upper UP names the switch. Read BOTH at the upper end and UP at the lower end. "
+        notes += ["The UP at the right names the switch. Read BOTH at the upper end and UP at the lower end. "
                   "Test the distinction with the lever in each position before accepting this legend.", ""]
     for layout in layouts:
         title = layout["id"]
