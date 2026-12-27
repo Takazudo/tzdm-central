@@ -1,6 +1,13 @@
 """Physical controls and crossings. Both panel alternatives use the same assignments."""
 from prototype.shared.contract import ROLES
 
+# Open sense first, grounded second. Keep print limits separate from the action.
+LEGENDS = {
+    "TIE": ["HIT", "TIE"],
+    "ONCE": ["LOOP", "ONCE"],
+    "REHOME": ["STAY", "HOME"],
+    "FALL": ["NORM", "MIRROR"]
+}
 SWITCH = {
     "TIE": ["Strike next entry", "Suppress next entry"],
     "ONCE": ["Loop", "Stop after fourth dwell"],
@@ -81,8 +88,8 @@ def surface(b, s, v, ids):
                 logic_out.append(key)
         elif prefix=="t":
             priority="setup"
-            states=SWITCH[base]
-            fn=states[1]+(" from step "+key[-1] if base=="TIE" else "")
+            states=LEGENDS[base]
+            fn=SWITCH[base][1]+(" from step "+key[-1] if base=="TIE" else "")
             span="Two maintained throws, first at open sense, second grounded"
             normal="Mechanical position"
             load="10 kΩ pull-up"
