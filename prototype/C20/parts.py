@@ -33,6 +33,10 @@ NEW = {
 
 
 def candidate(code):
+    if code == "laneStore":
+        fields, sources = choose(code)
+        fields["rationale"] = "Use a ±5% C0G timing capacitor for the ramp or peak memory. Verify hot leakage and actual time constant."
+        return fields, sources
     if code not in NEW:
         return choose(code)
     maker, mpn, package, spec, tol, rating, vendor, order, url, pdf, rev, loc = NEW[code]
@@ -66,7 +70,16 @@ DEVICES = dict(DEV, dual=dual_device("dual"), fet=dual_device("fet"),
                low=("nand", "14 3V2 7 GND, A/B/Y", DEV["nand"][2], DEV["nand"][3]))
 
 
+SUPPLIES = {
+    "low": ("3V2",), "cmp": ("VCC",), "time": ("5V",), "nand": ("5V",), "ff": ("5V",),
+    **{name: ("VCC","VEE") for name in ("amp","dual","fet","quad","mux")},
+}
+
+
 class Study(Voice):
+    def timing_cap(self, key, block, terminals, volts):
+        self.part(key,block,"laneStore","passive","100 nF timing",terminals,limits={"V":50},stress=volts)
+
     def part(self, key, block, code, kind, role, terminals, **params):
         selection, sources = candidate(code)
         self.plan["local"].append(dict(id=key, reason=role+" requires "+terminals,
@@ -80,7 +93,7 @@ class Study(Voice):
             slots = labels.split()
             for pos in range(0, len(jobs), len(slots)):
                 ref = block+family+str(1+pos//len(slots))
-                supplies = dict(low=["3V2"], cmp=["VCC"], time=["5V"], nand=["5V"]).get(family, ["VCC","VEE"])
+                supplies = SUPPLIES[family]
                 rails = {r:self.rc(ref+r,"C100",ref+" "+r+" to ground",12 if r.startswith("V") else 5.3,block)
                          for r in supplies}
                 used = [dict(slot=s,function=f) for s,f in zip(slots,jobs[pos:])]

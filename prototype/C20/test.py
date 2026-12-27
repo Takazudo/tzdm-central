@@ -2,9 +2,10 @@
 import csv
 import json
 from copy import deepcopy
-from math import atan, exp, hypot, pi
+from math import atan, hypot, pi
 from collections import Counter
 from .parts import ROOT, API
+from .response import endpoints, supply_check, transient_checks
 from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
 
@@ -21,6 +22,7 @@ def require(value, msg):
 def audit(row,plan,identity):
     check_circuit(row,identity)
     API["reconcile"](row,plan)
+    supply_check(plan)
     p=row["population"]
     key=row["key"]
     s=key[:4]
@@ -39,7 +41,7 @@ def audit(row,plan,identity):
     for k,obligations in {
         "P096-A":["oBODY.panel","oBODY.limit"],"P096-B":["iMUTE.pull","timeff1"],
         "P097-A":["handsmux1","pathmux1","muteBleed"],"P097-B":["cleanNormal","iCLEAN.load"],
-        "P098-A":["lagCap","lagFB"],"P098-B":["memory","attack","standby","oPEAK.sense"],
+        "P098-A":["lagCap","lagFB"],"P098-B":["memory","attack","standby","peakGain","peakSeries","peakReturn","oPEAK.sense"],
         "P099-A":["normal","iEXT.load"],"P099-B":["listenCVtop","listenCVfoot"],
         "P100-A":["tHOLD.pull","smoothseries","steadyseries","oCV.sense"],"P100-B":["CLEARup","CLEARhyst"]
     }.items():
@@ -74,7 +76,7 @@ def witnesses():
         return 10**(-(.082*x+.82*max(0,x-2.5))/.66)
     require(gain(0)==1 and gain(5)<.001 and .48<gain(2.5)<.50,"throw")
     require(gain(5-5/1.00171)>.99 and 5/1.0015/1.015>4.9,"tail and comparison")
-    require(2*.00005*11<.002 and 2*atan(2*pi*1000*1e5*22e-12)>.025 and 35<100*exp(-1)<39,"null")
+    require(2*.00005*11<.002 and 2*atan(2*pi*1000*1e5*22e-12)>.025,"null")
     centre=1/(2*pi*20000*1e-8)
     loop=(8*1.25/pi**2)/1.015*10/61*9.2/3*3.74
     require(790<centre<800 and loop-.9>.224 and 5*100/1110>.224,"loop detection and reverse bias counterexample")
@@ -86,6 +88,15 @@ def witnesses():
     require([event(t) for t in [0,9,10,20,25,40,41]]==["EARLY","EARLY","GOOD","GOOD","LATE","LATE","MISS"],"window")
     require(event(40,True) is None and abs(3.2*1.5*128/512-1.2)<1e-9,"abort and delay")
     require((2*3.2/pi)*3/(1+(2*pi*93750*.001)**2)<.00002,"ripple")
+
+
+def rejects(reason, test, *args):
+    try:
+        test(*args)
+    except ValueError as exc:
+        require(reason in str(exc), "unexpected rejection "+str(exc))
+        return
+    raise ValueError("expected rejection "+reason)
 
 
 def main():
@@ -103,6 +114,23 @@ def main():
         for c in interfaces[k]:
             item=actual[c["instance"]]
             require((item["mpn"],item["order_code"],item["control"])==(c["mpn"],c["code"],c["id"]),"front identity")
+        by_ref = {ref:line for line in row["population"]["lines"] for ref in line["instances"]}
+        if k=="P096-B":
+            require(len(lines)==128 and actual["timeff15V"]["order_code"]=="C14663","5 V package count")
+            bad=deepcopy(plans[k])
+            ff=next(x for x in bad["local"] if x["id"]=="timeff1")
+            ff["rails"]={"VCC":"timeff1VCC","VEE":"timeff1VEE"}
+            rejects("terminal/bypass rails",supply_check,bad)
+        if k=="P098-B":
+            transient_checks(by_ref)
+        if k.startswith("P099-"):
+            span=next(c["range"] for c in interfaces[k] if c["id"]=="kFREQ")
+            require(span==next(c["range"] for c in row["controls"] if c["id"]=="kFREQ"),"FREQ copy")
+            tuning=endpoints(by_ref,span)
+            print(k,"Hz and clockwise fraction",*(round(x,5) for x in tuning))
+            rejects("tone endpoints",endpoints,dict(by_ref,toneint=by_ref["bandint"]),span)
+            rejects("detector tuning",endpoints,dict(by_ref,bandint=by_ref["toneint"]),span)
+            rejects("FREQ manifest",endpoints,by_ref,"492.6 Hz…33.3 kHz")
     for mutate in (lambda p:p["lines"][0]["instances"].pop(),
                    lambda p:p["needs"].append(p["needs"][0]),
                    lambda p:p["channels"][0]["used"].clear(),

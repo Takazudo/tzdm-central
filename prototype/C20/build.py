@@ -7,6 +7,7 @@ from prototype.shared.circuits import check_circuit
 from prototype.C01.build import table
 from .parts import API, ROOT, Study, finish
 from .front import panel
+from .response import capture, endpoints
 from .engines import ENGINES
 from .studies import CASES, STORY, DELTA
 
@@ -106,6 +107,19 @@ def budget(row,s):
     def calc(subject,formula,result,assumptions,units="mA"):
         row["calculations"].append(dict(subject=subject,formula=formula,result=round(result,4),units=units,assumptions=assumptions))
 
+    parts={ref:line for line in row["population"]["lines"] for ref in line["instances"]}
+    if row["key"]=="P098-B":
+        values=capture(parts,.0625)
+        for label,volts in zip(("First peak","Settled minimum","Settled maximum","100 ms quiet"),values):
+            calc(label,"Integrate charge from zero, then exponential release",1000*volts,
+                 "100 mV peak at 1 kHz for 1 s, 0.35 V diode example, 10 MHz bandwidth. Model only","mV")
+    if s==99:
+        span=next(c["range"] for c in row["controls"] if c["id"]=="kFREQ")
+        low,high,centre,fraction=endpoints(parts,span)
+        calc("Tone low","1 / (2 × 101.5k × 100n)",low,"Ideal ramp at full resistance","Hz")
+        calc("Tone high","1 / (2 × 1.5k × 100n)",high,"Ideal ramp at minimum resistance","Hz")
+        calc("FREQ at detector centre","100 × (1 − (1/(2 × f × 100n) − 1.5k)/100k)",fraction*100,
+             f"Linear nominal travel from low for {centre:.2f} Hz. Confirm with a sweep","%")
     lamps=sum(c["id"].startswith("s") for c in row["controls"])
     light=lamps*2.44
     calc("Lamp allowance",str(lamps)+" × 5.3/2.178",lamps*5.3/2.178,"Peak per positive wiper or clock high. Reserve 2.44 mA per lamp")

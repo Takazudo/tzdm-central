@@ -15,12 +15,20 @@ Manufacturer documents below were inspected on 27 December 2026. Index means zer
 | SSI input stability, YAGEO RC0603FR-07499RL and CC0603JRNPO9BN561 | [499 Ω record](../../.claude/skills/component-yageo-rc-l-resistors/sources.json) V.14, index 4 / 5 and [560 pF record](../../.claude/skills/component-yageo-cc0603-capacitors/sources.json) index 0 / first unnumbered page. JLCPCB C137714 and C107054, 23 December. SSI permits this series branch above 20 kΩ input resistance. | Verify phase margin with both cells summed. Do not use this pair as precedent below that resistance. |
 | P100, Raspberry Pi RP2354B QFN-80 C39843328 and TI SN74HC132PWR TSSOP-14 C132995 | [RP2350 build f6dffdf503a8](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf), index 16 / Figure 3, indices 1343–1344 / pp 1343–1344. Typical example currents, including the ADC workload, do not establish a maximum for this controller. [SCLS034H](https://www.ti.com/lit/ds/symlink/sn74hc132.pdf), function table, supply range and index 17 / package addendum. | Use 3.2 V for the Schmitt stage and both sides of logic pulls. Verify reset, HOLD and CLEAR behavior over brownouts. Reject if continuous load or capture latency exceeds allocation. |
 
+### Timing and charge-loop evidence
+
+* P096-B uses [TI SN74HC74PWR SCLS094F](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf), §10, index 14 / 15. The single positive supply gets 0.1 µF. The 5 V pin and ground are distinct from the protected analog supply pair.
+* P098-B memory and all three P099 tone integrators use [TDK CGA5L2C0G1H104J160AA](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA5L2C0G1H104J160AA), electrical characteristics, 100 nF ±5%, C0G, 50 V, [LCSC C2167479](https://www.lcsc.com/product-detail/C2167479.html), 1206. Retain the pilot's dated identity. The 5 GΩ insulation figure would parallel the 1 MΩ bleed with a 0.02% change at the stated limit. Confirm effective insulation under bias and at temperature. Incoming value and package checks are essential, particularly against the detector’s separate 10 nF parts.
+* P098-B charge amplifier uses [TI OPA4197IPWR SBOS737C](https://www.ti.com/lit/ds/symlink/opa197.pdf), index 7 / 8, frequency response. The 10 MHz typical unity bandwidth and 20 V/µs typical step slew are characterized under data-sheet conditions including ±18 V and unity gain for slew. The model's 10 V/µs limit, 6…12 MHz test range, effective parasitic allowance and ±1 mV input errors are trial assumptions. Validate on protected rails before assigning accuracy.
+* The [BAV199-7-F owner facts](../../.claude/skills/component-diodes-bav199-7-f/facts.json) at index 1 / 2 give 0.9 V maximum at 1 mA pulsed, 5 nA at 75 V reverse and 25 °C, and 3 µs recovery under 10 mA switching conditions. These are stress references for the model. Sub-milliamp forward drops, standby BAV99 behavior, surface leakage and actual transient recovery here remain open. Sweep 0.2…0.9 V by assumption and test both diodes before trusting the floor.
+
 ### Source fingerprints
 
 SHA-256 of the manufacturer bytes inspected for the additional claims. These are evidence references, with no redistribution of the documents.
 
 | Document | SHA-256 |
 | --- | --- |
+| SCLS094F | `2969fe023cfb9a9bc56f7e23e0a0a2de0be14ba8ef301c5cb0ce7dd61d36db89` |
 | SBOS477B | `625d22f836a95a741b9df8e03bd05cd6cf1605f00c75ed7ab4df9dedadcd3c01` |
 | 5400fc | `3bd808eb2c603ce009456913cfacdd9339f645dec08a8bfa8437a6dd5ea71028` |
 | SBOS737C | `27653a7d5e965cbb2d23f7998919ebd774efd5cd3e126b8f0881469ae91166fd` |

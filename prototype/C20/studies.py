@@ -1,5 +1,5 @@
 """Musician-facing experiments and independently calculated witnesses."""
-from math import pi, atan, degrees, sin, log10, hypot, exp
+from math import pi, atan, degrees, sin, log10, hypot
 
 CASES = {
 "P096-Core":("Tap a table, then drag a coin across it. Send HIT to a short echo and RUB to a slow filter.",
@@ -44,9 +44,9 @@ CASES = {
     "Lag authority","2 atan(2π × 1000 × 100k × 22p) × 180/π",degrees(2*atan(2*pi*1000*100000*22e-12)),"degrees","Nominal full track, no stray C"),
 "P098-B":("Feed PEAK to a recorder. Trim a 1 V reference against 0.9 V and listen independently on NULL.",
     "A slow peak stage may under-read narrow peaks or create a false floor.",
-    "Apply a 100 mV residual sine at 1 kHz for 1 s then stop. Sweep RESID, REF and recorder load. Repeat at 1 mV.",
-    "After settling, read 80…110 mV independent of monitor settings, then 25…50 mV after 100 ms quiet. Report the small-signal floor.",
-    "Peak decay","100 exp(−0.1/(1M × 100n))",100*exp(-1),"mV","100 mV starting point and no leakage"),
+    "Start discharged. Apply a 100 mV peak residual sine at 1 kHz for 1 s, then stop at zero. Capture first peak and final 100 ms. Sweep RESID, REF and recorder load. Repeat at 1 mV.",
+    "First peak and settled trace must read 80…110 mV independent of monitor settings, then 25…50 mV after 100 ms quiet. Report the small-signal floor.",
+    "Peak charge threshold","350 / (1 + (100k + 51k)/1.5k)",350/(1+151/1.5),"mV","Equivalent input loss for 350 mV forward drop. See transient analysis for acquisition and decay"),
 "P099-Core":("Add a burst under a through signal. Walk PROBE down the patch while listening on MON.",
     "Source leakage can report activity with no return cable.",
     "Ground THRU, leave PROBE empty and sweep LEVEL and FREQ, then loop SEND to PROBE near 796 Hz at half duty. Turn LISTEN down.",

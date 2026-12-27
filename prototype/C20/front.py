@@ -46,7 +46,7 @@ CONTROLS = {
         "LEVEL":("Raise injected source independently of through audio","0…100%"),
         "SPACE":("Stretch burst cycle and gaps together","0.20…0.40 s nominal"),
         "LISTEN":("Raise probe monitor without changing SEEN","0…100%"),
-        "FREQ":("Raise triangle frequency toward and through detector band","49 Hz…3.33 kHz"),
+        "FREQ":("Raise triangle frequency toward and through detector band","49.3 Hz…3.33 kHz nominal, 796 Hz near clockwise end"),
         "GATE":("Increase burst duty fraction","about 18…82%"),
         "BURST":("Select continuous excitation or timed bursts","steady / bursts"),
         "THRU":("Keep existing path audible during gaps","±3 V"),

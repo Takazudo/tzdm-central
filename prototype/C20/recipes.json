@@ -15732,9 +15732,9 @@
     "programming": null
    },
    {
-    "id": "timeff1VCC",
-    "reason": "timeff1 VCC to ground requires timeff1 VCC to ground",
-    "test": "Verify timeff1VCC stress, transfer and recovery at both extremes of time",
+    "id": "timeff15V",
+    "reason": "timeff1 5V to ground requires timeff1 5V to ground",
+    "test": "Verify timeff15V stress, transfer and recovery at both extremes of time",
     "selection": {
      "manufacturer": "YAGEO",
      "mpn": "CC0603KRX7R9BB104",
@@ -15788,84 +15788,16 @@
      }
     ],
     "need": {
-     "id": "timeff1VCC",
+     "id": "timeff15V",
      "block": "time",
-     "role": "timeff1 VCC to ground",
+     "role": "timeff1 5V to ground",
      "kind": "passive",
-     "terminals": "timeff1 VCC to ground"
+     "terminals": "timeff1 5V to ground"
     },
     "limits": {
      "V": 50
     },
-    "stress": 12
-   },
-   {
-    "id": "timeff1VEE",
-    "reason": "timeff1 VEE to ground requires timeff1 VEE to ground",
-    "test": "Verify timeff1VEE stress, transfer and recovery at both extremes of time",
-    "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603KRX7R9BB104",
-     "package": "0603",
-     "value_spec": "100n 50V X7R",
-     "tolerance": "10%",
-     "rating": "50 V",
-     "suffix": "CC0603KRX7R9BB104",
-     "supplier": "JLCPCB",
-     "order_code": "C14663",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
-       "resolve": "Confirm exact package, process and service for C14663 before route selection"
-      }
-     ]
-    },
-    "sources": [
-     {
-      "id": "src-cc0603krx7r9bb104-ds",
-      "authority": "manufacturer",
-      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
-      "date": "2026-12-20",
-      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-cc0603krx7r9bb104-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C14663",
-      "revision": "C14663 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C14663",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "need": {
-     "id": "timeff1VEE",
-     "block": "time",
-     "role": "timeff1 VEE to ground",
-     "kind": "passive",
-     "terminals": "timeff1 VEE to ground"
-    },
-    "limits": {
-     "V": 50
-    },
-    "stress": 12
+    "stress": 5.3
    },
    {
     "id": "timeff1",
@@ -15921,8 +15853,7 @@
      "terminals": "14 5V 7 GND. /CLR/D/CLK//PRE/Q//Q"
     },
     "rails": {
-     "VCC": "timeff1VCC",
-     "VEE": "timeff1VEE"
+     "5V": "timeff15V"
     },
     "allocation": {
      "instance": "timeff1",
@@ -15940,8 +15871,7 @@
       }
      ],
      "bypass": [
-      "timeff1VCC",
-      "timeff1VEE"
+      "timeff15V"
      ]
     },
     "programming": null
@@ -46497,53 +46427,53 @@
     "test": "Verify peakReturn stress, transfer and recovery at both extremes of path",
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RC0603FR-0710KL",
-     "package": "0603",
-     "value_spec": "10k 1%",
+     "mpn": "RC1206FR-7W1K5L",
+     "package": "1206",
+     "value_spec": "1.5k 1% 0.5W",
      "tolerance": "1%",
-     "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RC0603FR-0710KL",
+     "rating": "0.5 W, 200 V ceiling",
+     "suffix": "RC1206FR-7W1K5L",
      "supplier": "JLCPCB",
-     "order_code": "C98220",
+     "order_code": "C4049550",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RC0603FR-0710KL",
-       "resolve": "Confirm exact package, process and service for C98220 before route selection"
+       "consequence": "No assembly commitment for RC1206FR-7W1K5L",
+       "resolve": "Confirm exact package, process and service for C4049550 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rc0603fr-0710kl-ds",
+      "id": "src-rc1206fr-7w1k5l-ds",
       "authority": "manufacturer",
       "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
       "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
-      "date": "2026-12-17",
-      "locator": "index 4, label 5 · Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-manufacturer, fact-rc0603fr-0710kl-code, fact-rc0603fr-0710kl-resistance, fact-rc0603fr-0710kl-tolerance, fact-rc0603fr-0710kl-tcr, fact-rc0603fr-0710kl-power, fact-rc0603fr-0710kl-working-voltage, fact-rc0603fr-0710kl-dimensions, fact-rc0603fr-0710kl-rcwv-squared",
+      "date": "2026-12-23",
+      "locator": "index 5, label 6 · Table 3 electrical characteristics, RC1206 1/2 W row; ordering information page 2; Table 1 dimensions page 4",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RC1206FR-7W1K5L · C4049550 · fact-rc1206fr-7w1k5l-manufacturer, fact-rc1206fr-7w1k5l-code, fact-rc1206fr-7w1k5l-resistance, fact-rc1206fr-7w1k5l-tolerance, fact-rc1206fr-7w1k5l-tcr, fact-rc1206fr-7w1k5l-power, fact-rc1206fr-7w1k5l-working-voltage, fact-rc1206fr-7w1k5l-dimensions, fact-rc1206fr-7w1k5l-rcwv-squared",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rc0603fr-0710kl-jlcpcb",
+      "id": "src-rc1206fr-7w1k5l-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C98220",
-      "revision": "C98220 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C98220 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC0603FR-0710KL · C98220 · fact-rc0603fr-0710kl-lcsc-identity",
+      "url": "https://jlcpcb.com/partdetail/C4049550",
+      "revision": "C4049550 live listing read 2026-12-25",
+      "date": "2026-12-25",
+      "locator": "index 0, label web listing · Section: own record of C4049550 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RC1206FR-7W1K5L · C4049550 · fact-rc1206fr-7w1k5l-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C98220",
+      "id": "design-C4049550",
       "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "R7 / RC0603FR-0710KL / C98220",
+      "revision": "924f8f98da7cef77defb708403d6263d37a05cd1",
+      "url": "https://github.com/Takazudo/tzdm-sel-v/blob/924f8f98da7cef77defb708403d6263d37a05cd1/hardware/tzdm-sel-v-3u/cad/fab/tzdm-sel-v-3u-bom.csv",
+      "locator": "R107 / RC1206FR-7W1K5L / C4049550",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc0603fr-0710kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rc-l-resistors / rec-rc1206fr-7w1k5l",
       "verdict": "NEEDS BENCH"
      }
     ],
@@ -46555,8 +46485,150 @@
      "terminals": "PEAK follower to peak feedback"
     },
     "limits": {
-     "ohm": 10000,
+     "ohm": 1500,
      "pct": 1,
+     "W": 0.5,
+     "V": 200
+    },
+    "stress": 24
+   },
+   {
+    "id": "peakGain",
+    "reason": "peakDrive to gain junction requires peakDrive to gain junction",
+    "test": "Verify peakGain stress, transfer and recovery at both extremes of path",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD07100KL",
+     "package": "0603",
+     "value_spec": "100k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD07100KL",
+     "supplier": "JLCPCB",
+     "order_code": "C122538",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD07100KL",
+       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd07100kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD07100KL · C122538 · fact-rt0603brd07100kl-manufacturer, fact-rt0603brd07100kl-orderable-identity, fact-rt0603brd07100kl-ratings, fact-rt0603brd07100kl-tolerance-tcr, fact-rt0603brd07100kl-stability, fact-rt0603brd07100kl-dimensions, fact-rt0603brd07100kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd07100kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C122538",
+      "revision": "C122538 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: public parts search row of C122538, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD07100KL · C122538 · fact-rt0603brd07100kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C122538",
+      "authority": "project",
+      "revision": "924f8f98da7cef77defb708403d6263d37a05cd1",
+      "url": "https://github.com/Takazudo/tzdm-sel-v/blob/924f8f98da7cef77defb708403d6263d37a05cd1/hardware/tzdm-sel-v-3u/cad/fab/tzdm-sel-v-3u-bom.csv",
+      "locator": "R101 / RT0603BRD07100KL / C122538",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd07100kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "need": {
+     "id": "peakGain",
+     "block": "path",
+     "role": "peakDrive to gain junction",
+     "kind": "passive",
+     "terminals": "peakDrive to gain junction"
+    },
+    "limits": {
+     "ohm": 100000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    },
+    "stress": 12
+   },
+   {
+    "id": "peakSeries",
+    "reason": "gain junction to peak feedback requires gain junction to peak feedback",
+    "test": "Verify peakSeries stress, transfer and recovery at both extremes of path",
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "need": {
+     "id": "peakSeries",
+     "block": "path",
+     "role": "gain junction to peak feedback",
+     "kind": "passive",
+     "terminals": "gain junction to peak feedback"
+    },
+    "limits": {
+     "ohm": 51000,
+     "pct": 0.1,
      "W": 0.1,
      "V": 75
     },
@@ -46844,134 +46916,61 @@
    },
    {
     "id": "memory",
-    "reason": "held to ground requires held to ground",
+    "reason": "100 nF timing requires held to ground",
     "test": "Verify memory stress, transfer and recovery at both extremes of path",
     "selection": {
-     "manufacturer": "YAGEO",
-     "mpn": "CC0603KRX7R9BB104",
-     "package": "0603",
-     "value_spec": "100n 50V X7R",
-     "tolerance": "10%",
-     "rating": "50 V",
-     "suffix": "CC0603KRX7R9BB104",
-     "supplier": "JLCPCB",
-     "order_code": "C14663",
+     "manufacturer": "TDK",
+     "mpn": "CGA5L2C0G1H104J160AA",
+     "suffix": "CGA5L2C0G1H104J160AA",
+     "package": "1206",
+     "value_spec": "100 nF C0G",
+     "tolerance": "±5%",
+     "rating": "50 VDC",
+     "supplier": "LCSC",
+     "order_code": "C2167479",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "rationale": "Use a ±5% C0G timing capacitor for the ramp or peak memory. Verify hot leakage and actual time constant.",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for CC0603KRX7R9BB104",
-       "resolve": "Confirm exact package, process and service for C14663 before route selection"
+       "consequence": "No process commitment",
+       "resolve": "Check exact JLCPCB acceptance then Global Sourcing and consignment"
+      },
+      {
+       "field": "warm insulation",
+       "consequence": "Unqualified one-second hold",
+       "resolve": "Verify ≥5 GΩ at operating voltage and hot soak, including surface leakage"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-cc0603krx7r9bb104-ds",
+      "id": "tdk-store",
       "authority": "manufacturer",
-      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-      "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
-      "date": "2026-12-20",
-      "locator": "index 0, label none printed (first sheet) · Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-manufacturer, fact-cc0603krx7r9bb104-capacitance, fact-cc0603krx7r9bb104-tolerance, fact-cc0603krx7r9bb104-voltage, fact-cc0603krx7r9bb104-dielectric, fact-cc0603krx7r9bb104-dimensions",
+      "date": "2026-12-27",
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA5L2C0G1H104J160AA",
+      "revision": "Product Center listing read 2026-12-27, unnumbered",
+      "locator": "Dimensions and Electrical Characteristics, including minimum insulation resistance",
+      "conditions": "manufacturer=TDK · mpn=CGA5L2C0G1H104J160AA · package=1206 · suffix=CGA5L2C0G1H104J160AA · value_spec=100 nF C0G · tolerance=±5% · rating=50 VDC · 5000 MΩ minimum listed. Temperature and bias transfer open",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-cc0603krx7r9bb104-jlcpcb",
+      "id": "lcsc-store",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C14663",
-      "revision": "C14663 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: own record of C14663 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CC0603KRX7R9BB104 · C14663 · fact-cc0603krx7r9bb104-lcsc-identity",
+      "date": "2026-12-27",
+      "url": "https://www.lcsc.com/product-detail/C2167479.html",
+      "revision": "Listing read 2026-12-27",
+      "locator": "Product model, brand, package and part number",
+      "conditions": "manufacturer=TDK · mpn=CGA5L2C0G1H104J160AA · package=1206 · supplier=LCSC · order_code=C2167479",
       "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C14663",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "C5 / CC0603KRX7R9BB104 / C14663",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-cc0603-capacitors / rec-cc0603krx7r9bb104",
-      "verdict": "NEEDS BENCH"
      }
     ],
     "need": {
      "id": "memory",
      "block": "path",
-     "role": "held to ground",
+     "role": "100 nF timing",
      "kind": "passive",
      "terminals": "held to ground"
-    },
-    "limits": {
-     "V": 50
-    },
-    "stress": 12
-   },
-   {
-    "id": "peakComp",
-    "reason": "peakDrive to peak feedback requires peakDrive to peak feedback",
-    "test": "Verify peakComp stress, transfer and recovery at both extremes of path",
-    "selection": {
-     "manufacturer": "Samsung Electro-Mechanics",
-     "mpn": "CL10C102JB8NNNC",
-     "package": "0603",
-     "value_spec": "1n 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "CL10C102JB8NNNC",
-     "supplier": "JLCPCB",
-     "order_code": "C163508",
-     "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
-     "gaps": [
-      {
-       "field": "assembly",
-       "consequence": "No assembly commitment for CL10C102JB8NNNC",
-       "resolve": "Confirm exact package, process and service for C163508 before route selection"
-      }
-     ]
-    },
-    "sources": [
-     {
-      "id": "src-cl10c102jb8nnnc-spec",
-      "authority": "manufacturer",
-      "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10C102JB8NNN&type=specsheet",
-      "revision": "CL10C102JB8NNN Issued date JUL.17.2020",
-      "date": "2026-12-21",
-      "locator": "index 0, label none printed (first sheet) · Section A Samsung Part Number and Section B Structure & Dimension (sheet 1); Section C Temperature Characteristics row (sheet 1)",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · CL10C102JB8NNNC · C163508 · fact-cl10c102jb8nnnc-manufacturer, fact-cl10c102jb8nnnc-capacitance, fact-cl10c102jb8nnnc-tolerance, fact-cl10c102jb8nnnc-voltage, fact-cl10c102jb8nnnc-tcc, fact-cl10c102jb8nnnc-dimensions",
-      "verdict": "PASS - primary-source confirmed"
-     },
-     {
-      "id": "src-cl10c102jb8nnnc-jlcpcb",
-      "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C163508",
-      "revision": "C163508 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C163508, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · CL10C102JB8NNNC · C163508 · fact-cl10c102jb8nnnc-lcsc-identity",
-      "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C163508",
-      "authority": "project",
-      "revision": "924f8f98da7cef77defb708403d6263d37a05cd1",
-      "url": "https://github.com/Takazudo/tzdm-sel-v/blob/924f8f98da7cef77defb708403d6263d37a05cd1/hardware/tzdm-sel-v-3u/cad/fab/tzdm-sel-v-3u-bom.csv",
-      "locator": "C404 / CL10C102JB8NNNC / C163508",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-samsung-cl-mlcc / rec-cl10c102jb8nnnc",
-      "verdict": "NEEDS BENCH"
-     }
-    ],
-    "need": {
-     "id": "peakComp",
-     "block": "path",
-     "role": "peakDrive to peak feedback",
-     "kind": "passive",
-     "terminals": "peakDrive to peak feedback"
     },
     "limits": {
      "V": 50
@@ -49087,64 +49086,59 @@
    },
    {
     "id": "toneint",
-    "reason": "tone triangle to tone virtual mid requires tone triangle to tone virtual mid",
+    "reason": "100 nF timing requires tone triangle to tone virtual mid",
     "test": "Verify toneint stress, transfer and recovery at both extremes of hands",
     "selection": {
-     "manufacturer": "Murata",
-     "mpn": "GRM1885C1H103JA01D",
-     "package": "0603",
-     "value_spec": "10n 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "GRM1885C1H103JA01D",
-     "supplier": "JLCPCB",
-     "order_code": "C85973",
+     "manufacturer": "TDK",
+     "mpn": "CGA5L2C0G1H104J160AA",
+     "suffix": "CGA5L2C0G1H104J160AA",
+     "package": "1206",
+     "value_spec": "100 nF C0G",
+     "tolerance": "±5%",
+     "rating": "50 VDC",
+     "supplier": "LCSC",
+     "order_code": "C2167479",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "rationale": "Use a ±5% C0G timing capacitor for the ramp or peak memory. Verify hot leakage and actual time constant.",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for GRM1885C1H103JA01D",
-       "resolve": "Confirm exact package, process and service for C85973 before route selection"
+       "consequence": "No process commitment",
+       "resolve": "Check exact JLCPCB acceptance then Global Sourcing and consignment"
+      },
+      {
+       "field": "warm insulation",
+       "consequence": "Unqualified one-second hold",
+       "resolve": "Verify ≥5 GΩ at operating voltage and hot soak, including surface leakage"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-grm1885c1h103ja01d-datasheet",
+      "id": "tdk-store",
       "authority": "manufacturer",
-      "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM1885C1H103JA01-01A.pdf",
-      "revision": "GRM1885C1H103JA01-01A 2026-06-17",
-      "date": "2026-11-10",
-      "locator": "index 1, label 2 · Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · GRM1885C1H103JA01D · C85973 · fact-grm1885c1h103ja01d-manufacturer, fact-grm1885c1h103ja01d-identity, fact-grm1885c1h103ja01d-nominal, fact-grm1885c1h103ja01d-voltage, fact-grm1885c1h103ja01d-temperature, fact-grm1885c1h103ja01d-body, fact-grm1885c1h103ja01d-insulation",
+      "date": "2026-12-27",
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA5L2C0G1H104J160AA",
+      "revision": "Product Center listing read 2026-12-27, unnumbered",
+      "locator": "Dimensions and Electrical Characteristics, including minimum insulation resistance",
+      "conditions": "manufacturer=TDK · mpn=CGA5L2C0G1H104J160AA · package=1206 · suffix=CGA5L2C0G1H104J160AA · value_spec=100 nF C0G · tolerance=±5% · rating=50 VDC · 5000 MΩ minimum listed. Temperature and bias transfer open",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-grm1885c1h103ja01d-jlcpcb",
+      "id": "lcsc-store",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C85973",
-      "revision": "C85973 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C85973, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · GRM1885C1H103JA01D · C85973 · fact-grm1885c1h103ja01d-lcsc-identity",
+      "date": "2026-12-27",
+      "url": "https://www.lcsc.com/product-detail/C2167479.html",
+      "revision": "Listing read 2026-12-27",
+      "locator": "Product model, brand, package and part number",
+      "conditions": "manufacturer=TDK · mpn=CGA5L2C0G1H104J160AA · package=1206 · supplier=LCSC · order_code=C2167479",
       "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C85973",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "C9 / GRM1885C1H103JA01D / C85973",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-murata-grm1885c1h103ja01d / rec-grm1885c1h103ja01d",
-      "verdict": "NEEDS BENCH"
      }
     ],
     "need": {
      "id": "toneint",
      "block": "hands",
-     "role": "tone triangle to tone virtual mid",
+     "role": "100 nF timing",
      "kind": "passive",
      "terminals": "tone triangle to tone virtual mid"
     },
@@ -57127,64 +57121,59 @@
    },
    {
     "id": "toneint",
-    "reason": "tone triangle to tone virtual mid requires tone triangle to tone virtual mid",
+    "reason": "100 nF timing requires tone triangle to tone virtual mid",
     "test": "Verify toneint stress, transfer and recovery at both extremes of hands",
     "selection": {
-     "manufacturer": "Murata",
-     "mpn": "GRM1885C1H103JA01D",
-     "package": "0603",
-     "value_spec": "10n 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "GRM1885C1H103JA01D",
-     "supplier": "JLCPCB",
-     "order_code": "C85973",
+     "manufacturer": "TDK",
+     "mpn": "CGA5L2C0G1H104J160AA",
+     "suffix": "CGA5L2C0G1H104J160AA",
+     "package": "1206",
+     "value_spec": "100 nF C0G",
+     "tolerance": "±5%",
+     "rating": "50 VDC",
+     "supplier": "LCSC",
+     "order_code": "C2167479",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "rationale": "Use a ±5% C0G timing capacitor for the ramp or peak memory. Verify hot leakage and actual time constant.",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for GRM1885C1H103JA01D",
-       "resolve": "Confirm exact package, process and service for C85973 before route selection"
+       "consequence": "No process commitment",
+       "resolve": "Check exact JLCPCB acceptance then Global Sourcing and consignment"
+      },
+      {
+       "field": "warm insulation",
+       "consequence": "Unqualified one-second hold",
+       "resolve": "Verify ≥5 GΩ at operating voltage and hot soak, including surface leakage"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-grm1885c1h103ja01d-datasheet",
+      "id": "tdk-store",
       "authority": "manufacturer",
-      "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM1885C1H103JA01-01A.pdf",
-      "revision": "GRM1885C1H103JA01-01A 2026-06-17",
-      "date": "2026-11-10",
-      "locator": "index 1, label 2 · Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · GRM1885C1H103JA01D · C85973 · fact-grm1885c1h103ja01d-manufacturer, fact-grm1885c1h103ja01d-identity, fact-grm1885c1h103ja01d-nominal, fact-grm1885c1h103ja01d-voltage, fact-grm1885c1h103ja01d-temperature, fact-grm1885c1h103ja01d-body, fact-grm1885c1h103ja01d-insulation",
+      "date": "2026-12-27",
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA5L2C0G1H104J160AA",
+      "revision": "Product Center listing read 2026-12-27, unnumbered",
+      "locator": "Dimensions and Electrical Characteristics, including minimum insulation resistance",
+      "conditions": "manufacturer=TDK · mpn=CGA5L2C0G1H104J160AA · package=1206 · suffix=CGA5L2C0G1H104J160AA · value_spec=100 nF C0G · tolerance=±5% · rating=50 VDC · 5000 MΩ minimum listed. Temperature and bias transfer open",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-grm1885c1h103ja01d-jlcpcb",
+      "id": "lcsc-store",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C85973",
-      "revision": "C85973 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C85973, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · GRM1885C1H103JA01D · C85973 · fact-grm1885c1h103ja01d-lcsc-identity",
+      "date": "2026-12-27",
+      "url": "https://www.lcsc.com/product-detail/C2167479.html",
+      "revision": "Listing read 2026-12-27",
+      "locator": "Product model, brand, package and part number",
+      "conditions": "manufacturer=TDK · mpn=CGA5L2C0G1H104J160AA · package=1206 · supplier=LCSC · order_code=C2167479",
       "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C85973",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "C9 / GRM1885C1H103JA01D / C85973",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-murata-grm1885c1h103ja01d / rec-grm1885c1h103ja01d",
-      "verdict": "NEEDS BENCH"
      }
     ],
     "need": {
      "id": "toneint",
      "block": "hands",
-     "role": "tone triangle to tone virtual mid",
+     "role": "100 nF timing",
      "kind": "passive",
      "terminals": "tone triangle to tone virtual mid"
     },
@@ -65242,64 +65231,59 @@
    },
    {
     "id": "toneint",
-    "reason": "tone triangle to tone virtual mid requires tone triangle to tone virtual mid",
+    "reason": "100 nF timing requires tone triangle to tone virtual mid",
     "test": "Verify toneint stress, transfer and recovery at both extremes of hands",
     "selection": {
-     "manufacturer": "Murata",
-     "mpn": "GRM1885C1H103JA01D",
-     "package": "0603",
-     "value_spec": "10n 50V C0G",
-     "tolerance": "5%",
-     "rating": "50 V",
-     "suffix": "GRM1885C1H103JA01D",
-     "supplier": "JLCPCB",
-     "order_code": "C85973",
+     "manufacturer": "TDK",
+     "mpn": "CGA5L2C0G1H104J160AA",
+     "suffix": "CGA5L2C0G1H104J160AA",
+     "package": "1206",
+     "value_spec": "100 nF C0G",
+     "tolerance": "±5%",
+     "rating": "50 VDC",
+     "supplier": "LCSC",
+     "order_code": "C2167479",
      "assembly": "unresolved",
-     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "rationale": "Use a ±5% C0G timing capacitor for the ramp or peak memory. Verify hot leakage and actual time constant.",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for GRM1885C1H103JA01D",
-       "resolve": "Confirm exact package, process and service for C85973 before route selection"
+       "consequence": "No process commitment",
+       "resolve": "Check exact JLCPCB acceptance then Global Sourcing and consignment"
+      },
+      {
+       "field": "warm insulation",
+       "consequence": "Unqualified one-second hold",
+       "resolve": "Verify ≥5 GΩ at operating voltage and hot soak, including surface leakage"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-grm1885c1h103ja01d-datasheet",
+      "id": "tdk-store",
       "authority": "manufacturer",
-      "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM1885C1H103JA01-01A.pdf",
-      "revision": "GRM1885C1H103JA01-01A 2026-06-17",
-      "date": "2026-11-10",
-      "locator": "index 1, label 2 · Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · GRM1885C1H103JA01D · C85973 · fact-grm1885c1h103ja01d-manufacturer, fact-grm1885c1h103ja01d-identity, fact-grm1885c1h103ja01d-nominal, fact-grm1885c1h103ja01d-voltage, fact-grm1885c1h103ja01d-temperature, fact-grm1885c1h103ja01d-body, fact-grm1885c1h103ja01d-insulation",
+      "date": "2026-12-27",
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA5L2C0G1H104J160AA",
+      "revision": "Product Center listing read 2026-12-27, unnumbered",
+      "locator": "Dimensions and Electrical Characteristics, including minimum insulation resistance",
+      "conditions": "manufacturer=TDK · mpn=CGA5L2C0G1H104J160AA · package=1206 · suffix=CGA5L2C0G1H104J160AA · value_spec=100 nF C0G · tolerance=±5% · rating=50 VDC · 5000 MΩ minimum listed. Temperature and bias transfer open",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-grm1885c1h103ja01d-jlcpcb",
+      "id": "lcsc-store",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C85973",
-      "revision": "C85973 live listing read 2026-12-23",
-      "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C85973, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · GRM1885C1H103JA01D · C85973 · fact-grm1885c1h103ja01d-lcsc-identity",
+      "date": "2026-12-27",
+      "url": "https://www.lcsc.com/product-detail/C2167479.html",
+      "revision": "Listing read 2026-12-27",
+      "locator": "Product model, brand, package and part number",
+      "conditions": "manufacturer=TDK · mpn=CGA5L2C0G1H104J160AA · package=1206 · supplier=LCSC · order_code=C2167479",
       "verdict": "CONFIRMED - distributor identity only"
-     },
-     {
-      "id": "design-C85973",
-      "authority": "project",
-      "revision": "cd80d5b71c517e49486c0c9917c98f1d19bfe731",
-      "url": "https://github.com/Takazudo/tzdm-sh/blob/cd80d5b71c517e49486c0c9917c98f1d19bfe731/hardware/tzdm-sh/cad/fab/tzdm-sh-bom.csv",
-      "locator": "C9 / GRM1885C1H103JA01D / C85973",
-      "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-murata-grm1885c1h103ja01d / rec-grm1885c1h103ja01d",
-      "verdict": "NEEDS BENCH"
      }
     ],
     "need": {
      "id": "toneint",
      "block": "hands",
-     "role": "tone triangle to tone virtual mid",
+     "role": "100 nF timing",
      "kind": "passive",
      "terminals": "tone triangle to tone virtual mid"
     },

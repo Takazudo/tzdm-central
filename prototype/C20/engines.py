@@ -158,14 +158,16 @@ def leak(b,v):
         b.half("negative","error")
         b.invert("absolute",[("error","R10"),("negative","R10"),("negative","R10")],"R10")
         # absolute is positive for either sign. A precision peak capture, followed by slow decay.
-        b.rc("peakReturn","R10","PEAK follower to peak feedback",12)
+        # Finite error gain. The isolated held voltage drives the lower feedback leg.
+        b.rc("peakReturn","R15","PEAK follower to peak feedback",24)
+        b.rc("peakGain","R100","peakDrive to gain junction",12)
+        b.rc("peakSeries","R51","gain junction to peak feedback",12)
         b.part("standby","path","C2500","discrete","Standby loop","1 peak feedback, 3 peakDrive, 2 isolated")
         b.amp("peakDrive","absolute","peak feedback")
         b.part("catch","path","C155248","discrete","Low leakage peak diode","1 peakDrive, 3 charging, 2 isolated")
         b.rc("attack","R15","charging to held",24)
         b.rc("release","R1M","held to ground",12)
-        b.rc("memory","C100","held to ground",12)
-        b.rc("peakComp","C1","peakDrive to peak feedback",12)
+        b.timing_cap("memory","path","held to ground",12)
         b.amp("PEAK","held")
         b.rear("path","send","pre-limit peak CV",["PEAK"])
 
@@ -176,7 +178,7 @@ def beacon(b,v):
     f("midLo","R10","centre to ground",5)
     b.amp("mid","centre",block="hands")
     # Triangle reversal uses a buffered open collector. Thresholds come from its own high and low.
-    for tag,pot,r,cap in (("tone","FREQ","R15","C10"),("clock","SPACE","R10","Cbulk")):
+    for tag,r in (("tone","R15"),("clock","R10")):
         b.job("cmp",tag+" OC from + "+tag+" trip and − mid","hands")
         f(tag+"pull","R10","5V to "+tag+" OC",5.3)
         b.amp(tag+" logic",tag+" OC",block="hands")
@@ -184,13 +186,16 @@ def beacon(b,v):
         f(tag+"sense","R10",tag+" triangle to "+tag+" trip",5.3)
         f(tag+"floor",r,tag+" logic to "+tag+" series",5.3)
         if tag=="tone":
-            b.variable(pot,"tone series","tone virtual mid",False)
+            b.variable("FREQ","tone series","tone virtual mid",False)
         else:
             b.front("sSPACE","C17590043","1 clock series, 2+3 clock virtual mid, B anode, E cathode, L free")
             f("spaceLamp","R2","SPACE E to ground",5.3)
             b.amp("SPACE B","clock logic","SPACE E","hands")
             b.part("spaceDiode","hands","C2500","discrete","Lamp feedback","1 SPACE E, 3 SPACE B, 2 isolated")
-        f(tag+"int",cap,tag+" triangle to "+tag+" virtual mid",6)
+        if tag=="tone":
+            b.timing_cap("toneint","hands","tone triangle to tone virtual mid",6)
+        else:
+            f("clockint","Cbulk","clock triangle to clock virtual mid",6)
         b.amp(tag+" triangle","mid",tag+" virtual mid","hands")
     for tag,src,dst in (("signal","tone triangle","tone plus"),("ground","tone plus","ground"),
                         ("bias","mid","tone minus"),("return","voice","tone minus")):
