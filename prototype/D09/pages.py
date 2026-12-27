@@ -14,13 +14,13 @@ FAMILIES = {
         "The short lateral reach keeps the held finger close to WIDTH. Choose Play for repeated insert level changes."),
     "P042": (
         "Sideband Pair", (14, 12, 14),
-        "RATE sits at the top of the stack, RANGE below. Drop to BLEND on the left and DEPTH on the right of that pair.",
+        "RATE sits over RANGE on the right. Reach up to the faders for BLEND on the left and DEPTH beside it.",
         "Coarse RANGE and live RATE occupy opposite corners. Reach down from RATE to DEPTH and across to BLEND.",
         "BLEND lights on positive excursions of the crossfade. DEPTH needs a positive scaled R-CV. A dark stem can mean a negative input.",
-        "The vertical gap separates the dial grips while keeping the sweep above the blend. Play separates the hands horizontally."),
+        "The vertical gap separates the two dial grips. Play separates the hands horizontally."),
     "P043": (
         "Phase Ladder", (14, 14, 14),
-        "Follow DRY through TAP6 across the top. The offset SWEEP starts 18 mm lower on the right. SPREAD sits below the returns.",
+        "Follow DRY through TAP6 across the top. Find SWEEP 50 mm below DRY at the left edge. SPREAD sits below the returns.",
         "The left hand gets SWEEP above SPREAD. The right hand has four level tracks on a common line.",
         "DRY and the numbered lamps show positive contributions. SWEEP alone displays its manual setting. It cannot show F-CV or SPREAD.",
         "The drop distinguishes frequency by touch without splitting the four returns. Play favours a wider two-hand sweep."),
@@ -32,10 +32,10 @@ FAMILIES = {
         "One line preserves frequency order. The two middle grips remain separate at opposite stops. Play buys more room to change response while holding a band."),
     "P045": (
         "Slope Distortion", (10, 10, 12),
-        "UP and DOWN lead straight to U-CV and D-CV below the GAIN row. RASP ends the high bank. MIX ends the CV row. ROUND and EDGES sit below the gaps.",
+        "Trace UP and DOWN to U-CV and D-CV below the GAIN row. RASP ends the high bank. IN and MIX occupy the next row after the CVs. ROUND and EDGES sit below the gaps.",
         "Separate RASP by a vacant lane and lift it 14 mm above the slope pair. GAIN moves above the rise control.",
         "UP and DOWN lamps show manual requests alone. RASP lights on positive returned signal. A dark return can still carry negative edges.",
-        "The 14 mm opposing pair and aligned CVs protect the reversal. Play isolates RASP and avoids stacked cables during output swaps."),
+        "The 12.45 mm opposing pair keeps its CVs within 0.8 mm of the corresponding track axes. Play isolates RASP and avoids stacked cables during output swaps."),
 }
 
 DETAILS = {
@@ -43,12 +43,12 @@ DETAILS = {
     "P041-B": ("SWAP ends the column under JOIN.", "JOIN and SWAP share the right end."),
     "P042-A": ("I sits above Q between R-CV and UP.", "Read I then Q before the three outputs."),
     "P042-B": ("LOOP is the third track after DEPTH.", "LOOP rises between balance and modulation."),
-    "P043-A": ("Set FLIP left of SPREAD.", "Set FLIP below the middle taps."),
-    "P043-B": ("SPLIT divides the two source-side jacks from the sends.", "Find SPLIT immediately above WET."),
+    "P043-A": ("Set FLIP to the right of SPREAD.", "Set FLIP below the middle taps."),
+    "P043-B": ("SPLIT sits beside F-CV above the two sends.", "Find SPLIT immediately above WET."),
     "P044-A": ("FLIP sits between the two time knobs.", "FLIP stands above the gap before SHIFT."),
-    "P044-B": ("HOLD occupies the middle socket.", "HOLD is third down between CARR and ENV."),
-    "P045-A": ("LOCK sits right of GAIN.", "LOCK is below the residual track, clear of the slope pair."),
-    "P045-B": ("Find SIGN beyond EDGES in the lowest row.", "SIGN ends the row beyond MIX."),
+    "P044-B": ("HOLD sits over the gap between VOICE and CARR, left of SHIFT.", "HOLD is third down between CARR and ENV."),
+    "P045-A": ("LOCK sits left of GAIN.", "LOCK is below the residual track, clear of the slope pair."),
+    "P045-B": ("Look for the red SIGN above U-CV. The offset U-CV name sits just right of the SIGN lead.", "SIGN ends the row beyond MIX."),
 }
 
 NOTES = {
@@ -71,9 +71,18 @@ def describe(layout, key, index, grouping, reject):
         cable = "Patch down the left from the top. Dress the bundle left before playing."
     elif len({p["y"] for p in ports}) == 1:
         cable = "Patch the foot left to right. Drop leads below the bank so neither hand crosses a plug."
+    elif key.startswith(("P041", "P042")):
+        cable = ("Start with the bottom pair. Patch the left column upwards, then dress its leads left "
+                 "of the dial stack. Read down the column and across the foot.")
+    elif key.startswith("P043"):
+        cable = ("Patch the lower audio row first. Drop the upper leads between its sockets, "
+                 "leaving SWEEP free on the left. Read the rows from the top.")
+    elif key == "P044-B":
+        cable = ("Patch the four lower sockets first. Feed the gate lead between the two inputs "
+                 "and away from SHIFT. Read the gate first, then the foot.")
     else:
-        cable = ("Read rows from the top, left to right. Seat the bottom sends first. Keep U-CV and D-CV "
-                 "parallel and straight down. Follow the offset U-CV name down to the left socket.")
+        cable = ("Read rows from the top, left to right. Seat the bottom sends first. Keep the CVs "
+                 "parallel and drop their leads over IN and MIX, clear of the lower names.")
     layout["grouping"] = (grouping+" "+DETAILS.get(key, ("", ""))[index]).strip()
     layout["reach"] = layout["grouping"]+" "+reject
     layout["cable_path"] = cable+" "+order+"."
@@ -93,6 +102,9 @@ def publish(circuits, records):
         model, v = key.split("-")
         take = TAKES[key]
         name, old, small, large, lamp, reason = FAMILIES[model]
+        if key == "P042-A":
+            small = ("Find RATE high on the right with RANGE below it. Drop to BLEND on the left and "
+                     "DEPTH on the right of the lower pair. The full column keeps both phase leads away from RATE.")
         prior = old[("Core", "A", "B").index(v)]
         first, second = row["layouts"]
         hp, wide = first["hp"], second["hp"]

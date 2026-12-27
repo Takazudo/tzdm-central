@@ -29,9 +29,9 @@ Use the logical lower and upper functions from the circuit table. The numbered e
 
 ## A rule to try on another instrument
 
-Follow a control with the same finger from its extremes to the place a cable changes its meaning. Keep that connection below the track when a crossed pair would reverse the intended action. The aligned CV row on Slope Distortion borrows VCF’s vertical pairing and AR’s opposing movements. Park a shared setting elsewhere, as on SH’s narrow stack. For a bank, keep levels contiguous as on MIX4 and separate a companion setting by height as on SEL-V. Try shared leads on the left first.
+Follow a control with the same finger from its extremes to the place a cable changes its meaning. Keep that connection below the track when a crossed pair would reverse the intended action. The near-aligned CV row on Slope Distortion borrows VCF’s vertical pairing and AR’s opposing movements. Park a shared setting elsewhere, as on SH’s narrow stack. For a bank, keep levels contiguous as on MIX4 and separate a companion setting by height as on SEL-V. Try shared leads on the left first.
 
-There are two limits. A 5.5 mm finger radius on each track plus 0.1 mm clearance needs 11.1 mm pitch while travel overlaps. MIX4’s exceptional 9.6 mm pitch leaves no worst-case body room and limits aligned plugs to Ø9. Also, one column can hide what lies below it. The first Slope Distortion drawing moved EDGES into the gap under two leads. It cleared both leads but ran into MIX visually. Moving the sockets themselves under the gaps made each name belong to a visible opening. Reject the rule if real leads bend across that opening.
+There are two limits. A 5.5 mm finger radius on each track plus 0.1 mm clearance needs 11.1 mm pitch while travel overlaps. MIX4’s exceptional 9.6 mm pitch leaves no worst-case body room and limits aligned plugs to Ø9. Also, one column can hide what lies below it. On Slope Distortion B a third socket beside MIX put its SIGN lead across EDGES. Moving SIGN up to the left of GAIN keeps the two lower names between the hanging leads. Check that the displaced U-CV name still leads back to the left socket. Reject the rule if real leads bend across that opening.
 
 ## Reproduce
 

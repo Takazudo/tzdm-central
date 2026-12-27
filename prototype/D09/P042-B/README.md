@@ -12,19 +12,19 @@ BLEND lights on positive excursions of the crossfade. DEPTH needs a positive sca
 
 ## Compare the same patch
 
-Compact at 10 HP saves 3 HP against Play and 4 HP against the earlier 14 HP sketch. The vertical gap separates the dial grips while keeping the sweep above the blend. Play separates the hands horizontally.
+Compact at 7 HP saves 6 HP against Play and 7 HP against the earlier 14 HP sketch. The vertical gap separates the two dial grips. Play separates the hands horizontally.
 
 **Try on both fronts.** Monitor UP and DOWN. Sweep RATE with RANGE untouched, then hold BLEND halfway and pull LOOP to zero without nudging DEPTH. Reject a missed stop, a self-sustaining tone after input removal or a repeat indistinguishable from carrier leakage.
 
-### Compact · 10 HP · 50.5 × 128.5 mm
+### Compact · 7 HP · 35.16 × 128.5 mm
 
-RATE sits at the top of the stack, RANGE below. Drop to BLEND on the left and DEPTH on the right of that pair. LOOP is the third track after DEPTH.
+RATE sits over RANGE on the right. Reach up to the faders for BLEND on the left and DEPTH beside it. LOOP is the third track after DEPTH.
 
-Patch down the left from the top. Dress the bundle left before playing. IN → R-CV → UP → DOWN → BOTH.
+Start with the bottom pair. Patch the left column upwards, then dress its leads left of the dial stack. Read down the column and across the foot. IN → R-CV → UP → DOWN → BOTH.
 
 [Bare print](Compact-visual_evidence.svg) · [Patched](Compact-plugged.svg) · [Openings](Compact-cut.svg) · [1:1 sheet](Compact-print.svg)
 
-architecture/dimensions.mdx · project panel table
+Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 ### Play · 13 HP · 65.64 × 128.5 mm
 
@@ -61,22 +61,22 @@ Actual / required in mm. Span is the room remaining within 105 mm. Feature repor
 
 | Limit | Compact | Play |
 | --- | --- | --- |
-| adjacent | sLOOP / neighbour · 0.8 / 0.05 | iIN / neighbour · 1 / 0.05 |
-| body | iIN / support · 1.15 / 0.05 | iIN / support · 1.15 / 0.05 |
-| column | iIN / iR-CV · 22.75 / 13.68 | — |
-| drape | iIN / sBLEND · 7.5 / 0.1 | iR-CV / sBLEND · 23.911 / 0.1 |
+| adjacent | iIN / neighbour · 0.1 / 0.05 | iIN / neighbour · 1 / 0.05 |
+| body | iIN / support · 0.25 / 0.05 | iIN / support · 1.15 / 0.05 |
+| column | iIN / iR-CV · 15 / 13.68 | — |
+| drape | iIN / kRANGE · 7.9 / 0.1 | iR-CV / sBLEND · 23.911 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | sDEPTH DEPTH / sBLEND BLEND · 2.9456 / 0.05 | oDOWN DOWN / oBOTH BOTH · 5.5512 / 0.05 |
+| label | sBLEND BLEND / iIN IN · 1.602 / 0.05 | oDOWN DOWN / oBOTH BOTH · 5.5512 / 0.05 |
 | legend | iIN IN / iIN · 0.626 / 0.05 | iR-CV R-CV / iR-CV · 0.6044 / 0.05 |
-| motion | sBLEND / sDEPTH · 4.9 / 0.1 | sBLEND / sLOOP · 13.12 / 0.1 |
-| pitch | sBLEND / sDEPTH · 11.6 / 9.7 | sBLEND / sLOOP · 19.82 / 9.7 |
-| plug | oDOWN / sBLEND · 6.65 / 0.1 | iIN / iR-CV · 3.41 / 0.1 |
+| motion | sBLEND / sDEPTH · 5.15 / 0.1 | sBLEND / sLOOP · 13.12 / 0.1 |
+| pitch | sBLEND / sDEPTH · 11.85 / 9.7 | sBLEND / sLOOP · 19.82 / 9.7 |
+| plug | iIN / iR-CV · 5 / 0.1 | iIN / iR-CV · 3.41 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | sBLEND / sDEPTH · 0.6 / 0.1 | iIN / iR-CV · 3.41 / 0.1 |
-| screw | kRATE / M3-1 · 5.05078 / 0.05 | kRATE / M3-1 · 6.30271 / 0.05 |
-| span | kRATE / sBLEND · 31.3874 / 0 | kRATE / sBLEND · 35.366 / 0 |
-| strip | M3 / rail · 2.525 / 0 | M3 / rail · 2.475 / 0 |
-| support | jack shoulders · 91 / 12 | jack shoulders · 53.64 / 12 |
+| reach | sBLEND / sDEPTH · 0.85 / 0.1 | iIN / iR-CV · 3.41 / 0.1 |
+| screw | sLOOP / M3-1 · 6.25 / 0.05 | kRATE / M3-1 · 6.30271 / 0.05 |
+| span | kRATE / sBLEND · 53.3784 / 0 | kRATE / sBLEND · 35.366 / 0 |
+| strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.475 / 0 |
+| support | jack shoulders · 50.9471 / 12 | jack shoulders · 53.64 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
 
 ## Rejected widths
@@ -85,8 +85,5 @@ The body areas first fit the available support area at 5 HP when packed without 
 
 | HP | Screen | Pair · actual / required mm |
 | --- | --- | --- |
-| 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). sBLEND / sDEPTH fails reach. | sBLEND / sDEPTH · -5.2574 / 0.1 |
-| 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). sBLEND / sDEPTH fails reach. | sBLEND / sDEPTH · -4.1089 / 0.1 |
-| 7 | same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sBLEND / sDEPTH fails reach. | sBLEND / sDEPTH · -2.9237 / 0.1 |
-| 8 | same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). sBLEND / sDEPTH fails reach. | sBLEND / sDEPTH · -1.743 / 0.1 |
-| 9 | same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sDEPTH / sLOOP fails reach. | sDEPTH / sLOOP · -0.5899 / 0.1 |
+| 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). sBLEND / sDEPTH fails reach. | sBLEND / sDEPTH · -2.5742 / 0.1 |
+| 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). sBLEND / sDEPTH fails reach. | sBLEND / sDEPTH · -0.8891 / 0.1 |

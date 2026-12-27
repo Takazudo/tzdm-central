@@ -12,19 +12,19 @@ The lamps show positive weighted source contours before destination changes. Rea
 
 ## Compare the same patch
 
-Compact at 10 HP saves 6 HP against Play and 2 HP against the earlier 12 HP sketch. One line preserves frequency order. The two middle grips remain separate at opposite stops. Play buys more room to change response while holding a band.
+Compact at 9 HP saves 7 HP against Play and 3 HP against the earlier 12 HP sketch. One line preserves frequency order. The two middle grips remain separate at opposite stops. Play buys more room to change response while holding a band.
 
 **Try on both fronts.** Fit VOICE, CARR and HOLD. While high, take LOWMID to minimum and HIMID to maximum. Reject movement at either outer band or a gate mistaken for ENV. Watch for a drooping held shape during one warm second.
 
-### Compact · 10 HP · 50.5 × 128.5 mm
+### Compact · 9 HP · 45.32 × 128.5 mm
 
-BASS through AIR form one continuous bank. Read ATTACK and DECAY at its outer ends and find SHIFT lower in the middle. HOLD occupies the middle socket.
+BASS through AIR form one continuous bank. Read ATTACK and DECAY at its outer ends and find SHIFT lower in the middle. HOLD sits over the gap between VOICE and CARR, left of SHIFT.
 
-Patch the foot left to right. Drop leads below the bank so neither hand crosses a plug. VOICE → CARR → HOLD → ENV → OUT.
+Patch the four lower sockets first. Feed the gate lead between the two inputs and away from SHIFT. Read the gate first, then the foot. HOLD → VOICE → CARR → ENV → OUT.
 
 [Bare print](Compact-visual_evidence.svg) · [Patched](Compact-plugged.svg) · [Openings](Compact-cut.svg) · [1:1 sheet](Compact-print.svg)
 
-architecture/dimensions.mdx · project panel table
+Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 ### Play · 16 HP · 80.9 × 128.5 mm
 
@@ -63,23 +63,23 @@ Actual / required in mm. Span is the room remaining within 105 mm. Feature repor
 
 | Limit | Compact | Play |
 | --- | --- | --- |
-| adjacent | iVOICE / neighbour · 0.05 / 0.05 | iCARR / neighbour · 1 / 0.05 |
-| body | iVOICE / support · 0.2 / 0.05 | iCARR / support · 1.15 / 0.05 |
-| centre | bSHIFT / label mask · 9.03377 / 0.05 | bSHIFT / label mask · 11.2996 / 0.05 |
-| column | — | iCARR / iHOLD · 22.75 / 13.68 |
-| drape | bSHIFT / iHOLD · 11 / 0.1 | iCARR / kATTACK · 7 / 0.1 |
+| adjacent | iVOICE / neighbour · 0.25 / 0.05 | iCARR / neighbour · 1 / 0.05 |
+| body | iVOICE / support · 0.4 / 0.05 | iCARR / support · 1.15 / 0.05 |
+| centre | bSHIFT / label mask · 4.11745 / 0.05 | bSHIFT / label mask · 11.2996 / 0.05 |
+| column | iCARR / iHOLD · 21 / 13.68 | iCARR / iHOLD · 22.75 / 13.68 |
+| drape | bSHIFT / iHOLD · 3.85841 / 0.1 | iCARR / kATTACK · 7 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | bSHIFT + / bSHIFT SHIFT · 0.7692 / 0.05 | bSHIFT + / bSHIFT SHIFT · 0.7692 / 0.05 |
 | legend | iVOICE VOICE / iVOICE · 0.6044 / 0.05 | iVOICE VOICE / iVOICE · 0.6044 / 0.05 |
-| motion | sHIMID / sLOWMID · 6.266 / 0.1 | kATTACK / kDECAY · 8 / 0.1 |
-| pitch | sHIMID / sLOWMID · 12.966 / 9.7 | sAIR / sHIMID · 16 / 9.7 |
-| plug | iCARR / iHOLD · 0.1 / 0.1 | kATTACK / oENV · 7.14008 / 0.1 |
+| motion | sAIR / sHIMID · 4.54 / 0.1 | kATTACK / kDECAY · 8 / 0.1 |
+| pitch | sAIR / sHIMID · 11.24 / 9.7 | sAIR / sHIMID · 16 / 9.7 |
+| plug | iCARR / oENV · 0.313 / 0.1 | kATTACK / oENV · 7.14008 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | iCARR / iHOLD · 0.1 / 0.1 | kATTACK / kDECAY · 2 / 0.1 |
+| reach | sAIR / sHIMID · 0.24 / 0.1 | kATTACK / kDECAY · 2 / 0.1 |
 | screw | sAIR / M3-1 · 7.25 / 0.05 | oOUT / M3-2 · 8.5 / 0.05 |
-| span | sLOWMID / sHIMID · 71.8584 / 0 | sLOWMID / sHIMID · 70.558 / 0 |
-| strip | M3 / rail · 2.525 / 0 | M3 / rail · 2.485 / 0 |
-| support | jack shoulders · 40.4 / 12 | jack shoulders · 91 / 12 |
+| span | sLOWMID / sHIMID · 72.4948 / 0 | sLOWMID / sHIMID · 70.558 / 0 |
+| strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.485 / 0 |
+| support | jack shoulders · 34.8163 / 12 | jack shoulders · 91 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
 
 ## Rejected widths
@@ -88,7 +88,6 @@ The body areas first fit the available support area at 6 HP when packed without 
 
 | HP | Screen | Pair · actual / required mm |
 | --- | --- | --- |
-| 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iCARR / iHOLD fails column. | iCARR / iHOLD · 0 / 13.68 |
-| 7 | same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCARR / iHOLD fails column. | iCARR / iHOLD · 0 / 13.68 |
-| 8 | same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCARR / iHOLD fails column. | iCARR / iHOLD · 0 / 13.68 |
-| 9 | same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCARR / iHOLD fails column. | iCARR / iHOLD · 0 / 13.68 |
+| 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iCARR / iVOICE fails column. | iCARR / iVOICE · 0 / 13.68 |
+| 7 | same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCARR / oENV fails column. | iCARR / oENV · 0 / 13.68 |
+| 8 | same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCARR / oENV fails column. | iCARR / oENV · 0 / 13.68 |
