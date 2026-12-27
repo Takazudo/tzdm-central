@@ -250,10 +250,10 @@ P110-Core,iIN5,IN5,input,patch,Beat 5 signal,±5 V,0 V,"1 MΩ shunt, source ≤1
 P110-Core,sFADE6,FADE6,unipolar fader,live,Raise to start leaving IN6 earlier,up increases overlap 0–1,"physical position, no detent",10 kΩ linear,,,"Lit while lane 6 owns the beat, independent of level",hand,sFADE6,PTL30-10R0-103B2,C17590043
 P110-Core,iIN6,IN6,input,patch,Beat 6 signal,±5 V,0 V,"1 MΩ shunt, source ≤100 Ω",,,,sense,iIN6.panel,HYCW-PJ301CM-146B,C56407603
 P110-Core,oOUT,OUT,output,patch,Positive sum of both weighted signals,±5 V,muted until clock,"≥100 kΩ, ≤500 pF including cable, one destination",,,,out,oOUT.panel,HYCW-PJ301CM-146B,C56407603
-P110-Core,oNEXT,NEXT,output,patch,"Handoff onset requested per transfer, coincident requests unresolved",0 or 3.2 V,low,"≥100 kΩ, ≤500 pF including cable, one destination",,,,out,oNEXT.panel,HYCW-PJ301CM-146B,C56407603
+P110-Core,oNEXT,NEXT,output,patch,"One rise requested per onset, simultaneous and sub-3 ms requests unresolved",0 or 3.2 V,low,"≥100 kΩ, ≤500 pF including cable, one destination",,,,out,oNEXT.panel,HYCW-PJ301CM-146B,C56407603
 P110-A,iCLK,CLK,input,patch,Rising step request,0–5 V rising logic,0 V,100 kΩ shunt plus hysteresis path,,,,sense,iCLK.panel,HYCW-PJ301CM-146B,C56407603
 P110-A,iRST,RST,input,patch,High resets and wins over clock,0–5 V rising logic,0 V,100 kΩ shunt plus hysteresis path,,,,sense,iRST.panel,HYCW-PJ301CM-146B,C56407603
-P110-A,iLOCK,LOCK,input,patch,"High cancels fade and holds owner, low arms a restart",0–5 V rising logic,0 V,100 kΩ shunt plus hysteresis path,,,,sense,iLOCK.panel,HYCW-PJ301CM-146B,C56407603
+P110-A,iLOCK,LOCK,input,patch,"High cancels fade, holds owner or inhibits start through reset. Low arms a fresh clock",0–5 V rising logic,0 V,100 kΩ shunt plus hysteresis path,,,,sense,iLOCK.panel,HYCW-PJ301CM-146B,C56407603
 P110-A,sFADE1,FADE1,unipolar fader,live,Raise to start leaving IN1 earlier,up increases overlap 0–1,"physical position, no detent",10 kΩ linear,,,"Lit while lane 1 owns the beat, independent of level",hand,sFADE1,PTL30-10R0-103B2,C17590043
 P110-A,iIN1,IN1,input,patch,Beat 1 signal,±5 V,0 V,"1 MΩ shunt, source ≤100 Ω",,,,sense,iIN1.panel,HYCW-PJ301CM-146B,C56407603
 P110-A,sFADE2,FADE2,unipolar fader,live,Raise to start leaving IN2 earlier,up increases overlap 0–1,"physical position, no detent",10 kΩ linear,,,"Lit while lane 2 owns the beat, independent of level",hand,sFADE2,PTL30-10R0-103B2,C17590043
@@ -267,7 +267,7 @@ P110-A,iIN5,IN5,input,patch,Beat 5 signal,±5 V,0 V,"1 MΩ shunt, source ≤100 
 P110-A,sFADE6,FADE6,unipolar fader,live,Raise to start leaving IN6 earlier,up increases overlap 0–1,"physical position, no detent",10 kΩ linear,,,"Lit while lane 6 owns the beat, independent of level",hand,sFADE6,PTL30-10R0-103B2,C17590043
 P110-A,iIN6,IN6,input,patch,Beat 6 signal,±5 V,0 V,"1 MΩ shunt, source ≤100 Ω",,,,sense,iIN6.panel,HYCW-PJ301CM-146B,C56407603
 P110-A,oOUT,OUT,output,patch,Positive sum of both weighted signals,±5 V,muted until clock,"≥100 kΩ, ≤500 pF including cable, one destination",,,,out,oOUT.panel,HYCW-PJ301CM-146B,C56407603
-P110-A,oNEXT,NEXT,output,patch,"Handoff onset requested per transfer, coincident requests unresolved",0 or 3.2 V,low,"≥100 kΩ, ≤500 pF including cable, one destination",,,,out,oNEXT.panel,HYCW-PJ301CM-146B,C56407603
+P110-A,oNEXT,NEXT,output,patch,"One rise requested per onset, simultaneous and sub-3 ms requests unresolved",0 or 3.2 V,low,"≥100 kΩ, ≤500 pF including cable, one destination",,,,out,oNEXT.panel,HYCW-PJ301CM-146B,C56407603
 P110-B,iCLK,CLK,input,patch,Rising step request,0–5 V rising logic,0 V,100 kΩ shunt plus hysteresis path,,,,sense,iCLK.panel,HYCW-PJ301CM-146B,C56407603
 P110-B,iRST,RST,input,patch,High resets and wins over clock,0–5 V rising logic,0 V,100 kΩ shunt plus hysteresis path,,,,sense,iRST.panel,HYCW-PJ301CM-146B,C56407603
 P110-B,sFADE1,FADE1,unipolar fader,live,Raise to start leaving IN1 earlier,up increases overlap 0–1,"physical position, no detent",10 kΩ linear,,,"Lit while lane 1 owns the beat, independent of level",hand,sFADE1,PTL30-10R0-103B2,C17590043
@@ -283,5 +283,5 @@ P110-B,iIN5,IN5,input,patch,Beat 5 signal,±5 V,0 V,"1 MΩ shunt, source ≤100 
 P110-B,sFADE6,FADE6,unipolar fader,live,Raise to start leaving IN6 earlier,up increases overlap 0–1,"physical position, no detent",10 kΩ linear,,,"Lit while lane 6 owns the beat, independent of level",hand,sFADE6,PTL30-10R0-103B2,C17590043
 P110-B,iIN6,IN6,input,patch,Beat 6 signal,±5 V,0 V,"1 MΩ shunt, source ≤100 Ω",,,,sense,iIN6.panel,HYCW-PJ301CM-146B,C56407603
 P110-B,oOUT,OUT,output,patch,Positive sum of both weighted signals,±5 V,muted until clock,"≥100 kΩ, ≤500 pF including cable, one destination",,,,out,oOUT.panel,HYCW-PJ301CM-146B,C56407603
-P110-B,oNEXT,NEXT,output,patch,"Handoff onset requested per transfer, coincident requests unresolved",0 or 3.2 V,low,"≥100 kΩ, ≤500 pF including cable, one destination",,,,out,oNEXT.panel,HYCW-PJ301CM-146B,C56407603
+P110-B,oNEXT,NEXT,output,patch,"One rise requested per onset, simultaneous and sub-3 ms requests unresolved",0 or 3.2 V,low,"≥100 kΩ, ≤500 pF including cable, one destination",,,,out,oNEXT.panel,HYCW-PJ301CM-146B,C56407603
 P110-B,oPAIR,PAIR,output,patch,Incoming contribution from onset through takeover,±5 V,zero between transitions,"≥100 kΩ, ≤500 pF including cable, one destination",,,,out,pairJack,HYCW-PJ301CM-146B,C56407603

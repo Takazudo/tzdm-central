@@ -165,6 +165,198 @@ def requirements(key):
     return required
 
 
+def functions(key):
+    """Required active sections, independent of package packing and authoring calls."""
+    n = int(key[1:4])
+    a, b = key.endswith("-A"), key.endswith("-B")
+    lanes = range(1, [6, 8, 5, 4, 6][n - 106] + 1)
+    required = Counter()
+
+    def add(code, *functions):
+        required.update((code, f) for f in functions)
+
+    amp, sw, nand, cell = "C2057327", "C2673384", "C132995", "Ecomp_Chip_SSI_2164_Red"
+    add("C87360", "logic")
+    gates = ["CLK", "RST"]
+    if key in ("P106-A", "P109-B", "P110-A"):
+        gates.append({106: "FREEZ", 109: "BYP", 110: "LOCK"}[n])
+    for gate in gates:
+        add("C2869777", f"sense/i{gate} plus conditioned tip, minus CREF, collector 5 V logic")
+    if n in (106, 110):
+        add("C91301", "buck")
+        add("C264087", "ldo")
+        add("C39843328", "processor")
+        for i in lanes:
+            add("C5645", f"wiper {i}")
+        if n == 110 or b:
+            add("C2869777", "VALID / lo / VREFIO", "VALID / VREFIO / hi")
+    else:
+        add("C11349", "wrap reset request")
+        add(
+            nand,
+            "INV RST to /RST",
+            "READY and /RST to INIT high during reset",
+            "INV INIT to RUN",
+            "INV WRAP to /WRAP",
+            "RUN and /WRAP to counter reset",
+            "INV DELAY to /TICK",
+        )
+        if n != 109:
+            add(nand, "INV /TICK to TICK")
+        for i in lanes:
+            add("C11349", f"lane {i}")
+            add(nand, f"Q{i - 1} and late {i} to /L{i}", f"INV /L{i} to L{i}")
+    if n in (107, 108):
+        add("C194571", "reference")
+        add(amp, "hand/ref invert +REF to −REF, plus grounded")
+    inputs = {
+        106: [f"IN{i}" for i in lanes],
+        107: ["IN"],
+        108: ["A", "B"],
+        109: ["IN"] + [f"R{i}" for i in lanes],
+        110: [f"IN{i}" for i in lanes],
+    }[n]
+    outputs = {
+        106: ["LAP", "BUS"] + [f"G{i}" for i in lanes] + ["RANK"] * b,
+        107: ["DRY", "POS"] + [f"OUT{i}" for i in lanes] + ["WET"] * b,
+        108: ["L", "R"] + ["DIFF"] * a,
+        109: ["OUT", "HIT"] + [f"S{i}" for i in lanes] + ["TAIL"] * a,
+        110: ["OUT", "NEXT"],
+    }[n]
+    for port in inputs:
+        add(amp, f"sense/i{port} sense follower, local feedback")
+    for port in outputs:
+        mode = (
+            "CV, split feedback at tip and driver"
+            if port in ("BUS", "POS", "RANK")
+            else "audio, unity feedback before limit"
+        )
+        add(amp, f"out/o{port} plus {mode}")
+    if n == 106:
+        for i in lanes:
+            add(sw, f"isolated IN{i} / SEL{i} / BUS node")
+        if b:
+            add("C1880990", "captured height")
+            add(amp, "DA on plus, gain two to accent")
+            add(sw, "accent / VALID / RANK driver input")
+    if n == 107:
+        add(amp, "DRY plus and minus balanced nine-arm difference → DRY")
+        for i in lanes:
+            add(amp, f"raw{i} follower → tap{i}")
+            add(
+                sw,
+                f"LV{i} / L{i} / raw{i}",
+                f"clear{i} / DUMP{i} / ground",
+                f"P{i - 1} / L{i} / position, P0 grounded",
+            )
+            add(nand, f"/L{i} and release{i} to /DUMP{i}", f"INV /DUMP{i} to DUMP{i}")
+            if a:
+                add(nand, f"/L{i} and HOLD to SAMPLE{i}")
+                add(sw, f"acquisition {i} / SAMPLE{i} / memory {i}")
+        if a:
+            add(nand, "mode and RUN to TRACKALL", "INV TRACKALL to HOLD")
+        if b:
+            add(amp, "SUM at minus, plus ground → negativeWet", "restore minus, plus ground → WET")
+    if n == 108:
+        add(
+            amp,
+            "center follower → HALF, isolated from five inputs",
+            "selected weight follower → target",
+            "complement minus, plus HALF → D",
+        )
+        for i in lanes:
+            add(amp, f"PAN{i} follower → X{i}", f"plus HALF, mirror minus {i} → M{i} = 5 − X{i}")
+            add(sw, f"select {i} / L{i} / selected weight")
+        for path, letter, side in [("stay", "L", "left"), ("swap", "R", "right")]:
+            add(
+                amp,
+                f"{path} inverting servo node, plus ground → drive",
+                f"{side} current at minus, plus ground → neg{letter}",
+                f"phase{letter} minus, plus ground → {letter}",
+            )
+            add(cell, "−REF/VC/servo node", f"A/VC/{side} current", f"B/VC/{side} current")
+        if a:
+            add(amp, "difference minus, plus balanced L → DIFF")
+        if b:
+            add(amp, "glide node follower → W")
+    if n == 109:
+        add(
+            nand,
+            "INV /TICK to RAWTICK",
+            "INV CLK to /CLK",
+            "/CLK and /TICK to NOTLOW",
+            "INV NOTLOW to LOW",
+            "LOW and RUN to /SET",
+            "/SET and /ARMED to ARMED",
+            "RUN and ARMED to /ARMED",
+            "ARMED and RAWTICK to /STEP",
+            "INV /STEP to TICK",
+        )
+        add("C133954", "A ground, B TICK, clear ARMED, Q HIT")
+        for i in lanes:
+            add(sw, f"IN / L{i} / send {i}", f"protected SEND{i} wiper / L{i} / BLEND")
+            if a:
+                add(sw, f"tail resistor {i} / /L{i} / tail sum")
+        if a:
+            add(
+                amp,
+                "tail sum minus, plus ground → negative tail",
+                "tailRestore minus, plus ground → TAIL",
+            )
+        if b:
+            add(
+                nand,
+                "INV BYP to /BYP",
+                "BYP and delayed dry to /dryOn",
+                "INV /dryOn to dryOn",
+                "/BYP and delayed wet to /wetOn",
+                "INV /wetOn to wetOn",
+            )
+            add(sw, "IN / dryOn / FINAL", "BLEND / wetOn / FINAL")
+    if n == 110:
+        for k in "XY":
+            add("C1880990", f"gain {k}")
+            for i in lanes:
+                add(sw, f"isolated IN{i} / {k}{i} / {k}")
+            add(sw, f"buffered {k} / VALID / safe{k}")
+            add(
+                amp,
+                f"{k} follower → buffered {k}",
+                f"{k} bias plus and ratio minus → VC{k} (3V2 − 1.5 × DAC)",
+                f"I{k} at minus, plus ground → neg{k}",
+            )
+            add(cell, f"safe{k}/VC{k}/I{k}")
+            if b:
+                add(sw, f"neg{k} / take{k} / incoming")
+        add(amp, "sum minus at minus, plus ground → OUT")
+        if b:
+            add(amp, "polarity minus, plus ground → PAIR")
+    return required
+
+
+def balance(key):
+    """Node pairs matter as well as nominal value for each difference path."""
+    if key.startswith("P107-"):
+        return {
+            "dryIn": "IN to DRY plus",
+            "dryMatch": "DRY plus to ground",
+            "dryFb": "DRY to DRY minus",
+            "dryCf": "DRY to DRY minus",
+            **{f"mix{i}": f"tap{i} to DRY minus" for i in range(1, 9)},
+            **{f"match{i}": "DRY plus to ground" for i in range(1, 9)},
+        }
+    if key == "P108-A":
+        return {
+            "diffL": "L to balanced L",
+            "diffG": "ground to balanced L",
+            "diffMatch": "balanced L to ground parallel to diffG",
+            "differenceIn": "R to difference minus",
+            "differenceFb": "DIFF to difference minus",
+            "differenceCf": "DIFF to difference minus",
+        }
+    return {}
+
+
 def verify(row):
     key = row["key"]
     n = int(key[1:4])
@@ -195,44 +387,18 @@ def verify(row):
             and set("SCL ARM VALID DACheck DBCheck VREFIOCheck".split()) <= set(signals),
             key + " incomplete permission/readback",
         )
-    jobs = Counter(x["function"] for chip in p["channels"] for x in chip["used"])
-    expected_jobs = []
-    if n == 110 or key == "P106-B":
-        expected_jobs.extend(["VALID / lo / VREFIO", "VALID / VREFIO / hi"])
-        if n == 110:
-            expected_jobs.extend(f"buffered {k} / VALID / safe{k}" for k in "XY")
-        else:
-            expected_jobs.append("accent / VALID / RANK driver input")
-    if n == 107:
-        for i in range(1, 9):
-            expected_jobs.extend(
-                [
-                    f"/L{i} and release{i} to /DUMP{i}",
-                    f"INV /DUMP{i} to DUMP{i}",
-                    f"clear{i} / DUMP{i} / ground",
-                ]
-            )
-            if key == "P107-A":
-                expected_jobs.append(f"/L{i} and HOLD to SAMPLE{i}")
-    if n == 109:
-        expected_jobs.extend(
-            [
-                "INV /TICK to RAWTICK",
-                "INV CLK to /CLK",
-                "/CLK and /TICK to NOTLOW",
-                "INV NOTLOW to LOW",
-                "LOW and RUN to /SET",
-                "/SET and /ARMED to ARMED",
-                "RUN and ARMED to /ARMED",
-                "ARMED and RAWTICK to /STEP",
-                "INV /STEP to TICK",
-                "A ground, B TICK, clear ARMED, Q HIT",
-            ]
+    for ref, terminals in balance(key).items():
+        require(
+            needs[ref]["block"] == "route"
+            and needs[ref]["terminals"].partition(" · screened at ")[0] == terminals,
+            key + " misconnected " + ref,
         )
-    if key == "P108-A":
-        expected_jobs.append("difference minus, plus balanced L → DIFF")
-    for job in expected_jobs:
-        require(jobs[job] == 1, key + " missing or repeated channel " + job)
+    jobs = Counter((codes[c["instance"]], x["function"]) for c in p["channels"] for x in c["used"])
+    expected_jobs = functions(key)
+    if jobs != expected_jobs:
+        raise ValueError(
+            f"{key} channel mismatch, missing {expected_jobs - jobs}, unexpected {jobs - expected_jobs}"
+        )
     quantities = Counter()
     for line in p["lines"]:
         quantities[line["mpn"]] += len(line["instances"])

@@ -207,7 +207,14 @@ def timeline(actions):
     priority = {"reset": 0, "lock": 1, "release": 2, "clock": 3}
     for now, simultaneous in groupby(actions, key=lambda a: a[0]):
         # A simultaneous reset, lock or release takes priority over a clock.
-        _, action, f = min(simultaneous, key=lambda a: priority[a[1]])
+        batch = list(simultaneous)
+        _, action, f = min(batch, key=lambda a: priority[a[1]])
+        # Reset wins transport arbitration, but cannot drive the external jack.
+        # These events represent qualified levels. Keep observing through reset.
+        levels = {name for _, name, _ in batch if name in ("lock", "release")}
+        assert len(levels) <= 1
+        if levels:
+            locked = "lock" in levels
         if due is not None and due < now:
             events.append((due, owner))
             pairs.append((due, now, owner % 6 + 1))
@@ -215,12 +222,10 @@ def timeline(actions):
             fired = True
         if action == "reset":
             owner = entered = due = None
-            locked = restart = fired = False
+            restart = fired = False
         elif action == "lock":
-            locked = True
             due = None
         elif action == "release":
-            locked = False
             restart = owner is not None
         elif action == "clock" and not locked:
             if owner is None or restart:
@@ -236,6 +241,11 @@ def timeline(actions):
             entered = now
             owners.append((now, owner))
     return events, owners, pairs
+
+
+def conflicts(requests):
+    """Return incompatible pairs without altering either logical timestamp."""
+    return [(left, right) for left, right in zip(requests, requests[1:]) if right[0] - left[0] < 3]
 
 
 def transitions():
@@ -255,9 +265,11 @@ def transitions():
         (times[j - 1] + 125 if j > 1 and j % 2 else times[j], (j - 1) % 6 + 1) for j in range(1, 61)
     ]
     assert edges(times, [0.5] * 61)[0] == expected
+    assert len(expected) == 60 and not conflicts(expected)
     last, owners, pairs = edges(times, [float(j % 6 == 5) for j in range(61)])
     assert last == [(times[j - 1] if j % 6 == 0 else times[j], (j - 1) % 6 + 1) for j in range(1, 61)]
-    assert sum(x[0] == y[0] for x, y in zip(last, last[1:])) == 10
+    assert len(last) == 60 and len({t for t, _ in last}) == 50
+    assert conflicts(last) == [((times[j], 5), (times[j], 6)) for j in range(5, 61, 6)]
     assert all(incoming == 1 for _, _, incoming in pairs) and len(pairs) == 10
     assert [i for t, i in owners] == list(range(1, 7)) * 10 + [1]
     pre = [(250 * i, "clock", 0.5) for i in range(6)]
@@ -290,15 +302,34 @@ def transitions():
     assert edges([0, 250, 750], [0, 0.5, 0])[2] == [(375, 750, 3)]
     # Two rising requests closer than 3 ms cannot be distinct physical pulses.
     requests = edges([0, 500, 750], [0, 0.999, 0])[0]
-    assert 0 < requests[1][0] - requests[0][0] < 3
+    assert conflicts(requests) == [((500, 1), (500.5, 2))]
+    assert not conflicts([(500, 1), (503, 2)])
+    assert conflicts([(500, 1), (502.999, 2)])
     assert edges(times, [0] * 61)[0] == [(t, i % 6 + 1) for i, t in enumerate(times[1:])]
     # Equal-time priorities: a reset cancels a started fade, a lock prevents
     # ownership change on that clock, release discards the preceding interval.
     reset = timeline(pre + [(1400, "reset", 0), (1500, "clock", 1)])
     assert reset[2][-1] == (1375, 1400, 1) and reset[1][-1] == (1500, 1)
-    assert reset == timeline(
-        pre + [(1400, "clock", 1), (1400, "lock", 0), (1400, "reset", 0), (1500, "clock", 1)]
-    )
+    # Whether LOCK was already high or arrives at RST, a clock during the
+    # high level must never select source one. No new LOCK edge is needed.
+    for gate in [
+        [(1350, "lock", 0), (1400, "reset", 0)],
+        [(1400, "clock", 1), (1400, "lock", 0), (1400, "reset", 0)],
+        [(1400, "reset", 0), (1400, "lock", 0), (1400, "clock", 1)],
+    ]:
+        blocked = pre + gate + [(1500, "clock", 1), (1750, "clock", 1)]
+        before = timeline(blocked)
+        assert before[1][-1] == (1250, 6) and all(t < 1400 for t, _ in before[0])
+        assert all(end <= 1400 for _, end, _ in before[2])
+        after = timeline(
+            blocked + [(2000, "release", 0), (2000, "clock", 1), (2250, "clock", 1), (2500, "clock", 0)]
+        )
+        assert after[1] == before[1] + [(2250, 1), (2500, 2)]
+        assert after[0] == before[0] + [(2500, 1)] and after[2] == before[2]
+    assert timeline([(0, "lock", 0), (250, "reset", 0), (500, "clock", 1)]) == ([], [], [])
+    assert timeline(
+        [(0, "lock", 0), (250, "reset", 0), (250, "release", 0), (250, "clock", 1), (500, "clock", 1)]
+    ) == ([], [(500, 1)], [])
     lock = timeline(
         pre + [(1500, "lock", 0), (1500, "clock", 0), (1510, "release", 0), (1750, "clock", 1)]
     )

@@ -14,6 +14,9 @@ if not __debug__:
     raise SystemExit("Run without -O")
 
 
+EXPECTED = catalog()[1]
+
+
 def rank(values):
     waiting = sorted(range(6), key=values.__getitem__)
     result = []
@@ -119,7 +122,7 @@ def panel_contract(rows):
 
 def check(row, plan):
     key = row["key"]
-    check_circuit(row, catalog()[1][key])
+    check_circuit(row, EXPECTED[key])
     api["reconcile"](row, plan)
     verify(row)
     n = int(key[1:4])
@@ -183,6 +186,95 @@ def errors(row, plan):
         raise AssertionError(mutation + " accepted")
 
 
+def rebuild(r, bad):
+    key = r["key"]
+    blocks = r["diagram"]["blocks"]
+    rebuilt = api["expand"](bad, {b["id"]: b["board"] for b in blocks}, key + ".csv")
+    r["population"], r["sources"] = rebuilt["population"], rebuilt["sources"]
+    for block in blocks:
+        block["instances"] = [x["id"] for x in r["population"]["needs"] if x["block"] == block["id"]]
+    check_circuit(r, EXPECTED[key])
+    api["reconcile"](r, bad)
+
+
+def balance_errors(row, plan):
+    key = row["key"]
+    if key.startswith("P107-"):
+        target = "DRY plus and minus balanced nine-arm difference → DRY"
+        wiring = ["dryMatch", "dryIn", "dryFb", "dryCf"] + [
+            f"{arm}{i}" for i in range(1, 9) for arm in ("mix", "match")
+        ]
+    elif key == "P108-A":
+        target = "difference minus, plus balanced L → DIFF"
+        wiring = ["diffMatch", "diffL", "diffG", "differenceIn", "differenceFb", "differenceCf"]
+    else:
+        return 0
+    for mutation in ["replace", "park", *wiring]:
+        r, bad = deepcopy(row), deepcopy(plan)
+        parts = {item["id"]: item for item in bad["local"]}
+        if mutation in wiring:
+            parts[mutation]["need"]["terminals"] = "spare input to ground"
+            expected = mutation
+        else:
+            allocation = next(
+                item["allocation"]
+                for item in parts.values()
+                if any(x["function"] == target for x in item.get("allocation", {}).get("used", []))
+            )
+            section = next(x for x in allocation["used"] if x["function"] == target)
+            if mutation == "replace":
+                section["function"] = "unrelated unity follower"
+            else:
+                allocation["used"].remove(section)
+                section["function"] = "plus ground, local unity feedback, OUT isolated"
+                allocation["unused"].append(section)
+                if not allocation["used"]:
+                    # Move a follower into a different slot, so the package still
+                    # does real work and the shared expander can rebuild it.
+                    donor = next(
+                        x["allocation"]
+                        for x in bad["local"]
+                        if any(
+                            u["function"] == "raw8 follower → tap8"
+                            for u in x.get("allocation", {}).get("used", [])
+                        )
+                    )
+                    old = donor["used"].pop()
+                    spare = allocation["unused"].pop(0)
+                    old["function"], spare["function"] = spare["function"], old["function"]
+                    donor["unused"].append(old)
+                    allocation["used"].append(spare)
+            expected = "channel"
+        rebuild(r, bad)
+        try:
+            verify(r)
+        except ValueError as e:
+            assert expected in str(e), e
+            continue
+        raise AssertionError(key + " accepted " + mutation)
+    return 2 + len(wiring)
+
+
+def parked_errors(row):
+    # Challenge each active function independently, keeping physical capacity.
+    trial = deepcopy(row)
+    count = 0
+    for chip in trial["population"]["channels"]:
+        for pos in range(len(chip["used"])):
+            job = chip["used"].pop(pos)
+            chip["unused"].append(dict(slot=job["slot"], function="parked"))
+            try:
+                verify(trial)
+            except ValueError as e:
+                assert "channel mismatch" in str(e)
+            else:
+                raise AssertionError(row["key"] + " accepted parked " + job["function"])
+            chip["unused"].pop()
+            chip["used"].insert(pos, job)
+            count += 1
+    return count
+
+
 def topology_errors(row, plan):
     key = row["key"]
     victim = ["isolate1", "bleed1", "protect1", "mixProtect1", "isolateX1"][int(key[1:4]) - 106]
@@ -192,15 +284,7 @@ def topology_errors(row, plan):
             # Both projections, BOM and block membership agree with the bad request.
             bad = deepcopy(plan)
             bad["local"] = [x for x in bad["local"] if x["id"] != victim]
-            blocks = r["diagram"]["blocks"]
-            rebuilt = api["expand"](bad, {b["id"]: b["board"] for b in blocks}, key + ".csv")
-            r["population"], r["sources"] = rebuilt["population"], rebuilt["sources"]
-            for block in blocks:
-                block["instances"] = [
-                    x["id"] for x in r["population"]["needs"] if x["block"] == block["id"]
-                ]
-            check_circuit(r, catalog()[1][key])
-            api["reconcile"](r, bad)
+            rebuild(r, bad)
         elif mutation == "lamp":
             next(x for x in r["controls"] if x["lamp"])["lamp"] = "Follows fader amplitude"
         else:
@@ -236,12 +320,14 @@ if __name__ == "__main__":
     rows = json.loads((HERE / "records.json").read_text())
     assert len(rows) == len(plans) == 15
     panel_contract(rows)
-    deletions = 0
+    deletions = parked = regenerated = 0
     for row in rows:
         k = row["key"]
         used = check(row, plans[k])
         errors(row, plans[k])
         deletions += topology_errors(row, plans[k])
+        parked += parked_errors(row)
+        regenerated += balance_errors(row, plans[k])
         print(
             k,
             len(row["controls"]),
@@ -251,6 +337,14 @@ if __name__ == "__main__":
             used,
             "switch paths",
         )
+    assert (parked, regenerated) == (917, 74)
+    print(
+        "Rejected",
+        parked,
+        "parked channels and",
+        regenerated,
+        "regenerated amplifier and balance faults.",
+    )
     print(
         "PASS · 120 structural and 60 independent negative cases plus",
         deletions,

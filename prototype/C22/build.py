@@ -897,7 +897,11 @@ class Build:
 
     def p110(self):
         if self.a:
-            self.sense("LOCK", "High cancels fade and holds owner, low arms a restart", gate=True)
+            self.sense(
+                "LOCK",
+                "High cancels fade, holds owner or inhibits start through reset. Low arms a fresh clock",
+                gate=True,
+            )
         for i in self.lanes:
             k = str(i)
             self.slider(
@@ -962,7 +966,7 @@ class Build:
         self.rc("nextIdle", "out", R100, "boot inhibit", "NEXT logic to ground", 3.4)
         self.output(
             "NEXT",
-            "Handoff onset requested per transfer, coincident requests unresolved",
+            "One rise requested per onset, simultaneous and sub-3 ms requests unresolved",
             "low",
             "0 or 3.2 V",
         )

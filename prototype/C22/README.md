@@ -1,6 +1,6 @@
 # Five clocked instruments
 
-**Physical hold · all hardware experiments NOT RUN.** Hem has an [open pulse timing decision](P110-Core.md#playing-states). Open a version for its playing event, state transitions, calculated witness, limiting assumption, experiment, connector schedule and visible population. Every line has an unresolved assembly route. Order identifiers are research leads. No alternates, sockets, DNP devices or separate lamp rods are proposed. The light is integral to the slider.
+**Physical hold · all hardware experiments NOT RUN.** [Hem's unrestricted NEXT output remains on architectural hold](P110-Core.md#playing-states) across Core, A and B. Logical timing tests preserve all requests, including those a single output cannot deliver. Open a version for its playing event, state transitions, calculated witness, limiting assumption, experiment, connector schedule and visible population. Every line has an unresolved assembly route. Order identifiers are research leads. No alternates, sockets, DNP devices or separate lamp rods are proposed. The light is integral to the slider.
 
 | Version | Front | Fitted | Open lines | Mate pairs | ICs/used/parked/bypass | Key packages | Identity or pin evidence to revisit | + / − mA magnitude |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
