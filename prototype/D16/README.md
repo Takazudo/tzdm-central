@@ -2,7 +2,7 @@
 
 A second stroke can be a reply to a held note, a shell crest shaking a wire, another grain landing, the body of the drum or the next hand in a clap. Choose a version for that relationship first. Both fronts use the same [proposed circuit and parts](../C16/README.md) for that version.
 
-**Physical hold. Hardware, listening, paper and real hand trials NOT RUN.** Each link opens a patch, a failure test, the two full-size drawings with overlays, the control ledger and the width trials. The first number in each pair is Compact, the second Play. Compact is the narrower passing proposal in every row. HP applies to one front at a time.
+**Physical hold. Hardware, listening, paper and real hand trials NOT RUN.** The [review ledger](review.md) lists the tightest grip gaps. Each link opens a patch, a failure test, the two full-size drawings with overlays, the control ledger and the width trials. The first number in each pair is Compact, the second Play. Compact is the narrower passing proposal in every row. HP applies to one front at a time.
 
 | Instrument | Core | A | B |
 | --- | --- | --- | --- |
