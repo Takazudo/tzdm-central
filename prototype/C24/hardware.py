@@ -91,8 +91,10 @@ class Circuit(Build):
                 name = prefix+str(i)
                 self.rc(name+"Isolate", "R1", name+" to "+name+" protected")
                 self.mux(name+" protected", choice, bus)
-        for bus in ("target","speed"):
-            self.rc(bus+"Idle", "R1M", bus+" to GND")
+        self.rc("targetMemory", "C10", "target to ground during address break")
+        self.rc("targetReset", "R1", "target drain to GND")
+        self.mux("target drain", "STOP", "target")
+        self.rc("speedIdle", "R1M", "speed to GND")
         self.amp("RAW", "target")
         self.amp("rate", "speed")
         self.rc("cmdIn", "R100", "rate to command virtual earth")
@@ -132,7 +134,11 @@ class Circuit(Build):
         enable = self.both("active", self.both("late", "notguard"))
         self.reg("arrived", "5V", self.both(enable, self.both("above","below")),
                  self.both("RUN", "notguard"))
-        self.timer("NEAR", "arrived", "R100", "C10")
+        # Truncate a late pulse so the next equal neighbour can sound.
+        near_run = self.both("RUN", "notguard")
+        self.job("time", "NEAR on arrived rise at B, A grounded, /CLR "+near_run+", inverse isolated","time")
+        self.rc("nearR","R100","NEAR RXCX to 5V",block="time")
+        self.rc("nearC","C10","NEAR CX to RXCX",block="time")
         self.edge("path","time","above, below","open collectors pulled to 5 V")
         self.edge("time","path","STOP, operate, four paired selects"+(", fast transfer" if self.v=="A" else ""), "5 V logic")
 
@@ -162,7 +168,7 @@ class Circuit(Build):
             phase, src = "copy", "queued"
         self.hold("B", src, phase, lane=True)
         self.qualify("UP", "not"+phase)
-        self.edge("time","path","STOP, pick, fall"+(", copy" if self.v=="B" else ""), "5 V track controls")
+        self.edge("time","path","STOP, pick, fall"+(", L/R write selects, bank and copy" if self.v=="B" else ""), "5 V track controls")
         self.edge("time","path","four paired selects", "one hot after address guard")
 
     def defer(self):
@@ -181,7 +187,8 @@ class Circuit(Build):
         self.comparator("deferHigh", "shifted", "trip")
         self.edge("path", "time", "present, deferHigh", "5 V comparator flags")
         # Ping-pong stores keep the old completed word readable while acquiring its replacement.
-        self.reg("latest", "notlatest", "notfall")
+        self.delay("notfall", "committed")
+        self.reg("latest", "notlatest", "committed")
         for bank, chosen, read in (("L","latest","notbank"), ("R","notlatest","bank")):
             self.hold(bank, "answerBuf", self.both("fall", chosen), lane=True)
             self.rc(bank+"Read", "R1", bank+" to protected "+bank)
@@ -189,15 +196,14 @@ class Circuit(Build):
         self.rc("idleBus","R1M","answerBus to GND")
         self.amp("queued","answerBus")
         self.reg("patched", "present", "fall")
-        self.delay("notfall", "committed")
         self.reg("direct", "notpatched", "committed", self.both("RUN", self.neg("copyAck")))
         self.reg("pending", "patched", "committed", self.both(self.both("RUN","present"), self.neg("consumed")))
         self.reg("take", "pending", "deferHigh", self.both("RUN", self.neg("copyAck")))
-        self.gate(self.neg(self.both("take", self.neg(self.delay("take", "spent")))),
-                  "5V", "consumed")
+        spent = self.delay("take","spent")
+        self.gate(self.gate("take",self.neg(spent)), "5V", "consumed")
         request = self.either("direct","take")
-        self.reg("bank", "latest", request)
-        self.long("copy", self.delay(request,"readReady"))
+        self.reg("bank", "latest", self.delay(request, "bankClock"))
+        self.long("copy", self.delay("bankClock","readReady"))
         self.delay("copy", "copyAck")
 
     def digital(self, ids):
@@ -366,9 +372,9 @@ def panel(b, ids):
     b.cross("hands","time","collector at 5 V",gate)
     b.cross("hands","time","contact sense" if b.cpu else "Schmitt 5 V",modes)
     b.cross("hands","path","buffered control",pots+analog)
-    if s in (116,118,120):
+    if s==118 or (s==116 and b.v!="B") or (s==120 and b.v=="B"):
         b.cross("hands","path","precision reference",["+REF"])
-    b.cross("path","send","slow CV",level)
+    b.cross("path","send","analog level",level)
     b.cross("time","send","gate or pulse",pulses)
     finish(b,ids)
 
