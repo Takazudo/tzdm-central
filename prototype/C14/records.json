@@ -121615,7 +121615,7 @@
    ],
    "remove": []
   },
-  "patch": "Keep a lead steady while accompaniment swells. Switch LOCK to A.",
+  "patch": "Keep a lead steady while accompaniment swells. Switch LOCK from ALL to A1ST to give lane A first claim on the budget.",
   "controls": [
    {
     "id": "kRELAX",
@@ -121834,7 +121834,7 @@
     "load": "10 kΩ pull-up",
     "states": [
      "ALL",
-     "A"
+     "A1ST"
     ],
     "lamp": null,
     "centre_zero": false,
@@ -121992,7 +121992,7 @@
      "board": "engine",
      "domain": "mixed",
      "purpose": "Keep the sum within a common ceiling after settling",
-     "behavior": "With spare headroom each lane approaches unity. Above budget increase exponential attenuation until the sum meets the smoothed ceiling. FREE rectifies the residual. ALL uses shared attenuation. A routes its own bounded servo to lane A. The common loop then reduces B and C against the remaining budget.",
+     "behavior": "With spare headroom each lane approaches unity. Above budget increase exponential attenuation until the sum meets the smoothed ceiling. FREE rectifies the residual. ALL attenuates all three lanes together. In A1ST, a separate servo limits lane A. The common loop then reduces B and C against the remaining budget.",
      "topology": "A B C → positive halves → weight tracks → gain cells → inverting receivers → OA OB OC. Receivers + smoothed limit → error integrator → cell controls and separate FREE rectifier",
      "instances": [
       "mate10.plug",

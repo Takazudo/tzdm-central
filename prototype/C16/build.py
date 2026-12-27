@@ -20,7 +20,7 @@ BEHAVIOR={
 77:("Use clean hits ≥1 ms wide and ≥20 ms apart. Brake 1.54 ms then excite for 0.7 ms. Each accepted crest reopens a 0.7 ms wire window.",
     "Startup grounds the wire stores and brakes the mode. Each hit restarts the shell without clearing the decaying wires.",
     "A crest during a wire pulse does not extend it. BEND changes can alter a ringing mode. Keep the lever stable for 50 ms before comparisons.",
-    "Too much SKIN or ACC flattens the detector or shell. Below threshold there is no new wire excitation. Close SNAP to isolate leakage.",
+    "Reduce ACC if the SHELL peaks flatten. Below threshold there is no new wire excitation. Close SNAP to isolate leakage.",
     "The shell rings independently while the wire controls decay. A sustained above-threshold level fires once until it falls."),
 78:("32 µs frames. Accept HIT high and low each ≥1 ms, ≥10 ms between entries. Hard limit 62,500 frames per handful.",
     "RUN clears all slots, output history and markers. BOOT during reset selects recovery. Watchdog timeout invalidates the entire handful.",
@@ -30,13 +30,18 @@ BEHAVIOR={
 79:("Use HIT ≥1 ms wide and ≥80 ms apart. 70 µs excitations. Allow 0.7 ms for reset plus the current ramp. Keep controls still for timing comparisons.",
     "Clear pending at startup and after the second stroke. New HIT starts blanking and discharges the ramp. Residual audio is allowed to decay.",
     "A new hit while waiting can overwrite the interval. A crossing exactly at reset may escape. Reject such a cycle and wait 80 ms.",
-    "Extremes of feedback or external level can clip PAIR. Use ±3 V maximum on RETURN. Feedback stability must hold at both ends of TUNE.",
+    "If the two strikes clip PAIR, reduce VEL or shorten TAIL. Check feedback stability at both ends of TUNE.",
     "WOOD and PLACE weight different branches. Zero WOOD suppresses the transient to a residual, never the low resonator. No unmatched delayed trigger at rest."),
 80:("HIT ≥1 ms with ≥10 ms between retriggers. Start and tap strobes about 1.54 ms. Clock runs until the fourth crossing.",
     "CUT high or startup clears active, clock, counter and all stores. A fresh start clears previous strokes and restarts at ONE.",
     "CUT has priority. Keep HIT low across CUT release and reset recovery. A new HIT during the start strobe is ignored. Fader movement during a strobe changes its sampled peak.",
-    "At full contour and close spacing, peaks can sum. Leave headroom on the receiving mixer. Excess FLAM can violate recovery time.",
+    "At short GAP settings the tap peaks can add together. Lower the loudest faders and leave headroom on the receiving mixer.",
     "Q4 inhibits further counting. A muted tap still consumes its interval. The room dies independently after the last attack.")
+}
+INPUT_LIMITS={
+    "iSKIN":"Keep SKIN within ±3 V peak to avoid overdriving the wire detector.",
+    "iRETURN":"Keep RETURN within ±3 V peak. If the external stroke clips PAIR, lower the source level.",
+    "iFLAM":"Keep FLAM within 0…5 V. Excess voltage can shorten the interval below the recovery time."
 }
 CPU=("RP2354B, 12 MHz crystal, target 96 MHz system and 48 MHz ADC. GP4 HIT, GP8 PWM, GP9 TICK. "
      "GP40…45 LOAD, EMPTY, GRAIN, TONE, WIDTH, SHAKE. Two conversions per channel per ms, first discarded, "
@@ -99,6 +104,9 @@ def create(i):
             assert c["normal"]==out["normals"][c["id"]]
     patch,delta,risk,test,criterion=CASES[key]
     timing,reset,coincidence,clip,idle=BEHAVIOR[b.s]
+    for control in b.ids:
+        if control in INPUT_LIMITS:
+            clip+=" "+INPUT_LIMITS[control]
     processing=CPU+{"A":" GP5 reads active-low CUP after eight equal 1 ms scans.","B":" GP46 reads SIZE.","Core":" Six ADC inputs only."}[b.v] if b.digital else None
     behavior=dict(timing=timing,reset=reset,startup="Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing.",
         simultaneous=coincidence+" "+delta,clipping=clip,inactive=idle,failure=risk,

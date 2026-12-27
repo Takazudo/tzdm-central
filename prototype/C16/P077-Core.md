@@ -16,7 +16,7 @@ The detector listens only to the buffered shell. SNAP changes the noise opening,
 | Reset | Startup grounds the wire stores and brakes the mode. Each hit restarts the shell without clearing the decaying wires. |
 | Startup | Bring up both rails with gates low. Mute externally for one second and confirm idle levels and stable references before playing. |
 | Simultaneous | A crest during a wire pulse does not extend it. BEND changes can alter a ringing mode. Keep the lever stable for 50 ms before comparisons. The detector listens only to the buffered shell. SNAP changes the noise opening, never the threshold. |
-| Clipping | Too much SKIN or ACC flattens the detector or shell. Below threshold there is no new wire excitation. Close SNAP to isolate leakage. |
+| Clipping | Reduce ACC if the SHELL peaks flatten. Below threshold there is no new wire excitation. Close SNAP to isolate leakage. |
 | Inactive | The shell rings independently while the wire controls decay. A sustained above-threshold level fires once until it falls. |
 | Failure | Too much positive feedback latches the detector and suppresses later wire bursts. |
 | Recovery | Remove the offending patch and lower levels. After a short or supply loss let both reservoirs discharge, check rails, restart and repeat the experiment. |
@@ -91,10 +91,10 @@ Switch order runs from open to grounded. Continuous knobs have no detent. Both f
 | Quantity | Expression | Result | Conditions |
 | --- | --- | --- | --- |
 | Settled frequency | 338.63 × 10^(−(.46078 − .1175)/.66) | 102.233805 Hz | Half TUNE after bend dies |
-| Comparator low excursion | (−2.5 + 5 × 200/51)/(1 + 200/51 + .05) | 3.441136 V | −5 V shell, standby half, collector low. SKIN at −3 V has still more margin |
+| Comparator low excursion | (−2.5 + 5 × 200/51)/(1 + 200/51 + .05) | 3.441136 V | −5 V on SHELL, half amplitude in standby, collector low. |
 | Crest rising threshold | T + .05 × (T + 5 × 200/51)/(1 + 200/51) | 1.645721 V | T = 1505/1051 V at half WIRE. Collector low, feedback isolated from shell |
 | Crest falling threshold | rising − 5 × .05 | 1.395721 V | Ideal 5 V high, zero low |
-| Tail window | τ ln(2/1.64572) | 12.609321 ms | 2 V starting shell, RING full. For SKIN use an external copy of this decay |
+| Tail window | τ ln(2/1.64572) | 12.609321 ms | SHELL starts at 2 V with RING full. |
 | Wire time constant | 51 kΩ × 100 nF | 5.1 ms | Slow branch when fitted. Gain falls exponentially in control volts, not linearly in elapsed time |
 | Dual supply packages | 6 × 3 + 7 + 8 × 2 + .1 × 2 + 5 × 0 | 41.2 mA | Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively |
 | Reference load | .625 × 3 + .063 × 2 + 1.2 | 3.201 mA | Include 20% track tolerance and reserve for bias and inverter |
