@@ -4,7 +4,9 @@ import { limits, openPatch } from '@tzdm/contracts/rack-v3'
 import { createSession } from '@tzdm/editor/session'
 import { adjust } from '@tzdm/editor/commands'
 import { createAudioPort } from '@tzdm/web-audio/session'
-import { byId, rackView, valueText } from './rack.mjs'
+import { readings } from './readings.mjs'
+import { nominal } from './diagram.mjs'
+import { byId, projections, valueText } from './rack.mjs'
 import { pickup, plugs } from './plugs.mjs'
 import { placement } from './placement.mjs'
 import { moduleMenu } from './modules.mjs'
@@ -20,18 +22,19 @@ const storage = {
   setItem: (key, text) => localStorage.setItem(key, text),
 }
 const session = createSession({ audio: createAudioPort(), storage, now: () => performance.now(), onError: reportError })
-const view = rackView(session, PANEL_INDEX)
+const view = projections(session, PANEL_INDEX)
+const meters = readings(session, view, error)
 const keys = notes(session, error)
 const stage = byId('stage'), sheet = byId('sheet'), items = byId('items')
 const power = byId('power'), canvas = byId('strip').querySelector('canvas')
 const ctx = canvas.getContext('2d')
 const fine = () => byId('fine').ariaPressed === 'true'
 const wiring = plugs(session, view, { say, error, dismiss })
-const modulesUI = moduleMenu(session, PANEL_INDEX, { show, el, button, actions, command, partList })
+const modulesUI = moduleMenu(session, PANEL_INDEX, { show, el, button, actions, command, partList, otherView })
 const input = gestures(session, view, { placing: placement(session, view, say), context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
-let selected, returnTo, message, probe, lastRevision, previousPhase
+let selected, returnTo, message, lastRevision, previousPhase, previousView, previousGesture, previousSource
 const state = () => session.state
-const locked = () => state().pending || ['plug', 'move'].includes(state().gesture?.kind) || state().audio.phase === 'starting'
+const locked = () => state().pending || ['plug', 'move', 'position'].includes(state().gesture?.kind) || state().audio.phase === 'starting'
 
 function error(reason) {
   if (reason?.name === 'AbortError') return
@@ -56,20 +59,54 @@ function feedback() {
     : s.storageError ? 'Unsaved · Download JSON' : s.recovery ? 'Local copy protected' : s.cablesLocked ? 'Cables locked' : ''
   let value = ''
   if (selected?.param) value = selected.part.spec.label + ' · ' + selected.hit.ariaValueText
+  else if (selected?.part.spec?.direction) value = selected.part.address + ' · ' + selected.reason
   else if (selected) value = selected.part.name + ' · ' + selected.reason
-  const detail = message || (s.pending ? 'Applying…' : value)
+  const detail = s.pending ? 'Applying…' : message || value
   byId('message').textContent = [status, detail !== status && detail].filter(Boolean).join(' · ')
   byId('inspect').hidden = !selected || s.gesture?.kind === 'plug'
   byId('cancel').hidden = !s.gesture
   byId('feedback').hidden = !byId('message').textContent && !selected && !s.gesture
 }
 
-function select(item) {
+function select(item, module) {
   selected?.hit.classList.remove('selected')
   selected = item
   item?.hit.classList.add('selected')
-  if (state().mode === 'physical') session.select(item?.part.address ?? item?.module ?? null)
+  view.highlight(item?.part.address ?? null)
+  const key = item?.part.address ?? item?.module ?? module ?? null
+  if (state().mode === 'physical' && state().selection !== key) session.select(key)
   say('')
+}
+
+function focusPart(item, centre = false) {
+  item.hit.focus({ preventScroll: true })
+  view.reveal(item.hit, centre)
+}
+
+async function switchView(name, module, centre = false) {
+  if (name === state().view) return
+  dismiss(false)
+  // Clear pointer ownership first. The session cancels any live audition
+  // and waits for restoration, but never resubmits an edit awaiting a reply.
+  input.clear()
+  try {
+    await session.switchView(name)
+    const id = module ?? (!selected && state().selection)
+    const first = id && [...view.items.values()].find(p => p.module === id && p.part.enabled)
+    if (first) focusPart(first, true)
+    else if (selected) focusPart(selected, centre)
+    else stage.focus({ preventScroll: true })
+  } catch (reason) { error(reason) }
+}
+function otherView(module, centre = false) {
+  return switchView(state().view === 'rack' ? 'diagram' : 'rack', module, centre)
+}
+function revealActions(item) {
+  const rack = state().view === 'rack'
+  return actions(button(rack ? 'Show on panel' : 'Show on node', () => {
+    dismiss(false)
+    focusPart(item, true)
+  }), button(rack ? 'Show in Diagram' : 'Show in Rack', () => otherView(null, true)))
 }
 
 function dismiss(restore = true) {
@@ -77,12 +114,7 @@ function dismiss(restore = true) {
   sheet.hidden = true
   sheet.classList.remove('choosing')
   if (wiring.picking) wiring.pick(null)
-  if (probe) {
-    clearInterval(probe)
-    probe = null
-    if (state().audio.phase === 'running' && !state().audio.muted && !state().pending)
-      session.observe([]).catch(error)
-  }
+  meters.close()
   if (restore) {
     const target = returnTo?.isConnected ? returnTo : stage
     target.focus({ preventScroll: true })
@@ -91,7 +123,7 @@ function dismiss(restore = true) {
 }
 
 function show(heading, content, origin, compact = false) {
-  if (['plug', 'move'].includes(state().gesture?.kind)) input.cancel()
+  if (['plug', 'move', 'position'].includes(state().gesture?.kind)) input.cancel()
   const previous = sheet.hidden ? document.activeElement : returnTo
   dismiss(false)
   returnTo = origin ?? previous
@@ -192,9 +224,19 @@ function valueEditor(item) {
   form.append(el('label', spec.min + ' – ' + spec.max + ' ' + spec.unit + ' · ' + spec.taper), field,
     actions(button('Decrease', () => step(-.01)), slow, button('Increase', () => step(.01))),
     actions(button('Reset · ' + valueText(spec.default, spec), () => reset(item)), apply))
-  show(item.label, [form, el('p', item.part.address + ' · Drag vertically. Hold Shift for fine adjustment.'),
-    button('Show on panel', () => { dismiss(); view.reveal(item.hit, true) }),
-    button('Macro binding', () => binding(item)), button('Help', help)], item.hit)
+  const rows = [form, el('p', item.part.address + ' · Drag vertically. Hold Shift for fine adjustment.')]
+  const modulator = [...view.ports.values()].find(({ part, module }) =>
+    module === item.module && (part.spec.response?.addTo === item.part.id ||
+      (part.spec.response?.voltsPerOctave && item.part.id === 'hz')) &&
+    state().active.sound.cables.some(c => c.to === part.address))
+  const live = el('p')
+  if (modulator) {
+    rows.push(el('p', 'Saved setting · ' + valueText(item.value, spec)),
+      el('p', 'Modulation at ' + modulator.part.address), live)
+  }
+  rows.push(revealActions(item), button('Macro binding', () => binding(item)), button('Help', help))
+  show(item.label, rows, item.hit)
+  if (modulator) meters.inspect(modulator.part.address, live)
 }
 
 function binding(item) {
@@ -233,6 +275,7 @@ function tap(item, first) {
 function context(item, module, quick = false) {
   if (!item) {
     if (!module) return menu()
+    select(null, module)
     return state().mode === 'physical' ? modulesUI.detail(module) : partList(module)
   }
   select(item)
@@ -250,16 +293,21 @@ function context(item, module, quick = false) {
       rows.push(button('Choose jack', () => picker(start)))
     } else {
       const cables = state().active.sound.cables.filter(c => c.from === port || c.to === port)
-      rows.push(el('p', port), ...cables.map(c => el('p', c.from + ' → ' + c.to)))
-      if (!cables.length) rows.push(el('p', part.spec.normalFrom ? 'Normal from ' + part.spec.normalFrom : 'Unpatched'))
+      rows.push(el('p', port + ' · ' + nominal(part.spec)), ...cables.map(c => el('p', c.from + ' → ' + c.to)))
+      if (item.loop) rows.push(el('p', 'Feedback cycle · one sample of delay per cable'))
+      if (!cables.length) {
+        const { normalFrom, normalV } = part.spec
+        if (normalFrom) {
+          const id = item.module + '.' + normalFrom
+          rows.push(button('Follow normal from ' + id, () => { dismiss(false); focusPart(view.ports.get(id), true) }))
+        } else rows.push(el('p', normalV === undefined ? 'Unpatched' : 'Normal · ' + normalV + ' V'))
+      }
       rows.push(el('p', start.blocked || 'One plug per jack. Use B-MULT to split or a mixer to combine.'))
       if (!start.blocked) rows.push(button(start.cable ? 'Move this end' : 'Connect', () => picker(start)))
       if (start.cable && state().mode === 'physical') {
         rows.push(button('Follow ' + start.fixed, () => {
           dismiss(false)
-          const peer = view.ports.get(start.fixed).hit
-          peer.focus({ preventScroll: true })
-          view.reveal(peer, true)
+          focusPart(view.ports.get(start.fixed), true)
         }))
         if (!start.blocked) rows.push(button('Unplug', () => wiring.submit(start, 'unplug')))
       }
@@ -271,27 +319,10 @@ function context(item, module, quick = false) {
     }
   }
   if (!quick) {
-    rows.push(button('Show on panel', () => { dismiss(); view.reveal(item.hit, true) }))
+    rows.push(revealActions(item))
     show(item.label, rows, item.hit)
   }
-  if (port) {
-    let generation
-    function update() {
-      const { audio, pending, mode } = state()
-      if (mode === 'physical' && audio.phase === 'running' && !audio.muted && !pending) {
-        if (audio.generation !== generation) {
-          generation = audio.generation
-          session.observe([port]).catch(error)
-        }
-      } else generation = undefined
-      const v = session.voltage(port)
-      reading.textContent = v.status === 'live'
-        ? (v.last >= 0 ? '+' : '') + v.last.toFixed(3) + ' V · ' + Math.round(v.ageMs) + ' ms'
-        : v.status
-    }
-    update()
-    probe = setInterval(update, 50)
-  }
+  if (port) meters.inspect(port, reading)
 }
 
 function partList(module) {
@@ -351,6 +382,8 @@ function monitor() {
   for (const { part } of view.items.values()) {
     if (part.group === 'outputs') rows.push(button(part.address, () => command({ type: 'monitor', address: part.address })))
   }
+  const tap = state().active.sound.monitor
+  if (tap) rows.push(button('Follow ' + tap, () => { dismiss(false); focusPart(view.ports.get(tap), true) }))
   show('Monitor output', state().mode === 'physical' ? rows : [el('p', 'Legacy playback · read only')])
 }
 function help() {
@@ -362,6 +395,8 @@ function help() {
     el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Use B-MULT to split, or a mixer to combine.'),
     el('p', 'Press Enter on a jack to choose a destination. Use Delete, drop on Unplug or open plug actions to disconnect. Lock cables in Rack actions to prevent rewiring.'),
     el('p', 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
+    el('p', 'Rack and Diagram share the same patch. Press V to switch. Drag a node title to move it. Drag a value vertically or tap to type. Struck-through parts are unavailable.'),
+    el('p', 'Arrows point to inputs. A loop marks feedback and a ring marks the monitor tap. Select a jack to prioritise its voltage and peer among eight live readings. Settings and modulation voltages appear separately.'),
     link('Read the patch book', '/docs/playground/#patch-book'),
   ])
 }
@@ -397,7 +432,7 @@ function menu() {
       rows.push(actions(button('Press ' + note, () => keys.press(key, note)), button('Release ' + note, () => keys.release(key))))
     }
   }
-  show('Rack actions', rows)
+  show(s.view === 'rack' ? 'Rack actions' : 'Diagram actions', rows)
 }
 
 function render(s) {
@@ -405,6 +440,7 @@ function render(s) {
   const running = phase === 'running'
   if (phase !== previousPhase) {
     if (!running) {
+      meters.clear()
       input.clear()
       ctx.clearRect(0, 0, canvas.width, canvas.height)
     }
@@ -414,12 +450,41 @@ function render(s) {
   power.textContent = running || phase === 'starting' ? 'Stop' : phase === 'error' ? 'Retry' : 'Start'
   byId('panic').textContent = muted && running ? 'Resume' : 'Panic'
   byId('audio').textContent = running ? muted ? 'Muted' : sampleRate + ' Hz' : phase
+  if (muted) meters.clear()
   keys.render(s)
+  byId('add').hidden = s.mode !== 'physical'
   byId('undo').disabled = !s.undoDepth || locked()
   byId('undo').title = s.undoDepth + ' to undo · ' + s.redoDepth + ' to redo'
-  if (s.revision !== lastRevision || s.gesture || selected) view.render(s)
+  const switched = previousView !== s.view
+  const redraw = switched || s.revision !== lastRevision || s.gesture !== previousGesture
+  previousGesture = s.gesture
+  previousView = s.view
+  if (switched) {
+    byId('rack').ariaPressed = s.view === 'rack'
+    byId('diagram').ariaPressed = s.view === 'diagram'
+  }
+  if (redraw) {
+    const prior = selected
+    const focused = prior && document.activeElement === prior.hit
+    view.render(s)
+    if (prior && !prior.hit.isConnected) {
+      selected = previousSource !== s.source ? null : [...view.items.values()].find(item =>
+        item.module === prior.module && (prior.part.address ? item.part.address === prior.part.address : item.part.ref === prior.part.ref))
+      if (selected) {
+        selected.hit.classList.add('selected')
+        view.highlight(selected.part.address)
+        if (focused) focusPart(selected)
+      }
+    }
+    previousSource = s.source
+    if (switched) {
+      view.highlight(selected?.part.address ?? null)
+      view.remember(s)
+      meters.refresh()
+    }
+  }
   if (s.revision !== lastRevision) {
-    view.remember(s)
+    if (!switched) view.remember(s)
     lastRevision = s.revision
     if (wiring.picking) dismiss(false)
     if (!selected?.hit.isConnected) selected = null
@@ -429,6 +494,7 @@ function render(s) {
     const title = match?.title ?? 'Custom rack'
     byId('lessons').firstElementChild.textContent = title
     byId('monitor').textContent = monitor ?? 'Silent'
+    byId('monitor').ariaLabel = 'Monitor tap · ' + (monitor ?? 'Silent')
     byId('keys').hidden = !modules.some(m => m.revision === 2 && ['tzdm-osc', 'tzdm-ar'].includes(m.model))
     byId('print').textContent = [title, 'Monitor · ' + (monitor ?? 'Silent'), '',
       ...modules.map(m => m.id + ' · ' + m.model + ' · ' + Object.entries({ ...m.fixed, ...m.params }).map(([k, v]) => k + ' ' + v).join(', ')),
@@ -463,6 +529,10 @@ byId('panic').onclick = async () => {
     else await session.panic()
   } catch (reason) { session.stop(); error(reason) }
 }
+byId('rack').onclick = () => switchView('rack')
+byId('diagram').onclick = () => switchView('diagram')
+byId('add').onclick = modulesUI.add
+byId('monitor').onclick = monitor
 byId('lessons').onclick = choose
 byId('parts').onclick = () => partList()
 byId('undo').onclick = () => command({ type: 'undo' })
@@ -480,7 +550,7 @@ byId('scale').onclick = view.actual
 const menuKeys = new Set()
 window.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return
-  const action = sheet.contains(e.target) || e.target === byId('menu') || e.target === byId('undo')
+  const action = sheet.contains(e.target) || e.target === byId('menu') || e.target === byId('undo') || byId('views').contains(e.target)
   if (!e.repeat) {
     if (action) menuKeys.add(e.code)
     else menuKeys.delete(e.code)
@@ -491,7 +561,11 @@ window.addEventListener('blur', () => menuKeys.clear())
 
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape') { input.cancel(); dismiss(); return }
-  if (e.target instanceof HTMLInputElement) return
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
+  if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'v') {
+    e.preventDefault()
+    otherView()
+  }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
     e.preventDefault()
     if (!locked()) command({ type: e.shiftKey ? 'redo' : 'undo' })

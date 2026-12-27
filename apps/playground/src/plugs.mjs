@@ -114,7 +114,7 @@ export function plugs(session, view, { say, error, dismiss }) {
   // An explicit list selection, two taps and a pointer drop all use the same
   // editor ticket path. No edits on pickup, no disconnect before a reroute.
   async function submit(start, end, owner = 'picker', ticket) {
-    const original = start.item.hit
+    const original = () => view.ports.get(start.address)?.hit
     const destination = view.ports.get(end)
     const invalid = end === 'inactive' ? 'Inactive jack' : destination && start.reason(destination)
     const changed = end === 'unplug' || (destination && !invalid)
@@ -125,13 +125,13 @@ export function plugs(session, view, { say, error, dismiss }) {
       ticket ??= begin(start, owner)
       if (pan) view.saveCamera()
       await session.drop(ticket, owner, changed ? end : null)
-      const focus = changed && destination ? destination.hit : original
-      if (focus.isConnected && byId('sheet').hidden) focus.focus({ preventScroll: true })
+      const focus = changed && destination ? view.ports.get(end)?.hit : original()
+      if (focus?.isConnected && byId('sheet').hidden) focus.focus({ preventScroll: true })
       if (changed) say(end === 'unplug' ? 'Unplugged' : 'Connected · ' + end)
       else say(invalid || 'Cancelled')
     } catch (reason) {
       if (pan) { view.restore(pan); view.saveCamera() }
-      if (original.isConnected && byId('sheet').hidden) original.focus({ preventScroll: true })
+      if (original()?.isConnected && byId('sheet').hidden) original().focus({ preventScroll: true })
       error(reason)
     }
   }

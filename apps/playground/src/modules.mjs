@@ -1,7 +1,8 @@
+import { revision } from './diagram.mjs'
 import { descriptor, limits } from '@tzdm/contracts/rack-v3'
 import { reduce } from '@tzdm/editor/commands'
 
-export function moduleMenu(session, index, { show, el, button, actions, command, partList }) {
+export function moduleMenu(session, index, { show, el, button, actions, command, partList, otherView }) {
   const rack = () => session.state.active
   const layout = () => rack().layout.rack
   const module = id => rack().sound.modules.find(m => m.id === id)
@@ -36,14 +37,46 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
   }
   function detail(id) {
     const p = position(id)
+    const diagram = session.state.view === 'diagram'
     show(title(id), [
       el('p', place(p) + ' · ' + width(id) + ' HP wide' + (p.locked ? ' · locked' : '')),
-      actions(button('Move', () => choose({ type: 'move', id }), p.locked),
+      actions(button('Move', () => diagram ? moveNode(id) : choose({ type: 'move', id }), p.locked),
         button('Duplicate', () => choose({ type: 'duplicate', id }), rack().sound.modules.length >= limits.modules)),
       button(p.locked ? 'Unlock placement' : 'Lock placement', () => command({ type: 'lock', id, locked: !p.locked })),
       button('Controls & jacks', () => partList(id)),
       button('Remove…', () => remove(id), p.locked),
+      button(diagram ? 'Show in Rack' : 'Show in Diagram', () => otherView(id)),
+      el('p', revision(module(id))),
     ])
+  }
+  function moveNode(id) {
+    const start = rack().layout.diagram.positions.find(p => p.id === id)
+    const form = el('form')
+    const fields = ['x', 'y'].map(axis => {
+      const field = el('input')
+      field.type = 'number'
+      field.required = true
+      field.step = 'any'
+      field.min = -limits.coordinate
+      field.max = limits.coordinate
+      field.value = start[axis]
+      field.ariaLabel = 'Diagram ' + axis
+      form.append(el('label', field.ariaLabel), field)
+      return field
+    })
+    form.onkeydown = e => {
+      if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return
+      e.preventDefault()
+      const field = fields[Number(['ArrowUp', 'ArrowDown'].includes(e.key))]
+      const delta = ['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : 1
+      field.value = field.valueAsNumber + delta * (e.shiftKey ? 1 : 10)
+    }
+    form.onsubmit = e => {
+      e.preventDefault()
+      command({ type: 'position', id, x: fields[0].valueAsNumber, y: fields[1].valueAsNumber })
+    }
+    form.append(el('p', 'Arrows move 10 px. Hold Shift for 1 px.'), el('button', 'Place node'))
+    show('Move · ' + id, [form])
   }
   function remove(id) {
     const { sound, bindings } = rack()

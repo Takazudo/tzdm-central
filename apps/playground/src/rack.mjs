@@ -1,3 +1,4 @@
+import { connections, diagramFrame, mountDiagram, routeDiagram } from './diagram.mjs'
 import { descriptor, limits } from '@tzdm/contracts/rack-v3'
 import { wiring } from './wire.mjs'
 import { panelParts, reduce } from '@tzdm/editor/commands'
@@ -49,7 +50,10 @@ function position(item, value) {
   const { part: { motion, spec, y }, hit, cap } = item
   const { min, max, taper } = spec
   const fraction = taper === 'log' ? Math.log(value / min) / Math.log(max / min) : (value - min) / (max - min)
-  if (motion.axis === 'y') {
+  if (item.display) {
+    item.display.textContent = valueText(value, spec)
+    hit.style.setProperty('--amount', fraction * 100 + '%')
+  } else if (motion.axis === 'y') {
     const mm = motion.min[1] + (motion.max[1] - motion.min[1]) * fraction - y
     cap.style.top = 'calc(50% + ' + mm + 'em)'
   } else {
@@ -61,19 +65,81 @@ function position(item, value) {
   hit.ariaValueText = valueText(value, spec)
 }
 
-// World coordinates are front-view millimetres. Draw at 10 CSS px/mm, then
-// transform the entire layer so cables, caps and hit targets cannot diverge.
-export function rackView(session, index) {
-  const stage = byId('stage'), world = byId('world')
+// Keep one stage, input controller and transport. Only the current world's
+// controls participate in hit testing, tab order or accessibility navigation.
+export function projections(session, index) {
+  const stage = byId('stage')
+  const rack = projection(session, index, 'rack', byId('world'))
+  const diagram = projection(session, index, 'diagram', document.createElement('div'))
+  const layers = { rack, diagram }
+  let current = rack
+  function render(state) {
+    const next = layers[state.view]
+    const changed = current !== next
+    if (changed) {
+      current.world.querySelector('.selected')?.classList.remove('selected')
+      next.world.classList.toggle('hide-cables', current.world.classList.contains('hide-cables'))
+      current = next
+      stage.replaceChildren(next.world)
+      stage.ariaLabel = (current === rack ? 'Rack' : 'Diagram') + '. Arrows pan, plus and minus zoom, F fits all.'
+    }
+    current.render(state)
+    if (changed) current.resize()
+  }
+  function remember(state) {
+    for (const layer of Object.values(layers)) {
+      if (layer !== current && layer.initialized) layer.render(state)
+      if (layer.initialized) layer.remember(state)
+    }
+  }
+  // An Undo from the other view can also change the hidden layout. Measure
+  // visited layers before the single write, preserving unvisited cameras.
+  function prepare(action, dragging) {
+    const rollback = []
+    const restore = () => rollback.reverse().forEach(fn => fn())
+    try {
+      for (const layer of Object.values(layers)) {
+        if (!layer.initialized || (action.type === 'move' && layer === diagram) ||
+            (action.type === 'position' && layer === rack)) continue
+        const revert = layer.prepare(action, dragging)
+        if (revert) rollback.push(revert)
+      }
+      if (rollback.length) return restore
+    } catch (reason) {
+      restore()
+      throw reason
+    }
+  }
+  new ResizeObserver(() => current.resize()).observe(stage)
+  return {
+    render, remember, prepare,
+    get items() { return current.items },
+    get ports() { return current.ports },
+    get wire() { return current.wire },
+    ...Object.fromEntries(['slot', 'onStage', 'previewLayout', 'navigate', 'fit', 'reveal', 'edgeScroll',
+      'snapshot', 'restore', 'saveCamera', 'actual', 'offset', 'highlight'].map(key =>
+      [key, (...args) => current[key](...args)])),
+  }
+}
+
+// Rack world coordinates are front-view millimetres, Diagram uses pixels.
+// Transform an entire layer so cables and hit targets cannot diverge.
+function projection(session, index, name, world) {
+  const stage = byId('stage')
+  const diagram = name === 'diagram'
+  const unit = diagram ? 1 : 4.5
+  world.id = 'world'
+  world.classList.toggle('diagram', diagram)
   const items = new Map(), ports = new Map()
   // The editor retains the source object across history. Fit follows the
   // viewport for that document only. A v3 file stores a numeric snapshot.
   const views = new WeakMap()
-  let width, height, topology, source, camera, wire, connections
+  let width, height, topology, source, camera, wire, previousEdges, focused
   const faces = new Map()
   let rows, anchors
   // Use identical bounds for the displayed rack and its next autosave.
   function measure(rack) {
+    if (diagram) return diagramFrame(rack, index, source)
     const panels = new Map()
     const rail = rack.sound.modules.length > 0
     const compact = rack.sound.modules.reduce((hp, m) => hp + index.faces[m.variant].hp, 0) <= 20
@@ -112,10 +178,36 @@ export function rackView(session, index) {
     ports.clear()
     // Keep all four sources reachable, including after the last unplug.
     frame = measure(rack)
-    const { compact, stripWidth } = frame
     width = frame.width
     height = frame.height
     rows = frame.rows
+    if (diagram) mountDiagram(world, frame, rack, items, anchors, faces)
+    else mountRack(rack)
+    if (!frame.panels.size) {
+      element('div', 'empty', world).textContent = 'Empty rack · Add a module or choose a lesson'
+    }
+    box(world, 0, 0, diagram ? width / 10 : width, diagram ? height / 10 : height)
+    for (const item of items.values()) if (item.hit.dataset.port) ports.set(item.part.address, item)
+    wire = wiring(world, anchors, width, height, diagram ? routeDiagram(frame) : undefined)
+    previousEdges = null
+    const saved = rack.layout?.cameras[name]
+    const prior = views.get(source)
+    const fitted = prior?.fitted ?? (source.version < 3 && !(diagram && saved &&
+      (saved.zoom !== 1 || saved.panX || saved.panY)))
+    // Read-only legacy racks have no layout, so their pan is session-only.
+    const manual = saved ?? prior?.camera
+    if (!fitted && manual) return set(manual)
+    fit()
+    if (saved && world.isConnected) {
+      const measured = camera
+      queueMicrotask(() => {
+        if (camera === measured && world.isConnected) session.camera(name, measured)
+      })
+    }
+  }
+
+  function mountRack(rack) {
+    const { compact, stripWidth } = frame
     if (frame.panels.size) {
       const strip = element('div', 'rail', world)
       strip.style.width = stripWidth + 'em'
@@ -165,34 +257,18 @@ export function rackView(session, index) {
         })
       }
     }
-    if (!frame.panels.size) {
-      element('div', 'empty', world).textContent = 'Empty rack · Add a module or choose a lesson'
-    }
-    box(world, 0, 0, width, height)
-    for (const item of items.values()) if (item.hit.dataset.port) ports.set(item.part.address, item)
-    wire = wiring(world, anchors, width, height)
-    connections = null
-    const saved = rack.layout?.cameras.rack
-    // Older lessons acquire a placeholder camera during projection. Every
-    // supplied v3 camera is explicit, including centred 1×.
-    const prior = views.get(source)
-    const fitted = prior?.fitted ?? (source.version < 3)
-    // Read-only legacy racks have no layout, so their pan is session-only.
-    const manual = saved ?? prior?.camera
-    if (!fitted && manual) return set(manual)
-    fit()
-    if (saved) {
-      // Publish the measured Fit after the editor finishes opening, so a
-      // save or download includes the visible zoom instead of the placeholder.
-      const measured = camera
-      queueMicrotask(() => {
-        if (camera === measured) session.camera('rack', measured)
-      })
-    }
+  }
+
+  function highlight(id) {
+    if (focused === id) return
+    focused = id
+    for (const p of ports.values()) p.hit.classList.remove('counterpart')
+    wire.highlight(id, ports)
   }
 
   function render({ active, gesture, source: documentSource }) {
-    const key = JSON.stringify([active.version, active.layout?.rack, active.sound.modules.map(m =>
+    const layout = diagram ? [active.layout?.diagram, active.layout?.rack.placements.map(p => p.locked)] : active.layout?.rack
+    const key = JSON.stringify([active.version, layout, active.sound.modules.map(m =>
       [m.id, m.variant, m.revision, m.variantRevision, m.dspRevision])])
     // Each open owns a distinct source, retained through edits and history.
     // A cable-only edit redraws the routes without replacing focused
@@ -202,14 +278,13 @@ export function rackView(session, index) {
       topology = key
       mount(active)
     }
-    const next = JSON.stringify(active.sound.cables)
-    if (connections !== next) {
-      connections = next
+    const next = JSON.stringify([active.sound.cables, active.sound.monitor])
+    if (previousEdges !== next) {
+      previousEdges = next
+      connections(ports, active.sound.cables, active.sound.monitor)
       wire.render(active.sound.cables)
-      for (const [id, item] of ports) {
-        const peer = active.sound.cables.find(c => c.from === id || c.to === id)
-        item.hit.ariaLabel = [item.label, item.reason, peer ? peer.from + ' → ' + peer.to : 'Free'].join(' · ')
-      }
+      focused = undefined
+      highlight(session.state.selection)
     }
     for (const item of items.values()) {
       if (item.part.group !== 'params') continue
@@ -226,14 +301,17 @@ export function rackView(session, index) {
     const moved = new Set()
     for (const [id, panel] of faces) {
       const { node, placement } = panel
-      const p = layout?.placements.find(p => p.id === id) ?? placement
-      const x = p.left * 5.08, y = rows.find(r => r.id === p.row).top
-      const changed = p.left !== placement.left || p.row !== placement.row
+      const origin = frame.panels.get(id)
+      const pos = layout?.positions?.find(p => p.id === id)
+      const p = layout?.placements?.find(p => p.id === id) ?? placement
+      const x = diagram ? (pos ? pos.x - frame.left : origin.x) : p.left * 5.08
+      const y = diagram ? (pos ? pos.y - frame.top : origin.y) : rows.find(r => r.id === p.row).top
+      const changed = x !== origin.x || y !== origin.y
       node.classList.toggle('ghost', moving === id)
       node.classList.toggle('shifted', changed && moving !== id)
       if (panel.x === x && panel.y === y) continue
-      const origin = frame.panels.get(id)
-      node.style.transform = changed ? 'translate(' + (x - origin.x) + 'em,' + (y - origin.y) + 'em)' : ''
+      const u = diagram ? 'px' : 'em'
+      node.style.transform = changed ? 'translate(' + (x - origin.x) + u + ',' + (y - origin.y) + u + ')' : ''
       panel.x = x
       panel.y = y
     }
@@ -241,7 +319,7 @@ export function rackView(session, index) {
       const face = faces.get(module)
       if (!face) continue
       const anchor = anchors.get(address)
-      const x = face.x + part.x, y = face.y + part.y
+      const x = face.x + (anchor.dx ?? part.x), y = face.y + (anchor.dy ?? part.y)
       if (anchor.x === x && anchor.y === y) continue
       moved.add(anchor)
       Object.assign(anchor, { x, y })
@@ -250,8 +328,21 @@ export function rackView(session, index) {
   }
 
   const onStage = point => stage.contains(document.elementFromPoint(point.x, point.y))
+  function offset(point, id) {
+    const panel = faces.get(id)
+    if (!diagram) {
+      const start = slot(point, 0)
+      return start && start.left - panel.placement.left
+    }
+    const rect = panel.node.getBoundingClientRect()
+    return { x: (point.x - rect.x) / camera.zoom, y: (point.y - rect.y) / camera.zoom }
+  }
   function slot(point, offset) {
-    const rect = world.getBoundingClientRect(), scale = camera.zoom * 4.5
+    const rect = world.getBoundingClientRect(), scale = camera.zoom * unit
+    if (diagram) return onStage(point) ? {
+      x: Math.round((point.x - rect.x) / scale - offset.x + frame.left),
+      y: Math.round((point.y - rect.y) / scale - offset.y + frame.top),
+    } : null
     const y = (point.y - rect.y) / scale
     const row = rows.find(r => y >= r.top && y <= r.top + r.h)
     if (!row || !onStage(point)) return null
@@ -272,15 +363,15 @@ export function rackView(session, index) {
     const bound = n => clamp(n, -limits.coordinate, limits.coordinate)
     camera = { zoom: clamp(zoom, limits.minZoom, limits.maxZoom), panX: bound(panX), panY: bound(panY) }
     views.set(source, { fitted, camera })
-    const scale = camera.zoom * 4.5
+    const scale = camera.zoom * unit
     const x = cx + (camera.panX - width / 2) * scale, y = cy + (camera.panY - height / 2) * scale
-    world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale / 10 + ')'
-    byId('scale').textContent = Math.round(camera.zoom * 100) + '%'
-    if (persist && session.state.mode === 'physical') session.camera('rack', camera)
+    world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale / (diagram ? 1 : 10) + ')'
+    if (world.isConnected) byId('scale').textContent = Math.round(camera.zoom * 100) + '%'
+    if (persist && session.state.mode === 'physical') session.camera(name, camera)
   }
   function fittedCamera(bounds) {
     const v = viewport()
-    const zoom = Math.min(v.width / bounds.width, v.height / (bounds.height + 5)) / 4.5
+    const zoom = Math.min(v.width / bounds.width, v.height / (bounds.height + 5)) / unit
     return { zoom: clamp(zoom, limits.minZoom, limits.maxZoom), panX: 0, panY: 0 }
   }
   function fit(persist = false) {
@@ -301,24 +392,25 @@ export function rackView(session, index) {
     frames[depth] = frame
   }
   function prepare(action, dragging = false) {
-    if (!['move', 'add', 'duplicate', 'remove', 'addRow', 'undo', 'redo'].includes(action.type)) return
+    if (!['move', 'position', 'add', 'duplicate', 'remove', 'addRow', 'undo', 'redo'].includes(action.type)) return
     const { active, mode } = session.state
     if (mode !== 'physical') return
     const destination = action.type === 'undo' ? frames[depth - 1] : action.type === 'redo' ? frames[depth + 1]
       : measure(reduce(active, action))
     if (!destination || destination.source !== source || destination === frame) return
-    const previous = active.layout.cameras.rack
+    const previous = active.layout.cameras[name]
     const next = views.get(source).fitted ? fittedCamera(destination)
-      : rebase(destination, action.type === 'move' ? action.id : null, dragging)
-    session.camera('rack', next)
-    return () => session.camera('rack', previous)
+      : rebase(destination, ['move', 'position'].includes(action.type) ? action.id : null, dragging)
+    if (next.zoom === previous.zoom && next.panX === previous.panX && next.panY === previous.panY) return
+    session.camera(name, next)
+    return () => session.camera(name, previous)
   }
   function rebase(destination, target, dragging) {
     // Pan is relative to the centre of the occupied rack. Compensate for
     // changes to the bounds to keep the preview under the releasing finger.
     const { zoom } = camera
-    const panX = camera.panX + (destination.width - width) / 2
-    const panY = camera.panY + (destination.height - height) / 2
+    const panX = camera.panX + (destination.width - width) / 2 + (diagram ? destination.left - frame.left : 0)
+    const panY = camera.panY + (destination.height - height) / 2 + (diagram ? destination.top - frame.top : 0)
     if (dragging) return { zoom, panX, panY }
     const v = viewport()
     let nearest, distance = Infinity
@@ -334,7 +426,7 @@ export function rackView(session, index) {
         distance = d
       }
     }
-    const scale = zoom * 4.5
+    const scale = zoom * unit
     if (nearest && Math.abs(nearest.dx) * scale <= v.width / 2 && Math.abs(nearest.dy) * scale <= v.height / 2)
       return { zoom, panX, panY }
     // An inverse move can take the last visible panel out of the viewport.
@@ -346,10 +438,10 @@ export function rackView(session, index) {
     const { cx, cy } = viewport()
     const rect = stage.getBoundingClientRect()
     const zoom = clamp(camera.zoom * factor, limits.minZoom, limits.maxZoom)
-    const k = (1 / zoom - 1 / camera.zoom) / 4.5
+    const k = (1 / zoom - 1 / camera.zoom) / unit
     set({ zoom,
-      panX: camera.panX + dx / (4.5 * zoom) + (anchor ? (anchor.x - rect.x - cx) * k : 0),
-      panY: camera.panY + dy / (4.5 * zoom) + (anchor ? (anchor.y - rect.y - cy) * k : 0),
+      panX: camera.panX + dx / (unit * zoom) + (anchor ? (anchor.x - rect.x - cx) * k : 0),
+      panY: camera.panY + dy / (unit * zoom) + (anchor ? (anchor.y - rect.y - cy) * k : 0),
     }, false, persist)
   }
   // Keep auto-pan out of the acknowledged document until a real drop.
@@ -360,7 +452,14 @@ export function rackView(session, index) {
       if (p > hi - 24) return -Math.min(8, Math.max(0, end - hi + 24))
       return 0
     }
-    const dx = step(x, r.left, r.right, w.left, placing ? w.left + Math.max(width, ...rows.map(r => r.hp * 5.08)) * camera.zoom * 4.5 : w.right)
+    if (diagram && placing) {
+      const dx = step(x, r.left, r.right, -Infinity, Infinity)
+      const dy = step(y, r.top, r.bottom, -Infinity, Infinity)
+      if (!dx && !dy) return false
+      navigate(dx, dy, 1, undefined, false)
+      return true
+    }
+    const dx = step(x, r.left, r.right, w.left, placing ? w.left + Math.max(width, ...rows.map(r => r.hp * 5.08)) * camera.zoom * unit : w.right)
     const dy = step(y, r.top, r.bottom, w.top, w.bottom)
     if (Math.max(Math.abs(dx), Math.abs(dy)) < .1) return false
     navigate(dx, dy, 1, undefined, false)
@@ -370,14 +469,18 @@ export function rackView(session, index) {
     const rect = hit.getBoundingClientRect(), bounds = stage.getBoundingClientRect(), v = viewport()
     const dx = bounds.x + v.cx - rect.x - rect.width / 2, dy = bounds.y + v.cy - rect.y - rect.height / 2
     if (enlarge || Math.abs(dx) + rect.width / 2 > v.width / 2 || Math.abs(dy) + rect.height / 2 > v.height / 2) {
-      navigate(dx, dy, enlarge ? Math.max(1, 48 / rect.width) : 1, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 })
+      navigate(dx, dy, enlarge ? Math.max(1, 48 / Math.min(rect.width, rect.height)) : 1, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 })
     }
   }
-  new ResizeObserver(() => views.get(source).fitted ? fit(true) : set(camera)).observe(stage)
-  return { items, ports, render, remember, prepare, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
+  function resize() {
+    if (views.get(source)?.fitted) fit(true)
+    else set(camera)
+  }
+  return { items, ports, world, render, remember, prepare, resize, highlight, offset, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
+    get initialized() { return !!frame },
     get wire() { return wire },
     snapshot: () => views.get(source),
     restore: saved => saved.fitted ? fit() : set(saved.camera),
-    saveCamera: () => session.camera('rack', camera),
+    saveCamera: () => session.camera(name, camera),
     actual: () => set({ ...camera, zoom: 1 }, false, true) }
 }

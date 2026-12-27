@@ -41,7 +41,7 @@ async function tip(p, target) {
   return error
 }
 
-async function lifecycle(p, capture) {
+export async function lifecycle(p, capture) {
   await p.click('#scale')
   await p.click('#power')
   await p.waitForFunction(() => window.trace?.peak > 0)
@@ -319,7 +319,7 @@ export async function plugTests(browser, url, wasm, capture) {
 // Instrument the existing observed port only in this browser context. The
 // refusal goes through the actual processor's physical validator. Hold one
 // genuine receipt to inspect the editor while a successful edit is pending.
-function faultInjection() {
+export function faultInjection() {
   window.AudioWorkletNode = class extends AudioWorkletNode {
     constructor(...args) {
       super(...args)

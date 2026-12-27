@@ -1,4 +1,4 @@
-// All geometry stays in the panel's mm coordinate system. Only the short
+// All geometry stays in the active view's world coordinates. Only the short
 // shoulder and the pointer are measured in screen pixels, after transforms.
 function draw(parent, tag, attributes = {}) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag)
@@ -12,31 +12,40 @@ function curve(a, b) {
   return ['M', a.x, a.y, 'C', a.x, slack, b.x, slack, b.x, b.y].join(' ')
 }
 
-function lead(parent, color) {
+function lead(parent, color, route = curve) {
   const outline = draw(parent, 'path', { fill: 'none', stroke: '#111620', 'stroke-width': 2.25 })
   const line = draw(parent, 'path', { fill: 'none', stroke: color, 'stroke-width': 1.25 })
   return { line, update(a, b) {
-    const d = curve(a, b)
+    const d = route(a, b)
     outline.setAttribute('d', d)
     line.setAttribute('d', d)
   } }
 }
 
-export function wiring(world, anchors, width, height) {
+export function wiring(world, anchors, width, height, route) {
   const svg = draw(world, 'svg', { viewBox: [0, 0, width, height].join(' '), class: 'wire', 'aria-hidden': true })
   const routes = new Map()
   let moving, previous
   function render(cables) {
     svg.replaceChildren()
     routes.clear()
+    if (route) {
+      const marker = draw(draw(svg, 'defs'), 'marker', { id: 'arrow', viewBox: '0 0 10 10',
+        markerWidth: 5, markerHeight: 5, refX: 17, refY: 5, orient: 'auto' })
+      draw(marker, 'path', { d: 'M0 0 L10 5 L0 10Z', fill: 'context-stroke' })
+    }
     for (const { id, from, to } of cables) {
       const a = anchors.get(from), b = anchors.get(to)
       const color = a.audio ? '#ffa447' : '#43e5bc'
       const group = draw(svg, 'g', { 'data-cable': id ?? to })
-      const path = lead(group, color)
+      const path = lead(group, color, route)
+      if (route) {
+        group.classList.add(a.audio ? 'audio-lead' : 'cv-lead')
+        path.line.setAttribute('marker-end', 'url(#arrow)')
+      }
       path.update(a, b)
       const rings = []
-      routes.set(id, { group, a, b, line: path.line, update() {
+      routes.set(id ?? to, { group, a, b, line: path.line, update() {
         path.update(a, b)
         for (const { circle, p } of rings) {
           circle.setAttribute('cx', p.x)
@@ -58,7 +67,7 @@ export function wiring(world, anchors, width, height) {
     const matrix = svg.getScreenCTM()
     const scale = matrix.a
     const p = new DOMPoint(x, y).matrixTransform(matrix.inverse())
-    const reach = Math.min(28, 7 * scale), radius = Math.max(5, 1.3 * scale)
+    const reach = Math.min(28, (route ? 28 : 7) * scale), radius = Math.max(5, (route ? 5 : 1.3) * scale)
     const hits = []
     for (const { a, b, line } of routes.values()) {
       for (const end of [a, b]) {
@@ -80,7 +89,7 @@ export function wiring(world, anchors, width, height) {
     previous = routes.get(cable?.id)?.group
     previous?.classList.add('lifted')
     const group = draw(svg, 'g', { class: 'tether' })
-    const path = lead(group, '#fff7d2')
+    const path = lead(group, '#fff7d2', route && ((a, b) => 'M' + a.x + ' ' + a.y + 'L' + b.x + ' ' + b.y))
     const tip = draw(group, 'circle', { r: 2.55, fill: '#fff7d2', stroke: '#17191b', 'stroke-width': .8 })
     moving = group
     return ({ x, y }) => {
@@ -101,5 +110,15 @@ export function wiring(world, anchors, width, height) {
       if (moved.has(route.a) || moved.has(route.b)) route.update()
     }
   }
-  return { render, shoulder, lift, clear, reposition }
+  function highlight(id, ports) {
+    for (const { group, a, b } of routes.values()) {
+      const active = a.id === id || b.id === id
+      group.classList.toggle('traced', active)
+      group.classList.toggle('cycle', !!ports.get(b.id)?.loop)
+      if (active) {
+        ports.get(a.id === id ? b.id : a.id).hit.classList.add('counterpart')
+      }
+    }
+  }
+  return { render, shoulder, lift, clear, reposition, highlight }
 }
