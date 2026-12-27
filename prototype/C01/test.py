@@ -4,7 +4,7 @@ from copy import deepcopy
 from itertools import product
 from math import log
 import json
-from prototype.shared.circuits import check_circuit
+from prototype.shared.circuits import check_circuit, normalized_label
 from prototype.shared.contract import catalog
 from .parts import ROOT, API
 from .revision_tests import revised
@@ -113,12 +113,42 @@ def transitions():
         assert 5.25*20*a/(20*a+10*b+4.7*c)<3.1
 
 
+def switch_legends(rows, manifest):
+    expected = {("P001-A", f"tTIE{i}"): ("HIT", "TIE", "Strike next entry", "Suppress next entry")
+                for i in range(1, 5)}
+    expected.update({
+        ("P001-B", "tONCE"): ("LOOP", "ONCE", "Loop", "Stop after fourth dwell"),
+        ("P004-A", "tREHOME"): ("STAY", "HOME", "Stay at limit", "Reload HOME at limit"),
+        ("P005-A", "tFALL"): ("NORM", "MIRROR", "Normal lookup", "Reverse descending lookup"),
+    })
+    for row in rows:
+        key = row["key"]
+        front = {c["id"]: c for c in manifest[key]}
+        for c in row["controls"]:
+            if c["role"] != "two-state toggle":
+                continue
+            ref = c["id"]
+            first, second, opened, grounded = expected.pop((key, ref))
+            assert c["states"] == front[ref]["states"] == [first, second]
+            assert all(1 <= len(s) <= 7 for s in c["states"])
+            assert normalized_label(first) != normalized_label(second)
+            assert c["range"] == "Two maintained throws, first at open sense, second grounded"
+            assert c["function"] == grounded + (f" from step {ref[-1]}" if ref.startswith("tTIE") else "")
+            description = f"{first} → {second} ({opened} → {grounded})"
+            assert description in (ROOT / f"{key}.md").read_text()
+    assert not expected
+    print("PASS · 7 open-to-grounded legend pairs with full meanings")
+
+
 def proposals():
     rows=json.loads((ROOT/"records.json").read_text())
     plans=json.loads((ROOT/"recipes.json").read_text())
     manifest=json.loads((ROOT/"interfaces.json").read_text())
     assert len(rows)==len(plans)==len(manifest)==15
     expected=catalog()[1]
+    assert sum(len(row['controls']) for row in rows)==199
+    assert sum(row['population']['fitted'] for row in rows)==2960
+    switch_legends(rows, manifest)
     revised(rows,plans)
     totals=[172,188,196,190,202,210,180,211,202,173,184,184,209,236,223]
     for row,total in zip(rows,totals,strict=True):
