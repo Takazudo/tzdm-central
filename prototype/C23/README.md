@@ -26,7 +26,7 @@ Choose a version to read its patch, simultaneous events, calculations, failure t
 
 Keep the source ID if shortening a legend. Up and down are physical switch positions. Swap track terminals 1 and 3 on inverted faders to retain the upward action. Lamps show the selected stage, including the parked fourth address on the analog instruments. No separate indicators, rods, optional fittings, alternates, sockets or DNP items are assumed.
 
-Regenerate with `python3 -B prototype/C23/build.py` from the project root. This calls the shared recipe API and reuses the reviewed C01 storage identity and C22 part, interface and wiring helpers. The event cases and circuit obligations live here. Run these checks on generated files.
+Regenerate with `python3 -B prototype/C23/build.py` from the project root. This calls the shared recipe API and reuses the reviewed C01 storage identity and C22 part, interface and wiring helpers. The event cases and circuit obligations live here. With the [panel dependencies](../panel-tools/README.md) installed, pass `--panel` to test.py to check part profiles and directed signal paths for D23. Run these checks on generated files.
 
 ```sh
 python3 -B prototype/C23/build.py --check

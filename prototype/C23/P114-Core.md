@@ -26,6 +26,19 @@ Keep an untouched slot between two moving weights. Read x before computing y = x
 
 ```mermaid
 flowchart LR
+  I["IN buffer and SAR"] --> X["Interpolate or bypass"]
+  V["DUB1–5 · ADC0–4"] --> X
+  H["HOLD"] --> X
+  T["CLK and RST · lap state"] --> R["Read slot before replacing"]
+  R --> D["DAC B ×2 · OLD"]
+  R --> X --> A["DAC A ×2 · LOOP"]
+  X -->|commit on success| R
+```
+
+### Board interfaces
+
+```mermaid
+flowchart LR
   rack["Rear · Reject reverse power"]
   time["Rear · Choose the active lane"]
   sense["Front · Condition patch inputs"]

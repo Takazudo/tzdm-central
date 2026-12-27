@@ -25,6 +25,20 @@ Change one tail with LOAD patched. LOAD high tracks IN in the current cell after
 
 ```mermaid
 flowchart LR
+  I["IN buffer"] --> S["Four gated 1.5 kΩ feeds"] --> C["Four 100 nF cells"]
+  C --> F["Four local followers"] --> O["CELL1–4"]
+  F --> B["LOSS1–4 tracks and followers"] -->|1 MΩ each| C
+  F --> M["Read switches"] --> R["READ"]
+  T["CLK and RST · wheel"] --> M
+  T --> G["One-hot after blank"] --> S
+  L["LOAD"] --> G
+  T --> Z["Four 10 kΩ dumps"] --> C
+```
+
+### Board interfaces
+
+```mermaid
+flowchart LR
   rack["Rear · Reject reverse power"]
   time["Rear · Choose the active lane"]
   sense["Front · Condition patch inputs"]

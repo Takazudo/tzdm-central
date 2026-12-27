@@ -26,6 +26,18 @@ Drop one gain without silencing its old reply. Read old[i] or zero if invalid. P
 
 ```mermaid
 flowchart LR
+  I["IN1–4 · buffers"] --> F["GAIN1–4 dividers"] --> M["One active switch"]
+  M --> S["SAR sample"] --> A["New word"] --> N["DAC A ×2 · NOW"]
+  R["Four slots and valid flags"] -->|read first| P["Old or zero"] --> L["DAC B ×2 · LAST"]
+  A --> W["Commit after paired output"] --> R
+  T["CLK and RST · scheduler"] --> M
+  T --> R
+```
+
+### Board interfaces
+
+```mermaid
+flowchart LR
   rack["Rear · Reject reverse power"]
   time["Rear · Choose the active lane"]
   sense["Front · Condition patch inputs"]

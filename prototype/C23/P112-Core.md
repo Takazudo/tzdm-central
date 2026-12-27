@@ -26,6 +26,20 @@ Disarm a written note while sliding its live reference. Prime all five slots fro
 
 ```mermaid
 flowchart LR
+  V["V1–5 tracks"] --> L["Live switches"] --> Y["LIVE"]
+  V --> S["Independent reset and write bank"]
+  P["PEN buffer"] --> S --> Q["SAR"]
+  Q --> B["Five-word prime"] -->|all or none| M["Five cells"]
+  Q --> W["Write decision"] --> M --> D["DAC A ×2 · COPY"]
+  I["INK1–5"] --> W
+  T["CLK and RST"] --> L
+  T --> S
+```
+
+### Board interfaces
+
+```mermaid
+flowchart LR
   rack["Rear · Reject reverse power"]
   time["Rear · Choose the active lane"]
   sense["Front · Condition patch inputs"]

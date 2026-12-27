@@ -222,6 +222,69 @@ def table(headers,rows):
     return "\n".join([line(headers),line(["---"]*len(headers)),*(line(values) for values in rows)])
 
 
+def event_flow(b):
+    """Show the decision points within the mixed-signal block independently of the board graph."""
+    detail={
+        111:[
+            'I["IN1–4 · buffers"] --> F["GAIN1–4 dividers"] --> M["One active switch"]',
+            'M --> S["SAR sample"] --> A["New word"] --> N["DAC A ×2 · NOW"]',
+            'R["Four slots and valid flags"] -->|read first| P["Old or zero"] --> L["DAC B ×2 · LAST"]',
+            'A --> W["Commit after paired output"] --> R',
+            'T["CLK and RST · scheduler"] --> M',
+            'T --> R'],
+        112:[
+            'V["V1–5 tracks"] --> L["Live switches"] --> Y["LIVE"]',
+            'V --> S["Independent reset and write bank"]',
+            'P["PEN buffer"] --> S --> Q["SAR"]',
+            'Q --> B["Five-word prime"] -->|all or none| M["Five cells"]',
+            'Q --> W["Write decision"] --> M --> D["DAC A ×2 · COPY"]',
+            'I["INK1–5"] --> W',
+            'T["CLK and RST"] --> L',
+            'T --> S'],
+        113:[
+            'I["IN buffer"] --> S["Four gated 1.5 kΩ feeds"] --> C["Four 100 nF cells"]',
+            'C --> F["Four local followers"] --> O["CELL1–4"]',
+            'F --> B["LOSS1–4 tracks and followers"] -->|1 MΩ each| C',
+            'F --> M["Read switches"] --> R["READ"]',
+            'T["CLK and RST · wheel"] --> M',
+            'T --> G["One-hot after blank"] --> S',
+            'L["LOAD"] --> G',
+            'T --> Z["Four 10 kΩ dumps"] --> C'],
+        114:[
+            'I["IN buffer and SAR"] --> X["Interpolate or bypass"]',
+            'V["DUB1–5 · ADC0–4"] --> X',
+            'H["HOLD"] --> X',
+            'T["CLK and RST · lap state"] --> R["Read slot before replacing"]',
+            'R --> D["DAC B ×2 · OLD"]',
+            'R --> X --> A["DAC A ×2 · LOOP"]',
+            'X -->|commit on success| R'],
+        115:[
+            'T["CLK and RST"] --> B["Break and select"] --> M["Read bank"] --> Y["SCAN"]',
+            'O["OPEN1–4"] --> P["Threshold selector"] --> R["RC crossing and done latch"]',
+            'B --> P',
+            'R --> G["TRACK during valid aperture"]',
+            'G --> S["One selected charge gate"]',
+            'I["IN follower"] --> S --> C["Four 100 nF cells and followers"] --> H["H1–4"]',
+            'C --> M',
+            'G -->|fall| Q["Timer and startup mask"] --> Z["SHUT"]'],
+    }[b.num]
+    if b.num==115 and not b.a:
+        detail.append('B -->|after blank| R')
+    changes={
+        "P111-A":['K["KEEP1–4"] -->|inhibit write only| W'],
+        "P111-B":['N -->|plus| X["Difference amplifier"]','L -->|minus| X --> U["DIFF"]'],
+        "P112-A":['C["WIPE latch"] -->|choose current track| S','C -->|priority| W'],
+        "P112-B":['W -->|successful PEN commit| E["WROTE"]'],
+        "P113-A":['A["DRY"] -->|veto| G','A -->|force| Z'],
+        "P113-B":['F -->|four 51 kΩ arms| A["MEAN follower"]'],
+        "P114-A":['U["UNDO"] --> B["Boundary snapshot restore"] --> R','B -->|protect restored pass| X'],
+        "P114-B":['E["ODD"] --> T','T -->|even lap veto| X'],
+        "P115-A":['B -->|after blank| L["LAG threshold and delay latch"] -->|if beat remains| R'],
+        "P115-B":['G --> A["AIR buffer"]'],
+    }
+    return "\n".join(["```mermaid","flowchart LR",*("  "+x for x in detail+changes.get(b.key,[])),"```"])
+
+
 def report(r,b):
     key=r["key"]
     r["behavior"]=behavior(b)
@@ -232,7 +295,7 @@ def report(r,b):
     out=[f"# {key} · {NAMES[b.num]}", "**Proposal on physical hold. Hardware tests NOT RUN.** One population for Compact and Play.",
          r["patch"],"## Playing states",b.details["gesture"]+". "+b.details["state"],
          table(["Event","Response"],((k.replace("_"," ").capitalize(),v) for k,v in r["behavior"].items() if v)),
-         "## Signal flow"]
+         "## Signal flow",event_flow(b),"### Board interfaces"]
     mermaid=["```mermaid","flowchart LR"]
     for block in d["blocks"]:
         mermaid.append(f'  {block["id"]}["{block["board"]} · {block["purpose"]}"]')
@@ -280,7 +343,7 @@ Choose a version to read its patch, simultaneous events, calculations, failure t
 
 Keep the source ID if shortening a legend. Up and down are physical switch positions. Swap track terminals 1 and 3 on inverted faders to retain the upward action. Lamps show the selected stage, including the parked fourth address on the analog instruments. No separate indicators, rods, optional fittings, alternates, sockets or DNP items are assumed.
 
-Regenerate with `python3 -B prototype/C23/build.py` from the project root. This calls the shared recipe API and reuses the reviewed C01 storage identity and C22 part, interface and wiring helpers. The event cases and circuit obligations live here. Run these checks on generated files.
+Regenerate with `python3 -B prototype/C23/build.py` from the project root. This calls the shared recipe API and reuses the reviewed C01 storage identity and C22 part, interface and wiring helpers. The event cases and circuit obligations live here. With the [panel dependencies](../panel-tools/README.md) installed, pass `--panel` to test.py to check part profiles and directed signal paths for D23. Run these checks on generated files.
 
 ```sh
 python3 -B prototype/C23/build.py --check
