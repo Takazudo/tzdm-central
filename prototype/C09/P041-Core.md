@@ -89,7 +89,7 @@ Legends retain their source text. Only centre clicks are signed. Switch legends 
 | sSOFT | SOFT | unipolar fader | live | Lengthen both seam transitions | 44…1000 µs nominal | Live position, up increases | High impedance wiper follower | Red tracks manual wiper. External modulation excluded | frontsSOFT.panel |
 | kLEVEL | LEVEL | continuous | secondary | Raise insert gain from silence to unity | 0…1 travel | Live position, clockwise increases | High impedance wiper follower | — | partkLEVEL |
 | bSHIFT | SHIFT | centre click | secondary | Move the rising threshold through zero | ±108 mV nominal | Centre click targets zero, verify click error | High impedance wiper follower | — | frontbSHIFT.panel |
-| iA | A | input | patch | Listen between windows. Also time the edits unless TRIG replaces that duty | ±3 V audio, DC coupled | 0 V | 1 MΩ tip, 4.7 kΩ protection | — | frontiA.panel |
+| iA | A | input | patch | Listen between windows. Also time the edits | ±3 V audio, DC coupled | 0 V | 1 MΩ tip, 4.7 kΩ protection | — | frontiA.panel |
 | iB | B | input | patch | Supply the insert before LEVEL | ±3 V audio, DC coupled | 0 V | 1 MΩ tip, 4.7 kΩ protection | — | frontiB.panel |
 | iW-CV | W-CV | input | patch | Add to WIDTH before the period product | ±5 V, 1 V adds 20 points | 0 V | 1 MΩ tip, 4.7 kΩ protection | — | frontiW-CV.panel |
 | oJOIN | JOIN | output | patch | Emit the splice | ±6 V design ceiling | Zero for silence after settling, allow offset | 1.5 kΩ source into ≥100 kΩ, ≤1 nF | — | frontoJOIN.panel |

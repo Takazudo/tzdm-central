@@ -4,6 +4,7 @@ from copy import deepcopy
 from math import atan, degrees, pi, tan, tanh
 import csv
 import json
+import re
 
 from prototype.shared.circuits import check_circuit
 from prototype.shared.contract import catalog
@@ -19,10 +20,21 @@ def reject(call):
     raise AssertionError("invalid record accepted")
 
 
+def input_descriptions(manifest):
+    # A and IN only yield part of their role when the extra jack is fitted.
+    for family, source, jack in (("P041", "iA", "TRIG"), ("P043", "iIN", "SPLIT")):
+        for variant in ("Core", "A", "B"):
+            key = f"{family}-{variant}"
+            functions = {c["id"]: c["function"] for c in manifest[key]}
+            mentions_jack = re.search(rf"\b{jack}\b", functions[source], re.I) is not None
+            assert mentions_jack == ("i" + jack in functions), key
+
+
 def accounting():
     rows = json.loads((ROOT/"records.json").read_text())
     plans = json.loads((ROOT/"recipes.json").read_text())
     manifest = json.loads((ROOT/"interfaces.json").read_text())
+    input_descriptions(manifest)
     identities = catalog()[1]
     assert len(rows) == len(plans) == len(manifest) == 15
     assert set(plans) == set(manifest) == {row["key"] for row in rows}
