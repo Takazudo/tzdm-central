@@ -1,0 +1,18 @@
+# Drawing review
+
+Writer inspection against the [3U panel conventions](../../doc/src/content/docs/architecture/panels.mdx) and [dimensions](../../doc/src/content/docs/architecture/dimensions.mdx). Circuit basis [06c6481](https://github.com/Takazudo/tzdm-central/tree/06c6481e95793f384afab65f37e319f8b116bcd6/prototype/C14). Independent review is still required. The [comparison ledger](choices.md) links to the exact silhouettes, captions, roles, proposal dimensions, paired tasks, separations and rejection measurements. All hands, prints and hardware remain untested.
+
+## What to inspect
+
+* **P066** follows the narrow SH stack, keeping the left sockets beside the right hand. FOLDED reads FOLD. The WIDE pair uses upper 1 and lower 2. The extra socket on B belongs below SHIFT or outside it, never between the melody and FOLD. In Compact A the first comparison placed SHIFT level with FINE. Spreading the sockets from 25 to 28 mm pitch separates the two captions.
+* **P067** uses a close CATCH and EXTRA pair in Compact and the opposed spacing of AR in Play. SLIDE is below the tracks, with FIFTH between their upper ends in Play A. Its UNI and 5TH labels bracket the lever. PAUSE in Play B drops between the pitch leads. An earlier x of 17 mm obscured MATE, so the gate moved to 14 mm. HELD stays an output during pause.
+* **P068** uses MIX4's contiguous order without its pitch exception. The two intermediate settings can cross independently at LOW and HIGH. SMTH is the short SMOOTH legend. BACK beyond END risks being read as a fifth time point. The gap in Compact and the lower starting height in Play separate this return control. HOLD in B stays beside CV. The slower reading with oblique leads still needs a trial.
+* **P069** pairs ROOT with TRIM like the SEL-V fader and shaft pair. GRID reads 12 above 6, with no centre state. In Compact A the stagger retains NOTE, SNAP, TUNED and ERROR in order. B replaces PULL with UP and DOWN. Check both directions at the lower track ends where a hand reaches for GRID.
+* **P070** follows the VCF alignment of the related control and input in Compact. Read each lane vertically through its return. Output names step to the right of the dangling input leads. FREE is higher than the three outputs to avoid a fourth lane reading. In B the nearby CAP cable needs particular attention. Play moves all sources left and leaves the outputs under the weights.
+* **P070-A hold** applies to both groups of controls. With the lower A centred at +5.4 mm, its ink starts at +4.612 mm. The moving tip reaches +3.2 + 1.4 mm. Increasing width cannot recover the missing 0.038 mm. Request a two-or-more-character priority caption from the circuit owner and check the regenerated states against the actual throw. Do not move or reduce the lettering independently.
+
+## Scale and evidence
+
+The local panel comparison at `/compare/` uses the existing Graphite CSS and 15 checked 3U references. Compare each version in sequence in bare, cut, plugged and print modes. At 4 px/mm expect a 514 px panel, 600 px print sheet and a horizontally scrolling rail without page overflow. Inspect both the exposed zero ticks and the opaque cable diagnostics. The paired SVG paths in each guide give the exact material inspected. The [study assumptions](../panel-tools/README.md) apply to both candidates.
+
+On this circuit basis the 14 complete pairs passed the generator and returned no covered control captions in the vertical model. The downward leads can still cover lower plugs and the bottom module title. Fan long leads outside the stack and repeat the insertion order before accepting the grouping. The table values describe a particular arrangement. They do not bound all possible panels.
