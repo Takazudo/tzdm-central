@@ -110,3 +110,17 @@ A proposed 100 mA total post-converter budget includes the 0.32 mA closed switch
 * **Slider.** PTL30-10R0-103B2, PTL Rev. 10/19 page 4 Circuit, B positive and E negative. L is unused. The 2.2 kΩ return gives 1.14 mA at 2.5 V and 2.27 mA at 5 V. BAV99 carries reverse current. Check brightness, meter recovery, wiper noise and amplifier headroom. For discrete positions use dead bands. A signed pot's click is a mechanical cue, never a guaranteed zero.
 * **Clip.** The bipolar window needs its own comparator package and bypass on **both** rails. The 100 kΩ pair halves the signal and 10/(12.1+10) of each rail sets the window. Ideal thresholds are ±10.23 V at ±11.3 V. With assumed LED drop 2 V and collector drop 0.2 V, current ≈ (22.6 − 2 − 0.2)/8200 = 2.49 mA. Check visible contrast through the rod, clipping polarity, supply imbalance and ground disturbance. Do not pool this package with the single-supply gate.
 * **Stack and assembly.** Never count a SWD header as a stack mate. The user-facing jack set, lamp rods, toggle rings, separate leads and mechanical hardware need their own ledger. Check samples for ground contact, switch direction and shroud keying, then measure cable protrusion, component temperature and loaded behavior. All remain separate from any authorization to build.
+
+## Open source review · 27 December 2026
+
+All 59 order codes have a dated identity record. Eleven lack a qualifying primary claim in the pinned evidence. The following follow-ups are leads for an owner refresh. They do not promote an existing verdict.
+
+| Open identity | What the lookup established | Remaining check |
+| --- | --- | --- |
+| PM254V-11-03-H85 | [XFCN model page](https://www.xfconn.com/index.php?a=index&aid=1956&c=View&m=home), description and dimensions, names the three-position 8.5 mm body | Retain a revisioned drawing, verify engagement against the hanxia plug at worst tolerance |
+| BAV99,215 | [Nexperia ordering table](https://www.nexperia.com/products/diodes/switching-diodes/serie/bav99-series/) includes the exact reel suffix | Reconcile the current device sheet, current limits and lead diagram with the mirrored owner source |
+| FNR4030S100MT and FNR4030S4R7MT | Search surfaced both model rows in the [Changjiang NR table](https://www.cjiang.com.cn/En_Pr_de_gci_9.html) | Retain the actual specification and check the saturation definition, permitted rise and DC bias for the switching waveforms |
+| HYCW-PJ301CM-146B, IDC2.54-01-05PZS, HX PZ2.54-1x3P TP-YQ and SMTSO30120CTJ-B | [Jack](https://www.lcsc.com/product-detail/C56407603.html), [header](https://www.lcsc.com/product-detail/C7501626.html), [plug](https://www.lcsc.com/product-detail/C41417360.html) and [spacer](https://jlcpcb.com/partdetail/Sinhoo-SMTSO30120CTJB/C5138292) listings establish supplier leads | Obtain exact manufacturer drawings, compare contact order, mating depth, load and trim hardware |
+| 1206L016WR, TS-1187A-B-A-B and 2MS1T1B1M2QES-5 | Exact primary electrical evidence remains unresolved after family and part-number searches | Obtain the PTC temperature chart, button contact diagram and toggle throw direction. Check actual service current and contact behavior |
+
+For every role, follow the supplier link and locator in the register before considering a new source. Never use the count on a catalog page as assembly evidence. Retain source updates through the [circuit workflow](../../circuit/WORKFLOW.md) with the appropriate owner.
