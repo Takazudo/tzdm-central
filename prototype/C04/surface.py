@@ -23,9 +23,9 @@ PORTS = dict(HIT="Launch the bounce", STOP="Cancel echoes and erase accent", BOO
 FIELDS = dict(GAP=("Set first interval","40…500 ms"),RATIO=("Multiply each gap","0.25…0.90"),
     LOSS=("Remove a fraction on transfer","0…100%"),FLOOR=("Shortest allowed interval","10…100 ms"),
     REST=("Recovery for drum ","20…2000 ms"), WIDTH=("Pulse length","1…10 ms"),
-    AMT=("Weight lane ","0…≈1.36 V per hit"),LEAK=("Drain stored charge","off…100 ms nominal time constant"),
+    AMT=("Weight lane ","0…≈1.71 V per hit"),LEAK=("Drain stored charge","off…100 ms nominal time constant"),
     LINE=("Fire threshold","2.5…5 V"),WARN=("Warning fraction","25…75% of LINE"),
-    WAIT=("Silence threshold at zero edit","≈58…209 ms"), DEPTH=("Scale and invert EDIT","−1…0…+1"),
+    WAIT=("Silence threshold at zero edit","≈70…260 ms"), DEPTH=("Scale and invert EDIT","−1…0…+1"),
     RATE=("Increase fill tempo","≈5…10 Hz"),LONG=("Add a further timeout","≈51…202 ms"),
     TRIM=("Keep start of reply","0…100%"),SIZE=("Set time multiplier before STRCH","0.5…1.5×"))
 CV = {"BOOST":"0…5 V", "STRCH":"0…5 V", "EDIT":"−1…+1 V"}

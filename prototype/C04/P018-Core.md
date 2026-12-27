@@ -26,8 +26,8 @@ Legends preserve the source labels. Toggle captions run from open to grounded se
 | Source | Legend | Role | Priority | Action | Span | Normal | Load | Lamp or throws | Part | Instance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | kLINE | LINE | continuous | live | Fire threshold | 2.5…5 V | As set, clockwise increases | Buffered wiper | — | PTV09A-4025F-B104 | kLINE.panel |
-| sAMTA | AMTA | unipolar fader | live | Weight lane A | 0…≈1.36 V per hit | As set, upward increases | Buffered wiper | Integral red follows wiper, L open | PTL30-10R0-103B2 | sAMTA.panel |
-| sAMTB | AMTB | unipolar fader | live | Weight lane B | 0…≈1.36 V per hit | As set, upward increases | Buffered wiper | Integral red follows wiper, L open | PTL30-10R0-103B2 | sAMTB.panel |
+| sAMTA | AMTA | unipolar fader | live | Weight lane A | 0…≈1.71 V per hit | As set, upward increases | Buffered wiper | Integral red follows wiper, L open | PTL30-10R0-103B2 | sAMTA.panel |
+| sAMTB | AMTB | unipolar fader | live | Weight lane B | 0…≈1.71 V per hit | As set, upward increases | Buffered wiper | Integral red follows wiper, L open | PTL30-10R0-103B2 | sAMTB.panel |
 | sLEAK | LEAK | unipolar fader | live | Drain stored charge | off…100 ms nominal time constant | As set, upward increases | Buffered wiper | Red shows drainage demand | PTL30-10R0-103B2 | partsLEAK |
 | iA | A | input | patch | Deliver one A packet | 0…5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ receiver leg | — | HYCW-PJ301CM-146B | iA.panel |
 | iB | B | input | patch | Deliver one B packet | 0…5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ receiver leg | — | HYCW-PJ301CM-146B | iB.panel |
@@ -61,7 +61,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | rack | Derive protected rails | Shrouded input, two diode/PTC paths, logic regulator and precision reference | 27 |
 | hands | Read LINE, AMTA, AMTB, LEAK, A, B, RESET | Ground normals, buffered tracks, lamp servos and hysteretic edge receivers | 43 |
-| path | Sum signed currents and bleed stored charge | OTA pair with dump switches, virtual ground store and threshold detection | 33 |
+| path | Sum signed currents and bleed stored charge | OTA pair with dump switches, virtual ground store and threshold detection | 35 |
 | time | Admit edge packets outside reset | Schmitt gates, positive-edge registers and non-retriggerable dual timers | 42 |
 | send | Drive LEVEL, FIRE | Unity gate buffers and split feedback DC driver | 11 |
 
@@ -97,7 +97,7 @@ Pass condition. One FIRE during B. LEVEL below 50 mV by the end of blanking. No 
 
 ## Channel allocation
 
-156 proposed fitted parts. Assembly route unresolved on all 117 groups. Further sourcing or qualification gaps on C151161, C17590043, C2167479, C2500, C41417360, C47546, C541850, C56407603, C7501626. See ledger for specific limits and resolution.
+158 proposed fitted parts. Assembly route unresolved on all 119 groups. Further sourcing or qualification gaps on C151161, C17590043, C2167479, C2500, C41417360, C47546, C541850, C56407603, C7501626. See ledger for specific limits and resolution.
 
 | Package | MPN | Allocated pin groups | Parked pin groups | Bypass |
 | --- | --- | --- | --- | --- |
@@ -109,23 +109,23 @@ Pass condition. One FIRE during B. LEVEL below 50 mV by the end of blanking. No 
 | pool.front.cmp.1 | LM393BIPWR | 1/2/3 hands/iA plus conditioned tip, minus CREF, collector 5 V logic · 7/6/5 hands/iB plus conditioned tip, minus CREF, collector 5 V logic | — | pool.front.cmp.1.VCC |
 | pool.front.cmp.2 | LM393BIPWR | 1/2/3 hands/iRESET plus conditioned tip, minus CREF, collector 5 V logic | 7/6/5 plus ground, minus CREF, collector open | pool.front.cmp.2.VCC |
 | handsamp1 | OPA4197IPWR | 1/2/3 AMTA from + AMTA wiper and − AMTA unity feedback · 7/6/5 AMTB from + AMTB wiper and − AMTB unity feedback · 8/9/10 LEAK B from + LEAK wiper and − LEAK E · 14/13/12 LEAK from + LEAK wiper and − LEAK unity feedback | — | handsamp1VCC, handsamp1VEE |
-| timenand1 | SN74HC132PWR | 1/2/3 notPOR = NAND(POR, POR) · 4/5/6 notRESET = NAND(RESET, RESET) · 9/10/8 STOP = NAND(POR, notRESET) · 12/13/11 RUN = NAND(STOP, STOP) | — | timenand15V |
-| timenand2 | SN74HC132PWR | 1/2/3 N5 = NAND(RUN, notFIRE) · 4/5/6 N6 = NAND(above, above) · 9/10/8 aboveClean = NAND(N6, N6) · 12/13/11 notFIREackRC = NAND(FIREackRC, FIREackRC) | — | timenand25V |
-| timenand3 | SN74HC132PWR | 1/2/3 FIREack = NAND(notFIREackRC, notFIREackRC) · 4/5/6 notFIREack = NAND(FIREack, FIREack) · 9/10/8 N11 = NAND(RUN, notFIREack) · 12/13/11 notN11 = NAND(N11, N11) | — | timenand35V |
-| timenand4 | SN74HC132PWR | 1/2/3 N13 = NAND(A, A) · 4/5/6 AClean = NAND(N13, N13) · 9/10/8 notpacketAackRC = NAND(packetAackRC, packetAackRC) · 12/13/11 packetAack = NAND(notpacketAackRC, notpacketAackRC) | — | timenand45V |
-| timenand5 | SN74HC132PWR | 1/2/3 notN5 = NAND(N5, N5) · 4/5/6 notpacketAack = NAND(packetAack, packetAack) · 9/10/8 N19 = NAND(notN5, notpacketAack) · 12/13/11 notN19 = NAND(N19, N19) | — | timenand55V |
-| timenand6 | SN74HC132PWR | 1/2/3 N21 = NAND(RUN, notN19) · 4/5/6 notN21 = NAND(N21, N21) · 9/10/8 N23 = NAND(packetA, notN5) · 12/13/11 notN23 = NAND(N23, N23) | — | timenand65V |
-| timenand7 | SN74HC132PWR | 1/2/3 N25 = NAND(B, B) · 4/5/6 BClean = NAND(N25, N25) · 9/10/8 notpacketBackRC = NAND(packetBackRC, packetBackRC) · 12/13/11 packetBack = NAND(notpacketBackRC, notpacketBackRC) | — | timenand75V |
-| timenand8 | SN74HC132PWR | 1/2/3 notpacketBack = NAND(packetBack, packetBack) · 4/5/6 N30 = NAND(notN5, notpacketBack) · 9/10/8 notN30 = NAND(N30, N30) · 12/13/11 N32 = NAND(RUN, notN30) | — | timenand85V |
-| timenand9 | SN74HC132PWR | 1/2/3 notN32 = NAND(N32, N32) · 4/5/6 N34 = NAND(packetB, notN5) · 9/10/8 notN34 = NAND(N34, N34) | 12/13/11 Both inputs grounded, Y open | timenand95V |
+| timenand1 | SN74HC132PWR | 1/2/3 notRESET = NAND(RESET, RESET) · 4/5/6 STOP = NAND(POR, notRESET) · 9/10/8 RUN = NAND(STOP, STOP) · 12/13/11 N4 = NAND(RUN, notFIRE) | — | timenand15V |
+| timenand2 | SN74HC132PWR | 1/2/3 N5 = NAND(above, above) · 4/5/6 aboveClean = NAND(N5, N5) · 9/10/8 notFIREackRC = NAND(FIREackRC, FIREackRC) · 12/13/11 FIREack = NAND(notFIREackRC, notFIREackRC) | — | timenand25V |
+| timenand3 | SN74HC132PWR | 1/2/3 notFIREack = NAND(FIREack, FIREack) · 4/5/6 N10 = NAND(RUN, notFIREack) · 9/10/8 notN10 = NAND(N10, N10) · 12/13/11 N12 = NAND(A, A) | — | timenand35V |
+| timenand4 | SN74HC132PWR | 1/2/3 AClean = NAND(N12, N12) · 4/5/6 notpacketAackRC = NAND(packetAackRC, packetAackRC) · 9/10/8 packetAack = NAND(notpacketAackRC, notpacketAackRC) · 12/13/11 notN4 = NAND(N4, N4) | — | timenand45V |
+| timenand5 | SN74HC132PWR | 1/2/3 notpacketAack = NAND(packetAack, packetAack) · 4/5/6 N18 = NAND(notN4, notpacketAack) · 9/10/8 notN18 = NAND(N18, N18) · 12/13/11 N20 = NAND(RUN, notN18) | — | timenand55V |
+| timenand6 | SN74HC132PWR | 1/2/3 notN20 = NAND(N20, N20) · 4/5/6 N22 = NAND(packetA, notN4) · 9/10/8 notN22 = NAND(N22, N22) · 12/13/11 N24 = NAND(B, B) | — | timenand65V |
+| timenand7 | SN74HC132PWR | 1/2/3 BClean = NAND(N24, N24) · 4/5/6 notpacketBackRC = NAND(packetBackRC, packetBackRC) · 9/10/8 packetBack = NAND(notpacketBackRC, notpacketBackRC) · 12/13/11 notpacketBack = NAND(packetBack, packetBack) | — | timenand75V |
+| timenand8 | SN74HC132PWR | 1/2/3 N29 = NAND(notN4, notpacketBack) · 4/5/6 notN29 = NAND(N29, N29) · 9/10/8 N31 = NAND(RUN, notN29) · 12/13/11 notN31 = NAND(N31, N31) | — | timenand85V |
+| timenand9 | SN74HC132PWR | 1/2/3 N33 = NAND(packetB, notN4) · 4/5/6 notN33 = NAND(N33, N33) | 9/10/8 Both inputs grounded, Y open · 12/13/11 Both inputs grounded, Y open | timenand95V |
 | pathamp1 | OPA4197IPWR | 1/2/3 tripDrive from + tripDriveNode and − tripDrive unity feedback · 7/6/5 LEVEL from + GND and − LEVELSum | 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | pathamp1VCC, pathamp1VEE |
 | pathcmp1 | LM393BIPWR | 1/2/3 above open collector, + LEVEL and − tripDrive | 7/6/5 plus ground, minus +REF, output isolated | pathcmp1VCC |
-| timeff1 | SN74HC74PWR | 1/2/3/4/5/6 FIREReq samples 5V on aboveClean rise. /CLR notN11, /PRE high, complement notFIREReq · 13/12/11/10/9/8 packetAReq samples 5V on AClean rise. /CLR notN21, /PRE high, complement notpacketAReq | — | timeff15V |
-| timeff2 | SN74HC74PWR | 1/2/3/4/5/6 packetBReq samples 5V on BClean rise. /CLR notN32, /PRE high, complement notpacketBReq | 13/12/11/10/9/8 D and clock grounded, preset and clear high, outputs open | timeff25V |
+| timeff1 | SN74HC74PWR | 1/2/3/4/5/6 FIREReq samples 5V on aboveClean rise. /CLR notN10, /PRE high, complement notFIREReq · 13/12/11/10/9/8 packetAReq samples 5V on AClean rise. /CLR notN20, /PRE high, complement notpacketAReq | — | timeff15V |
+| timeff2 | SN74HC74PWR | 1/2/3/4/5/6 packetBReq samples 5V on BClean rise. /CLR notN31, /PRE high, complement notpacketBReq | 13/12/11/10/9/8 D and clock grounded, preset and clear high, outputs open | timeff25V |
 | timetime1 | CD74HC221M96 | 13/1/2/3/14/15 FIRE on FIREReq rise at B, A low, /CLR RUN, inverse notFIRE · 5/9/10/11/6/7 packetA on packetAReq rise at B, A low, /CLR RUN, inverse notpacketA | — | timetime15V |
 | timetime2 | CD74HC221M96 | 13/1/2/3/14/15 packetB on packetBReq rise at B, A low, /CLR RUN, inverse notpacketB | 5/9/10/11/6/7 A, B, clear low. Outputs and RC pins isolated | timetime25V |
-| pathmux1 | TMUX6112PWR | 3/1/2 LEVELreset through switch high on N5 to LEVELSum · 14/16/15 ACurrent through switch high on notN23 to LEVELSum · 11/9/10 ACurrent through switch high on N23 to GND · 6/8/7 BCurrent through switch high on notN34 to LEVELSum | — | pathmux1VCC, pathmux1VEE |
-| pathmux2 | TMUX6112PWR | 3/1/2 BCurrent through switch high on N34 to GND | 14/16/15 S, SEL and D grounded · 11/9/10 S, SEL and D grounded · 6/8/7 S, SEL and D grounded | pathmux2VCC, pathmux2VEE |
+| pathmux1 | TMUX6112PWR | 3/1/2 LEVELreset through switch high on N4 to LEVELSum · 14/16/15 ACurrent through switch high on notN22 to LEVELSum · 11/9/10 ACurrent through switch high on N22 to GND · 6/8/7 BCurrent through switch high on notN33 to LEVELSum | — | pathmux1VCC, pathmux1VEE |
+| pathmux2 | TMUX6112PWR | 3/1/2 BCurrent through switch high on N33 to GND | 14/16/15 S, SEL and D grounded · 11/9/10 S, SEL and D grounded · 6/8/7 S, SEL and D grounded | pathmux2VCC, pathmux2VEE |
 | pathota1 | LM13700MX/NOPB | 1/2/3/4/5/7/8 A Iabc, diode and buffers open, Aplus and Aminus to ACurrent · 16/15/14/13/12/10/9 B Iabc, diode and buffers open, Bplus and Bminus to BCurrent | — | pathota1VCC, pathota1VEE |
 
 ## Separate finishing obligations

@@ -59,8 +59,16 @@ def blend(b,out,*nodes):
     return b.amp(out,out+"Node")
 
 
+def inhibit(b,reset=None):
+    b.rc("por","R100","5V to POR",block="time")
+    b.rc("porC","C1u","POR to GND",block="time")
+    b.gate("POR",b.neg(reset) if reset else "5V","STOP")
+    b.gate("STOP","STOP","RUN")
+    b.inv.update(STOP="RUN",RUN="STOP")
+
+
 def beats(b,v):
-    b.run("RESET")
+    inhibit(b,"RESET")
     b.inv["FIRE"]="notFIRE"  # complementary timer output
     blank=b.either("STOP","FIRE")
     blend(b,"tripDrive","LINE","+REF")
@@ -78,7 +86,8 @@ def beats(b,v):
         pkt=edge(b,clean(b,lane),"packet"+lane,blank)
         enable=b.both(pkt,b.neg(blank))
         if v=="A":enable=b.both(enable,b.neg(zero))
-        b.rc(lane+"bias","R37","GND to "+lane+" Iabc",12)
+        b.rc(lane+"bias0","R10","GND to "+lane+"biasMid",5)
+        b.rc(lane+"bias1","R20",lane+"biasMid to "+lane+" Iabc",9)
         b.rc(lane+"atten","R100","AMT"+lane+" to "+lane+"drive")
         if lane=="B" and v=="A":
             # Route before the 1 kΩ terminations. Ron is part of the attenuator.
@@ -104,7 +113,7 @@ def ramp(b,name,stop,reset,threshold):
     b.rc(name+"div","R1",name+"minus to GND",1)
     b.rc(name+"balance","R1",name+"plus to GND",1)
     b.job("ota",name+" Iabc from mirror, diode and buffers open, "+name+"plus and "+name+"minus to "+name+"Current")
-    store(b,name,4,reset)
+    store(b,name,5 if name=="silence" else 4,reset)
     steer(b,name,b.neg(reset if stop=="GND" else b.either(stop,reset)),name+"Sum")
     b.comparator(name+"Trip",name,threshold)
     return clean(b,name+"Trip")
@@ -126,7 +135,7 @@ def shape(b,name,event):
 
 
 def punctuation(b,v):
-    b.run()
+    inhibit(b)
     hit=edge(b,clean(b,"TRIG"),"hit",slow=True)
     armed=b.reg("armed","5V",hit)
     erase=b.either(b.neg(armed),hit)
@@ -155,6 +164,7 @@ def punctuation(b,v):
         shape(b,"FILL",b.both(again,"QUIET"))
     if v=="B":
         blend(b,"extraTime","LONG","floorRef","GND")
+        b.inv["stopped"]="notstopped"  # use the D register complement
         crossed=ramp(b,"extra","stopped",b.neg("QUIET"),"extraTime")
         b.reg("stopped","5V",crossed,"QUIET")
         shape(b,"STOPCUE","stopped")

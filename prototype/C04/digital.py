@@ -43,12 +43,14 @@ def controller(b,s,v,io):
         pad(25,"enough")
         b.edge("time","path","store enables on GP20 onward","3.2 V")
         b.edge("path","time","enough","open collector to 3.2 V")
-        for n in ("M","ACC"):
-            b.hold(n,"LOSS" if n=="M" else "M","retain" if n=="M" else "copy",lane=True)
-        for x in b.jobs["path","mux"]:
-            if "STOP" in x:
-                jobs=b.jobs["path","mux"]
-                jobs[jobs.index(x)]=x.replace("STOP","erase")
+        for n,signal,enable in (("M","LOSS","retain"),("ACC","M","copy")):
+            b.rc(n+"limit","R1",signal+" to "+n+" source",8)
+            b.mux(n+" source",enable,n+" memory")
+            b.part(n+"cap","path","laneStore","passive","Rebound memory",
+                   n+" memory to GND",limits={"V":50},stress=8)
+            b.rc(n+"clear","R1","GND to "+n+" initial source",8)
+            b.mux(n+" initial source","erase",n+" memory")
+            b.amp(n,n+" memory")
         b.amp("launch","+REF")
         b.rc("launchR","R1","launch to sourcePrime",6)
         b.mux("sourcePrime","prime","M memory")
