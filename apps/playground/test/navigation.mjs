@@ -1,0 +1,195 @@
+import assert from 'node:assert/strict'
+import { openPatch } from '@tzdm/contracts/rack-v3'
+import { voiceLesson } from '@tzdm/contracts/voice-lesson'
+import { adjust, parameter } from '@tzdm/editor/commands'
+import { geometry } from './geometry.mjs'
+import { initial } from './audio.mjs'
+
+const tune = '[data-param="source.hz"]'
+const fold = '[data-param="tone.fold"]'
+const voice = openPatch(JSON.stringify(voiceLesson.patch)).rack
+const hz = p => p.getAttribute(tune, 'aria-valuenow').then(Number)
+const centre = async locator => {
+  const box = await locator.boundingBox()
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+}
+const btn = (p, name) => p.getByRole('button', { name, exact: true })
+
+export async function matrix(p, url, colorScheme, capture) {
+  const errors = []
+  const cdp = await p.context().newCDPSession(p)
+  const send = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
+  const width = p.viewportSize().width
+  const sizes = width === 390 ? [[390, 844], [320, 640], [844, 390]] :
+    [[1440, 990], [1024, 768], [980, 770], [981, 770], [681, 760], [680, 760]]
+  for (const rack of [initial, voice]) {
+    if (rack === voice) {
+      await p.click('#lessons')
+      await p.locator('#items button').last().click()
+      await p.locator('[data-instance=mix]').waitFor()
+    }
+    for (const [w, h] of sizes) {
+      await p.setViewportSize({ width: w, height: h })
+      await p.click('#fit')
+      const label = w + '-' + colorScheme + '-' + (rack === voice ? 2 : 1)
+      await capture(p, label)
+      assert(await p.evaluate(() => {
+        const rect = document.querySelector('#panic').getBoundingClientRect()
+        const root = document.documentElement
+        return root.scrollWidth <= innerWidth && root.scrollHeight <= innerHeight &&
+          rect.x >= 0 && rect.right <= innerWidth && rect.y >= 0 && rect.bottom <= innerHeight &&
+          document.elementFromPoint(rect.x + 12, rect.y + 12).id === 'panic'
+      }), label)
+      errors.push(await geometry(p, rack))
+      await p.click('#scale')
+      await p.focus('#stage')
+      await p.keyboard.press('ArrowRight')
+      errors.push(await geometry(p, rack))
+      // Start on a rotary. The second contact before the threshold owns
+      // navigation. Zoom about the moving centroid, without editing TUNE.
+      await p.click('#fit')
+      const a = await centre(p.locator(tune))
+      const b = { x: a.x + 45, y: a.y }
+      await send('touchStart', a)
+      await send('touchStart', a, b)
+      await send('touchMove', { x: a.x - 15, y: a.y + 5 }, { x: b.x + 30, y: a.y + 5 })
+      await send('touchEnd')
+      errors.push(await geometry(p, rack))
+      await p.click('#scale')
+      const x = w / 2, y = h / 2
+      await send('touchStart', { x, y }, { x: x + 40, y })
+      await send('touchMove', { x, y }, { x: x + 80, y })
+      await send('touchEnd')
+      assert.equal(await p.textContent('#scale'), '200%')
+      errors.push(await geometry(p, rack))
+      await p.mouse.move(x, y)
+      await p.mouse.wheel(0, 6000)
+      await p.waitForFunction(() => document.querySelector('#scale').textContent === '13%')
+      errors.push(await geometry(p, rack))
+      assert.equal(await p.evaluate(() => writes), 0)
+      await p.click('#fit')
+    }
+    await p.setViewportSize({ width, height: sizes[0][1] })
+    await p.click('#fit')
+    await p.emulateMedia({ colorScheme: colorScheme === 'dark' ? 'light' : 'dark' })
+    errors.push(await geometry(p, rack))
+    await p.emulateMedia({ colorScheme })
+    await p.focus(tune)
+    await p.keyboard.press('Shift+F10')
+    assert(await p.locator('#sheet input').isVisible())
+    await capture(p, width + '-' + colorScheme + '-focus-' + (rack === voice ? 2 : 1))
+    await p.click('#close')
+    assert(await p.locator(tune).evaluate(n => n === document.activeElement))
+    const a = await centre(p.locator(tune))
+    await send('touchStart', a)
+    await p.locator('#sheet input').waitFor()
+    await send('touchEnd')
+    await p.click('#close')
+    const sw = p.locator('[data-instance="motion"] [data-ref="SW1"]')
+    await sw.click({ button: 'right' })
+    assert.match(await p.innerText('#items'), /Fixed (LOOP|ASR)/)
+    await p.click('#close')
+    const trig = p.locator('[data-instance="motion"] [data-ref="SW4"]')
+    const pt = await centre(trig)
+    await p.mouse.move(pt.x, pt.y)
+    await p.mouse.down()
+    await p.mouse.move(pt.x, pt.y + 22)
+    await p.mouse.up()
+    assert.equal(await p.evaluate(() => writes), 0)
+    assert.equal(await p.isVisible('#sheet'), false)
+  }
+  console.log(width, colorScheme, errors.length, 'geometry sweeps, max CSS px', Math.max(...errors))
+  await p.goto(url)
+}
+
+export async function controls(p, url) {
+  const spec = parameter(initial, 'source', 'hz')
+  await p.focus(tune)
+  await p.keyboard.press('Shift+ArrowUp')
+  assert.equal(await hz(p), adjust(spec, 110, .01, true))
+  await p.keyboard.press('Home')
+  assert.equal(await hz(p), 55)
+  await p.keyboard.press('End')
+  assert.equal(await hz(p), 440)
+  await p.keyboard.press('Enter')
+  await p.fill('#sheet input', '441 Hz')
+  await p.keyboard.press('Enter')
+  assert.match(await p.innerText('#problem'), /55 to 440/)
+  assert.equal(await hz(p), 440)
+  await p.fill('#sheet input', '205 Hz')
+  await p.keyboard.press('Enter')
+  assert.equal(await hz(p), 205)
+  await p.locator(tune).dblclick()
+  assert.equal(await hz(p), 110)
+  await p.click('#fine')
+  const point = await centre(p.locator(tune))
+  await p.mouse.move(point.x, point.y)
+  await p.mouse.down()
+  await p.mouse.move(point.x, point.y - 14)
+  await p.mouse.up()
+  assert(Math.abs(await hz(p) - adjust(spec, 110, .1, true)) < .0001)
+  await p.click('#fine')
+  const slider = p.locator(fold)
+  const start = await centre(slider.locator('.cap'))
+  const stroke = (await slider.boundingBox()).height / 34.8 * 30
+  await p.mouse.move(start.x, start.y + 2)
+  await p.mouse.down()
+  await p.mouse.move(start.x, start.y - stroke * .1 + 2)
+  assert(Math.abs(Number(await slider.getAttribute('aria-valuenow')) - .38) < .001)
+  await p.keyboard.press('Escape')
+  await p.mouse.up()
+  assert.equal(Number(await slider.getAttribute('aria-valuenow')), .28)
+  await slider.click()
+  assert(Math.abs(Number(await slider.getAttribute('aria-valuenow')) - .5) < .001)
+  await p.reload()
+  assert.equal(await p.textContent('#power'), 'Start')
+  assert(Math.abs(Number(await slider.getAttribute('aria-valuenow')) - .5) < .001)
+  await p.click('#menu')
+  await btn(p, 'Help').click()
+  assert(await p.isVisible('#items a[href="/docs/playground/#patch-book"]'))
+  await p.click('#close')
+  await p.click('#menu')
+  await btn(p, 'Open JSON').click()
+  await p.setInputFiles('#file', { name: 'voice.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(voice)) })
+  await p.locator('[data-instance="mix"]').waitFor()
+  assert.equal(await p.evaluate(() => writes), 0)
+  await p.emulateMedia({ media: 'print' })
+  assert(await p.isVisible('#print'))
+  assert.match(await p.innerText('#print'), /motion.env → split.a-in/)
+  await p.emulateMedia({ media: 'screen' })
+  await p.route('**/engine.wasm', route => route.fulfill({ status: 404 }), { times: 1 })
+  await p.click('#power')
+  await btn(p, 'Retry').click()
+  await btn(p, 'Resume').click()
+  await p.waitForFunction(() => document.querySelector('#panic').textContent === 'Panic')
+  const cdp = await p.context().newCDPSession(p)
+  const send = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
+  const a = { ...await centre(p.locator('[data-note="60"]')), id: 4 }
+  const b = { ...await centre(p.locator('[data-note="72"]')), id: 5 }
+  await send('touchStart', a)
+  await send('touchStart', a, b)
+  await p.waitForFunction(() => trace.events.filter(e => e.type === 'noteOn').length === 2)
+  await send('touchEnd', a)
+  await send('touchEnd')
+  await p.waitForFunction(() => trace.events.filter(e => e.type === 'noteOff').length === 2 && trace.peak === 0)
+  await p.locator('[data-port="source.tri"]').click()
+  await p.waitForFunction(() => document.querySelector('#items').textContent.includes(' ms'))
+  await p.evaluate(() => { window.dropProbe = true })
+  await p.waitForFunction(() => window.lostProbe && document.querySelector('#items').textContent.includes('unavailable'))
+  assert.equal(await p.textContent('#power'), 'Stop')
+  await p.click('#close')
+  await p.goto('about:blank')
+  await p.goBack()
+  assert.equal(await p.textContent('#power'), 'Start')
+  await p.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw Error('denied') } })
+  })
+  await p.goto(url)
+  await p.focus(tune)
+  await p.keyboard.press('ArrowUp')
+  assert.match(await p.textContent('#message'), /Unsaved/)
+  await p.click('#menu')
+  const file = p.waitForEvent('download')
+  await btn(p, 'Download JSON').click()
+  assert.equal((await file).suggestedFilename(), 'tzdm-rack.json')
+}
