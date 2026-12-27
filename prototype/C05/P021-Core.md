@@ -28,13 +28,13 @@ Stable IDs retain the original role. Switch positions read up then down. Unliste
 
 | Boundary | Contract |
 |---|---|
-| Timing | 1 ms minimum high and low. Require ≥8 ms between accepted rises on each side. Store 16 entries × 16 bytes × 2 = 512 bytes. At most floor(100/8)+1 = 13 live per side. |
-| Startup | Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. |
+| Timing | 1 ms minimum high and low. Require ≥8 ms between accepted rises on each side. Store 16 entries × 16 bytes × 2 = 512 bytes. At most floor(100/8)+1 = 13 live per side. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 4640/48 = 216.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget. |
+| Startup | Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming. |
 | Reset | CLEAR level outranks arrivals, matches and due solos. Release and require fresh edges. |
 | Simultaneous | Expire deadlines strictly before this tick, pair old eligible opposites first, then pair remaining same-tick A and B, finally expire equality. Each strike is consumed once. |
 | Clipping | Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange. |
 | Inactive | Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero. |
-| Failure | On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. |
+| Failure | On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee. |
 | Recovery | Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use. |
 | Impedance | Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact. |
 | Depth with cable | Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified. |
@@ -57,9 +57,9 @@ flowchart LR
   receive -->|"supplies · VCC, VEE and GND"| hand
   receive -->|"supplies · VCC, VEE and GND"| drive
   power -->|"rack feed · VCC and GND"| engine
-  receive -->|"A · conditioned edge or level, 2.74 V nominal high"| engine
-  receive -->|"B · conditioned edge or level, 2.74 V nominal high"| engine
-  receive -->|"CLEAR · conditioned edge or level, 2.74 V nominal high"| engine
+  receive -->|"A · conditioned edge or level, 2.74 V nominal high, both pulls off"| engine
+  receive -->|"B · conditioned edge or level, 2.74 V nominal high, both pulls off"| engine
+  receive -->|"CLEAR · conditioned edge or level, 2.74 V nominal high, both pulls off"| engine
   hand -->|"WINDOW · filtered ADC 0–2.5 V"| engine
   hand -->|"WIDTH · filtered ADC 0–2.5 V"| engine
   engine -->|"MATCH · 0 / 3.2 V"| drive
@@ -85,9 +85,9 @@ flowchart LR
 
 | GPIO | Signal | Function |
 |---|---|---|
-| 0 | A | Schmitt input |
-| 1 | B | Schmitt input |
-| 2 | CLEAR | Schmitt input |
+| 0 | A | A3/A4 only · Schmitt input, output disabled, no pulls after reset |
+| 1 | B | A3/A4 only · Schmitt input, output disabled, no pulls after reset |
+| 2 | CLEAR | A3/A4 only · Schmitt input, output disabled, no pulls after reset |
 | 12 | MATCH | push-pull |
 | 13 | SOLOA | push-pull |
 | 14 | SOLOB | push-pull |
@@ -107,6 +107,10 @@ flowchart LR
 | Remaining positive budget | 96 − 72.6 | 23.4 mA | Provisional hot PTC screen at 50 °C, no fault |
 | ADC top | 4096 × 2.5 / 3.2 | 3200 codes | 12-bit ideal, reference nominal |
 | Tick capacity | 48 MHz × 100 µs | 4800 cycles | Include worst-case simultaneous events |
+| Allocated cycles | 32 × 60 + 1200 + 800 + 320 + 400 | 4640 cycles | Full scan, arbitration, output, supervision and stall allowance |
+| Conditional input to command | 20 + 100 + 4640/48 | 216.66667 µs | Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs |
+| High margin | 2.515 − 2.0 | 0.515 V | A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2 |
+| Low margin | 0.8 − 0.369 | 0.431 V | Conditional sink and leakage limits, no pulls |
 
 A retriggerable monostable forgets the first of two A strikes.
 
@@ -116,7 +120,7 @@ A retriggerable monostable forgets the first of two A strikes.
 
 Set 20 ms on both waits and WIDTH to 2 ms. A at 0 and 10, B at 15 ms. Swap the sources. Sweep the window past a fixed 15 ms separation.
 
-**Pass condition** · One MATCH at 15, SOLOA at 30 ms and mirrored SOLOB on swap, within one tick plus input delay. Width stays 2 ms within one tick.
+**Pass condition** · One MATCH at 15, SOLOA at 30 ms and mirrored SOLOB on swap, at the decision ticks. Separately check the held 150 µs command target. Width stays 2 ms within one tick.
 
 ## Physical packages and local support
 

@@ -54,6 +54,22 @@ def analysis(row, i, d):
         processing=None,
     )
     if i.cpu:
+        slots = 32 if i.n == 21 else 0
+        cycles = slots * 60 + 1200 + 800 + 320 + 400
+        behavior["startup"] += (
+            " Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, "
+            "clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. "
+            "Keep ADC digital inputs off. Read back pad controls before arming."
+        )
+        behavior["timing"] += (
+            f" HOLD on the 150 µs input-to-command target. Conditional worst phase "
+            f"100 + 20 + {cycles}/48 = {120 + cycles/48:.2f} µs at nominal clock. "
+            "Event examples specify logical ticks. Require a separately verified latency budget."
+        )
+        behavior["failure"] += (
+            " Unknown silicon, bad pad readback or invalid rails inhibit arming. "
+            "Fault recovery has no bounded latency guarantee."
+        )
         behavior["processing"] = (
             "RP2354B at proposed 48 MHz from 12 MHz crystal. Sample GPIO together each 100 µs. Reserve 16 KiB state and 256 KiB image. Scan "
             + str(len(d["settings"]))
@@ -193,6 +209,30 @@ def analysis(row, i, d):
             4800,
             "cycles",
             "Include worst-case simultaneous events",
+        )
+        calc(
+            "Allocated cycles",
+            f"{slots} × 60 + 1200 + 800 + 320 + 400",
+            cycles,
+            "cycles",
+            "Full scan, arbitration, output, supervision and stall allowance",
+        )
+        calc(
+            "Conditional input to command",
+            f"20 + 100 + {cycles}/48",
+            120 + cycles / 48,
+            "µs",
+            "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs",
+        )
+        calc(
+            "High margin",
+            "2.515 − 2.0",
+            0.515,
+            "V",
+            "A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2",
+        )
+        calc(
+            "Low margin", "0.8 − 0.369", 0.431, "V", "Conditional sink and leakage limits, no pulls"
         )
         if any(t[2] == "PWM" for t in i.pins):
             calc("Carrier", "48000 / 256", 187.5, "kHz", "Free-running, wrap 255")
@@ -412,6 +452,8 @@ Patch a pair of drummers, hold a request, choke a voice, recognize a rhythm or c
             out,
         )
         + """
+
+**Timing hold** · All P021, P023 and P024 options exceed the 150 µs command budget under the allocated worst phase. A3/A4 silicon and pull-free gate input levels also need verification. See [electrical review](engineering.md#command-deadline).
 
 [Engineering and sourcing](engineering.md) explains the scope of each gap. All routes await assembly review. No combination is a purchase list. Socketed parts, external lamp rods, trimmers, DNP items and substitutes are absent. Each report separates its finishing sets, supports and leads.
 

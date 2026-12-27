@@ -6403,7 +6403,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "A",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends A",
           "input": "engine receives A",
           "link": "pair2"
@@ -6412,7 +6412,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "B",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends B",
           "input": "engine receives B",
           "link": "pair2"
@@ -6421,7 +6421,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "CLEAR",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends CLEAR",
           "input": "engine receives CLEAR",
           "link": "pair3"
@@ -6519,13 +6519,13 @@
       ]
     },
     "behavior": {
-      "timing": "1 ms minimum high and low. Require ≥8 ms between accepted rises on each side. Store 16 entries × 16 bytes × 2 = 512 bytes. At most floor(100/8)+1 = 13 live per side.",
-      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges.",
+      "timing": "1 ms minimum high and low. Require ≥8 ms between accepted rises on each side. Store 16 entries × 16 bytes × 2 = 512 bytes. At most floor(100/8)+1 = 13 live per side. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 4640/48 = 216.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget.",
+      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming.",
       "reset": "CLEAR level outranks arrivals, matches and due solos. Release and require fresh edges.",
       "simultaneous": "Expire deadlines strictly before this tick, pair old eligible opposites first, then pair remaining same-tick A and B, finally expire equality. Each strike is consumed once.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
-      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output.",
+      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee.",
       "recovery": "Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use.",
       "impedance": "Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact.",
       "depth_with_cable": "Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified.",
@@ -6534,7 +6534,7 @@
     "patch": "Send two drum patterns to A and B and patch MATCH to a rim. Let the solo outputs play the original drums. Raise WINDOW until the flams become rim hits. Keep WIDTH fixed.",
     "experiment": {
       "procedure": "Set 20 ms on both waits and WIDTH to 2 ms. A at 0 and 10, B at 15 ms. Swap the sources. Sweep the window past a fixed 15 ms separation.",
-      "criterion": "One MATCH at 15, SOLOA at 30 ms and mirrored SOLOB on swap, within one tick plus input delay. Width stays 2 ms within one tick.",
+      "criterion": "One MATCH at 15, SOLOA at 30 ms and mirrored SOLOB on swap, at the decision ticks. Separately check the held 150 µs command target. Width stays 2 ms within one tick.",
       "risk": "A second strike could consume an already matched event."
     },
     "calculations": [
@@ -6600,6 +6600,34 @@
         "result": 4800,
         "units": "cycles",
         "assumptions": "Include worst-case simultaneous events"
+      },
+      {
+        "subject": "Allocated cycles",
+        "formula": "32 × 60 + 1200 + 800 + 320 + 400",
+        "result": 4640,
+        "units": "cycles",
+        "assumptions": "Full scan, arbitration, output, supervision and stall allowance"
+      },
+      {
+        "subject": "Conditional input to command",
+        "formula": "20 + 100 + 4640/48",
+        "result": 216.66667,
+        "units": "µs",
+        "assumptions": "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs"
+      },
+      {
+        "subject": "High margin",
+        "formula": "2.515 − 2.0",
+        "result": 0.515,
+        "units": "V",
+        "assumptions": "A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2"
+      },
+      {
+        "subject": "Low margin",
+        "formula": "0.8 − 0.369",
+        "result": 0.431,
+        "units": "V",
+        "assumptions": "Conditional sink and leakage limits, no pulls"
       }
     ]
   },
@@ -13193,7 +13221,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "A",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends A",
           "input": "engine receives A",
           "link": "pair2"
@@ -13202,7 +13230,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "B",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends B",
           "input": "engine receives B",
           "link": "pair2"
@@ -13211,7 +13239,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "CLEAR",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends CLEAR",
           "input": "engine receives CLEAR",
           "link": "pair3"
@@ -13336,13 +13364,13 @@
       ]
     },
     "behavior": {
-      "timing": "1 ms minimum high and low. Require ≥8 ms between accepted rises on each side. Store 16 entries × 16 bytes × 2 = 512 bytes. At most floor(100/8)+1 = 13 live per side.",
-      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges.",
+      "timing": "1 ms minimum high and low. Require ≥8 ms between accepted rises on each side. Store 16 entries × 16 bytes × 2 = 512 bytes. At most floor(100/8)+1 = 13 live per side. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 4640/48 = 216.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget.",
+      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming.",
       "reset": "CLEAR level outranks arrivals, matches and due solos. Release and require fresh edges.",
       "simultaneous": "Expire deadlines strictly before this tick, pair old eligible opposites first, then pair remaining same-tick A and B, finally expire equality. Ties give MATCH alone.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
-      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output.",
+      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee.",
       "recovery": "Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use.",
       "impedance": "Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact.",
       "depth_with_cable": "Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified.",
@@ -13351,7 +13379,7 @@
     "patch": "Send two drum patterns to A and B and patch MATCH to a rim. Let the solo outputs play the original drums. Pan the LEAD and LAG replies to hear which drummer pushed.",
     "experiment": {
       "procedure": "Set 20 ms on both waits and WIDTH to 2 ms. A at 0 and 10, B at 15 ms. Swap the sources. Repeat with a common source on both jacks.",
-      "criterion": "One MATCH at 15, SOLOA at 30 ms and mirrored SOLOB on swap, within one tick plus input delay. LEAD then LAG on swap, neither on a tie.",
+      "criterion": "One MATCH at 15, SOLOA at 30 ms and mirrored SOLOB on swap, at the decision ticks. Separately check the held 150 µs command target. LEAD then LAG on swap, neither on a tie.",
       "risk": "A simultaneous pair can reverse the indicated leader."
     },
     "calculations": [
@@ -13424,6 +13452,34 @@
         "result": 4800,
         "units": "cycles",
         "assumptions": "Include worst-case simultaneous events"
+      },
+      {
+        "subject": "Allocated cycles",
+        "formula": "32 × 60 + 1200 + 800 + 320 + 400",
+        "result": 4640,
+        "units": "cycles",
+        "assumptions": "Full scan, arbitration, output, supervision and stall allowance"
+      },
+      {
+        "subject": "Conditional input to command",
+        "formula": "20 + 100 + 4640/48",
+        "result": 216.66667,
+        "units": "µs",
+        "assumptions": "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs"
+      },
+      {
+        "subject": "High margin",
+        "formula": "2.515 − 2.0",
+        "result": 0.515,
+        "units": "V",
+        "assumptions": "A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2"
+      },
+      {
+        "subject": "Low margin",
+        "formula": "0.8 − 0.369",
+        "result": 0.431,
+        "units": "V",
+        "assumptions": "Conditional sink and leakage limits, no pulls"
       }
     ]
   },
@@ -20077,7 +20133,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "A",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends A",
           "input": "engine receives A",
           "link": "pair2"
@@ -20086,7 +20142,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "B",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends B",
           "input": "engine receives B",
           "link": "pair2"
@@ -20095,7 +20151,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "CLEAR",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends CLEAR",
           "input": "engine receives CLEAR",
           "link": "pair3"
@@ -20211,13 +20267,13 @@
       ]
     },
     "behavior": {
-      "timing": "1 ms minimum high and low. Require ≥8 ms between accepted rises on each side. Store 16 entries × 16 bytes × 2 = 512 bytes. At most floor(100/8)+1 = 13 live per side.",
-      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges.",
+      "timing": "1 ms minimum high and low. Require ≥8 ms between accepted rises on each side. Store 16 entries × 16 bytes × 2 = 512 bytes. At most floor(100/8)+1 = 13 live per side. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 4640/48 = 216.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget.",
+      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming.",
       "reset": "CLEAR level outranks arrivals, matches and due solos. Release and require fresh edges.",
       "simultaneous": "Expire deadlines strictly before this tick, pair old eligible opposites first, then pair remaining same-tick A and B, finally expire equality. Each strike is consumed once.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
-      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output.",
+      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee.",
       "recovery": "Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use.",
       "impedance": "Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact.",
       "depth_with_cable": "Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified.",
@@ -20226,7 +20282,7 @@
     "patch": "Send two drum patterns to A and B and patch MATCH to a rim. Let the solo outputs play the original drums. Shorten WINA while leaving WINB long to reward late A.",
     "experiment": {
       "procedure": "Set 20 ms on both waits and WIDTH to 2 ms. A at 0 and 10, B at 15 ms. Swap the sources. Then set WINA 5, WINB 25 and run each order 12 ms apart.",
-      "criterion": "One MATCH at 15, SOLOA at 30 ms and mirrored SOLOB on swap, within one tick plus input delay. A first expires alone, B first pairs.",
+      "criterion": "One MATCH at 15, SOLOA at 30 ms and mirrored SOLOB on swap, at the decision ticks. Separately check the held 150 µs command target. A first expires alone, B first pairs.",
       "risk": "A changed deadline can strand a newer entry behind a long wait."
     },
     "calculations": [
@@ -20299,6 +20355,34 @@
         "result": 4800,
         "units": "cycles",
         "assumptions": "Include worst-case simultaneous events"
+      },
+      {
+        "subject": "Allocated cycles",
+        "formula": "32 × 60 + 1200 + 800 + 320 + 400",
+        "result": 4640,
+        "units": "cycles",
+        "assumptions": "Full scan, arbitration, output, supervision and stall allowance"
+      },
+      {
+        "subject": "Conditional input to command",
+        "formula": "20 + 100 + 4640/48",
+        "result": 216.66667,
+        "units": "µs",
+        "assumptions": "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs"
+      },
+      {
+        "subject": "High margin",
+        "formula": "2.515 − 2.0",
+        "result": 0.515,
+        "units": "V",
+        "assumptions": "A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2"
+      },
+      {
+        "subject": "Low margin",
+        "formula": "0.8 − 0.369",
+        "result": 0.431,
+        "units": "V",
+        "assumptions": "Conditional sink and leakage limits, no pulls"
       }
     ]
   },
@@ -48074,7 +48158,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "A",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends A",
           "input": "engine receives A",
           "link": "pair2"
@@ -48083,7 +48167,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "B",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends B",
           "input": "engine receives B",
           "link": "pair3"
@@ -48092,7 +48176,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "KILL",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends KILL",
           "input": "engine receives KILL",
           "link": "pair3"
@@ -48226,13 +48310,13 @@
       ]
     },
     "behavior": {
-      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms.",
-      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges.",
+      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 2720/48 = 176.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget.",
+      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming.",
       "reset": "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises.",
       "simultaneous": "Process natural timeout before strikes, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
-      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output.",
+      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee.",
       "recovery": "Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use.",
       "impedance": "Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact.",
       "depth_with_cable": "Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified.",
@@ -48241,7 +48325,7 @@
     "patch": "Hold the bass with A and interrupt it with a snare on B. Change AWINS with a shared trigger, listening for silence between gates.",
     "experiment": {
       "procedure": "Set both lives to 500 ms and gap to 20 ms. A at 0, B at 100, A at 110 ms. Finally tie the inputs and reverse AWINS.",
-      "criterion": "In free operation A drops at 100 and reopens at 120, B stays shut, no high overlap. Tie winner reverses. Allow one tick plus receiver delay.",
+      "criterion": "In free operation A drops at 100 and reopens at 120, B stays shut, no high overlap. Tie winner reverses. Compare decision ticks separately from the held 150 µs command target.",
       "risk": "An obsolete winner could open for one tick."
     },
     "calculations": [
@@ -48307,6 +48391,34 @@
         "result": 4800,
         "units": "cycles",
         "assumptions": "Include worst-case simultaneous events"
+      },
+      {
+        "subject": "Allocated cycles",
+        "formula": "0 × 60 + 1200 + 800 + 320 + 400",
+        "result": 2720,
+        "units": "cycles",
+        "assumptions": "Full scan, arbitration, output, supervision and stall allowance"
+      },
+      {
+        "subject": "Conditional input to command",
+        "formula": "20 + 100 + 2720/48",
+        "result": 176.66667,
+        "units": "µs",
+        "assumptions": "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs"
+      },
+      {
+        "subject": "High margin",
+        "formula": "2.515 − 2.0",
+        "result": 0.515,
+        "units": "V",
+        "assumptions": "A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2"
+      },
+      {
+        "subject": "Low margin",
+        "formula": "0.8 − 0.369",
+        "result": 0.431,
+        "units": "V",
+        "assumptions": "Conditional sink and leakage limits, no pulls"
       }
     ]
   },
@@ -56198,7 +56310,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "A",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends A",
           "input": "engine receives A",
           "link": "pair2"
@@ -56207,7 +56319,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "B",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends B",
           "input": "engine receives B",
           "link": "pair3"
@@ -56216,7 +56328,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "KILL",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends KILL",
           "input": "engine receives KILL",
           "link": "pair3"
@@ -56386,13 +56498,13 @@
       ]
     },
     "behavior": {
-      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Recompute both ramps every 100 µs, minimum 50 steps.",
-      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges.",
+      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. Recompute both ramps every 100 µs, minimum 50 steps. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 2720/48 = 176.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget.",
+      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming.",
       "reset": "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises.",
       "simultaneous": "Process natural timeout before strikes, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
-      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output.",
+      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee.",
       "recovery": "Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use.",
       "impedance": "Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact.",
       "depth_with_cable": "Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified.",
@@ -56474,6 +56586,34 @@
         "result": 4800,
         "units": "cycles",
         "assumptions": "Include worst-case simultaneous events"
+      },
+      {
+        "subject": "Allocated cycles",
+        "formula": "0 × 60 + 1200 + 800 + 320 + 400",
+        "result": 2720,
+        "units": "cycles",
+        "assumptions": "Full scan, arbitration, output, supervision and stall allowance"
+      },
+      {
+        "subject": "Conditional input to command",
+        "formula": "20 + 100 + 2720/48",
+        "result": 176.66667,
+        "units": "µs",
+        "assumptions": "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs"
+      },
+      {
+        "subject": "High margin",
+        "formula": "2.515 − 2.0",
+        "result": 0.515,
+        "units": "V",
+        "assumptions": "A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2"
+      },
+      {
+        "subject": "Low margin",
+        "formula": "0.8 − 0.369",
+        "result": 0.431,
+        "units": "V",
+        "assumptions": "Conditional sink and leakage limits, no pulls"
       },
       {
         "subject": "Carrier",
@@ -63539,7 +63679,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "A",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends A",
           "input": "engine receives A",
           "link": "pair2"
@@ -63548,7 +63688,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "B",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends B",
           "input": "engine receives B",
           "link": "pair3"
@@ -63557,7 +63697,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "KILL",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends KILL",
           "input": "engine receives KILL",
           "link": "pair3"
@@ -63718,13 +63858,13 @@
       ]
     },
     "behavior": {
-      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms.",
-      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges.",
+      "timing": "Inputs ≥1 ms high and low. CUT merges overlapping 2 ms requests. Minimum commanded dead time 1 ms. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 2720/48 = 176.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget.",
+      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming.",
       "reset": "KILL level wins, zeros all outputs including any envelopes, removes pending starts and requires fresh rises.",
       "simultaneous": "Process natural timeout before strikes, then reject all if locked and still open, then select AWINS on same-tick A and B. An arrival at gap expiry replaces before opening.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
-      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output.",
+      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee.",
       "recovery": "Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use.",
       "impedance": "Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact.",
       "depth_with_cable": "Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified.",
@@ -63806,6 +63946,34 @@
         "result": 4800,
         "units": "cycles",
         "assumptions": "Include worst-case simultaneous events"
+      },
+      {
+        "subject": "Allocated cycles",
+        "formula": "0 × 60 + 1200 + 800 + 320 + 400",
+        "result": 2720,
+        "units": "cycles",
+        "assumptions": "Full scan, arbitration, output, supervision and stall allowance"
+      },
+      {
+        "subject": "Conditional input to command",
+        "formula": "20 + 100 + 2720/48",
+        "result": 176.66667,
+        "units": "µs",
+        "assumptions": "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs"
+      },
+      {
+        "subject": "High margin",
+        "formula": "2.515 − 2.0",
+        "result": 0.515,
+        "units": "V",
+        "assumptions": "A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2"
+      },
+      {
+        "subject": "Low margin",
+        "formula": "0.8 − 0.369",
+        "result": 0.431,
+        "units": "V",
+        "assumptions": "Conditional sink and leakage limits, no pulls"
       }
     ]
   },
@@ -70592,7 +70760,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "A",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends A",
           "input": "engine receives A",
           "link": "pair2"
@@ -70601,7 +70769,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "B",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends B",
           "input": "engine receives B",
           "link": "pair3"
@@ -70610,7 +70778,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "RESET",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends RESET",
           "input": "engine receives RESET",
           "link": "pair3"
@@ -70753,13 +70921,13 @@
       ]
     },
     "behavior": {
-      "timing": "Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs.",
-      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges.",
+      "timing": "Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 2720/48 = 176.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget.",
+      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming.",
       "reset": "RESET high cancels PASS, MISS and progress and ignores entry.",
       "simultaneous": "Reset first. Ignore symbols during PASS. Timeout wins at equality. Simultaneous symbols otherwise count as a single miss.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
-      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output.",
+      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee.",
       "recovery": "Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use.",
       "impedance": "Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact.",
       "depth_with_cable": "Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified.",
@@ -70767,8 +70935,8 @@
     },
     "patch": "Set A–B–A and use PASS to open a fill, with MISS marking broken attempts. Change only KEY2 between phrases.",
     "experiment": {
-      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Flip KEY2 twice during first word.",
-      "criterion": "PASS at 250 only. MISS at 600 and 1300. The last A starts a fresh word. Edits do not disturb the snapshot.",
+      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Flip KEY2 twice during the first word, returning it before the next attempt. Observe through 1750 ms.",
+      "criterion": "PASS at 250 only. MISS at 600 and 1300. The A at 1400 starts a fresh word. Expect another MISS at 1700 ms. Edits do not disturb the snapshot.",
       "risk": "An edit might reinterpret partial progress."
     },
     "calculations": [
@@ -70834,6 +71002,34 @@
         "result": 4800,
         "units": "cycles",
         "assumptions": "Include worst-case simultaneous events"
+      },
+      {
+        "subject": "Allocated cycles",
+        "formula": "0 × 60 + 1200 + 800 + 320 + 400",
+        "result": 2720,
+        "units": "cycles",
+        "assumptions": "Full scan, arbitration, output, supervision and stall allowance"
+      },
+      {
+        "subject": "Conditional input to command",
+        "formula": "20 + 100 + 2720/48",
+        "result": 176.66667,
+        "units": "µs",
+        "assumptions": "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs"
+      },
+      {
+        "subject": "High margin",
+        "formula": "2.515 − 2.0",
+        "result": 0.515,
+        "units": "V",
+        "assumptions": "A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2"
+      },
+      {
+        "subject": "Low margin",
+        "formula": "0.8 − 0.369",
+        "result": 0.431,
+        "units": "V",
+        "assumptions": "Conditional sink and leakage limits, no pulls"
       }
     ]
   },
@@ -77941,7 +78137,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "A",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends A",
           "input": "engine receives A",
           "link": "pair2"
@@ -77950,7 +78146,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "B",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends B",
           "input": "engine receives B",
           "link": "pair3"
@@ -77959,7 +78155,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "RESET",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends RESET",
           "input": "engine receives RESET",
           "link": "pair3"
@@ -77968,7 +78164,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "ACC",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends ACC",
           "input": "engine receives ACC",
           "link": "pair4"
@@ -78129,13 +78325,13 @@
       ]
     },
     "behavior": {
-      "timing": "Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs.",
-      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges.",
+      "timing": "Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 2720/48 = 176.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget.",
+      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming.",
       "reset": "RESET high cancels PASS, MISS and progress and ignores entry.",
       "simultaneous": "Reset first. Ignore symbols during PASS. Timeout wins at equality. Simultaneous symbols otherwise count as a single miss. Require ACC stable for 1 ms before and after final edge.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
-      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output.",
+      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee.",
       "recovery": "Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use.",
       "impedance": "Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact.",
       "depth_with_cable": "Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified.",
@@ -78143,8 +78339,8 @@
     },
     "patch": "Set A–B–A and use PASS to open a fill, with MISS marking broken attempts. Select ACC to demand a strong last hit.",
     "experiment": {
-      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Select ACC and accent only 250, then repeat first word without accent.",
-      "criterion": "PASS at 250 only. MISS at 600 and 1300. The last A starts a fresh word. Missing final accent rejects repeat.",
+      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Select ACC and hold the accent from 248 to 252 ms. After the fresh word expires repeat A–B–A at 1800,1900,2050 ms without accent. Observe through 2100 ms.",
+      "criterion": "PASS at 250 only. MISS at 600 and 1300. The A at 1400 starts a fresh word. Expect another MISS at 1700 and a missing-accent MISS at 2050 ms.",
       "risk": "Accent setup could qualify an early accent."
     },
     "calculations": [
@@ -78217,6 +78413,34 @@
         "result": 4800,
         "units": "cycles",
         "assumptions": "Include worst-case simultaneous events"
+      },
+      {
+        "subject": "Allocated cycles",
+        "formula": "0 × 60 + 1200 + 800 + 320 + 400",
+        "result": 2720,
+        "units": "cycles",
+        "assumptions": "Full scan, arbitration, output, supervision and stall allowance"
+      },
+      {
+        "subject": "Conditional input to command",
+        "formula": "20 + 100 + 2720/48",
+        "result": 176.66667,
+        "units": "µs",
+        "assumptions": "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs"
+      },
+      {
+        "subject": "High margin",
+        "formula": "2.515 − 2.0",
+        "result": 0.515,
+        "units": "V",
+        "assumptions": "A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2"
+      },
+      {
+        "subject": "Low margin",
+        "formula": "0.8 − 0.369",
+        "result": 0.431,
+        "units": "V",
+        "assumptions": "Conditional sink and leakage limits, no pulls"
       }
     ]
   },
@@ -85504,7 +85728,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "A",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends A",
           "input": "engine receives A",
           "link": "pair2"
@@ -85513,7 +85737,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "B",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends B",
           "input": "engine receives B",
           "link": "pair3"
@@ -85522,7 +85746,7 @@
           "source": "receive",
           "destination": "engine",
           "signal": "RESET",
-          "kind": "conditioned edge or level, 2.74 V nominal high",
+          "kind": "conditioned edge or level, 2.74 V nominal high, both pulls off",
           "output": "receive sends RESET",
           "input": "engine receives RESET",
           "link": "pair3"
@@ -85692,13 +85916,13 @@
       ]
     },
     "behavior": {
-      "timing": "Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs.",
-      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges.",
+      "timing": "Inputs ≥1 ms high and low. MISS pulses union on overlap. Latest valid tick is LIMIT minus 100 µs. HOLD on the 150 µs input-to-command target. Conditional worst phase 100 + 20 + 2720/48 = 176.67 µs at nominal clock. Event examples specify logical ticks. Require a separately verified latency budget.",
+      "startup": "Ignore outputs during rail rise. Arm after 20 ms stable power, debounced controls and valid ADC scan. Sample initial levels without inventing edges. Require documented A3/A4 RP2354B silicon. With isolation active, inhibit outputs, clear PDE and PUE, then enable Schmitt gate inputs and remove isolation. Keep ADC digital inputs off. Read back pad controls before arming.",
       "reset": "RESET high cancels PASS, MISS and progress and ignores entry. CLEAR pulses once on RESET assertion and self-terminates even if held.",
       "simultaneous": "Reset first. Ignore symbols during PASS. Timeout wins at equality. Simultaneous symbols otherwise count as a single miss.",
       "clipping": "Only use stated jack ranges. Held highs cannot produce repeated rises. Excess voltage can inject rail current or saturate buffers. Clamp ADC codes to calibrated endpoints and reject persistent overrange.",
       "inactive": "Ground-normal inputs, unloaded unused outputs. Inactive outputs target zero.",
-      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output.",
+      "failure": "On overrun, bad ADC scan or watchdog timeout discard state and request reset. Pull-downs cannot defeat a stuck-high output. Unknown silicon, bad pad readback or invalid rails inhibit arming. Fault recovery has no bounded latency guarantee.",
       "recovery": "Remove the fault, mute downstream, power down until storage is empty, restore both rails with inputs low and check startup. Repeat the test before use.",
       "impedance": "Keep wipers, ramps, collector feedback and current inputs on Front. Protected rails and returns, buffered logic and conditioned samples cross. Return each link via its own GND contact.",
       "depth_with_cable": "Two boards. Estimate 10 + 1.6 + 12 + 1.6 + 18.1 = 43.3 mm behind panel with mated power. Allow another 10 mm nominal bend. Cable stiffness, post tolerance and actual stack depth unverified.",
@@ -85706,8 +85930,8 @@
     },
     "patch": "Set A–B–A and use PASS to open a fill, with MISS marking broken attempts. Raise a filter from STEP and trigger a fall with CLEAR.",
     "experiment": {
-      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Probe STEP and CLEAR. Assert RESET at 1450.",
-      "criterion": "PASS at 250 only. MISS at 600 and 1300. The last A starts a fresh word. First word steps to 2.4 V nominal. CLEAR at 1300 and 1450 only.",
+      "procedure": "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. Probe STEP and CLEAR. Assert RESET at 1450 and release at 1460 ms. Observe through 1750 ms.",
+      "criterion": "PASS at 250 only. MISS at 600 and 1300. The A at 1400 starts a fresh word. First word steps to 2.4 V nominal. CLEAR at 1300 and 1450 only. RESET cancels the pending 1700 ms timeout.",
       "risk": "CLEAR may be confused with any miss."
     },
     "calculations": [
@@ -85780,6 +86004,34 @@
         "result": 4800,
         "units": "cycles",
         "assumptions": "Include worst-case simultaneous events"
+      },
+      {
+        "subject": "Allocated cycles",
+        "formula": "0 × 60 + 1200 + 800 + 320 + 400",
+        "result": 2720,
+        "units": "cycles",
+        "assumptions": "Full scan, arbitration, output, supervision and stall allowance"
+      },
+      {
+        "subject": "Conditional input to command",
+        "formula": "20 + 100 + 2720/48",
+        "result": 176.66667,
+        "units": "µs",
+        "assumptions": "Receiver and synchronization, worst sample phase, serial work to last write. HOLD above 150 µs"
+      },
+      {
+        "subject": "High margin",
+        "formula": "2.515 − 2.0",
+        "result": 0.515,
+        "units": "V",
+        "assumptions": "A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2"
+      },
+      {
+        "subject": "Low margin",
+        "formula": "0.8 − 0.369",
+        "result": 0.431,
+        "units": "V",
+        "assumptions": "Conditional sink and leakage limits, no pulls"
       },
       {
         "subject": "Carrier",
@@ -109784,7 +110036,7 @@
     },
     "patch": "Route four held gates to a chorus and watch COUNT as USE3 drops out. Strike POLL on the bar to freeze the voters while the masks remain live.",
     "experiment": {
-      "procedure": "Use all voters, NEED 3, DWELL calibrated to 100 ms, HANG 50 ms. Three highs 0–90 ms, two to 110, three to 300. Drop to two at 300. Poll each change, with an unpolled drop at 240 and restore at 260.",
+      "procedure": "USE1–4 IN, NEED 3, DWELL calibrated to 100 ms and HANG to 50 ms. After startup hold G1 and G2 high, G4 low and G3 initially low. Change G3 at −2, 88, 108, 240, 260 and 298 ms, alternating high and low. Give POLL 2 ms pulses rising only at 0, 90, 110 and 300 ms. Data are stable for at least 2 ms before and after each rising edge. Observe through 360 ms. The transitions at 240 and 260 are unpolled.",
       "criterion": "No early GROUP. JOIN once and GROUP high at 210 ms, off at 350 ms within ±5% of calibrated intervals. Unpolled movement leaves COUNT unchanged.",
       "risk": "POLL skew might latch a mixed vote."
     },

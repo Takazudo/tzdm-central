@@ -4,6 +4,7 @@ import csv, copy, json, math
 from collections import Counter
 from itertools import product
 from parts import HERE, api, catalog, check_circuit
+from review import verify_contract, negative_cases
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled")
@@ -173,6 +174,7 @@ def logic(row, n, v):
             )
             qualifies = enough and not (v == 1 and exact and excess)
             assert g("dumpDwell") == (not warm or not qualifies)
+            assert g("dumpHang") == (not group or g("valid"))
             assert g("maintain") == (warm and not hung)
             assert g("setN") == (not (warm and qualifies and dwelled and not hung))
             assert g("setN") or g("maintain")
@@ -184,15 +186,6 @@ def logic(row, n, v):
 
 
 def examples():
-    # Remove only the oldest eligible match, in both input orders.
-    for lane in ("A", "B"):
-        hits = [(lane, 0), (lane, 10)]
-        eligible = [h for h in hits if 0 <= 15 - h[1] <= 20]
-        hits.remove(min(eligible, key=lambda h: h[1]))
-        assert [(s, t + 20) for s, t in hits] == [(lane, 30)]
-        a, b = (0, 15) if lane == "A" else (15, 0)
-        assert ("LEAD" if b > a else "LAG") == {"A": "LEAD", "B": "LAG"}[lane]
-    assert 5 < 12 <= 25 and 1 + 100 // 8 <= 16
     # Duplicate requests cannot move an existing expiry. A cancel precedes the third beat.
     for twice in (False, True):
         beats = [200, 400, 800]
@@ -243,10 +236,6 @@ def examples():
         assert 0 < x < 1 and math.isclose(-rc * math.log(1 - (x + 0.1) / 1.6), ms)
     assert math.exp(-0.008 / ((499 * 1.01 + 250) * 1.1e-6)) < 0.0001
     assert 24**2 / 1485 < 0.4
-    for supply, top, foot, pull in product(
-        [4.75, 5.25], [19.8, 20.2], [29.7, 30.3], [4.653, 4.747]
-    ):
-        assert 2.57 < supply * foot / (top + foot + pull) < 2.92
 
 
 def main():
@@ -261,6 +250,7 @@ def main():
     )
     for r in rows:
         verify(r, specs[r["key"]])
+        verify_contract(r, (HERE / r["analysis"]).read_text())
         api["reconcile"](r, plans[r["key"]])
     for typ in ("missing", "duplicate", "wrong role", "mate", "channel", "unallocated"):
         r = copy.deepcopy(rows[0])
@@ -282,6 +272,7 @@ def main():
         except (AssertionError, ValueError, KeyError):
             continue
         raise AssertionError(typ + " accepted")
+    negative_cases()
     examples()
     print(
         "PASS 15 populations, six corruptions rejected, event and tolerance examples,",

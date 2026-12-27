@@ -65,12 +65,13 @@ class Instrument(Ledger):
                 "pad clamp",
                 "1 GND 2 3V2 3 " + s + " pad",
             )
-            self.pin(index, s, "Schmitt input")
+            self.pin(index, s, "A3/A4 only · Schmitt input, output disabled, no pulls after reset")
         self.path(
             "receive",
             "engine" if self.cpu else "decision",
             s,
-            "conditioned edge or level, " + ("2.74 V nominal high" if self.cpu else "5 V logic"),
+            "conditioned edge or level, "
+            + ("2.74 V nominal high, both pulls off" if self.cpu else "5 V logic"),
         )
 
     def travel(self, c, job, span, index):

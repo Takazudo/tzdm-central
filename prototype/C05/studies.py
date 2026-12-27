@@ -92,7 +92,7 @@ def study(n, a, b):
             )
         )
         criterion = (
-            "One MATCH at 15, SOLOA at 30 ms and mirrored SOLOB on swap, within one tick plus input delay. "
+            "One MATCH at 15, SOLOA at 30 ms and mirrored SOLOB on swap, at the decision ticks. Separately check the held 150 µs command target. "
             + (
                 "A first expires alone, B first pairs."
                 if b
@@ -320,7 +320,7 @@ def study(n, a, b):
                 else (
                     "HOLD gives LOST at 100 and 110, A closes at 500 and no restart before 510."
                     if b
-                    else "Tie winner reverses. Allow one tick plus receiver delay."
+                    else "Tie winner reverses. Compare decision ticks separately from the held 150 µs command target."
                 )
             )
         )
@@ -414,22 +414,22 @@ def study(n, a, b):
         procedure = (
             "LIMIT 300 ms and OPEN 50 ms. Try A–B–A at 0,100,250 ms, A–A at 500,600 and A–B–A at 1000,1100,1400. "
             + (
-                "Select ACC and accent only 250, then repeat first word without accent."
+                "Select ACC and hold the accent from 248 to 252 ms. After the fresh word expires repeat A–B–A at 1800,1900,2050 ms without accent. Observe through 2100 ms."
                 if a
                 else (
-                    "Probe STEP and CLEAR. Assert RESET at 1450."
+                    "Probe STEP and CLEAR. Assert RESET at 1450 and release at 1460 ms. Observe through 1750 ms."
                     if b
-                    else "Flip KEY2 twice during first word."
+                    else "Flip KEY2 twice during the first word, returning it before the next attempt. Observe through 1750 ms."
                 )
             )
         )
-        criterion = "PASS at 250 only. MISS at 600 and 1300. The last A starts a fresh word. " + (
-            "Missing final accent rejects repeat."
+        criterion = "PASS at 250 only. MISS at 600 and 1300. The A at 1400 starts a fresh word. " + (
+            "Expect another MISS at 1700 and a missing-accent MISS at 2050 ms."
             if a
             else (
-                "First word steps to 2.4 V nominal. CLEAR at 1300 and 1450 only."
+                "First word steps to 2.4 V nominal. CLEAR at 1300 and 1450 only. RESET cancels the pending 1700 ms timeout."
                 if b
-                else "Edits do not disturb the snapshot."
+                else "Expect another MISS at 1700 ms. Edits do not disturb the snapshot."
             )
         )
         calc = ("First word slack", "300 − 250", 50, "ms", "Deadline starts at first accepted A")
@@ -506,15 +506,7 @@ def study(n, a, b):
         )
         procedure = (
             "Use all voters, NEED 3, DWELL calibrated to 100 ms, HANG 50 ms. Three highs 0–90 ms, two to 110, three to 300. "
-            + (
-                "Change to four at 300 with ONLY."
-                if a
-                else (
-                    "Drop to two at 300. Poll each change, with an unpolled drop at 240 and restore at 260."
-                    if b
-                    else "Drop to two at 300."
-                )
-            )
+            + ("Change to four at 300 with ONLY." if a else "Drop to two at 300.")
         )
         criterion = (
             "No early GROUP. JOIN once and GROUP high at 210 ms, off at 350 ms within ±5% of calibrated intervals. "
@@ -528,6 +520,15 @@ def study(n, a, b):
                 )
             )
         )
+        if b:
+            procedure = (
+                "USE1–4 IN, NEED 3, DWELL calibrated to 100 ms and HANG to 50 ms. "
+                "After startup hold G1 and G2 high, G4 low and G3 initially low. "
+                "Change G3 at −2, 88, 108, 240, 260 and 298 ms, alternating high and low. "
+                "Give POLL 2 ms pulses rising only at 0, 90, 110 and 300 ms. "
+                "Data are stable for at least 2 ms before and after each rising edge. "
+                "Observe through 360 ms. The transitions at 240 and 260 are unpolled."
+            )
         calc = ("First permitted opening", "90 + 20 + 100", 210, "ms", "Fully reset dwell timer")
         reject = "A single smoothed count can retain the first 90 ms and qualify too soon."
     return locals()
