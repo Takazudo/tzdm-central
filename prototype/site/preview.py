@@ -9,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from prototype.site.compiler import compile_site
-from prototype.site.register import register
+from prototype.site.register import register, register_assets
 
 
 def copy_site(destination):
@@ -29,16 +29,14 @@ def copy_site(destination):
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
-    for package in list(destination.rglob("package.json")):
-        local = package.parent.relative_to(destination) / "node_modules"
-        if (ROOT / local).is_dir():
-            (destination / local).symlink_to(ROOT / local, target_is_directory=True)
+    subprocess.run(["pnpm", "install", "--offline", "--frozen-lockfile"], cwd=destination, check=True)
     register(destination / "doc")
 
 
 def preview(destination):
     copy_site(destination)
-    compile_site(destination / "doc", pilots=True)
+    keys = compile_site(destination / "doc", pilots=True)
+    register_assets(destination / "doc", keys)
     for task in ("check", "build", "check:site"):
         subprocess.run(["pnpm", task], cwd=destination, check=True)
     subprocess.run(["node", "scripts/prototype-ui.mjs", "--pilots", "--dist",

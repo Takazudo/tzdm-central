@@ -27,3 +27,23 @@ def register(doc: Path):
                          marker, marker + " PrototypeViewer: PrototypeViewerIsland,")
     for path, content in changes.items():
         path.write_text(content, encoding="utf-8")
+
+
+def register_assets(doc: Path, keys):
+    """Name only the compiler outputs for the explicitly validated proposals."""
+    import json
+    from prototype.site.compiler import VIEWS
+    path = doc.parent / "circuit/publication/assets.json"
+    manifest = json.loads(path.read_text())
+    entries = {"index.json": "Search fields for the proposed instruments."}
+    for key in keys:
+        entries[f"{key}.json"] = f"{key} proposed behavior, parts and panel comparison."
+        entries[f"{key}.csv"] = f"{key} expanded proposed fitted parts for one instrument."
+        for layout in ("Compact", "Play"):
+            for view in VIEWS:
+                entries[f"{key}-{layout}-{view}.svg"] = f"{key} {layout} front drawing for gesture comparison."
+    if set(entries) != {p.name for p in (doc / "public/prototype-data").iterdir()}:
+        raise ValueError("unexpected Prototype public assets")
+    manifest["assets"].extend({"path": "prototype-data/" + name, "reason": entries[name]}
+                              for name in sorted(entries))
+    path.write_text(json.dumps(manifest, indent=2) + "\n")

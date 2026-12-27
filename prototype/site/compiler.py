@@ -2,6 +2,7 @@
 from concurrent.futures import ProcessPoolExecutor
 from collections import Counter, defaultdict
 from html import escape
+import csv
 import json
 from pathlib import Path
 import re
@@ -29,15 +30,40 @@ def guide(path):
             if not p.startswith(("#", "|"))]
 
 
+def expanded_csv(path, key, population):
+    # Keep the public spreadsheet narrow. Full evidence and channels live in the version JSON.
+    fields = ("board_role", "description", "value_spec", "tolerance", "rating", "manufacturer",
+              "mpn", "suffix", "package", "supplier", "order_code", "assembly")
+    needs = {n["id"]: n for n in population["needs"]}
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["key", "instance", "line", "block", "role", *fields, "open_fields",
+                         "source_ids", "physical_hold", "hardware_tests"])
+        for line in population["lines"]:
+            for instance in line["instances"]:
+                need = needs[instance]
+                writer.writerow([key, instance, line["id"], need["block"], need["role"],
+                                 *(line[k] or "Unresolved" for k in fields),
+                                 ", ".join(g["field"] for g in line["gaps"]),
+                                 ", ".join(line["evidence"]), "HOLD", "NOT RUN"])
+
+
 def project(entry, circuit, design, destination):
     key = entry["key"]
-    cdir, ddir = (SOURCE / entry[x + "_group"] for x in ("circuit", "design"))
+    ddir = SOURCE / entry["design_group"]
     pop = circuit["population"]
-    shutil.copyfile(owned(cdir, pop.pop("csv")), destination / f"{key}.csv")
+    pop.pop("csv")
+    expanded_csv(destination / f"{key}.csv", key, pop)
+    for source in circuit["sources"]:
+        if "/.claude/" in source["url"]:
+            require(source["verdict"] == "UNSOURCED", "review non-public evidence link")
+            source["url"] = None
     # Only wire data intended for readers. Local evidence paths do not resolve on the site.
     circuit.pop("analysis")
     circuit["diagram"].pop("drawing")
     notes = guide(owned(ddir, design.pop("comparison")))
+    recommendation = next((p.removeprefix("Curation. ") for p in notes if p.startswith("Curation. ")),
+                          notes[0] if notes else design["selection_reason"])
     design.pop("width_history")
     panels = {}
     for layout in design["layouts"]:
@@ -60,7 +86,7 @@ def project(entry, circuit, design, destination):
     require(sum(burden.values()) == entry["fitted"], f"{key}: population mismatch")
     summary = {k: entry[k] for k in ("key", "name", "path", "family", "selected", "fitted", "open_lines")}
     return dict(summary, panels=panels, burden=burden, patch=circuit["patch"], gesture=design["gesture"],
-                delta=circuit["delta"], hold=circuit["behavior"]["timing"] if key.startswith("P110-") else "",
+                delta=circuit["delta"], recommendation=recommendation, hold=circuit["behavior"]["timing"] if key.startswith("P110-") else "",
                 parts=sorted(terms), blocks=circuit["diagram"]["blocks"])
 
 
@@ -81,20 +107,18 @@ hide_toc: true
 
 <PrototypeViewer />
 
-<details>
-<summary>Plain guide and downloads</summary>
+## Plain guide and downloads
 
 **Physical hold · Hardware tests NOT RUN.** Each parts list covers one proposed instrument with either front.
 
 {content}
 
-</details>
 """, encoding="utf-8")
 
 
 def static_version(row):
     key = row["key"]
-    body = [f"### {key}", text(row["patch"]), text(row["gesture"]), text(row["hold"])]
+    body = [f"### {key}", text(row["patch"]), text(row["gesture"]), text(row["recommendation"]), text(row["hold"])]
     for name, size in row["panels"].items():
         root = f"{DATA}{key}-{name}"
         body.append(f"[{name} · {size['hp']} HP]({root}-visual_evidence.svg) · "
@@ -145,3 +169,4 @@ def compile_site(doc, *, pilots=False):
     document(pages / "index.mdx", "Prototype", "\n".join(links))
     write_json(assets / "index.json", dict(versions=index, terms=list(dictionary)))
     print(f"{len(studies)} studies · {len(index)} versions · {2*len(index)} fronts", flush=True)
+    return [row["key"] for row in index]

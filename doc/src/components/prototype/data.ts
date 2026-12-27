@@ -17,6 +17,7 @@ export interface Version {
   parts: number[];
   gesture: string;
   patch: string;
+  recommendation: string;
   hold: string;
 }
 export type Index = { versions: Version[]; terms: string[] };
@@ -58,7 +59,7 @@ export interface Detail {
       blocks: { id: string; board: string; purpose: string; behavior: string; topology: string }[];
       edges: { output: string; input: string; signal: string }[];
     };
-    sources: { id: string; verdict: string; url: string; locator: string; date: string }[];
+    sources: { id: string; verdict: string; url: string | null; locator: string; date: string }[];
     population: {
       lines: Line[];
       extras: { qty: number; description: string; category: string }[];

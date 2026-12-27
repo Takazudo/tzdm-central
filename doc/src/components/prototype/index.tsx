@@ -17,7 +17,7 @@ function activate(root: HTMLElement, index: Index) {
   if (isDetail && !versions.length) throw new Error("unknown study");
   const selected = readSet(index, query.get("set") || "");
   const current = () => Array.from(selected.values());
-  const filters = ["q", "family", "hp", "component", "assembly", "hold"];
+  const filters = ["order", "q", "family", "hp", "component", "assembly", "hold"];
   const set = (key: string, value: string) => value ? query.set(key, value) : query.delete(key);
   function sync() {
     set("set", current().map(code).join(","));
@@ -109,7 +109,7 @@ function activate(root: HTMLElement, index: Index) {
       image.onerror = () => image.replaceWith(p("Drawing unavailable"));
       image.src = data + code(item) + "-" + view + ".svg";
       const caption = link(label(item), destination(item));
-      rail.append(el("figure", "", image, el("figcaption", "", caption, p(size.width_mm + " mm"))));
+      rail.append(el("figure", "", el("figcaption", "", caption, " · " + size.width_mm + " mm"), image));
     }
     return rail;
   }
@@ -121,6 +121,7 @@ function activate(root: HTMLElement, index: Index) {
   function searchForm() {
     const field = (name: string, title: string) => {
       const input = el("input");
+      input.size = 14;
       input.type = "search";
       input.value = query.get(name) || "";
       input.oninput = () => change(name, input.value);
@@ -134,9 +135,12 @@ function activate(root: HTMLElement, index: Index) {
       menu("family", "Family", families), menu("hp", "HP", widths.map(String)),
       menu("assembly", "Assembly", ["standard", "global", "consigned", "hand", "unresolved"]),
       menu("hold", "Hold", ["physical", "open lines", "NEXT timing"]),
+      select("Sort", [["", "Study ID"], ["hp", "Least HP"], ["fitted", "Fewest parts"]], query.get("order") || "",
+        value => change("order", value)),
       button("Reset filters", () => {
         for (const k of filters) query.delete(k);
         searchForm();
+        updateSet();
         controls.querySelector("input")?.focus();
         sync();
         draw();
@@ -145,6 +149,7 @@ function activate(root: HTMLElement, index: Index) {
   function change(key: string, value: string) {
     set(key, value);
     sync();
+    updateSet();
     draw();
   }
   function results() {
@@ -152,6 +157,7 @@ function activate(root: HTMLElement, index: Index) {
     const q = term("q"), component = term("component"), width = term("hp");
     const cards = new Map<string, HTMLElement>();
     let count = 0;
+    const ranks = new Map<string, number>();
     for (const row of rows) {
       if (q && ![row.name, row.key, family(row), row.patch, row.gesture].join(" ").toLowerCase().includes(q)) continue;
       if (component && !row.parts.some(i => index.terms[i].toLowerCase().includes(component))) continue;
@@ -162,6 +168,8 @@ function activate(root: HTMLElement, index: Index) {
       if (!matches.length) continue;
       const item = choice(row, matches.includes(row.selected) ? row.selected : matches[0]);
       const id = study(row);
+      const rank = query.get("order") === "hp" ? hp(item) : query.get("order") === "fitted" ? row.fitted : 0;
+      ranks.set(id, Math.min(ranks.get(id) ?? Infinity, rank));
       let card = cards.get(id);
       if (!card) {
         card = el("article", "pt-study", el("div", "pt-meta", id + " · " + human(family(row))),
@@ -178,7 +186,8 @@ function activate(root: HTMLElement, index: Index) {
     }
     status.textContent = count ? cards.size + " instruments · " + count + " versions · Select a version to compare fronts." :
       "No matches. Try another gesture or reset filters.";
-    output.replaceChildren(el("div", "pt-grid", ...cards.values()));
+    const sorted = [...cards.keys()].sort((a,b) => ranks.get(a)! - ranks.get(b)!);
+    output.replaceChildren(el("div", "pt-grid", ...sorted.map(id => cards.get(id)!)));
   }
   function instrument() {
     const row = versions.find(r => variant(r) === query.get("variant")) || versions[0];
@@ -207,7 +216,7 @@ function activate(root: HTMLElement, index: Index) {
     if (items.length > 1) {
       for (const i of items) {
         drawings.append(el("p", "", link(label(i), destination(i)), " · " +
-          (mode === "variants" ? i.row.patch : i.layout === row.selected ? "Preferred front" : "Alternative front")));
+          (mode === "variants" ? i.row.recommendation : i.layout === row.selected ? "Preferred front" : "Alternative front")));
       }
     }
     output.replaceChildren(el("div", "pt-split", drawings, report));
@@ -233,5 +242,5 @@ export default function PrototypeViewer() {
       target.replaceChildren(p("Viewer unavailable. Open the plain guide below for all links and downloads."));
     });
   });
-  return <section class="pt" ref={root} aria-label="Prototype viewer"></section>;
+  return <section class="proto-view" ref={root} aria-label="Prototype viewer"></section>;
 }

@@ -20,8 +20,8 @@ function parts(detail: Detail, query: URLSearchParams) {
   const sources = new Map(detail.circuit.sources.map(s => [s.id, s]));
   function filter() {
     const term = input.value.toLowerCase().trim();
-    const found = lines.filter(line => [line.id, line.mpn, line.description, line.manufacturer, line.package,
-      line.value_spec, line.order_code, line.assembly, ...line.instances].some(x => x?.toLowerCase().includes(term)));
+    const found = lines.filter(line => [line.id, line.mpn, line.description, line.manufacturer,
+      line.value_spec, line.package, line.order_code, line.assembly, ...line.instances].some(x => x?.toLowerCase().includes(term)));
     count.textContent = found.length ? found.length + " of " + lines.length + " grouped lines" : "No matching parts";
     list.replaceChildren();
     for (const line of found) {
@@ -41,7 +41,7 @@ function parts(detail: Detail, query: URLSearchParams) {
         for (const gap of line.gaps) item.append(p("Open " + gap.field + " · " + gap.consequence + " · " + gap.resolve));
         for (const id of line.evidence) {
           const s = sources.get(id)!;
-          item.append(el("p", "", /^https?:\/\//.test(s.url) ? link(id, s.url) : id,
+          item.append(el("p", "", s.url && /^https?:\/\//.test(s.url) ? link(id, s.url) : id,
             " · " + [s.verdict, s.locator, s.date].join(" · ")));
         }
       };
@@ -71,8 +71,9 @@ export async function showDetail(target: HTMLElement, item: Choice, query: URLSe
     const { blocks, edges } = circuit.diagram;
     const controls = [...circuit.controls, ...circuit.supplemental];
     target.append(p(row.gesture), p(design.selection_reason),
-      fold("Playing guide", ...notes.map(p), p("Try to disprove the choice · " + design.reject_test)),
-      fold("Reach, cables and narrower trials", p(front.grouping), p(front.reach), p(front.cable_path),
+      el("p", "", el("strong", "", "When to choose it · "), row.recommendation),
+      fold("Playing guide", ...notes.filter(note => !note.endsWith(row.recommendation)).map(p), p("Try to disprove the choice · " + design.reject_test)),
+      fold("Reach, cables and narrower trials", p(front.grouping), p(front.reach), p(front.cable_path), p(front.warning),
         ...design.rejections.map(r => p(r.hp + " HP · " + r.why))),
       fold("Controls and ports · " + controls.length, ...controls.map(c => el("p", "",
         el("strong", "", c.label + " · " + c.id), " · " + [c.function, c.range, c.normal, c.block, c.instance].join(" · ")))),
