@@ -84,7 +84,7 @@ Switch meanings follow open then grounded sense. Verify actual lever travel. Con
 | iRESET | RESET | input | Priority reset while high | patch | 0/5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ sense | — | iRESET.panel |
 | oCV | CV | output | Live destination voltage | patch | 0…5 V | First position live after reset | ≥100 kΩ, 0…10 nF | — | partoCV |
 | oLEAP | LEAP | output | Pulse on two-stage advance | patch | 0/5 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | partoLEAP |
-| oHIT | HIT | output | Pulse per accepted move including forced return | patch | 0/5 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | partoHIT |
+| oHIT | HIT | output | Pulse per accepted clocked move | patch | 0/5 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | partoHIT |
 
 ## Calculated path and limits
 

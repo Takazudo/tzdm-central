@@ -8,7 +8,7 @@ SWITCH = {
     "HOLD": (["REC", "FRZ"], "Replace after playback / inhibit writes for the coming lap"),
     "WIDTH": (["PK", "DUR"], "Write peak / duration fraction for the interval just opening"),
     "SELF": (["EXT", "CV"], "Compare PATH / pre-edge CV plus signed bias"),
-    "BIT": (["0", "1"], "Target absent / present for age "),
+    "BIT": (["LO", "HI"], "Target absent / present for age "),
     "INVERT": (["OFF", "ON"], "Pass DATA / complement DATA on the clock after agreement"),
 }
 ACTION = {
@@ -101,7 +101,9 @@ def surface(b, s, v, ids):
                 span = "0/3.2 V" if cpu else "0/5 V"
                 normal = "Low until asserted"
             if key=="CV": fn=CV[s]
-            elif key=="HIT": fn="Pulse per "+("rank" if s==6 else "accepted move including forced return")
+            elif key=="HIT":
+                fn="Pulse per rank" if s==6 else "Pulse per accepted clocked move"
+                if s==8 and v=="B": fn="Pulse per accepted move including forced return"
             elif key=="HOME": fn="Pulse on arrival at "+("V1" if s==8 else "row 1 and column 1 together")
             else: fn=ACTION[key]
             if key=="ACC" and v=="B": fn+=" crossfaded with ENV"
