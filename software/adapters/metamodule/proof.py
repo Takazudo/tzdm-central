@@ -49,7 +49,9 @@ for tag in ("ELF32", "little endian", "DYN", "ARM", "hard-float ABI", "Tag_CPU_a
 exports = arm("nm", "-D", "--defined-only").split()
 assert "init" in exports and "_ZN10MetaModule11sdk_versionEv" in exports
 ref = json.loads((build / "reference.json").read_text())
-assert len(ref["placements"]) == 8
+elements = ref["elements"]
+assert len(elements) == 8
+assert elements == json.loads(subprocess.check_output(["node", here/"art.mjs", "--layout"]))
 
 def rgb565(img):
     return img.convert("RGB").point([round((n >> shift)*255/(255 >> shift))
@@ -72,12 +74,12 @@ def render(height):
     face = scaled(images["fold"])
     panels = [reference("source", round(30*height/128.5)), reference("rack", width), face]
     boxes = {}
-    for key, xy in ref["placements"].items():
-        asset = {"fold": "track", "level": "track", "fold-cv": "in", "bias-cv": "in"}.get(key, key)
+    for key, el in elements.items():
+        asset = {"slider": "track", "in": "in", "out": "out"}.get(el["kind"], key)
         # units.hh, module_widget_adaptor.hh and draw_img.hh. Round LVGL top left
         # before projecting visible pixels about the virtual image centre.
         coords = []
-        for mm, n, limit in zip(xy, sizes[asset], size):
+        for mm, n, limit in zip((el["x"], el["y"]), sizes[asset], size):
             target = mm * height / 128.5
             origin = (mm - n * 5.059 * 25.4 / 480) * height / 128.5
             centre = floor(origin - n*(1-zoom)/2 + .5) + n/2
@@ -92,30 +94,48 @@ def render(height):
             assert r <= left or right <= x or b <= top or bottom <= y
         boxes[key] = asset, x, y, r, b
 
+    errors = []
+
+    def check(key, pose, cx, cy, target_y):
+        dx = cx - elements[key]["x"] * height / 128.5
+        dy = cy - target_y * height / 128.5
+        errors.append(max(abs(dx), abs(dy)))
+        assert errors[-1] <= 1, (size, key, pose, dx, dy)
+
     for patched in (False, True):
         for pose in ("default", "min", "max"):
             img = face.copy()
             for key, (asset, x, y, r, b) in boxes.items():
                 part = scaled(images[asset])
-                if key in ref["params"]:
-                    p = ref["params"][key]
-                    v = (p[pose]-p["min"])/(p["max"]-p["min"])
+                el = elements[key]
+                target_y = el["y"]
+                if el["group"] == "params":
+                    v = {"min": 0, "default": el["initial"], "max": 1}[pose]
                     if asset == "track":
                         img.paste(part, (x, y), part)
                         part = scaled(images["cap"])
                         x += (r-x-part.width)//2
-                        y += round(int((1-v)*56)*zoom)
+                        travel = images["track"].height - images["cap"].height
+                        assert travel == 56
+                        y += round(int((1-v)*travel)*zoom)
                         assert y+part.height <= b+1
+                        low, high = el["travel"]
+                        target_y = low + v*(high-low)
                     else:
                         part = part.rotate(135-270*v, resample=Image.Resampling.BICUBIC)
                 img.paste(part, (x, y), part)
-                if patched and key not in ref["params"]:
+                check(key, pose, x+part.width/2, y+part.height/2, target_y)
+                if patched and el["group"] != "params":
                     draw = ImageDraw.Draw(img)
                     cx, cy = (x+r)//2, (y+b)//2
                     color = "#57dcec" if key != "out" else "#ff8350"
                     draw.line([(cx, cy), (0 if key != "out" else width-1, cy+5)], color, 3)
                     draw.ellipse((cx-3, cy-3, cx+3, cy+3), color, "#101010")
+                    # Pillow includes both endpoints. Pixel i is centred at i+0.5.
+                    check(key, pose, cx+.5, cy+.5, target_y)
             panels.append(img)
+    assert len(errors) == 60
+    print(size, "60 control, jack and plug checks, max axis error (px)", max(errors))
     sheet = Image.new("RGB", ((width+4)*len(panels)-4, height), "#666666")
     for i, panel in enumerate(panels):
         sheet.paste(panel, (i*(width+4), 0))
@@ -139,3 +159,6 @@ ink = face.getpixel((5, 97))
 contrast = (luminance(ink)+.05)/(luminance(paper)+.05)
 print("FOLD ink/background RGB565", ink, paper, "contrast", round(contrast, 2))
 assert contrast >= 10
+
+subprocess.run(["node", here/"project.mjs", build/"assets"], check=True,
+               input=json.dumps({"elements": elements, "sizes": sizes}), text=True)
