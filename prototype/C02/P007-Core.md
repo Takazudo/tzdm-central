@@ -53,7 +53,7 @@ flowchart LR
 | hands | front | mixed | Read ENV, CLK, RESET, GAIN1, GAIN2, GAIN3, GAIN4, HOLD | Gate comparators, track followers and isolated LED feedback | 51 |
 | time | engine | mixed | Separate writes from playback | Rack controller with local clock, bypass, service and reset | 66 |
 | path | engine | analog | Record the closing interval | Alternating precision peak paths, write bus, four analog stores and buffered gain readback. | 64 |
-| send | front | analog | Drive ACC, BEAT, BAR | One split-feedback amplifier per output | 14 |
+| send | front | analog | Drive ACC, BEAT, BAR | One split-feedback amplifier per output | 17 |
 
 | Link | Mates | Contacts |
 | --- | --- | --- |
@@ -78,9 +78,9 @@ Switch meanings follow open then grounded sense. Verify actual lever travel. Con
 | iENV | ENV | input | Positive envelope to peak detector | patch | 0…5 V | 0 V | 1 MΩ, source ≤100 Ω | — | iENV.panel |
 | iCLK | CLK | input | Close old interval and start the next | patch | 0/5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ sense | — | iCLK.panel |
 | iRESET | RESET | input | Priority reset while high | patch | 0/5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ sense | — | iRESET.panel |
-| oACC | ACC | output | Current trimmed accent | patch | 0…5 V | Zero through reset | ≥100 kΩ, 0…10 nF | — | oACC.panel |
-| oBEAT | BEAT | output | Pulse on every interval start | patch | 0/3.2 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | oBEAT.panel |
-| oBAR | BAR | output | Pulse at beat one including first | patch | 0/3.2 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | oBAR.panel |
+| oACC | ACC | output | Current trimmed accent | patch | 0…5 V | Zero through reset | ≥100 kΩ, 0…10 nF | — | partoACC |
+| oBEAT | BEAT | output | Pulse on every interval start | patch | 0/3.2 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | partoBEAT |
+| oBAR | BAR | output | Pulse at beat one including first | patch | 0/3.2 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | partoBAR |
 | sGAIN1 | GAIN1 | unipolar fader | Scale the stored peak or duration of beat 1 | live | 0…MEM1 (≤5 V) | Up increases, bottom zero | 10 kΩ track, meter and unity buffer | Red tracks local wiper volts, dark near zero | partsGAIN1 |
 | sGAIN2 | GAIN2 | unipolar fader | Scale the stored peak or duration of beat 2 | live | 0…MEM2 (≤5 V) | Up increases, bottom zero | 10 kΩ track, meter and unity buffer | Red tracks local wiper volts, dark near zero | partsGAIN2 |
 | sGAIN3 | GAIN3 | unipolar fader | Scale the stored peak or duration of beat 3 | live | 0…MEM3 (≤5 V) | Up increases, bottom zero | 10 kΩ track, meter and unity buffer | Red tracks local wiper volts, dark near zero | partsGAIN3 |
@@ -98,9 +98,9 @@ Switch meanings follow open then grounded sense. Verify actual lever travel. Con
 | Detector droop | (5 + 1.18) nA × 0.25 s / 95 nF | 16.26316 mV | Illustrative rectifier leakage plus room budget |
 | Track and reference network | 0 × 0.627 + 0 × 0.063 + 0 × 1.26 + 0.0 | 0.0 mA | Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve. |
 | Integral LEDs | 4 × 2.31 | 9.24 mA | 5.01 V across 2178 Ω, verify actual wiper maxima |
-| Logic regulator feed | 7 + 2 + 2 × 1.13 + 0 × 0.54 | 11.26 mA | Overhead, dynamic and threshold allowance, receiver and local pulls |
-| Positive rail | 36.3 + 0.000 + 9.24 + 11.26 + 24.00 | 80.8 mA | Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance |
-| Negative rail | 36.3 + 8 | 44.3 mA | Quads and switches plus sink allowance including signed loads |
+| Logic regulator feed | 7 + 2 + 2 × 1.13 + 0 × 0.54 + 0 × 0.16 | 11.26 mA | Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves |
+| Positive rail | 42.3 + 0.000 + 9.24 + 11.26 + 24.00 | 86.8 mA | Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance |
+| Negative rail | 42.3 + 8 | 50.3 mA | Quads and switches plus sink allowance including signed loads |
 
 ## Experiment
 
@@ -112,7 +112,7 @@ Proposed acceptance — Replay the four peaks within 100 mV at full gains, no wr
 
 ## Physical obligations
 
-211 instances in 149 groups. 17 packages with 50 active and 4 parked sections. 11 connector pairs. 211 instances await assembly confirmation. Open exact manufacturer evidence for 1206L016WR, 2MS1T1B1M2QES-5, BAV99,215, FNR4030S100MT, FNR4030S4R7MT, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, TS-1187A-B-A-B. See CSV for further role, pin and qualification gaps.
+214 instances in 160 groups. 18 packages with 50 active and 8 parked sections. 11 connector pairs. 214 instances await assembly confirmation. Open exact manufacturer evidence for 1206L016WR, 2MS1T1B1M2QES-5, BAV99,215, FNR4030S100MT, FNR4030S4R7MT, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85, TS-1187A-B-A-B. See CSV for further role, pin and qualification gaps.
 
 | Package | Used terminal groups | Unused state | Bypass |
 | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ Proposed acceptance — Replay the four peaks within 100 mV at full gains, no wr
 | cpu.buck | 1 buck | — | cpu.buck.VIN, cpu.buck.bulk |
 | cpu.ldo | 1 ldo | — | cpu.ldo.input, cpu.ldo.output |
 | cpu.processor | 1 processor | — | cpu.processor.IO5, cpu.processor.IO15, cpu.processor.IO24, cpu.processor.IO29, cpu.processor.IO41, cpu.processor.IO50, cpu.processor.IO60, cpu.processor.IO76, cpu.processor.DV10, cpu.processor.DV32, cpu.processor.DV51, cpu.processor.ADC59, cpu.processor.USB_OTP68, cpu.processor.QSPI69, cpu.processor.VIN64, cpu.processor.DVnear, cpu.processor.DVfar, cpu.processor.VREG61 |
-| pool.front.amp.1 | 1/2/3 hands/iENV sense follower, local feedback · 7/6/5 send/oACC plus CV, split feedback at tip and driver · 8/9/10 send/oBEAT plus CV, split feedback at tip and driver · 14/13/12 send/oBAR plus CV, split feedback at tip and driver | — | pool.front.amp.1.VCC, pool.front.amp.1.VEE |
+| pool.front.amp.1 | 1/2/3 hands/iENV sense follower, local feedback | 7/6/5 unity feedback to minus, plus at ground, output isolated · 8/9/10 unity feedback to minus, plus at ground, output isolated · 14/13/12 unity feedback to minus, plus at ground, output isolated | pool.front.amp.1.VCC, pool.front.amp.1.VEE |
 | pool.front.cmp.1 | 1/2/3 hands/iCLK plus conditioned tip, minus CREF, collector 5 V logic · 7/6/5 hands/iRESET plus conditioned tip, minus CREF, collector 5 V logic | — | pool.front.cmp.1.VCC |
 | pathmux1 | 3/1/2 ENV through switch high on oddTrack to oddSense · 14/16/15 oddParkFeed through switch high on oddPark to oddError · 11/9/10 oddFeed through switch high on oddTrack to oddCap · 6/8/7 oddReset through switch high on oddDump to oddCap | — | pathmux1VCC, pathmux1VEE |
 | pathmux2 | 3/1/2 oddPeak through switch high on oddRead to write bus · 14/16/15 ENV through switch high on evenTrack to evenSense · 11/9/10 evenParkFeed through switch high on evenPark to evenError · 6/8/7 evenFeed through switch high on evenTrack to evenCap | — | pathmux2VCC, pathmux2VEE |
@@ -131,5 +131,6 @@ Proposed acceptance — Replay the four peaks within 100 mV at full gains, no wr
 | pathamp1 | 1/2/3 oddDrive from + oddSense and − oddError · 7/6/5 oddPeak from + oddCap and − oddPeak unity feedback · 8/9/10 evenDrive from + evenSense and − evenError · 14/13/12 evenPeak from + evenCap and − evenPeak unity feedback | — | pathamp1VCC, pathamp1VEE |
 | pathamp2 | 1/2/3 WRITE from + write bus and − WRITE unity feedback · 7/6/5 MEM1 from + MEM1 node and − MEM1 unity feedback · 8/9/10 MEM2 from + MEM2 node and − MEM2 unity feedback · 14/13/12 MEM3 from + MEM3 node and − MEM3 unity feedback | — | pathamp2VCC, pathamp2VEE |
 | pathamp3 | 1/2/3 MEM4 from + MEM4 node and − MEM4 unity feedback · 7/6/5 ACC from + gain bus and − ACC unity feedback | 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | pathamp3VCC, pathamp3VEE |
+| sendamp1 | 1/2/3 drive oACC from + ACC and − oACCFB · 7/6/5 drive oBEAT from + BEAT and − oBEATFB · 8/9/10 drive oBAR from + BAR and − oBARFB | 14/13/12 Ground plus, feedback minus, output isolated | sendamp1VCC, sendamp1VEE |
 | handsamp1 | 1/2/3 GAIN1 B from + GAIN1 wiper and − GAIN1 E · 7/6/5 GAIN1 from + GAIN1 wiper and − GAIN1 unity feedback · 8/9/10 GAIN2 B from + GAIN2 wiper and − GAIN2 E · 14/13/12 GAIN2 from + GAIN2 wiper and − GAIN2 unity feedback | — | handsamp1VCC, handsamp1VEE |
 | handsamp2 | 1/2/3 GAIN3 B from + GAIN3 wiper and − GAIN3 E · 7/6/5 GAIN3 from + GAIN3 wiper and − GAIN3 unity feedback · 8/9/10 GAIN4 B from + GAIN4 wiper and − GAIN4 E · 14/13/12 GAIN4 from + GAIN4 wiper and − GAIN4 unity feedback | — | handsamp2VCC, handsamp2VEE |

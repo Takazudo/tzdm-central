@@ -1,6 +1,6 @@
 """Numerical design screens. Values are limits to qualify, not measured operation."""
 from collections import Counter
-from math import log
+from math import log, exp
 
 START = "Apply both rails, leave clocks low and allow 500 ms. "
 RESET = {
@@ -14,7 +14,7 @@ TIMING = {
     6:"20…250 ms per beat for the drift study. On beat one break all reads, set sources for 20 µs, track all four for 2 ms then wait 0.5 ms. Scan and order by 3.1 ms. Make the new selection at 3.2 ms on every clock, after a 10 µs break. At 5.2 ms pulse HIT and any TOP for 2 ms.",
     7:"50…250 ms per beat. Hand off detectors at CLK, mute the old read then select the next gain after 20 µs. Settle the outgoing write source for 0.7 ms, save for 2 ms, isolate for 10 µs then discharge the retired detector for ≥3 ms. Pulse BEAT and any BAR at +2.1 ms for 2 ms.",
     8:"Latch the old branch on the conditioned rising CLK. START blanks both banks, COMMIT updates both bits, OPEN releases the selected pair. JUDGE and REPORT delay HIT and qualifiers until decoding settles.",
-    9:"Shift on the conditioned rising CLK. JUDGE clocks agreement after propagation through four comparisons. REPORT opens the pulse window only after the decision settles.",
+    9:"Shift on the conditioned rising CLK. JUDGE clocks agreement after propagation through four comparisons. REPORT starts SETTLE. Only its natural expiry clocks ready and opens WINDOW for MATCH. Qualify each shot at 3…10 ms and keep the weights steady through the leading edge.",
     10:"START freezes requests and blanks both axes. COMMIT clocks each armed counter once. Q3 extends its own reset. OPEN restores the two levels. JUDGE samples both Q0s and any threshold before REPORT."
 }
 INACTIVE = {
@@ -44,9 +44,13 @@ def behavior(s,v,pins):
     if s==7 and v=="A": extra=" Retain the mode from opening the beat through its closing conversion."
     converter = ("ADC 12 nominal bits at 20 ksamples/s aggregate, discard first of each pair. No DAC."
         if s==6 else "Use no ADC. "+("PWM at 187.5 kHz reconstructs duration, no discrete DAC." if v=="A" else "No DAC, analog replay."))
-    return dict(timing=("" if cpu else HARD)+TIMING[s],
+    hard = HARD.replace("3…12","3…10") if s==9 else HARD
+    reset = " Hold CLEAR ≥15 ms so any independent SETTLE expires with ready cleared. " if s==9 else " Hold reset ≥10 ms. "
+    if s==8 and v=="B":
+        reset += "RUN low clears the arrival register. Neither clearing the address nor releasing reset issues HOME. "
+    return dict(timing=("" if cpu else hard)+TIMING[s],
         startup=START+("Wait for reference soak and stable controls before enabling reads." if cpu else "POR holds registers clear. Require an explicit reset or clear pulse after uncertain power."),
-        reset=RESET[s]+" Hold reset ≥10 ms. "+ACQ, simultaneous=PRE+MODES[s]+extra,
+        reset=RESET[s]+reset+ACQ, simultaneous=PRE+MODES[s]+extra,
         inactive="Empty inputs ground, inactive pulses low. "+INACTIVE[s],
         clipping=("Use unipolar 0…5 V. Outside that range amplifier overload or ADC clamp current invalidates capture." if s==6 else
                   "Negative ENV cannot write a positive peak. Above 5 V invalidates gain and lamp limits. Analog paths can saturate at the protected rails." if s==7 else
@@ -83,6 +87,11 @@ def calculate(row,s,v,worked):
             factor=4 if v=="A" else 1
             add("Input equivalent offset",f"{factor} × 2.5 mV",factor*2.5,"mV","Room comparator term alone before switch and divider errors")
         if s==9:
+            add("Premature report error","2500 × exp(−150 / 100)",2500*exp(-1.5),"mV","1010 to 0101, two full weights turning off at 1 MΩ and 100 pF")
+            add("Discharge to 40 mV","100 × ln(2500 / 40)",100*log(2500/40),"µs","Nominal two-weight lower bound before output settling")
+            add("Earliest MATCH","5 × 30 + 3000",3150,"µs","Qualified minimum phases and independent SETTLE shot")
+            add("CV timing reserve","3150 − 50 − 126.25 × ln(5.01 / 0.005) − 2000",3150-50-126.25*log(5.01/.005)-2000,"µs","All-off bound at 1.01 MΩ and ≤125 pF, 50 µs switching, 5 mV tail then 2 ms tip settling")
+            add("Longest busy time","5 × 0.2 + 10 + 10",21,"ms","Request fall must reach REPORT low in under 2 ms inside WINDOW. Verify rearm before 25 ms.")
             add("Single high bit","5 × 1.001 / (1.001 + 3 × 0.999)",5*1.001/(1.001+3*.999),"V","Maximum weight from 0.1% resistor ratios alone")
         if s==10:
             add("Counter reset target","0.7 × 10 kΩ × 1 nF",7,"µs","Must clear Q3 and recover before OPEN")
@@ -99,12 +108,13 @@ def calculate(row,s,v,worked):
     pot=tracks*.627+continuous*.063+signed*1.26+.1*ref+(.25 if s==8 and v=="A" else 0)
     # SPAN and RANGE draw their bank currents through a follower, included once in pot.
     light=lamps*2.31
-    supply=9+gates*1.13+pulls*.54
+    packages=sum(counts[code] for code in ("C132995","C6761","296-8376-2-ND","C11349","C133954"))
+    supply=9+gates*1.13+pulls*.54+packages*.16
     amp=counts["C2057327"]*6+counts["C2673384"]*.05
     extra=counts["C39843328"]*18+counts["C2869777"]+ref*1.2+5
     add("Track and reference network",f"{tracks} × 0.627 + {continuous} × 0.063 + {signed} × 1.26 + {round(pot-tracks*.627-continuous*.063-signed*1.26,3)}",pot,"mA","Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.")
     add("Integral LEDs",f"{lamps} × 2.31",light,"mA","5.01 V across 2178 Ω, verify actual wiper maxima")
-    add("Logic regulator feed",f"7 + 2 + {gates} × 1.13 + {pulls} × 0.54",supply,"mA","Overhead, dynamic and threshold allowance, receiver and local pulls")
+    add("Logic regulator feed",f"7 + 2 + {gates} × 1.13 + {pulls} × 0.54 + {packages} × 0.16",supply,"mA","Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves")
     add("Positive rail",f"{amp} + {pot:.3f} + {light:.2f} + {supply:.2f} + {extra:.2f}",amp+pot+light+supply+extra,"mA","Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance")
     add("Negative rail",f"{amp} + 8",amp+8,"mA","Quads and switches plus sink allowance including signed loads")
     return result

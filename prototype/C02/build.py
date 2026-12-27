@@ -23,7 +23,7 @@ CHANGES={
     "P007-A":"Compare ENV to THRESH and reconstruct captured duty through two poles and a gain stage.",
     "P007-B":"Return REPLAY for a front crossfade. Split RAW ahead of the detector.",
     "P008-A":"Offset and attenuate both decision inputs, selecting external or self comparison.",
-    "P008-B":"Feed a second edge request to both next-bit masks. Gate the zero address to HOME.",
+    "P008-B":"Feed a second edge request to both next-bit masks. Sample the settled zero address on JUDGE. Gate the retained arrival bit with WINDOW for HOME.",
     "P009-A":"Clock the match token and XOR it into DATA ahead of the first D input.",
     "P009-B":"Average agreement voltages, compare with MIN and latch the result.",
     "P010-A":"Distribute a third request to both enable registers and capture MOVE separately.",
@@ -37,6 +37,12 @@ def create(identity):
     ids=identity["controls"]
     engine,purpose,topology=ENGINES[s]
     patch,transition,risk,procedure,criterion,worked=studies.CASES[key]
+    if key=="P008-B":
+        procedure+=" From V2, V3 and V4 assert RESET early, midway and late in WINDOW. Force address clear ahead of timer clear. Hold CLK high across release."
+        criterion+=" No new HOME edge on reset assertion or release. Permit an existing HOME pulse to end early. Require a fresh event before the next report."
+    if s==9:
+        procedure+=" Set NOW and AGE2 to 5 V and the others to zero. With target 0101, clock 0 into 1010. Scope the CV tip and MATCH simultaneously at 0, 1 and 10 nF. Clear during SETTLE and repeat with clock held high through release."
+        criterion+=" For this transition CV must be within 40 mV of zero by the first MATCH rise. Assert once after the settling interval. CLEAR cancels the pending report without replay on release."
     b=Build()
     for name in ("power","logic","threshold"):
         b.call(name,"rack",name)
@@ -51,7 +57,7 @@ def create(identity):
     b.block("time","engine","mixed" if pins else "logic",{6:"Freeze and sort",7:"Separate writes from playback",8:"Commit a branch",9:"Shift and compare",10:"Collect axis edges"}[s],conditions["timing"],
         "Rack controller with local clock, bypass, service and reset" if pins else
         "Schmitt edge conditioning, request registers and delayed strobe. "+{
-            8:"Two-bit next-state NAND network",9:"Four history registers and XOR comparison",10:"Dual modulo-three counters"}[s])
+            8:"Two-bit next-state NAND network",9:"Four history registers, XOR comparison, independent settling shot and rising-edge ready register",10:"Dual modulo-three counters"}[s])
     b.block("path","engine","analog",purpose,transition,(topology+". "+CHANGES.get(key,"")).strip())
     b.block("send","front","analog","Drive "+", ".join(c[1:] for c in ids if c.startswith("o")),
         "Individually isolate the tips from the internal decision paths","One split-feedback amplifier per output")

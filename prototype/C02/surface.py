@@ -51,6 +51,15 @@ def track(b, key, bottom, top):
     b.amp(key, key+" wiper", block="hands")
 
 
+def driver(b, key, source):
+    """The common CV recipe fixes the + input text. Bind each source locally."""
+    b.front(key,"C56407603",f"T {key} tip, S ground, TN isolated","send")
+    b.rc(key+"Limit","R15",f"drive {key} to {key} tip",24,"send")
+    b.rc(key+"Sense","R100",f"{key} tip to {key}FB",24,"send")
+    b.rc(key+"Fast","C1",f"drive {key} to {key}FB",24,"send")
+    b.amp("drive "+key, source, key+"FB","send")
+
+
 def surface(b, s, v, ids):
     cpu = s in (6,7)
     analog, gates, modes, outputs, digital = [], [], [], [], []
@@ -75,7 +84,9 @@ def surface(b, s, v, ids):
                 gates.append(key)
             fn = CLOCK[s] if key=="CLK" else ACTION["CVIN" if stem=="CV" else stem]+n
         elif p=="o":
-            block, recipe, priority = "send", "cv", "patch"
+            block, priority = "send", "patch"
+            mix = {"ACC":"LIVE","RAW":"ENV"} if s==7 and v=="B" else {}
+            driver(b,c,mix.get(key,key))
             load = "≥100 kΩ, 0…10 nF"
             if key in ("CV","OPP","ACC","RAW","XCV","YCV","SUM","SCORE"):
                 outputs.append(key)
@@ -146,7 +157,8 @@ def surface(b, s, v, ids):
         b.cross("path","hands","stored levels",["MEM"+n for n in "1234"])
         if v=="B":
             b.cross("path","hands","accent",["REPLAY"])
-            b.edge("hands","send","LIVE to ACC and ENV to RAW","unity drives")
+            b.edge("hands","send","LIVE","accent mix")
+            b.edge("hands","send","ENV","raw envelope")
             outputs=[]
     b.cross("path","send","analog volts",outputs)
     b.cross("time","send","logic level",digital)

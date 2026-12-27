@@ -44,7 +44,7 @@ def schmitt(b, src):
     return clean
 
 
-def events(b, inputs, reset="RESET"):
+def events(b, inputs, reset="RESET", *, settle=False):
     b.run(reset)
     arm=b.both("RUN","notWINDOW")
     req={key:b.reg(key+"req","5V",schmitt(b,key),arm) for key in inputs}
@@ -54,7 +54,15 @@ def events(b, inputs, reset="RESET"):
     b.delay("COMMIT","OPEN","R100")
     b.delay("OPEN","JUDGE","R100")
     b.delay("JUDGE","REPORT","R100")
-    b.timer("WINDOW","REPORT","R100","C100")
+    trigger = "REPORT"
+    if settle:
+        # The delay must expire naturally. A falling clear on SETTLE would
+        # also raise its complement, imitating a completed analog wait.
+        b.job("time","SETTLE on REPORT rise at B, A low, /CLR 5V, inverse notSETTLE","time")
+        b.rc("SETTLER","R100","SETTLE RXCX to 5V",block="time")
+        b.rc("SETTLEC","C100","SETTLE CX to RXCX",block="time")
+        trigger = b.reg("ready","5V","notSETTLE",b.both("RUN","REPORT"))
+    b.timer("WINDOW",trigger,"R100","C100")
     return req
 
 
@@ -110,11 +118,13 @@ def fork(b: Build,v):
     b.edge("time","path",", ".join(sel)+(", SELF and complement" if v=="A" else ""),"one-hot selects")
     name_gate(b,"HIT","WINDOW")
     name_gate(b,"LEAP",b.both("jump","WINDOW"))
-    if v=="B": name_gate(b,"HOME",b.both(codes[0],"WINDOW"))
+    if v=="B":
+        arrival = b.reg("arrival",codes[0],"JUDGE")
+        name_gate(b,"HOME",b.both(arrival,"WINDOW"))
 
 
 def fingerprint(b: Build,v):
-    events(b,["CLK"],"CLEAR")
+    events(b,["CLK"],"CLEAR",settle=True)
     sampled=schmitt(b,"DATA")
     jobs=[f"miss{i} = Q{i} XOR BIT{i}" for i in range(4)]
     good=[b.neg("miss"+str(i)) for i in range(4)]

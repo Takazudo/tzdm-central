@@ -77,10 +77,10 @@ Switch meanings follow open then grounded sense. Verify actual lever travel. Con
 | iXCLK | XCLK | input | Advance column | patch | 0/5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ sense | — | iXCLK.panel |
 | iYCLK | YCLK | input | Advance row | patch | 0/5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ sense | — | iYCLK.panel |
 | iRESET | RESET | input | Priority reset while high | patch | 0/5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ sense | — | iRESET.panel |
-| oXCV | XCV | output | Selected column | patch | 0…5 V | First position live after reset | ≥100 kΩ, 0…10 nF | — | oXCV.panel |
-| oYCV | YCV | output | Selected row | patch | 0…5 V | First position live after reset | ≥100 kΩ, 0…10 nF | — | oYCV.panel |
-| oSUM | SUM | output | Half of XCV plus YCV | patch | 0…5 V | First position live after reset | ≥100 kΩ, 0…10 nF | — | oSUM.panel |
-| oHOME | HOME | output | Pulse on arrival at row 1 and column 1 together | patch | 0/5 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | oHOME.panel |
+| oXCV | XCV | output | Selected column | patch | 0…5 V | First position live after reset | ≥100 kΩ, 0…10 nF | — | partoXCV |
+| oYCV | YCV | output | Selected row | patch | 0…5 V | First position live after reset | ≥100 kΩ, 0…10 nF | — | partoYCV |
+| oSUM | SUM | output | Half of XCV plus YCV | patch | 0…5 V | First position live after reset | ≥100 kΩ, 0…10 nF | — | partoSUM |
+| oHOME | HOME | output | Pulse on arrival at row 1 and column 1 together | patch | 0/5 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | partoHOME |
 
 ## Calculated path and limits
 
@@ -93,8 +93,8 @@ Switch meanings follow open then grounded sense. Verify actual lever travel. Con
 | Half-sum resistor error | 5 × (0.5005 − 0.5) | 2.5 mV | Opposite ±0.1% errors with a 5 V spread |
 | Track and reference network | 6 × 0.627 + 1 × 0.063 + 0 × 1.26 + 0.1 | 3.925 mA | Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve. |
 | Integral LEDs | 6 × 2.31 | 13.86 mA | 5.01 V across 2178 Ω, verify actual wiper maxima |
-| Logic regulator feed | 7 + 2 + 3 × 1.13 + 0 × 0.54 | 12.39 mA | Overhead, dynamic and threshold allowance, receiver and local pulls |
-| Positive rail | 36.1 + 3.925 + 13.86 + 12.39 + 8.20 | 74.475 mA | Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance |
+| Logic regulator feed | 7 + 2 + 3 × 1.13 + 0 × 0.54 + 20 × 0.16 | 15.59 mA | Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves |
+| Positive rail | 36.1 + 3.925 + 13.86 + 15.59 + 8.20 | 77.675 mA | Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance |
 | Negative rail | 36.1 + 8 | 44.1 mA | Quads and switches plus sink allowance including signed loads |
 
 ## Experiment
@@ -107,14 +107,13 @@ Proposed acceptance — All nine cells within 40 mV of the table after 4 ms. Exa
 
 ## Physical obligations
 
-185 instances in 141 groups. 32 packages with 91 active and 11 parked sections. 7 connector pairs. 185 instances await assembly confirmation. Open exact manufacturer evidence for 1206L016WR, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85. See CSV for further role, pin and qualification gaps.
+185 instances in 156 groups. 32 packages with 91 active and 11 parked sections. 7 connector pairs. 185 instances await assembly confirmation. Open exact manufacturer evidence for 1206L016WR, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85. See CSV for further role, pin and qualification gaps.
 
 | Package | Used terminal groups | Unused state | Bypass |
 | --- | --- | --- | --- |
 | logic.ic | 1 logic | — | logic.ic.input, logic.ic.output |
 | reference.ic | 1 reference | — | reference.ic.VCC |
-| pool.front.amp.1 | 1/2/3 hands/reference invert +REF to −REF, plus grounded · 7/6/5 hands/kRANGE unity wiper buffer · 8/9/10 send/oXCV plus CV, split feedback at tip and driver · 14/13/12 send/oYCV plus CV, split feedback at tip and driver | — | pool.front.amp.1.VCC, pool.front.amp.1.VEE |
-| pool.front.amp.2 | 1/2/3 send/oSUM plus CV, split feedback at tip and driver · 7/6/5 send/oHOME plus CV, split feedback at tip and driver | 8/9/10 unity feedback to minus, plus at ground, output isolated · 14/13/12 unity feedback to minus, plus at ground, output isolated | pool.front.amp.2.VCC, pool.front.amp.2.VEE |
+| pool.front.amp.1 | 1/2/3 hands/reference invert +REF to −REF, plus grounded · 7/6/5 hands/kRANGE unity wiper buffer | 8/9/10 unity feedback to minus, plus at ground, output isolated · 14/13/12 unity feedback to minus, plus at ground, output isolated | pool.front.amp.1.VCC, pool.front.amp.1.VEE |
 | pool.front.cmp.1 | 1/2/3 hands/iXCLK plus conditioned tip, minus CREF, collector 5 V logic · 7/6/5 hands/iYCLK plus conditioned tip, minus CREF, collector 5 V logic | — | pool.front.cmp.1.VCC |
 | pool.front.cmp.2 | 1/2/3 hands/iRESET plus conditioned tip, minus CREF, collector 5 V logic | 7/6/5 plus ground, minus CREF, collector open | pool.front.cmp.2.VCC |
 | timenand1 | 1/2/3 notPOR = NAND(POR, POR) · 4/5/6 notRESET = NAND(RESET, RESET) · 9/10/8 STOP = NAND(POR, notRESET) · 12/13/11 RUN = NAND(STOP, STOP) | — | timenand15V |
@@ -143,3 +142,4 @@ Proposed acceptance — All nine cells within 40 mV of the table after 4 ms. Exa
 | handsamp1 | 1/2/3 ROW1 B from + ROW1 wiper and − ROW1 E · 7/6/5 ROW1 from + ROW1 wiper and − ROW1 unity feedback · 8/9/10 ROW2 B from + ROW2 wiper and − ROW2 E · 14/13/12 ROW2 from + ROW2 wiper and − ROW2 unity feedback | — | handsamp1VCC, handsamp1VEE |
 | handsamp2 | 1/2/3 ROW3 B from + ROW3 wiper and − ROW3 E · 7/6/5 ROW3 from + ROW3 wiper and − ROW3 unity feedback · 8/9/10 COL1 B from + COL1 wiper and − COL1 E · 14/13/12 COL1 from + COL1 wiper and − COL1 unity feedback | — | handsamp2VCC, handsamp2VEE |
 | handsamp3 | 1/2/3 COL2 B from + COL2 wiper and − COL2 E · 7/6/5 COL2 from + COL2 wiper and − COL2 unity feedback · 8/9/10 COL3 B from + COL3 wiper and − COL3 E · 14/13/12 COL3 from + COL3 wiper and − COL3 unity feedback | — | handsamp3VCC, handsamp3VEE |
+| sendamp1 | 1/2/3 drive oXCV from + XCV and − oXCVFB · 7/6/5 drive oYCV from + YCV and − oYCVFB · 8/9/10 drive oSUM from + SUM and − oSUMFB · 14/13/12 drive oHOME from + HOME and − oHOMEFB | — | sendamp1VCC, sendamp1VEE |

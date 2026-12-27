@@ -60,7 +60,7 @@ CASES = {
     ("Self margin before switch loss","(2 + 1 − 2.5)/4",0.125,"V")),
 "P008-B": (
     "Use RETURN to cut a long detour short. Send HOME to another phrase so natural and forced arrivals share a downbeat.",
-    "Each rising RETURN requests an event independently. Force both address bits low and suppress LEAP even if PATH is high. A return while already on V1 counts as re-entry. A reset initializes V1 silently.",
+    "Each rising RETURN requests an event independently. Force both address bits low and suppress LEAP even if PATH is high. A return while already on V1 counts as re-entry. JUDGE stores arrival at V1. HOME uses this register through WINDOW. A reset initializes V1 silently.",
     "Two nearly simultaneous requests could create a double attack.",
     "Start on V3, overlap high PATH and CLK with RETURN, repeat with ±5 µs skew, then use RETURN alone and a natural leap from V3.",
     "Exactly one HOME and HIT per arrival. LEAP only on the natural leap. A held RETURN never repeats by itself.",
@@ -70,7 +70,7 @@ CASES = {
     "After CLEAR the shifts for 1,0,1,1 produce 1000,0100,1010,1101. Compare every shifted word, including leading zeros. Changing a target between clocks cannot itself issue MATCH.",
     "A ripple through the comparison tree can invent a match.",
     "Use the stated data, all weights at 5 V. Then alternate 1010 and 0101 with target 1111 and monitor transient comparisons.",
-    "One MATCH at edge four of the first run. CV within 40 mV of 3.75 V after 4 ms. No MATCH on the alternating pair.",
+    "One delayed MATCH for edge four of the first run. CV within 40 mV of 3.75 V by its leading edge. No MATCH on the alternating pair.",
     ("Weighted history","(5 + 5 + 0 + 5)/4",3.75,"V")),
 "P009-A": (
     "Turn on inversion as a fill approaches. A matching four-bit phrase changes just the following recorded gate.",

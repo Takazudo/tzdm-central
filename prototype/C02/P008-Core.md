@@ -82,9 +82,9 @@ Switch meanings follow open then grounded sense. Verify actual lever travel. Con
 | iCLK | CLK | input | Judge the present route | patch | 0/5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ sense | — | iCLK.panel |
 | iPATH | PATH | input | Route request compared with active CUT | patch | 0…5 V | 0 V | 1 MΩ, source ≤100 Ω | — | iPATH.panel |
 | iRESET | RESET | input | Priority reset while high | patch | 0/5 V, ≤0.8 low, ≥2.2 high | 0 V | 100 kΩ shunt plus 100 kΩ sense | — | iRESET.panel |
-| oCV | CV | output | Live destination voltage | patch | 0…5 V | First position live after reset | ≥100 kΩ, 0…10 nF | — | oCV.panel |
-| oLEAP | LEAP | output | Pulse on two-stage advance | patch | 0/5 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | oLEAP.panel |
-| oHIT | HIT | output | Pulse per accepted move including forced return | patch | 0/5 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | oHIT.panel |
+| oCV | CV | output | Live destination voltage | patch | 0…5 V | First position live after reset | ≥100 kΩ, 0…10 nF | — | partoCV |
+| oLEAP | LEAP | output | Pulse on two-stage advance | patch | 0/5 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | partoLEAP |
+| oHIT | HIT | output | Pulse per accepted move including forced return | patch | 0/5 V | Low until asserted | ≥100 kΩ, 0…10 nF | — | partoHIT |
 
 ## Calculated path and limits
 
@@ -96,8 +96,8 @@ Switch meanings follow open then grounded sense. Verify actual lever travel. Con
 | Input equivalent offset | 1 × 2.5 mV | 2.5 mV | Room comparator term alone before switch and divider errors |
 | Track and reference network | 4 × 0.627 + 4 × 0.063 + 0 × 1.26 + 0.1 | 2.86 mA | Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve. |
 | Integral LEDs | 4 × 2.31 | 9.24 mA | 5.01 V across 2178 Ω, verify actual wiper maxima |
-| Logic regulator feed | 7 + 2 + 2 × 1.13 + 1 × 0.54 | 11.8 mA | Overhead, dynamic and threshold allowance, receiver and local pulls |
-| Positive rail | 36.1 + 2.860 + 9.24 + 11.80 + 8.20 | 68.2 mA | Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance |
+| Logic regulator feed | 7 + 2 + 2 × 1.13 + 1 × 0.54 + 20 × 0.16 | 15.0 mA | Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves |
+| Positive rail | 36.1 + 2.860 + 9.24 + 15.00 + 8.20 | 71.4 mA | Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance |
 | Negative rail | 36.1 + 8 | 44.1 mA | Quads and switches plus sink allowance including signed loads |
 
 ## Experiment
@@ -110,7 +110,7 @@ Proposed acceptance — Four HITs, LEAP on edges two and three of the initial ru
 
 ## Physical obligations
 
-177 instances in 122 groups. 32 packages with 99 active and 11 parked sections. 9 connector pairs. 177 instances await assembly confirmation. Open exact manufacturer evidence for 1206L016WR, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85. See CSV for further role, pin and qualification gaps.
+177 instances in 133 groups. 32 packages with 99 active and 11 parked sections. 9 connector pairs. 177 instances await assembly confirmation. Open exact manufacturer evidence for 1206L016WR, BAV99,215, HX PZ2.54-1x3P TP-YQ, HYCW-PJ301CM-146B, IDC2.54-01-05PZS, PM254V-11-03-H85. See CSV for further role, pin and qualification gaps.
 
 | Package | Used terminal groups | Unused state | Bypass |
 | --- | --- | --- | --- |
@@ -118,8 +118,7 @@ Proposed acceptance — Four HITs, LEAP on edges two and three of the initial ru
 | reference.ic | 1 reference | — | reference.ic.VCC |
 | pool.front.amp.1 | 1/2/3 hands/reference invert +REF to −REF, plus grounded · 7/6/5 hands/kCUT1 unity wiper buffer · 8/9/10 hands/kCUT2 unity wiper buffer · 14/13/12 hands/kCUT3 unity wiper buffer | — | pool.front.amp.1.VCC, pool.front.amp.1.VEE |
 | pool.front.amp.2 | 1/2/3 hands/kCUT4 unity wiper buffer · 7/6/5 hands/sV1 plus wiper, minus E, drive B · 8/9/10 hands/sV2 plus wiper, minus E, drive B · 14/13/12 hands/sV3 plus wiper, minus E, drive B | — | pool.front.amp.2.VCC, pool.front.amp.2.VEE |
-| pool.front.amp.3 | 1/2/3 hands/sV4 plus wiper, minus E, drive B · 7/6/5 hands/iPATH sense follower, local feedback · 8/9/10 send/oCV plus CV, split feedback at tip and driver · 14/13/12 send/oLEAP plus CV, split feedback at tip and driver | — | pool.front.amp.3.VCC, pool.front.amp.3.VEE |
-| pool.front.amp.4 | 1/2/3 send/oHIT plus CV, split feedback at tip and driver | 7/6/5 unity feedback to minus, plus at ground, output isolated · 8/9/10 unity feedback to minus, plus at ground, output isolated · 14/13/12 unity feedback to minus, plus at ground, output isolated | pool.front.amp.4.VCC, pool.front.amp.4.VEE |
+| pool.front.amp.3 | 1/2/3 hands/sV4 plus wiper, minus E, drive B · 7/6/5 hands/iPATH sense follower, local feedback | 8/9/10 unity feedback to minus, plus at ground, output isolated · 14/13/12 unity feedback to minus, plus at ground, output isolated | pool.front.amp.3.VCC, pool.front.amp.3.VEE |
 | pool.front.cmp.1 | 1/2/3 hands/iCLK plus conditioned tip, minus CREF, collector 5 V logic · 7/6/5 hands/iRESET plus conditioned tip, minus CREF, collector 5 V logic | — | pool.front.cmp.1.VCC |
 | timenand1 | 1/2/3 notPOR = NAND(POR, POR) · 4/5/6 notRESET = NAND(RESET, RESET) · 9/10/8 STOP = NAND(POR, notRESET) · 12/13/11 RUN = NAND(STOP, STOP) | — | timenand15V |
 | timenand2 | 1/2/3 N5 = NAND(RUN, notWINDOW) · 4/5/6 notN5 = NAND(N5, N5) · 9/10/8 notCLK = NAND(CLK, CLK) · 12/13/11 CLKClean = NAND(notCLK, notCLK) | — | timenand25V |
@@ -146,3 +145,4 @@ Proposed acceptance — Four HITs, LEAP on edges two and three of the initial ru
 | pathamp1 | 1/2/3 CV from + CV bus and − CV unity feedback · 7/6/5 threshold from + threshold bus and − threshold unity feedback | 8/9/10 Ground plus, feedback minus, output isolated · 14/13/12 Ground plus, feedback minus, output isolated | pathamp1VCC, pathamp1VEE |
 | pathcmp1 | 1/2/3 above open collector, + PATH and − threshold | 7/6/5 plus ground, minus +REF, output isolated | pathcmp1VCC |
 | handsamp1 | 1/2/3 V1 from + V1 wiper and − V1 unity feedback · 7/6/5 V2 from + V2 wiper and − V2 unity feedback · 8/9/10 V3 from + V3 wiper and − V3 unity feedback · 14/13/12 V4 from + V4 wiper and − V4 unity feedback | — | handsamp1VCC, handsamp1VEE |
+| sendamp1 | 1/2/3 drive oCV from + CV and − oCVFB · 7/6/5 drive oLEAP from + LEAP and − oLEAPFB · 8/9/10 drive oHIT from + HIT and − oHITFB | 14/13/12 Ground plus, feedback minus, output isolated | sendamp1VCC, sendamp1VEE |

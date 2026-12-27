@@ -8,6 +8,7 @@ from copy import deepcopy
 from prototype.shared.circuits import check_circuit
 from prototype.shared.contract import catalog
 from .build import API, ROOT, main
+from . import edge_tests
 
 
 def logic_graph(row):
@@ -59,7 +60,9 @@ def logic_cases(row,s,v):
             assert next_pos==(0 if ret else (pos+1+decision)%4)
             assert d("jump",**pins)==(decision and not ret)
             assert regs["decision"][1]=="CLKClean"
-            if v=="B": assert value("HOME",WINDOW=1,lo=next_pos&1,hi=next_pos&2)==(next_pos==0)
+            if v=="B":
+                arrival=d("arrival",lo=next_pos&1,hi=next_pos&2)
+                assert value("HOME",WINDOW=1,arrival=arrival)==(next_pos==0)
         pos=0
         for decision,target in zip([0,1,1,0],[2,4,2,3]):
             pins=dict(lo=pos&1,hi=pos&2,decision=decision,RETURNreq=0)
@@ -136,6 +139,7 @@ def check():
     front=json.loads((ROOT/"interfaces.json").read_text())
     ids=catalog()[1]
     assert len(rows)==15 and sum(len(v) for v in front.values())==211
+    drivers=0
     for row in rows:
         key=row["key"]
         s,v=int(key[1:4]),key.split("-")[1]
@@ -154,9 +158,17 @@ def check():
         assert sum(parts.values())==len(needs)==p["fitted"]
         assert max(a["result"] for a in row["calculations"][-2:])<96
         with (ROOT/p["csv"]).open() as f: assert len(list(csv.DictReader(f)))==len(needs)
+        drivers+=edge_tests.output_paths(row)
+        if s==6: edge_tests.held_paths(row)
+        if key=="P008-B": edge_tests.fork_reset(row,logic_graph)
+        if s==9: edge_tests.match_timing(row,logic_graph)
+        if s==10: edge_tests.grid_counters(row,logic_graph)
         if s<=7: storage_cases(row,s,v,parts)
         else: logic_cases(row,s,v)
         print("PASS",key,len(needs),"obligations")
+    assert drivers==52
+    edge_tests.mutations(logic_graph)
+    print("PASS 52 driver paths, arrival reset skew, MATCH timing, held banks, counter edges and two generator mutations")
     for change in ("omit","duplicate","slot","pair","role","unallocated"):
         mutant=deepcopy(rows[0])
         p=mutant["population"]
