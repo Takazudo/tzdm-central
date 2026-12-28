@@ -1,0 +1,278 @@
+---
+title: "P066 · Octave Corral"
+description: "Send three octaves of melody to PITCH. Raise FLOOR just enough to rescue one low note."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P069 · Interval Magnet](/docs/prototype/p069/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P066-Core
+
+Send three octaves of melody to PITCH. Raise FLOOR just enough to rescue one low note.
+
+Loop 0.08, 0.40 and 0.70 V into PITCH. Drive a bass oscillator from FOLD and meter SHIFT. Centre FINE, set a small GUARD and lift FLOOR from zero to 0.15 V. Only the first note should climb an octave.
+
+Keep as the first register exercise. Check loaded pitch error before relying on unison.
+
+[Compact · 6 HP](/prototype-data/P066-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P066-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P066-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P066-Core-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P066-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P066-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P066-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P066-Core-Play-print.svg)
+
+Preferred front · Compact. 189 proposed fitted parts. [Expanded CSV](/prototype-data/P066-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P066-Core.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Resolve switching order** · 5 V logic with grounded spare inputs
+- **Keep pitch classes inside a movable register** · The active thresholds count every integer crossing relative to the floor. Each high subtracts 1 V from the initial +2 V. Stay in the last state within a guard band. At 0.10 V floor a 1.9 V note becomes 0.9 V, while 2.2 V becomes 0.2 V.
+
+[Compare P066-Core with the other versions](/docs/prototype/p066/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A moving floor preserves note names if octave seams stay stable.
+
+**Risk** · Comparator and unit errors can displace separate crossings.
+
+**Cable path** · Follow the left sockets downward, leading each cord out to the left. Slide down the right column to FINE. GUARD sits a whole dial lower.
+
+**Next rehearsal** · With all three leads in, steady FINE and work the bottom few millimetres of FLOOR. Reject contact with GUARD, multiple wraps or a change on either higher note.
+
+#### P066-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GUARD, FINE, FLOOR, PITCH<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>FOLDED, SHIFT<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>boundary states<small>logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>offset enables or pulse<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.GUARD | path.GUARD | GUARD | buffered CV |
+| hands.FINE | path.FINE | FINE | buffered CV |
+| hands.FLOOR | path.FLOOR | FLOOR | buffered CV |
+| hands.PITCH | path.PITCH | PITCH | buffered CV |
+| path.FOLDED | send.FOLDED | FOLDED | buffered output |
+| path.SHIFT | send.SHIFT | SHIFT | buffered output |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.boundary states | time.boundary states | boundary states | logic |
+| time.offset enables or pulse | path.offset enables or pulse | offset enables or pulse | logic |
+
+#### P066-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Guard half width** · 5 × 51 / 11 / (1000 + 10) = 22.9523 mV. Neglect switch on resistance and comparator bias
+- **Unit error example** · 1 − 100000 / (100000 + 200) = 1.996 mV. Assumed 200 Ω switch. Additional ratio and reference errors apply
+- **Folded note** · 2.2 − 2 = 0.2 V. Floor 0.1 V, well clear of the 2 V transition
+- **Neighbour** · 1.9 − 1 = 0.9 V. Same floor, WIDE on when present
+- **Dual supply packages** · Sum of package count × rail allowance = 43.2 mA. See engineering notes for unloaded allocations
+- **All lamps** · 1 × 2.31 = 2.31 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 3.438 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 11.7 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 43.2 + 2.31 + 3.438 + 1.2 + 11.7 + 0.000 + 3 + 8 = 72.848 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 43.2 + 10 = 53.2 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 23.152 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified
+
+### P066-A
+
+Give a leap room to ring. Throw WIDE with 1.9 V playing against a 0.1 V floor.
+
+Play 0.30 and 1.30 V into PITCH and listen to FOLD. Set FLOOR near 0.10 V, FINE centred and GUARD low. Change WIDE from 1 to 2 between repeats. Allow 50 ms. The repeated pitch should become an octave leap, with SHIFT at zero for both notes.
+
+Offer for melodies that alternate drones and octave calls. Check switch bounce at the window edge.
+
+[Compact · 6 HP](/prototype-data/P066-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P066-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P066-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P066-A-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P066-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P066-A-Play-plugged.svg) · [Cutouts](/prototype-data/P066-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P066-A-Play-print.svg)
+
+Preferred front · Compact. 205 proposed fitted parts. [Expanded CSV](/prototype-data/P066-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P066-A.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Resolve switching order** · 5 V logic with grounded spare inputs
+- **Keep pitch classes inside a movable register** · The active thresholds count every integer crossing relative to the floor. Each high subtracts 1 V from the initial +2 V. Stay in the last state within a guard band. At 1 keep ordinary operation. At 2 count the zero and second boundaries twice each. Ignore odd thresholds.
+
+[Compare P066-A with the other versions](/docs/prototype/p066/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Two registers need a clear rule for choosing between valid copies.
+
+**Risk** · A remapped threshold could leave an unwanted odd wrap.
+
+**Cable path** · Follow the left sockets downward, leading each cord out to the left. Slide down the right column to FINE. GUARD sits a whole dial lower.
+
+**Next rehearsal** · Cable both outputs, hold the FINE click and nudge FLOOR toward its bottom stop. Throw WIDE both ways. Reject a brushed PITCH plug, displaced GUARD or a one-volt change inside the wide window.
+
+#### P066-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GUARD, FINE, FLOOR, PITCH<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDE<small>discrete state</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>FOLDED, SHIFT<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>boundary states<small>logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>offset enables or pulse<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.GUARD | path.GUARD | GUARD | buffered CV |
+| hands.FINE | path.FINE | FINE | buffered CV |
+| hands.FLOOR | path.FLOOR | FLOOR | buffered CV |
+| hands.PITCH | path.PITCH | PITCH | buffered CV |
+| hands.WIDE | path.WIDE | WIDE | discrete state |
+| path.FOLDED | send.FOLDED | FOLDED | buffered output |
+| path.SHIFT | send.SHIFT | SHIFT | buffered output |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.boundary states | time.boundary states | boundary states | logic |
+| time.offset enables or pulse | path.offset enables or pulse | offset enables or pulse | logic |
+
+#### P066-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Guard half width** · 5 × 51 / 11 / (1000 + 10) = 22.9523 mV. Neglect switch on resistance and comparator bias
+- **Unit error example** · 1 − 100000 / (100000 + 200) = 1.996 mV. Assumed 200 Ω switch. Additional ratio and reference errors apply
+- **Folded note** · 2.2 − 2 = 0.2 V. Floor 0.1 V, well clear of the 2 V transition
+- **Neighbour** · 1.9 − 0 = 1.9 V. Same floor, WIDE on when present
+- **Dual supply packages** · Sum of package count × rail allowance = 43.2 mA. See engineering notes for unloaded allocations
+- **All lamps** · 1 × 2.31 = 2.31 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 3.438 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 12.24 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 43.2 + 2.31 + 3.438 + 1.2 + 12.24 + 0.000 + 3 + 8 = 73.388 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 43.2 + 10 = 53.2 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 22.612 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified
+
+### P066-B
+
+Patch JUMP to a bass envelope. Repeat a note and then cross the same boundary in both directions.
+
+Feed 0.85, 0.90 and 1.20 V to PITCH at 100 ms intervals. Send FOLD to a voice, SHIFT to a scope and JUMP to a short envelope. Centre FINE, keep GUARD low and move FLOOR from 0.10 to 0.30 V. The last-note accent should disappear.
+
+Keep for staggered bass attacks. Check fast leaps separately for missed or repeated accents.
+
+[Compact · 6 HP](/prototype-data/P066-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P066-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P066-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P066-B-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P066-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P066-B-Play-plugged.svg) · [Cutouts](/prototype-data/P066-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P066-B-Play-print.svg)
+
+Preferred front · Compact. 237 proposed fitted parts. [Expanded CSV](/prototype-data/P066-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P066-B.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Resolve switching order** · 5 V logic with grounded spare inputs
+- **Keep pitch classes inside a movable register** · The active thresholds count every integer crossing relative to the floor. Each high subtracts 1 V from the initial +2 V. Stay in the last state within a guard band. Compare each crossing bit with its 100 µs history. An OR of the five change detectors starts one non-retriggerable pulse. Ignore startup while STOP is asserted.
+
+[Compare P066-B with the other versions](/docs/prototype/p066/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A change of register becomes an accent the player can anticipate.
+
+**Risk** · Bit skew could trigger a second accent.
+
+**Cable path** · Follow the left sockets downward, leading each cord out to the left. Slide down the right column to FINE. GUARD sits a whole dial lower.
+
+**Next rehearsal** · Fit JUMP last. Brace FINE, return FLOOR to the low stop and watch the offset and pulse together. Reject movement at GUARD or a double accent on a single settled crossing.
+
+#### P066-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GUARD, FINE, FLOOR, PITCH<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>FOLDED, SHIFT, JUMP<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>boundary states<small>logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>offset enables or pulse<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.GUARD | path.GUARD | GUARD | buffered CV |
+| hands.FINE | path.FINE | FINE | buffered CV |
+| hands.FLOOR | path.FLOOR | FLOOR | buffered CV |
+| hands.PITCH | path.PITCH | PITCH | buffered CV |
+| path.FOLDED | send.FOLDED | FOLDED | buffered output |
+| path.SHIFT | send.SHIFT | SHIFT | buffered output |
+| path.JUMP | send.JUMP | JUMP | buffered output |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.boundary states | time.boundary states | boundary states | logic |
+| time.offset enables or pulse | path.offset enables or pulse | offset enables or pulse | logic |
+
+#### P066-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **JUMP** · 0.7 × 37.4 kΩ × 100 nF = 2.618 ms. Approximate non-retriggerable interval. Edges within it coalesce
+- **Guard half width** · 5 × 51 / 11 / (1000 + 10) = 22.9523 mV. Neglect switch on resistance and comparator bias
+- **Unit error example** · 1 − 100000 / (100000 + 200) = 1.996 mV. Assumed 200 Ω switch. Additional ratio and reference errors apply
+- **Folded note** · 2.2 − 2 = 0.2 V. Floor 0.1 V, well clear of the 2 V transition
+- **Neighbour** · 1.9 − 1 = 0.9 V. Same floor, WIDE on when present
+- **Dual supply packages** · Sum of package count × rail allowance = 43.2 mA. See engineering notes for unloaded allocations
+- **All lamps** · 1 × 2.31 = 2.31 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 3.438 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 11.7 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 43.2 + 2.31 + 3.438 + 1.2 + 11.7 + 0.000 + 3 + 8 = 72.848 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 43.2 + 10 = 53.2 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 23.152 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified

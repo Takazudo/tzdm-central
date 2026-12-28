@@ -36,6 +36,12 @@ A module must build without a network and without a second repository, so it can
 
 [Common rules](/docs/architecture/rules/#change-a-shared-part-in-central-first) has the steps for a change. The [catalog guide](https://github.com/Takazudo/tzdm-central/tree/main/catalog) has the commands.
 
+## Trace a proposed instrument
+
+Start from the [playing gesture](/docs/prototype/), then follow the control to its named block, signal path and logical part in the version’s JSON. The expanded CSV gives one row per proposed fitted instance. A change from Core to A or B can change the circuit. Switching between Compact and Play keeps the same electrical population.
+
+Use [candidate parts](/docs/research/prototype-parts/) for unresolved identities and [shared circuits](/docs/architecture/shared-circuits/) for operating limits. The 390 alternatives have no placements, hardware results or release status. Keep them out of the module usage counts.
+
 ## Release data has its own contract
 
 A released board later sends one fixed export of its parts list to central, which a person reviews before it counts. This track has the [version 1 schema](/usage-v1.json) and the [assembly policy](/docs/architecture/overview/). No export is accepted yet. The shared parts list describes the current designs and is no release.

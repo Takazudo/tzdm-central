@@ -1,0 +1,324 @@
+---
+title: "P035 · Reversing FM Voice"
+description: "Choose DC, raise INDEX and sweep a slow bipolar ramp through the turning point. Bring up BACK to hear only reverse travel."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P026 · Alternating Sync Duet](/docs/prototype/p026/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P035-Core
+
+Choose DC, raise INDEX and sweep a slow bipolar ramp through the turning point. Bring up BACK to hear only reverse travel.
+
+Select DC once. Feed a ±5 V, 1 Hz triangle to MOD, raise INDEX and watch FULL beside SIGN. Turn BIAS through the click and open BACK into REV.
+
+Keep Core for continuous reversals with a separate gated voice. B is for sustaining a particular modulation value.
+
+[Compact · 9 HP](/prototype-data/P035-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P035-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P035-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P035-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P035-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P035-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P035-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P035-Core-Play-print.svg)
+
+Preferred front · Compact. 181 proposed fitted parts. [Expanded CSV](/prototype-data/P035-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P035-Core.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF, 5V** · Reverse diodes and separate PTCs before reservoirs
+- **Read PITCH, MOD, I-CV, INDEX, BACK, FREQ, TUNE, BIAS, AC** · Switched normals and isolated wipers
+- **Reverse a running triangle and reveal its negative intervals** · At −4 V MOD with full INDEX and centred BIAS, rate ≈ −1.422 V, magnitude gives 2.85 µA through 499 kΩ, about 57% of nominal speed. A 0…2.5 V triangle is centred at 1.25 V and inverted by 51/20 to ±3.19 V. The 1 kΩ × 100 nF control pole takes 0.46 ms to settle within 1%. Two Schmitt stages derive SIGN and forward. Forward switches +REF into the mute divider. Check direction and reverse gain before listening.
+- **Drive FULL, REV, SIGN** · One driver per tip, no cross-normal
+- **Qualify polarity and startup** · Keep combined pitch within the trimmed 50 Hz…3 kHz forward range. DC slow ramps first, then test at audio rates.
+
+[Compare P035-Core with the other versions](/docs/prototype/p035/?variant=Core&compare=variants&view=plugged)
+
+**Hold** · Reversed fragments promise a second voice but direction near zero is unproven.
+
+**Risk** · Offsets or chatter may produce a repeated sign change.
+
+**Cable path** · Choose coupling at the top right. Come down from tuning to BIAS between INDEX and BACK. Take MOD and I-CV down past the middle SIGN lead with REV at the right.
+
+**Next rehearsal** · Patch MOD, I-CV at 5 V and SIGN. Hold INDEX high, turn BIAS through centre and bring up BACK. Reject brushing AC or changing TUNE.
+
+#### P035-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>directionOC<small>analog and comparator decisions</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>forward, SIGN, STOP, AC pair and track when fitted<small>logic 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PITCH, MOD, GND, I-CV, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>FULL, REV, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SIGN, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INDEX, BACK, GND, FREQ, TUNE, GND, BIAS, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | time.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply |
+| path.directionOC | time.directionOC | directionOC | analog and comparator decisions |
+| time.forward, SIGN, STOP, AC pair and track when fitted | path.forward, SIGN, STOP, AC pair and track when fitted | forward, SIGN, STOP, AC pair and track when fitted | logic 0/5 V |
+| hands.PITCH | path.PITCH | PITCH | buffered input |
+| hands.MOD | path.MOD | MOD | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| hands.I-CV | path.I-CV | I-CV | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.FULL | send.FULL | FULL | audio |
+| path.REV | send.REV | REV | audio |
+| path.GND | send.GND | GND | audio |
+| time.SIGN | send.SIGN | SIGN | logic |
+| time.GND | send.GND | GND | logic |
+| hands.INDEX | path.INDEX | INDEX | buffered control |
+| hands.BACK | path.BACK | BACK | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.FREQ | path.FREQ | FREQ | buffered control |
+| hands.TUNE | path.TUNE | TUNE | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.BIAS | path.BIAS | BIAS | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.ACRC | time.ACRC | ACRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+
+#### P035-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Turning voltage** · −2.5 × 51 / (100 × 0.5) = -2.55 V. Nominal full index, unity normal and no offset
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 0 = 4.813 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 9 × 6 + 1 × 8 + 2 × 6 + 1 × 0.05 = 74.05 mA. In order of fitted types only. OPA4197IPWR, SSI2164S-TU, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V = 16.74 mA. Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 140.462 mW. Ignore filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 110.423 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 = 89.05 mA. Includes inverted reference loads and signal returns
+
+### P035-A
+
+Begin reversed with BAL at its click. Add a little positive feedback, pass the click and compare negative feedback.
+
+Choose DC and centre BAL. Start with MOD near −4.5 V, INDEX high and BACK halfway. Confirm reverse on SIGN, turn BAL just positive and pass the click to negative.
+
+Choose A over Core for self-modulation during reverse travel. Keep the wider choice available if two adjacent centre clicks cause confusion.
+
+[Compact · 9 HP](/prototype-data/P035-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P035-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P035-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P035-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P035-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P035-A-Play-plugged.svg) · [Cutouts](/prototype-data/P035-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P035-A-Play-print.svg)
+
+Preferred front · Compact. 185 proposed fitted parts. [Expanded CSV](/prototype-data/P035-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P035-A.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF, 5V** · Reverse diodes and separate PTCs before reservoirs
+- **Read PITCH, MOD, I-CV, INDEX, BACK, FREQ, TUNE, BIAS, AC, BAL** · Switched normals and isolated wipers
+- **Reverse a running triangle and reveal its negative intervals** · At −4 V MOD with full INDEX and centred BIAS, rate ≈ −1.422 V, magnitude gives 2.85 µA through 499 kΩ, about 57% of nominal speed. A 0…2.5 V triangle is centred at 1.25 V and inverted by 51/20 to ±3.19 V. The 1 kΩ × 100 nF control pole takes 0.46 ms to settle within 1%. Two Schmitt stages derive SIGN and forward. Forward switches +REF into the mute divider. Check direction and reverse gain before listening. BAL adds REV × BAL / 10 V before depth. Set BAL to centre before startup. The loop is open in forward travel except for residual feedthrough.
+- **Drive FULL, REV, SIGN** · One driver per tip, no cross-normal
+- **Qualify polarity and startup** · Keep combined pitch within the trimmed 50 Hz…3 kHz forward range. DC slow ramps first, then test at audio rates.
+
+[Compare P035-A with the other versions](/docs/prototype/p035/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Feedback can pin the oscillator at the very crossing under study.
+
+**Risk** · Regenerative crossings may alternate rapidly near zero.
+
+**Cable path** · Choose coupling at the top right. Come down from tuning to BIAS between INDEX and BACK. Take MOD and I-CV down past the middle SIGN lead with REV at the right.
+
+**Next rehearsal** · Fill MOD, I-CV at 5 V and SIGN. Sweep BIAS past centre with INDEX high and AC fixed. Next ride BACK against BAL. Reject a wrong detent or a switch change.
+
+#### P035-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>directionOC<small>analog and comparator decisions</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>forward, SIGN, STOP, AC pair and track when fitted<small>logic 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PITCH, MOD, GND, I-CV, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>FULL, REV, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SIGN, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INDEX, BACK, GND, FREQ, TUNE, GND, BIAS, BAL, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | time.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply |
+| path.directionOC | time.directionOC | directionOC | analog and comparator decisions |
+| time.forward, SIGN, STOP, AC pair and track when fitted | path.forward, SIGN, STOP, AC pair and track when fitted | forward, SIGN, STOP, AC pair and track when fitted | logic 0/5 V |
+| hands.PITCH | path.PITCH | PITCH | buffered input |
+| hands.MOD | path.MOD | MOD | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| hands.I-CV | path.I-CV | I-CV | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.FULL | send.FULL | FULL | audio |
+| path.REV | send.REV | REV | audio |
+| path.GND | send.GND | GND | audio |
+| time.SIGN | send.SIGN | SIGN | logic |
+| time.GND | send.GND | GND | logic |
+| hands.INDEX | path.INDEX | INDEX | buffered control |
+| hands.BACK | path.BACK | BACK | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.FREQ | path.FREQ | FREQ | buffered control |
+| hands.TUNE | path.TUNE | TUNE | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.BIAS | path.BIAS | BIAS | buffered control |
+| hands.BAL | path.BAL | BAL | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.ACRC | time.ACRC | ACRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+
+#### P035-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Feedback magnitude** · 1 × 5 / 10 = 0.5 V. 1 V REV and BAL at either extreme
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 0 = 6.063 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 9 × 6 + 1 × 8 + 3 × 6 + 1 × 0.05 = 80.05 mA. In order of fitted types only. OPA4197IPWR, SSI2164S-TU, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V = 16.74 mA. Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 140.462 mW. Ignore filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 117.673 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 = 95.05 mA. Includes inverted reference loads and signal returns
+
+### P035-B
+
+Freeze the negative half of a slow MOD ramp and turn FREQ. The held rate remains negative while the note changes.
+
+Set DC and full INDEX. With MOD at −4 V, wait for SIGN high and raise FREEZE to 5 V for one second. Move MOD to +4 V, turn FREQ slightly and release FREEZE.
+
+Choose B to sustain a reverse interval while changing pitch. Core suffices for moving sweeps. Keep long holds conditional on measured droop.
+
+[Compact · 9 HP](/prototype-data/P035-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P035-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P035-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P035-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P035-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P035-B-Play-plugged.svg) · [Cutouts](/prototype-data/P035-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P035-B-Play-print.svg)
+
+Preferred front · Compact. 204 proposed fitted parts. [Expanded CSV](/prototype-data/P035-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P035-B.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF, 5V, CREF** · Reverse diodes and separate PTCs before reservoirs
+- **Read PITCH, MOD, I-CV, INDEX, BACK, FREQ, TUNE, BIAS, AC, FREEZE** · Switched normals and isolated wipers
+- **Reverse a running triangle and reveal its negative intervals** · At −4 V MOD with full INDEX and centred BIAS, rate ≈ −1.422 V, magnitude gives 2.85 µA through 499 kΩ, about 57% of nominal speed. A 0…2.5 V triangle is centred at 1.25 V and inverted by 51/20 to ±3.19 V. The 1 kΩ × 100 nF control pole takes 0.46 ms to settle within 1%. Two Schmitt stages derive SIGN and forward. Forward switches +REF into the mute divider. Check direction and reverse gain before listening. STOP clears the guarded store even with FREEZE high. Freeze captures the post-AC value, leaving INDEX, BIAS and pitch live. Releasing reacquires the present input.
+- **Drive FULL, REV, SIGN** · One driver per tip, no cross-normal
+- **Qualify polarity and startup** · Keep combined pitch within the trimmed 50 Hz…3 kHz forward range. DC slow ramps first, then test at audio rates.
+
+[Compare P035-B with the other versions](/docs/prototype/p035/?variant=B&compare=variants&view=plugged)
+
+**Hold** · A drifting held bias makes a near-stop indistinguishable from a reversal.
+
+**Risk** · Droop can cross the boundary during a long hold.
+
+**Cable path** · Choose coupling at the top right. Come down from tuning to BIAS between INDEX and BACK. Take MOD and I-CV down past the middle SIGN lead with REV at the right.
+
+**Next rehearsal** · Patch MOD, I-CV at 5 V, SIGN and FREEZE. Hold INDEX up and sweep BIAS through its click without touching AC. Trace the gate lead while turning BACK.
+
+#### P035-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>directionOC<small>analog and comparator decisions</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>forward, SIGN, STOP, AC pair and track when fitted<small>logic 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PITCH, MOD, GND, I-CV, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>FULL, REV, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SIGN, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INDEX, BACK, GND, FREQ, TUNE, GND, BIAS, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREEZE, GND<small>logic</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V, CREF | path.VCC, VEE, GND, +REF, -REF, 5V, CREF | VCC, VEE, GND, +REF, -REF, 5V, CREF | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V, CREF | time.VCC, VEE, GND, +REF, -REF, 5V, CREF | VCC, VEE, GND, +REF, -REF, 5V, CREF | supply |
+| path.directionOC | time.directionOC | directionOC | analog and comparator decisions |
+| time.forward, SIGN, STOP, AC pair and track when fitted | path.forward, SIGN, STOP, AC pair and track when fitted | forward, SIGN, STOP, AC pair and track when fitted | logic 0/5 V |
+| hands.PITCH | path.PITCH | PITCH | buffered input |
+| hands.MOD | path.MOD | MOD | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| hands.I-CV | path.I-CV | I-CV | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.FULL | send.FULL | FULL | audio |
+| path.REV | send.REV | REV | audio |
+| path.GND | send.GND | GND | audio |
+| time.SIGN | send.SIGN | SIGN | logic |
+| time.GND | send.GND | GND | logic |
+| hands.INDEX | path.INDEX | INDEX | buffered control |
+| hands.BACK | path.BACK | BACK | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.FREQ | path.FREQ | FREQ | buffered control |
+| hands.TUNE | path.TUNE | TUNE | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.BIAS | path.BIAS | BIAS | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.ACRC | time.ACRC | ACRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+| hands.FREEZE | time.FREEZE | FREEZE | logic |
+| hands.GND | time.GND | GND | logic |
+
+#### P035-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Hold drift** · 1 nA / 95 nF = 10.526 mV/s. Assumed combined leakage, 5% low capacitor. Hot limit open
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 0 = 4.813 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 9 × 6 + 1 × 8 + 2 × 6 + 2 × 0.05 = 74.1 mA. In order of fitted types only. OPA4197IPWR, SSI2164S-TU, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V = 17.94 mA. Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 148.022 mW. Ignore filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 112.673 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 = 89.1 mA. Includes inverted reference loads and signal returns

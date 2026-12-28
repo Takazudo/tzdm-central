@@ -1,0 +1,354 @@
+---
+title: "P121 · Shoreline"
+description: "Put the high contour on snare, low contour on kick and CV on pitch. Move SEA with a slow triangle to exchange drum accents."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P015 · Divider Chords](/docs/prototype/p015/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P121-Core
+
+Put the high contour on snare, low contour on kick and CV on pitch. Move SEA with a slow triangle to exchange drum accents.
+
+Draw the melody once. Move TIDE to trade beats between two drums while V5 hovers near the split.
+
+Try this first for a two-drum kit. A single boundary rewrites the rhythm without touching five switches as on B. Check the actual crossover before relying on ties.
+
+[Compact · 12 HP](/prototype-data/P121-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P121-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P121-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P121-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P121-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P121-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P121-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P121-Core-Play-print.svg)
+
+Preferred front · Compact. 186 proposed fitted parts. [Expanded CSV](/prototype-data/P121-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P121-Core.json)
+
+- **Protect rack rails** · Supply logic independently of precision tracks
+- **Identify the arrival** · First qualified rise reads position 1. Subsequent rises advance modulo 5.
+- **Terminate incoming cables** · Compare external edges and isolate modulation
+- **Play the contour** · Sweep TIDE between two faders while RATE stays fixed.
+- **Choose one side of the waterline** · DEPTH = CV − TIDE − SEA. Capture sign once after settling. A close tie favours HIGH.
+- **Drive patched loads** · CV, HIGH, LOW
+
+[Compare P121-Core with the other versions](/docs/prototype/p121/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · One moving threshold rescores two drums without rewriting the tune.
+
+**Risk** · A moving threshold during capture can violate setup. Comparator drift can move a near tie.
+
+**Cable path** · Start at the output end. Read left to right by jack axis, CLK → RST → CV → LOW → HIGH → SEA. Drop leads below the bank so they cannot trail through a live stroke.
+
+**Next rehearsal** · Patch SEA and both voices. Ride TIDE past all five values while nudging V5. Reject a tempo change, a missed hit or two hits on one arrival. Repeat slowly around the nominal tie.
+
+#### P121-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, 5V, GND<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>supply</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>buffered levels, +REF<small>analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>CV, HIGH, LOW<small>voltage</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5<small>one-hot 5 V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1…L5<small>bank enables</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>RUN<small>low clears latches and pulses</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>WAIT<small>sample on falling edge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>OSC<small>timing ramp</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>square<small>5 V timing drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>SEA<small>bipolar CV</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>TIDE<small>buffered threshold</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| sense VCC, VEE, 5V, GND | hand VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | route VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | out VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| rack 5V | time 5V | 5V | supply |
+| rack GND | time GND | GND | return |
+| hand buffered levels, +REF | route buffered levels, +REF | buffered levels, +REF | analog |
+| route CV, HIGH, LOW | out CV, HIGH, LOW | CV, HIGH, LOW | voltage |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| time L1 | hand L1 | L1 | one-hot 5 V |
+| time L2 | hand L2 | L2 | one-hot 5 V |
+| time L3 | hand L3 | L3 | one-hot 5 V |
+| time L4 | hand L4 | L4 | one-hot 5 V |
+| time L5 | hand L5 | L5 | one-hot 5 V |
+| hand L1…L5 | route L1…L5 | L1…L5 | bank enables |
+| time RUN | route RUN | RUN | low clears latches and pulses |
+| time WAIT | route WAIT | WAIT | sample on falling edge |
+| hand OSC | sense OSC | OSC | timing ramp |
+| sense square | hand square | square | 5 V timing drive |
+| sense SEA | route SEA | SEA | bipolar CV |
+| hand TIDE | route TIDE | TIDE | buffered threshold |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P121-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Comparator bias** · 10 × 51 / (3 × 4000 + 51) × 1000 = 42.3201 mV. Input referred, nominal ratio. Negative trip favours ties.
+- **Positive rail** · 30.1 + 3 + 20 + 6.188 + 4 + 0 = 63.288 mA. Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input
+- **Negative magnitude** · 30.1 + 4 = 34.1 mA. Dual supply devices and drive
+- **Hot margin** · 96 − positive − 12/1.485 = 24.631 mA. One saturated grounded short at 50 °C
+
+### P121-A
+
+Put the high contour on snare, low contour on kick and CV on pitch. Pan with the polarity and size of DEPTH.
+
+Set a drum split with TIDE and pull V5 away from it to spread the hits across stereo.
+
+Prefer A when distance should move a sound between beats. Core gives the destination only. Check the panner range before exposing it to the proposed ±7.5 V extremes.
+
+[Compact · 12 HP](/prototype-data/P121-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P121-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P121-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P121-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P121-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P121-A-Play-plugged.svg) · [Cutouts](/prototype-data/P121-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P121-A-Play-print.svg)
+
+Preferred front · Compact. 190 proposed fitted parts. [Expanded CSV](/prototype-data/P121-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P121-A.json)
+
+- **Protect rack rails** · Supply logic independently of precision tracks
+- **Identify the arrival** · First qualified rise reads position 1. Subsequent rises advance modulo 5.
+- **Terminate incoming cables** · Compare external edges and isolate modulation
+- **Play the contour** · Sweep TIDE between two faders while RATE stays fixed.
+- **Choose one side of the waterline** · DEPTH = CV − TIDE − SEA. Capture sign once after settling. Drive signed distance continuously.
+- **Drive patched loads** · CV, HIGH, LOW, DEPTH
+
+[Compare P121-A with the other versions](/docs/prototype/p121/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Distance from the split gives each accent a natural stereo position.
+
+**Risk** · A moving threshold during capture can violate setup. Comparator drift can move a near tie.
+
+**Cable path** · Fit the lower plugs before the staggered upper row. Read left to right by jack axis, CLK → RST → CV → DEPTH → LOW → HIGH → SEA. Drop leads below the bank so they cannot trail through a live stroke.
+
+**Next rehearsal** · Leave CLK empty and patch both drums, SEA and DEPTH. Sweep TIDE through V5 as the other hand raises V5. Reject contact with RATE or a snared DEPTH lead. Check pan direction at both extremes and one hit per beat.
+
+#### P121-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, 5V, GND<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>supply</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>buffered levels, +REF<small>analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>CV, HIGH, LOW, DEPTH<small>voltage</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5<small>one-hot 5 V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1…L5<small>bank enables</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>RUN<small>low clears latches and pulses</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>WAIT<small>sample on falling edge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>OSC<small>timing ramp</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>square<small>5 V timing drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>SEA<small>bipolar CV</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>TIDE<small>buffered threshold</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| sense VCC, VEE, 5V, GND | hand VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | route VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | out VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| rack 5V | time 5V | 5V | supply |
+| rack GND | time GND | GND | return |
+| hand buffered levels, +REF | route buffered levels, +REF | buffered levels, +REF | analog |
+| route CV, HIGH, LOW, DEPTH | out CV, HIGH, LOW, DEPTH | CV, HIGH, LOW, DEPTH | voltage |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| time L1 | hand L1 | L1 | one-hot 5 V |
+| time L2 | hand L2 | L2 | one-hot 5 V |
+| time L3 | hand L3 | L3 | one-hot 5 V |
+| time L4 | hand L4 | L4 | one-hot 5 V |
+| time L5 | hand L5 | L5 | one-hot 5 V |
+| hand L1…L5 | route L1…L5 | L1…L5 | bank enables |
+| time RUN | route RUN | RUN | low clears latches and pulses |
+| time WAIT | route WAIT | WAIT | sample on falling edge |
+| hand OSC | sense OSC | OSC | timing ramp |
+| sense square | hand square | square | 5 V timing drive |
+| sense SEA | route SEA | SEA | bipolar CV |
+| hand TIDE | route TIDE | TIDE | buffered threshold |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P121-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Signed limit** · 5 − 0 − (−2.5) = 7.5 V. Reverse extreme is −7.5 V, 3.3 V rail margin before load.
+- **Positive rail** · 30.1 + 3 + 20 + 6.188 + 4 + 0 = 63.288 mA. Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input
+- **Negative magnitude** · 30.1 + 4 = 34.1 mA. Dual supply devices and drive
+- **Hot margin** · 96 − positive − 12/1.485 = 24.631 mA. One saturated grounded short at 50 °C
+
+### P121-B
+
+Put the high contour on snare, low contour on kick and CV on pitch. Raise REST3 to remove a drum stroke without losing its pitch.
+
+Raise REST3 under the third fader. Let the melody cross the silent beat and sweep TIDE across the remaining accents.
+
+Keep B for breaks where the pitch must continue. Moving the Core boundary cannot remove both drums. Defer live punching until the lever and decision timing are checked.
+
+[Compact · 12 HP](/prototype-data/P121-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P121-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P121-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P121-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P121-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P121-B-Play-plugged.svg) · [Cutouts](/prototype-data/P121-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P121-B-Play-print.svg)
+
+Preferred front · Compact. 199 proposed fitted parts. [Expanded CSV](/prototype-data/P121-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P121-B.json)
+
+- **Protect rack rails** · Supply logic independently of precision tracks
+- **Identify the arrival** · First qualified rise reads position 1. Subsequent rises advance modulo 5.
+- **Terminate incoming cables** · Compare external edges and isolate modulation
+- **Play the contour** · Sweep TIDE between two faders while RATE stays fixed.
+- **Choose one side of the waterline** · DEPTH = CV − TIDE − SEA. Capture sign once after settling. Suppress both events under a raised REST.
+- **Drive patched loads** · CV, HIGH, LOW
+
+[Compare P121-B with the other versions](/docs/prototype/p121/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Silent steps need a visible distinction from a stalled melody.
+
+**Risk** · Contact bounce near the snapshot can admit a supposedly silent beat.
+
+**Cable path** · Start at the output end. Read left to right by jack axis, CLK → RST → CV → LOW → HIGH → SEA. Drop leads below the bank so they cannot trail through a live stroke.
+
+**Next rehearsal** · With SEA and both drum leads down, hold V5 low, move TIDE and flip REST3. Finish switch bounce at least 5 ms before arrival. Reject a touched RATE knob, a missing pitch step or any strike on a rested visit.
+
+#### P121-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, 5V, GND<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>supply</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>buffered levels, +REF<small>analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>CV, HIGH, LOW<small>voltage</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5<small>one-hot 5 V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1…L5<small>bank enables</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>RUN<small>low clears latches and pulses</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>WAIT<small>sample on falling edge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>OSC<small>timing ramp</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>square<small>5 V timing drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>SEA<small>bipolar CV</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>TIDE<small>buffered threshold</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>MASK<small>selected up contact</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| sense VCC, VEE, 5V, GND | hand VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | route VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | out VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| rack 5V | time 5V | 5V | supply |
+| rack GND | time GND | GND | return |
+| hand buffered levels, +REF | route buffered levels, +REF | buffered levels, +REF | analog |
+| route CV, HIGH, LOW | out CV, HIGH, LOW | CV, HIGH, LOW | voltage |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| time L1 | hand L1 | L1 | one-hot 5 V |
+| time L2 | hand L2 | L2 | one-hot 5 V |
+| time L3 | hand L3 | L3 | one-hot 5 V |
+| time L4 | hand L4 | L4 | one-hot 5 V |
+| time L5 | hand L5 | L5 | one-hot 5 V |
+| hand L1…L5 | route L1…L5 | L1…L5 | bank enables |
+| time RUN | route RUN | RUN | low clears latches and pulses |
+| time WAIT | route WAIT | WAIT | sample on falling edge |
+| hand OSC | sense OSC | OSC | timing ramp |
+| sense square | hand square | square | 5 V timing drive |
+| sense SEA | route SEA | SEA | bipolar CV |
+| hand TIDE | route TIDE | TIDE | buffered threshold |
+| hand MASK | route MASK | MASK | selected up contact |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P121-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **MASK discharge** · 100 kΩ × 100 pF × ln(5/0.8) = 18.33 µs. Provisional stray cap. Check Schmitt low before delayed capture.
+- **Positive rail** · 30.1 + 3 + 20 + 6.188 + 4 + 0 = 63.288 mA. Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input
+- **Negative magnitude** · 30.1 + 4 = 34.1 mA. Dual supply devices and drive
+- **Hot margin** · 96 − positive − 12/1.485 = 24.631 mA. One saturated grounded short at 50 °C

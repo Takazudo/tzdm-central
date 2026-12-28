@@ -1,0 +1,363 @@
+---
+title: "P115 · Glasshouse"
+description: "Feed a ramp and give H4 a longer window than its beat. Listen to SHUT while the wheel wraps."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P003 · Voltage Canon](/docs/prototype/p003/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P115-Core
+
+Feed a ramp and give H4 a longer window than its beat. Listen to SHUT while the wheel wraps.
+
+Patch a rising 0–4 V ramp to IN and SHUT to a trigger monitor. Make OPEN2 short and OPEN3 long, then swap them. Compare where H2 and H3 freeze with SCAN. Set OPEN4 long and shorten the beat to 100 ms so the next clock cuts it off. Follow the lit OPEN for the current cell. Use SHUT to locate closure since the lamp stays on for the beat.
+
+Keep as the timing reference. Examine closes near the clock edge and allow for hold droop.
+
+[Compact · 9 HP](/prototype-data/P115-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P115-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P115-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P115-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P115-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P115-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P115-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P115-Core-Play-print.svg)
+
+Preferred front · Compact. 182 proposed fitted parts. [Expanded CSV](/prototype-data/P115-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P115-Core.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20 ms minimum period, high and low each ≥2 ms. A stopped clock retains the address.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Contrast two neighboring apertures
+- **Transfer the active signal** · Expose one tap for a bounded time
+- **Isolate cables** · H1–4, SCAN and SHUT
+
+[Compare P115-Core with the other versions](/docs/prototype/p115/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Hearing motion turn into held chords depends on clean window closures.
+
+**Risk** · Propagation through wrap briefly opens two cells or produces a second close.
+
+**Cable path** · Take H1–4 down in order. Run SHUT outside the tap bundle to the pulse monitor.
+
+**Next rehearsal** · Fit all four holds and both common outputs. Trade the lengths of two and three while watching SHUT. Reject a covered number, two pulses on the cut or H4 still moving after H1 starts.
+
+#### P115-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN<small>buffered analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>H1–4, SCAN and SHUT<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>INIT<small>reset discharge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEEN<small>first visit latch</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4<small>5 V delayed make</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1–4<small>stage select</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>raw conditioned rise</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>LOWEND and HIGHEND<small>buffered aperture rails</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>OPEN1–4<small>threshold wipers</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND<small>return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack 5V | time 5V | 5V | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN | route IN | IN | buffered analog |
+| route H1–4, SCAN and SHUT | out H1–4, SCAN and SHUT | H1–4, SCAN and SHUT | analog or event |
+| time INIT | route INIT | INIT | reset discharge |
+| time SEEN | route SEEN | SEEN | first visit latch |
+| time L1 | hand L1 | L1 | 5 V delayed make |
+| time L2 | hand L2 | L2 | 5 V delayed make |
+| time L3 | hand L3 | L3 | 5 V delayed make |
+| time L4 | hand L4 | L4 | 5 V delayed make |
+| hand L1–4 | route L1–4 | L1–4 | stage select |
+| sense CLK | route CLK | CLK | raw conditioned rise |
+| route LOWEND and HIGHEND | hand LOWEND and HIGHEND | LOWEND and HIGHEND | buffered aperture rails |
+| hand OPEN1–4 | route OPEN1–4 | OPEN1–4 | threshold wipers |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+
+#### P115-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Worked visit** · 10 V/s × 0.050 s at an early cut = 0.5 V. Ideal values for the patch below
+- **Positive rail** · 6×4 + 0.025×5 + 2 + 20 + 5 = 51.125 mA. Allocated ceilings in the electrical study, no continuous faults
+- **Negative magnitude** · 6×4 + 0.025×5 + 5 = 29.125 mA. Includes unused sections and load allowance
+- **Hot positive reserve** · 96 − positive demand − 12/1.485 = 36.7941919 mA. One grounded short, excludes inrush and capacitive peaks
+- **One output fault** · 24²/1485 = 0.3878788 W. Opposing rail fault, check 0.5 W derating
+- **Cable pole** · 1515 × 500 pF = 0.7575 µs. Fast path, verify full loop stability separately
+- **Break pulse** · 0.7 × 100 kΩ × 10 nF = 700 µs. Typical coefficient. Check 500–1000 µs and wrap before release
+- **Acquisition** · (1515 + 355) × 105 nF = 196.35 µs. 355 Ω provisional switch bound. At least 2 ms on-time
+- **Discharge** · (10100 + 355) × 105 nF = 1.097775 ms. Worst modeled reset pole. RST high ≥20 ms
+- **Aperture limits** · −100 ln(1 − 5/6) = 179.1759469 ms. Upper ideal. Low end 18.23 ms. Each ramp restarts from discharge
+- **Close pulse** · 0.7 × 37.4 kΩ × 10 nF = 261.8 µs. Expect 210–330 µs, verify loaded
+- **Drift over one example beat** · 2 nA × 0.25 s / 95 nF = 5.263158 mV. 250 ms example. Longer periods increase droop
+
+### P115-A
+
+Turn LAG until short beats disappear, then lengthen a beat to catch the end of the same ramp.
+
+Clock at 100 ms per beat with a ramp at IN. Start LAG low, then turn clockwise toward 179 ms. Watch H3 and SCAN as the delay outlasts the beat. Extend one beat to 400 ms to hear the late opening and see SHUT return. The lamp identifies the address even if LAG cancels the opening. Only an actual close should fire SHUT.
+
+Reserve for late sampling. Check cancellation before judging short windows and reject timing claims inside the ±50 µs interval around the next clock.
+
+[Compact · 9 HP](/prototype-data/P115-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P115-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P115-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P115-A-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P115-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P115-A-Play-plugged.svg) · [Cutouts](/prototype-data/P115-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P115-A-Play-print.svg)
+
+Preferred front · Compact. 189 proposed fitted parts. [Expanded CSV](/prototype-data/P115-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P115-A.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20 ms minimum period, high and low each ≥2 ms. A stopped clock retains the address.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Contrast two neighboring apertures
+- **Transfer the active signal** · Expose one tap for a bounded time
+- **Isolate cables** · H1–4, SCAN and SHUT
+
+[Compare P115-A with the other versions](/docs/prototype/p115/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A delayed window can disappear on a short beat without warning.
+
+**Risk** · A stale delay fires in the next beat or a runt opening escapes closure detection.
+
+**Cable path** · Take H1–4 down in order. Run SHUT outside the tap bundle to the pulse monitor.
+
+**Next rehearsal** · Fit H1–4, SCAN and SHUT. Alternate OPEN2 and OPEN3. Pin three while turning LAG through cancellation. Reject if the pinch nudges a window, a cancelled beat pulses or SCAN skips the retained address.
+
+#### P115-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN<small>buffered analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>H1–4, SCAN and SHUT<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>INIT<small>reset discharge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEEN<small>first visit latch</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4<small>5 V delayed make</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1–4<small>stage select</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>raw conditioned rise</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>LOWEND and HIGHEND<small>buffered aperture rails</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>OPEN1–4<small>threshold wipers</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LAG<small>onset threshold</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND<small>return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack 5V | time 5V | 5V | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN | route IN | IN | buffered analog |
+| route H1–4, SCAN and SHUT | out H1–4, SCAN and SHUT | H1–4, SCAN and SHUT | analog or event |
+| time INIT | route INIT | INIT | reset discharge |
+| time SEEN | route SEEN | SEEN | first visit latch |
+| time L1 | hand L1 | L1 | 5 V delayed make |
+| time L2 | hand L2 | L2 | 5 V delayed make |
+| time L3 | hand L3 | L3 | 5 V delayed make |
+| time L4 | hand L4 | L4 | 5 V delayed make |
+| hand L1–4 | route L1–4 | L1–4 | stage select |
+| sense CLK | route CLK | CLK | raw conditioned rise |
+| route LOWEND and HIGHEND | hand LOWEND and HIGHEND | LOWEND and HIGHEND | buffered aperture rails |
+| hand OPEN1–4 | route OPEN1–4 | OPEN1–4 | threshold wipers |
+| hand LAG | route LAG | LAG | onset threshold |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+
+#### P115-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Worked visit** · 0.7 ms blank + 100 ln(2) ms lag at midpoint = 70.0147181 ms. Ideal values for the patch below
+- **Positive rail** · 6×4 + 0.025×5 + 2 + 20 + 5 = 51.125 mA. Allocated ceilings in the electrical study, no continuous faults
+- **Negative magnitude** · 6×4 + 0.025×5 + 5 = 29.125 mA. Includes unused sections and load allowance
+- **Hot positive reserve** · 96 − positive demand − 12/1.485 = 36.7941919 mA. One grounded short, excludes inrush and capacitive peaks
+- **One output fault** · 24²/1485 = 0.3878788 W. Opposing rail fault, check 0.5 W derating
+- **Cable pole** · 1515 × 500 pF = 0.7575 µs. Fast path, verify full loop stability separately
+- **Break pulse** · 0.7 × 100 kΩ × 10 nF = 700 µs. Typical coefficient. Check 500–1000 µs and wrap before release
+- **Acquisition** · (1515 + 355) × 105 nF = 196.35 µs. 355 Ω provisional switch bound. At least 2 ms on-time
+- **Discharge** · (10100 + 355) × 105 nF = 1.097775 ms. Worst modeled reset pole. RST high ≥20 ms
+- **Aperture limits** · −100 ln(1 − 5/6) = 179.1759469 ms. Upper ideal. Low end 18.23 ms. Each ramp restarts from discharge
+- **Close pulse** · 0.7 × 37.4 kΩ × 10 nF = 261.8 µs. Expect 210–330 µs, verify loaded
+- **Drift over one example beat** · 2 nA × 0.25 s / 95 nF = 5.263158 mV. 250 ms example. Longer periods increase droop
+
+### P115-B
+
+Patch AIR to another VCA. Compare its gate to motion at each hold tip through early and natural closures.
+
+Feed a repeating ramp to IN. Drive a second VCA from AIR and a trigger scope from SHUT. Lengthen OPEN3 while shortening OPEN2. Listen for longer sound only while H3 moves. Cut a long fourth window early with the next clock. Follow the lit OPEN for the current cell. Use SHUT to locate closure since the lamp stays on for the beat.
+
+Shortlist for motion-gated layers. Check the blank with a scope before deciding whether the receiving VCA responds fast enough.
+
+[Compact · 9 HP](/prototype-data/P115-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P115-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P115-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P115-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P115-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P115-B-Play-plugged.svg) · [Cutouts](/prototype-data/P115-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P115-B-Play-print.svg)
+
+Preferred front · Compact. 184 proposed fitted parts. [Expanded CSV](/prototype-data/P115-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P115-B.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20 ms minimum period, high and low each ≥2 ms. A stopped clock retains the address.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Contrast two neighboring apertures
+- **Transfer the active signal** · Expose one tap for a bounded time
+- **Isolate cables** · H1–4, SCAN and SHUT, AIR
+
+[Compare P115-B with the other versions](/docs/prototype/p115/?variant=B&compare=variants&view=plugged)
+
+**Advance** · An open gate makes movement and stillness available as opposing rhythms.
+
+**Risk** · An OR of drifting address signals bridges the boundary and conceals a retrigger.
+
+**Cable path** · Take H1–4 down in order. Run SHUT outside the tap bundle to the pulse monitor.
+
+**Next rehearsal** · Fit every hold and the three shared outputs. Follow AIR separately from SHUT while two and three trade ends. Reject if the cords hide OPEN3 or AIR bridges two adjacent cut-short apertures.
+
+#### P115-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN<small>buffered analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>H1–4, SCAN and SHUT, AIR<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>INIT<small>reset discharge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEEN<small>first visit latch</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4<small>5 V delayed make</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1–4<small>stage select</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>raw conditioned rise</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>LOWEND and HIGHEND<small>buffered aperture rails</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>OPEN1–4<small>threshold wipers</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND<small>return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack 5V | time 5V | 5V | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN | route IN | IN | buffered analog |
+| route H1–4, SCAN and SHUT, AIR | out H1–4, SCAN and SHUT, AIR | H1–4, SCAN and SHUT, AIR | analog or event |
+| time INIT | route INIT | INIT | reset discharge |
+| time SEEN | route SEEN | SEEN | first visit latch |
+| time L1 | hand L1 | L1 | 5 V delayed make |
+| time L2 | hand L2 | L2 | 5 V delayed make |
+| time L3 | hand L3 | L3 | 5 V delayed make |
+| time L4 | hand L4 | L4 | 5 V delayed make |
+| hand L1–4 | route L1–4 | L1–4 | stage select |
+| sense CLK | route CLK | CLK | raw conditioned rise |
+| route LOWEND and HIGHEND | hand LOWEND and HIGHEND | LOWEND and HIGHEND | buffered aperture rails |
+| hand OPEN1–4 | route OPEN1–4 | OPEN1–4 | threshold wipers |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+
+#### P115-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Worked visit** · 50 ms beat less a nominal 0.7 ms blank = 49.3 ms. Ideal values for the patch below
+- **Positive rail** · 6×4 + 0.025×5 + 2 + 20 + 5 = 51.125 mA. Allocated ceilings in the electrical study, no continuous faults
+- **Negative magnitude** · 6×4 + 0.025×5 + 5 = 29.125 mA. Includes unused sections and load allowance
+- **Hot positive reserve** · 96 − positive demand − 12/1.485 = 36.7941919 mA. One grounded short, excludes inrush and capacitive peaks
+- **One output fault** · 24²/1485 = 0.3878788 W. Opposing rail fault, check 0.5 W derating
+- **Cable pole** · 1515 × 500 pF = 0.7575 µs. Fast path, verify full loop stability separately
+- **Break pulse** · 0.7 × 100 kΩ × 10 nF = 700 µs. Typical coefficient. Check 500–1000 µs and wrap before release
+- **Acquisition** · (1515 + 355) × 105 nF = 196.35 µs. 355 Ω provisional switch bound. At least 2 ms on-time
+- **Discharge** · (10100 + 355) × 105 nF = 1.097775 ms. Worst modeled reset pole. RST high ≥20 ms
+- **Aperture limits** · −100 ln(1 − 5/6) = 179.1759469 ms. Upper ideal. Low end 18.23 ms. Each ramp restarts from discharge
+- **Close pulse** · 0.7 × 37.4 kΩ × 10 nF = 261.8 µs. Expect 210–330 µs, verify loaded
+- **Drift over one example beat** · 2 nA × 0.25 s / 95 nF = 5.263158 mV. 250 ms example. Longer periods increase droop

@@ -1,0 +1,312 @@
+---
+title: "P051 · Voice Handover"
+description: "Patch HIT and BOW to two gain controls and hold a note. Move HAND with RISE and TAIL halfway."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P087 · Attack Share](/docs/prototype/p087/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P051-Core
+
+Patch HIT and BOW to two gain controls and hold a note. Move HAND with RISE and TAIL halfway.
+
+Run a pluck and a sustained tone through separate VCAs controlled by HIT and BOW. Send BOTH to a scope. Centre DEPTH and set SHAPE low. Hold GATE and push HAND up to hear the pluck linger before the string takes over.
+
+Shortlist the direct exchange if both voices fade to zero without a second attack.
+
+[Compact · 7 HP](/prototype-data/P051-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P051-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P051-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P051-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P051-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P051-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P051-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P051-Core-Play-print.svg)
+
+Preferred front · Compact. 232 proposed fitted parts. [Expanded CSV](/prototype-data/P051-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P051-Core.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Admit the first handoff** · A falling key ends eligibility. Store the split for the tail.
+- **Share one contour between two destinations** · A key raises E. SHAPE chooses the level at which transfer can start. A release freezes the split while E decays. The first qualifying crossing starts the transfer without a cue.
+
+[Compare P051-Core with the other versions](/docs/prototype/p051/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Moving energy between voices preserves a phrase under a single held key.
+
+**Risk** · A gain mismatch leaves a second attack in the tail.
+
+**Cable path** · Compact cable clearance and insertion remain unverified. In front view the Ø4 mm leads from GATE and MOVE overlap the Ø10 mm plug outlines at HIT, BOW and BOTH by 0.86 mm. Try the lower row first, then bow the upper leads outward from the face, clear of the boots. Reverse the insertion order and try removing each plug with the others connected. Reject the arrangement if a lead bears on a boot, hides a name or blocks a grip.
+
+**Next rehearsal** · Park RISE and TAIL halfway. Patch MOVE and sweep HAND with a finger poised on DEPTH. Reject a bumped neighbour, or a split that keeps changing after release. Compare HIT plus BOW with BOTH on a tap and a hold.
+
+#### P051-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RISE, HAND, TAIL, SHAPE, DEPTH<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BOW, HIT, BOTH<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>KEY START STOP<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHAPED<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.RISE | path.RISE | RISE | buffered CV |
+| hands.HAND | path.HAND | HAND | buffered CV |
+| hands.TAIL | path.TAIL | TAIL | buffered CV |
+| hands.SHAPE | path.SHAPE | SHAPE | buffered CV |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered CV |
+| hands.GATE | time.GATE | GATE | conditioned logic |
+| path.BOW | send.BOW | BOW | CV or gate to matching driver |
+| path.HIT | send.HIT | HIT | CV or gate to matching driver |
+| path.BOTH | send.BOTH | BOTH | CV or gate to matching driver |
+| time.KEY START STOP | path.KEY START STOP | KEY START STOP | 5 V control |
+| path.SHAPED | time.SHAPED | SHAPED | collector status |
+
+#### P051-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **State clock** · 1 / (2 ln(2) × 37.4 kΩ × 10 nF) = 1928.8 Hz. Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature
+- **Steering equilibrium** · 5 × 1000 / (1000 + 1.5 + 0.35) × 0.5 / 0.5 = 4.99077 V. Equal 10 kΩ input and feedback dividers, 350 Ω assumed switch. Ideal track and hold before leakage
+- **HIT** · 4 × (1 − 3/5) = 1.6 V. 4 V shared level and 3 V first command
+- **BOTH** · 1.6 + 4 × 0.6 = 4 V. Common transfer
+- **Cell input** · 5 / 50.949 = 0.09814 mA. One input at full command, 0.1% feed minimum
+- **Split drift** · 2 nA × 1 s / 95 nF = 21.05263 mV. Assumed total leakage, reject a ghost after the longest release
+- **Mid-travel envelope current** · (5 − 10 × 2.5 / 12) / 100 kΩ = 29.16667 µA. Zero modulation, ideal emitter transfer and no attack boost
+- **Slowest neutral leg** · 5 × 1 µF / 8.333 µA = 0.6 s. Full travel 5 V, slope approximation. End curvature and switch loss excluded
+- **Dual supply packages** · 4 × 6 + 7 × 1 + 1 × 5 + 3 × 0.05 + 1 × 8 = 44.15 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 3 × 0.625 + 1 × 0.063 + 1 × 1.25 + 1.6 = 4.788 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 1 + 0.54 × 1 = 11.67 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 10.12133 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 44.15 + 2 + 6.93 + 4.788 + 1.2 + 11.67 + 6 = 76.738 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 44.15 + 8 = 52.15 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 19.262 mA. 50 °C fuse screen, excludes faults and inrush
+
+### P051-A
+
+Keep the struck sound under a held key until a second player sends TAKE.
+
+Patch HIT and BOW to the two VCA controls and BOTH to a level display. Key GATE, then send a drum edge to TAKE. Try a high SHAPE and an early cue. The cue should wait for the threshold and stay latched until release.
+
+Keep for ensemble playing only if a stale cue cannot carry across a key gap of at least 20 ms.
+
+[Compact · 8 HP](/prototype-data/P051-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P051-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P051-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P051-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P051-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P051-A-Play-plugged.svg) · [Cutouts](/prototype-data/P051-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P051-A-Play-print.svg)
+
+Preferred front · Compact. 244 proposed fitted parts. [Expanded CSV](/prototype-data/P051-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P051-A.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Admit the first handoff** · A falling key ends eligibility. Store the split for the tail.
+- **Share one contour between two destinations** · A key raises E. SHAPE chooses the level at which transfer can start. A release freezes the split while E decays. Latch a fresh cue while keyed, including an early one. Wait for SHAPE as well. Ignore a sustained cue from before the key.
+
+[Compare P051-A with the other versions](/docs/prototype/p051/?variant=A&compare=variants&view=plugged)
+
+**Advance** · A drummer can claim the handover independently of the keyboard attack.
+
+**Risk** · A stale TAKE can start the next note uninvited.
+
+**Cable path** · Compact cable clearance and insertion remain unverified. In front view the Ø4 mm leads from GATE, TAKE and MOVE overlap the Ø10 mm plug outlines at HIT, BOW and BOTH by 1.06 mm. Try the lower row first, then bow the upper leads outward from the face, clear of the boots. Reverse the insertion order and try removing each plug with the others connected. Reject the arrangement if a lead bears on a boot, hides a name or blocks a grip.
+
+**Next rehearsal** · With both outer caps halfway and MOVE connected, sweep HAND above the six plugs. Hold TAKE high before the next key. Reject a hidden TAKE, a displaced outer cap or an exchange without a fresh edge.
+
+#### P051-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RISE, HAND, TAIL, SHAPE, DEPTH<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, TAKE<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BOW, HIT, BOTH<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>KEY START STOP<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHAPED<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.RISE | path.RISE | RISE | buffered CV |
+| hands.HAND | path.HAND | HAND | buffered CV |
+| hands.TAIL | path.TAIL | TAIL | buffered CV |
+| hands.SHAPE | path.SHAPE | SHAPE | buffered CV |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered CV |
+| hands.GATE | time.GATE | GATE | conditioned logic |
+| hands.TAKE | time.TAKE | TAKE | conditioned logic |
+| path.BOW | send.BOW | BOW | CV or gate to matching driver |
+| path.HIT | send.HIT | HIT | CV or gate to matching driver |
+| path.BOTH | send.BOTH | BOTH | CV or gate to matching driver |
+| time.KEY START STOP | path.KEY START STOP | KEY START STOP | 5 V control |
+| path.SHAPED | time.SHAPED | SHAPED | collector status |
+
+#### P051-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **State clock** · 1 / (2 ln(2) × 37.4 kΩ × 10 nF) = 1928.8 Hz. Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature
+- **Steering equilibrium** · 5 × 1000 / (1000 + 1.5 + 0.35) × 0.5 / 0.5 = 4.99077 V. Equal 10 kΩ input and feedback dividers, 350 Ω assumed switch. Ideal track and hold before leakage
+- **HIT** · 4 × (1 − 3/5) = 1.6 V. 4 V shared level and 3 V first command
+- **BOTH** · 1.6 + 4 × 0.6 = 4 V. After accepted TAKE
+- **Cell input** · 5 / 50.949 = 0.09814 mA. One input at full command, 0.1% feed minimum
+- **Split drift** · 2 nA × 1 s / 95 nF = 21.05263 mV. Assumed total leakage, reject a ghost after the longest release
+- **Mid-travel envelope current** · (5 − 10 × 2.5 / 12) / 100 kΩ = 29.16667 µA. Zero modulation, ideal emitter transfer and no attack boost
+- **Slowest neutral leg** · 5 × 1 µF / 8.333 µA = 0.6 s. Full travel 5 V, slope approximation. End curvature and switch loss excluded
+- **Dual supply packages** · 4 × 6 + 7 × 1 + 1 × 5 + 3 × 0.05 + 1 × 8 = 44.15 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 3 × 0.625 + 1 × 0.063 + 1 × 1.25 + 1.6 = 4.788 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 2 + 0.54 × 1 = 12.8 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 10.0072 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 44.15 + 2 + 6.93 + 4.788 + 1.2 + 12.80 + 6 = 77.868 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 44.15 + 8 = 52.15 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 18.132 mA. 50 °C fuse screen, excludes faults and inrush
+
+### P051-B
+
+Leave a space between a pluck and its bowed continuation. Compare BOTH with GAP at both stops.
+
+Open two VCAs with HIT and BOW. Hold GATE with SHAPE low and DEPTH centred. Set HAND first, then raise GAP. Listen for air between the pluck and bow while BOTH dips on a scope.
+
+Keep for separated attacks after checking the independent timer, rail load and heat.
+
+[Compact · 9 HP](/prototype-data/P051-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P051-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P051-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P051-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P051-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P051-B-Play-plugged.svg) · [Cutouts](/prototype-data/P051-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P051-B-Play-print.svg)
+
+Preferred front · Compact. 312 proposed fitted parts. [Expanded CSV](/prototype-data/P051-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P051-B.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Admit the first handoff** · A falling key ends eligibility. Store the split for the tail.
+- **Share one contour between two destinations** · A key raises E. SHAPE chooses the level at which transfer can start. A release freezes the split while E decays. Start X at the crossing and Y only after the GAP timer. The sum may dip. HIT timing must stay put.
+
+[Compare P051-B with the other versions](/docs/prototype/p051/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A deliberate gap needs space to read two independent times.
+
+**Risk** · A coupled restart could move the struck fade when only the bowed delay changes.
+
+**Cable path** · Let GATE / MOVE drop between or outside the red nuts. Keep all leads below the dials.
+
+**Next rehearsal** · Keep RISE and TAIL halfway. Stretch HAND and GAP in opposite directions with both voices patched. Repeat at fixed HAND. Reject if GAP moves the HIT fade or either finger moves TAIL.
+
+#### P051-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RISE, HAND, TAIL, SHAPE, DEPTH, GAP<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BOW, HIT, BOTH<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>KEY START STOP DELAYED<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHAPED READY<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.RISE | path.RISE | RISE | buffered CV |
+| hands.HAND | path.HAND | HAND | buffered CV |
+| hands.TAIL | path.TAIL | TAIL | buffered CV |
+| hands.SHAPE | path.SHAPE | SHAPE | buffered CV |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered CV |
+| hands.GAP | path.GAP | GAP | buffered CV |
+| hands.GATE | time.GATE | GATE | conditioned logic |
+| path.BOW | send.BOW | BOW | CV or gate to matching driver |
+| path.HIT | send.HIT | HIT | CV or gate to matching driver |
+| path.BOTH | send.BOTH | BOTH | CV or gate to matching driver |
+| time.KEY START STOP DELAYED | path.KEY START STOP DELAYED | KEY START STOP DELAYED | 5 V control |
+| path.SHAPED READY | time.SHAPED READY | SHAPED READY | collector status |
+
+#### P051-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **State clock** · 1 / (2 ln(2) × 37.4 kΩ × 10 nF) = 1928.8 Hz. Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature
+- **Steering equilibrium** · 5 × 1000 / (1000 + 1.5 + 0.35) × 0.5 / 0.5 = 4.99077 V. Equal 10 kΩ input and feedback dividers, 350 Ω assumed switch. Ideal track and hold before leakage
+- **Bow delay** · −1 s × ln(1 − 2/5) = 0.51083 s. GAP 4 V before the half divider, plus sampling latency
+- **HIT** · 4 × (1 − 3/5) = 1.6 V. 4 V shared level and 3 V first command
+- **BOTH** · 1.6 + 4 × 0 = 1.6 V. Bow still delayed
+- **Cell input** · 5 / 50.949 = 0.09814 mA. One input at full command, 0.1% feed minimum
+- **Split drift** · 2 nA × 1 s / 95 nF = 21.05263 mV. Assumed total leakage, reject a ghost after the longest release
+- **Mid-travel envelope current** · (5 − 10 × 2.5 / 12) / 100 kΩ = 29.16667 µA. Zero modulation, ideal emitter transfer and no attack boost
+- **Slowest neutral leg** · 5 × 1 µF / 8.333 µA = 0.6 s. Full travel 5 V, slope approximation. End curvature and switch loss excluded
+- **Dual supply packages** · 5 × 6 + 8 × 1 + 2 × 5 + 4 × 0.05 + 1 × 8 = 56.2 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 4 × 0.625 + 1 × 0.063 + 1 × 1.25 + 1.6 = 5.413 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 4 × 2.31 = 9.24 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 1 + 0.54 × 2 = 12.21 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 10.06679 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 56.2 + 2 + 9.24 + 5.413 + 1.2 + 12.21 + 6 = 92.263 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 56.2 + 8 = 64.2 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 3.737 mA. 50 °C fuse screen, excludes faults and inrush

@@ -1,0 +1,290 @@
+---
+title: "P081 · Common Ground"
+description: "Set three equal copies, bring up REJECT, then change the first voice."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P098 · Leak Finder](/docs/prototype/p098/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P081-Core
+
+Set three equal copies, bring up REJECT, then change the first voice.
+
+Watch the three red caps line up. Pin C with one finger and push REJECT with another. Release C and back TRIM off against the top of the REJECT stroke.
+
+Start with Core for a group that shares a backing voice. Unlike the external reference version it needs no fourth feed, and unlike AB mode its fully subtracted outputs should add to silence.
+
+[Compact · 10 HP](/prototype-data/P081-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P081-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P081-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P081-Core-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P081-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P081-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P081-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P081-Core-Play-print.svg)
+
+Preferred front · Compact. 158 proposed fitted parts. [Expanded CSV](/prototype-data/P081-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P081-Core.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read A, B, C, REJECT, TRIM, IN1, IN2, IN3** · Ground unused tips except named switched normals
+- **Remove a variable share of the common bus** · Level each source before averaging. At full TRIM and REJECT each difference approaches its own levelled input minus the selected mean. AVG uses every lane. Full subtraction gives zero sum for the three residuals.
+- **Drive DIF1, DIF2, DIF3, AVG** · Dedicated isolated outputs
+
+[Compare P081-Core with the other versions](/docs/prototype/p081/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Hearing common material separately is useful if cancellation survives mismatch.
+
+**Risk** · Gain tracking and reference delay limit the null.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow DIF1 → DIF2 → DIF3 → IN1 → IN2 → IN3 → AVG.
+
+**Next rehearsal** · Wire all three pairs and AVG. Fail if the hand drags C or if the three residuals fail to cancel when summed at full rejection. A delayed copy can spoil the null.
+
+#### P081-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>A, B, GND, C, REJECT, GND, TRIM, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>AVG, GND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN1, IN2, GND, IN3, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>DIF1, DIF2, GND, DIF3, AVG, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| hands.A | path.A | A | buffered track |
+| hands.B | path.B | B | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.C | path.C | C | buffered track |
+| hands.REJECT | path.REJECT | REJECT | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.TRIM | path.TRIM | TRIM | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.AVG | hands.AVG | AVG | track drive |
+| path.GND | hands.GND | GND | track drive |
+| hands.IN1 | path.IN1 | IN1 | audio or CV |
+| hands.IN2 | path.IN2 | IN2 | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.IN3 | path.IN3 | IN3 | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.DIF1 | send.DIF1 | DIF1 | audio |
+| path.DIF2 | send.DIF2 | DIF2 | audio |
+| path.GND | send.GND | GND | audio |
+| path.DIF3 | send.DIF3 | DIF3 | audio |
+| path.AVG | send.AVG | AVG | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P081-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Second lane change** · −0.6 / 3 = -0.2 V. Ideal gains, coherent copies, before output loss
+- **Lamp drive** · 4 × 2.31 = 9.24 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 3.52 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 4 × 6 + 6 × 3 + 1 × 8 = 50.0 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 71.96 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 59.0 mA. 8 mA signal reserve and 1 mA for negative reference distribution
+
+### P081-A
+
+Patch a 1 V cancellation stem while three 2 V voices remain up.
+
+Set TRIM once. Keep a fingertip on C, push REJECT to the stop and glance at the REF cord before repatching. Hold REJECT while trimming a mismatched reference.
+
+Choose A to subtract a dedicated backing stem without altering the local monitor. Reject a delayed or unrelated stem if it adds an echo instead of removing the bed.
+
+[Compact · 11 HP](/prototype-data/P081-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P081-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P081-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P081-A-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P081-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P081-A-Play-plugged.svg) · [Cutouts](/prototype-data/P081-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P081-A-Play-print.svg)
+
+Preferred front · Compact. 163 proposed fitted parts. [Expanded CSV](/prototype-data/P081-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P081-A.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read A, B, C, REJECT, TRIM, IN1, IN2, IN3, REF** · Ground unused tips except named switched normals
+- **Remove a variable share of the common bus** · Level each source before averaging. At full TRIM and REJECT each difference approaches its own levelled input minus the selected mean. REF opens the AVG normal into TRIM. A silent plug leaves all residuals dry and AVG stays local.
+- **Drive DIF1, DIF2, DIF3, AVG** · Dedicated isolated outputs
+
+[Compare P081-A with the other versions](/docs/prototype/p081/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Share the external subtraction test with the null instrument.
+
+**Risk** · Taking AVG after the break would contaminate the local monitor.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow DIF1 → DIF2 → DIF3 → AVG → IN1 → IN2 → IN3 → REF.
+
+**Next rehearsal** · Patch all eight sockets. Reach REF with the C and REJECT caps level. Reject if either cap moves, AVG follows the insert or a silent cord behaves like an empty jack.
+
+#### P081-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>A, B, GND, C, REJECT, GND, TRIM, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN1, IN2, GND, IN3, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>DIF1, DIF2, GND, DIF3, AVG, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>AVG, GND<small>normal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| hands.A | path.A | A | buffered track |
+| hands.B | path.B | B | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.C | path.C | C | buffered track |
+| hands.REJECT | path.REJECT | REJECT | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.TRIM | path.TRIM | TRIM | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.IN1 | path.IN1 | IN1 | audio or CV |
+| hands.IN2 | path.IN2 | IN2 | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.IN3 | path.IN3 | IN3 | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.DIF1 | send.DIF1 | DIF1 | audio |
+| path.DIF2 | send.DIF2 | DIF2 | audio |
+| path.GND | send.GND | GND | audio |
+| path.DIF3 | send.DIF3 | DIF3 | audio |
+| path.AVG | send.AVG | AVG | audio |
+| path.GND | send.GND | GND | audio |
+| path.AVG | hands.AVG | AVG | normal |
+| path.GND | hands.GND | GND | normal |
+
+#### P081-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **External cancellation** · 2 − 1 = 1 V. Equal phase, full faders and trim
+- **Lamp drive** · 4 × 2.31 = 9.24 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 3.52 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 4 × 6 + 6 × 3 + 1 × 8 = 50.0 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 71.96 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 59.0 mA. 8 mA signal reserve and 1 mA for negative reference distribution
+
+### P081-B
+
+Mute lane C at its fader, raise REJECT and flip OMIT with A and B at 3 V.
+
+Glance at AB, brace C and move REJECT alone. Raise C against the rejection, then hold REJECT and fine-tune TRIM for the quietest DIF1.
+
+Keep B for a featured third singer against two backing voices. Core lets that singer move the reference. AB keeps it independent while still subtracting from the solo.
+
+[Compact · 10 HP](/prototype-data/P081-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P081-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P081-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P081-B-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P081-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P081-B-Play-plugged.svg) · [Cutouts](/prototype-data/P081-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P081-B-Play-print.svg)
+
+Preferred front · Compact. 175 proposed fitted parts. [Expanded CSV](/prototype-data/P081-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P081-B.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read A, B, C, REJECT, TRIM, IN1, IN2, IN3, OMIT** · Ground unused tips except named switched normals
+- **Remove a variable share of the common bus** · Level each source before averaging. At full TRIM and REJECT each difference approaches its own levelled input minus the selected mean. ALL includes three equal resistor arms. AB disconnects the third arm alone. DIF3 still subtracts AVG.
+- **Drive DIF1, DIF2, DIF3, AVG** · Dedicated isolated outputs
+- **Resolve OMIT** · Schmitt qualification before switching
+
+[Compare P081-B with the other versions](/docs/prototype/p081/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Omitting the third source makes it a revealing probe of the other two.
+
+**Risk** · Disconnecting C upstream would also cut its difference.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow DIF1 → DIF2 → DIF3 → IN1 → IN2 → IN3 → AVG.
+
+**Next rehearsal** · Cable all pairs and AVG. Throw OMIT under the level bank. Reject a brushed cap or any change in AVG from moving C in AB. Keep opposite peaks below the ±9 V difference budget.
+
+#### P081-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>include third<small>0/5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>A, B, GND, C, REJECT, GND, TRIM, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>AVG, GND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN1, IN2, GND, IN3, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>DIF1, DIF2, GND, DIF3, AVG, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>OMITRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.include third | path.include third | include third | 0/5 V logic |
+| hands.A | path.A | A | buffered track |
+| hands.B | path.B | B | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.C | path.C | C | buffered track |
+| hands.REJECT | path.REJECT | REJECT | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.TRIM | path.TRIM | TRIM | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.AVG | hands.AVG | AVG | track drive |
+| path.GND | hands.GND | GND | track drive |
+| hands.IN1 | path.IN1 | IN1 | audio or CV |
+| hands.IN2 | path.IN2 | IN2 | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.IN3 | path.IN3 | IN3 | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.DIF1 | send.DIF1 | DIF1 | audio |
+| path.DIF2 | send.DIF2 | DIF2 | audio |
+| path.GND | send.GND | GND | audio |
+| path.DIF3 | send.DIF3 | DIF3 | audio |
+| path.AVG | send.AVG | AVG | audio |
+| path.GND | send.GND | GND | audio |
+| hands.OMITRC | time.OMITRC | OMITRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+
+#### P081-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Third lane before opening C fader** · 0 − (3 + 3)/2 = -3 V. AB active, full cancellation
+- **Lamp drive** · 4 × 2.31 = 9.24 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 3.52 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 4 × 6 + 6 × 3 + 1 × 8 + 1 × 0.05 = 50.05 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Minimum regulator load** · 4.75 × (1/4.7 + 1/51) / 1.02 − 0.05 = 1.0321 mA. Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls
+- **Maximum regulator load** · 1.25 + 2 + 0.54 × 1 + 1.14 × 0 + 0 = 3.79 mA. Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted
+- **5 V regulator input** · 7 + maximum load = 10.79 mA. Includes bias allowance, excludes power-up
+- **Minimum regulator supply** · 11.3 − 0.102 × input current in mA = 10.1994 V. 100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output
+- **Regulator dissipation** · 12 × 7 + 7.25 × maximum load = 111.4775 mW. At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 82.8 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 59.05 mA. 8 mA signal reserve and 1 mA for negative reference distribution

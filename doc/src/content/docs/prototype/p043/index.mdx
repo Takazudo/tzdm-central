@@ -1,0 +1,282 @@
+---
+title: "P043 · Phase Ladder"
+description: "Bring TAP4 alone into WET, then pair DRY with TAP2 on MIX to sweep a cancellation."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P003 · Voltage Canon](/docs/prototype/p003/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P043-Core
+
+Bring TAP4 alone into WET, then pair DRY with TAP2 on MIX to sweep a cancellation.
+
+Leave SPREAD down. Raise TAP4 alone into WET and compare a slow sine sweep with IN. Lower it, sustain a chord, match TAP2 to DRY on MIX and move SWEEP. Add TAP4 and TAP6 one by one.
+
+Choose Core for a single continuous source through six stages. SPLIT adds no new gesture here. Check offsets and cumulative gain error before trusting a deep cancellation.
+
+[Compact · 9 HP](/prototype-data/P043-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P043-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P043-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P043-Core-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P043-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P043-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P043-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P043-Core-Play-print.svg)
+
+Preferred front · Compact. 212 proposed fitted parts. [Expanded CSV](/prototype-data/P043-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P043-Core.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Interfere dry sound with selected phase copies** · Integrate the sum of the input and the negative low-pass result. Recover minus input minus twice that result, then take each even stage through its own buffer. The three tap contributions remain in phase order. Matched DRY and TAP2 cancel at the first common corner.
+
+[Compare P043-Core with the other versions](/docs/prototype/p043/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Stacking cancellations by ear is direct with the sweep identified separately.
+
+**Risk** · Integrator excess phase makes the later all-pass copies change amplitude.
+
+**Cable path** · Patch the lower audio row first. Drop the upper leads between its sockets, leaving SWEEP free on the left. Read the rows from the top. F-CV → IN → WET → MIX.
+
+**Next rehearsal** · Fit F-CV and MIX. Watch TAP4, raise TAP6 and move SWEEP in the opposite direction. Reject a changed TAP4 or mistaking SWEEP for a return. Pause 50 ms after a step before comparing notch depths.
+
+#### P043-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DRY, TAP2, TAP4, TAP6, SWEEP, SPREAD, IN, F-CV<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>branch2, branch4, branch6<small>buffered returns</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MIX, WET<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| hands.DRY | path.DRY | DRY | buffered input or wiper |
+| hands.TAP2 | path.TAP2 | TAP2 | buffered input or wiper |
+| hands.TAP4 | path.TAP4 | TAP4 | buffered input or wiper |
+| hands.TAP6 | path.TAP6 | TAP6 | buffered input or wiper |
+| hands.SWEEP | path.SWEEP | SWEEP | buffered input or wiper |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered input or wiper |
+| hands.IN | path.IN | IN | buffered input or wiper |
+| hands.F-CV | path.F-CV | F-CV | buffered input or wiper |
+| path.branch2 | hands.branch2 | branch2 | buffered returns |
+| path.branch4 | hands.branch4 | branch4 | buffered returns |
+| path.branch6 | hands.branch6 | branch6 | buffered returns |
+| path.MIX | send.MIX | MIX | pre-driver |
+| path.WET | send.WET | WET | pre-driver |
+
+#### P043-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Open pole** · 1/(2π × 51 kΩ × 1 nF) = 3120.685 Hz. Cell gain unity
+- **Equal-corner notch** · 3120.685 × 10^(−0.3/0.66) = 1095.73234 Hz. Half sweep, no CV, spread zero. Inverted TAP2 changes cancellation to addition
+- **TAP4 return** · 3 × 22/100 = 0.66 V peak. One fully open tap, before cable
+- **Aligned limit** · 4 × 3 × 22/100 = 2.64 V peak. Coherent worst case without transient peaking
+- **Positive reference** · 5 × .625 + 1 × .063 + 0 × 1.25 + 1.1 = 4.288 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 5 × 2.31 = 11.55 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · No regulator = 0 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 45 + 11.55 + 4.288 + 1.2 + 0 + 0 + 6 = 68.038 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 45 + 8 = 53.0 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 27.962 mA. Continuous screen only. Recheck hot PTC resistance and combined faults
+
+### P043-A
+
+Set equal DRY and TAP2 and throw FLIP during a held note.
+
+Feed a sustained narrow chord into IN. Leave SPREAD low and match DRY and TAP2. Find a dip on MIX with SWEEP. Reduce monitoring level, move FLIP from NORM to FLIP and allow 50 ms.
+
+Keep A for changing emphasis at a fixed corner, which Core cannot do in one throw. Check clicks before treating FLIP as a rhythmic switch.
+
+[Compact · 9 HP](/prototype-data/P043-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P043-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P043-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P043-A-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P043-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P043-A-Play-plugged.svg) · [Cutouts](/prototype-data/P043-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P043-A-Play-print.svg)
+
+Preferred front · Compact. 241 proposed fitted parts. [Expanded CSV](/prototype-data/P043-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P043-A.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference plus 5 V logic
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Derive straight selection** · FLIP high disables the direct paths
+- **Interfere dry sound with selected phase copies** · Integrate the sum of the input and the negative low-pass result. Recover minus input minus twice that result, then take each even stage through its own buffer. NORM passes all three. FLIP reverses TAP2 and TAP6 while TAP4 keeps its sign.
+
+[Compare P043-A with the other versions](/docs/prototype/p043/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Flipping alternating taps needs a quiet transition in a sustained chord.
+
+**Risk** · Temporary simultaneous connections during polarity change can overload a buffer.
+
+**Cable path** · Patch the lower audio row first. Drop the upper leads between its sockets, leaving SWEEP free on the left. Read the rows from the top. F-CV → IN → WET → MIX.
+
+**Next rehearsal** · With F-CV and MIX connected, hold the switch in each settled state in turn. Move TAP6 and SWEEP together while watching TAP4. Reject a hidden state caption, a moved neighbour or a polarity change at TAP4.
+
+#### P043-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DRY, TAP2, TAP4, TAP6, SWEEP, SPREAD, IN, F-CV<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FLIP<small>5 V state</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>branch2, branch4, branch6<small>buffered returns</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MIX, WET<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>FLIP<small>5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notFLIP<small>5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | logic supply |
+| rack.GND | hands.GND | GND | logic supply |
+| hands.DRY | path.DRY | DRY | buffered input or wiper |
+| hands.TAP2 | path.TAP2 | TAP2 | buffered input or wiper |
+| hands.TAP4 | path.TAP4 | TAP4 | buffered input or wiper |
+| hands.TAP6 | path.TAP6 | TAP6 | buffered input or wiper |
+| hands.SWEEP | path.SWEEP | SWEEP | buffered input or wiper |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered input or wiper |
+| hands.IN | path.IN | IN | buffered input or wiper |
+| hands.F-CV | path.F-CV | F-CV | buffered input or wiper |
+| hands.FLIP | path.FLIP | FLIP | 5 V state |
+| path.branch2 | hands.branch2 | branch2 | buffered returns |
+| path.branch4 | hands.branch4 | branch4 | buffered returns |
+| path.branch6 | hands.branch6 | branch6 | buffered returns |
+| path.MIX | send.MIX | MIX | pre-driver |
+| path.WET | send.WET | WET | pre-driver |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.FLIP | time.FLIP | FLIP | 5 V |
+| time.notFLIP | path.notFLIP | notFLIP | 5 V |
+
+#### P043-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Reversed TAP2 at notch** · 0.22 × (3 + 3) = 1.32 V peak. Equal DRY and reversed TAP2, other taps closed
+- **Open pole** · 1/(2π × 51 kΩ × 1 nF) = 3120.685 Hz. Cell gain unity
+- **Equal-corner notch** · 3120.685 × 10^(−0.3/0.66) = 1095.73234 Hz. Half sweep, no CV, spread zero. Inverted TAP2 changes cancellation to addition
+- **TAP4 return** · 3 × 22/100 = 0.66 V peak. One fully open tap, before cable
+- **Aligned limit** · 4 × 3 × 22/100 = 2.64 V peak. Coherent worst case without transient peaking
+- **Positive reference** · 5 × .625 + 1 × .063 + 0 × 1.25 + 1.1 = 4.288 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 5 × 2.31 = 11.55 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · 9 + 0 × .53 + gate allowance = 9.0 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 45.05 + 11.55 + 4.288 + 1.2 + 9 + 0 + 6 = 77.088 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 45.05 + 8 = 53.05 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 18.912 mA. Continuous screen only. Recheck hot PTC resistance and combined faults
+
+### P043-B
+
+Hold IN at 600 Hz, feed SPLIT at 1.5 kHz and move between TAP2 and TAP6.
+
+Set SPREAD halfway. Hold 600 Hz at IN, bring up TAP2 and TAP6, then feed SPLIT a 1.5 kHz note. Sweep both while alternating the two returns on WET. Remove the second lead.
+
+Choose B for independent material under a shared sweep. Core keeps the longer phase history. Check for a transient when the switched normal opens.
+
+[Compact · 9 HP](/prototype-data/P043-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P043-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P043-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P043-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P043-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P043-B-Play-plugged.svg) · [Cutouts](/prototype-data/P043-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P043-B-Play-print.svg)
+
+Preferred front · Compact. 219 proposed fitted parts. [Expanded CSV](/prototype-data/P043-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P043-B.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Interfere dry sound with selected phase copies** · Integrate the sum of the input and the negative low-pass result. Recover minus input minus twice that result, then take each even stage through its own buffer. Open SPLIT passes stage 3. Insertion leaves 1…3 running and gives stages 4…6 a separate source.
+
+[Compare P043-B with the other versions](/docs/prototype/p043/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Study split injection alongside the tap canon before dividing one ladder.
+
+**Risk** · An imperfect switched contact leaks the first source into the second group.
+
+**Cable path** · Patch the lower audio row first. Drop the upper leads between its sockets, leaving SWEEP free on the left. Read the rows from the top. F-CV → SPLIT → IN → WET → MIX.
+
+**Next rehearsal** · Populate SPLIT, F-CV and MIX. Raise TAP6 against a descending SWEEP without touching TAP4. Reject any lead in the stroke. Try a plugged silent SPLIT and check that only the later returns disappear.
+
+#### P043-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DRY, TAP2, TAP4, TAP6, SWEEP, SPREAD, IN, F-CV, SPLIT<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>branch2, branch4, branch6, buffered stage 3<small>buffered returns</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MIX, WET<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| hands.DRY | path.DRY | DRY | buffered input or wiper |
+| hands.TAP2 | path.TAP2 | TAP2 | buffered input or wiper |
+| hands.TAP4 | path.TAP4 | TAP4 | buffered input or wiper |
+| hands.TAP6 | path.TAP6 | TAP6 | buffered input or wiper |
+| hands.SWEEP | path.SWEEP | SWEEP | buffered input or wiper |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered input or wiper |
+| hands.IN | path.IN | IN | buffered input or wiper |
+| hands.F-CV | path.F-CV | F-CV | buffered input or wiper |
+| hands.SPLIT | path.SPLIT | SPLIT | buffered input or wiper |
+| path.branch2 | hands.branch2 | branch2 | buffered returns |
+| path.branch4 | hands.branch4 | branch4 | buffered returns |
+| path.branch6 | hands.branch6 | branch6 | buffered returns |
+| path.buffered stage 3 | hands.buffered stage 3 | buffered stage 3 | buffered returns |
+| path.MIX | send.MIX | MIX | pre-driver |
+| path.WET | send.WET | WET | pre-driver |
+
+#### P043-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Fourth tap phase** · −2 atan(1) = -90 degrees. SPLIT supplies a single stage at its own corner, independent of IN
+- **Open pole** · 1/(2π × 51 kΩ × 1 nF) = 3120.685 Hz. Cell gain unity
+- **Equal-corner notch** · 3120.685 × 10^(−0.3/0.66) = 1095.73234 Hz. Half sweep, no CV, spread zero. Inverted TAP2 changes cancellation to addition
+- **TAP4 return** · 3 × 22/100 = 0.66 V peak. One fully open tap, before cable
+- **Aligned limit** · 4 × 3 × 22/100 = 2.64 V peak. Coherent worst case without transient peaking
+- **Positive reference** · 5 × .625 + 1 × .063 + 0 × 1.25 + 1.1 = 4.288 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 5 × 2.31 = 11.55 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · No regulator = 0 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 45 + 11.55 + 4.288 + 1.2 + 0 + 0 + 6 = 68.038 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 45 + 8 = 53.0 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 27.962 mA. Continuous screen only. Recheck hot PTC resistance and combined faults

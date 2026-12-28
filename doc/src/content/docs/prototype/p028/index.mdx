@@ -1,0 +1,334 @@
+---
+title: "P028 · Drawn Cycle"
+description: "Lift only H4. Listen to DRAW against RAMP as you lower the filter bandwidth with EDGE. Restore the bright end to see where the terrace begins."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P068 · Bend Table](/docs/prototype/p068/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P028-Core
+
+Lift only H4. Listen to DRAW against RAMP as you lower the filter bandwidth with EDGE. Restore the bright end to see where the terrace begins.
+
+Scope DRAW against RAMP. Push H4 alone to the top, then lift H3 and H5 into a crest. Roll EDGE clockwise while holding H4. Restore the sharp end and count one fourth-slot plateau.
+
+Lead with this version. Check that six equal settings settle toward silence after DC removal.
+
+[Compact · 14 HP](/prototype-data/P028-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P028-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P028-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P028-Core-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P028-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P028-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P028-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P028-Core-Play-print.svg)
+
+Preferred front · Compact. 198 proposed fitted parts. [Expanded CSV](/prototype-data/P028-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P028-Core.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read FREQ, EDGE, TUNE, H1, H2, H3, H4, H5, H6, PITCH, RESET** · Buffer jacks and tracks. Meter physical travel separately.
+- **Choose an address** · Prioritise the highest crossed boundary, then invert each bit
+- **Read and reconstruct** · Resolve the address against a supply-proportional ladder. AC couple before the variable front filter.
+- **Drive RAMP, DRAW** · Drive one cable per jack
+
+[Compare P028-Core with the other versions](/docs/prototype/p028/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Six hands-on heights teach timbre through a visible cycle.
+
+**Risk** · A binary carry can momentarily read the wrong height.
+
+**Cable path** · Trace top to bottom, left to right within a row (PITCH / RESET / RAMP / DRAW). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Cable DRAW and RAMP. Skim all six caps, pinch H4 between stationary H3 and H5 and ride EDGE. Reject a split into two apparent banks or a displaced neighbour.
+
+#### P028-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREQ, TUNE, H1, H2, H3, H4, H5, H6, PITCH<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DRAW<small>smoothed audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RawEDGE<small>buffered internal source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RAMP<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>N5<small>regulated negative</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Fire<small>shaped reset request</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ScanLow1…5<small>thermometer to active low</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notScanBitN0, notScanBitN1, notScanBitN2<small>positive scanner address</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.RESET | time.RESET | RESET | logic or RC sense |
+| hands.FREQ | path.FREQ | FREQ | buffered CV and audio |
+| hands.TUNE | path.TUNE | TUNE | buffered CV and audio |
+| hands.H1 | path.H1 | H1 | buffered CV and audio |
+| hands.H2 | path.H2 | H2 | buffered CV and audio |
+| hands.H3 | path.H3 | H3 | buffered CV and audio |
+| hands.H4 | path.H4 | H4 | buffered CV and audio |
+| hands.H5 | path.H5 | H5 | buffered CV and audio |
+| hands.H6 | path.H6 | H6 | buffered CV and audio |
+| hands.PITCH | path.PITCH | PITCH | buffered CV and audio |
+| hands.DRAW | send.DRAW | DRAW | smoothed audio |
+| path.RawEDGE | hands.RawEDGE | RawEDGE | buffered internal source |
+| path.RAMP | send.RAMP | RAMP | audio and monitor |
+| rack.N5 | path.N5 | N5 | regulated negative |
+| time.Fire | path.Fire | Fire | shaped reset request |
+| path.ScanLow1…5 | time.ScanLow1…5 | ScanLow1…5 | thermometer to active low |
+| time.notScanBitN0, notScanBitN1, notScanBitN2 | path.notScanBitN0, notScanBitN1, notScanBitN2 | notScanBitN0, notScanBitN1, notScanBitN2 | positive scanner address |
+
+#### P028-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Fourth terrace onset** · 1000 × 3 / (6 × 350) = 1.428571 ms. Saw wrap is time zero
+- **Shared analog per rail** · 36 + 0 + 0 + 0.00 = 36.0 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 6 × 0.625 + 1 × 1.25 + 2 × 0.063 + 1 × 0.67 + 1 = 6.796 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 6 × 1.08 = 6.48 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 1 × 1.13 + 5 × 0.54 + 2 = 12.83 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 36.00 + 3.20 + 1 × 6.5 + 12.83 + 6.796 + 1.2 + 6.48 + 6 = 79.006 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 36.00 + 14 + 8 = 58.0 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (79.006 + 58.000) = 1644.072 mW. All input power as heat. Excludes shorts, inrush and external faults
+
+### P028-A
+
+Raise H4, select BACK and listen for two crests between RAMP wraps. Play the other heights as symmetric pairs in time, then return to FWD.
+
+Raise H4 with EDGE bright. Switch MIRROR from FWD to BACK. Look for two inner crests between forward RAMP wraps. Raise H6 alone to see one joined crest at the turn.
+
+Keep for symmetrical motion. Ignore the changeover cycle, which can skip a height. Reject a changed RAMP period.
+
+[Compact · 14 HP](/prototype-data/P028-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P028-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P028-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P028-A-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P028-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P028-A-Play-plugged.svg) · [Cutouts](/prototype-data/P028-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P028-A-Play-print.svg)
+
+Preferred front · Compact. 211 proposed fitted parts. [Expanded CSV](/prototype-data/P028-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P028-A.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read FREQ, EDGE, TUNE, H1, H2, H3, H4, H5, H6, PITCH, RESET, MIRROR** · Buffer jacks and tracks. Meter physical travel separately.
+- **Choose an address** · Prioritise the highest crossed boundary, then invert each bit
+- **Read and reconstruct** · Resolve the address against a supply-proportional ladder. AC couple before the variable front filter. BACK selects the triangle. A change mid-cycle may skip a height. Neither mode changes RAMP.
+- **Drive RAMP, DRAW** · Drive one cable per jack
+
+[Compare P028-A with the other versions](/docs/prototype/p028/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Reflection is promising if endpoints do not acquire extra dwell.
+
+**Risk** · Unequal triangle and saw spans can hide the outer sample.
+
+**Cable path** · Trace top to bottom, left to right within a row (PITCH / RESET / RAMP / DRAW). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Plug both monitors. Sweep the six caps and isolate H4. Change MIRROR above the bank, then soften EDGE while holding H4. Check H3 and H5 for movement.
+
+#### P028-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET, MIRRORFilter<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREQ, TUNE, H1, H2, H3, H4, H5, H6, PITCH<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DRAW<small>smoothed audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RawEDGE<small>buffered internal source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RAMP<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>N5<small>regulated negative</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Fire<small>shaped reset request</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MIRROR and inverse<small>source select</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ScanLow1…5<small>thermometer to active low</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notScanBitN0, notScanBitN1, notScanBitN2<small>positive scanner address</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.RESET | time.RESET | RESET | logic or RC sense |
+| hands.MIRRORFilter | time.MIRRORFilter | MIRRORFilter | logic or RC sense |
+| hands.FREQ | path.FREQ | FREQ | buffered CV and audio |
+| hands.TUNE | path.TUNE | TUNE | buffered CV and audio |
+| hands.H1 | path.H1 | H1 | buffered CV and audio |
+| hands.H2 | path.H2 | H2 | buffered CV and audio |
+| hands.H3 | path.H3 | H3 | buffered CV and audio |
+| hands.H4 | path.H4 | H4 | buffered CV and audio |
+| hands.H5 | path.H5 | H5 | buffered CV and audio |
+| hands.H6 | path.H6 | H6 | buffered CV and audio |
+| hands.PITCH | path.PITCH | PITCH | buffered CV and audio |
+| hands.DRAW | send.DRAW | DRAW | smoothed audio |
+| path.RawEDGE | hands.RawEDGE | RawEDGE | buffered internal source |
+| path.RAMP | send.RAMP | RAMP | audio and monitor |
+| rack.N5 | path.N5 | N5 | regulated negative |
+| time.Fire | path.Fire | Fire | shaped reset request |
+| time.MIRROR and inverse | path.MIRROR and inverse | MIRROR and inverse | source select |
+| path.ScanLow1…5 | time.ScanLow1…5 | ScanLow1…5 | thermometer to active low |
+| time.notScanBitN0, notScanBitN1, notScanBitN2 | path.notScanBitN0, notScanBitN1, notScanBitN2 | notScanBitN0, notScanBitN1, notScanBitN2 | positive scanner address |
+
+#### P028-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Interior mirrored dwell** · 1e6 / (12 × 350) = 238.095238 µs. Equal triangle slopes. End visits join at turns
+- **Shared analog per rail** · 42 + 0 + 0 + 0.05 = 42.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 6 × 0.625 + 1 × 1.25 + 2 × 0.063 + 1 × 0.67 + 1 = 6.796 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 6 × 1.08 = 6.48 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 1 × 1.13 + 6 × 0.54 + 2 = 13.37 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 42.05 + 3.20 + 1 × 6.5 + 13.37 + 6.796 + 1.2 + 6.48 + 6 = 85.596 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 42.05 + 14 + 8 = 64.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (85.596 + 64.050) = 1795.752 mW. All input power as heat. Excludes shorts, inrush and external faults
+
+### P028-B
+
+Draw six unequal heights. Centre MARK in sector four, patch a slow 0–5 V sweep to WRITE and leave H4 still. Listen for a single moving terrace.
+
+Set six equal mid heights and monitor DRAW against RAMP. Leave WRITE empty to find a zero dip, then apply 0–5 V slowly. Turn MARK to about seven twelfths of travel and confirm movement in slot four.
+
+Keep for modulation with a scope. MARK has no detents or printed sectors. Approach sector four from both directions and verify its centre on DRAW before relying on recall.
+
+[Compact · 14 HP](/prototype-data/P028-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P028-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P028-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P028-B-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P028-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P028-B-Play-plugged.svg) · [Cutouts](/prototype-data/P028-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P028-B-Play-print.svg)
+
+Preferred front · Compact. 255 proposed fitted parts. [Expanded CSV](/prototype-data/P028-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P028-B.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read FREQ, EDGE, TUNE, H1, H2, H3, H4, H5, H6, PITCH, RESET, WRITE, MARK** · Buffer jacks and tracks. Meter physical travel separately.
+- **Choose an address** · Prioritise the highest crossed boundary, then invert each bit
+- **Read and reconstruct** · Resolve the address against a supply-proportional ladder. AC couple before the variable front filter. A comparison match overrides the local height. Empty WRITE replaces it with zero, so even six equal nonzero settings give a periodic dip. MARK is continuous. About 50 mV of positive feedback steadies each sector boundary.
+- **Drive RAMP, DRAW** · Drive one cable per jack
+
+[Compare P028-B with the other versions](/docs/prototype/p028/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A patched override risks hiding which drawn point is still live.
+
+**Risk** · Two settling binary codes can falsely agree during a carry.
+
+**Cable path** · Trace top to bottom, left to right within a row (PITCH / RESET / WRITE / RAMP / DRAW). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Patch DRAW, RAMP and WRITE. Skim H1–H6. Hold H4 at each stop while turning MARK from slot three to four and back. Hold H4 and roll EDGE. Reject a moved neighbour or ambiguous slot.
+
+#### P028-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREQ, TUNE, H1, H2, H3, H4, H5, H6, PITCH, WRITE, MARK<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DRAW<small>smoothed audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RawEDGE<small>buffered internal source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RAMP<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>N5<small>regulated negative</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Fire<small>shaped reset request</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ScanLow1…5, Above1…5<small>thermometer to active low</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notScanBitN0, notScanBitN1, notScanBitN2<small>positive scanner address</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN39 and N39<small>all bits equal and inverse</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.RESET | time.RESET | RESET | logic or RC sense |
+| hands.FREQ | path.FREQ | FREQ | buffered CV and audio |
+| hands.TUNE | path.TUNE | TUNE | buffered CV and audio |
+| hands.H1 | path.H1 | H1 | buffered CV and audio |
+| hands.H2 | path.H2 | H2 | buffered CV and audio |
+| hands.H3 | path.H3 | H3 | buffered CV and audio |
+| hands.H4 | path.H4 | H4 | buffered CV and audio |
+| hands.H5 | path.H5 | H5 | buffered CV and audio |
+| hands.H6 | path.H6 | H6 | buffered CV and audio |
+| hands.PITCH | path.PITCH | PITCH | buffered CV and audio |
+| hands.WRITE | path.WRITE | WRITE | buffered CV and audio |
+| hands.MARK | path.MARK | MARK | buffered CV and audio |
+| hands.DRAW | send.DRAW | DRAW | smoothed audio |
+| path.RawEDGE | hands.RawEDGE | RawEDGE | buffered internal source |
+| path.RAMP | send.RAMP | RAMP | audio and monitor |
+| rack.N5 | path.N5 | N5 | regulated negative |
+| time.Fire | path.Fire | Fire | shaped reset request |
+| path.ScanLow1…5 | time.ScanLow1…5 | ScanLow1…5 | thermometer to active low |
+| time.notScanBitN0, notScanBitN1, notScanBitN2 | path.notScanBitN0, notScanBitN1, notScanBitN2 | notScanBitN0, notScanBitN1, notScanBitN2 | positive scanner address |
+| path.Above1…5 | time.Above1…5 | Above1…5 | thermometer to active low |
+| time.notN39 and N39 | path.notN39 and N39 | notN39 and N39 | all bits equal and inverse |
+
+#### P028-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Half sector margin** · 5000 / (2 × 6) = 416.666667 mV. Ideal centred MARK wiper
+- **Shared analog per rail** · 42 + 0 + 0 + 0.05 = 42.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 6 × 0.625 + 1 × 1.25 + 3 × 0.063 + 1 × 0.67 + 1 = 6.859 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 6 × 1.08 = 6.48 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 1 × 1.13 + 10 × 0.54 + 2 = 15.53 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 42.05 + 4.80 + 1 × 6.5 + 15.53 + 6.859 + 1.2 + 6.48 + 6 = 89.419 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 42.05 + 14 + 8 = 64.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (89.419 + 64.050) = 1841.628 mW. All input power as heat. Excludes shorts, inrush and external faults

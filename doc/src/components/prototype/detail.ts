@@ -4,7 +4,13 @@ import { el, fold, link, p, strip } from "./dom";
 function facts(values: Record<string, string | null>) {
   const list = el("dl");
   for (const [name, value] of Object.entries(values)) {
-    if (value) list.append(el("dt", "", name.replaceAll("_", " ")), el("dd", "", value));
+    if (!value) continue;
+    // Use a fragment on the current report so its version, front and set survive.
+    const anchor = name === "procedure" && value.startsWith(location.pathname + "#")
+      ? value.slice(location.pathname.length) : "";
+    const content = anchor === "#command-deadline" ? link("Command deadline", anchor)
+      : anchor === "#conversion-and-recovery" ? link("Conversion, watchdog and SWD", anchor) : value;
+    list.append(el("dt", "", name.replaceAll("_", " ")), el("dd", "", content));
   }
   return list;
 }

@@ -1,0 +1,368 @@
+---
+title: "P076 · Heel & Toe"
+description: "Hold GATE for half a second with LIFT on. Listen for a dry heel followed by a higher, softer answer at release."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P120 · Heelprint](/docs/prototype/p120/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P076-Core
+
+Hold GATE for half a second with LIFT on. Listen for a dry heel followed by a higher, softer answer at release.
+
+Set BASE once and bring THUMP above CLICK. Hold the next gate, throw LIFT up to OFF and read both pitch pointers. The current note keeps its answer. Re-arm before a fresh rise and open SPAN.
+
+Keep Core for accenting finger lifts with one gate. A needs a separate edge for the answer. Compare durations below the pitch stop before judging the interval.
+
+[Compact · 7 HP](/prototype-data/P076-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P076-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P076-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P076-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P076-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P076-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P076-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P076-Core-Play-print.svg)
+
+Preferred front · Compact. 246 proposed fitted parts. [Expanded CSV](/prototype-data/P076-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P076-Core.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Arm one reply per rise** · heel, reply, STOP, secondary mode
+- **Turn elapsed gate time into a second pitch** · Start the age ramp and ring the low mode. Capture the ramp before sounding the softer reply.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P076-Core with the other versions](/docs/prototype/p076/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Lifting a finger plays a pitched reply tied directly to touch.
+
+**Risk** · Residual charge from a long hold could flatten the next short interval.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace GATE → ACC → DRUM → UP.
+
+**Next rehearsal** · Fill GATE, ACC, DRUM and UP. Mark both dials. Reject a lever throw that moves either mark, a second UP on one fall or a short gate that inherits the preceding long pitch.
+
+#### P076-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>heel, reply, STOP, secondary mode<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>full<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>THUMP, CLICK, GND, FALL, BASE, GND, SPAN, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>stored, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LIFT sense, GND<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DRUM, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>UP, GND<small>pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.heel, reply, STOP, secondary mode | path.heel, reply, STOP, secondary mode | heel, reply, STOP, secondary mode | 5 V controls |
+| path.full | time.full | full | 5 V comparator |
+| hands.THUMP | path.THUMP | THUMP | buffered track |
+| hands.CLICK | path.CLICK | CLICK | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.FALL | path.FALL | FALL | buffered track |
+| hands.BASE | path.BASE | BASE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.SPAN | path.SPAN | SPAN | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.stored | hands.stored | stored | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.LIFT sense | time.LIFT sense | LIFT sense | contact |
+| hands.GND | time.GND | GND | contact |
+| hands.GATE | time.GATE | GATE | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.ACC | path.ACC | ACC | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.DRUM | send.DRUM | DRUM | audio |
+| path.GND | send.GND | GND | audio |
+| time.UP | send.UP | UP | pulse |
+| time.GND | send.GND | GND | pulse |
+
+#### P076-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Stored age** · min(5,.00225 + 5 × (0.5 − .007)) = 2.46725 V. Nominal 5 µA and 1 µF at the sample edge. Allow 1.54 ms acquisition
+- **Reply frequency** · 159.155 × 10^(−(.47 − .047 × (2.5 + .982 × 2.46725))/ .66) = 69.225287 Hz. BASE halfway, SPAN full, 350 Ω on resistance estimate
+- **Decay time** · 100 / (1 + 10 × 10^(−0.83333/.66)) = 64.673527 ms. FALL full. 1 MΩ leakage parallel to variable conductance
+- **Age reset residue** · 2.25 + (5000 − 2.25) exp(−7/.45) = 2.250877 mV. Three separate 1 kΩ + 350 Ω dump paths. Includes the 5 µA bias during reset
+- **Worst previous-note contribution** · 5250 exp(−6/((1.001+.5) × 1.1/3)) = 0.096729 mV. Conditional bounds of 6 ms minimum, 1.1 µF maximum, 500 Ω per switch. Verify over temperature
+- **Discharge branch peak** · 5.25/.999 = 5.255255 mA. Zero switch resistance bound per branch. Local capacitor impulse, separate from continuous rack estimate
+- **Dual supply packages** · 6 × 3 + 7 + 8 × 2 + .1 × 4 + 5 × 1 = 46.4 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 2 + 1.2 = 3.201 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 16.080 + 9 = 25.08 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 25.080 × .0505 = 10.03346 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 25.080 = 84.6104 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 46.4 + 1.6 + 3.201 + 1.2 + 6.93 + 25.08 + 0.00000 + 6 = 90.411 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 46.4 + 8 = 54.4 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 90.41100 = 5.589 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve
+
+### P076-A
+
+Raise GATE for 100 ms, then send TOE at 800 ms. The second pitch should describe the wait since the first edge.
+
+Balance THUMP against CLICK, mark BASE and SPAN, then throw LIFT during a held note. On fresh enabled notes shorten the wait to TOE while opening SPAN. Compare the two influences on reply pitch.
+
+Choose A when a second rhythm should answer a short heel. Core binds that rhythm to the gate fall. Separate TOE by at least 20 ms from either rise to avoid the reset interval.
+
+[Compact · 7 HP](/prototype-data/P076-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P076-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P076-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P076-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P076-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P076-A-Play-plugged.svg) · [Cutouts](/prototype-data/P076-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P076-A-Play-print.svg)
+
+Preferred front · Compact. 252 proposed fitted parts. [Expanded CSV](/prototype-data/P076-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P076-A.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Arm one reply per rise** · heel, reply, STOP, secondary mode
+- **Turn elapsed gate time into a second pitch** · Start the age ramp and ring the low mode. Capture the ramp before sounding the softer reply.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P076-A with the other versions](/docs/prototype/p076/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare separate toe timing with press and release sequencing.
+
+**Risk** · A short gate may accidentally stop timing or produce two secondary hits.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace GATE → TOE → ACC → DRUM → UP.
+
+**Next rehearsal** · With TOE beside GATE and both outputs occupied, reach LIFT without nudging the tuning. Fail if a second TOE answers before a new rise or if the gate fall alone fires UP.
+
+#### P076-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>heel, reply, STOP, secondary mode<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>full<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>THUMP, CLICK, GND, FALL, BASE, GND, SPAN, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>stored, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LIFT sense, GND<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, TOE, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DRUM, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>UP, GND<small>pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.heel, reply, STOP, secondary mode | path.heel, reply, STOP, secondary mode | heel, reply, STOP, secondary mode | 5 V controls |
+| path.full | time.full | full | 5 V comparator |
+| hands.THUMP | path.THUMP | THUMP | buffered track |
+| hands.CLICK | path.CLICK | CLICK | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.FALL | path.FALL | FALL | buffered track |
+| hands.BASE | path.BASE | BASE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.SPAN | path.SPAN | SPAN | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.stored | hands.stored | stored | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.LIFT sense | time.LIFT sense | LIFT sense | contact |
+| hands.GND | time.GND | GND | contact |
+| hands.GATE | time.GATE | GATE | 5 V gate |
+| hands.TOE | time.TOE | TOE | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.ACC | path.ACC | ACC | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.DRUM | send.DRUM | DRUM | audio |
+| path.GND | send.GND | GND | audio |
+| time.UP | send.UP | UP | pulse |
+| time.GND | send.GND | GND | pulse |
+
+#### P076-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Stored age** · min(5,.00225 + 5 × (0.8 − .007)) = 3.96725 V. Nominal 5 µA and 1 µF at the sample edge. Allow 1.54 ms acquisition
+- **Reply frequency** · 159.155 × 10^(−(.47 − .047 × (2.5 + .982 × 3.9672500000000004))/ .66) = 88.137396 Hz. BASE halfway, SPAN full, 350 Ω on resistance estimate
+- **Decay time** · 100 / (1 + 10 × 10^(−0.83333/.66)) = 64.673527 ms. FALL full. 1 MΩ leakage parallel to variable conductance
+- **Age reset residue** · 2.25 + (5000 − 2.25) exp(−7/.45) = 2.250877 mV. Three separate 1 kΩ + 350 Ω dump paths. Includes the 5 µA bias during reset
+- **Worst previous-note contribution** · 5250 exp(−6/((1.001+.5) × 1.1/3)) = 0.096729 mV. Conditional bounds of 6 ms minimum, 1.1 µF maximum, 500 Ω per switch. Verify over temperature
+- **Discharge branch peak** · 5.25/.999 = 5.255255 mA. Zero switch resistance bound per branch. Local capacitor impulse, separate from continuous rack estimate
+- **Dual supply packages** · 6 × 3 + 7 + 8 × 2 + .1 × 4 + 5 × 1 = 46.4 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 2 + 1.2 = 3.201 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 17.210 + 9 = 26.21 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 26.210 × .0505 = 9.976395 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 26.210 = 86.1698 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 46.4 + 1.6 + 3.201 + 1.2 + 6.93 + 26.21 + 0.00000 + 6 = 91.541 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 46.4 + 8 = 54.4 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 91.54100 = 4.459 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve
+
+### P076-B
+
+Play a 350 ms note with FALL high. Raise DAMP during the answer and listen to its remaining ring shorten.
+
+Set the pitch interval, weigh THUMP and CLICK together, then straddle FALL and DAMP. Keep FALL high as the outside finger rides DAMP. Check the two pitch marks after a held-note LIFT change.
+
+Prefer B for choking a long answer by hand while keeping a resonant heel. Core has one shared decay. Check that late damping cannot leak into the following attack.
+
+[Compact · 9 HP](/prototype-data/P076-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P076-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P076-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P076-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P076-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P076-B-Play-plugged.svg) · [Cutouts](/prototype-data/P076-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P076-B-Play-print.svg)
+
+Preferred front · Compact. 260 proposed fitted parts. [Expanded CSV](/prototype-data/P076-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P076-B.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Arm one reply per rise** · heel, reply, STOP, secondary mode
+- **Turn elapsed gate time into a second pitch** · Start the age ramp and ring the low mode. Capture the ramp before sounding the softer reply.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P076-B with the other versions](/docs/prototype/p076/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A second-hit mute needs a long enough decay to justify the extra reach.
+
+**Risk** · A brake applied to the common integrators may shorten the heel as well.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace GATE → ACC → DRUM → UP.
+
+**Next rehearsal** · Plug GATE and UP first, then ACC and DRUM. Fail if changing DAMP pulls FALL, if LIFT brushes SPAN or if damping changes the next heel peak or decay by more than 5%.
+
+#### P076-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>heel, reply, STOP, secondary mode<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>full<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>THUMP, CLICK, GND, FALL, BASE, GND, SPAN, DAMP, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>stored, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LIFT sense, GND<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DRUM, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>UP, GND<small>pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.heel, reply, STOP, secondary mode | path.heel, reply, STOP, secondary mode | heel, reply, STOP, secondary mode | 5 V controls |
+| path.full | time.full | full | 5 V comparator |
+| hands.THUMP | path.THUMP | THUMP | buffered track |
+| hands.CLICK | path.CLICK | CLICK | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.FALL | path.FALL | FALL | buffered track |
+| hands.BASE | path.BASE | BASE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.SPAN | path.SPAN | SPAN | buffered track |
+| hands.DAMP | path.DAMP | DAMP | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.stored | hands.stored | stored | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.LIFT sense | time.LIFT sense | LIFT sense | contact |
+| hands.GND | time.GND | GND | contact |
+| hands.GATE | time.GATE | GATE | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.ACC | path.ACC | ACC | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.DRUM | send.DRUM | DRUM | audio |
+| path.GND | send.GND | GND | audio |
+| time.UP | send.UP | UP | pulse |
+| time.GND | send.GND | GND | pulse |
+
+#### P076-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Stored age** · min(5,.00225 + 5 × (0.35 − .007)) = 1.71725 V. Nominal 5 µA and 1 µF at the sample edge. Allow 1.54 ms acquisition
+- **Reply frequency** · 159.155 × 10^(−(.47 − .047 × (2.5 + .982 × 1.71725))/ .66) = 61.350349 Hz. BASE halfway, SPAN full, 350 Ω on resistance estimate
+- **Decay time** · 100 / (1 + 10 × 10^(−0.61292/.66)) = 45.903159 ms. FALL and DAMP full during the reply. 1 MΩ leakage parallel to variable conductance
+- **Age reset residue** · 2.25 + (5000 − 2.25) exp(−7/.45) = 2.250877 mV. Three separate 1 kΩ + 350 Ω dump paths. Includes the 5 µA bias during reset
+- **Worst previous-note contribution** · 5250 exp(−6/((1.001+.5) × 1.1/3)) = 0.096729 mV. Conditional bounds of 6 ms minimum, 1.1 µF maximum, 500 Ω per switch. Verify over temperature
+- **Discharge branch peak** · 5.25/.999 = 5.255255 mA. Zero switch resistance bound per branch. Local capacitor impulse, separate from continuous rack estimate
+- **Dual supply packages** · 6 × 3 + 8 + 8 × 2 + .1 × 4 + 5 × 1 = 47.4 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 4 + .063 × 2 + 1.2 = 3.826 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 4 × 2.31 = 9.24 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 16.080 + 9 = 25.08 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 25.080 × .0505 = 10.03346 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 25.080 = 84.6104 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 47.4 + 1.6 + 3.826 + 1.2 + 9.24 + 25.08 + 0.00000 + 6 = 94.346 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 47.4 + 8 = 55.4 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 94.34600 = 1.654 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve

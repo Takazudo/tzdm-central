@@ -1,0 +1,355 @@
+---
+title: "P094 · Moving Null"
+description: "Stop modulation and sweep LAG against a half mix, then flip INVERT."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P043 · Phase Ladder](/docs/prototype/p043/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P094-Core
+
+Stop modulation and sweep LAG against a half mix, then flip INVERT.
+
+Send a bright sustained note to IN. Set MIX halfway and DEPTH down. Listen to SUM and check SHIFT separately. Throw INVERT from POS to NEG and slide only LAG. Peaks and dips should exchange places.
+
+Start here for the clearest notch-spacing test. Check path alignment if the dips fill in.
+
+[Compact · 8 HP](/prototype-data/P094-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P094-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P094-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P094-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P094-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P094-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P094-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P094-Core-Play-print.svg)
+
+Preferred front · Compact. 201 proposed fitted parts. [Expanded CSV](/prototype-data/P094-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P094-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Timestamp gates, double buffer samples and keep volatile state in SRAM
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Move nulls around a common reference** · Read both taps on one captured timebase. Never mix in raw analog input. Compare additive dips with subtractive peaks using the same aligned conversion.
+
+[Compare P094-Core with the other versions](/docs/prototype/p094/?variant=Core&compare=variants&view=plugged)
+
+**Combine** · Compare moving combs with phase taps on the same sustained drone.
+
+**Risk** · A latency mismatch can shift or fill the expected null.
+
+**Cable path** · Patch bottom, left to right in this order. IN → CV → SUM → SHIFT. Drop leads straight down.
+
+**Next rehearsal** · Patch CV at zero, SUM and SHIFT. Mark MIX halfway. Flip twice, then sweep LAG alone. Reject any shift at MIX, a cable over the lever or a polarity change missing from SHIFT.
+
+#### P094-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LAG, DEPTH, MIX, RATE, DAMP, IN, CV<small>signal or control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INVERT<small>3V2 logic</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SUM, SHIFT<small>analog drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.LAG | path.LAG | LAG | signal or control |
+| hands.DEPTH | path.DEPTH | DEPTH | signal or control |
+| hands.MIX | path.MIX | MIX | signal or control |
+| hands.RATE | path.RATE | RATE | signal or control |
+| hands.DAMP | path.DAMP | DAMP | signal or control |
+| hands.IN | path.IN | IN | signal or control |
+| hands.CV | path.CV | CV | signal or control |
+| hands.INVERT | clock.INVERT | INVERT | 3V2 logic |
+| path.SUM | send.SUM | SUM | analog drive |
+| path.SHIFT | send.SHIFT | SHIFT | analog drive |
+
+#### P094-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Scan bank** · 5 kΩ × 10 nF × ln(8192) = 450.55 µs. Worst nominal ½ LSB step for 12 bits. GPIO40 onward in order LAG, DEPTH, MIX, RATE, DAMP, CV. 1 kHz repeat. Verify aperture, injection and ADC reference.
+- **GPIO capacity** · 8 − 6 = 2 free ADC. Single ended. Wipers /2, signed (CV + 5)/4, both nominal 0…2.5 V.
+- **Converter path** · 3 × .2 / 1.5 × 1.7 × 2 × 2.2 = 2.992 V peak. Nominal midband at unity patch gain. 10 kΩ ADC loads 20/10 kΩ. Negate digital DAC words before inverting output.
+- **Codec and buffering** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. Filter estimate plus two 16-frame DMA windows. Excludes deliberate delay, analog filters and clock startup.
+- **Scheduling** · 120e6 × 16 / 46875 = 40960 cycles/block. One core, 30720 cycle processing ceiling. Reserve 10240 for interrupts, scanning and contention. Measure worst paths.
+- **Null interval** · 46875 / 96 = 488.28125 Hz. LFO off, unity pole, mix half. First positive-sum minimum at half interval.
+- **SRAM use** · 2048 × 4 + 196608 = 204800 bytes. 520 KiB target. Reserve 128 KiB hot code and tables, 32 KiB stacks, 16 KiB DMA, 16 KiB control and scratch.
+- **Reference load** · .63 × 3 + .063 × 2 + 1.3 = 3.316 mA. Include even signal tracks as a reserve and allow 1.3 for inverter, thresholds, ADC bias and loss subtractors.
+- **Integral lights** · 2.31 × 3 = 6.93 mA. At 5.01 V and 2178 Ω minimum, include time meters at full travel.
+- **Converted rail input** · (5.30 × 38 + 4.75 × 58)/(.80 × 11.3) = 52.75442 mA. Upper rail ceilings, 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input.
+- **Positive rail** · 22 + 6.93 + 3.316 + 1.2 + 52.7544 + 0 + 5 = 91.20042 mA. Dual rail packages, lamps, reference load and IQ, both bucks, logic and signal reserve. Check rail minimum and heating.
+- **Negative rail** · 22 + 5 + 1 = 28 mA. Dual rail ICs, drive allowance and bias sink.
+- **Hot PTC margin** · 96 − larger rail = 4.79958 mA. 50 °C still-air screening assumption. Excludes faults.
+
+### P094-A
+
+Bring RETURN up under a slow flange and flip the through sound.
+
+Play a short metallic hit into IN. Begin at zero RETURN, set MIX halfway and shorten LAG. Raise RETURN slowly and alternate POS and NEG. Compare the ring at SHIFT with the comb at SUM.
+
+Choose for pitched metal tails. Check stability near the shortest delay and maximum return.
+
+[Compact · 9 HP](/prototype-data/P094-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P094-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P094-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P094-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P094-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P094-A-Play-plugged.svg) · [Cutouts](/prototype-data/P094-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P094-A-Play-print.svg)
+
+Preferred front · Compact. 208 proposed fitted parts. [Expanded CSV](/prototype-data/P094-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P094-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Timestamp gates, double buffer samples and keep volatile state in SRAM
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Move nulls around a common reference** · Read both taps on one captured timebase. Never mix in raw analog input. Feed the damped tap back before the sign change. Limit regeneration to 0.55 and scale new input by 1 − g.
+
+[Compare P094-A with the other versions](/docs/prototype/p094/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Regeneration can magnify a small mismatch into an uncontrolled peak.
+
+**Risk** · Regeneration near the shortest delay could run away during inversion.
+
+**Cable path** · Patch bottom, left to right in this order. IN → CV → SUM → SHIFT. Drop leads straight down.
+
+**Next rehearsal** · Patch CV at zero, SUM and SHIFT. Leave MIX halfway, throw INVERT and sweep LAG alone. Then change RETURN beside MIX. Reject any balance drift, unintended feedback change or growing ring.
+
+#### P094-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LAG, DEPTH, MIX, RATE, DAMP, IN, CV, RETURN<small>signal or control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INVERT<small>3V2 logic</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SUM, SHIFT<small>analog drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.LAG | path.LAG | LAG | signal or control |
+| hands.DEPTH | path.DEPTH | DEPTH | signal or control |
+| hands.MIX | path.MIX | MIX | signal or control |
+| hands.RATE | path.RATE | RATE | signal or control |
+| hands.DAMP | path.DAMP | DAMP | signal or control |
+| hands.IN | path.IN | IN | signal or control |
+| hands.CV | path.CV | CV | signal or control |
+| hands.RETURN | path.RETURN | RETURN | signal or control |
+| hands.INVERT | clock.INVERT | INVERT | 3V2 logic |
+| path.SUM | send.SUM | SUM | analog drive |
+| path.SHIFT | send.SHIFT | SHIFT | analog drive |
+
+#### P094-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Scan bank** · 5 kΩ × 10 nF × ln(8192) = 450.55 µs. Worst nominal ½ LSB step for 12 bits. GPIO40 onward in order LAG, DEPTH, MIX, RATE, DAMP, CV, RETURN. 1 kHz repeat. Verify aperture, injection and ADC reference.
+- **GPIO capacity** · 8 − 7 = 1 free ADC. Single ended. Wipers /2, signed (CV + 5)/4, both nominal 0…2.5 V.
+- **Converter path** · 3 × .2 / 1.5 × 1.7 × 2 × 2.2 = 2.992 V peak. Nominal midband at unity patch gain. 10 kΩ ADC loads 20/10 kΩ. Negate digital DAC words before inverting output.
+- **Codec and buffering** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. Filter estimate plus two 16-frame DMA windows. Excludes deliberate delay, analog filters and clock startup.
+- **Scheduling** · 120e6 × 16 / 46875 = 40960 cycles/block. One core, 30720 cycle processing ceiling. Reserve 10240 for interrupts, scanning and contention. Measure worst paths.
+- **Null interval** · 46875 / 96 = 488.28125 Hz. LFO off, unity pole, mix half. First positive-sum minimum at half interval.
+- **Regeneration norm** · 1/(1 − .55) = 2.22222 gain. Convex interpolation and damping. Scale injection by 1 − g.
+- **SRAM use** · 2048 × 4 + 196608 = 204800 bytes. 520 KiB target. Reserve 128 KiB hot code and tables, 32 KiB stacks, 16 KiB DMA, 16 KiB control and scratch.
+- **Reference load** · .63 × 4 + .063 × 2 + 1.3 = 3.946 mA. Include even signal tracks as a reserve and allow 1.3 for inverter, thresholds, ADC bias and loss subtractors.
+- **Integral lights** · 2.31 × 4 = 9.24 mA. At 5.01 V and 2178 Ω minimum, include time meters at full travel.
+- **Converted rail input** · (5.30 × 38 + 4.75 × 58)/(.80 × 11.3) = 52.75442 mA. Upper rail ceilings, 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input.
+- **Positive rail** · 22 + 9.24 + 3.946 + 1.2 + 52.7544 + 0 + 5 = 94.14042 mA. Dual rail packages, lamps, reference load and IQ, both bucks, logic and signal reserve. Check rail minimum and heating.
+- **Negative rail** · 22 + 5 + 1 = 28 mA. Dual rail ICs, drive allowance and bias sink.
+- **Hot PTC margin** · 96 − larger rail = 1.85958 mA. 50 °C still-air screening assumption. Excludes faults.
+
+### P094-B
+
+Patch a bipolar ramp into ANCHOR and move through a stationary inverted tap.
+
+Hold a steady tone at IN. Set MIX halfway, choose NEG and lower DEPTH and DAMP. With CV at zero, bring LAG to the calibrated 6 ms test point. Slowly sweep ANCHOR through zero and compare SUM with SHIFT.
+
+Hold for calibration review. Test the proposed 1 kHz residual before describing the crossing as accurate.
+
+[Compact · 9 HP](/prototype-data/P094-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P094-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P094-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P094-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P094-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P094-B-Play-plugged.svg) · [Cutouts](/prototype-data/P094-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P094-B-Play-print.svg)
+
+Preferred front · Compact. 210 proposed fitted parts. [Expanded CSV](/prototype-data/P094-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P094-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Timestamp gates, double buffer samples and keep volatile state in SRAM
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Move nulls around a common reference** · Read both taps on one captured timebase. Never mix in raw analog input. ANCHOR replaces the fixed reference with a calibrated 0…12 ms offset after the common guard. Centre lock sets a common 6 ms delay at 0 V.
+
+[Compare P094-B with the other versions](/docs/prototype/p094/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Crossing the reference is distinctive if the dry delay stays aligned.
+
+**Risk** · The reference might meet a different frame or hit a discontinuity at equality.
+
+**Cable path** · Patch left, top to bottom in this order. ANCHOR → IN → CV → SUM → SHIFT. Drop leads straight down.
+
+**Next rehearsal** · Patch CV, ANCHOR, SUM and SHIFT. Flip at half MIX, park ANCHOR and sweep only LAG. Reject a moved balance, touching plugs or a null that cannot be repeated after calibration.
+
+#### P094-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LAG, DEPTH, MIX, RATE, DAMP, IN, CV, ANCHOR<small>signal or control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INVERT<small>3V2 logic</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SUM, SHIFT<small>analog drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.LAG | path.LAG | LAG | signal or control |
+| hands.DEPTH | path.DEPTH | DEPTH | signal or control |
+| hands.MIX | path.MIX | MIX | signal or control |
+| hands.RATE | path.RATE | RATE | signal or control |
+| hands.DAMP | path.DAMP | DAMP | signal or control |
+| hands.IN | path.IN | IN | signal or control |
+| hands.CV | path.CV | CV | signal or control |
+| hands.ANCHOR | path.ANCHOR | ANCHOR | signal or control |
+| hands.INVERT | clock.INVERT | INVERT | 3V2 logic |
+| path.SUM | send.SUM | SUM | analog drive |
+| path.SHIFT | send.SHIFT | SHIFT | analog drive |
+
+#### P094-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Scan bank** · 5 kΩ × 10 nF × ln(8192) = 450.55 µs. Worst nominal ½ LSB step for 12 bits. GPIO40 onward in order LAG, DEPTH, MIX, RATE, DAMP, CV, ANCHOR. 1 kHz repeat. Verify aperture, injection and ADC reference.
+- **GPIO capacity** · 8 − 7 = 1 free ADC. Single ended. Wipers /2, signed (CV + 5)/4, both nominal 0…2.5 V.
+- **Converter path** · 3 × .2 / 1.5 × 1.7 × 2 × 2.2 = 2.992 V peak. Nominal midband at unity patch gain. 10 kΩ ADC loads 20/10 kΩ. Negate digital DAC words before inverting output.
+- **Codec and buffering** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. Filter estimate plus two 16-frame DMA windows. Excludes deliberate delay, analog filters and clock startup.
+- **Scheduling** · 120e6 × 16 / 46875 = 40960 cycles/block. One core, 30720 cycle processing ceiling. Reserve 10240 for interrupts, scanning and contention. Measure worst paths.
+- **Null interval** · 46875 / 96 = 488.28125 Hz. LFO off, unity pole, mix half. First positive-sum minimum at half interval.
+- **Crossing** · 12 × (0 + 5)/10 = 6 ms. After calibration, centre ANCHOR and LAG at the same 281.25-frame offset before the common guard.
+- **Raw crossing error** · (5/19.8 / (1/20.2 + 1/19.8 + 1/10.1) − 1.25) × 4800 = 90.45226 µs. Uncalibrated adverse divider at 0 V. Reject nominal decoding.
+- **Anchor code step** · 3.208/4096 × 4800 = 3.75938 µs. Typical code exceeds the 1 kHz null allowance. Use measured three-point map and ±2-code centre lock.
+- **Null residual** · π × 1000 × .075/46875 + 2 × .001 + .001 = 0.00803 relative. 1 kHz, ≤0.075 frame mismatch, MIX within .001 of half, .001 residual reserve. Require &lt;.01 relative to POS.
+- **SRAM use** · 2048 × 4 + 196608 = 204800 bytes. 520 KiB target. Reserve 128 KiB hot code and tables, 32 KiB stacks, 16 KiB DMA, 16 KiB control and scratch.
+- **Reference load** · .63 × 3 + .063 × 2 + 1.3 = 3.316 mA. Include even signal tracks as a reserve and allow 1.3 for inverter, thresholds, ADC bias and loss subtractors.
+- **Integral lights** · 2.31 × 3 = 6.93 mA. At 5.01 V and 2178 Ω minimum, include time meters at full travel.
+- **Converted rail input** · (5.30 × 38 + 4.75 × 58)/(.80 × 11.3) = 52.75442 mA. Upper rail ceilings, 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input.
+- **Positive rail** · 22 + 6.93 + 3.316 + 1.2 + 52.7544 + 0 + 5 = 91.20042 mA. Dual rail packages, lamps, reference load and IQ, both bucks, logic and signal reserve. Check rail minimum and heating.
+- **Negative rail** · 22 + 5 + 1 = 28 mA. Dual rail ICs, drive allowance and bias sink.
+- **Hot PTC margin** · 96 − larger rail = 4.79958 mA. 50 °C still-air screening assumption. Excludes faults.

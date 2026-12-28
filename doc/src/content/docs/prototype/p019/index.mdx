@@ -1,0 +1,268 @@
+---
+title: "P019 · Rest Punctuation"
+description: "Use GAP to mark the missing beat, QUIET to hold an effect and BACK to accent the return. Sweep EDIT around a centred DEPTH."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P022 · Downbeat Request](/docs/prototype/p022/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P019-Core
+
+Use GAP to mark the missing beat, QUIET to hold an effect and BACK to accent the return. Sweep EDIT around a centred DEPTH.
+
+Set WIDTH once. Patch a slow ±1 V change to EDIT. Hold WAIT near its lower stop while returning DEPTH to its top tick. Watch the receiver for the end of modulation.
+
+Keep as the reference rest detector. The first accent near the crossing needs a timing check.
+
+[Compact · 7 HP](/prototype-data/P019-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P019-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P019-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P019-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P019-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P019-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P019-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P019-Core-Play-print.svg)
+
+Preferred front · Compact. 166 proposed fitted parts. [Expanded CSV](/prototype-data/P019-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P019-Core.json)
+
+- **Derive protected rails** · Feed both boards and threshold network
+- **Read TRIG, EDIT, WAIT, WIDTH, DEPTH** · Translate hand position and patch voltage
+- **Measure silence and shape each reply** · The first post-rest attack also clocks an independent reply shaper. WIDTH remains live until each cue ends. A closed window cannot reopen before another start.
+- **Store quiet until the next hit** · TRIG clocks one 7 ms blank. Sample prior QUIET on its rising edge, delay the quiet clear by a Schmitt stage, then restart the ramp. Latch QUIET and emit GAP once when the ramp exceeds (WAIT + DEPTH × EDIT + CREF)/3. Gate the current to ground until the next attack. BACK requires a sampled high quiet state. Keep trigger spacing at least 20 ms and allow 0.5 ms low.
+- **Drive GAP, QUIET, BACK** · Keep tip faults behind 1.5 kΩ
+
+[Compare P019-Core with the other versions](/docs/prototype/p019/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · The WAIT fader sets how long a pause earns a return accent. Leave EDIT unpatched and turn DEPTH through centre. The threshold should stay put because DEPTH only scales EDIT.
+
+**Risk** · Sampling QUIET during its clear can duplicate or suppress BACK.
+
+**Cable path** · Route TRIG and EDIT below the dial and take GAP on the right. Let all three cords hang through the spaces by the lower row.
+
+**Next rehearsal** · Connect all three returns. Reject a hidden tick, a shift of WAIT under the turning hand or a double BACK on a hit close to timeout.
+
+#### P019-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, CREF<small>supply and bias</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG<small>5 V edge</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WAIT, WIDTH, DEPTH<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>GAP, QUIET, BACK<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>ramp reset, steering and pulse starts<small>5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>silenceTrip, width windows<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | power |
+| rack.VCC, VEE, GND, 5V, +REF, CREF | path.VCC, VEE, GND, 5V, +REF, CREF | VCC, VEE, GND, 5V, +REF, CREF | supply and bias |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.TRIG | time.TRIG | TRIG | 5 V edge |
+| hands.WAIT | path.WAIT | WAIT | buffered control |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered control |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered control |
+| time.GAP | send.GAP | GAP | logic |
+| time.QUIET | send.QUIET | QUIET | logic |
+| time.BACK | send.BACK | BACK | logic |
+| time.ramp reset, steering and pulse starts | path.ramp reset, steering and pulse starts | ramp reset, steering and pulse starts | 5 V logic |
+| path.silenceTrip, width windows | time.silenceTrip, width windows | silenceTrip, width windows | 5 V comparator |
+
+#### P019-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Quiet interval** · 450 − 200 = 250 ms. Nominal calibrated WAIT
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. All faders at full voltage
+- **Reference output** · 2 × 0.626 + 0 × 0.063 + 1.3 = 2.552 mA. Allow all tracks, inverter and auxiliary loads even if a follower supplies a track
+- **Logic feed** · 7 + 1 × 1.13 + 4 × 0.54 + 2 = 12.29 mA. Regulator overhead, gate and other pull-ups, divider and switching reserve
+- **Bipolar devices** · 6 × 6 + 2 × 0.05 + 1 × 5 = 41.1 mA. Per rail for quad amplifiers, switches and dual OTAs
+- **Positive rail** · 41.1 + 3 + 2.552 + 1.2 + 4.62 + 12.29 + 0 + 6 = 70.762 mA. Bipolar devices, comparators, reference load and overhead, lamps, logic, processor input and signal reserve
+- **Negative rail magnitude** · 41.1 + 8 = 49.1 mA. Bipolar devices plus return reserve
+
+### P019-A
+
+Send the repeated FILL to a shaker while QUIET holds open a return effect.
+
+Set WIDTH and RATE first. With WAIT low, return DEPTH to zero under live EDIT. Release WAIT and push RATE up to shorten the spaces between fills.
+
+Offer for fills once the first interval and the last pulse both survive return timing tests.
+
+[Compact · 8 HP](/prototype-data/P019-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P019-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P019-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P019-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P019-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P019-A-Play-plugged.svg) · [Cutouts](/prototype-data/P019-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P019-A-Play-print.svg)
+
+Preferred front · Compact. 224 proposed fitted parts. [Expanded CSV](/prototype-data/P019-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P019-A.json)
+
+- **Derive protected rails** · Feed both boards and threshold network
+- **Read TRIG, EDIT, WAIT, WIDTH, DEPTH, RATE** · Translate hand position and patch voltage
+- **Measure silence and shape each reply** · QUIET releases a second ramp. RATE reverses its threshold direction. Each crossing restarts that ramp through reload and starts FILL. A returning attack holds the ramp at zero. Let the last launched pulse finish.
+- **Store quiet until the next hit** · TRIG clocks one 7 ms blank. Sample prior QUIET on its rising edge, delay the quiet clear by a Schmitt stage, then restart the ramp. Latch QUIET and emit GAP once when the ramp exceeds (WAIT + DEPTH × EDIT + CREF)/3. Gate the current to ground until the next attack. BACK requires a sampled high quiet state. Keep trigger spacing at least 20 ms and allow 0.5 ms low.
+- **Drive GAP, QUIET, BACK, FILL** · Keep tip faults behind 1.5 kΩ
+
+[Compare P019-A with the other versions](/docs/prototype/p019/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A fill earns its fader if the returning player always cuts it cleanly.
+
+**Risk** · Returning near a reload could leak an extra cue.
+
+**Cable path** · Route TRIG and EDIT below the dial and take GAP on the right. Let all three cords hang through the spaces by the lower row.
+
+**Next rehearsal** · Patch the four cues and EDIT. Reject a hidden centre, a RATE move that catches WIDTH or an extra shaker onset after QUIET falls. Try a return near reload.
+
+#### P019-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, CREF<small>supply and bias</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG<small>5 V edge</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WAIT, WIDTH, DEPTH, RATE<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>GAP, QUIET, BACK, FILL<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>ramp reset, steering and pulse starts<small>5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>silenceTrip, width windows, oscTrip<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | power |
+| rack.VCC, VEE, GND, 5V, +REF, CREF | path.VCC, VEE, GND, 5V, +REF, CREF | VCC, VEE, GND, 5V, +REF, CREF | supply and bias |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.TRIG | time.TRIG | TRIG | 5 V edge |
+| hands.WAIT | path.WAIT | WAIT | buffered control |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered control |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered control |
+| hands.RATE | path.RATE | RATE | buffered control |
+| time.GAP | send.GAP | GAP | logic |
+| time.QUIET | send.QUIET | QUIET | logic |
+| time.BACK | send.BACK | BACK | logic |
+| time.FILL | send.FILL | FILL | logic |
+| time.ramp reset, steering and pulse starts | path.ramp reset, steering and pulse starts | ramp reset, steering and pulse starts | 5 V logic |
+| path.silenceTrip, width windows, oscTrip | time.silenceTrip, width windows, oscTrip | silenceTrip, width windows, oscTrip | 5 V comparator |
+
+#### P019-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First cue after last hit** · 200 + 100 − 7 = 293 ms. 93 ms ramp at 1.023 V, 0.4 µF and 4.4 µA. Only subsequent cycles add reload
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. All faders at full voltage
+- **Reference output** · 3 × 0.626 + 0 × 0.063 + 1.3 = 3.178 mA. Allow all tracks, inverter and auxiliary loads even if a follower supplies a track
+- **Logic feed** · 7 + 1 × 1.13 + 6 × 0.54 + 2 = 13.37 mA. Regulator overhead, gate and other pull-ups, divider and switching reserve
+- **Bipolar devices** · 7 × 6 + 3 × 0.05 + 1 × 5 = 47.15 mA. Per rail for quad amplifiers, switches and dual OTAs
+- **Positive rail** · 47.15 + 4 + 3.178 + 1.2 + 6.93 + 13.37 + 0 + 6 = 81.828 mA. Bipolar devices, comparators, reference load and overhead, lamps, logic, processor input and signal reserve
+- **Negative rail magnitude** · 47.15 + 8 = 55.15 mA. Bipolar devices plus return reserve
+
+### P019-B
+
+Route STOP to cut a sustained voice only after a second, longer pause. Keep GAP patched for shorter rests.
+
+Set WIDTH and LONG first. Hold WAIT low and find the DEPTH detent under EDIT. Bring WAIT back up, then turn LONG alone and listen for a later cut.
+
+Keep if two distinct rest lengths are useful to the arrangement. Test just either side of the second timeout before using it as a final cut.
+
+[Compact · 8 HP](/prototype-data/P019-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P019-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P019-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P019-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P019-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P019-B-Play-plugged.svg) · [Cutouts](/prototype-data/P019-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P019-B-Play-print.svg)
+
+Preferred front · Compact. 208 proposed fitted parts. [Expanded CSV](/prototype-data/P019-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P019-B.json)
+
+- **Derive protected rails** · Feed both boards and threshold network
+- **Read TRIG, EDIT, WAIT, WIDTH, DEPTH, LONG** · Translate hand position and patch voltage
+- **Measure silence and shape each reply** · QUIET releases the extra ramp. At its crossing a second latch issues STOP once and diverts that current. The next hit clears both. STOPCUE in the channel table drives STOP. Internal STOP is the power inhibit.
+- **Store quiet until the next hit** · TRIG clocks one 7 ms blank. Sample prior QUIET on its rising edge, delay the quiet clear by a Schmitt stage, then restart the ramp. Latch QUIET and emit GAP once when the ramp exceeds (WAIT + DEPTH × EDIT + CREF)/3. Gate the current to ground until the next attack. BACK requires a sampled high quiet state. Keep trigger spacing at least 20 ms and allow 0.5 ms low.
+- **Drive GAP, QUIET, BACK, STOP** · Keep tip faults behind 1.5 kΩ
+
+[Compare P019-B with the other versions](/docs/prototype/p019/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Compare longer silences with queued endings before adding a second deadline.
+
+**Risk** · A stale long timer could fire over a new phrase.
+
+**Cable path** · Route TRIG and EDIT below the dial and take GAP on the right. Let all three cords hang through the spaces by the lower row.
+
+**Next rehearsal** · Fill all cue sockets. Reject an obscured zero, a LONG adjustment that turns DEPTH, or a STOP that arrives in a new phrase after an early return.
+
+#### P019-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, CREF<small>supply and bias</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG<small>5 V edge</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WAIT, WIDTH, DEPTH, LONG<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>GAP, QUIET, BACK, STOP<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>ramp reset, steering and pulse starts<small>5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>silenceTrip, width windows, extraTrip<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | power |
+| rack.VCC, VEE, GND, 5V, +REF, CREF | path.VCC, VEE, GND, 5V, +REF, CREF | VCC, VEE, GND, 5V, +REF, CREF | supply and bias |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.TRIG | time.TRIG | TRIG | 5 V edge |
+| hands.WAIT | path.WAIT | WAIT | buffered control |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered control |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered control |
+| hands.LONG | path.LONG | LONG | buffered control |
+| time.GAP | send.GAP | GAP | logic |
+| time.QUIET | send.QUIET | QUIET | logic |
+| time.BACK | send.BACK | BACK | logic |
+| time.STOP | send.STOP | STOP | logic |
+| time.ramp reset, steering and pulse starts | path.ramp reset, steering and pulse starts | ramp reset, steering and pulse starts | 5 V logic |
+| path.silenceTrip, width windows, extraTrip | time.silenceTrip, width windows, extraTrip | silenceTrip, width windows, extraTrip | 5 V comparator |
+
+#### P019-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Second cue** · 200 + 150 = 350 ms. Two uninterrupted calibrated intervals
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. All faders at full voltage
+- **Reference output** · 2 × 0.626 + 1 × 0.063 + 1.3 = 2.615 mA. Allow all tracks, inverter and auxiliary loads even if a follower supplies a track
+- **Logic feed** · 7 + 1 × 1.13 + 6 × 0.54 + 2 = 13.37 mA. Regulator overhead, gate and other pull-ups, divider and switching reserve
+- **Bipolar devices** · 6 × 6 + 3 × 0.05 + 1 × 5 = 41.15 mA. Per rail for quad amplifiers, switches and dual OTAs
+- **Positive rail** · 41.15 + 4 + 2.615 + 1.2 + 4.62 + 13.37 + 0 + 6 = 72.955 mA. Bipolar devices, comparators, reference load and overhead, lamps, logic, processor input and signal reserve
+- **Negative rail magnitude** · 41.15 + 8 = 49.15 mA. Bipolar devices plus return reserve

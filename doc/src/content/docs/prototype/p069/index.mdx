@@ -1,0 +1,281 @@
+---
+title: "P069 · Interval Magnet"
+description: "With half PULL, switch a bend from twelve steps to six per octave."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P066 · Octave Corral](/docs/prototype/p066/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P069-Core
+
+With half PULL, switch a bend from twelve steps to six per octave.
+
+Feed NOTE at 1.06 V, patch TUNED to pitch and ERROR to a meter. Lower ROOT, centre TRIM and set PULL halfway. Flip GRID from 12 to 6. Expect about +12 mV then −30 mV of correction. Sweep PULL to hear a surviving bend straighten.
+
+Keep for live bends after checking converter delay and chatter around half a step.
+
+[Compact · 7 HP](/prototype-data/P069-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P069-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P069-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P069-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P069-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P069-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P069-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P069-Core-Play-print.svg)
+
+Preferred front · Compact. 201 proposed fitted parts. [Expanded CSV](/prototype-data/P069-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P069-Core.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Interpolate between free pitch and a remembered grid point** · Round NOTE relative to ROOT plus TRIM. A rising tie chooses the upper note. Once selected retain through half a grid plus STICK, then round anew. ERROR equals TUNED minus NOTE. Apply the same fraction on either side. GRID open selects 12, grounded selects 6. STICK is a pitch distance.
+
+[Compare P069-Core with the other versions](/docs/prototype/p069/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Partial correction invites bends if the reference survives a grid edit.
+
+**Risk** · Reference or pedal noise can create extra steps.
+
+**Cable path** · Start at upper left and follow ROOT down to TRIM. Find GRID lower down by touch, with STICK above right. Let the foot row drop vertically below the throw.
+
+**Next rehearsal** · Keep a finger on half PULL through both GRID throws. Reject any movement at ROOT or TRIM, or unequal signs on ERROR and TUNED minus NOTE.
+
+#### P069-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROOT, PULL, STICK, TRIM, NOTE<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GRID<small>3V2 contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TUNED, ERROR<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| path.3V2 | hands.3V2 | 3V2 | logic supply |
+| path.GND | hands.GND | GND | logic supply |
+| hands.ROOT | path.ROOT | ROOT | buffered CV |
+| hands.PULL | path.PULL | PULL | buffered CV |
+| hands.STICK | path.STICK | STICK | buffered CV |
+| hands.TRIM | path.TRIM | TRIM | buffered CV |
+| hands.NOTE | path.NOTE | NOTE | buffered CV |
+| hands.GRID | path.GRID | GRID | 3V2 contact |
+| path.TUNED | send.TUNED | TUNED | buffered output |
+| path.ERROR | send.ERROR | ERROR | buffered output |
+
+#### P069-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input quantum** · 8 × 4 / 65536 = 488.28125 µV at jack. ADC sees (NOTE + 15)/8 V, 4 V external reference
+- **Output quantum** · 4 × 2.5 / 65536 = 152.58789 µV. Internal DAC reference, gain 1 and external 4D − 5 V
+- **Settled ideal rounding** · 1200 × (0.00048828125 + 0.00015258789)/2 = 0.38452 cent. Unity pass. Reference, INL, gain, grid and source errors excluded
+- **SPI0 receive margin** · 0.45 × 1000/18 − 13.4 − 10 = 1.6 ns. Minimum clock low at 18 MHz less ADS8866 data delay and assumed total host and interconnect delay. Needs timing proof
+- **Conversion schedule** · 100 − (11 + 20 + 3 × 8 + 10 + 28) = 7 µs. 10 kframes/s, SPI0 conversion and read, processing, SPI1 writes including selects, DAC settling and local ADC scans
+- **ARM during BOOT-only press** · 3.208 × 4700 / (4700 + 33) = 3.18563 V. Ideal GP6 high. BOOT loads QSPI&#95;SS only. Both output switches can remain on
+- **ARM reset leakage screen** · 120 µA × 4700 Ω × 1.01 = 0.56964 V. Illustrative A2 leakage from RP2350-E9, not a bound. Verify ARM ≤0.8 V when GP6 releases
+- **Played note** · 1.03 + 0.5 × (1 − 1.03) = 1.015 V. Semitone grid, zero origin, target 1 V. A samples target before bend, B uses DOWN
+- **Dual supply packages** · Sum of package count × rail allowance = 31.05 mA. See engineering notes for unloaded allocations
+- **All lamps** · 2 × 2.31 = 4.62 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 4.063 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · No 5 V regulator = 0 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Control processor feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA total converter load ceiling with 3 mA rack reserve. Measure under maximum activity
+- **Positive rail** · 31.05 + 4.62 + 4.063 + 1.2 + 0 + 25.400 + 0 + 8 = 74.33344 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 31.05 + 10 = 41.05 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 21.66656 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified
+
+### P069-A
+
+Trigger SNAP at 1 V then bend to 1.03 V without a second trigger.
+
+Monitor TUNED and ERROR. Set ROOT to zero, TRIM centred, GRID at 12 and PULL halfway. Send a low then a rising SNAP at NOTE = 1 V. Bend to 1.06 V and change GRID to 6. TUNED should stay near 1.03 V until a new sample. Return GRID to 12 and trigger again for about 1.072 V.
+
+Choose for clocked phrasing. Test an edge at a conversion boundary for double capture.
+
+[Compact · 8 HP](/prototype-data/P069-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P069-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P069-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P069-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P069-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P069-A-Play-plugged.svg) · [Cutouts](/prototype-data/P069-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P069-A-Play-print.svg)
+
+Preferred front · Compact. 222 proposed fitted parts. [Expanded CSV](/prototype-data/P069-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P069-A.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Interpolate between free pitch and a remembered grid point** · Round NOTE relative to ROOT plus TRIM. A rising tie chooses the upper note. Once selected retain through half a grid plus STICK, then round anew. ERROR equals TUNED minus NOTE. Before the first low then rising edge pass NOTE uncorrected. Freeze absolute target on that edge after grid edits. Pitch and PULL remain live. STICK compares with the last sampled target. Re-arm on low.
+
+[Compare P069-A with the other versions](/docs/prototype/p069/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Triggered targets let the player choose which passing notes remain loose.
+
+**Risk** · A trigger near a frame boundary might capture twice.
+
+**Cable path** · Start at upper left and follow ROOT down to TRIM. Find GRID lower down by touch, with STICK above right. Let the foot row drop vertically below the throw.
+
+**Next rehearsal** · Patch SNAP beside NOTE and flip GRID while holding PULL. Reject a moved ROOT or TRIM, a lead blocking the throw or a target update before the next edge.
+
+#### P069-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROOT, PULL, STICK, TRIM, NOTE<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GRID, SNAP<small>discrete state</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TUNED, ERROR<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| path.3V2 | hands.3V2 | 3V2 | logic supply |
+| path.GND | hands.GND | GND | logic supply |
+| hands.ROOT | path.ROOT | ROOT | buffered CV |
+| hands.PULL | path.PULL | PULL | buffered CV |
+| hands.STICK | path.STICK | STICK | buffered CV |
+| hands.TRIM | path.TRIM | TRIM | buffered CV |
+| hands.NOTE | path.NOTE | NOTE | buffered CV |
+| hands.GRID | path.GRID | GRID | discrete state |
+| hands.SNAP | path.SNAP | SNAP | discrete state |
+| path.TUNED | send.TUNED | TUNED | buffered output |
+| path.ERROR | send.ERROR | ERROR | buffered output |
+
+#### P069-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input quantum** · 8 × 4 / 65536 = 488.28125 µV at jack. ADC sees (NOTE + 15)/8 V, 4 V external reference
+- **Output quantum** · 4 × 2.5 / 65536 = 152.58789 µV. Internal DAC reference, gain 1 and external 4D − 5 V
+- **Settled ideal rounding** · 1200 × (0.00048828125 + 0.00015258789)/2 = 0.38452 cent. Unity pass. Reference, INL, gain, grid and source errors excluded
+- **SPI0 receive margin** · 0.45 × 1000/18 − 13.4 − 10 = 1.6 ns. Minimum clock low at 18 MHz less ADS8866 data delay and assumed total host and interconnect delay. Needs timing proof
+- **Conversion schedule** · 100 − (11 + 20 + 3 × 8 + 10 + 28) = 7 µs. 10 kframes/s, SPI0 conversion and read, processing, SPI1 writes including selects, DAC settling and local ADC scans
+- **ARM during BOOT-only press** · 3.208 × 4700 / (4700 + 33) = 3.18563 V. Ideal GP6 high. BOOT loads QSPI&#95;SS only. Both output switches can remain on
+- **ARM reset leakage screen** · 120 µA × 4700 Ω × 1.01 = 0.56964 V. Illustrative A2 leakage from RP2350-E9, not a bound. Verify ARM ≤0.8 V when GP6 releases
+- **Played note** · 1.03 + 0.5 × (1 − 1.03) = 1.015 V. Semitone grid, zero origin, target 1 V. A samples target before bend, B uses DOWN
+- **Dual supply packages** · Sum of package count × rail allowance = 31.05 mA. See engineering notes for unloaded allocations
+- **All lamps** · 2 × 2.31 = 4.62 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 4.063 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 10.67 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Control processor feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA total converter load ceiling with 3 mA rack reserve. Measure under maximum activity
+- **Positive rail** · 31.05 + 4.62 + 4.063 + 1.2 + 10.67 + 25.400 + 1 + 8 = 86.00344 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 31.05 + 10 = 41.05 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 9.99656 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified
+
+### P069-B
+
+Set UP to full, DOWN to one quarter and bend through 1 V.
+
+Set ROOT to zero and centre TRIM. Feed NOTE alternately 0.97 and 1.03 V. Listen to TUNED and watch ERROR. At GRID 12 raise UP halfway and leave DOWN low. The flat note should gain 15 mV and the sharp one stay sharp. Swap the two heights.
+
+Keep as the expressive choice if calibration preserves the sign near zero.
+
+[Compact · 7 HP](/prototype-data/P069-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P069-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P069-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P069-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P069-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P069-B-Play-plugged.svg) · [Cutouts](/prototype-data/P069-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P069-B-Play-print.svg)
+
+Preferred front · Compact. 208 proposed fitted parts. [Expanded CSV](/prototype-data/P069-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P069-B.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Interpolate between free pitch and a remembered grid point** · Round NOTE relative to ROOT plus TRIM. A rising tie chooses the upper note. Once selected retain through half a grid plus STICK, then round anew. ERROR equals TUNED minus NOTE. Use UP when target exceeds NOTE, DOWN when below. At equality demand zero correction. No PULL track is installed.
+
+[Compare P069-B with the other versions](/docs/prototype/p069/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Two directions reward asymmetric playing but complicate correction near zero.
+
+**Risk** · Reversed sign or stale wiper data would treat the two bends alike.
+
+**Cable path** · Start at upper left and follow ROOT down to TRIM. Find GRID lower down by touch, with STICK above right. Let the foot row drop vertically below the throw.
+
+**Next rehearsal** · With all sockets fitted, match both fractions halfway and throw GRID both ways, holding each fraction in turn. Cross UP and DOWN. Reject a displaced ROOT, a lost TRIM click or reversed correction signs.
+
+#### P069-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROOT, STICK, TRIM, NOTE, UP, DOWN<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GRID<small>3V2 contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TUNED, ERROR<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| path.3V2 | hands.3V2 | 3V2 | logic supply |
+| path.GND | hands.GND | GND | logic supply |
+| hands.ROOT | path.ROOT | ROOT | buffered CV |
+| hands.STICK | path.STICK | STICK | buffered CV |
+| hands.TRIM | path.TRIM | TRIM | buffered CV |
+| hands.NOTE | path.NOTE | NOTE | buffered CV |
+| hands.UP | path.UP | UP | buffered CV |
+| hands.DOWN | path.DOWN | DOWN | buffered CV |
+| hands.GRID | path.GRID | GRID | 3V2 contact |
+| path.TUNED | send.TUNED | TUNED | buffered output |
+| path.ERROR | send.ERROR | ERROR | buffered output |
+
+#### P069-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input quantum** · 8 × 4 / 65536 = 488.28125 µV at jack. ADC sees (NOTE + 15)/8 V, 4 V external reference
+- **Output quantum** · 4 × 2.5 / 65536 = 152.58789 µV. Internal DAC reference, gain 1 and external 4D − 5 V
+- **Settled ideal rounding** · 1200 × (0.00048828125 + 0.00015258789)/2 = 0.38452 cent. Unity pass. Reference, INL, gain, grid and source errors excluded
+- **SPI0 receive margin** · 0.45 × 1000/18 − 13.4 − 10 = 1.6 ns. Minimum clock low at 18 MHz less ADS8866 data delay and assumed total host and interconnect delay. Needs timing proof
+- **Conversion schedule** · 100 − (11 + 20 + 3 × 8 + 10 + 28) = 7 µs. 10 kframes/s, SPI0 conversion and read, processing, SPI1 writes including selects, DAC settling and local ADC scans
+- **ARM during BOOT-only press** · 3.208 × 4700 / (4700 + 33) = 3.18563 V. Ideal GP6 high. BOOT loads QSPI&#95;SS only. Both output switches can remain on
+- **ARM reset leakage screen** · 120 µA × 4700 Ω × 1.01 = 0.56964 V. Illustrative A2 leakage from RP2350-E9, not a bound. Verify ARM ≤0.8 V when GP6 releases
+- **Played note** · 1.03 + 0.25 × (1 − 1.03) = 1.0225 V. Semitone grid, zero origin, target 1 V. A samples target before bend, B uses DOWN
+- **Dual supply packages** · Sum of package count × rail allowance = 31.05 mA. See engineering notes for unloaded allocations
+- **All lamps** · 3 × 2.31 = 6.93 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 4.688 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · No 5 V regulator = 0 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Control processor feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA total converter load ceiling with 3 mA rack reserve. Measure under maximum activity
+- **Positive rail** · 31.05 + 6.93 + 4.688 + 1.2 + 0 + 25.400 + 0 + 8 = 77.26844 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 31.05 + 10 = 41.05 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 18.73156 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified

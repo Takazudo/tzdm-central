@@ -1,0 +1,311 @@
+---
+title: "P053 · Held-time Release"
+description: "Alternate staccato and long notes at a common peak. Advance EXTRA while keeping BASE set."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P014 · Gate Tailor](/docs/prototype/p014/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P053-Core
+
+Alternate staccato and long notes at a common peak. Advance EXTRA while keeping BASE set.
+
+Drive a VCA from ENV and monitor AGE. Set a fast RISE, a short BASE and a generous LIMIT. Alternate GATE lengths of 50 ms, 500 ms and 5 s with gaps long enough to hear the entire tail. Raise EXTRA.
+
+Shortlist for expressive keys after checking retention through the longest release.
+
+[Compact · 7 HP](/prototype-data/P053-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P053-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P053-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P053-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P053-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P053-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P053-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P053-Core-Play-print.svg)
+
+Preferred front · Compact. 178 proposed fitted parts. [Expanded CSV](/prototype-data/P053-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P053-Core.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Remember elapsed key time** · A fresh key zeros the elapsed-time capacitor.
+- **Use held time to steer the tail** · The key drives ENV upward while AGE charges toward 5 V. On release, stop measuring and read a capped combination of BASE and EXTRA. The measured age itself sets extra time.
+
+[Compare P053-Core with the other versions](/docs/prototype/p053/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Finger duration already tells the player how long the tail should last.
+
+**Risk** · Hold leakage can erase a long-note tail.
+
+**Cable path** · Let GATE / RESET drop between or outside the red nuts. Keep all leads below the dials.
+
+**Next rehearsal** · Keep a finger on LIMIT and sweep EXTRA without moving BASE. Compare tails from matching peaks. Reject a shifted zero-age baseline or continued growth beyond the ceiling. A short nonzero gate can still contribute a little.
+
+#### P053-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RISE, BASE, EXTRA, LIMIT<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, RESET<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>effectiveAge<small>buffered track ends</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, AGE<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN STOP ZERO count GATE<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>limited<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.RISE | path.RISE | RISE | buffered CV |
+| hands.BASE | path.BASE | BASE | buffered CV |
+| hands.EXTRA | path.EXTRA | EXTRA | buffered CV |
+| hands.LIMIT | path.LIMIT | LIMIT | buffered CV |
+| hands.GATE | time.GATE | GATE | conditioned logic |
+| hands.RESET | time.RESET | RESET | conditioned logic |
+| path.effectiveAge | hands.effectiveAge | effectiveAge | buffered track ends |
+| path.ENV | send.ENV | ENV | CV or gate to matching driver |
+| path.AGE | send.AGE | AGE | CV or gate to matching driver |
+| time.RUN STOP ZERO count GATE | path.RUN STOP ZERO count GATE | RUN STOP ZERO count GATE | 5 V control |
+| path.limited | time.limited | limited | collector status |
+
+#### P053-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Tail after 0.05 s** · 0.5 / (5 − 10 × 1.0884 / 12) = 0.12216 s. Full swing slope estimate, AGE 0.177 V, BASE 2 V, EXTRA full, LIMIT 3 V
+- **Tail after 0.5 s** · 0.5 / (5 − 10 × 1.9623 / 12) = 0.1486 s. Full swing slope estimate, AGE 1.925 V, BASE 2 V, EXTRA full, LIMIT 3 V
+- **Tail after 5 s** · 0.5 / (5 − 10 × 3.0000 / 12) = 0.2 s. Full swing slope estimate, AGE 4.966 V, BASE 2 V, EXTRA full, LIMIT 3 V
+- **End of reset** · 5 × exp(−14 / (1.865 × 1.05)) = 3.9273 mV. Nominal 14 ms reset. Verify timer dielectric at 5 V and minimum pulse before accepting short notes
+- **Mid-travel envelope current** · (5 − 10 × 2.5 / 12) / 100 kΩ = 29.16667 µA. Zero modulation, ideal emitter transfer and no attack boost
+- **Slowest neutral leg** · 5 × 1 µF / 8.333 µA = 0.6 s. Full travel 5 V, slope approximation. End curvature and switch loss excluded
+- **Dual supply packages** · 3 × 6 + 4 × 1 + 1 × 5 + 3 × 0.05 = 27.15 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 3 × 0.625 + 1 × 0.063 + 0 × 1.25 + 1.6 = 3.538 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 2 + 0.54 × 1 = 12.8 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 10.0072 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 27.15 + 2 + 6.93 + 3.538 + 1.2 + 12.80 + 6 = 59.618 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 27.15 + 8 = 35.15 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 36.382 mA. 50 °C fuse screen, excludes faults and inrush
+
+### P053-A
+
+Turn long notes into clipped endings. Select INV between two identical phrases.
+
+Send ENV to a VCA and AGE to a scope. Set LIMIT high and match the peak on a tap and a long hold. Move INVERT from NORM to INV between notes. With EXTRA up the longer key should now end sooner.
+
+Keep the reversal if it survives a realistic ceiling. A low LIMIT can mask both directions.
+
+[Compact · 7 HP](/prototype-data/P053-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P053-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P053-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P053-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P053-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P053-A-Play-plugged.svg) · [Cutouts](/prototype-data/P053-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P053-A-Play-print.svg)
+
+Preferred front · Compact. 191 proposed fitted parts. [Expanded CSV](/prototype-data/P053-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P053-A.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Remember elapsed key time** · A fresh key zeros the elapsed-time capacitor.
+- **Use held time to steer the tail** · The key drives ENV upward while AGE charges toward 5 V. On release, stop measuring and read a capped combination of BASE and EXTRA. NORM uses AGE. INV uses 5 V minus AGE. The ceiling still applies after selection.
+
+[Compare P053-A with the other versions](/docs/prototype/p053/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · An inverted tail needs an audible ceiling to avoid abrupt releases.
+
+**Risk** · A very low LIMIT could hide both directions.
+
+**Cable path** · Let GATE / RESET drop between or outside the red nuts. Keep all leads below the dials.
+
+**Next rehearsal** · Alternate short and long keys. Sweep EXTRA while guarding LIMIT and check the BASE mark. Reject an unreadable switch or motion of BASE. Check the baseline at full age in INV. A short note now gets more extra time.
+
+#### P053-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RISE, BASE, EXTRA, LIMIT<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, RESET, INVERT<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>effectiveAge<small>buffered track ends</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, AGE<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN STOP ZERO count GATE INVERT<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>limited<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.RISE | path.RISE | RISE | buffered CV |
+| hands.BASE | path.BASE | BASE | buffered CV |
+| hands.EXTRA | path.EXTRA | EXTRA | buffered CV |
+| hands.LIMIT | path.LIMIT | LIMIT | buffered CV |
+| hands.GATE | time.GATE | GATE | conditioned logic |
+| hands.RESET | time.RESET | RESET | conditioned logic |
+| hands.INVERT | time.INVERT | INVERT | conditioned logic |
+| path.effectiveAge | hands.effectiveAge | effectiveAge | buffered track ends |
+| path.ENV | send.ENV | ENV | CV or gate to matching driver |
+| path.AGE | send.AGE | AGE | CV or gate to matching driver |
+| time.RUN STOP ZERO count GATE INVERT | path.RUN STOP ZERO count GATE INVERT | RUN STOP ZERO count GATE INVERT | 5 V control |
+| path.limited | time.limited | limited | collector status |
+
+#### P053-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Tail after 0.05 s** · 0.5 / (5 − 10 × 3.0000 / 12) = 0.2 s. Full swing slope estimate, AGE 0.177 V, BASE 2 V, EXTRA full, LIMIT 3 V, INVERT active
+- **Tail after 0.5 s** · 0.5 / (5 − 10 × 2.5377 / 12) = 0.1733 s. Full swing slope estimate, AGE 1.925 V, BASE 2 V, EXTRA full, LIMIT 3 V, INVERT active
+- **Tail after 5 s** · 0.5 / (5 − 10 × 1.0171 / 12) = 0.12041 s. Full swing slope estimate, AGE 4.966 V, BASE 2 V, EXTRA full, LIMIT 3 V, INVERT active
+- **End of reset** · 5 × exp(−14 / (1.865 × 1.05)) = 3.9273 mV. Nominal 14 ms reset. Verify timer dielectric at 5 V and minimum pulse before accepting short notes
+- **Mid-travel envelope current** · (5 − 10 × 2.5 / 12) / 100 kΩ = 29.16667 µA. Zero modulation, ideal emitter transfer and no attack boost
+- **Slowest neutral leg** · 5 × 1 µF / 8.333 µA = 0.6 s. Full travel 5 V, slope approximation. End curvature and switch loss excluded
+- **Dual supply packages** · 3 × 6 + 4 × 1 + 1 × 5 + 3 × 0.05 = 27.15 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 3 × 0.625 + 1 × 0.063 + 0 × 1.25 + 1.6 = 3.538 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 2 + 0.54 × 2 = 13.34 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 9.95266 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 27.15 + 2 + 6.93 + 3.538 + 1.2 + 13.34 + 6 = 60.158 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 27.15 + 8 = 35.15 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 35.842 mA. 50 °C fuse screen, excludes faults and inrush
+
+### P053-B
+
+Follow a long key with a short one. In LAST the short one inherits the preceding length.
+
+Drive a VCA with ENV and display AGE. Hold RESET for at least 20 ms and release it with GATE low. Select LAST and play a long key followed by a short one. The first tail starts with zero previous age and the second should linger.
+
+Reserve for call and response until copy before clear survives repeated resets.
+
+[Compact · 7 HP](/prototype-data/P053-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P053-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P053-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P053-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P053-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P053-B-Play-plugged.svg) · [Cutouts](/prototype-data/P053-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P053-B-Play-print.svg)
+
+Preferred front · Compact. 197 proposed fitted parts. [Expanded CSV](/prototype-data/P053-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P053-B.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Remember elapsed key time** · Sample the completed age before clearing the new measurement.
+- **Use held time to steer the tail** · The key drives ENV upward while AGE charges toward 5 V. On release, stop measuring and read a capped combination of BASE and EXTRA. NOW reads AGE. LAST reads a second capacitor copied before AGE is erased. The first previous value after reset is zero.
+
+[Compare P053-B with the other versions](/docs/prototype/p053/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Trace previous-note memory together with the gate copier.
+
+**Risk** · A copy and clear overlap can destroy the only record of the previous note.
+
+**Cable path** · Let GATE / RESET drop between or outside the red nuts. Keep all leads below the dials.
+
+**Next rehearsal** · Allow at least 20 ms low and 40 ms high. Alternate keys, sweep EXTRA with BASE marked and touch LIMIT. Reject a bumped mode or loss of the old duration during capture. Compare equal previous keys for the baseline.
+
+#### P053-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RISE, BASE, EXTRA, LIMIT<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, RESET, LAST<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>effectiveAge<small>buffered track ends</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, AGE<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN STOP ZERO count GATE COPY LAST<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>limited<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.RISE | path.RISE | RISE | buffered CV |
+| hands.BASE | path.BASE | BASE | buffered CV |
+| hands.EXTRA | path.EXTRA | EXTRA | buffered CV |
+| hands.LIMIT | path.LIMIT | LIMIT | buffered CV |
+| hands.GATE | time.GATE | GATE | conditioned logic |
+| hands.RESET | time.RESET | RESET | conditioned logic |
+| hands.LAST | time.LAST | LAST | conditioned logic |
+| path.effectiveAge | hands.effectiveAge | effectiveAge | buffered track ends |
+| path.ENV | send.ENV | ENV | CV or gate to matching driver |
+| path.AGE | send.AGE | AGE | CV or gate to matching driver |
+| time.RUN STOP ZERO count GATE COPY LAST | path.RUN STOP ZERO count GATE COPY LAST | RUN STOP ZERO count GATE COPY LAST | 5 V control |
+| path.limited | time.limited | limited | collector status |
+
+#### P053-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Tail after 0.05 s** · 0.5 / (5 − 10 × 1.9583 / 12) = 0.14845 s. Full swing slope estimate, AGE 0.164 V, BASE 2 V, EXTRA full, LIMIT 3 V, LAST active after 500 ms
+- **Tail after 0.5 s** · 0.5 / (5 − 10 × 1.9583 / 12) = 0.14845 s. Full swing slope estimate, AGE 1.917 V, BASE 2 V, EXTRA full, LIMIT 3 V, LAST active after 500 ms
+- **Tail after 5 s** · 0.5 / (5 − 10 × 1.9583 / 12) = 0.14845 s. Full swing slope estimate, AGE 4.966 V, BASE 2 V, EXTRA full, LIMIT 3 V, LAST active after 500 ms
+- **End of reset** · 5 × exp(−14 / (1.865 × 1.05)) = 3.9273 mV. Nominal 14 ms reset. Verify timer dielectric at 5 V and minimum pulse before accepting short notes
+- **Mid-travel envelope current** · (5 − 10 × 2.5 / 12) / 100 kΩ = 29.16667 µA. Zero modulation, ideal emitter transfer and no attack boost
+- **Slowest neutral leg** · 5 × 1 µF / 8.333 µA = 0.6 s. Full travel 5 V, slope approximation. End curvature and switch loss excluded
+- **Dual supply packages** · 3 × 6 + 4 × 1 + 1 × 5 + 4 × 0.05 = 27.2 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 3 × 0.625 + 1 × 0.063 + 0 × 1.25 + 1.6 = 3.538 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 2 + 0.54 × 2 = 13.34 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 9.95266 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 27.2 + 2 + 6.93 + 3.538 + 1.2 + 13.34 + 6 = 60.208 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 27.2 + 8 = 35.2 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 35.792 mA. 50 °C fuse screen, excludes faults and inrush

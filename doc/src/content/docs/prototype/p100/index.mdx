@@ -1,0 +1,277 @@
+---
+title: "P100 · Latency Window"
+description: "Split the launch to START and the device under test. Return its pulse to BACK. Tighten the two faders around the delay."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P021 · Near Unison](/docs/prototype/p021/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P100-Core
+
+Split the launch to START and the device under test. Return its pulse to BACK. Tighten the two faders around the delay.
+
+Feed a variable delay. Set OPEN, CLOSE and WAIT to 10, 20 and 40 ms. Listen for GOOD with a 15 ms return. Lower CLOSE to 14 ms and launch again to hear LATE. Disconnect BACK and launch once more for MISS.
+
+Choose for sorting responses directly into trigger lanes. Check the returned edges with a common clock.
+
+[Compact · 9 HP](/prototype-data/P100-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P100-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P100-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P100-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P100-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P100-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P100-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P100-Core-Play-print.svg)
+
+Preferred front · Compact. 168 proposed fitted parts. [Expanded CSV](/prototype-data/P100-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P100-Core.json)
+
+- **Protect the rack and derive VCC, VEE, GND, +REF, -REF** · Series rectifiers and resettable fuses before reservoirs
+- **Read START, BACK, OPEN, CLOSE, WAIT, THR** · Local wiper isolation and switched inputs
+- **Classify one returned edge against a sampled window** · OPEN 10, CLOSE 20 and WAIT 40 ms classify a 15 ms return as GOOD. A 41 ms edge after a missing reply finds no open trial. A stale reply later than 100 ms is indistinguishable after rearm.
+- **Drive EARLY, GOOD, LATE, MISS** · No output normals, isolated tips
+
+[Compare P100-Core with the other versions](/docs/prototype/p100/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Three timing outcomes turn a diagnostic into a playable rhythm sorter.
+
+**Risk** · A stale return after timeout could look like the next test.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Split an external launch to START and the device, then return its pulse to BACK. Set THR while quiet. Let the window settle before launch. For a fresh trial allow at least 100 ms from launch and 2 ms low on the inputs. A busy START is ignored.
+
+**Next rehearsal** · Fit all four event leads in order. Move CLOSE toward OPEN while watching the WAIT mark. Reject any movement of WAIT. Restore CLOSE to 20 ms and reconnect BACK. Check OPEN at 10 ms and WAIT at 40 ms. On separate launches, try returns of 9, 15, 25 and 41 ms. Expect EARLY, GOOD, LATE and MISS respectively. Reject crossed outputs or a second report after MISS.
+
+#### P100-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>protected supplies</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2, GND<small>local logic rail</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>START, BACK, GND<small>active low digital</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>OPEN, CLOSE, GND, WAIT, GND<small>wiper buffers</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>EARLY, GOOD, GND, LATE, MISS, GND<small>logic raised to 4.8 V</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| path.3V2 | hands.3V2 | 3V2 | local logic rail |
+| path.GND | hands.GND | GND | local logic rail |
+| hands.START | path.START | START | active low digital |
+| hands.BACK | path.BACK | BACK | active low digital |
+| hands.GND | path.GND | GND | active low digital |
+| hands.OPEN | path.OPEN | OPEN | wiper buffers |
+| hands.CLOSE | path.CLOSE | CLOSE | wiper buffers |
+| hands.GND | path.GND | GND | wiper buffers |
+| hands.WAIT | path.WAIT | WAIT | wiper buffers |
+| hands.GND | path.GND | GND | wiper buffers |
+| path.EARLY | send.EARLY | EARLY | logic raised to 4.8 V |
+| path.GOOD | send.GOOD | GOOD | logic raised to 4.8 V |
+| path.GND | send.GND | GND | logic raised to 4.8 V |
+| path.LATE | send.LATE | LATE | logic raised to 4.8 V |
+| path.MISS | send.MISS | MISS | logic raised to 4.8 V |
+| path.GND | send.GND | GND | logic raised to 4.8 V |
+
+#### P100-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Good return** · (13500−0)/1000 = 13.5 ms. 1 MHz timestamp, 10…20 ms window
+- **Lamp allowance** · 3 × 5.3/2.178 = 7.3003 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Reference load limit** · 4 = 4 mA. Allocation for divider tracks, inverter and bias arms. Verify against 10 mA capability
+- **Analog packages** · 6 × 6 = 36.0 mA. Allowance per rail, in order of OPA4197IPWR
+- **Processor rack allocation** · 4.5 × 50/(10.8 × 0.8) + 10 = 36.0417 mA. Round up to 37 mA including 10 mA reserve
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 97.32 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 55.32 mA. Includes dark return paths. No positive-only regulator loads
+
+### P100-A
+
+Record the response as CV. Freeze a good measurement and keep sending tests until a timeout occurs.
+
+Use a 10–30 ms window and 40 ms deadline. Patch CV to a recorder. Capture a 25 ms reply in RUN, then set HOLD to FIX. Try a late reply and an empty trial. Expect about 1.2 V after settling while event reports continue.
+
+Pick for sustained modulation. Check the 12 ms settling target on a recorder first.
+
+[Compact · 9 HP](/prototype-data/P100-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P100-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P100-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P100-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P100-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P100-A-Play-plugged.svg) · [Cutouts](/prototype-data/P100-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P100-A-Play-print.svg)
+
+Preferred front · Compact. 192 proposed fitted parts. [Expanded CSV](/prototype-data/P100-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P100-A.json)
+
+- **Protect the rack and derive VCC, VEE, GND, +REF, -REF** · Series rectifiers and resettable fuses before reservoirs
+- **Read START, BACK, OPEN, CLOSE, WAIT, THR, HOLD** · Local wiper isolation and switched inputs
+- **Classify one returned edge against a sampled window** · OPEN 10, CLOSE 20 and WAIT 40 ms classify a 15 ms return as GOOD. A 41 ms edge after a missing reply finds no open trial. A stale reply later than 100 ms is indistinguishable after rearm. HOLD freezes the last duty code. On release wait for the next valid return. EARLY, GOOD and LATE update, MISS retains. Reset clears CV even in HOLD.
+- **Drive EARLY, GOOD, LATE, MISS, CV** · No output normals, isolated tips
+
+[Compare P100-A with the other versions](/docs/prototype/p100/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A held delay needs a readable settling interval before comparison.
+
+**Risk** · PWM ripple and supply variation can be mistaken for changes in delay.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Split an external launch to START and the device, then return its pulse to BACK. Set THR while quiet. Let the window settle before launch. For a fresh trial allow at least 100 ms from launch and 2 ms low on the inputs. A busy START is ignored.
+
+**Next rehearsal** · Fit the four events and CV. Move CLOSE toward OPEN with WAIT marked, then reach HOLD without nudging CLOSE. Reject a shifted deadline, changed frozen voltage or lost event. Release and test a new valid return.
+
+#### P100-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>protected supplies</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2, GND<small>local logic rail</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>START, BACK, GND<small>active low digital</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOLD, GND<small>active low GP7</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>OPEN, CLOSE, GND, WAIT, GND<small>wiper buffers</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>EARLY, GOOD, GND, LATE, MISS, GND<small>logic raised to 4.8 V</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CV, GND<small>delay CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| path.3V2 | hands.3V2 | 3V2 | local logic rail |
+| path.GND | hands.GND | GND | local logic rail |
+| hands.START | path.START | START | active low digital |
+| hands.BACK | path.BACK | BACK | active low digital |
+| hands.GND | path.GND | GND | active low digital |
+| hands.HOLD | path.HOLD | HOLD | active low GP7 |
+| hands.GND | path.GND | GND | active low GP7 |
+| hands.OPEN | path.OPEN | OPEN | wiper buffers |
+| hands.CLOSE | path.CLOSE | CLOSE | wiper buffers |
+| hands.GND | path.GND | GND | wiper buffers |
+| hands.WAIT | path.WAIT | WAIT | wiper buffers |
+| hands.GND | path.GND | GND | wiper buffers |
+| path.EARLY | send.EARLY | EARLY | logic raised to 4.8 V |
+| path.GOOD | send.GOOD | GOOD | logic raised to 4.8 V |
+| path.GND | send.GND | GND | logic raised to 4.8 V |
+| path.LATE | send.LATE | LATE | logic raised to 4.8 V |
+| path.MISS | send.MISS | MISS | logic raised to 4.8 V |
+| path.GND | send.GND | GND | logic raised to 4.8 V |
+| path.CV | send.CV | CV | delay CV |
+| path.GND | send.GND | GND | delay CV |
+
+#### P100-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Held level** · 3.2 × 1.5 × 25/100 = 1.2 V. 128 high counts in 512, nominal rails
+- **Lamp allowance** · 3 × 5.3/2.178 = 7.3003 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Reference load limit** · 4 = 4 mA. Allocation for divider tracks, inverter and bias arms. Verify against 10 mA capability
+- **Analog packages** · 8 × 6 = 48.0 mA. Allowance per rail, in order of OPA4197IPWR
+- **Processor rack allocation** · 4.5 × 50/(10.8 × 0.8) + 10 = 36.0417 mA. Round up to 37 mA including 10 mA reserve
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 109.32 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 67.32 mA. Includes dark return paths. No positive-only regulator loads
+
+### P100-B
+
+Cancel a pending trial with CLEAR just before timeout. Wait for both test lines to settle low before the next launch.
+
+Set 10, 20 and 40 ms. Launch an empty trial and raise CLEAR just before timeout. Hold it through another START. Release to quiet and try a fresh 15 ms return after 110 ms. Only the final GOOD should sound.
+
+Choose when a transport can stop mid-test. Check the abort boundary on both sides of the deadline.
+
+[Compact · 9 HP](/prototype-data/P100-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P100-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P100-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P100-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P100-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P100-B-Play-plugged.svg) · [Cutouts](/prototype-data/P100-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P100-B-Play-print.svg)
+
+Preferred front · Compact. 179 proposed fitted parts. [Expanded CSV](/prototype-data/P100-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P100-B.json)
+
+- **Protect the rack and derive VCC, VEE, GND, +REF, -REF** · Series rectifiers and resettable fuses before reservoirs
+- **Read START, BACK, OPEN, CLOSE, WAIT, THR, CLEAR** · Local wiper isolation and switched inputs
+- **Classify one returned edge against a sampled window** · OPEN 10, CLOSE 20 and WAIT 40 ms classify a 15 ms return as GOOD. A 41 ms edge after a missing reply finds no open trial. A stale reply later than 100 ms is indistinguishable after rearm. CLEAR wins over START, BACK and timeout in the same sample. Abort without a new event. An already issued event completes. Keep the original quarantine and require CLEAR low before rearming.
+- **Drive EARLY, GOOD, LATE, MISS** · No output normals, isolated tips
+
+[Compare P100-B with the other versions](/docs/prototype/p100/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A silent abort needs a distinct indication to distinguish it from a missing reply.
+
+**Risk** · Abort and timeout in the same sample can report an unwanted failure.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Split an external launch to START and the device, then return its pulse to BACK. Set THR while quiet. Let the window settle before launch. For a fresh trial allow at least 100 ms from launch and 2 ms low on the inputs. A busy START is ignored.
+
+**Next rehearsal** · Fit CLEAR and all four event leads. Bring CLOSE near OPEN without moving WAIT. Reconnect CLEAR while watching the marks. Reject a snag or any MISS on a timely abort.
+
+#### P100-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>protected supplies</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2, GND<small>local logic rail</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>START, BACK, GND, CLEAR, GND<small>active low digital</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>OPEN, CLOSE, GND, WAIT, GND<small>wiper buffers</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>EARLY, GOOD, GND, LATE, MISS, GND<small>logic raised to 4.8 V</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| path.3V2 | hands.3V2 | 3V2 | local logic rail |
+| path.GND | hands.GND | GND | local logic rail |
+| hands.START | path.START | START | active low digital |
+| hands.BACK | path.BACK | BACK | active low digital |
+| hands.GND | path.GND | GND | active low digital |
+| hands.CLEAR | path.CLEAR | CLEAR | active low digital |
+| hands.GND | path.GND | GND | active low digital |
+| hands.OPEN | path.OPEN | OPEN | wiper buffers |
+| hands.CLOSE | path.CLOSE | CLOSE | wiper buffers |
+| hands.GND | path.GND | GND | wiper buffers |
+| hands.WAIT | path.WAIT | WAIT | wiper buffers |
+| hands.GND | path.GND | GND | wiper buffers |
+| path.EARLY | send.EARLY | EARLY | logic raised to 4.8 V |
+| path.GOOD | send.GOOD | GOOD | logic raised to 4.8 V |
+| path.GND | send.GND | GND | logic raised to 4.8 V |
+| path.LATE | send.LATE | LATE | logic raised to 4.8 V |
+| path.MISS | send.MISS | MISS | logic raised to 4.8 V |
+| path.GND | send.GND | GND | logic raised to 4.8 V |
+
+#### P100-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Abort precedence margin** · 40000−40000 = 0 µs. Zero captured margin, priority rule applies only within the same sample
+- **Lamp allowance** · 3 × 5.3/2.178 = 7.3003 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Reference load limit** · 4 = 4 mA. Allocation for divider tracks, inverter and bias arms. Verify against 10 mA capability
+- **Analog packages** · 6 × 6 = 36.0 mA. Allowance per rail, in order of OPA4197IPWR
+- **Processor rack allocation** · 4.5 × 50/(10.8 × 0.8) + 10 = 36.0417 mA. Round up to 37 mA including 10 mA reserve
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 98.32 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 55.32 mA. Includes dark return paths. No positive-only regulator loads

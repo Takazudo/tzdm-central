@@ -1,0 +1,310 @@
+---
+title: "P075 · Restless Latch"
+description: "Turn noise down, sweep PUSH across both thresholds and then invite random flips while leaving GLIDE still."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P071 · Returning Drift](/docs/prototype/p071/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P075-Core
+
+Turn noise down, sweep PUSH across both thresholds and then invite random flips while leaving GLIDE still.
+
+Send STATE to an envelope and SHADE to a filter. Click BIAS, set LOCK short and GLIDE halfway. With NOISE down, ramp PUSH across both thresholds. Add NOISE and raise WALL until attacks become scarce.
+
+Start here when the rate of change and the time to settle need separate hands.
+
+[Compact · 7 HP](/prototype-data/P075-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P075-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P075-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P075-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P075-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P075-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P075-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P075-Core-Play-print.svg)
+
+Preferred front · Compact. 204 proposed fitted parts. [Expanded CSV](/prototype-data/P075-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P075-Core.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read NOISE, WALL, GLIDE, LOCK, BIAS, PUSH** · Break switched normals on insertion. Keep wipers local
+- **Flip only across the opposing threshold and follow the new destination** · Only the opposite crossing counts. Wait for blanking, dwell, discharge guard and the empty comparator. Evaluate the present demand once on release.
+- **Arbitrate STATE, dwell and clear** · Asynchronous. Fixed blanking about 7 ms inside an adjustable dwell of roughly 40…110 ms. Add a nominal 16.8 ms discharge guard and require ramp below 49.5 mV before rechecking PUSH.
+- **Drive STATE, SHADE** · Isolate each cable separately
+
+[Compare P075-Core with the other versions](/docs/prototype/p075/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Separating willingness to flip from glide time needs two unmistakable gestures.
+
+**Risk** · Noise peaks and wall settings can pin one state.
+
+**Cable path** · Read across the foot (PUSH → STATE → SHADE). Hang leads below the row so the full bank above stays open.
+
+**Next rehearsal** · With PUSH and STATE seated, nudge WALL while touching BIAS. Reject a moved GLIDE. Compare dwell counts at two wall heights, then change only GLIDE. A high wall can pin one state.
+
+#### P075-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>STATE, dwell and clear<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>up and down crossings, timing completion<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>PUSH through decision pair<small>event</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOISE, WALL, GND, GLIDE, LOCK, GND, BIAS, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PUSH, GND<small>input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>STATE, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHADE, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF | path.VCC, VEE, GND, 5V, +REF, -REF | VCC, VEE, GND, 5V, +REF, -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.STATE, dwell and clear | path.STATE, dwell and clear | STATE, dwell and clear | logic |
+| path.up and down crossings, timing completion | time.up and down crossings, timing completion | up and down crossings, timing completion | collector logic |
+| path.PUSH through decision pair | time.PUSH through decision pair | PUSH through decision pair | event |
+| hands.NOISE | path.NOISE | NOISE | control |
+| hands.WALL | path.WALL | WALL | control |
+| hands.GND | path.GND | GND | control |
+| hands.GLIDE | path.GLIDE | GLIDE | control |
+| hands.LOCK | path.LOCK | LOCK | control |
+| hands.GND | path.GND | GND | control |
+| hands.BIAS | path.BIAS | BIAS | control |
+| hands.GND | path.GND | GND | control |
+| hands.PUSH | path.PUSH | PUSH | input |
+| hands.GND | path.GND | GND | input |
+| time.STATE | send.STATE | STATE | logic |
+| time.GND | send.GND | GND | logic |
+| path.SHADE | send.SHADE | SHADE | CV |
+| path.GND | send.GND | GND | CV |
+
+#### P075-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Positive PUSH threshold** · 2 × (2/2 + 5 × 20/1020) = 2.196078 V. BIAS centred, WALL 2 V, settled recoil-free state
+- **Highest ideal switching magnitude** · 5/2 + 5/2 + 5 × 5/10 = 7.5 V. Allow full scale AC white transient before optional recoil
+- **Red meters** · 3 × 2.31 = 6.93 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 3 × 0.63 + 1 × 0.064 + 1 × 1.26 + 0 × 0.68 + 1.3 = 4.514 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 3 × 6 + 6 × 0.64 + 1 × 5.4 + 1 × 6 + 1 × 0.05 + 2 × 1 = 35.29 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 1 × 5 + 0 × 1.14 + 4 × 0.54 = 16.16 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 148.12 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 71.094 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 46.804 mA. Mirror full reference load to cover inverter and bipolar returns
+
+### P075-A
+
+Set LOW above HIGH. Drive alternating states and use the falling shade to close a filter on each high gate.
+
+Patch STATE to a kick envelope and SHADE to brightness. Tune LOW near 4 V and HIGH near 1 V by ear, set LOCK short and alternate PUSH slowly with NOISE down. Add NOISE for unscheduled changes.
+
+Keep for an inverted accent without a second voltage processor.
+
+[Compact · 9 HP](/prototype-data/P075-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P075-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P075-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P075-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P075-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P075-A-Play-plugged.svg) · [Cutouts](/prototype-data/P075-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P075-A-Play-print.svg)
+
+Preferred front · Compact. 218 proposed fitted parts. [Expanded CSV](/prototype-data/P075-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P075-A.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read NOISE, WALL, GLIDE, LOCK, BIAS, PUSH, LOW, HIGH** · Break switched normals on insertion. Keep wipers local
+- **Flip only across the opposing threshold and follow the new destination** · Only the opposite crossing counts. Wait for blanking, dwell, discharge guard and the empty comparator. Evaluate the present demand once on release. Use the selected fader live even during lock. The two targets may cross.
+- **Arbitrate STATE, dwell and clear** · Asynchronous. Fixed blanking about 7 ms inside an adjustable dwell of roughly 40…110 ms. Add a nominal 16.8 ms discharge guard and require ramp below 49.5 mV before rechecking PUSH.
+- **Drive STATE, SHADE** · Isolate each cable separately
+
+[Compare P075-A with the other versions](/docs/prototype/p075/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Chosen endpoints turn random changes into playable call and response.
+
+**Risk** · The lamp level or switch may disturb the other target.
+
+**Cable path** · Read across the foot (PUSH → STATE → SHADE). Hang leads below the row so the full bank above stays open.
+
+**Next rehearsal** · Hold GLIDE midway. Work WALL against BIAS with PUSH and STATE plugged, then move only the inactive target with a finger on its partner. Reject a shifted glide, a snag or a change of the settled shade before the next flip.
+
+#### P075-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>STATE, dwell and clear<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>up and down crossings, timing completion<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>PUSH through decision pair<small>event</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOISE, WALL, GND, GLIDE, LOCK, GND, BIAS, LOW, GND, HIGH, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PUSH, GND<small>input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>STATE, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHADE, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF | path.VCC, VEE, GND, 5V, +REF, -REF | VCC, VEE, GND, 5V, +REF, -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.STATE, dwell and clear | path.STATE, dwell and clear | STATE, dwell and clear | logic |
+| path.up and down crossings, timing completion | time.up and down crossings, timing completion | up and down crossings, timing completion | collector logic |
+| path.PUSH through decision pair | time.PUSH through decision pair | PUSH through decision pair | event |
+| hands.NOISE | path.NOISE | NOISE | control |
+| hands.WALL | path.WALL | WALL | control |
+| hands.GND | path.GND | GND | control |
+| hands.GLIDE | path.GLIDE | GLIDE | control |
+| hands.LOCK | path.LOCK | LOCK | control |
+| hands.GND | path.GND | GND | control |
+| hands.BIAS | path.BIAS | BIAS | control |
+| hands.LOW | path.LOW | LOW | control |
+| hands.GND | path.GND | GND | control |
+| hands.HIGH | path.HIGH | HIGH | control |
+| hands.GND | path.GND | GND | control |
+| hands.PUSH | path.PUSH | PUSH | input |
+| hands.GND | path.GND | GND | input |
+| time.STATE | send.STATE | STATE | logic |
+| time.GND | send.GND | GND | logic |
+| path.SHADE | send.SHADE | SHADE | CV |
+| path.GND | send.GND | GND | CV |
+
+#### P075-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **High destination** · 1 × 1000/1001.62 = 0.9983826 V. LOW 4 V, HIGH 1 V, nominal switch and bleed
+- **Highest ideal switching magnitude** · 5/2 + 5/2 + 5 × 5/10 = 7.5 V. Allow full scale AC white transient before optional recoil
+- **Red meters** · 5 × 2.31 = 11.55 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 5 × 0.63 + 1 × 0.064 + 1 × 1.26 + 0 × 0.68 + 1.3 = 5.774 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 4 × 6 + 7 × 0.64 + 1 × 5.4 + 1 × 6 + 1 × 0.05 + 2 × 1 = 41.93 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 1 × 5 + 0 × 1.14 + 4 × 0.54 = 16.16 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 148.12 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 83.614 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 54.704 mA. Mirror full reference load to cover inverter and bipolar returns
+
+### P075-B
+
+Invite a flip with PUSH and turn RECOIL up until short returns to the previous shade appear.
+
+Monitor STATE as a gate and SHADE as two timbres. Shorten LOCK, centre BIAS and set GLIDE halfway. Raise NOISE gently, invite a change with a brief PUSH, then turn RECOIL up.
+
+Keep for paired flickers only if a short LOCK leaves useful control over reversals.
+
+[Compact · 7 HP](/prototype-data/P075-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P075-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P075-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P075-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P075-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P075-B-Play-plugged.svg) · [Cutouts](/prototype-data/P075-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P075-B-Play-print.svg)
+
+Preferred front · Compact. 217 proposed fitted parts. [Expanded CSV](/prototype-data/P075-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P075-B.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read NOISE, WALL, GLIDE, LOCK, BIAS, PUSH, RECOIL** · Break switched normals on insertion. Keep wipers local
+- **Flip only across the opposing threshold and follow the new destination** · Only the opposite crossing counts. Wait for blanking, dwell, discharge guard and the empty comparator. Evaluate the present demand once on release. Each edge produces an opposite transient. Its tail decays during lock. An opposite demand still present on release may immediately reverse STATE.
+- **Arbitrate STATE, dwell and clear** · Asynchronous. Fixed blanking about 7 ms inside an adjustable dwell of roughly 40…110 ms. Add a nominal 16.8 ms discharge guard and require ramp below 49.5 mV before rechecking PUSH.
+- **Drive STATE, SHADE** · Isolate each cable separately
+
+[Compare P075-B with the other versions](/docs/prototype/p075/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Opposing bias might cause immediate chatter instead of delayed resistance.
+
+**Risk** · Residual recoil may dominate at lock release and create a pulse train.
+
+**Cable path** · Read across the foot (PUSH → STATE → SHADE). Hang leads below the row so the full bank above stays open.
+
+**Next rehearsal** · Adjust WALL against BIAS, then against RECOIL with PUSH and STATE seated. Reject a moved GLIDE or repeated free flips after removing NOISE and PUSH. Residual opposition can still exceed the threshold when lock ends.
+
+#### P075-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>STATE, dwell and clear<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>up and down crossings, timing completion<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>PUSH through decision pair<small>event</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOISE, WALL, GND, GLIDE, LOCK, GND, BIAS, RECOIL, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PUSH, GND<small>input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>STATE, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHADE, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF | path.VCC, VEE, GND, 5V, +REF, -REF | VCC, VEE, GND, 5V, +REF, -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.STATE, dwell and clear | path.STATE, dwell and clear | STATE, dwell and clear | logic |
+| path.up and down crossings, timing completion | time.up and down crossings, timing completion | up and down crossings, timing completion | collector logic |
+| path.PUSH through decision pair | time.PUSH through decision pair | PUSH through decision pair | event |
+| hands.NOISE | path.NOISE | NOISE | control |
+| hands.WALL | path.WALL | WALL | control |
+| hands.GND | path.GND | GND | control |
+| hands.GLIDE | path.GLIDE | GLIDE | control |
+| hands.LOCK | path.LOCK | LOCK | control |
+| hands.GND | path.GND | GND | control |
+| hands.BIAS | path.BIAS | BIAS | control |
+| hands.RECOIL | path.RECOIL | RECOIL | control |
+| hands.GND | path.GND | GND | control |
+| hands.PUSH | path.PUSH | PUSH | input |
+| hands.GND | path.GND | GND | input |
+| time.STATE | send.STATE | STATE | logic |
+| time.GND | send.GND | GND | logic |
+| path.SHADE | send.SHADE | SHADE | CV |
+| path.GND | send.GND | GND | CV |
+
+#### P075-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Opposition at 100 ms** · −5 × 5/10 × exp(−1) = -0.919699 V. Isolated rising edge, RECOIL high, 100 ms pole
+- **Highest ideal switching magnitude** · 5/2 + 5/2 + 5 × 5/10 = 7.5 V. Allow full scale AC white transient before optional recoil
+- **Red meters** · 3 × 2.31 = 6.93 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 3 × 0.63 + 2 × 0.064 + 1 × 1.26 + 0 × 0.68 + 1.3 = 4.578 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 4 × 6 + 6 × 0.64 + 1 × 5.4 + 2 × 6 + 1 × 0.05 + 2 × 1 = 47.29 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 1 × 5 + 0 × 1.14 + 4 × 0.54 = 16.16 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 148.12 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 83.158 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 58.868 mA. Mirror full reference load to cover inverter and bipolar returns

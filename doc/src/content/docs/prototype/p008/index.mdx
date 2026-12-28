@@ -1,0 +1,309 @@
+---
+title: "P008 · Fork Map"
+description: "Turn CUT2 against a sustained PATH while listening to V2. At the next clock choose between V3 and V4 without changing the sounding note early."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P126 · Pendulum](/docs/prototype/p126/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P008-Core
+
+Turn CUT2 against a sustained PATH while listening to V2. At the next clock choose between V3 and V4 without changing the sounding note early.
+
+Hold PATH just below CUT2 and move V2 under the sounding note. Turn CUT2 below PATH before the edge to skip V3. The red lamps show live levels, so follow the output to identify the active stage.
+
+Start here when the route should respond to a separate modulation line. A makes the tuned notes themselves part of the decision.
+
+[Compact · 11 HP](/prototype-data/P008-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P008-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P008-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P008-Core-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P008-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P008-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P008-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P008-Core-Play-print.svg)
+
+Preferred front · Compact. 177 proposed fitted parts. [Expanded CSV](/prototype-data/P008-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P008-Core.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read CUT1, CUT2, CUT3, CUT4, V1, V2, V3, V4, CLK, PATH, RESET** · Ground empty tips, sense movements and drive integral lamps
+- **Commit a branch** · Minimum interval 25 ms (40 Hz), logic pulse target 7 ms, qualify 3…12 ms. Request inhibition ends after WINDOW. Latch the old branch on the conditioned rising CLK. START blanks both banks, COMMIT updates both bits, OPEN releases the selected pair. JUDGE and REPORT delay HIT and qualifiers until decoding settles.
+- **Choose the departing route** · For zero-based address a, add 1 plus the sampled comparison modulo four. The threshold belongs to the departing stage. With all CUTs at 2.5 V, PATH 1,4,4,1 V selects V2,V4,V2,V3.
+- **Drive CV, LEAP, HIT** · Individually isolate the tips from the internal decision paths
+
+[Compare P008-Core with the other versions](/docs/prototype/p008/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Moving one fork rewrites the tune but can strand half the row.
+
+**Risk** · A new threshold can corrupt the decision that selected it.
+
+**Cable path** · Take the three output leads down first. Let CLK hang left and bring RESET and PATH forward of the output plugs. Compact’s closest lower plugs are CV and HIT. At 12.7 mm pitch, Ø10 mm bodies leave 2.7 mm in projection. A Ø4 mm cord would need another 1.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Reach down the second column while turning its dial. Reject any disturbance of CUT1 or CUT3 or a double HIT. Settle PATH and CUT2 at least 0.5 ms either side of CLK and repeat away from comparator ambiguity.
+
+#### P008-Core signal flow
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>above<small>open collector 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN50, notN52, notN54, notN56<small>one-hot selects</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>bias reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>logic 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CUT1, CUT2, CUT3, CUT4, V1, V2, V3, V4, PATH<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>LEAP, HIT<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| path.above | time.above | above | open collector 5 V |
+| time.notN50, notN52, notN54, notN56 | path.notN50, notN52, notN54, notN56 | notN50, notN52, notN54, notN56 | one-hot selects |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| hands.+REF | path.+REF | +REF | bias reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.CUT1 | path.CUT1 | CUT1 | buffered volts |
+| hands.CUT2 | path.CUT2 | CUT2 | buffered volts |
+| hands.CUT3 | path.CUT3 | CUT3 | buffered volts |
+| hands.CUT4 | path.CUT4 | CUT4 | buffered volts |
+| hands.V1 | path.V1 | V1 | buffered volts |
+| hands.V2 | path.V2 | V2 | buffered volts |
+| hands.V3 | path.V3 | V3 | buffered volts |
+| hands.V4 | path.V4 | V4 | buffered volts |
+| hands.PATH | path.PATH | PATH | buffered volts |
+| path.CV | send.CV | CV | analog volts |
+| time.LEAP | send.LEAP | LEAP | logic level |
+| time.HIT | send.HIT | HIT | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P008-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Second destination, one based** · 1 + ((1 + 2) mod 4) = 4 stage. Ideal patch at the stated settings before errors unless noted
+- **Window nominal** · 0.7 × 100 kΩ × 100 nF = 7 ms. 4.5 V approximation transferred to 5 V, verify under bias
+- **Closed level error** · 5 × 1865 / (990000 + 1865) = 9.40148 mV. High series resistance, low bleed, conditional Ron
+- **Input equivalent offset** · 1 × 2.5 mV = 2.5 mV. Room comparator term alone before switch and divider errors
+- **Track and reference network** · 4 × 0.627 + 4 × 0.063 + 0 × 1.26 + 0.1 = 2.86 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 2 × 1.13 + 1 × 0.54 + 20 × 0.16 = 15.0 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 36.1 + 2.860 + 9.24 + 15.00 + 8.20 = 71.4 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 36.1 + 8 = 44.1 mA. Quads and switches plus sink allowance including signed loads
+
+### P008-A
+
+Patch a high PATH, centre BIAS and select SELF. Increase V2 slightly until the note itself changes the next destination.
+
+Move V2 with one finger and turn BIAS positive with the other. Check CUT2 immediately above V2. Its red slider lamp tracks the note, so use LEAP to hear the decision and the signed centre mark to find nominal zero.
+
+Keep A for melodies that can escape their own loop. A single V2 edit can retune a note and change its successor.
+
+[Compact · 14 HP](/prototype-data/P008-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P008-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P008-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P008-A-Compact-print.svg)
+
+[Play · 21 HP](/prototype-data/P008-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P008-A-Play-plugged.svg) · [Cutouts](/prototype-data/P008-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P008-A-Play-print.svg)
+
+Preferred front · Compact. 209 proposed fitted parts. [Expanded CSV](/prototype-data/P008-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P008-A.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read CUT1, CUT2, CUT3, CUT4, V1, V2, V3, V4, CLK, PATH, RESET, SELF, BIAS** · Ground empty tips, sense movements and drive integral lamps
+- **Commit a branch** · Minimum interval 25 ms (40 Hz), logic pulse target 7 ms, qualify 3…12 ms. Request inhibition ends after WINDOW. Latch the old branch on the conditioned rising CLK. START blanks both banks, COMMIT updates both bits, OPEN releases the selected pair. JUDGE and REPORT delay HIT and qualifiers until decoding settles.
+- **Choose the departing route** · SELF uses the internal CV before the jack resistor. Compare (CV + BIAS + 10)/4 with (CUT + 10)/4. EXT replaces CV with PATH and drops BIAS. Set BIAS positive for more leaps. The click can have a residual offset.
+- **Drive CV, LEAP, HIT** · Individually isolate the tips from the internal decision paths
+
+[Compare P008-A with the other versions](/docs/prototype/p008/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Self-routing promises motifs yet a biased loop may never escape.
+
+**Risk** · A comparator seeing negative bias directly would leave its common-mode range.
+
+**Cable path** · The extra side width lets all six sockets share one bottom row with the three inputs first. The Compact sockets share a single tier. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · With all leads hanging, reach to the right-hand click while riding V2. Reject if V4 follows the pinch, either sign disappears or SELF moves. Measure the residual bias at the detent before judging marginal forks.
+
+#### P008-A signal flow
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>above<small>open collector 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN50, notN52, notN54, notN56, SELF and complement<small>one-hot selects</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>bias reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>logic 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SELF contact<small>contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CUT1, CUT2, CUT3, CUT4, V1, V2, V3, V4, PATH, BIAS<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>LEAP, HIT<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| path.above | time.above | above | open collector 5 V |
+| time.notN50, notN52, notN54, notN56, SELF and complement | path.notN50, notN52, notN54, notN56, SELF and complement | notN50, notN52, notN54, notN56, SELF and complement | one-hot selects |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| hands.+REF | path.+REF | +REF | bias reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.SELF contact | time.SELF contact | SELF contact | contact |
+| hands.CUT1 | path.CUT1 | CUT1 | buffered volts |
+| hands.CUT2 | path.CUT2 | CUT2 | buffered volts |
+| hands.CUT3 | path.CUT3 | CUT3 | buffered volts |
+| hands.CUT4 | path.CUT4 | CUT4 | buffered volts |
+| hands.V1 | path.V1 | V1 | buffered volts |
+| hands.V2 | path.V2 | V2 | buffered volts |
+| hands.V3 | path.V3 | V3 | buffered volts |
+| hands.V4 | path.V4 | V4 | buffered volts |
+| hands.PATH | path.PATH | PATH | buffered volts |
+| hands.BIAS | path.BIAS | BIAS | buffered volts |
+| path.CV | send.CV | CV | analog volts |
+| time.LEAP | send.LEAP | LEAP | logic level |
+| time.HIT | send.HIT | HIT | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P008-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Self margin before switch loss** · (2 + 1 − 2.5)/4 = 0.125 V. Ideal patch at the stated settings before errors unless noted
+- **Window nominal** · 0.7 × 100 kΩ × 100 nF = 7 ms. 4.5 V approximation transferred to 5 V, verify under bias
+- **Closed level error** · 5 × 1865 / (990000 + 1865) = 9.40148 mV. High series resistance, low bleed, conditional Ron
+- **Input equivalent offset** · 4 × 2.5 mV = 10.0 mV. Room comparator term alone before switch and divider errors
+- **Track and reference network** · 4 × 0.627 + 4 × 0.063 + 1 × 1.26 + 0.35 = 4.37 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 2 × 1.13 + 2 × 0.54 + 20 × 0.16 = 15.54 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 42.15 + 4.370 + 9.24 + 15.54 + 8.20 = 79.5 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 42.15 + 8 = 50.15 mA. Quads and switches plus sink allowance including signed loads
+
+### P008-B
+
+Use RETURN to cut a long detour short. Send HOME to another phrase so natural and forced arrivals share a downbeat.
+
+Leave CUT1, CUT3 and CUT4 fixed. Work CUT2 and the glowing V2 together, then cue RETURN from the other hand. The lamp shows the local level even while the return forces V1.
+
+Choose B to restart another phrase on every arrival at V1. Core can reset silently but has no arrival signal.
+
+[Compact · 11 HP](/prototype-data/P008-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P008-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P008-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P008-B-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P008-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P008-B-Play-plugged.svg) · [Cutouts](/prototype-data/P008-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P008-B-Play-print.svg)
+
+Preferred front · Compact. 193 proposed fitted parts. [Expanded CSV](/prototype-data/P008-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P008-B.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read CUT1, CUT2, CUT3, CUT4, V1, V2, V3, V4, CLK, PATH, RESET, RETURN** · Ground empty tips, sense movements and drive integral lamps
+- **Commit a branch** · Minimum interval 25 ms (40 Hz), logic pulse target 7 ms, qualify 3…12 ms. Request inhibition ends after WINDOW. Latch the old branch on the conditioned rising CLK. START blanks both banks, COMMIT updates both bits, OPEN releases the selected pair. JUDGE and REPORT delay HIT and qualifiers until decoding settles.
+- **Choose the departing route** · Each rising RETURN requests an event independently. Force both address bits low and suppress LEAP even if PATH is high. A return while already on V1 counts as re-entry. JUDGE stores arrival at V1. HOME uses this register through WINDOW. A reset initializes V1 silently.
+- **Drive CV, LEAP, HIT, HOME** · Individually isolate the tips from the internal decision paths
+
+[Compare P008-B with the other versions](/docs/prototype/p008/?variant=B&compare=variants&view=plugged)
+
+**Advance** · An unconditional return gives risky jumps a playable way home at Core width.
+
+**Risk** · Two nearly simultaneous requests could create a double attack.
+
+**Cable path** · Patch HOME first. Bring the request leads forward of the four lower plugs. Trace the black RETURN lead above and to the left of red HOME. Compact’s closest lower plugs are CV and HIT. At 12.7 mm pitch, Ø10 mm bodies leave 2.7 mm in projection. A Ø4 mm cord would need another 1.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Trace RETURN to HOME with eight plugs fitted and reach across to V1. Reject a mistaken RESET connection, a leap on forced return or duplicate HIT. Test coincident CLK and RETURN inside the proposed 5 µs priority window separately.
+
+#### P008-B signal flow
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>above<small>open collector 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN52, notN54, notN56, notN58<small>one-hot selects</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>bias reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET, RETURN<small>logic 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CUT1, CUT2, CUT3, CUT4, V1, V2, V3, V4, PATH<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>LEAP, HIT, HOME<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| path.above | time.above | above | open collector 5 V |
+| time.notN52, notN54, notN56, notN58 | path.notN52, notN54, notN56, notN58 | notN52, notN54, notN56, notN58 | one-hot selects |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| hands.+REF | path.+REF | +REF | bias reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.RETURN | time.RETURN | RETURN | logic 5 V |
+| hands.CUT1 | path.CUT1 | CUT1 | buffered volts |
+| hands.CUT2 | path.CUT2 | CUT2 | buffered volts |
+| hands.CUT3 | path.CUT3 | CUT3 | buffered volts |
+| hands.CUT4 | path.CUT4 | CUT4 | buffered volts |
+| hands.V1 | path.V1 | V1 | buffered volts |
+| hands.V2 | path.V2 | V2 | buffered volts |
+| hands.V3 | path.V3 | V3 | buffered volts |
+| hands.V4 | path.V4 | V4 | buffered volts |
+| hands.PATH | path.PATH | PATH | buffered volts |
+| path.CV | send.CV | CV | analog volts |
+| time.LEAP | send.LEAP | LEAP | logic level |
+| time.HIT | send.HIT | HIT | logic level |
+| time.HOME | send.HOME | HOME | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P008-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Natural return** · 1 + ((2 + 2) mod 4) = 1 stage. Ideal patch at the stated settings before errors unless noted
+- **Window nominal** · 0.7 × 100 kΩ × 100 nF = 7 ms. 4.5 V approximation transferred to 5 V, verify under bias
+- **Closed level error** · 5 × 1865 / (990000 + 1865) = 9.40148 mV. High series resistance, low bleed, conditional Ron
+- **Input equivalent offset** · 1 × 2.5 mV = 2.5 mV. Room comparator term alone before switch and divider errors
+- **Track and reference network** · 4 × 0.627 + 4 × 0.063 + 0 × 1.26 + 0.1 = 2.86 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 3 × 1.13 + 1 × 0.54 + 22 × 0.16 = 16.45 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 36.1 + 2.860 + 9.24 + 16.45 + 9.20 = 73.85 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 36.1 + 8 = 44.1 mA. Quads and switches plus sink allowance including signed loads

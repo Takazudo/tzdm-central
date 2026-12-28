@@ -9,15 +9,24 @@ import { showDetail } from "./detail";
 const human = (value: string) => value[0].toUpperCase() + value.slice(1);
 const options = (strings: string[]): [string, string][] => strings.map(s => [s, human(s)]);
 
-// A new link owns its explicit set. Revisiting an older entry should retain edits
-// made on another instrument in this tab, including an explicit clear.
+// A shared URL owns its explicit set. Plain in-site links carry no set parameter.
+// History entries should follow later edits in this tab, including a clear.
 const storageKey = "prototype.selected";
+// Client-side route changes reuse this module without updating document.referrer.
+let currentSet: string | undefined;
 function initialSet(query: URLSearchParams) {
   const link = query.get("set") || "";
   try {
-    return history.state?.prototypeVisited ? sessionStorage.getItem(storageKey) ?? link : link;
-  } catch {
+    const revisit = history.state?.prototypeVisited;
+    if (!revisit && query.has("set")) return link;
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    // A page restored from the back/forward cache can have an older in-memory copy.
+    if (revisit || internal || currentSet !== undefined) {
+      return sessionStorage.getItem(storageKey) ?? currentSet ?? link;
+    }
     return link;
+  } catch {
+    return currentSet ?? link;
   }
 }
 
@@ -57,6 +66,7 @@ function activate(root: HTMLElement, index: Index) {
   function sync() {
     const value = current().map(code).join(",");
     set("set", value);
+    currentSet = value;
     try {
       sessionStorage.setItem(storageKey, value);
     } catch {
@@ -195,6 +205,8 @@ function activate(root: HTMLElement, index: Index) {
       }));
   }
   function change(key: string, value: string) {
+    // Grouped line IDs are local to one BOM. Keep actual component searches.
+    if (key === "variant" && /^L\d+$/i.test(query.get("part")?.trim() ?? "")) query.delete("part");
     set(key, value);
     sync();
     updateSet();
@@ -237,7 +249,7 @@ function activate(root: HTMLElement, index: Index) {
     const sorted = [...cards.keys()].sort((a,b) => ranks.get(a)! - ranks.get(b)!);
     output.replaceChildren(el("div", "pt-grid", ...sorted.map(id => cards.get(id)!)));
   }
-  function instrument() {
+  function instrument(initial: boolean) {
     const row = versions.find(r => variant(r) === query.get("variant")) || versions[0];
     const layout = layouts.find(l => l === query.get("layout")) || row.selected;
     const item = choice(row, layout);
@@ -274,10 +286,26 @@ function activate(root: HTMLElement, index: Index) {
     active.querySelector("a")!.setAttribute("aria-current", "true");
     comparison?.disconnect();
     comparison = followPanel(rail, active);
-    void showDetail(report, item, query);
+    const loaded = showDetail(report, item, query);
+    // Reload restores a pixel offset from the expanded report. Align the
+    // procedure once the new report above it has settled, never on control edits.
+    const hash = location.hash;
+    if (initial && (hash === "#command-deadline" || hash === "#conversion-and-recovery")) {
+      void loaded.then(async () => {
+        if (document.readyState !== "complete") {
+          await new Promise(resolve => window.addEventListener("load", resolve, { once: true }));
+        }
+        await document.fonts.ready;
+        requestAnimationFrame(() => {
+          if (report.isConnected && location.hash === hash) {
+            document.querySelector("h2" + hash)?.scrollIntoView({ behavior: "instant" });
+          }
+        });
+      });
+    }
   }
-  function draw() {
-    if (isDetail) instrument();
+  function draw(initial = false) {
+    if (isDetail) instrument(initial);
     else results();
   }
   root.replaceChildren(el("p", "pt-notice", "Physical hold · Proposed 3U instruments. Hardware tests have not run."),
@@ -285,7 +313,7 @@ function activate(root: HTMLElement, index: Index) {
   sync();
   updateSet();
   if (!isDetail) searchForm();
-  draw();
+  draw(true);
   return () => comparison?.disconnect();
 }
 

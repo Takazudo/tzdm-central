@@ -1,0 +1,350 @@
+---
+title: "P109 · Return Trip"
+description: "Loop each send into its return. Set the third mix halfway and unplug only R3 during playback."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P083 · Parallel Returns](/docs/prototype/p083/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P109-Core
+
+Loop each send into its return. Set the third mix halfway and unplug only R3 during playback.
+
+Loop S1–4 back to their own returns. Put a filter in loop three. Monitor OUT and use HIT as the timing reference. Hold SEND3 halfway and pull R3. Listen for dry signal to replace the filtered share.
+
+Keep for swapping pedals or processors between phrases. Check insertion transients at the return.
+
+[Compact · 11 HP](/prototype-data/P109-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P109-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P109-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P109-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P109-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P109-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P109-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P109-Core-Play-print.svg)
+
+Preferred front · Compact. 141 proposed fitted parts. [Expanded CSV](/prototype-data/P109-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P109-Core.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 10–1000 ms between accepted rises, high and low ≥1 ms
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Mix each dry and returned pair at the track
+- **Transfer the active signal** · Switch the active send and pre-blended wiper together
+- **Isolate cables** · S1…4 and OUT
+
+[Compare P109-Core with the other versions](/docs/prototype/p109/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Rotating effects are compelling if both rows of returns stay traceable.
+
+**Risk** · Return insertion can create a missing transient or disturb its send.
+
+**Cable path** · Tag the two ends of each loop. Drape the upper lead vertically and grip the lower plug by its shell. In Play part the upper return lead from the send below before unplugging.
+
+**Next rehearsal** · With every loop cabled, remove only R3 while holding the third cap halfway. Reject movement at S3 or loss of the dry beat. Repeat with direct loops and alternate wet and dry to expose attack gaps.
+
+#### P109-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN and R1…4<small>buffered analog</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>S1…4 and OUT<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4<small>qualified one-hot</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1…L4<small>switch enables</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>dry and returns<small>five buffered track sources</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>mix1…4<small>interpolated voltages</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>out</strong><small>Front · analog</small></span><span>send normals 1…4<small>before tip limits</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT<small>positive pulse</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack 5V | time 5V | 5V | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN and R1…4 | route IN and R1…4 | IN and R1…4 | buffered analog |
+| route S1…4 and OUT | out S1…4 and OUT | S1…4 and OUT | analog or event |
+| time L1 | hand L1 | L1 | qualified one-hot |
+| time L2 | hand L2 | L2 | qualified one-hot |
+| time L3 | hand L3 | L3 | qualified one-hot |
+| time L4 | hand L4 | L4 | qualified one-hot |
+| hand L1…L4 | route L1…L4 | L1…L4 | switch enables |
+| sense dry and returns | hand dry and returns | dry and returns | five buffered track sources |
+| hand mix1…4 | route mix1…4 | mix1…4 | interpolated voltages |
+| out send normals 1…4 | sense send normals 1…4 | send normals 1…4 | before tip limits |
+| time HIT | out HIT | HIT | positive pulse |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P109-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Empty loop at half wet** · 4 × (1 + 100000/(100000+210) × 1M/1001500)/2 × 100/101.5 = 3.93381238636313 V. tip isolated, before small wiper bleed
+- **Positive rail screen** · 3 × 6 + 0 × 8 + 2 × 0.025 + 8 + 16 + 0 + 0 + 1 = 43.05 mA. Design allocations, one loaded cable per output, no faults
+- **Negative rail magnitude** · 3 × 6 + 0 × 8 + 2 × 0.025 + 8 = 26.05 mA. Same loads, negative swing
+- **Grounded output current** · 12 / 1.485 = 8.081 mA. rail saturation and minimum output resistor
+- **Hot positive margin** · 96 − positive allocation = 52.95 mA. 80% of provisional 50 °C PTC hold, steady state only
+- **Hot positive margin with one short** · 96 − 43.050 − 12/1.485 = 44.869 mA. 50 °C provisional PTC limit, one saturated output
+- **Hot negative margin with one short** · 96 − 26.050 − 12/1.485 = 61.869 mA. 50 °C provisional PTC limit, one saturated output
+
+### P109-A
+
+Leave a delay returning on R1 after its beat ends. Monitor TAIL separately from the selected loop.
+
+Patch a delay around loop one. Monitor OUT and TAIL separately. Raise SEND1. On beat three listen for the delayed first beat on TAIL while adjusting SEND3 at half travel.
+
+Keep for long decays. Check the brief four-return sum during blanking.
+
+[Compact · 11 HP](/prototype-data/P109-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P109-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P109-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P109-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P109-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P109-A-Play-plugged.svg) · [Cutouts](/prototype-data/P109-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P109-A-Play-print.svg)
+
+Preferred front · Compact. 165 proposed fitted parts. [Expanded CSV](/prototype-data/P109-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P109-A.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 10–1000 ms between accepted rises, high and low ≥1 ms
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Mix each dry and returned pair at the track
+- **Transfer the active signal** · Switch the active send and pre-blended wiper together
+- **Isolate cables** · S1…4 and OUT, TAIL
+
+[Compare P109-A with the other versions](/docs/prototype/p109/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Hearing inactive tails preserves space across rapid beat changes.
+
+**Risk** · Inactive dry normals can be mistaken for effect tails.
+
+**Cable path** · Tag the two ends of each loop. Drape the upper lead vertically and grip the lower plug by its shell. In Play part the upper return lead from the send below before unplugging.
+
+**Next rehearsal** · With four loops fitted hold SEND3 halfway and remove R3 without loosening S3 or TAIL. Check the first echo moves out of TAIL when one returns. Reject a wrong plug or a persistent active copy.
+
+#### P109-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN and R1…4<small>buffered analog</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>S1…4 and OUT, TAIL<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4<small>qualified one-hot</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1…L4<small>switch enables</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>dry and returns<small>five buffered track sources</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>mix1…4<small>interpolated voltages</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>out</strong><small>Front · analog</small></span><span>send normals 1…4<small>before tip limits</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT<small>positive pulse</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>/L1, /L2, /L3, /L4<small>inactive enable</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack 5V | time 5V | 5V | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN and R1…4 | route IN and R1…4 | IN and R1…4 | buffered analog |
+| route S1…4 and OUT, TAIL | out S1…4 and OUT, TAIL | S1…4 and OUT, TAIL | analog or event |
+| time L1 | hand L1 | L1 | qualified one-hot |
+| time L2 | hand L2 | L2 | qualified one-hot |
+| time L3 | hand L3 | L3 | qualified one-hot |
+| time L4 | hand L4 | L4 | qualified one-hot |
+| hand L1…L4 | route L1…L4 | L1…L4 | switch enables |
+| sense dry and returns | hand dry and returns | dry and returns | five buffered track sources |
+| hand mix1…4 | route mix1…4 | mix1…4 | interpolated voltages |
+| out send normals 1…4 | sense send normals 1…4 | send normals 1…4 | before tip limits |
+| time HIT | out HIT | HIT | positive pulse |
+| time /L1 | route /L1 | /L1 | inactive enable |
+| time /L2 | route /L2 | /L2 | inactive enable |
+| time /L3 | route /L3 | /L3 | inactive enable |
+| time /L4 | route /L4 | /L4 | inactive enable |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P109-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Three equal tail peaks** · 3 × 5 × 25/100 = 3.75 V. three independent inactive returns before jack loss
+- **Positive rail screen** · 4 × 6 + 0 × 8 + 3 × 0.025 + 8 + 16 + 0 + 0 + 1 = 49.075 mA. Design allocations, one loaded cable per output, no faults
+- **Negative rail magnitude** · 4 × 6 + 0 × 8 + 3 × 0.025 + 8 = 32.075 mA. Same loads, negative swing
+- **Grounded output current** · 12 / 1.485 = 8.081 mA. rail saturation and minimum output resistor
+- **Hot positive margin** · 96 − positive allocation = 46.925 mA. 80% of provisional 50 °C PTC hold, steady state only
+- **Hot positive margin with one short** · 96 − 49.075 − 12/1.485 = 38.844 mA. 50 °C provisional PTC limit, one saturated output
+- **Hot negative margin with one short** · 96 − 32.075 − 12/1.485 = 55.844 mA. 50 °C provisional PTC limit, one saturated output
+
+### P109-B
+
+Hold BYP high through beat three and release it into a running effect. Monitor S3 alongside OUT.
+
+Feed a moving filter from S3 and return it at R3. Set SEND3 halfway and patch a gate to BYP. Reset with CLK low to select loop one. Hold BYP high through the first HIT (loop two) and the second HIT (loop three). Listen for dry at OUT. Release BYP while lamp 3 is lit, before the third HIT advances to loop four, to hear the running filter at half mix.
+
+Keep for dropouts and reveals. Listen for a gap when the bypass changes state.
+
+[Compact · 11 HP](/prototype-data/P109-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P109-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P109-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P109-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P109-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P109-B-Play-plugged.svg) · [Cutouts](/prototype-data/P109-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P109-B-Play-print.svg)
+
+Preferred front · Compact. 161 proposed fitted parts. [Expanded CSV](/prototype-data/P109-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P109-B.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 10–1000 ms between accepted rises, high and low ≥1 ms
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Mix each dry and returned pair at the track
+- **Transfer the active signal** · Switch the active send and pre-blended wiper together
+- **Isolate cables** · S1…4 and OUT
+
+[Compare P109-B with the other versions](/docs/prototype/p109/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · An unseen running send may return at an unexpectedly loud moment.
+
+**Risk** · Bypass switching may interrupt the source bank.
+
+**Cable path** · Tag the two ends of each loop. Drape the upper lead vertically and grip the lower plug by its shell. In Play part the upper return lead from the send below before unplugging.
+
+**Next rehearsal** · Patch all loops. Hold SEND3 halfway and pull just R3 with BYP high. Trace S3 and HIT through another cycle, then release. Reject a stopped send, loose S3 or missing dry normal.
+
+#### P109-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST, BYP<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN and R1…4<small>buffered analog</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>S1…4 and OUT<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4<small>qualified one-hot</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1…L4<small>switch enables</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>dry and returns<small>five buffered track sources</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>mix1…4<small>interpolated voltages</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>out</strong><small>Front · analog</small></span><span>send normals 1…4<small>before tip limits</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT<small>positive pulse</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>dryOn, wetOn<small>delayed bypass control</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack 5V | time 5V | 5V | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN and R1…4 | route IN and R1…4 | IN and R1…4 | buffered analog |
+| route S1…4 and OUT | out S1…4 and OUT | S1…4 and OUT | analog or event |
+| time L1 | hand L1 | L1 | qualified one-hot |
+| time L2 | hand L2 | L2 | qualified one-hot |
+| time L3 | hand L3 | L3 | qualified one-hot |
+| time L4 | hand L4 | L4 | qualified one-hot |
+| hand L1…L4 | route L1…L4 | L1…L4 | switch enables |
+| sense dry and returns | hand dry and returns | dry and returns | five buffered track sources |
+| hand mix1…4 | route mix1…4 | mix1…4 | interpolated voltages |
+| out send normals 1…4 | sense send normals 1…4 | send normals 1…4 | before tip limits |
+| time HIT | out HIT | HIT | positive pulse |
+| sense BYP | time BYP | BYP | conditioned logic |
+| time dryOn | route dryOn | dryOn | delayed bypass control |
+| time wetOn | route wetOn | wetOn | delayed bypass control |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P109-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Revealed mix** · (4 − 2) / 2 = 1 V. ideal halfway travel, opposite polarities
+- **Positive rail screen** · 3 × 6 + 0 × 8 + 3 × 0.025 + 8 + 16 + 0 + 0 + 2 = 44.075 mA. Design allocations, one loaded cable per output, no faults
+- **Negative rail magnitude** · 3 × 6 + 0 × 8 + 3 × 0.025 + 8 = 26.075 mA. Same loads, negative swing
+- **Grounded output current** · 12 / 1.485 = 8.081 mA. rail saturation and minimum output resistor
+- **Hot positive margin** · 96 − positive allocation = 51.925 mA. 80% of provisional 50 °C PTC hold, steady state only
+- **Hot positive margin with one short** · 96 − 44.075 − 12/1.485 = 43.844 mA. 50 °C provisional PTC limit, one saturated output
+- **Hot negative margin with one short** · 96 − 26.075 − 12/1.485 = 61.844 mA. 50 °C provisional PTC limit, one saturated output

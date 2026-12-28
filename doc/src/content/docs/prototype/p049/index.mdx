@@ -1,0 +1,298 @@
+---
+title: "P049 · Bowed Mode"
+description: "Set SPEED just above zero, raise PRESS and nudge EXC. Monitor SLIP alongside BODY while easing off pressure."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P050 · Overblown Pipe](/docs/prototype/p050/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P049-Core
+
+Set SPEED just above zero, raise PRESS and nudge EXC. Monitor SLIP alongside BODY while easing off pressure.
+
+Set FREQ, centre TUNE and use moderate LOSS. Cable P-CV and S-CV at zero. Keep SPEED barely raised, give EXC a short nudge and bring PRESS up slowly. Compare BODY with SLIP. Back off PRESS and listen for the body to settle.
+
+Set FREQ, centre TUNE and use moderate LOSS. Cable P-CV and S-CV at zero. Keep SPEED barely raised, give EXC a short nudge and bring PRESS up slowly. Compare BODY with SLIP. Back off PRESS and listen for the body to settle.
+
+[Compact · 7 HP](/prototype-data/P049-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P049-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P049-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P049-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P049-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P049-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P049-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P049-Core-Play-print.svg)
+
+Preferred front · Compact. 179 proposed fitted parts. [Expanded CSV](/prototype-data/P049-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P049-Core.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Compare velocity and shape friction** · EXC adds after friction and can ring the body at zero pressure. Pressure CV remains effective with the fader down.
+- **Return velocity to contact** · Low slip gives restoring friction. In a falling region the feedback can supply energy. The two state limiters catch large excursions.
+
+[Compare P049-Core with the other versions](/docs/prototype/p049/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Friction onset invites delicate pressure play if tuning stays reachable.
+
+**Risk** · The friction slope never overcomes loss, or the body sticks against a limit.
+
+**Cable path** · Fit the lower row (BODY, SLIP) first, then the upper (P-CV, S-CV, EXC). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves -1.010 mm in projection. Bring the cord forward over the boot and check the bend with real leads.
+
+**Next rehearsal** · Hold SPEED near its lower stop with one finger while sweeping PRESS with another. Release, turn TUNE and repeat with both CV plugs in. Reject a blocked low-speed stroke or a latched tone.
+
+#### P049-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>excite</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>P-CV, S-CV, PRESS, SPEED<small>buffered DC</small></span><span><strong>excite</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXC<small>audio</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · analog</small></span><span>BODY, SLIP<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LOSS, FREQ, TUNE<small>buffered DC</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · analog</small></span><span>force, ec<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · analog</small></span><span>bowV<small>velocity feedback</small></span><span><strong>excite</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.-REF | hands.-REF | -REF | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | excite.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC VEE GND ±REF | body.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| hands.P-CV | excite.P-CV | P-CV | buffered DC |
+| hands.S-CV | excite.S-CV | S-CV | buffered DC |
+| hands.PRESS | excite.PRESS | PRESS | buffered DC |
+| hands.SPEED | excite.SPEED | SPEED | buffered DC |
+| hands.EXC | body.EXC | EXC | audio |
+| body.BODY | send.BODY | BODY | audio |
+| body.SLIP | send.SLIP | SLIP | audio |
+| hands.LOSS | body.LOSS | LOSS | buffered DC |
+| hands.FREQ | body.FREQ | FREQ | buffered DC |
+| hands.TUNE | body.TUNE | TUNE | buffered DC |
+| excite.force, ec | body.force, ec | force, ec | audio and gain commands |
+| body.bowV | excite.bowV | bowV | velocity feedback |
+
+#### P049-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First mode** · G(50/81 − 0.25)/(2π R × 10 nF) = 86.648115 Hz. 51 kΩ, mid FREQ, signed control centred
+- **Leak-only 60 dB decay** · ln(1000) × 10 MΩ × 10 nF = 0.690776 s. Ideal undriven system with additional damping set to zero
+- **Friction derivative** · 0.484/0.2964 sech²(0.45/0.2964) − 0.51 = -0.224509 V/V. Unclipped sliding term, illustrative only
+- **LED bank** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 3 × 0.625 + signed and plain tracks + 1.1 = 4.288 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Analog IC allocation** · 6 × 5 + 3 × 7 + 8 × 1 + 0.05 × 0 = 59.0 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 79.418 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 69.0 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = 16.582 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 1.781 W. Rail input including protection. Excludes shorts and inrush
+
+### P049-A
+
+Find a ringing bow setting. Flip REV at constant PRESS, first slowly and then on consecutive attacks.
+
+With both CV inputs parked at zero, choose a steady SPEED and ride PRESS into a repeating BODY tone. Keep pressure still. Move REV from FWD above to REV below, then back. Compare the change on SLIP with a fresh EXC tap.
+
+With both CV inputs parked at zero, choose a steady SPEED and ride PRESS into a repeating BODY tone. Keep pressure still. Move REV from FWD above to REV below, then back. Compare the change on SLIP with a fresh EXC tap.
+
+[Compact · 8 HP](/prototype-data/P049-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P049-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P049-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P049-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P049-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P049-A-Play-plugged.svg) · [Cutouts](/prototype-data/P049-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P049-A-Play-print.svg)
+
+Preferred front · Compact. 202 proposed fitted parts. [Expanded CSV](/prototype-data/P049-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P049-A.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Compare velocity and shape friction** · Switch bounce can briefly cancel the command. An incoming EXC still adds force during reversal.
+- **Return velocity to contact** · FWD selects positive bow speed after summation. REV selects negative speed. Both paths have separate input resistors.
+
+[Compare P049-A with the other versions](/docs/prototype/p049/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Reversing speed could produce a louder transient than the intended bow.
+
+**Risk** · A direction change steps pressure or latches the nonlinear loop.
+
+**Cable path** · Fit the lower row (BODY, SLIP) first, then the upper (P-CV, S-CV, EXC). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves +0.325 mm in projection. Check clearance again with angled leads.
+
+**Next rehearsal** · Hold SPEED low and cycle PRESS with both CVs patched. Keep PRESS fixed to flip the lever between the pitch knobs. Reject an unreadable lower REV, a moved TUNE or a persistent latch.
+
+#### P049-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>P-CV, S-CV, PRESS, SPEED<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXC<small>audio</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · analog</small></span><span>BODY, SLIP<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LOSS, FREQ, TUNE<small>buffered DC</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>REV<small>switch level</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>force, ec<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · analog</small></span><span>bowV<small>velocity feedback</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.-REF | hands.-REF | -REF | power |
+| rack.5V | hands.5V | 5V | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V CREF | excite.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| rack.VCC VEE GND ±REF 5V CREF | body.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| hands.P-CV | excite.P-CV | P-CV | buffered DC |
+| hands.S-CV | excite.S-CV | S-CV | buffered DC |
+| hands.PRESS | excite.PRESS | PRESS | buffered DC |
+| hands.SPEED | excite.SPEED | SPEED | buffered DC |
+| hands.EXC | body.EXC | EXC | audio |
+| body.BODY | send.BODY | BODY | audio |
+| body.SLIP | send.SLIP | SLIP | audio |
+| hands.LOSS | body.LOSS | LOSS | buffered DC |
+| hands.FREQ | body.FREQ | FREQ | buffered DC |
+| hands.TUNE | body.TUNE | TUNE | buffered DC |
+| hands.REV | excite.REV | REV | switch level |
+| excite.force, ec | body.force, ec | force, ec | audio and gain commands |
+| body.bowV | excite.bowV | bowV | velocity feedback |
+
+#### P049-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First mode** · G(50/81 − 0.25)/(2π R × 10 nF) = 86.648115 Hz. 51 kΩ, mid FREQ, signed control centred
+- **Leak-only 60 dB decay** · ln(1000) × 10 MΩ × 10 nF = 0.690776 s. Ideal undriven system with additional damping set to zero
+- **Friction derivative** · 0.484/0.2964 sech²(0.45/0.2964) − 0.51 = -0.224509 V/V. Unclipped sliding term, illustrative only
+- **Reversal step** · 2 × (5 × 3 + 0)/30 = 1 V. SPEED at 3 V and S-CV grounded, body continuous
+- **LED bank** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 3 × 0.625 + signed and plain tracks + 1.1 = 4.288 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator input** · 6.5 + 1 × 1.13 + timed and socket loads = 8.13 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 11.2194 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 6.6758 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 5 + 3 × 7 + 8 × 1 + 0.05 × 1 = 59.05 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 88.598 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 69.05 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = 7.402 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 1.8918 W. Rail input including protection. Excludes shorts and inrush
+
+### P049-B
+
+Hold a note near onset and raise ROSIN. Compare the texture at SLIP with the pitch of BODY.
+
+Start with ROSIN down and both CV leads at zero. Set LOSS for a fragile onset. Hold SPEED steady, ease PRESS up, then bring in ROSIN until SLIP sounds rough. Compare BODY at the same pitch. Lower PRESS again with ROSIN still raised.
+
+Start with ROSIN down and both CV leads at zero. Set LOSS for a fragile onset. Hold SPEED steady, ease PRESS up, then bring in ROSIN until SLIP sounds rough. Compare BODY at the same pitch. Lower PRESS again with ROSIN still raised.
+
+[Compact · 9 HP](/prototype-data/P049-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P049-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P049-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P049-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P049-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P049-B-Play-plugged.svg) · [Cutouts](/prototype-data/P049-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P049-B-Play-print.svg)
+
+Preferred front · Compact. 209 proposed fitted parts. [Expanded CSV](/prototype-data/P049-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P049-B.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Compare velocity and shape friction** · SLIP can carry grain even at rest. Zero pressure strongly attenuates its path to BODY. Check residual separately from a self-sustained note.
+- **Return velocity to contact** · Filtered white noise enters the relative velocity summer before grip. ROSIN controls the injection cell only.
+
+[Compare P049-B with the other versions](/docs/prototype/p049/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Compare a noisy onset with breath excitation before adding another noise path.
+
+**Risk** · Wideband grain or logic feedthrough overwhelms the velocity signal.
+
+**Cable path** · Fit the lower row (BODY, SLIP) first, then the upper (P-CV, S-CV, EXC). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves +1.580 mm in projection. Check clearance again with angled leads.
+
+**Next rehearsal** · With P-CV and S-CV fitted, sustain a slow SPEED and sweep PRESS. Reach to ROSIN without moving LOSS, then retune. Reject a covered low stop or grain that swamps the body.
+
+#### P049-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>power</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>P-CV, S-CV, PRESS, SPEED, ROSIN<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXC<small>audio</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · analog</small></span><span>BODY, SLIP<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LOSS, FREQ, TUNE<small>buffered DC</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>force, ec<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · analog</small></span><span>bowV<small>velocity feedback</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.-REF | hands.-REF | -REF | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V | excite.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | power |
+| rack.VCC VEE GND ±REF 5V | body.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | power |
+| hands.P-CV | excite.P-CV | P-CV | buffered DC |
+| hands.S-CV | excite.S-CV | S-CV | buffered DC |
+| hands.PRESS | excite.PRESS | PRESS | buffered DC |
+| hands.SPEED | excite.SPEED | SPEED | buffered DC |
+| hands.ROSIN | excite.ROSIN | ROSIN | buffered DC |
+| hands.EXC | body.EXC | EXC | audio |
+| body.BODY | send.BODY | BODY | audio |
+| body.SLIP | send.SLIP | SLIP | audio |
+| hands.LOSS | body.LOSS | LOSS | buffered DC |
+| hands.FREQ | body.FREQ | FREQ | buffered DC |
+| hands.TUNE | body.TUNE | TUNE | buffered DC |
+| excite.force, ec | body.force, ec | force, ec | audio and gain commands |
+| body.bowV | excite.bowV | bowV | velocity feedback |
+
+#### P049-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First mode** · G(50/81 − 0.25)/(2π R × 10 nF) = 86.648115 Hz. 51 kΩ, mid FREQ, signed control centred
+- **Leak-only 60 dB decay** · ln(1000) × 10 MΩ × 10 nF = 0.690776 s. Ideal undriven system with additional damping set to zero
+- **Friction derivative** · 0.484/0.2964 sech²(0.45/0.2964) − 0.51 = -0.224509 V/V. Unclipped sliding term, illustrative only
+- **Peak grain at slip summer** · 2.5 × 51/1000 = 0.1275 V. Centred white stream and unity noise cell
+- **LED bank** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 4 × 0.625 + signed and plain tracks + 1.1 = 4.913 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator input** · 6.5 + 0 × 1.13 + timed and socket loads = 11.5 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 15.87 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 13.3573 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 5 + 3 × 8 + 8 × 2 + 0.05 × 0 = 70.0 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 104.853 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 80.0 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = -8.853 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 2.2182 W. Rail input including protection. Excludes shorts and inrush

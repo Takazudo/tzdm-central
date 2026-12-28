@@ -1,0 +1,464 @@
+---
+title: "P130 · Cut Map"
+description: "Trade the fourth note between fragments. Use LAST as a bass trigger while changing the break."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P127 · Bookmark](/docs/prototype/p127/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P130-Core
+
+Trade the fourth note between fragments. Use LAST as a bass trigger while changing the break.
+
+Send CV to a short voice, HIT to its envelope and LAST to a drum. Lift CUT3 and CUT5, set SEL near 2.5 V and listen for 4, 5. Lift CUT4 during 4. The old pair must finish on 5. Before the boundary set SEL near 1.9 V, inside the new second span’s band. The next visits should all be 4, with both HIT and LAST every time.
+
+Choose Core to resize a loop one note at a time. Unlike Bookmark, a fragment keeps repeating while it is selected.
+
+[Compact · 18 HP](/prototype-data/P130-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P130-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P130-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P130-Core-Compact-print.svg)
+
+[Play · 25 HP](/prototype-data/P130-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P130-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P130-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P130-Core-Play-print.svg)
+
+Preferred front · Compact. 215 proposed fitted parts. [Expanded CSV](/prototype-data/P130-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P130-Core.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · Minimum 10 ms period, high and low ≥1 ms. Stopping is allowed. Qualify levels before arming.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Read each CUT in the gap after its note
+- **Transfer the active signal** · One live wiper bank
+- **Isolate cables** · CV, HIT and LAST
+
+[Compare P130-Core with the other versions](/docs/prototype/p130/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Moving cuts reshape a tune if each lever reads as a boundary.
+
+**Risk** · A cut changes the active span before its last note.
+
+**Cable path** · Drop cords straight below the moving bank. Read left to right. CLK · RST · SEL · LAST · HIT · CV.
+
+**Next rehearsal** · With SEL and LAST attached and V4 down, exchange CUT3 and CUT4 together. Reject if CUT5 changes, a gap appears under a note centre or 5 vanishes from the old pass.
+
+#### P130-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>GPIO clamp rail</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>logic supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>V1, V2, V3, V4, V5, V6, V7, V8<small>buffered 0–5 V</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>S1, S2, S3, S4, S5, S6, S7, S8<small>active high one-hot</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>S1 to step 1, S2 to step 2, S3 to step 3, S4 to step 4, S5 to step 5, S6 to step 6, S7 to step 7, S8 to step 8<small>lamp shares address</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>CV<small>selected voltage to tip feedback driver</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>SELADC<small>conditioned 0–3.2 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>CUT1, CUT2, CUT3, CUT4, CUT5, CUT6, CUT7<small>high when up, 1 kΩ series</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT, LAST<small>positive logic pulse</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | GPIO clamp rail |
+| sense 3V2 | hand 3V2 | 3V2 | logic supply |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| hand V1 | route V1 | V1 | buffered 0–5 V |
+| time S1 | route S1 | S1 | active high one-hot |
+| route S1 to step 1 | hand S1 to step 1 | S1 to step 1 | lamp shares address |
+| hand V2 | route V2 | V2 | buffered 0–5 V |
+| time S2 | route S2 | S2 | active high one-hot |
+| route S2 to step 2 | hand S2 to step 2 | S2 to step 2 | lamp shares address |
+| hand V3 | route V3 | V3 | buffered 0–5 V |
+| time S3 | route S3 | S3 | active high one-hot |
+| route S3 to step 3 | hand S3 to step 3 | S3 to step 3 | lamp shares address |
+| hand V4 | route V4 | V4 | buffered 0–5 V |
+| time S4 | route S4 | S4 | active high one-hot |
+| route S4 to step 4 | hand S4 to step 4 | S4 to step 4 | lamp shares address |
+| hand V5 | route V5 | V5 | buffered 0–5 V |
+| time S5 | route S5 | S5 | active high one-hot |
+| route S5 to step 5 | hand S5 to step 5 | S5 to step 5 | lamp shares address |
+| hand V6 | route V6 | V6 | buffered 0–5 V |
+| time S6 | route S6 | S6 | active high one-hot |
+| route S6 to step 6 | hand S6 to step 6 | S6 to step 6 | lamp shares address |
+| hand V7 | route V7 | V7 | buffered 0–5 V |
+| time S7 | route S7 | S7 | active high one-hot |
+| route S7 to step 7 | hand S7 to step 7 | S7 to step 7 | lamp shares address |
+| hand V8 | route V8 | V8 | buffered 0–5 V |
+| time S8 | route S8 | S8 | active high one-hot |
+| route S8 to step 8 | hand S8 to step 8 | S8 to step 8 | lamp shares address |
+| route CV | out CV | CV | selected voltage to tip feedback driver |
+| sense SELADC | time SELADC | SELADC | conditioned 0–3.2 V |
+| hand CUT1 | time CUT1 | CUT1 | high when up, 1 kΩ series |
+| hand CUT2 | time CUT2 | CUT2 | high when up, 1 kΩ series |
+| hand CUT3 | time CUT3 | CUT3 | high when up, 1 kΩ series |
+| hand CUT4 | time CUT4 | CUT4 | high when up, 1 kΩ series |
+| hand CUT5 | time CUT5 | CUT5 | high when up, 1 kΩ series |
+| hand CUT6 | time CUT6 | CUT6 | high when up, 1 kΩ series |
+| hand CUT7 | time CUT7 | CUT7 | high when up, 1 kΩ series |
+| time HIT | out HIT | HIT | positive logic pulse |
+| time LAST | out LAST | LAST | positive logic pulse |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P130-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **New second fragment length** · 4 − 3 = 1 step. boundary snapshot 3,4,5,8
+- **Positive rail screen** · 4 × 6 + 2 × 0.025 + 4 + 14.1 + 30 + 6.52 + 1 = 79.67 mA. Design allocations, one loaded cable per output, no faults
+- **Negative rail magnitude** · 4 × 6 + 2 × 0.025 + 4 = 28.05 mA. Same loads, negative swing
+- **Grounded output current** · 12 / 1.485 = 8.081 mA. rail saturation and minimum output resistor
+- **Hot positive margin** · 96 − positive allocation = 16.33 mA. 80% of provisional 50 °C PTC hold, steady state only
+- **Regulator minimum output load** · 4.75 / (4.7 × 1.02) + 4.75 / (30 × 1.02) = 1.14605 mA. Ignore collector loads, allow ±2% resistance including drift. Check against 1 mA.
+- **Regulator maximum output load** · (2 + 1) × 1.14 + 0.18 = 3.6 mA. All collectors low, divider and preload. Compare to 40 mA.
+- **Regulator input budget** · (2 + 1) × 1.14 + 0.18 + 9 + 1.5 = 14.1 mA. Output loads plus bias and reserve, all from positive rail
+- **Minimum pin 8 voltage** · 11.3 − 0.102 × 14.1 = 9.8618 V. Assumed protected rail and 102 Ω hot filter. Check at least 7 V.
+- **Logic filter dissipation** · 0.102 × 14.1² = 20.279 mW. 80 mW design ceiling
+- **Preload dissipation** · 5.25² / (4.7 × 0.98) = 5.984 mW. 80 mW design ceiling
+- **Regulator junction screen** · 50 + 12 × 14.1 × 0.115 = 69.458 °C. 12 V upper input, all input power as heat, 115 °C/W. Compare to 125 °C.
+- **Hot positive margin with one short** · 96 − 79.670 − 12/1.485 = 8.249 mA. 50 °C provisional PTC limit, one saturated output
+- **Hot negative margin with one short** · 96 − 28.050 − 12/1.485 = 59.869 mA. 50 °C provisional PTC limit, one saturated output
+
+### P130-A
+
+Borrow the next slice once, then let a moving SEL choose the return.
+
+Set ends at 3 and 5. Listen to the middle at SEL 2.5 V with CV on pitch and LAST on a drum. Pulse ONCE during 4. During the loan turn SEL to 0 V. Expect 4, 5, 6, 7, 8, 1 with accents on 5 and 8. Repeat with ONCE held after its rising edge. Look for one borrowed span only. The return should use the latest SEL rather than the old middle.
+
+Use A for a passing fill. Bookmark saves a particular next address, while this loan comes home to a moving choice.
+
+[Compact · 18 HP](/prototype-data/P130-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P130-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P130-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P130-A-Compact-print.svg)
+
+[Play · 25 HP](/prototype-data/P130-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P130-A-Play-plugged.svg) · [Cutouts](/prototype-data/P130-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P130-A-Play-print.svg)
+
+Preferred front · Compact. 227 proposed fitted parts. [Expanded CSV](/prototype-data/P130-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P130-A.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · Minimum 10 ms period, high and low ≥1 ms. Stopping is allowed. Qualify levels before arming.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Read each CUT in the gap after its note
+- **Transfer the active signal** · One live wiper bank
+- **Isolate cables** · CV, HIT and LAST
+
+[Compare P130-A with the other versions](/docs/prototype/p130/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Borrowing a neighbouring fragment gives a fill without losing the refrain.
+
+**Risk** · A queued excursion repeats indefinitely or restores a stale selection.
+
+**Cable path** · Drop cords straight below the moving bank. Read left to right. CLK · RST · SEL · ONCE · LAST · HIT · CV.
+
+**Next rehearsal** · Patch ONCE beside SEL and listen to LAST. Hold V4 low, swap CUT3 and CUT4 and leave CUT5 up. Reject a double loan or a missed adjacent cut.
+
+#### P130-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>GPIO clamp rail</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>logic supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST, ONCE<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>V1, V2, V3, V4, V5, V6, V7, V8<small>buffered 0–5 V</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>S1, S2, S3, S4, S5, S6, S7, S8<small>active high one-hot</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>S1 to step 1, S2 to step 2, S3 to step 3, S4 to step 4, S5 to step 5, S6 to step 6, S7 to step 7, S8 to step 8<small>lamp shares address</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>CV<small>selected voltage to tip feedback driver</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>SELADC<small>conditioned 0–3.2 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>CUT1, CUT2, CUT3, CUT4, CUT5, CUT6, CUT7<small>high when up, 1 kΩ series</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT, LAST<small>positive logic pulse</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | GPIO clamp rail |
+| sense 3V2 | hand 3V2 | 3V2 | logic supply |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| hand V1 | route V1 | V1 | buffered 0–5 V |
+| time S1 | route S1 | S1 | active high one-hot |
+| route S1 to step 1 | hand S1 to step 1 | S1 to step 1 | lamp shares address |
+| hand V2 | route V2 | V2 | buffered 0–5 V |
+| time S2 | route S2 | S2 | active high one-hot |
+| route S2 to step 2 | hand S2 to step 2 | S2 to step 2 | lamp shares address |
+| hand V3 | route V3 | V3 | buffered 0–5 V |
+| time S3 | route S3 | S3 | active high one-hot |
+| route S3 to step 3 | hand S3 to step 3 | S3 to step 3 | lamp shares address |
+| hand V4 | route V4 | V4 | buffered 0–5 V |
+| time S4 | route S4 | S4 | active high one-hot |
+| route S4 to step 4 | hand S4 to step 4 | S4 to step 4 | lamp shares address |
+| hand V5 | route V5 | V5 | buffered 0–5 V |
+| time S5 | route S5 | S5 | active high one-hot |
+| route S5 to step 5 | hand S5 to step 5 | S5 to step 5 | lamp shares address |
+| hand V6 | route V6 | V6 | buffered 0–5 V |
+| time S6 | route S6 | S6 | active high one-hot |
+| route S6 to step 6 | hand S6 to step 6 | S6 to step 6 | lamp shares address |
+| hand V7 | route V7 | V7 | buffered 0–5 V |
+| time S7 | route S7 | S7 | active high one-hot |
+| route S7 to step 7 | hand S7 to step 7 | S7 to step 7 | lamp shares address |
+| hand V8 | route V8 | V8 | buffered 0–5 V |
+| time S8 | route S8 | S8 | active high one-hot |
+| route S8 to step 8 | hand S8 to step 8 | S8 to step 8 | lamp shares address |
+| route CV | out CV | CV | selected voltage to tip feedback driver |
+| sense SELADC | time SELADC | SELADC | conditioned 0–3.2 V |
+| hand CUT1 | time CUT1 | CUT1 | high when up, 1 kΩ series |
+| hand CUT2 | time CUT2 | CUT2 | high when up, 1 kΩ series |
+| hand CUT3 | time CUT3 | CUT3 | high when up, 1 kΩ series |
+| hand CUT4 | time CUT4 | CUT4 | high when up, 1 kΩ series |
+| hand CUT5 | time CUT5 | CUT5 | high when up, 1 kΩ series |
+| hand CUT6 | time CUT6 | CUT6 | high when up, 1 kΩ series |
+| hand CUT7 | time CUT7 | CUT7 | high when up, 1 kΩ series |
+| time HIT | out HIT | HIT | positive logic pulse |
+| time LAST | out LAST | LAST | positive logic pulse |
+| sense ONCE | time ONCE | ONCE | conditioned logic |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P130-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loan length** · 8 − 5 = 3 steps. single queued request
+- **Positive rail screen** · 4 × 6 + 2 × 0.025 + 4 + 15.24 + 30 + 6.52 + 2 = 81.81 mA. Design allocations, one loaded cable per output, no faults
+- **Negative rail magnitude** · 4 × 6 + 2 × 0.025 + 4 = 28.05 mA. Same loads, negative swing
+- **Grounded output current** · 12 / 1.485 = 8.081 mA. rail saturation and minimum output resistor
+- **Hot positive margin** · 96 − positive allocation = 14.19 mA. 80% of provisional 50 °C PTC hold, steady state only
+- **Regulator minimum output load** · 4.75 / (4.7 × 1.02) + 4.75 / (30 × 1.02) = 1.14605 mA. Ignore collector loads, allow ±2% resistance including drift. Check against 1 mA.
+- **Regulator maximum output load** · (3 + 1) × 1.14 + 0.18 = 4.74 mA. All collectors low, divider and preload. Compare to 40 mA.
+- **Regulator input budget** · (3 + 1) × 1.14 + 0.18 + 9 + 1.5 = 15.24 mA. Output loads plus bias and reserve, all from positive rail
+- **Minimum pin 8 voltage** · 11.3 − 0.102 × 15.24 = 9.7455 V. Assumed protected rail and 102 Ω hot filter. Check at least 7 V.
+- **Logic filter dissipation** · 0.102 × 15.24² = 23.69 mW. 80 mW design ceiling
+- **Preload dissipation** · 5.25² / (4.7 × 0.98) = 5.984 mW. 80 mW design ceiling
+- **Regulator junction screen** · 50 + 12 × 15.24 × 0.115 = 71.031 °C. 12 V upper input, all input power as heat, 115 °C/W. Compare to 125 °C.
+- **Hot positive margin with one short** · 96 − 81.810 − 12/1.485 = 6.109 mA. 50 °C provisional PTC limit, one saturated output
+- **Hot negative margin with one short** · 96 − 28.050 − 12/1.485 = 59.869 mA. 50 °C provisional PTC limit, one saturated output
+
+### P130-B
+
+Flip REV while the current pair is still playing. Keep the same cuts and accent the left edge.
+
+Cut after 3 and 5 and take the middle with SEL near 2.5 V. Send LAST to a bass drum and HIT to a bright voice. Start FWD. While 4 sounds, raise REV. Expect 4, 5 then 5, 4 repeatedly. The drum moves from 5 to 4. Reset while reversed. The lamp should preview 5 and the first clock should sound 5 once. Keep REV apart from the seven boundary switches.
+
+Prefer B for turning the accent around without moving a wall. Pendulum rebounds on arrival, while each reversed fragment repeats from its right edge.
+
+[Compact · 18 HP](/prototype-data/P130-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P130-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P130-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P130-B-Compact-print.svg)
+
+[Play · 25 HP](/prototype-data/P130-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P130-B-Play-plugged.svg) · [Cutouts](/prototype-data/P130-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P130-B-Play-print.svg)
+
+Preferred front · Compact. 218 proposed fitted parts. [Expanded CSV](/prototype-data/P130-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P130-B.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · Minimum 10 ms period, high and low ≥1 ms. Stopping is allowed. Qualify levels before arming.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Read each CUT in the gap after its note
+- **Transfer the active signal** · One live wiper bank
+- **Isolate cables** · CV, HIT and LAST in either direction
+
+[Compare P130-B with the other versions](/docs/prototype/p130/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Reading backward needs a conspicuous shift of the final accent to the left.
+
+**Risk** · Reversal reflects the cut positions or duplicates the last note inside a pass.
+
+**Cable path** · Drop cords straight below the moving bank. Read left to right. CLK · RST · SEL · LAST · HIT · CV.
+
+**Next rehearsal** · Fit SEL and LAST. With V4 low and REV up, move the break from CUT3 to CUT4 without lowering CUT5. Reject a direction change during the old pass or a mistaken eighth cut.
+
+#### P130-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>GPIO clamp rail</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>logic supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>V1, V2, V3, V4, V5, V6, V7, V8<small>buffered 0–5 V</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>S1, S2, S3, S4, S5, S6, S7, S8<small>active high one-hot</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>S1 to step 1, S2 to step 2, S3 to step 3, S4 to step 4, S5 to step 5, S6 to step 6, S7 to step 7, S8 to step 8<small>lamp shares address</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>CV<small>selected voltage to tip feedback driver</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>SELADC<small>conditioned 0–3.2 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>CUT1, CUT2, CUT3, CUT4, CUT5, CUT6, CUT7, REV<small>high when up, 1 kΩ series</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT, LAST<small>positive logic pulse</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | GPIO clamp rail |
+| sense 3V2 | hand 3V2 | 3V2 | logic supply |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| hand V1 | route V1 | V1 | buffered 0–5 V |
+| time S1 | route S1 | S1 | active high one-hot |
+| route S1 to step 1 | hand S1 to step 1 | S1 to step 1 | lamp shares address |
+| hand V2 | route V2 | V2 | buffered 0–5 V |
+| time S2 | route S2 | S2 | active high one-hot |
+| route S2 to step 2 | hand S2 to step 2 | S2 to step 2 | lamp shares address |
+| hand V3 | route V3 | V3 | buffered 0–5 V |
+| time S3 | route S3 | S3 | active high one-hot |
+| route S3 to step 3 | hand S3 to step 3 | S3 to step 3 | lamp shares address |
+| hand V4 | route V4 | V4 | buffered 0–5 V |
+| time S4 | route S4 | S4 | active high one-hot |
+| route S4 to step 4 | hand S4 to step 4 | S4 to step 4 | lamp shares address |
+| hand V5 | route V5 | V5 | buffered 0–5 V |
+| time S5 | route S5 | S5 | active high one-hot |
+| route S5 to step 5 | hand S5 to step 5 | S5 to step 5 | lamp shares address |
+| hand V6 | route V6 | V6 | buffered 0–5 V |
+| time S6 | route S6 | S6 | active high one-hot |
+| route S6 to step 6 | hand S6 to step 6 | S6 to step 6 | lamp shares address |
+| hand V7 | route V7 | V7 | buffered 0–5 V |
+| time S7 | route S7 | S7 | active high one-hot |
+| route S7 to step 7 | hand S7 to step 7 | S7 to step 7 | lamp shares address |
+| hand V8 | route V8 | V8 | buffered 0–5 V |
+| time S8 | route S8 | S8 | active high one-hot |
+| route S8 to step 8 | hand S8 to step 8 | S8 to step 8 | lamp shares address |
+| route CV | out CV | CV | selected voltage to tip feedback driver |
+| sense SELADC | time SELADC | SELADC | conditioned 0–3.2 V |
+| hand CUT1 | time CUT1 | CUT1 | high when up, 1 kΩ series |
+| hand CUT2 | time CUT2 | CUT2 | high when up, 1 kΩ series |
+| hand CUT3 | time CUT3 | CUT3 | high when up, 1 kΩ series |
+| hand CUT4 | time CUT4 | CUT4 | high when up, 1 kΩ series |
+| hand CUT5 | time CUT5 | CUT5 | high when up, 1 kΩ series |
+| hand CUT6 | time CUT6 | CUT6 | high when up, 1 kΩ series |
+| hand CUT7 | time CUT7 | CUT7 | high when up, 1 kΩ series |
+| time HIT | out HIT | HIT | positive logic pulse |
+| time LAST | out LAST | LAST | positive logic pulse |
+| hand REV | time REV | REV | high when up, 1 kΩ series |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P130-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Reverse terminal** · 3 + 1 = 4 stage. previous right boundary plus one
+- **Positive rail screen** · 4 × 6 + 2 × 0.025 + 4 + 14.1 + 30 + 6.52 + 1 = 79.67 mA. Design allocations, one loaded cable per output, no faults
+- **Negative rail magnitude** · 4 × 6 + 2 × 0.025 + 4 = 28.05 mA. Same loads, negative swing
+- **Grounded output current** · 12 / 1.485 = 8.081 mA. rail saturation and minimum output resistor
+- **Hot positive margin** · 96 − positive allocation = 16.33 mA. 80% of provisional 50 °C PTC hold, steady state only
+- **Regulator minimum output load** · 4.75 / (4.7 × 1.02) + 4.75 / (30 × 1.02) = 1.14605 mA. Ignore collector loads, allow ±2% resistance including drift. Check against 1 mA.
+- **Regulator maximum output load** · (2 + 1) × 1.14 + 0.18 = 3.6 mA. All collectors low, divider and preload. Compare to 40 mA.
+- **Regulator input budget** · (2 + 1) × 1.14 + 0.18 + 9 + 1.5 = 14.1 mA. Output loads plus bias and reserve, all from positive rail
+- **Minimum pin 8 voltage** · 11.3 − 0.102 × 14.1 = 9.8618 V. Assumed protected rail and 102 Ω hot filter. Check at least 7 V.
+- **Logic filter dissipation** · 0.102 × 14.1² = 20.279 mW. 80 mW design ceiling
+- **Preload dissipation** · 5.25² / (4.7 × 0.98) = 5.984 mW. 80 mW design ceiling
+- **Regulator junction screen** · 50 + 12 × 14.1 × 0.115 = 69.458 °C. 12 V upper input, all input power as heat, 115 °C/W. Compare to 125 °C.
+- **Hot positive margin with one short** · 96 − 79.670 − 12/1.485 = 8.249 mA. 50 °C provisional PTC limit, one saturated output
+- **Hot negative margin with one short** · 96 − 28.050 − 12/1.485 = 59.869 mA. 50 °C provisional PTC limit, one saturated output

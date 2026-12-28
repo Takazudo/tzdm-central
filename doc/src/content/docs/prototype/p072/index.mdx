@@ -1,0 +1,324 @@
+---
+title: "P072 · Selective Redraw"
+description: "Clock +1 V then +4 V into SOURCE with the faders crossed at 2 and 0.5 V. Listen for the second note at SPARE."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P005 · Voltage Landmarks](/docs/prototype/p005/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P072-Core
+
+Clock +1 V then +4 V into SOURCE with the faders crossed at 2 and 0.5 V. Listen for the second note at SPARE.
+
+Put KEPT and SPARE on two pitches and MISS into the spare envelope. Turn SLEW down. From clear, clock SOURCE at +1, +4, +2 and −2 V with MIN at 2 V and MAX at 0.5 V. Trigger after each step settles.
+
+Keep for splitting one melody by interval. Avoid judging the boundary within 50 mV.
+
+[Compact · 7 HP](/prototype-data/P072-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P072-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P072-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P072-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P072-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P072-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P072-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P072-Core-Play-print.svg)
+
+Preferred front · Compact. 222 proposed fitted parts. [Expanded CSV](/prototype-data/P072-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P072-Core.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read SLEW, MIN, MAX, TRIG, SOURCE** · Break switched normals on insertion. Keep wipers local
+- **Separate the accepted stream from its rejected complement** · Read against the old retained cell. Latch the decision before opening either destination. Require stable endpoints during the read.
+- **Arbitrate Capture, guard, copy, selection, clear** · Rising edges up to 20 Hz. Nominal 2.618 ms capture, 262 µs wait, 262 µs decision guard and 2.618 ms copy. Ignore busy clocks.
+- **Drive KEPT, SPARE, MISS** · Isolate each cable separately
+
+[Compare P072-Core with the other versions](/docs/prototype/p072/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Rejected notes drive a second instrument so even a narrow window plays.
+
+**Risk** · A write could erase its own comparison.
+
+**Cable path** · Read down the left edge (SOURCE → TRIG → KEPT → SPARE → MISS). Patch from the bottom up, dressing each upper cord left of the next plug.
+
+**Next rehearsal** · With all five plugs seated, bring both caps level, then move only MAX between draws. Reject a displaced MIN or a rejection that moves KEPT. The comparison must finish before the write.
+
+#### P072-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Capture, guard, copy, selection, clear<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>window decisions, sign and optional age<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SLEW, MIN, GND, MAX, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DRAW, GND<small>switched normal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SOURCE, GND<small>input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>KEPT, SPARE, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MISS, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF, CREF | path.VCC, VEE, GND, 5V, +REF, -REF, CREF | VCC, VEE, GND, 5V, +REF, -REF, CREF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.Capture, guard, copy, selection, clear | path.Capture, guard, copy, selection, clear | Capture, guard, copy, selection, clear | logic |
+| path.window decisions, sign and optional age | time.window decisions, sign and optional age | window decisions, sign and optional age | collector logic |
+| hands.SLEW | path.SLEW | SLEW | control |
+| hands.MIN | path.MIN | MIN | control |
+| hands.GND | path.GND | GND | control |
+| hands.MAX | path.MAX | MAX | control |
+| hands.GND | path.GND | GND | control |
+| hands.TRIG | time.TRIG | TRIG | gate |
+| hands.GND | time.GND | GND | gate |
+| path.DRAW | hands.DRAW | DRAW | switched normal |
+| path.GND | hands.GND | GND | switched normal |
+| hands.SOURCE | path.SOURCE | SOURCE | input |
+| hands.GND | path.GND | GND | input |
+| path.KEPT | send.KEPT | KEPT | CV |
+| path.SPARE | send.SPARE | SPARE | CV |
+| path.GND | send.GND | GND | CV |
+| time.MISS | send.MISS | MISS | logic |
+| time.GND | send.GND | GND | logic |
+
+#### P072-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Rejected magnitude** · (4 − 1) × 1000 / 1001.62 = 2.9951479 V. First step accepted from zero, nominal switch and 1 MΩ bleed
+- **Residual on 8 V step** · 8000 exp(−1700 / ((1.515 + 0.36) × 105)) = 1.422 mV. 1.7 ms minimum required aperture, 105 nF and conditional 360 Ω switch
+- **Red meters** · 2 × 2.31 = 4.62 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 2 × 0.63 + 1 × 0.064 + 0 × 1.26 + 0 × 0.68 + 1.3 = 2.624 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 7 × 6 + 1 × 5.4 + 2 × 0.05 + 3 × 1 = 50.5 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, LM13700MX/NOPB, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 1 × 5 + 1 × 1.14 + 3 × 0.54 = 16.76 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 152.32 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 82.704 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 60.124 mA. Mirror full reference load to cover inverter and bipolar returns
+
+### P072-A
+
+Close the window around 1 V. Offer 3 V every tenth of a second and listen for the first forced draw after silence.
+
+Patch a repeating ±3 V step to SOURCE and pulse TRIG every tenth of a second. Monitor KEPT, SPARE and MISS. Start with SLEW low, pinch MIN and MAX together around 1 V and turn MERCY halfway.
+
+Keep for a line that should resurface after a run of rejects.
+
+[Compact · 7 HP](/prototype-data/P072-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P072-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P072-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P072-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P072-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P072-A-Play-plugged.svg) · [Cutouts](/prototype-data/P072-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P072-A-Play-print.svg)
+
+Preferred front · Compact. 244 proposed fitted parts. [Expanded CSV](/prototype-data/P072-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P072-A.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read SLEW, MIN, MAX, TRIG, SOURCE, MERCY** · Break switched normals on insertion. Keep wipers local
+- **Separate the accepted stream from its rejected complement** · Read against the old retained cell. Latch the decision before opening either destination. Require stable endpoints during the read. Expired age overrides both endpoints on the next draw. Restart the ramp on accepted copy only.
+- **Arbitrate Capture, guard, copy, selection, clear** · Rising edges up to 20 Hz. Nominal 2.618 ms capture, 262 µs wait, 262 µs decision guard and 2.618 ms copy. Ignore busy clocks.
+- **Drive KEPT, SPARE, MISS** · Isolate each cable separately
+
+[Compare P072-A with the other versions](/docs/prototype/p072/?variant=A&compare=variants&view=plugged)
+
+**Advance** · An escape deadline gives repeated refusals a musical end.
+
+**Risk** · Residual charge after acceptance can shorten the next wait.
+
+**Cable path** · Read down the left edge (SOURCE → TRIG → KEPT → SPARE → MISS). Patch from the bottom up, dressing each upper cord left of the next plug.
+
+**Next rehearsal** · Hold MIN fixed while setting MAX against MERCY. Check that neither cap follows the dial and SLEW stays put. Stop the clock past expiry. A write before the next edge or a short second wait would undermine the timeout.
+
+#### P072-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Capture, guard, copy, selection, clear<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>window decisions, sign and optional age<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SLEW, MIN, GND, MAX, MERCY, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DRAW, GND<small>switched normal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SOURCE, GND<small>input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>KEPT, SPARE, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MISS, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF, CREF | path.VCC, VEE, GND, 5V, +REF, -REF, CREF | VCC, VEE, GND, 5V, +REF, -REF, CREF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.Capture, guard, copy, selection, clear | path.Capture, guard, copy, selection, clear | Capture, guard, copy, selection, clear | logic |
+| path.window decisions, sign and optional age | time.window decisions, sign and optional age | window decisions, sign and optional age | collector logic |
+| hands.SLEW | path.SLEW | SLEW | control |
+| hands.MIN | path.MIN | MIN | control |
+| hands.GND | path.GND | GND | control |
+| hands.MAX | path.MAX | MAX | control |
+| hands.MERCY | path.MERCY | MERCY | control |
+| hands.GND | path.GND | GND | control |
+| hands.TRIG | time.TRIG | TRIG | gate |
+| hands.GND | time.GND | GND | gate |
+| path.DRAW | hands.DRAW | DRAW | switched normal |
+| path.GND | hands.GND | GND | switched normal |
+| hands.SOURCE | path.SOURCE | SOURCE | input |
+| hands.GND | path.GND | GND | input |
+| path.KEPT | send.KEPT | KEPT | CV |
+| path.SPARE | send.SPARE | SPARE | CV |
+| path.GND | send.GND | GND | CV |
+| time.MISS | send.MISS | MISS | logic |
+| time.GND | send.GND | GND | logic |
+
+#### P072-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Nominal forced edge** · ceil(0.693147 / 0.1) × 0.1 = 0.7 s. MERCY halfway, timer zero at clear release
+- **Residual on 8 V step** · 8000 exp(−1700 / ((1.515 + 0.36) × 105)) = 1.422 mV. 1.7 ms minimum required aperture, 105 nF and conditional 360 Ω switch
+- **Red meters** · 2 × 2.31 = 4.62 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 2 × 0.63 + 2 × 0.064 + 0 × 1.26 + 0 × 0.68 + 1.3 = 2.688 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 8 × 6 + 1 × 5.4 + 3 × 0.05 + 3 × 1 = 56.55 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, LM13700MX/NOPB, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 1 × 5 + 1 × 1.14 + 4 × 0.54 = 17.3 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 156.1 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 89.358 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 66.238 mA. Mirror full reference load to cover inverter and bipolar returns
+
+### P072-B
+
+Engage UP, draw +2 V, then try +1 V. Hold HOME through the next edge before releasing and trying +1 V again.
+
+Set MIN and MAX to 0.25 and 3 V, SLEW low. Patch KEPT and SPARE to two voices and MISS to the second attack. Choose UP, clock +2 then +1 V from SOURCE. Hold HOME high for at least 10 ms across another edge, release and clock +1 V again.
+
+Choose for resetting ascending phrases. A long climb can run out of acceptable higher notes.
+
+[Compact · 7 HP](/prototype-data/P072-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P072-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P072-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P072-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P072-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P072-B-Play-plugged.svg) · [Cutouts](/prototype-data/P072-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P072-B-Play-print.svg)
+
+Preferred front · Compact. 238 proposed fitted parts. [Expanded CSV](/prototype-data/P072-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P072-B.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read SLEW, MIN, MAX, TRIG, SOURCE, UP, HOME** · Break switched normals on insertion. Keep wipers local
+- **Separate the accepted stream from its rejected complement** · Read against the old retained cell. Latch the decision before opening either destination. Require stable endpoints during the read. UP applies after the sorted comparison. HOME clears the whole transaction even with TRIG high. Keep mode stable for 50 ms.
+- **Arbitrate Capture, guard, copy, selection, clear** · Rising edges up to 20 Hz. Nominal 2.618 ms capture, 262 µs wait, 262 µs decision guard and 2.618 ms copy. Ignore busy clocks.
+- **Drive KEPT, SPARE, MISS** · Isolate each cable separately
+
+[Compare P072-B with the other versions](/docs/prototype/p072/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · An upward walk can stall at the ceiling if HOME is missed.
+
+**Risk** · A held clock can start a spurious copy on reset release.
+
+**Cable path** · Read down the left edge (SOURCE → TRIG → HOME → KEPT → SPARE → MISS). Patch from the bottom up, dressing each upper cord left of the next plug.
+
+**Next rehearsal** · Seat HOME beside TRIG. Bring the endpoints together, free MAX alone, then select BOTH and UP by their end legends. Reject an obscured state, a shifted MIN or a write on HOME release with TRIG still high.
+
+#### P072-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Capture, guard, copy, selection, clear<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>window decisions, sign and optional age<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SLEW, MIN, GND, MAX, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, HOME, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DRAW, GND<small>switched normal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SOURCE, GND<small>input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>KEPT, SPARE, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MISS, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>mode, GND<small>switch</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF, CREF | path.VCC, VEE, GND, 5V, +REF, -REF, CREF | VCC, VEE, GND, 5V, +REF, -REF, CREF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.Capture, guard, copy, selection, clear | path.Capture, guard, copy, selection, clear | Capture, guard, copy, selection, clear | logic |
+| path.window decisions, sign and optional age | time.window decisions, sign and optional age | window decisions, sign and optional age | collector logic |
+| hands.SLEW | path.SLEW | SLEW | control |
+| hands.MIN | path.MIN | MIN | control |
+| hands.GND | path.GND | GND | control |
+| hands.MAX | path.MAX | MAX | control |
+| hands.GND | path.GND | GND | control |
+| hands.TRIG | time.TRIG | TRIG | gate |
+| hands.HOME | time.HOME | HOME | gate |
+| hands.GND | time.GND | GND | gate |
+| path.DRAW | hands.DRAW | DRAW | switched normal |
+| path.GND | hands.GND | GND | switched normal |
+| hands.SOURCE | path.SOURCE | SOURCE | input |
+| hands.GND | path.GND | GND | input |
+| path.KEPT | send.KEPT | KEPT | CV |
+| path.SPARE | send.SPARE | SPARE | CV |
+| path.GND | send.GND | GND | CV |
+| time.MISS | send.MISS | MISS | logic |
+| time.GND | send.GND | GND | logic |
+| hands.mode | time.mode | mode | switch |
+| hands.GND | time.GND | GND | switch |
+
+#### P072-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Signed second jump** · 1 − 2 = -1 V. Window 0.25…3 V, reference still +2 V
+- **Residual on 8 V step** · 8000 exp(−1700 / ((1.515 + 0.36) × 105)) = 1.422 mV. 1.7 ms minimum required aperture, 105 nF and conditional 360 Ω switch
+- **Red meters** · 2 × 2.31 = 4.62 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 2 × 0.63 + 1 × 0.064 + 0 × 1.26 + 0 × 0.68 + 1.3 = 2.624 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 7 × 6 + 1 × 5.4 + 2 × 0.05 + 3 × 1 = 50.5 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, LM13700MX/NOPB, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 1 × 5 + 2 × 1.14 + 4 × 0.54 = 18.44 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 164.08 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 84.384 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 60.124 mA. Mirror full reference load to cover inverter and bipolar returns

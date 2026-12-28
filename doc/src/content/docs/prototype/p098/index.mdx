@@ -1,0 +1,230 @@
+---
+title: "P098 · Leak Finder"
+description: "Split a clean 1 kHz sine into A and B. Match LEVEL and FINE with RESID low, then raise only the error."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P081 · Common Ground](/docs/prototype/p081/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P098-Core
+
+Split a clean 1 kHz sine into A and B. Match LEVEL and FINE with RESID low, then raise only the error.
+
+Split a buffered 1 kHz sine into A and B. Centre FINE. Find the quiet polarity with FLIP, bring LEVEL near the null and nudge FINE while raising RESID slowly. Compare NULL with MATCH before inserting a processor in B.
+
+Start here for audible bleed. Record the split-source floor before blaming a processor.
+
+[Compact · 8 HP](/prototype-data/P098-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P098-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P098-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P098-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P098-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P098-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P098-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P098-Core-Play-print.svg)
+
+Preferred front · Compact. 61 proposed fitted parts. [Expanded CSV](/prototype-data/P098-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P098-Core.json)
+
+- **Protect the rack and derive VCC, VEE, GND** · Series rectifiers and resettable fuses before reservoirs
+- **Read LEVEL, FINE, FLIP, RESID, REF, A, B** · Local wiper isolation and switched inputs
+- **Measure A minus the corrected second path** · At 2 V peak on A and 1.99 V on adjusted B the 10 mV residual becomes approximately 110 mV before jack loss at full RESID. A 0.5% positive trim of B nearly removes it.
+- **Drive NULL, MATCH** · No output normals, isolated tips
+
+[Compare P098-Core with the other versions](/docs/prototype/p098/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Hearing the difference directly makes a tiny trim educational.
+
+**Risk** · Path phase can dominate the matched bridge and mimic distortion.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Keep the reference in A and the test leg in B. Run MATCH and NULL to separate monitor channels. Pull RESID down before changing polarity or plugs. FLIP up (NOR) keeps the adjusted B signal. Down (INV) reverses it before subtraction.
+
+**Next rehearsal** · Patch both paths and monitors. Centre FINE, steady LEVEL and toggle FLIP. Reject any bump to either setting or loss of the centre tick. Verify the best null again at a second frequency.
+
+#### P098-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>protected supplies</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>A, matchedB, GND<small>comparison pair</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>error, reference, GND<small>isolated monitor feeds</small></span><span><strong>hands</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>residue → NULL, REF → MATCH<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC, VEE, GND | path.VCC, VEE, GND | VCC, VEE, GND | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.A | path.A | A | comparison pair |
+| hands.matchedB | path.matchedB | matchedB | comparison pair |
+| hands.GND | path.GND | GND | comparison pair |
+| path.error | hands.error | error | isolated monitor feeds |
+| path.reference | hands.reference | reference | isolated monitor feeds |
+| path.GND | hands.GND | GND | isolated monitor feeds |
+| hands.residue → NULL, REF → MATCH | send.residue → NULL, REF → MATCH | residue → NULL, REF → MATCH | audio |
+
+#### P098-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Array common-mode term** · 2 × 0.005/100 × 11 × 1000 = 1.1 mV. A grade, ideal balanced source, excludes offsets, phase and trim
+- **Lamp allowance** · 2 × 5.3/2.178 = 4.8669 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Analog packages** · 4 × 6 + 1 × 3 = 27.0 mA. Allowance per rail, in order of OPA4197IPWR, OPA2197IDR
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 43.88 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 43.88 mA. Includes dark return paths. No positive-only regulator loads
+
+### P098-A
+
+Put the faster test path on B and trim PHASE until a delayed reference on A disappears.
+
+Put the slower reference on A and faster copy on B. At 1 kHz trim LEVEL, then work PHASE against FINE while listening on NULL. Test the same settings an octave up.
+
+Reserve for small, repeatable skew. Swap the two paths to challenge the assumed delay direction.
+
+[Compact · 8 HP](/prototype-data/P098-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P098-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P098-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P098-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P098-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P098-A-Play-plugged.svg) · [Cutouts](/prototype-data/P098-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P098-A-Play-print.svg)
+
+Preferred front · Compact. 65 proposed fitted parts. [Expanded CSV](/prototype-data/P098-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P098-A.json)
+
+- **Protect the rack and derive VCC, VEE, GND** · Series rectifiers and resettable fuses before reservoirs
+- **Read LEVEL, FINE, FLIP, RESID, REF, A, B, PHASE** · Local wiper isolation and switched inputs
+- **Measure A minus the corrected second path** · At 2 V peak on A and 1.99 V on adjusted B the 10 mV residual becomes approximately 110 mV before jack loss at full RESID. A 0.5% positive trim of B nearly removes it. The extra all-pass delays B only, before both gain terms. Return PHASE fully anticlockwise for minimum lag.
+- **Drive NULL, MATCH** · No output normals, isolated tips
+
+[Compare P098-A with the other versions](/docs/prototype/p098/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Phase adjustment risks concealing the fault it is meant to reveal.
+
+**Risk** · Stray capacitance can rival the small all-pass capacitor.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Keep the reference in A and the test leg in B. Run MATCH and NULL to separate monitor channels. Pull RESID down before changing polarity or plugs. FLIP up (NOR) keeps the adjusted B signal. Down (INV) reverses it before subtraction.
+
+**Next rehearsal** · Centre FINE with both cables fitted. Toggle FLIP while holding LEVEL fixed. Sweep PHASE below the pair. Reject if either dial shifts or the improvement vanishes when the leads are dressed.
+
+#### P098-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>protected supplies</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>A, matchedB, GND<small>comparison pair</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>error, reference, GND<small>isolated monitor feeds</small></span><span><strong>hands</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>residue → NULL, REF → MATCH<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC, VEE, GND | path.VCC, VEE, GND | VCC, VEE, GND | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.A | path.A | A | comparison pair |
+| hands.matchedB | path.matchedB | matchedB | comparison pair |
+| hands.GND | path.GND | GND | comparison pair |
+| path.error | hands.error | error | isolated monitor feeds |
+| path.reference | hands.reference | reference | isolated monitor feeds |
+| path.GND | hands.GND | GND | isolated monitor feeds |
+| hands.residue → NULL, REF → MATCH | send.residue → NULL, REF → MATCH | residue → NULL, REF → MATCH | audio |
+
+#### P098-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Lag authority** · 2 atan(2π × 1000 × 100k × 22p) × 180/π = 1.5838991236789897 degrees. Nominal full track, no stray C
+- **Lamp allowance** · 2 × 5.3/2.178 = 4.8669 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Analog packages** · 4 × 6 + 1 × 3 = 27.0 mA. Allowance per rail, in order of OPA4197IPWR, OPA2197IDR
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 43.88 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 43.88 mA. Includes dark return paths. No positive-only regulator loads
+
+### P098-B
+
+Feed PEAK to a recorder. Trim a 1 V reference against 0.9 V and listen independently on NULL.
+
+Compare a 1 V sine at A with 0.9 V at B. Record PEAK, trim the remaining tone by ear, then lower RESID. The recorded difference should survive the monitor fade and decay after the source stops.
+
+Pick for logging slow null drift after checking small-signal acquisition against a known error.
+
+[Compact · 8 HP](/prototype-data/P098-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P098-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P098-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P098-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P098-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P098-B-Play-plugged.svg) · [Cutouts](/prototype-data/P098-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P098-B-Play-print.svg)
+
+Preferred front · Compact. 92 proposed fitted parts. [Expanded CSV](/prototype-data/P098-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P098-B.json)
+
+- **Protect the rack and derive VCC, VEE, GND** · Series rectifiers and resettable fuses before reservoirs
+- **Read LEVEL, FINE, FLIP, RESID, REF, A, B** · Local wiper isolation and switched inputs
+- **Measure A minus the corrected second path** · At 2 V peak on A and 1.99 V on adjusted B the 10 mV residual becomes approximately 110 mV before jack loss at full RESID. A 0.5% positive trim of B nearly removes it. PEAK reads unscaled absolute bridge error, independent of both monitors. Allow half a second for old peaks to decay.
+- **Drive NULL, MATCH, PEAK** · No output normals, isolated tips
+
+[Compare P098-B with the other versions](/docs/prototype/p098/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A peak trace gives a second witness to a difficult audible null.
+
+**Risk** · A slow peak stage may under-read narrow peaks or create a false floor.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Keep the reference in A and the test leg in B. Run MATCH and NULL to separate monitor channels. Pull RESID down before changing polarity or plugs. FLIP up (NOR) keeps the adjusted B signal. Down (INV) reverses it before subtraction.
+
+**Next rehearsal** · With both paths and PEAK connected, centre FINE and change FLIP without disturbing LEVEL. Reject any loss of plug access or a PEAK trace that follows RESID or REF.
+
+#### P098-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>protected supplies</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>A, matchedB, GND<small>comparison pair</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>error, reference, GND<small>isolated monitor feeds</small></span><span><strong>hands</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>residue → NULL, REF → MATCH<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>PEAK, GND<small>pre-limit peak CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC, VEE, GND | path.VCC, VEE, GND | VCC, VEE, GND | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.A | path.A | A | comparison pair |
+| hands.matchedB | path.matchedB | matchedB | comparison pair |
+| hands.GND | path.GND | GND | comparison pair |
+| path.error | hands.error | error | isolated monitor feeds |
+| path.reference | hands.reference | reference | isolated monitor feeds |
+| path.GND | hands.GND | GND | isolated monitor feeds |
+| hands.residue → NULL, REF → MATCH | send.residue → NULL, REF → MATCH | residue → NULL, REF → MATCH | audio |
+| path.PEAK | send.PEAK | PEAK | pre-limit peak CV |
+| path.GND | send.GND | GND | pre-limit peak CV |
+
+#### P098-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Peak charge threshold** · 350 / (1 + (100k + 51k)/1.5k) = 3.442622950819672 mV. Equivalent input loss for 350 mV forward drop. See transient analysis for acquisition and decay
+- **First peak** · Integrate charge from zero, then exponential release = 96.5612 mV. 100 mV peak at 1 kHz for 1 s, 0.35 V diode example, 10 MHz bandwidth. Model only
+- **Settled minimum** · Integrate charge from zero, then exponential release = 96.0938 mV. 100 mV peak at 1 kHz for 1 s, 0.35 V diode example, 10 MHz bandwidth. Model only
+- **Settled maximum** · Integrate charge from zero, then exponential release = 96.5606 mV. 100 mV peak at 1 kHz for 1 s, 0.35 V diode example, 10 MHz bandwidth. Model only
+- **100 ms quiet** · Integrate charge from zero, then exponential release = 35.4346 mV. 100 mV peak at 1 kHz for 1 s, 0.35 V diode example, 10 MHz bandwidth. Model only
+- **Lamp allowance** · 2 × 5.3/2.178 = 4.8669 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Analog packages** · 7 × 6 + 1 × 3 = 45.0 mA. Allowance per rail, in order of OPA4197IPWR, OPA2197IDR
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 61.88 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 61.88 mA. Includes dark return paths. No positive-only regulator loads

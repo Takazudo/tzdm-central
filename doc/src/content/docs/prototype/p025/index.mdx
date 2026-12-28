@@ -1,0 +1,304 @@
+---
+title: "P025 · Gate Vote"
+description: "Route four held gates to a chorus and watch COUNT as USE3 drops out. Raise NEED from two to three without changing the four masks."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P015 · Divider Chords](/docs/prototype/p015/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P025-Core
+
+Route four held gates to a chorus and watch COUNT as USE3 drops out. Raise NEED from two to three without changing the four masks.
+
+Use GROUP for a chorus and watch JOIN and COUNT on a scope. Set NEED to three, DWELL to 100 ms and HANG to 50 ms. Enable four held highs. Take USE3 OUT. COUNT should fall one step and the chorus should stay. Repeat at four and listen for release after HANG.
+
+Keep when extra votes should reinforce the line. A can veto the whole chorus on an extra high.
+
+[Compact · 10 HP](/prototype-data/P025-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P025-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P025-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P025-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P025-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P025-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P025-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P025-Core-Play-print.svg)
+
+Preferred front · Compact. 154 proposed fitted parts. [Expanded CSV](/prototype-data/P025-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P025-Core.json)
+
+- **Accept rack power** · Separate protected rails with local storage
+- **Recognize G1, G2, G3, G4** · Compare against a shared filtered threshold
+- **Set DWELL, HANG, NEED** · Separate manual changes from incoming triggers
+- **Drive COUNT, GROUP, JOIN** · Isolate each patch lead
+- **Require uninterrupted quorum** · Four masked levels feed an equal-weight analog mean and separate attack and release timers
+
+[Compare P025-Core with the other versions](/docs/prototype/p025/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A sustained quorum makes a group playable if middle levers stay accessible.
+
+**Risk** · Residual charge could shorten the second dwell.
+
+**Cable path** · Route each high down beneath its own switch. Bring the three results out below the voters.
+
+**Next rehearsal** · Rest a hand on NEED and change only USE3 with all four plugs fitted. Check USE2 stays put. At three votes required, give three for 90 ms, two for 20 ms, then three. Expect the first JOIN and GROUP at 210 ms. Earlier suggests residual charge.
+
+#### P025-Core signal flow
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>VCC, VEE<small>protected rail</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE, GND, 5V, CREF</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>logic<small>5V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V timing source</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>G1, G2, G3, G4<small>conditioned edge or level, 5 V logic</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>DWELL, HANG, NEED<small>buffered 0–5 V</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>USE1, USE2, USE3, USE4<small>Schmitt high on up</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>decision</strong><small>Front · mixed</small></span><span>COUNT<small>0 to 5 V in nominal 1.25 V steps</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>decision</strong><small>Front · mixed</small></span><span>GROUP, JOIN<small>0 / 5 V</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>GND<small>dedicated return</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| power sends VCC | receive receives VCC | VCC | protected rail |
+| power sends VEE | receive receives VEE | VEE | protected rail |
+| receive sends supplies | hand receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | drive receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | decision receives supplies | supplies | VCC, VEE, GND, 5V, CREF |
+| receive sends logic | hand receives logic | logic | 5V |
+| hand sends +REF | decision receives +REF | +REF | 5 V timing source |
+| receive sends G1 | decision receives G1 | G1 | conditioned edge or level, 5 V logic |
+| receive sends G2 | decision receives G2 | G2 | conditioned edge or level, 5 V logic |
+| receive sends G3 | decision receives G3 | G3 | conditioned edge or level, 5 V logic |
+| receive sends G4 | decision receives G4 | G4 | conditioned edge or level, 5 V logic |
+| hand sends DWELL | decision receives DWELL | DWELL | buffered 0–5 V |
+| hand sends HANG | decision receives HANG | HANG | buffered 0–5 V |
+| hand sends NEED | decision receives NEED | NEED | buffered 0–5 V |
+| hand sends USE1 | decision receives USE1 | USE1 | Schmitt high on up |
+| hand sends USE2 | decision receives USE2 | USE2 | Schmitt high on up |
+| hand sends USE3 | decision receives USE3 | USE3 | Schmitt high on up |
+| hand sends USE4 | decision receives USE4 | USE4 | Schmitt high on up |
+| decision sends COUNT | drive receives COUNT | COUNT | 0 to 5 V in nominal 1.25 V steps |
+| decision sends GROUP | drive receives GROUP | GROUP | 0 / 5 V |
+| decision sends JOIN | drive receives JOIN | JOIN | 0 / 5 V |
+| power sends GND | receive receives GND | GND | dedicated return |
+
+#### P025-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First permitted opening** · 90 + 20 + 100 = 210 ms. Fully reset dwell timer
+- **Rising gate** · 5 × 10/30 × 1.1 = 1.83333 V. Low collector ideal, source resistance negligible
+- **Load ratio** · 100 / (100 + 1.5) = 0.98522 V/V. Single 100 kΩ destination
+- **Lamp bank** · 2 × 5 / 2.2 = 4.54545 mA. All faders up, nominal current resistors
+- **Positive rail** · 4 × 6 + 4 × 0.8 + 2 × 3 + 20 + 6 + 0 + 0 = 59.2 mA. Quads, dual comparators, lamps with tracks, local 5 V branch, auxiliary, cell, processor
+- **Negative rail magnitude** · 4 × 6 + 6 + 0 = 30 mA. Quads, auxiliary and cell
+- **Remaining positive budget** · 96 − 59.2 = 36.8 mA. Provisional hot PTC screen at 50 °C, no fault
+- **Small ramp maximum** · −300 ln(1 − 1.1 / 1.6) = 348.94524 ms. 300 nF nominal, neglect bias
+- **Three votes** · 3 × 5 / 4 × 100 / 101.5 = 3.69458 V. Loaded COUNT at 5 V logic
+
+### P025-A
+
+Route four held gates to a chorus and watch COUNT as USE3 drops out. Select ONLY and add a fourth vote to close a three-part chorus.
+
+Hold four gates high with all four voters IN. Set NEED to three and EXACT to ONLY. Use DWELL 100 ms and HANG 50 ms. Remove USE3 for a chorus after the dwell. Bring it back. COUNT should rise to full while GROUP drops after HANG. Listen again on MIN.
+
+Choose for a deliberate silence on a crowded downbeat. The continuous dial needs checking near boundaries because a small movement can change the accepted count.
+
+[Compact · 10 HP](/prototype-data/P025-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P025-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P025-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P025-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P025-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P025-A-Play-plugged.svg) · [Cutouts](/prototype-data/P025-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P025-A-Play-print.svg)
+
+Preferred front · Compact. 174 proposed fitted parts. [Expanded CSV](/prototype-data/P025-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P025-A.json)
+
+- **Accept rack power** · Separate protected rails with local storage
+- **Recognize G1, G2, G3, G4** · Compare against a shared filtered threshold
+- **Set DWELL, HANG, NEED** · Separate manual changes from incoming triggers
+- **Drive COUNT, GROUP, JOIN** · Isolate each patch lead
+- **Require uninterrupted quorum** · Four masked levels feed an equal-weight analog mean and separate attack and release timers
+
+[Compare P025-A with the other versions](/docs/prototype/p025/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · An extra vote becomes a rest but dwell restarts can surprise.
+
+**Risk** · An excess vote could start a new dwell.
+
+**Cable path** · Route each high down beneath its own switch. Bring the three results out below the voters.
+
+**Next rehearsal** · Keep NEED fixed while changing USE3. Repeat on ONLY with NEED at four for the opposite response. Guard USE3 while switching EXACT. Reject a second JOIN if a brief excess recovers during HANG, or a change to USE2.
+
+#### P025-A signal flow
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>VCC, VEE<small>protected rail</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE, GND, 5V, CREF</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>logic<small>5V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V timing source</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>G1, G2, G3, G4<small>conditioned edge or level, 5 V logic</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>DWELL, HANG, NEED<small>buffered 0–5 V</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>USE1, USE2, USE3, USE4, EXACT<small>Schmitt high on up</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>decision</strong><small>Front · mixed</small></span><span>COUNT<small>0 to 5 V in nominal 1.25 V steps</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>decision</strong><small>Front · mixed</small></span><span>GROUP, JOIN<small>0 / 5 V</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>GND<small>dedicated return</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| power sends VCC | receive receives VCC | VCC | protected rail |
+| power sends VEE | receive receives VEE | VEE | protected rail |
+| receive sends supplies | hand receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | drive receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | decision receives supplies | supplies | VCC, VEE, GND, 5V, CREF |
+| receive sends logic | hand receives logic | logic | 5V |
+| hand sends +REF | decision receives +REF | +REF | 5 V timing source |
+| receive sends G1 | decision receives G1 | G1 | conditioned edge or level, 5 V logic |
+| receive sends G2 | decision receives G2 | G2 | conditioned edge or level, 5 V logic |
+| receive sends G3 | decision receives G3 | G3 | conditioned edge or level, 5 V logic |
+| receive sends G4 | decision receives G4 | G4 | conditioned edge or level, 5 V logic |
+| hand sends DWELL | decision receives DWELL | DWELL | buffered 0–5 V |
+| hand sends HANG | decision receives HANG | HANG | buffered 0–5 V |
+| hand sends NEED | decision receives NEED | NEED | buffered 0–5 V |
+| hand sends USE1 | decision receives USE1 | USE1 | Schmitt high on up |
+| hand sends USE2 | decision receives USE2 | USE2 | Schmitt high on up |
+| hand sends USE3 | decision receives USE3 | USE3 | Schmitt high on up |
+| hand sends USE4 | decision receives USE4 | USE4 | Schmitt high on up |
+| hand sends EXACT | decision receives EXACT | EXACT | Schmitt high on up |
+| decision sends COUNT | drive receives COUNT | COUNT | 0 to 5 V in nominal 1.25 V steps |
+| decision sends GROUP | drive receives GROUP | GROUP | 0 / 5 V |
+| decision sends JOIN | drive receives JOIN | JOIN | 0 / 5 V |
+| power sends GND | receive receives GND | GND | dedicated return |
+
+#### P025-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First permitted opening** · 90 + 20 + 100 = 210 ms. Fully reset dwell timer
+- **Fourth vote veto** · 5 − (3.125 + 1.25) = 0.625 V. 65% dial and ideal rails before upper comparison attenuation
+- **Rising gate** · 5 × 10/30 × 1.1 = 1.83333 V. Low collector ideal, source resistance negligible
+- **Load ratio** · 100 / (100 + 1.5) = 0.98522 V/V. Single 100 kΩ destination
+- **Lamp bank** · 2 × 5 / 2.2 = 4.54545 mA. All faders up, nominal current resistors
+- **Positive rail** · 4 × 6 + 5 × 0.8 + 2 × 3 + 20 + 6 + 0 + 0 = 60.0 mA. Quads, dual comparators, lamps with tracks, local 5 V branch, auxiliary, cell, processor
+- **Negative rail magnitude** · 4 × 6 + 6 + 0 = 30 mA. Quads, auxiliary and cell
+- **Remaining positive budget** · 96 − 60.0 = 36.0 mA. Provisional hot PTC screen at 50 °C, no fault
+- **Small ramp maximum** · −300 ln(1 − 1.1 / 1.6) = 348.94524 ms. 300 nF nominal, neglect bias
+- **Three votes** · 3 × 5 / 4 × 100 / 101.5 = 3.69458 V. Loaded COUNT at 5 V logic
+
+### P025-B
+
+Route four held gates to a chorus and watch COUNT as USE3 drops out. Strike POLL on the bar to freeze the voters while the masks remain live.
+
+Set NEED to three, DWELL to 100 ms and HANG to 50 ms. Enable every voter. Pulse POLL with all four gates high, then lower the sources. Watch COUNT remain full. Take USE3 OUT for an immediate one-step reduction after settling. Poll again to clear the vote and hear GROUP release.
+
+Keep for freezing a chord at the bar line while editing its membership. Core follows live levels and cannot retain a short vote through DWELL.
+
+[Compact · 11 HP](/prototype-data/P025-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P025-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P025-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P025-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P025-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P025-B-Play-plugged.svg) · [Cutouts](/prototype-data/P025-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P025-B-Play-print.svg)
+
+Preferred front · Compact. 166 proposed fitted parts. [Expanded CSV](/prototype-data/P025-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P025-B.json)
+
+- **Accept rack power** · Separate protected rails with local storage
+- **Recognize G1, G2, G3, G4, POLL** · Compare against a shared filtered threshold
+- **Set DWELL, HANG, NEED** · Separate manual changes from incoming triggers
+- **Drive COUNT, GROUP, JOIN** · Isolate each patch lead
+- **Require uninterrupted quorum** · Four masked levels feed an equal-weight analog mean and separate attack and release timers
+
+[Compare P025-B with the other versions](/docs/prototype/p025/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A single poll lets the whole chord of gates breathe between decisions.
+
+**Risk** · POLL skew might latch a mixed vote.
+
+**Cable path** · Route each high down beneath its own switch. Bring the three results out below the voters.
+
+**Next rehearsal** · Guard NEED and toggle only USE3 against a fresh four-high capture at three and at four required. Keep data stable for at least 1 ms either side of POLL. Reject any unpolled change from the sources. Watch for a split capture after a marginal edge.
+
+#### P025-B signal flow
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>VCC, VEE<small>protected rail</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE, GND, 5V, CREF</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>logic<small>5V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V timing source</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>G1, G2, G3, G4, POLL<small>conditioned edge or level, 5 V logic</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>DWELL, HANG, NEED<small>buffered 0–5 V</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>USE1, USE2, USE3, USE4<small>Schmitt high on up</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>decision</strong><small>Front · mixed</small></span><span>COUNT<small>0 to 5 V in nominal 1.25 V steps</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>decision</strong><small>Front · mixed</small></span><span>GROUP, JOIN<small>0 / 5 V</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>GND<small>dedicated return</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| power sends VCC | receive receives VCC | VCC | protected rail |
+| power sends VEE | receive receives VEE | VEE | protected rail |
+| receive sends supplies | hand receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | drive receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | decision receives supplies | supplies | VCC, VEE, GND, 5V, CREF |
+| receive sends logic | hand receives logic | logic | 5V |
+| hand sends +REF | decision receives +REF | +REF | 5 V timing source |
+| receive sends G1 | decision receives G1 | G1 | conditioned edge or level, 5 V logic |
+| receive sends G2 | decision receives G2 | G2 | conditioned edge or level, 5 V logic |
+| receive sends G3 | decision receives G3 | G3 | conditioned edge or level, 5 V logic |
+| receive sends G4 | decision receives G4 | G4 | conditioned edge or level, 5 V logic |
+| receive sends POLL | decision receives POLL | POLL | conditioned edge or level, 5 V logic |
+| hand sends DWELL | decision receives DWELL | DWELL | buffered 0–5 V |
+| hand sends HANG | decision receives HANG | HANG | buffered 0–5 V |
+| hand sends NEED | decision receives NEED | NEED | buffered 0–5 V |
+| hand sends USE1 | decision receives USE1 | USE1 | Schmitt high on up |
+| hand sends USE2 | decision receives USE2 | USE2 | Schmitt high on up |
+| hand sends USE3 | decision receives USE3 | USE3 | Schmitt high on up |
+| hand sends USE4 | decision receives USE4 | USE4 | Schmitt high on up |
+| decision sends COUNT | drive receives COUNT | COUNT | 0 to 5 V in nominal 1.25 V steps |
+| decision sends GROUP | drive receives GROUP | GROUP | 0 / 5 V |
+| decision sends JOIN | drive receives JOIN | JOIN | 0 / 5 V |
+| power sends GND | receive receives GND | GND | dedicated return |
+
+#### P025-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First permitted opening** · 90 + 20 + 100 = 210 ms. Fully reset dwell timer
+- **Unpolled interruption** · 260 − 240 = 20 ms. Stored three votes stay high throughout this drop
+- **Rising gate** · 5 × 10/30 × 1.1 = 1.83333 V. Low collector ideal, source resistance negligible
+- **Load ratio** · 100 / (100 + 1.5) = 0.98522 V/V. Single 100 kΩ destination
+- **Lamp bank** · 2 × 5 / 2.2 = 4.54545 mA. All faders up, nominal current resistors
+- **Positive rail** · 4 × 6 + 5 × 0.8 + 2 × 3 + 20 + 6 + 0 + 0 = 60.0 mA. Quads, dual comparators, lamps with tracks, local 5 V branch, auxiliary, cell, processor
+- **Negative rail magnitude** · 4 × 6 + 6 + 0 = 30 mA. Quads, auxiliary and cell
+- **Remaining positive budget** · 96 − 60.0 = 36.0 mA. Provisional hot PTC screen at 50 °C, no fault
+- **Small ramp maximum** · −300 ln(1 − 1.1 / 1.6) = 348.94524 ms. 300 nF nominal, neglect bias
+- **Three votes** · 3 × 5 / 4 × 100 / 101.5 = 3.69458 V. Loaded COUNT at 5 V logic

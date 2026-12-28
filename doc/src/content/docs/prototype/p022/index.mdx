@@ -1,0 +1,289 @@
+---
+title: "P022 · Downbeat Request"
+description: "Raise ARM between kick pulses, leave it up and listen on PLAY. Patch LATE to a quieter voice so a missed cue becomes audible."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P019 · Rest Punctuation](/docs/prototype/p019/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P022-Core
+
+Raise ARM between kick pulses, leave it up and listen on PLAY. Patch LATE to a quieter voice so a missed cue becomes audible.
+
+Put a fill on PLAY, watch PEND and send LATE to a pulse monitor. Patch ASK, BEAT and CANCEL. Set LENGTH to 50 ms and EXPIRE to 500 ms. Lift ARM from REST to ASK before a beat and leave it up. PEND should fall on the beat and only one fill should sound. Return to REST before asking again.
+
+Keep for single fills. It avoids the second-beat commitment and the chance of leaving TWICE in TWO.
+
+[Compact · 6 HP](/prototype-data/P022-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P022-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P022-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P022-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P022-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P022-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P022-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P022-Core-Play-print.svg)
+
+Preferred front · Compact. 132 proposed fitted parts. [Expanded CSV](/prototype-data/P022-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P022-Core.json)
+
+- **Accept rack power** · Separate protected rails with local storage
+- **Recognize ASK, BEAT, CANCEL** · Compare against a shared filtered threshold
+- **Set LENGTH, EXPIRE** · Separate manual changes from incoming triggers
+- **Drive PEND, PLAY, LATE** · Isolate each patch lead
+- **Turn a pending fill into one beat opportunity** · BEAT samples eligibility before clearing the stored request
+
+[Compare P022-Core with the other versions](/docs/prototype/p022/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Queueing by hand buys time to reach the next sound.
+
+**Risk** · Setup or reset time at a beat may admit two fills.
+
+**Cable path** · Bring the request and clock leads down separately. Leave a loose CANCEL loop outside the throw. Below the top row read each name above and to the right of its socket.
+
+**Next rehearsal** · Reach ARM with EXPIRE high and its cap guarded. Bend a lead toward the lever. Return EXPIRE to 500 ms. Try ASK at 0 and 100 ms with beats at 200 and 400. Expect one PLAY. Cancel a new request before the beat, then leave a fresh one for 600 ms with no beat. Expect LATE alone on expiry.
+
+#### P022-Core signal flow
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>VCC, VEE<small>protected rail</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE, GND, 5V, CREF</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>logic<small>5V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V timing source</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>ASK, BEAT, CANCEL<small>conditioned edge or level, 5 V logic</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LENGTH, EXPIRE<small>buffered 0–5 V</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>ARM<small>Schmitt high on up</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>decision</strong><small>Front · mixed</small></span><span>PEND, PLAY, LATE<small>0 / 5 V</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>GND<small>dedicated return</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| power sends VCC | receive receives VCC | VCC | protected rail |
+| power sends VEE | receive receives VEE | VEE | protected rail |
+| receive sends supplies | hand receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | drive receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | decision receives supplies | supplies | VCC, VEE, GND, 5V, CREF |
+| receive sends logic | hand receives logic | logic | 5V |
+| hand sends +REF | decision receives +REF | +REF | 5 V timing source |
+| receive sends ASK | decision receives ASK | ASK | conditioned edge or level, 5 V logic |
+| receive sends BEAT | decision receives BEAT | BEAT | conditioned edge or level, 5 V logic |
+| receive sends CANCEL | decision receives CANCEL | CANCEL | conditioned edge or level, 5 V logic |
+| hand sends LENGTH | decision receives LENGTH | LENGTH | buffered 0–5 V |
+| hand sends EXPIRE | decision receives EXPIRE | EXPIRE | buffered 0–5 V |
+| hand sends ARM | decision receives ARM | ARM | Schmitt high on up |
+| decision sends PEND | drive receives PEND | PEND | 0 / 5 V |
+| decision sends PLAY | drive receives PLAY | PLAY | 0 / 5 V |
+| decision sends LATE | drive receives LATE | LATE | 0 / 5 V |
+| power sends GND | receive receives GND | GND | dedicated return |
+
+#### P022-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Expiry threshold at 500 ms** · 5 × (1 − exp(−0.5/1)) = 1.96735 V. 1 MΩ, 1 µF nominal, 5 V source
+- **Rising gate** · 5 × 10/30 × 1.1 = 1.83333 V. Low collector ideal, source resistance negligible
+- **Load ratio** · 100 / (100 + 1.5) = 0.98522 V/V. Single 100 kΩ destination
+- **Lamp bank** · 2 × 5 / 2.2 = 4.54545 mA. All faders up, nominal current resistors
+- **Positive rail** · 3 × 6 + 4 × 0.8 + 2 × 3 + 20 + 6 + 0 + 0 = 53.2 mA. Quads, dual comparators, lamps with tracks, local 5 V branch, auxiliary, cell, processor
+- **Negative rail magnitude** · 3 × 6 + 6 + 0 = 24 mA. Quads, auxiliary and cell
+- **Remaining positive budget** · 96 − 53.2 = 42.8 mA. Provisional hot PTC screen at 50 °C, no fault
+- **Small ramp maximum** · −300 ln(1 − 1.1 / 1.6) = 348.94524 ms. 300 nF nominal, neglect bias
+
+### P022-A
+
+Raise ARM between kick pulses, leave it up and listen on PLAY. Set TWO for two replies on successive beats.
+
+Set TWICE to TWO, EXPIRE to 500 ms and LENGTH to 50 ms. Use PLAY to strike a tom. Lift ARM once and watch PEND across beats 200 ms apart. The first hit should leave a second pending. Return TWICE to ONE after the first hit. The second accepted beat should still play and clear PEND.
+
+Keep for paired pickups. Core needs another request. Here a missing second beat can leave a cue waiting, so keep CANCEL accessible.
+
+[Compact · 6 HP](/prototype-data/P022-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P022-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P022-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P022-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P022-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P022-A-Play-plugged.svg) · [Cutouts](/prototype-data/P022-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P022-A-Play-print.svg)
+
+Preferred front · Compact. 140 proposed fitted parts. [Expanded CSV](/prototype-data/P022-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P022-A.json)
+
+- **Accept rack power** · Separate protected rails with local storage
+- **Recognize ASK, BEAT, CANCEL** · Compare against a shared filtered threshold
+- **Set LENGTH, EXPIRE** · Separate manual changes from incoming triggers
+- **Drive PEND, PLAY, LATE** · Isolate each patch lead
+- **Turn a pending fill into two beat opportunities** · BEAT samples eligibility before clearing the stored request
+
+[Compare P022-A with the other versions](/docs/prototype/p022/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A double needs a clear way to cancel its second half.
+
+**Risk** · The count might release PEND before the second beat.
+
+**Cable path** · Bring the request and clock leads down separately. Leave a loose CANCEL loop outside the throw. Below the top row read each name above and to the right of its socket.
+
+**Next rehearsal** · Protect TWICE with a fingertip while throwing ARM through a full stroke. Keep all inputs patched. Delay the second beat beyond EXPIRE and check it still plays. Repeat with CANCEL in the wait. Reject a surviving hit or a third strike.
+
+#### P022-A signal flow
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>VCC, VEE<small>protected rail</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE, GND, 5V, CREF</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>logic<small>5V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V timing source</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>ASK, BEAT, CANCEL<small>conditioned edge or level, 5 V logic</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LENGTH, EXPIRE<small>buffered 0–5 V</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>ARM, TWICE<small>Schmitt high on up</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>decision</strong><small>Front · mixed</small></span><span>PEND, PLAY, LATE<small>0 / 5 V</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>GND<small>dedicated return</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| power sends VCC | receive receives VCC | VCC | protected rail |
+| power sends VEE | receive receives VEE | VEE | protected rail |
+| receive sends supplies | hand receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | drive receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | decision receives supplies | supplies | VCC, VEE, GND, 5V, CREF |
+| receive sends logic | hand receives logic | logic | 5V |
+| hand sends +REF | decision receives +REF | +REF | 5 V timing source |
+| receive sends ASK | decision receives ASK | ASK | conditioned edge or level, 5 V logic |
+| receive sends BEAT | decision receives BEAT | BEAT | conditioned edge or level, 5 V logic |
+| receive sends CANCEL | decision receives CANCEL | CANCEL | conditioned edge or level, 5 V logic |
+| hand sends LENGTH | decision receives LENGTH | LENGTH | buffered 0–5 V |
+| hand sends EXPIRE | decision receives EXPIRE | EXPIRE | buffered 0–5 V |
+| hand sends ARM | decision receives ARM | ARM | Schmitt high on up |
+| hand sends TWICE | decision receives TWICE | TWICE | Schmitt high on up |
+| decision sends PEND | drive receives PEND | PEND | 0 / 5 V |
+| decision sends PLAY | drive receives PLAY | PLAY | 0 / 5 V |
+| decision sends LATE | drive receives LATE | LATE | 0 / 5 V |
+| power sends GND | receive receives GND | GND | dedicated return |
+
+#### P022-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Expiry threshold at 500 ms** · 5 × (1 − exp(−0.5/1)) = 1.96735 V. 1 MΩ, 1 µF nominal, 5 V source
+- **Second beat margin** · 400 − 200 − 50 − 8 = 142 ms. PLAY and full discharge must fit between beats
+- **Rising gate** · 5 × 10/30 × 1.1 = 1.83333 V. Low collector ideal, source resistance negligible
+- **Load ratio** · 100 / (100 + 1.5) = 0.98522 V/V. Single 100 kΩ destination
+- **Lamp bank** · 2 × 5 / 2.2 = 4.54545 mA. All faders up, nominal current resistors
+- **Positive rail** · 3 × 6 + 4 × 0.8 + 2 × 3 + 20 + 6 + 0 + 0 = 53.2 mA. Quads, dual comparators, lamps with tracks, local 5 V branch, auxiliary, cell, processor
+- **Negative rail magnitude** · 3 × 6 + 6 + 0 = 24 mA. Quads, auxiliary and cell
+- **Remaining positive budget** · 96 − 53.2 = 42.8 mA. Provisional hot PTC screen at 50 °C, no fault
+- **Small ramp maximum** · −300 ln(1 − 1.1 / 1.6) = 348.94524 ms. 300 nF nominal, neglect bias
+
+### P022-B
+
+Raise ARM between kick pulses, leave it up and listen on PLAY. Feed a held tone into PASS and hear its softened entrance on SEND.
+
+Feed PASS a steady 2 V peak tone and monitor SEND beside PLAY. Set LENGTH to 50 ms, EXPIRE to 500 ms. Throw ARM once with ASK, BEAT and CANCEL connected. On the next eligible beat listen for a softened burst with positive polarity. Compare the sound at two lengths without changing the wait.
+
+Choose for a prepared sound that needs its own entrance. Core leaves that gain change to a separate instrument.
+
+[Compact · 7 HP](/prototype-data/P022-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P022-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P022-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P022-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P022-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P022-B-Play-plugged.svg) · [Cutouts](/prototype-data/P022-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P022-B-Play-print.svg)
+
+Preferred front · Compact. 156 proposed fitted parts. [Expanded CSV](/prototype-data/P022-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P022-B.json)
+
+- **Accept rack power** · Separate protected rails with local storage
+- **Recognize ASK, BEAT, CANCEL** · Compare against a shared filtered threshold
+- **Set LENGTH, EXPIRE** · Separate manual changes from incoming triggers
+- **Drive PEND, PLAY, LATE, SEND** · Isolate each patch lead
+- **Turn a pending fill into one beat opportunity** · BEAT samples eligibility before clearing the stored request
+- **Admit a prepared source** · PLAY removes attenuation gradually
+
+[Compare P022-B with the other versions](/docs/prototype/p022/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Pair the send with silence detection before duplicating a gain stage.
+
+**Risk** · The closing edge can leak a click through VC.
+
+**Cable path** · Bring the request and clock leads down separately. Leave a loose CANCEL loop outside the throw. Below the top row read each name above and to the right of its socket.
+
+**Next rehearsal** · Shield EXPIRE while lifting ARM. Leave PASS and SEND dressed together. Cancel during the burst. PLAY should fall and SEND should soften closed. Listen for clicks and measure residual bleed during silence. A second burst from held ARM fails.
+
+#### P022-B signal flow
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>VCC, VEE<small>protected rail</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE, GND, 5V, CREF</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>logic<small>5V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V timing source</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>decision</strong><small>Front · mixed</small></span><span>playIdle<small>5 V complementary gate</small></span><span><strong>send</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>audio supplies<small>VCC, VEE, GND</small></span><span><strong>send</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>ASK, BEAT, CANCEL<small>conditioned edge or level, 5 V logic</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LENGTH, EXPIRE<small>buffered 0–5 V</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>ARM<small>Schmitt high on up</small></span><span><strong>decision</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>decision</strong><small>Front · mixed</small></span><span>PEND, PLAY, LATE<small>0 / 5 V</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>Front · analog</small></span><span>SEND<small>±5 V audio</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>GND<small>dedicated return</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| power sends VCC | receive receives VCC | VCC | protected rail |
+| power sends VEE | receive receives VEE | VEE | protected rail |
+| receive sends supplies | hand receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | drive receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | decision receives supplies | supplies | VCC, VEE, GND, 5V, CREF |
+| receive sends logic | hand receives logic | logic | 5V |
+| hand sends +REF | decision receives +REF | +REF | 5 V timing source |
+| decision sends playIdle | send receives playIdle | playIdle | 5 V complementary gate |
+| receive sends audio supplies | send receives audio supplies | audio supplies | VCC, VEE, GND |
+| receive sends ASK | decision receives ASK | ASK | conditioned edge or level, 5 V logic |
+| receive sends BEAT | decision receives BEAT | BEAT | conditioned edge or level, 5 V logic |
+| receive sends CANCEL | decision receives CANCEL | CANCEL | conditioned edge or level, 5 V logic |
+| hand sends LENGTH | decision receives LENGTH | LENGTH | buffered 0–5 V |
+| hand sends EXPIRE | decision receives EXPIRE | EXPIRE | buffered 0–5 V |
+| hand sends ARM | decision receives ARM | ARM | Schmitt high on up |
+| decision sends PEND | drive receives PEND | PEND | 0 / 5 V |
+| decision sends PLAY | drive receives PLAY | PLAY | 0 / 5 V |
+| decision sends LATE | drive receives LATE | LATE | 0 / 5 V |
+| send sends SEND | drive receives SEND | SEND | ±5 V audio |
+| power sends GND | receive receives GND | GND | dedicated return |
+
+#### P022-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Expiry threshold at 500 ms** · 5 × (1 − exp(−0.5/1)) = 1.96735 V. 1 MΩ, 1 µF nominal, 5 V source
+- **Rising gate** · 5 × 10/30 × 1.1 = 1.83333 V. Low collector ideal, source resistance negligible
+- **Load ratio** · 100 / (100 + 1.5) = 0.98522 V/V. Single 100 kΩ destination
+- **Lamp bank** · 2 × 5 / 2.2 = 4.54545 mA. All faders up, nominal current resistors
+- **Positive rail** · 4 × 6 + 4 × 0.8 + 2 × 3 + 20 + 6 + 10 + 0 = 69.2 mA. Quads, dual comparators, lamps with tracks, local 5 V branch, auxiliary, cell, processor
+- **Negative rail magnitude** · 4 × 6 + 6 + 10 = 40 mA. Quads, auxiliary and cell
+- **Remaining positive budget** · 96 − 69.2 = 26.8 mA. Provisional hot PTC screen at 50 °C, no fault
+- **Small ramp maximum** · −300 ln(1 − 1.1 / 1.6) = 348.94524 ms. 300 nF nominal, neglect bias
+- **Gain control time constant** · (20 × 30 / 50) × 0.1 = 1.2 ms. 100 nF nominal and resistances in kΩ

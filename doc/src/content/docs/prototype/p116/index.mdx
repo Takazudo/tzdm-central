@@ -1,0 +1,315 @@
+---
+title: "P116 · Afterglow"
+description: "Run the odd envelopes to separate noise gates. Let the first voice ring through a short second voice and use MIX for the filter."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P023 · Choke Latch](/docs/prototype/p023/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P116-Core
+
+Run the odd envelopes to separate noise gates. Let the first voice ring through a short second voice and use MIX for the filter.
+
+Clock CLK at 100 ms intervals. Send ENV1 to a low drum VCA and ENV2 to noise. Hold DEC2 low, raise DEC1 and ride DEC3 with ENV3 opening a second noise band. Listen for the low drum under both.
+
+Start here for overlapping percussion. Check recharge consistency before trusting a dense roll.
+
+[Compact · 14 HP](/prototype-data/P116-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P116-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P116-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P116-Core-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P116-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P116-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P116-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P116-Core-Play-print.svg)
+
+Preferred front · Compact. 226 proposed fitted parts. [Expanded CSV](/prototype-data/P116-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P116-Core.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read DEC1, DEC2, DEC3, DEC4, DEC5, DEC6, CLK, RST** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · 10 ms minimum period. Hold both clock levels ≥2 ms. A 262 µs nominal guard precedes a 1.40 ms write. HIT lasts about 700 µs from write start.
+- **Restart and average six tails** · Through zero or full recharge, each voice retains a separate history
+- **Drive ENV1, ENV2, ENV3, ENV4, ENV5, ENV6, MIX, HIT** · Isolate cables and feed back slow levels
+
+[Compare P116-Core with the other versions](/docs/prototype/p116/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Six overlapping tails create a wash if earlier levels stay readable.
+
+**Risk** · Peak stacking on a revisit
+
+**Cable path** · On Compact, bring the six ENV leads forward before dropping them past the lower plugs. Check the bend and collar clearance with every lead fitted. On Play dress the shared leads down the left edge. Keep the lower stops free.
+
+**Next rehearsal** · Fit all six ENV leads and monitor MIX. Hold DEC1 high and DEC2 low. Sweep DEC3 both ways. Reject if a cable moves or a neighbour shifts. Compare two slow tails over two laps for an excessive MIX peak.
+
+#### P116-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DEC1, DEC2, DEC3, DEC4, DEC5, DEC6<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>precision reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ENV1, ENV2, ENV3, ENV4, ENV5, ENV6, MIX<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, guard, six qualified writes<small>5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>ENV1…6 before cable drivers<small>buffered track excitation</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.DEC1 | path.DEC1 | DEC1 | buffered control |
+| hands.DEC2 | path.DEC2 | DEC2 | buffered control |
+| hands.DEC3 | path.DEC3 | DEC3 | buffered control |
+| hands.DEC4 | path.DEC4 | DEC4 | buffered control |
+| hands.DEC5 | path.DEC5 | DEC5 | buffered control |
+| hands.DEC6 | path.DEC6 | DEC6 | buffered control |
+| hands.+REF | path.+REF | +REF | precision reference |
+| path.ENV1 | send.ENV1 | ENV1 | analog level |
+| path.ENV2 | send.ENV2 | ENV2 | analog level |
+| path.ENV3 | send.ENV3 | ENV3 | analog level |
+| path.ENV4 | send.ENV4 | ENV4 | analog level |
+| path.ENV5 | send.ENV5 | ENV5 | analog level |
+| path.ENV6 | send.ENV6 | ENV6 | analog level |
+| path.MIX | send.MIX | MIX | analog level |
+| time.HIT | send.HIT | HIT | gate or pulse |
+| time.STOP, guard, six qualified writes | path.STOP, guard, six qualified writes | STOP, guard, six qualified writes | 5 V logic |
+| send.ENV1…6 before cable drivers | hands.ENV1…6 before cable drivers | ENV1…6 before cable drivers | buffered track excitation |
+
+#### P116-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Full decay** · 1 MΩ × 100 nF × (10+1) = 1.1 s. Linear track, unity buffers, nominal
+- **Loaded overwrite error** · 5000 × (1−d × (1−exp(−1050/(1.401 × d × 105)))) = 10.992929 mV. 0→5 V in 1.05 ms with DEC at zero, d = 990/(990+1.401), 990 kΩ drain, 400 Ω switch, 1001 Ω feed, 105 nF. Before buffer errors
+- **Mean after entry** · (4+5+1)/6 = 1.666667 V. Three contributors, three silent. Illustrative buffered levels.
+- **C87360 static subtotal** · 5/(20+10) = 0.166667 mA. Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 6 × 2.31 = 13.86 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 0 × 0.627 + 0 × 0.063 + 1.1 = 1.1 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 0 × 0.54 + 3 = 12.26 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 48.15 + 1 + 12.26 + 1.1 + 13.86 + 0 + 1.2 + 6 = 83.57 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 48.15 + 8 = 56.15 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude
+
+### P116-A
+
+Put a long decay on six and lift CUT1. Listen across the seam with voices five and six still ringing.
+
+Run ENV5 and ENV6 into two ringing voices and use HIT for a click. Raise DEC5 and DEC6. Lift CUT1 before the next lap. Listen for six to stop at one while five carries through.
+
+Keep for a closed and open drum pair. Prove the wrap direction with a slow clock first.
+
+[Compact · 14 HP](/prototype-data/P116-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P116-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P116-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P116-A-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P116-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P116-A-Play-plugged.svg) · [Cutouts](/prototype-data/P116-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P116-A-Play-print.svg)
+
+Preferred front · Compact. 288 proposed fitted parts. [Expanded CSV](/prototype-data/P116-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P116-A.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read DEC1, DEC2, DEC3, DEC4, DEC5, DEC6, CLK, RST, CUT1, CUT2, CUT3, CUT4, CUT5, CUT6** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · 10 ms minimum period. Hold both clock levels ≥2 ms. A 262 µs nominal guard precedes a 1.40 ms write. HIT lasts about 700 µs from write start.
+- **Restart and average six tails** · Through zero or full recharge, each voice retains a separate history
+- **Drive ENV1, ENV2, ENV3, ENV4, ENV5, ENV6, MIX, HIT** · Isolate cables and feed back slow levels
+
+[Compare P116-A with the other versions](/docs/prototype/p116/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Cutting just the predecessor gives local control over rhythmic space.
+
+**Risk** · Wrong neighbour killed at wrap
+
+**Cable path** · On Compact, bring the six ENV leads forward before dropping them past the lower plugs. Check the bend and collar clearance with every lead fitted. On Play dress the shared leads down the left edge. Keep the lower stops free.
+
+**Next rehearsal** · Cable every ENV. Keep DEC1 high and DEC2 low while riding DEC3. Touch DEC1 and CUT1 together, then switch to RING. Reject a brushed fader, a hidden MIX legend or a cut of five instead of six.
+
+#### P116-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CUT1, CUT2, CUT3, CUT4, CUT5, CUT6<small>Schmitt 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DEC1, DEC2, DEC3, DEC4, DEC5, DEC6<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>precision reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ENV1, ENV2, ENV3, ENV4, ENV5, ENV6, MIX<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, guard, six qualified writes, six predecessor dumps<small>5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>ENV1…6 before cable drivers<small>buffered track excitation</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.CUT1 | time.CUT1 | CUT1 | Schmitt 5 V |
+| hands.CUT2 | time.CUT2 | CUT2 | Schmitt 5 V |
+| hands.CUT3 | time.CUT3 | CUT3 | Schmitt 5 V |
+| hands.CUT4 | time.CUT4 | CUT4 | Schmitt 5 V |
+| hands.CUT5 | time.CUT5 | CUT5 | Schmitt 5 V |
+| hands.CUT6 | time.CUT6 | CUT6 | Schmitt 5 V |
+| hands.DEC1 | path.DEC1 | DEC1 | buffered control |
+| hands.DEC2 | path.DEC2 | DEC2 | buffered control |
+| hands.DEC3 | path.DEC3 | DEC3 | buffered control |
+| hands.DEC4 | path.DEC4 | DEC4 | buffered control |
+| hands.DEC5 | path.DEC5 | DEC5 | buffered control |
+| hands.DEC6 | path.DEC6 | DEC6 | buffered control |
+| hands.+REF | path.+REF | +REF | precision reference |
+| path.ENV1 | send.ENV1 | ENV1 | analog level |
+| path.ENV2 | send.ENV2 | ENV2 | analog level |
+| path.ENV3 | send.ENV3 | ENV3 | analog level |
+| path.ENV4 | send.ENV4 | ENV4 | analog level |
+| path.ENV5 | send.ENV5 | ENV5 | analog level |
+| path.ENV6 | send.ENV6 | ENV6 | analog level |
+| path.MIX | send.MIX | MIX | analog level |
+| time.HIT | send.HIT | HIT | gate or pulse |
+| time.STOP, guard, six qualified writes, six predecessor dumps | path.STOP, guard, six qualified writes, six predecessor dumps | STOP, guard, six qualified writes, six predecessor dumps | 5 V logic |
+| send.ENV1…6 before cable drivers | hands.ENV1…6 before cable drivers | ENV1…6 before cable drivers | buffered track excitation |
+
+#### P116-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Full decay** · 1 MΩ × 100 nF × (10+1) = 1.1 s. Linear track, unity buffers, nominal
+- **Loaded overwrite error** · 5000 × (1−d × (1−exp(−1050/(1.401 × d × 105)))) = 10.992929 mV. 0→5 V in 1.05 ms with DEC at zero, d = 990/(990+1.401), 990 kΩ drain, 400 Ω switch, 1001 Ω feed, 105 nF. Before buffer errors
+- **Mean after entry** · (4+0+1)/6 = 0.833333 V. Three contributors, three silent. Second voice cut by third.
+- **C87360 static subtotal** · 5/(20+10) = 0.166667 mA. Hold CLK, RST high together after startup. Leave the +5 V switch contacts open. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 6 × 2.31 = 13.86 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 0 × 0.627 + 0 × 0.063 + 1.1 = 1.1 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 6 × 0.54 + 3 = 15.5 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 48.25 + 1 + 15.5 + 1.1 + 13.86 + 0 + 1.2 + 6 = 86.91 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 48.25 + 8 = 56.25 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude
+
+### P116-B
+
+Alternate soft and loud accents into PEAK. Leave the second voice high and lower the next first voice without touching its slider.
+
+Patch a stepped 1 V then 4 V accent into PEAK. Hold each value through the clock guard. Send odd ENV outputs to bright voices and even ones to dark voices. Raise DEC1 and listen for the quiet tail behind a loud two.
+
+Keep as the dynamics option if a zero accent really clears a previously loud stage.
+
+[Compact · 14 HP](/prototype-data/P116-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P116-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P116-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P116-B-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P116-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P116-B-Play-plugged.svg) · [Cutouts](/prototype-data/P116-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P116-B-Play-print.svg)
+
+Preferred front · Compact. 237 proposed fitted parts. [Expanded CSV](/prototype-data/P116-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P116-B.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read DEC1, DEC2, DEC3, DEC4, DEC5, DEC6, CLK, RST, PEAK** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · 10 ms minimum period. Hold both clock levels ≥2 ms. A 262 µs nominal guard precedes a 1.40 ms write. HIT lasts about 700 µs from write start.
+- **Restart and average six tails** · Through zero or full recharge, each voice retains a separate history
+- **Drive ENV1, ENV2, ENV3, ENV4, ENV5, ENV6, MIX, HIT** · Isolate cables and feed back slow levels
+
+[Compare P116-B with the other versions](/docs/prototype/p116/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A variable attack against untouched tails makes each visit stand out.
+
+**Risk** · Peak feedthrough into old tails
+
+**Cable path** · On Compact, bring the six ENV leads forward before dropping them past the lower plugs. Check the bend and collar clearance with every lead fitted. On Play dress the shared leads down the left edge. Keep the lower stops free.
+
+**Next rehearsal** · Run all six leads and PEAK. Keep DEC2 low and DEC1 high while sweeping DEC3. Reject a snag, a moved PEAK plug or a jump on an older tail when the accent changes.
+
+#### P116-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DEC1, DEC2, DEC3, DEC4, DEC5, DEC6, PEAK<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ENV1, ENV2, ENV3, ENV4, ENV5, ENV6, MIX<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, guard, six qualified writes<small>5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>ENV1…6 before cable drivers<small>buffered track excitation</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.DEC1 | path.DEC1 | DEC1 | buffered control |
+| hands.DEC2 | path.DEC2 | DEC2 | buffered control |
+| hands.DEC3 | path.DEC3 | DEC3 | buffered control |
+| hands.DEC4 | path.DEC4 | DEC4 | buffered control |
+| hands.DEC5 | path.DEC5 | DEC5 | buffered control |
+| hands.DEC6 | path.DEC6 | DEC6 | buffered control |
+| hands.PEAK | path.PEAK | PEAK | buffered control |
+| path.ENV1 | send.ENV1 | ENV1 | analog level |
+| path.ENV2 | send.ENV2 | ENV2 | analog level |
+| path.ENV3 | send.ENV3 | ENV3 | analog level |
+| path.ENV4 | send.ENV4 | ENV4 | analog level |
+| path.ENV5 | send.ENV5 | ENV5 | analog level |
+| path.ENV6 | send.ENV6 | ENV6 | analog level |
+| path.MIX | send.MIX | MIX | analog level |
+| time.HIT | send.HIT | HIT | gate or pulse |
+| time.STOP, guard, six qualified writes | path.STOP, guard, six qualified writes | STOP, guard, six qualified writes | 5 V logic |
+| send.ENV1…6 before cable drivers | hands.ENV1…6 before cable drivers | ENV1…6 before cable drivers | buffered track excitation |
+
+#### P116-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Full decay** · 1 MΩ × 100 nF × (10+1) = 1.1 s. Linear track, unity buffers, nominal
+- **Loaded overwrite error** · 5000 × (1−d × (1−exp(−1050/(1.401 × d × 105)))) = 10.992929 mV. 0→5 V in 1.05 ms with DEC at zero, d = 990/(990+1.401), 990 kΩ drain, 400 Ω switch, 1001 Ω feed, 105 nF. Before buffer errors
+- **Mean after entry** · (4+3+1)/6 = 1.333333 V. Three contributors, three silent. Illustrative buffered levels.
+- **C87360 static subtotal** · 5/(20+10) = 0.166667 mA. Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 6 × 2.31 = 13.86 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 0 × 0.627 + 0 × 0.063 + 1.1 = 1.1 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 0 × 0.54 + 3 = 12.26 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 48.2 + 1 + 12.26 + 1.1 + 13.86 + 0 + 1.2 + 6 = 83.62 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 48.2 + 8 = 56.2 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude

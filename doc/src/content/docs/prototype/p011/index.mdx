@@ -1,0 +1,302 @@
+---
+title: "P011 · Elastic Offbeat"
+description: "Patch DOWN to a kick and UP to a rim. Sweep LATE with MOVE empty."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P128 · Treadle](/docs/prototype/p128/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P011-Core
+
+Patch DOWN to a kick and UP to a rim. Sweep LATE with MOVE empty.
+
+Send DOWN to a kick and UP to a rim. Set RATE to two beats a second. Leave MOVE empty and step LATE from a quarter through halfway to three quarters. Listen for one rim about 125, 250 then 375 ms after the next kick. Push almost to the next kick, then bring DEPTH to its click before adding MOVE.
+
+Choose Core to rehearse a repeatable two-hit feel before introducing A’s alternation. A late edit can miss the sampling window. Listen through the next cycle before correcting.
+
+[Compact · 7 HP](/prototype-data/P011-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P011-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P011-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P011-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P011-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P011-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P011-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P011-Core-Play-print.svg)
+
+Preferred front · Compact. 187 proposed fitted parts. [Expanded CSV](/prototype-data/P011-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P011-Core.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read RATE, LATE, DEPTH, MOVE, RESET** · Condition patch inputs and isolate wipers
+- **Start one erase aperture per beat and allow only one displaced hit** · After a boundary, hold the new target during erase. UP fires once between the floor and ceiling. PAIR combines the two pulses.
+- **Displace the second drum while maintaining the first** · Integrate a tempo current, sample a displaced threshold and remember its first crossing.
+- **Drive DOWN, UP, PAIR, RAMP** · Isolate each patch load
+
+[Compare P011-Core with the other versions](/docs/prototype/p011/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Displacing just the answer preserves a clear pulse under one finger.
+
+**Risk** · A live threshold could lose a stroke or retrigger a drum.
+
+**Cable path** · Dress the left stack straight down, top to foot in this order — RESET, MOVE, DOWN, UP, PAIR, RAMP.
+
+**Next rehearsal** · Ride LATE and turn DEPTH with another finger. Check both extremes with RAMP and PAIR patched too. Reject a brushed RATE or a calibrated DOWN interval that shifts by 1 ms or more.
+
+#### P011-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MOVE<small>buffered external voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>negMove<small>inverting track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE, LATE, DEPTH<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>DOWN, UP, PAIR<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>RAMP<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>full, passed, lateEnough, latest<small>pulled collectors</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>erase, STOP, enabled slope<small>5 V gates</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| hands.MOVE | path.MOVE | MOVE | buffered external voltage |
+| path.negMove | hands.negMove | negMove | inverting track drive |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.RATE | path.RATE | RATE | buffered settings |
+| hands.LATE | path.LATE | LATE | buffered settings |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered settings |
+| time.DOWN | send.DOWN | DOWN | 5 V logic |
+| time.UP | send.UP | UP | 5 V logic |
+| time.PAIR | send.PAIR | PAIR | 5 V logic |
+| path.RAMP | send.RAMP | RAMP | analog voltage |
+| path.full, passed, lateEnough, latest | time.full, passed, lateEnough, latest | full, passed, lateEnough, latest | pulled collectors |
+| time.erase, STOP, enabled slope | path.erase, STOP, enabled slope | erase, STOP, enabled slope | 5 V gates |
+
+#### P011-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Midpoint delay** · 1.54 + (500 − 1.54) × 0.5 = 250.77 ms. Nominal erase, stopped ramp during erase
+- **Lamp allowance** · 2 × 2.42 = 4.84 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 2 × 0.625 + 0 × 0.063 + 1.1 = 2.35 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 1 × 1.13 + 4 × 0.54 + 2 = 12.29 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 36.1 + 3 + 12.29 + 2.35 + 4.84 + 0 + 1.2 + 6 = 65.78 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 36.1 + 8 = 44.1 mA. Dual-supply packages plus inversion and sinking allowance
+
+### P011-A
+
+Put alternating snares ahead of and behind centre. Set both positions halfway and patch a steady +1 V MOVE.
+
+Patch DOWN to a low drum and UP to a snare. At 2 Hz put LATE and EVEN halfway, feed +1 V to MOVE and turn DEPTH fully positive. Expect the snare at 70% then 30% of successive cycles. Reset to hear the late stroke first. Reverse DEPTH to exchange the two pushes.
+
+Pick A when two consecutive bars need opposite answers to the same modulation. Core moves both alike. Check the handoff between sampling and the parity change.
+
+[Compact · 9 HP](/prototype-data/P011-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P011-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P011-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P011-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P011-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P011-A-Play-plugged.svg) · [Cutouts](/prototype-data/P011-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P011-A-Play-print.svg)
+
+Preferred front · Compact. 209 proposed fitted parts. [Expanded CSV](/prototype-data/P011-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P011-A.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read RATE, LATE, DEPTH, MOVE, RESET, EVEN** · Condition patch inputs and isolate wipers
+- **Start one erase aperture per beat and allow only one displaced hit** · After a boundary, hold the new target during erase. UP fires once between the floor and ceiling. PAIR combines the two pulses. Cycle one reads LATE plus signed MOVE. Cycle two reads EVEN minus signed MOVE. Toggle parity after sampling, reset to odd.
+- **Displace the second drum while maintaining the first** · Integrate a tempo current, sample a displaced threshold and remember its first crossing.
+- **Drive DOWN, UP, PAIR, RAMP** · Isolate each patch load
+
+[Compare P011-A with the other versions](/docs/prototype/p011/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Alternating pushes earn space if the second hand can leave tempo alone.
+
+**Risk** · A parity race could select the same lane twice.
+
+**Cable path** · Dress the left stack straight down, top to foot in this order — RESET, MOVE, PAIR, DOWN, UP, RAMP.
+
+**Next rehearsal** · Spread two fingers over LATE and EVEN. Trade heights while watching RATE. Return to equal heights and reset after an even beat. Reject a tempo nudge, wrong first side or repeated UP.
+
+#### P011-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MOVE<small>buffered external voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>negMove<small>inverting track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE, LATE, DEPTH, EVEN<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>DOWN, UP, PAIR<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>RAMP<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>even and complement<small>5 V parity</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>full, passed, lateEnough, latest<small>pulled collectors</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>erase, STOP, enabled slope<small>5 V gates</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| hands.MOVE | path.MOVE | MOVE | buffered external voltage |
+| path.negMove | hands.negMove | negMove | inverting track drive |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.RATE | path.RATE | RATE | buffered settings |
+| hands.LATE | path.LATE | LATE | buffered settings |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered settings |
+| hands.EVEN | path.EVEN | EVEN | buffered settings |
+| time.DOWN | send.DOWN | DOWN | 5 V logic |
+| time.UP | send.UP | UP | 5 V logic |
+| time.PAIR | send.PAIR | PAIR | 5 V logic |
+| path.RAMP | send.RAMP | RAMP | analog voltage |
+| time.even and complement | path.even and complement | even and complement | 5 V parity |
+| path.full, passed, lateEnough, latest | time.full, passed, lateEnough, latest | full, passed, lateEnough, latest | pulled collectors |
+| time.erase, STOP, enabled slope | path.erase, STOP, enabled slope | erase, STOP, enabled slope | 5 V gates |
+
+#### P011-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Even target** · (2.5 − 1) / 5 × 100 = 30 %. Positive unity depth and settled wipers
+- **Lamp allowance** · 3 × 2.42 = 7.26 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 3 × 0.625 + 0 × 0.063 + 1.1 = 2.975 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 1 × 1.13 + 4 × 0.54 + 2 = 12.29 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 42.15 + 3 + 12.29 + 2.975 + 7.26 + 0 + 1.2 + 6 = 74.875 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 42.15 + 8 = 50.15 mA. Dual-supply packages plus inversion and sinking allowance
+
+### P011-B
+
+Drive a swept filter from RAMP and a drum from UP. Follow a 400 ms clock with a 500 ms interval.
+
+Clock SYNC at 400 ms, send DOWN and UP to separate drums and RAMP to a filter. Set LATE to three quarters and centre DEPTH. Lengthen one cycle to 500 ms. Listen for UP about 301 ms into it as RAMP crosses 3.75 V. Shorten the next cycle to 200 ms to cancel its pending hit.
+
+Choose B over the free pair to borrow a drummer’s preceding interval. A connected silent clock can leave the ramp at maximum. RATE only sets the unpatched speed.
+
+[Compact · 7 HP](/prototype-data/P011-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P011-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P011-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P011-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P011-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P011-B-Play-plugged.svg) · [Cutouts](/prototype-data/P011-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P011-B-Play-print.svg)
+
+Preferred front · Compact. 271 proposed fitted parts. [Expanded CSV](/prototype-data/P011-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P011-B.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read RATE, LATE, DEPTH, MOVE, RESET, SYNC** · Condition patch inputs and isolate wipers
+- **Start one erase aperture per beat and allow only one displaced hit** · After a boundary, hold the new target during erase. UP fires once between the floor and ceiling. PAIR combines the two pulses. SYNC replaces the internal clock. A DOWN freezes elapsed time for capture. RAMP and UP share the resulting normalized phase. A shortened cycle cancels an unfired UP. If a clock is missing the sweep reaches full scale and only one UP may sound.
+- **Displace the second drum while maintaining the first** · Time each interval with fixed current. Divide elapsed voltage by the last valid height, then compare that normalized sweep to a held position.
+- **Drive DOWN, UP, PAIR, RAMP** · Isolate each patch load
+
+[Compare P011-B with the other versions](/docs/prototype/p011/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Following the last cycle can misplace the answer after a sudden tempo cut.
+
+**Risk** · A saturated previous ramp loses its timing information.
+
+**Cable path** · Dress the left stack straight down, top to foot in this order — RESET, SYNC, MOVE, DOWN, UP, PAIR, RAMP.
+
+**Next rehearsal** · Hold the SYNC lead down, turn DEPTH as LATE travels and check that RATE is undisturbed. Unpatch SYNC to check free speed. Reject a second hit or a fresh period learned from a long timeout.
+
+#### P011-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MOVE<small>buffered external voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>negMove<small>inverting track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET, SYNC<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE, LATE, DEPTH<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>DOWN, UP, PAIR<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>RAMP<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>tick via normalLimit<small>protected internal clock</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>tick, sample, history, expired, run and denominator guards<small>5 V phases</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>timeout, longEnough, safeU, pastPeak<small>period limits</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>full, passed, lateEnough, latest<small>pulled collectors</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>erase, STOP, enabled slope<small>5 V gates</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| hands.MOVE | path.MOVE | MOVE | buffered external voltage |
+| path.negMove | hands.negMove | negMove | inverting track drive |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.SYNC | time.SYNC | SYNC | 5 V receiver |
+| hands.RATE | path.RATE | RATE | buffered settings |
+| hands.LATE | path.LATE | LATE | buffered settings |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered settings |
+| time.DOWN | send.DOWN | DOWN | 5 V logic |
+| time.UP | send.UP | UP | 5 V logic |
+| time.PAIR | send.PAIR | PAIR | 5 V logic |
+| path.RAMP | send.RAMP | RAMP | analog voltage |
+| time.tick via normalLimit | hands.tick via normalLimit | tick via normalLimit | protected internal clock |
+| time.tick, sample, history, expired, run and denominator guards | path.tick, sample, history, expired, run and denominator guards | tick, sample, history, expired, run and denominator guards | 5 V phases |
+| path.timeout, longEnough, safeU, pastPeak | time.timeout, longEnough, safeU, pastPeak | timeout, longEnough, safeU, pastPeak | period limits |
+| path.full, passed, lateEnough, latest | time.full, passed, lateEnough, latest | full, passed, lateEnough, latest | pulled collectors |
+| time.erase, STOP, enabled slope | path.erase, STOP, enabled slope | erase, STOP, enabled slope | 5 V gates |
+
+#### P011-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **RAMP at UP** · 5 × &#91;(.30077175 − .003087) / (.400 − .003087)&#93; = 3.75 V. Zero modulation, shared phase, ideal hold and divider
+- **Lamp allowance** · 2 × 2.42 = 4.84 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 2 × 0.625 + 0 × 0.063 + 1.1 = 2.35 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 8 × 0.54 + 2 = 15.58 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 60.25 + 5 + 15.58 + 2.35 + 4.84 + 0 + 1.2 + 6 = 95.22 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 60.25 + 8 = 68.25 mA. Dual-supply packages plus inversion and sinking allowance

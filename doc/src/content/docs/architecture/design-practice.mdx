@@ -8,6 +8,12 @@ sidebar_position: 6
 
 All lessons come from drawings, data sheets and simulation. No board exists yet, so nothing here is measured. When the first boards are tested, their results belong here too.
 
+## Count the events a jack must carry
+
+Draw requested times before choosing a pulse width. [Hem](/docs/prototype/p110/) asks NEXT to rise at every handoff. With clocks at 0, 500 and 750 ms, a cut at 500 ms followed by a fade fraction of 0.999 asks for another rise at 500.5 ms. A proposed 2 ms high and 1 ms low cannot do that. Full travel can put both rises at exactly 500 ms. A shorter pulse still fails there.
+
+Keep both requests in the trace. Merging them loses a count and delaying one changes the rhythm. The concept stays on hold for this decision across Core, LOCK and PAIR. This is a calculated counterexample. No timing test has run.
+
 ## Circuits
 
 ### Compare an old circuit with the data sheets before you reuse it

@@ -1,0 +1,366 @@
+---
+title: "P085 · Queue Mixer"
+description: "Hold three keys, release A then B, and listen for each already-held successor."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P017 · Rested Voices](/docs/prototype/p017/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P085-Core
+
+Hold three keys, release A then B, and listen for each already-held successor.
+
+Match B and C by their caps. Keep a finger on BED as you change ORDER, then guard FADE during a second throw. Glance at BUSY on an external gate monitor.
+
+Start with Core to hear each policy change immediately. Unlike LOCK it always follows current extended requests, even during a fade.
+
+[Compact · 10 HP](/prototype-data/P085-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P085-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P085-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P085-Core-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P085-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P085-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P085-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P085-Core-Play-print.svg)
+
+Preferred front · Compact. 263 proposed fitted parts. [Expanded CSV](/prototype-data/P085-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P085-Core.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read A, B, C, BED, HOLD, FADE, ORDER, INA, INB, INC, KEYA, KEYB, KEYC** · Ground unused tips except named switched normals
+- **Attenuate lower-priority tracks while a key owns the mix** · Extend each key before arbitration. Winners keep their fader setting. Non-winners fade down toward BED and return independently. Level logic re-evaluates all enabled requests including during release tails. ORDER changes priority without waiting for idle.
+- **Drive SUM, BUSY** · Dedicated isolated outputs
+- **Resolve ORDER** · Schmitt qualification before switching
+
+[Compare P085-Core with the other versions](/docs/prototype/p085/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Priority mixing protects balances if the winner stays legible behind keys.
+
+**Risk** · Edge arbitration would lose B when A expires.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow KEYA → KEYB → KEYC → SUM → INA → INB → INC → BUSY.
+
+**Next rehearsal** · Fill all six inputs and both outputs. Reject a hidden priority marking, any shift in HOLD or FADE or a missing successor. A long release tail can imitate a stuck key.
+
+#### P085-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>winner, idle and speed enables<small>0/5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>Avalid Bvalid Cvalid slow<small>pulled up decisions</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SUM driver, BUSY driver<small>protected source</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>A, B, GND, C, BED, GND, HOLD, FADE, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ORDERRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INA, INB, GND, INC, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>KEYA, KEYB, GND, KEYC, GND<small>gate</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>SUM, GND<small>audio</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>BUSY, GND<small>logic</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.winner, idle and speed enables | path.winner, idle and speed enables | winner, idle and speed enables | 0/5 V logic |
+| path.Avalid Bvalid Cvalid slow | time.Avalid Bvalid Cvalid slow | Avalid Bvalid Cvalid slow | pulled up decisions |
+| hands.SUM driver | send.SUM driver | SUM driver | protected source |
+| hands.BUSY driver | send.BUSY driver | BUSY driver | protected source |
+| hands.A | path.A | A | buffered track |
+| hands.B | path.B | B | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.C | path.C | C | buffered track |
+| hands.BED | path.BED | BED | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.HOLD | path.HOLD | HOLD | buffered track |
+| hands.FADE | path.FADE | FADE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.ORDERRC | time.ORDERRC | ORDERRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+| hands.INA | path.INA | INA | audio or CV |
+| hands.INB | path.INB | INB | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.INC | path.INC | INC | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.KEYA | path.KEYA | KEYA | gate |
+| hands.KEYB | path.KEYB | KEYB | gate |
+| hands.GND | path.GND | GND | gate |
+| hands.KEYC | path.KEYC | KEYC | gate |
+| hands.GND | path.GND | GND | gate |
+| path.SUM | hands.SUM | SUM | audio |
+| path.GND | hands.GND | GND | audio |
+| time.BUSY | hands.BUSY | BUSY | logic |
+| time.GND | hands.GND | GND | logic |
+
+#### P085-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Minimum tail** · 100 × ln(4.976 / (2.917−0.021)) = 54.13 ms. Charged 100 nF, 1 MΩ, falling threshold with high feedback
+- **Lamp drive** · 4 × 2.31 = 9.24 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 3.648 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 2 × 6 + 8 × 3 + 2 × 8 + 3 × 0.05 = 52.15 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Minimum regulator load** · 4.75 × (1/4.7 + 1/51) / 1.02 − 0.05 = 1.0321 mA. Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls
+- **Maximum regulator load** · 1.25 + 2 + 0.54 × 1 + 1.14 × 3 + 0.62 = 7.83 mA. Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted
+- **5 V regulator input** · 7 + maximum load = 14.83 mA. Includes bias allowance, excludes power-up
+- **Minimum regulator supply** · 11.3 − 0.102 × input current in mA = 9.7873 V. 100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output
+- **Regulator dissipation** · 12 × 7 + 7.25 × maximum load = 140.7675 mW. At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 3.2 + 8 = 92.268 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 61.15 mA. 8 mA signal reserve and 1 mA for negative reference distribution
+
+### P085-A
+
+Lock B in the foreground while requesting A and reversing ORDER.
+
+Set short HOLD and fast FADE. Match B and C, brace BED and flip ORDER during LOCK. Watch BUSY and check FADE by touch during a second reversal.
+
+Keep A to freeze a verse while cueing the next one. It holds the requests and order together. BUSY alone cannot identify the frozen winner.
+
+[Compact · 11 HP](/prototype-data/P085-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P085-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P085-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P085-A-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P085-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P085-A-Play-plugged.svg) · [Cutouts](/prototype-data/P085-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P085-A-Play-print.svg)
+
+Preferred front · Compact. 301 proposed fitted parts. [Expanded CSV](/prototype-data/P085-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P085-A.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read A, B, C, BED, HOLD, FADE, ORDER, INA, INB, INC, KEYA, KEYB, KEYC, LOCK** · Ground unused tips except named switched normals
+- **Attenuate lower-priority tracks while a key owns the mix** · Extend each key before arbitration. Winners keep their fader setting. Non-winners fade down toward BED and return independently. LOCK freezes the sampled request set and order together. Release uses current extended requests. A cold start under LOCK holds silence of the key bank, with dry faders live.
+- **Drive SUM, BUSY** · Dedicated isolated outputs
+- **Resolve ORDER** · Schmitt qualification before switching
+
+[Compare P085-A with the other versions](/docs/prototype/p085/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Freezing needs a predictable release when several requests accumulate.
+
+**Risk** · A switch outside the snapshot can change the winner during lock.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow KEYA → KEYB → KEYC → SUM → INA → INB → INC → BUSY → LOCK.
+
+**Next rehearsal** · Plug every key plus LOCK. Reject loss of the state labels, a disturbed timing setting or an early handover. Repeat after a cold start with LOCK high to expose a stale winner.
+
+#### P085-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>winner, idle and speed enables<small>0/5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>Avalid Bvalid Cvalid slow<small>pulled up decisions</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SUM driver, BUSY driver<small>protected source</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>A, B, GND, C, BED, GND, HOLD, FADE, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ORDERRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INA, INB, GND, INC, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>KEYA, KEYB, GND, KEYC, GND<small>gate</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>SUM, GND<small>audio</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>BUSY, GND<small>logic</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LOCK, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.winner, idle and speed enables | path.winner, idle and speed enables | winner, idle and speed enables | 0/5 V logic |
+| path.Avalid Bvalid Cvalid slow | time.Avalid Bvalid Cvalid slow | Avalid Bvalid Cvalid slow | pulled up decisions |
+| hands.SUM driver | send.SUM driver | SUM driver | protected source |
+| hands.BUSY driver | send.BUSY driver | BUSY driver | protected source |
+| hands.A | path.A | A | buffered track |
+| hands.B | path.B | B | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.C | path.C | C | buffered track |
+| hands.BED | path.BED | BED | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.HOLD | path.HOLD | HOLD | buffered track |
+| hands.FADE | path.FADE | FADE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.ORDERRC | time.ORDERRC | ORDERRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+| hands.INA | path.INA | INA | audio or CV |
+| hands.INB | path.INB | INB | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.INC | path.INC | INC | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.KEYA | path.KEYA | KEYA | gate |
+| hands.KEYB | path.KEYB | KEYB | gate |
+| hands.GND | path.GND | GND | gate |
+| hands.KEYC | path.KEYC | KEYC | gate |
+| hands.GND | path.GND | GND | gate |
+| path.SUM | hands.SUM | SUM | audio |
+| path.GND | hands.GND | GND | audio |
+| time.BUSY | hands.BUSY | BUSY | logic |
+| time.GND | hands.GND | GND | logic |
+| hands.LOCK | time.LOCK | LOCK | gate |
+| hands.GND | time.GND | GND | gate |
+
+#### P085-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Snapshot interval** · 2 × 51 kΩ × 10 nF × ln(2) = 0.70701 ms. Illustrative Schmitt thresholds at one and two thirds supply
+- **Lamp drive** · 4 × 2.31 = 9.24 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 3.648 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 2 × 6 + 8 × 3 + 2 × 8 + 3 × 0.05 = 52.15 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Minimum regulator load** · 4.75 × (1/4.7 + 1/51) / 1.02 − 0.05 = 1.0321 mA. Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls
+- **Maximum regulator load** · 1.25 + 2 + 0.54 × 1 + 1.14 × 4 + 0.62 = 8.97 mA. Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted
+- **5 V regulator input** · 7 + maximum load = 15.97 mA. Includes bias allowance, excludes power-up
+- **Minimum regulator supply** · 11.3 − 0.102 × input current in mA = 9.6711 V. 100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output
+- **Regulator dissipation** · 12 × 7 + 7.25 × maximum load = 149.0325 mW. At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 3.2 + 8 = 93.408 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 61.15 mA. 8 mA signal reserve and 1 mA for negative reference distribution
+
+### P085-B
+
+Crossfade priority while monitoring the sum of audible and withheld material.
+
+Set HOLD short. Balance B and C, turn ORDER under a steady BED finger and guard FADE on the return throw. Watch BUSY while listening for the complementary fade.
+
+Pick B to send the background to its own effect. Core would discard that portion. Raising BED reduces what REST can deliver.
+
+[Compact · 11 HP](/prototype-data/P085-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P085-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P085-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P085-B-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P085-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P085-B-Play-plugged.svg) · [Cutouts](/prototype-data/P085-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P085-B-Play-print.svg)
+
+Preferred front · Compact. 279 proposed fitted parts. [Expanded CSV](/prototype-data/P085-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P085-B.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read A, B, C, BED, HOLD, FADE, ORDER, INA, INB, INC, KEYA, KEYB, KEYC** · Ground unused tips except named switched normals
+- **Attenuate lower-priority tracks while a key owns the mix** · Extend each key before arbitration. Winners keep their fader setting. Non-winners fade down toward BED and return independently. REST subtracts the buffered SUM before its output limit from a separate all-track sum at the same scale.
+- **Drive SUM, BUSY, REST** · Dedicated isolated outputs
+- **Resolve ORDER** · Schmitt qualification before switching
+
+[Compare P085-B with the other versions](/docs/prototype/p085/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Rejected portions become a second mix instead of disappearing.
+
+**Risk** · A second independent slew bank would leak or lose audio during handover.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow KEYA → KEYB → KEYC → SUM → INA → INB → INC → BUSY → REST.
+
+**Next rehearsal** · Populate all three pairs and all outputs. Reject a bumped time dial, a concealed ORDER or a dip in the reconstructed mix. Check matching before blaming the fade.
+
+#### P085-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>winner, idle and speed enables<small>0/5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>Avalid Bvalid Cvalid slow<small>pulled up decisions</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SUM driver, BUSY driver, REST driver<small>protected source</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>A, B, GND, C, BED, GND, HOLD, FADE, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ORDERRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INA, INB, GND, INC, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>KEYA, KEYB, GND, KEYC, GND<small>gate</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>SUM, REST, GND<small>audio</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>BUSY, GND<small>logic</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.winner, idle and speed enables | path.winner, idle and speed enables | winner, idle and speed enables | 0/5 V logic |
+| path.Avalid Bvalid Cvalid slow | time.Avalid Bvalid Cvalid slow | Avalid Bvalid Cvalid slow | pulled up decisions |
+| hands.SUM driver | send.SUM driver | SUM driver | protected source |
+| hands.BUSY driver | send.BUSY driver | BUSY driver | protected source |
+| hands.REST driver | send.REST driver | REST driver | protected source |
+| hands.A | path.A | A | buffered track |
+| hands.B | path.B | B | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.C | path.C | C | buffered track |
+| hands.BED | path.BED | BED | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.HOLD | path.HOLD | HOLD | buffered track |
+| hands.FADE | path.FADE | FADE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.ORDERRC | time.ORDERRC | ORDERRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+| hands.INA | path.INA | INA | audio or CV |
+| hands.INB | path.INB | INB | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.INC | path.INC | INC | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.KEYA | path.KEYA | KEYA | gate |
+| hands.KEYB | path.KEYB | KEYB | gate |
+| hands.GND | path.GND | GND | gate |
+| hands.KEYC | path.KEYC | KEYC | gate |
+| hands.GND | path.GND | GND | gate |
+| path.SUM | hands.SUM | SUM | audio |
+| path.REST | hands.REST | REST | audio |
+| path.GND | hands.GND | GND | audio |
+| time.BUSY | hands.BUSY | BUSY | logic |
+| time.GND | hands.GND | GND | logic |
+
+#### P085-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Two fully suppressed equal tracks** · 2 × 20/51 = 0.78431 V peak. In-phase 1 V copies, ideal cell matching
+- **Lamp drive** · 4 × 2.31 = 9.24 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 3.648 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 2 × 6 + 9 × 3 + 2 × 8 + 3 × 0.05 = 55.15 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Minimum regulator load** · 4.75 × (1/4.7 + 1/51) / 1.02 − 0.05 = 1.0321 mA. Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls
+- **Maximum regulator load** · 1.25 + 2 + 0.54 × 1 + 1.14 × 3 + 0.62 = 7.83 mA. Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted
+- **5 V regulator input** · 7 + maximum load = 14.83 mA. Includes bias allowance, excludes power-up
+- **Minimum regulator supply** · 11.3 − 0.102 × input current in mA = 9.7873 V. 100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output
+- **Regulator dissipation** · 12 × 7 + 7.25 × maximum load = 140.7675 mW. At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 3.2 + 8 = 95.268 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 64.15 mA. 8 mA signal reserve and 1 mA for negative reference distribution

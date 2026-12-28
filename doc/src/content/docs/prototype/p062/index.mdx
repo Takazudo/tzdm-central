@@ -1,0 +1,272 @@
+---
+title: "P062 · Two-finger Spread"
+description: "Raise two voices together, then exchange finger heights around the same middle note."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P061 · Fader Velocity](/docs/prototype/p061/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P062-Core
+
+Raise two voices together, then exchange finger heights around the same middle note.
+
+Patch MID to cutoff, GAP to stereo width and LEAD to a voice switch. Set WIDTH halfway and SHIFT to zero. Lift both fingers together, then open the interval evenly. Exchange 1 V and 4 V with two fingers. Listen for a fixed tone centre, narrowing then widening space and one switch.
+
+Shortlist for one-hand stereo control if equal-height crossing works with the intended caps.
+
+[Compact · 7 HP](/prototype-data/P062-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P062-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P062-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P062-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P062-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P062-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P062-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P062-Core-Play-print.svg)
+
+Preferred front · Compact. 116 proposed fitted parts. [Expanded CSV](/prototype-data/P062-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P062-Core.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF, 5V** · Reverse isolation and separate current protection
+- **Condition WIDTH, LEFT, RIGHT, SHIFT** · Follow local wipers and read grounded input normals
+- **Compare the two fingers** · R is the effective right position. MID = (LEFT + R)/2 + SHIFT. WIDTH multiplies the magnitude of R − LEFT. LEAD compares the two before SHIFT or WIDTH. At equality GAP touches zero. The last leader survives until the other fader wins by the hysteresis margin.
+- **Drive MID, GAP, LEAD** · Sense the actual tip at low frequency
+
+[Compare P062-Core with the other versions](/docs/prototype/p062/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Two fingers can transpose and spread voices in one motion.
+
+**Risk** · Contact noise produces double leadership changes.
+
+**Cable path** · Take SHIFT down the left seam and the MID, GAP and LEAD fan below the fingers.
+
+**Next rehearsal** · Fill all sockets. Slide together, split and reverse the order at equal height without releasing either cap. Reject a lifted finger, displaced MID or repeated LEAD edges.
+
+#### P062-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply and reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH<small>local control to GAP</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>absolute, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEFT, RIGHT, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SHIFT, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MID, GND<small>CV to MID</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LEAD, GND<small>CV to LEAD</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply and reference |
+| hands.WIDTH | send.WIDTH | WIDTH | local control to GAP |
+| path.absolute | hands.absolute | absolute | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| hands.LEFT | path.LEFT | LEFT | control voltage |
+| hands.RIGHT | path.RIGHT | RIGHT | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.MID | send.MID | MID | CV to MID |
+| path.GND | send.GND | GND | CV to MID |
+| path.LEAD | send.LEAD | LEAD | CV to LEAD |
+| path.GND | send.GND | GND | CV to LEAD |
+
+#### P062-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Ideal upward decision** · 10 kΩ / 1 MΩ × (2.5 − 0) = 25 mV. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 2 × 2.31 = 4.62 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 2.524 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 42.0 mA. Standing current allowance including parked sections
+- **Regulator feed** · 7 + 3 + 1.2 per comparator IC = 11.2 mA. Includes logic, divider and collector loads. Measure switching spikes
+- **Regulator heat** · 6.3 × (feed − 7) + 11.3 × 7 = 105.56 mW. Ignore feed drop for dissipation
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 70.544 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 55.62 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve
+
+### P062-A
+
+Send GAP to a bipolar pan input and pass the right finger below the left one.
+
+Send GAP to bipolar pan, MID to filter pitch and LEAD to a gate indicator. Set WIDTH halfway. Cross the fingers once in ABS and repeat in R−L after settling. The image should rebound in ABS and pass through centre in R−L while the lead hand changes.
+
+Prefer for a bipolar destination once switch transients are acceptable.
+
+[Compact · 7 HP](/prototype-data/P062-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P062-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P062-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P062-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P062-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P062-A-Play-plugged.svg) · [Cutouts](/prototype-data/P062-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P062-A-Play-print.svg)
+
+Preferred front · Compact. 120 proposed fitted parts. [Expanded CSV](/prototype-data/P062-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P062-A.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF, 5V** · Reverse isolation and separate current protection
+- **Condition WIDTH, LEFT, RIGHT, SHIFT, SIGN** · Follow local wipers and read grounded input normals
+- **Compare the two fingers** · R is the effective right position. MID = (LEFT + R)/2 + SHIFT. WIDTH multiplies the magnitude of R − LEFT. LEAD compares the two before SHIFT or WIDTH. ABS routes magnitude. R−L routes difference before WIDTH without switching MID or LEAD.
+- **Drive MID, GAP, LEAD** · Sense the actual tip at low frequency
+
+[Compare P062-A with the other versions](/docs/prototype/p062/?variant=A&compare=variants&view=plugged)
+
+**Advance** · A signed gap makes the moment of crossing meaningful without another cable.
+
+**Risk** · A contact opening can briefly pull the signed interval toward zero.
+
+**Cable path** · Take SHIFT down the left seam and the MID, GAP and LEAD fan below the fingers.
+
+**Next rehearsal** · Cable SHIFT and all outputs. Sweep together, split and swap heights in each switch state. Reject contact loss or a hidden state name. Leave 40 ms after switching and verify MID is unchanged.
+
+#### P062-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply and reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH<small>local control to GAP</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEFT, RIGHT, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SHIFT, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MID, GND<small>CV to MID</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LEAD, GND<small>CV to LEAD</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>absolute, difference, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply and reference |
+| hands.WIDTH | send.WIDTH | WIDTH | local control to GAP |
+| hands.LEFT | path.LEFT | LEFT | control voltage |
+| hands.RIGHT | path.RIGHT | RIGHT | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.MID | send.MID | MID | CV to MID |
+| path.GND | send.GND | GND | CV to MID |
+| path.LEAD | send.LEAD | LEAD | CV to LEAD |
+| path.GND | send.GND | GND | CV to LEAD |
+| path.absolute | hands.absolute | absolute | buffered track or switch source |
+| path.difference | hands.difference | difference | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+
+#### P062-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loaded signed gap** · −3 × 0.5 × 1000/1001.5 = -1.49775 V. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 2 × 2.31 = 4.62 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 2.524 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 42.0 mA. Standing current allowance including parked sections
+- **Regulator feed** · 7 + 3 + 1.2 per comparator IC = 11.2 mA. Includes logic, divider and collector loads. Measure switching spikes
+- **Regulator heat** · 6.3 × (feed − 7) + 11.3 × 7 = 105.56 mW. Ignore feed drop for dissipation
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 70.544 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 55.62 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve
+
+### P062-B
+
+Hold both fingers steady and let a second controller pull the right note through the left.
+
+Feed a slow ±1 V triangle to RCV, MID to cutoff, GAP to resonance and LEAD to a mute. Set SHIFT at zero and WIDTH low. Hold both fingers halfway. Turn AMT from its click toward positive and then negative. The lead changes half-cycle and MID moves at half the displaced voltage.
+
+Keep for duets with a slow modulator if the centre error can be trimmed within the playing tolerance.
+
+[Compact · 8 HP](/prototype-data/P062-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P062-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P062-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P062-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P062-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P062-B-Play-plugged.svg) · [Cutouts](/prototype-data/P062-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P062-B-Play-print.svg)
+
+Preferred front · Compact. 136 proposed fitted parts. [Expanded CSV](/prototype-data/P062-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P062-B.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF, 5V** · Reverse isolation and separate current protection
+- **Condition WIDTH, LEFT, RIGHT, SHIFT, RCV, AMT** · Follow local wipers and read grounded input normals
+- **Compare the two fingers** · R is the effective right position. MID = (LEFT + R)/2 + SHIFT. WIDTH multiplies the magnitude of R − LEFT. LEAD compares the two before SHIFT or WIDTH. R = RIGHT + AMT × RCV. The displaced position reaches all three calculations together. The click aims to remove RCV.
+- **Drive MID, GAP, LEAD** · Sense the actual tip at low frequency
+
+[Compare P062-B with the other versions](/docs/prototype/p062/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · External displacement risks hiding the true crossing from the playing hand.
+
+**Risk** · A mechanical centre error can flip LEAD on equal fingers.
+
+**Cable path** · Take SHIFT down the left seam and the MID, GAP and LEAD fan below the fingers.
+
+**Next rehearsal** · Plug both inputs and three outputs. At the click lift together, split and exchange heights. Repeat with RCV active. Reject cable contact or a LEAD change driven by RCV at the intended null.
+
+#### P062-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply and reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH<small>local control to GAP</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>absolute, opposite, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEFT, RIGHT, GND, AMT, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SHIFT, RCV, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MID, GND<small>CV to MID</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LEAD, GND<small>CV to LEAD</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply and reference |
+| hands.WIDTH | send.WIDTH | WIDTH | local control to GAP |
+| path.absolute | hands.absolute | absolute | buffered track or switch source |
+| path.opposite | hands.opposite | opposite | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| hands.LEFT | path.LEFT | LEFT | control voltage |
+| hands.RIGHT | path.RIGHT | RIGHT | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.AMT | path.AMT | AMT | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered CV |
+| hands.RCV | path.RCV | RCV | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.MID | send.MID | MID | CV to MID |
+| path.GND | send.GND | GND | CV to MID |
+| path.LEAD | send.LEAD | LEAD | CV to LEAD |
+| path.GND | send.GND | GND | CV to LEAD |
+
+#### P062-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Maximum absolute separation** · 5 + 2 − 0 = 7 V. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 2 × 2.31 = 4.62 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 3.784 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 48.0 mA. Standing current allowance including parked sections
+- **Regulator feed** · 7 + 3 + 1.2 per comparator IC = 11.2 mA. Includes logic, divider and collector loads. Measure switching spikes
+- **Regulator heat** · 6.3 × (feed − 7) + 11.3 × 7 = 105.56 mW. Ignore feed drop for dissipation
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 77.804 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 62.88 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve

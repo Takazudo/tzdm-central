@@ -1,0 +1,539 @@
+---
+title: "P105 · Keyholes"
+description: "Send a drone to IN and a pluck to KEY2. Monitor OPEN while riding DEP2."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P086 · Ghost Window](/docs/prototype/p086/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P105-Core
+
+Send a drone to IN and a pluck to KEY2. Monitor OPEN while riding DEP2.
+
+Play a drone through IN. Send a pluck envelope to KEY3 and monitor OUT. Raise DEP3 until the pluck carves out a dip. Remove KEY3 at full depth and listen for a whole missing step.
+
+Start with Core for sidechain rhythm. Unlike Splice it follows an envelope during the slice. An overdriven key must never reopen the gain beyond silence.
+
+[Compact · 14 HP](/prototype-data/P105-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P105-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P105-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P105-Core-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P105-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P105-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P105-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P105-Core-Play-print.svg)
+
+Preferred front · Compact. 253 proposed fitted parts. [Expanded CSV](/prototype-data/P105-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P105-Core.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · First edge takes 1, advance to 6 then wrap. Refresh gain every 250 µs. Slow envelopes up to 50 Hz proposed.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Set each duck depth independently of the shared input level.
+- **Transfer the active signal** · d = clamp(DEP,0,1) × clamp(KEY/5,0,1). Gain g = 1−d.
+- **Isolate cables** · OUT, OPEN
+
+[Compare P105-Core with the other versions](/docs/prototype/p105/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Six sidechains invite detailed rhythm but a normal must read differently from silence.
+
+**Risk** · A key beyond the endpoint can turn the gain back up.
+
+**Cable path** · IN sits in the lower row on its own between reset and the red pair. Drop the drone lead below the keys and meter OPEN beside OUT.
+
+**Next rehearsal** · Patch IN and all six keys. Sweep DEP3 end to end, steady its cap and remove KEY3 alone while watching OPEN. Reject a mistaken audio pull, a neighbour nudge or a lost view of the meter. At full depth sweep KEY3 from 0 to 6 V. Expect OPEN to hit its floor by 5 V and stay down.
+
+#### P105-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>buck input</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>track or logic supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>OUT, OPEN<small>buffered audio, voltage or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>GPIO0 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>RST<small>GPIO1 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1<small>GPIO2 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L2<small>GPIO3 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L3<small>GPIO4 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L4<small>GPIO5 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L5<small>GPIO6 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L6<small>GPIO7 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>DEP wipers<small>unipolar level</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL1<small>GPIO8 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL2<small>GPIO9 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL3<small>GPIO10 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL4<small>GPIO11 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL5<small>GPIO12 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL6<small>GPIO13 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN and six KEY followers<small>audio and envelopes</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF for empty keys<small>constant 5 V</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>ENV<small>GPIO40 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>DEP<small>GPIO44 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>3V2 open-drain I2C</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>SDA<small>ACK and register readback on same contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ARM<small>GPIO28 permission, low on reset</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VALID<small>GPIO30 actual switch enable</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VREFIOCheck, DACheck, DBCheck<small>ADC monitor, 0–2.5 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>DAC supply</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | buck input |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | track or logic supply |
+| route OUT, OPEN | out OUT, OPEN | OUT, OPEN | buffered audio, voltage or event |
+| sense CLK | time CLK | CLK | GPIO0 conditioned logic |
+| sense RST | time RST | RST | GPIO1 conditioned logic |
+| time L1 | hand L1 | L1 | GPIO2 step LED drive |
+| time L2 | hand L2 | L2 | GPIO3 step LED drive |
+| time L3 | hand L3 | L3 | GPIO4 step LED drive |
+| time L4 | hand L4 | L4 | GPIO5 step LED drive |
+| time L5 | hand L5 | L5 | GPIO6 step LED drive |
+| time L6 | hand L6 | L6 | GPIO7 step LED drive |
+| hand DEP wipers | route DEP wipers | DEP wipers | unipolar level |
+| time SEL1 | route SEL1 | SEL1 | GPIO8 3V2 switch command |
+| time SEL2 | route SEL2 | SEL2 | GPIO9 3V2 switch command |
+| time SEL3 | route SEL3 | SEL3 | GPIO10 3V2 switch command |
+| time SEL4 | route SEL4 | SEL4 | GPIO11 3V2 switch command |
+| time SEL5 | route SEL5 | SEL5 | GPIO12 3V2 switch command |
+| time SEL6 | route SEL6 | SEL6 | GPIO13 3V2 switch command |
+| sense IN and six KEY followers | route IN and six KEY followers | IN and six KEY followers | audio and envelopes |
+| hand +REF for empty keys | sense +REF for empty keys | +REF for empty keys | constant 5 V |
+| route ENV | time ENV | ENV | GPIO40 filtered ADC |
+| route DEP | time DEP | DEP | GPIO44 filtered ADC |
+| time SDA | route SDA | SDA | 3V2 open-drain I2C |
+| time SCL | route SCL | SCL | 3V2 open-drain I2C |
+| route SDA | time SDA | SDA | ACK and register readback on same contact |
+| time ARM | route ARM | ARM | GPIO28 permission, low on reset |
+| route VALID | time VALID | VALID | GPIO30 actual switch enable |
+| route VREFIOCheck | time VREFIOCheck | VREFIOCheck | ADC monitor, 0–2.5 V |
+| route DACheck | time DACheck | DACheck | ADC monitor, 0–2.5 V |
+| route DBCheck | time DBCheck | DBCheck | ADC monitor, 0–2.5 V |
+| sense 3V2 | route 3V2 | 3V2 | DAC supply |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P105-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Overrange at half depth** · 5 × (1−0.5 × min(6/5,1)) = 2.5 V. clip before depth
+- **Positive rail** · 4 × 6 + 4 × 0.05 + 1 × 6 + 4 + 13 + 30 + 2 + 2 = 81.2 mA. allocation, no faults
+- **Negative magnitude** · 4 × 6 + 4 × 0.05 + 1 × 6 + 4 = 34.2 mA. allocation, no faults
+- **Hot single short margin** · 96 − 81.200 − 12/1.485 = 6.719 mA. positive rail, 80% of provisional 50 °C hold
+- **Output fault** · 24² / 1485 = 0.38788 W. opposed ±12 V, minimum resistance
+- **OUT loaded tip** · 4 × 100/101.5 = 3.9408866995073892 V peak. local unity before 1.5 kΩ, 100 kΩ load
+- **OPEN split driver** · 5 × (1 + 1.5/100) = 5.074999999999999 V. driver for nominal tip at 100 kΩ, compare 11.3 V rails
+- **Product error example** · 2 × 10 × 0.02 = 0.4 V. rated full-scale error with doubled output at ±15 V only
+- **Converter frame slack** · 250−3 × 36−45−15−10−28 = 44 µs. 1 MHz, two words, latch, status, guards, settling and seven ADC pairs
+
+### P105-A
+
+Let the sidechain open a slice against silence. Return LIFT down to duck the same phrase.
+
+Route a pad through IN with all depths down. Flip LIFT up. Bring DEP3 halfway and send 2 V to KEY3. Look for about 1 V at OPEN. Return to DUCK and expect about 4 V on the same beat.
+
+Keep A for revealing a single slice from silence. Core would require ducking the other five. An empty key still supplies a full step and can unexpectedly open one.
+
+[Compact · 14 HP](/prototype-data/P105-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P105-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P105-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P105-A-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P105-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P105-A-Play-plugged.svg) · [Cutouts](/prototype-data/P105-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P105-A-Play-print.svg)
+
+Preferred front · Compact. 258 proposed fitted parts. [Expanded CSV](/prototype-data/P105-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P105-A.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · First edge takes 1, advance to 6 then wrap. Refresh gain every 250 µs. Slow envelopes up to 50 Hz proposed.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Set each duck depth independently of the shared input level.
+- **Transfer the active signal** · d = clamp(DEP,0,1) × clamp(KEY/5,0,1). Gain g = 1−d.
+- **Isolate cables** · OUT, OPEN
+
+[Compare P105-A with the other versions](/docs/prototype/p105/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare opening slices with level windows before duplicating detection.
+
+**Risk** · A mode bounce or an empty key can invert the expected background.
+
+**Cable path** · Flip LIFT from above the third and fourth depths. Keep the meter and drone cords low and separate.
+
+**Next rehearsal** · Patch IN and all six keys. Sweep DEP3 end to end, steady its cap and remove KEY3 alone while watching OPEN. Reject a mistaken audio pull, a neighbour nudge or a lost view of the meter. Return to LIFT and unplug KEY3 at half depth. Look for about 2.5 V after settling and check both lever legends.
+
+#### P105-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>buck input</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>track or logic supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>OUT, OPEN<small>buffered audio, voltage or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>GPIO0 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>RST<small>GPIO1 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1<small>GPIO2 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L2<small>GPIO3 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L3<small>GPIO4 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L4<small>GPIO5 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L5<small>GPIO6 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L6<small>GPIO7 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>DEP wipers<small>unipolar level</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL1<small>GPIO8 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL2<small>GPIO9 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL3<small>GPIO10 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL4<small>GPIO11 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL5<small>GPIO12 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL6<small>GPIO13 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN and six KEY followers<small>audio and envelopes</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF for empty keys<small>constant 5 V</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>ENV<small>GPIO40 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>DEP<small>GPIO44 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LIFT<small>GPIO14 active low mode</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>3V2 open-drain I2C</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>SDA<small>ACK and register readback on same contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ARM<small>GPIO28 permission, low on reset</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VALID<small>GPIO30 actual switch enable</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VREFIOCheck, DACheck, DBCheck<small>ADC monitor, 0–2.5 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>DAC supply</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | buck input |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | track or logic supply |
+| route OUT, OPEN | out OUT, OPEN | OUT, OPEN | buffered audio, voltage or event |
+| sense CLK | time CLK | CLK | GPIO0 conditioned logic |
+| sense RST | time RST | RST | GPIO1 conditioned logic |
+| time L1 | hand L1 | L1 | GPIO2 step LED drive |
+| time L2 | hand L2 | L2 | GPIO3 step LED drive |
+| time L3 | hand L3 | L3 | GPIO4 step LED drive |
+| time L4 | hand L4 | L4 | GPIO5 step LED drive |
+| time L5 | hand L5 | L5 | GPIO6 step LED drive |
+| time L6 | hand L6 | L6 | GPIO7 step LED drive |
+| hand DEP wipers | route DEP wipers | DEP wipers | unipolar level |
+| time SEL1 | route SEL1 | SEL1 | GPIO8 3V2 switch command |
+| time SEL2 | route SEL2 | SEL2 | GPIO9 3V2 switch command |
+| time SEL3 | route SEL3 | SEL3 | GPIO10 3V2 switch command |
+| time SEL4 | route SEL4 | SEL4 | GPIO11 3V2 switch command |
+| time SEL5 | route SEL5 | SEL5 | GPIO12 3V2 switch command |
+| time SEL6 | route SEL6 | SEL6 | GPIO13 3V2 switch command |
+| sense IN and six KEY followers | route IN and six KEY followers | IN and six KEY followers | audio and envelopes |
+| hand +REF for empty keys | sense +REF for empty keys | +REF for empty keys | constant 5 V |
+| route ENV | time ENV | ENV | GPIO40 filtered ADC |
+| route DEP | time DEP | DEP | GPIO44 filtered ADC |
+| hand LIFT | time LIFT | LIFT | GPIO14 active low mode |
+| time SDA | route SDA | SDA | 3V2 open-drain I2C |
+| time SCL | route SCL | SCL | 3V2 open-drain I2C |
+| route SDA | time SDA | SDA | ACK and register readback on same contact |
+| time ARM | route ARM | ARM | GPIO28 permission, low on reset |
+| route VALID | time VALID | VALID | GPIO30 actual switch enable |
+| route VREFIOCheck | time VREFIOCheck | VREFIOCheck | ADC monitor, 0–2.5 V |
+| route DACheck | time DACheck | DACheck | ADC monitor, 0–2.5 V |
+| route DBCheck | time DBCheck | DBCheck | ADC monitor, 0–2.5 V |
+| sense 3V2 | route 3V2 | 3V2 | DAC supply |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P105-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Lifted gain monitor** · 5 × 0.5 × 2/5 = 1 V. half DEP3, two volt key
+- **Positive rail** · 4 × 6 + 4 × 0.05 + 1 × 6 + 4 + 13 + 30 + 2 + 2 = 81.2 mA. allocation, no faults
+- **Negative magnitude** · 4 × 6 + 4 × 0.05 + 1 × 6 + 4 = 34.2 mA. allocation, no faults
+- **Hot single short margin** · 96 − 81.200 − 12/1.485 = 6.719 mA. positive rail, 80% of provisional 50 °C hold
+- **Output fault** · 24² / 1485 = 0.38788 W. opposed ±12 V, minimum resistance
+- **OUT loaded tip** · 4 × 100/101.5 = 3.9408866995073892 V peak. local unity before 1.5 kΩ, 100 kΩ load
+- **OPEN split driver** · 5 × (1 + 1.5/100) = 5.074999999999999 V. driver for nominal tip at 100 kΩ, compare 11.3 V rails
+- **Product error example** · 2 × 10 × 0.02 = 0.4 V. rated full-scale error with doubled output at ±15 V only
+- **Converter frame slack** · 250−3 × 36−45−15−10−28 = 44 µs. 1 MHz, two words, latch, status, guards, settling and seven ADC pairs
+
+### P105-B
+
+Patch TAKE to a delay. Hear a reply exactly where the drone loses level.
+
+Patch IN with a sustained tone, KEY3 with a short envelope and TAKE to a delay. Monitor OUT directly. Push DEP3 up, then listen for the removed fragment returning after the dip.
+
+Keep B for echoes that answer the dry line. OPEN on Core carries only a control voltage. Check the sum before the delay because unequal loading can spoil cancellation.
+
+[Compact · 14 HP](/prototype-data/P105-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P105-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P105-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P105-B-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P105-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P105-B-Play-plugged.svg) · [Cutouts](/prototype-data/P105-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P105-B-Play-print.svg)
+
+Preferred front · Compact. 259 proposed fitted parts. [Expanded CSV](/prototype-data/P105-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P105-B.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · First edge takes 1, advance to 6 then wrap. Refresh gain every 250 µs. Slow envelopes up to 50 Hz proposed.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Set each duck depth independently of the shared input level.
+- **Transfer the active signal** · d = clamp(DEP,0,1) × clamp(KEY/5,0,1). Gain g = 1−d.
+- **Isolate cables** · OUT, OPEN, TAKE
+
+[Compare P105-B with the other versions](/docs/prototype/p105/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Removed sound can answer through an effect exactly where the drone recedes.
+
+**Risk** · A subtraction after the jack would let a cable load modulate TAKE.
+
+**Cable path** · Walk right from OPEN to OUT to TAKE on the low row. Route the delay send right and the incoming tone down.
+
+**Next rehearsal** · Patch IN and all six keys. Sweep DEP3 end to end, steady its cap and remove KEY3 alone while watching OPEN. Reject a mistaken audio pull, a neighbour nudge or a lost view of the meter. Monitor TAKE and OUT dry, then pull KEY3. At full depth the entire third slice should move to TAKE.
+
+#### P105-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>buck input</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>track or logic supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>OUT, OPEN, TAKE<small>buffered audio, voltage or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>GPIO0 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>RST<small>GPIO1 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1<small>GPIO2 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L2<small>GPIO3 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L3<small>GPIO4 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L4<small>GPIO5 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L5<small>GPIO6 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L6<small>GPIO7 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>DEP wipers<small>unipolar level</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL1<small>GPIO8 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL2<small>GPIO9 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL3<small>GPIO10 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL4<small>GPIO11 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL5<small>GPIO12 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL6<small>GPIO13 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN and six KEY followers<small>audio and envelopes</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF for empty keys<small>constant 5 V</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>ENV<small>GPIO40 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>DEP<small>GPIO44 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>3V2 open-drain I2C</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>SDA<small>ACK and register readback on same contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ARM<small>GPIO28 permission, low on reset</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VALID<small>GPIO30 actual switch enable</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VREFIOCheck, DACheck, DBCheck<small>ADC monitor, 0–2.5 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>DAC supply</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | buck input |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | track or logic supply |
+| route OUT, OPEN, TAKE | out OUT, OPEN, TAKE | OUT, OPEN, TAKE | buffered audio, voltage or event |
+| sense CLK | time CLK | CLK | GPIO0 conditioned logic |
+| sense RST | time RST | RST | GPIO1 conditioned logic |
+| time L1 | hand L1 | L1 | GPIO2 step LED drive |
+| time L2 | hand L2 | L2 | GPIO3 step LED drive |
+| time L3 | hand L3 | L3 | GPIO4 step LED drive |
+| time L4 | hand L4 | L4 | GPIO5 step LED drive |
+| time L5 | hand L5 | L5 | GPIO6 step LED drive |
+| time L6 | hand L6 | L6 | GPIO7 step LED drive |
+| hand DEP wipers | route DEP wipers | DEP wipers | unipolar level |
+| time SEL1 | route SEL1 | SEL1 | GPIO8 3V2 switch command |
+| time SEL2 | route SEL2 | SEL2 | GPIO9 3V2 switch command |
+| time SEL3 | route SEL3 | SEL3 | GPIO10 3V2 switch command |
+| time SEL4 | route SEL4 | SEL4 | GPIO11 3V2 switch command |
+| time SEL5 | route SEL5 | SEL5 | GPIO12 3V2 switch command |
+| time SEL6 | route SEL6 | SEL6 | GPIO13 3V2 switch command |
+| sense IN and six KEY followers | route IN and six KEY followers | IN and six KEY followers | audio and envelopes |
+| hand +REF for empty keys | sense +REF for empty keys | +REF for empty keys | constant 5 V |
+| route ENV | time ENV | ENV | GPIO40 filtered ADC |
+| route DEP | time DEP | DEP | GPIO44 filtered ADC |
+| time SDA | route SDA | SDA | 3V2 open-drain I2C |
+| time SCL | route SCL | SCL | 3V2 open-drain I2C |
+| route SDA | time SDA | SDA | ACK and register readback on same contact |
+| time ARM | route ARM | ARM | GPIO28 permission, low on reset |
+| route VALID | time VALID | VALID | GPIO30 actual switch enable |
+| route VREFIOCheck | time VREFIOCheck | VREFIOCheck | ADC monitor, 0–2.5 V |
+| route DACheck | time DACheck | DACheck | ADC monitor, 0–2.5 V |
+| route DBCheck | time DBCheck | DBCheck | ADC monitor, 0–2.5 V |
+| sense 3V2 | route 3V2 | 3V2 | DAC supply |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P105-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Removed audio** · 4 × 0.75 × 100/101.5 = 2.955665024630542 V peak. internal subtraction before both drivers
+- **Positive rail** · 4 × 6 + 4 × 0.05 + 1 × 6 + 4 + 13 + 30 + 2 + 2 = 81.2 mA. allocation, no faults
+- **Negative magnitude** · 4 × 6 + 4 × 0.05 + 1 × 6 + 4 = 34.2 mA. allocation, no faults
+- **Hot single short margin** · 96 − 81.200 − 12/1.485 = 6.719 mA. positive rail, 80% of provisional 50 °C hold
+- **Output fault** · 24² / 1485 = 0.38788 W. opposed ±12 V, minimum resistance
+- **OUT loaded tip** · 4 × 100/101.5 = 3.9408866995073892 V peak. local unity before 1.5 kΩ, 100 kΩ load
+- **OPEN split driver** · 5 × (1 + 1.5/100) = 5.074999999999999 V. driver for nominal tip at 100 kΩ, compare 11.3 V rails
+- **TAKE loaded tip** · 4 × 100/101.5 = 3.9408866995073892 V peak. local unity before 1.5 kΩ, 100 kΩ load
+- **Product error example** · 2 × 10 × 0.02 = 0.4 V. rated full-scale error with doubled output at ±15 V only
+- **Converter frame slack** · 250−3 × 36−45−15−10−28 = 44 µs. 1 MHz, two words, latch, status, guards, settling and seven ADC pairs
