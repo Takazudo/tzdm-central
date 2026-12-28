@@ -132,7 +132,9 @@ def panel(key, play):
         place("Calibration", "sSEND", 22 if play else 6, 36 if play else 33)
         place("Calibration", "sBACK", 34 if play else 18, 33, True)
         place("Exchange", "sTHROW", 49 if play else 34, 68 if play else 33)
-        place("Return", "tPHASE", 23 if play else 5, 92 if play else 69)
+        # CLEAN adds a seventh socket in B. Align PHASE under HPF to clear MAIN.
+        phase_x = 28 if b else 23
+        place("Return", "tPHASE", phase_x if play else 5, 92 if play else 69)
         place("Return", "kHPF", 28 if play else 19, 68)
         if a:
             place("Exchange", "tTAIL", 45 if play else 34, 106 if play else 69)

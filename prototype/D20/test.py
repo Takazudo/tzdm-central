@@ -10,6 +10,7 @@ from .build import ROOT
 from .fronts import adapter, ladder, panel
 from .notes import NOTES
 
+generator_panel = import_module("prototype.panel-tools.render").generator_panel
 verify = import_module("prototype.panel-tools.evidence").verify
 JACK = ("HOAUC", "HYCW-PJ301CM-146B", "C56407603")
 PARTS = {"i": JACK, "o": JACK, "s": ("Bourns", "PTL30-10R0-103B2", "C17590043"),
@@ -36,6 +37,11 @@ def audit(c, identity):
     for play in (False, True):
         hp, points, intent = panel(c["key"], play)
         front, _ = adapter.build(c, hp, points, intent)
+        if c["key"] == "P097-B" and play:
+            # The state-legend screen can stop render() before it checks MAIN
+            # against the full PHASE hardware. Exercise that check independently.
+            errors = panel_art.check(generator_panel(front))
+            assert not errors, errors
         ink = panel_art.labels(front)
         assert {p for route in front.signal for p in route} == set(controls)
         nuts = panel_art.nut_colours(front)
