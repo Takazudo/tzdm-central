@@ -1,6 +1,7 @@
 """Supplemental five-sector STEP prints for the continuously variable dividers."""
 from itertools import combinations
 
+from shapely.geometry import box
 from shapely.ops import unary_union
 from panels import panel_art as art
 from prototype.shared.contract import require
@@ -49,7 +50,18 @@ def proofs(c, hp, points, intent):
     marks, margins = inspect(panel)
     try:
         require(not art.check(panel), "base generator")
-        ink = renderer.sectors.apply(panel, art.draw(panel), art.cut(panel), marks, {"bank": "STEP"})
+        field = marks.buffer(.45)
+        shapes = art.draw(panel).difference(field)
+        # Round only the clipped ends. Restore each original legend at master precision.
+        band = field.buffer(.35)
+        ends = shapes.intersection(field.buffer(1)).buffer(-.08).buffer(.08)
+        legends = [art.text(x, y, text, size) for _, x, y, text, size in art.labels(panel)]
+        ink = unary_union([shapes.difference(band), ends.intersection(band), marks, *legends])
+        require(ink.is_valid and not art.thin(ink), "sector print below 0.15 mm")
+        require(box(.6, .6, panel.w-.6, panel.h-.6).covers(ink), "print edge")
+        require(art.cut(panel).buffer(-.2).covers(ink), "cut margin")
+        printed = ink.buffer(.001)
+        require(all(printed.covers(p) for p in [marks, *legends, *art.title(panel)[1]]), "lost legend")
         views = renderer.views(panel, [], ink, counts=True)
         del views["cut"]
         return views, margins

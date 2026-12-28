@@ -1,0 +1,80 @@
+# Remainder · B
+
+**Proposal · physical hold · hand and hardware trials unrun.**
+
+Send COUNT to filter cutoff and HIT to an envelope. Set 1 through 5 and listen on lap 4 for notes 1, 2 and 4 at one brightness. COUNT should hold 3 V. Pause CLK during the lap and turn every dial to 3.
+
+Finish the captured lap. Expect 0 V over one silent beat on lap 5 and 5 V over all five notes on lap 6. COUNT reports participation for the entire lap.
+
+Read the current pitch from the lit track. A silent lap keeps the address, so use HIT to hear participation. Read the numbered proof after releasing the dial. Five equal calibrated bands increase clockwise with 1% hysteresis beyond a boundary.
+
+**Curation.** Keep B for density accents. Core gives one all-or-nothing coincidence, while B distinguishes two, three and four participants.
+
+## Compare both fronts
+
+Compact saves 10 HP against Play and saves 2 HP against the 16 HP sketch. The stagger saves width while keeping each number over its voltage. Play is easier to read across a single horizon, especially with the dial at 3.
+
+Fit COUNT, LAP and CLASH. Before changing the whole bank, hold V3 high and turn only STEP3 by one sector. Reject if STEP2 or STEP4 moves or COUNT drops on each HIT.
+
+### Compact · 14 HP · 70.8 × 128.5 mm
+
+Odd dials sit high. The lower pair tuck between them, each still on its own track axis. COUNT follows CV at the far end of the outputs.
+
+Drop cords straight below the moving bank. Read left to right. CLK · RST · LAP · CLASH · HIT · CV · COUNT.
+
+[Bare](Compact-visual_evidence.svg) · [Cut](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1:1](Compact-print.svg)
+
+architecture/dimensions.mdx · project panel table
+
+**Use the numbered proofs for the hand trial.** [Bare](Compact-numbered-visual_evidence.svg) · [Plugged](Compact-numbered-plugged.svg) · [1:1](Compact-numbered-print.svg) · [Mark clearances](Compact-numbered.json)
+
+### Play · 24 HP · 121.52 × 128.5 mm
+
+The five dial centres share a straight line. Scan the five pointers from left to right above the voltages. COUNT follows CV at the far end of the outputs.
+
+Drop leads along the left edge in this order from the top. CLK / RST / LAP / CLASH / HIT / CV / COUNT.
+
+[Bare](Play-visual_evidence.svg) · [Cut](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1:1](Play-print.svg)
+
+Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
+
+**Use the numbered proofs for the hand trial.** [Bare](Play-numbered-visual_evidence.svg) · [Plugged](Play-numbered-plugged.svg) · [1:1](Play-numbered-print.svg) · [Mark clearances](Play-numbered.json)
+
+Both drawings match [all 17 roles and legends](../../C26/P129-B.md) and the [front population](../../C26/P129-B.csv). [Signal paths and paired gestures](study.json) · [Scale review](../review.md) · [Screen assumptions](../../panel-tools/README.md)
+
+## Clearances in mm
+
+Entries give actual / required. Span is room left inside the 105 mm paired reach. Feature reports the checked threshold. The cable model flags no covered legends.
+
+| Check | Compact | Play |
+| --- | --- | --- |
+| adjacent | iCLK / neighbour · 0.1 / 0.05 | iCLK / neighbour · 2 / 0.05 |
+| body | iCLK / support · 0.25 / 0.05 | iCLK / iRST · 1.32 / 0.1 |
+| column | — | iCLK / iRST · 15 / 13.68 |
+| drape | oCLASH / sV3 · 14.25 / 0.1 | iCLK / kSTEP1 · 11 / 0.1 |
+| feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
+| label | oCV CV / oCOUNT COUNT · 3.1888 / 0.05 | sV1 V1 / oCOUNT COUNT · 7.3184 / 0.05 |
+| legend | oCV CV / oCV · 0.6044 / 0.05 | iCLK CLK / iCLK · 0.6716 / 0.05 |
+| motion | sV1 / sV2 · 6 / 0.1 | kSTEP1 / kSTEP2 · 8.38 / 0.1 |
+| pitch | sV1 / sV2 · 12.7 / 9.7 | sV1 / sV2 · 20.38 / 9.7 |
+| plug | iCLK / iRST · 0.1 / 0.1 | iCLK / iRST · 5 / 0.1 |
+| print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
+| reach | iCLK / iRST · 0.1 / 0.1 | kSTEP1 / kSTEP2 · 2.38 / 0.1 |
+| screw | kSTEP5 / M3-1 · 6.00276 / 0.05 | oCOUNT / M3-2 · 8.5 / 0.05 |
+| span | kSTEP3 / sV3 · 38.75 / 0 | kSTEP3 / sV3 · 40.75 / 0 |
+| strip | M3 / rail · 2.515 / 0 | M3 / rail · 2.475 / 0 |
+| support | jack shoulders · 60.6 / 12 | jack shoulders · 90 / 12 |
+| web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
+
+## Narrower layouts
+
+The rear bodies alone require at least 8 HP by area on the assumed support. Below are full-size parts with only horizontal centres compressed. Each trial rejects that arrangement alone.
+
+| HP | Restriction | Actual / required mm |
+| --- | --- | --- |
+| 8 | same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCLK / iRST fails column. | iCLK / iRST · 0 / 13.68 |
+| 9 | same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLK / iRST fails column. | iCLK / iRST · 0 / 13.68 |
+| 10 | same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). iCLK / iRST fails column. | iCLK / iRST · 0 / 13.68 |
+| 11 | same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLK / iRST fails column. | iCLK / iRST · 0 / 13.68 |
+| 12 | same bank at reduced pitch, 60.6 mm (architecture/dimensions.mdx · project panel table). iCLK / iRST fails column. | iCLK / iRST · 0 / 13.68 |
+| 13 | same bank at reduced pitch, 65.64 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLK / iRST fails column. | iCLK / iRST · 0 / 13.68 |
