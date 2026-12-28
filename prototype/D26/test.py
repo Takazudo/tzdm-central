@@ -70,14 +70,29 @@ def run():
             report = adapter.diagnose(c, hp, points, intent)
             require(not report.warnings and not report.failures(), key + " leads")
             if key.startswith("P129"):
+                require(intent.get("sectors") == {"bank": "STEP", "count": 5, "provisional": True},
+                        key + " provisional divisors")
                 views, margins = proofs(c, hp, points, intent)
                 prefix = name + "-numbered"
                 require(margins == json.loads((ROOT / key / (prefix + ".json")).read_text()), prefix)
+                # Cross-check every shared margin against the independently drawn digits.
+                names = {"motion": "sweep", "fastener": "screw"}
+                shared = {m["check"]: m for m in layout["margins"] if m["check"].startswith("sector-")}
+                require(len(shared) == len(margins) == 7, key + " sector checks")
+                for m in margins:
+                    check = m["check"]
+                    actual = shared["sector-" + names.get(check, check)]
+                    for field in ("actual_mm", "required_mm"):
+                        require(actual[field] == m[field], f"{key} {name} {check} {field}")
+                require(set(views) == {"visual_evidence", "plugged", "print"}, key + " ink views")
                 for role, svg in views.items():
                     path = ROOT / key / f"{prefix}-{role}.svg"
                     require(path.read_bytes() == svg.encode(), str(path))
+                    require((ROOT / layout[role]).read_bytes() == svg.encode(), key + " " + name + " " + role)
+            else:
+                require("sectors" not in intent, key + " unexpected scale")
     require(len(list(ROOT.glob("P*/*.svg"))) == 138, "drawing count")
-    print("Travel passed · 277 front roles · 15 patches · 30 banks · 18 additional sector views")
+    print("Travel passed · 277 front roles · 15 patches · 30 banks · 18 shared views match the independent proofs")
 
 
 if __name__ == "__main__":

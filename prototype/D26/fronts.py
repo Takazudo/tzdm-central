@@ -115,4 +115,6 @@ def panel(c, play):
     if "tREV" in ids:
         put("tREV", right-8 if play else 6.5, 106 if play else 94, "Order")
     intent = dict(signal=paths(n, ids), pairs=[pair.split()], offsets=offsets, faders=adapter.tracks(points))
+    if n == 129:
+        intent["sectors"] = {"bank": "STEP", "count": 5, "provisional": True}
     return hp, points, intent

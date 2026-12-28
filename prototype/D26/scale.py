@@ -45,7 +45,9 @@ def inspect(panel):
 
 
 def proofs(c, hp, points, intent):
-    raw, _ = adapter.build(c, hp, points, intent)
+    # Start with the plain master. Derive the reference ink independently of the shared STEP profile.
+    plain = {key: value for key, value in intent.items() if key != "sectors"}
+    raw, _ = adapter.build(c, hp, points, plain)
     panel = renderer.generator_panel(raw)
     marks, margins = inspect(panel)
     try:

@@ -6,7 +6,7 @@ Route CV to a bass voice, HIT to its envelope, LAP to a click and CLASH to a cym
 
 Reset with divisions 1 through 5. Listen for 1 alone, then 1 and 2. The first natural five-way accent falls on lap 60. After it, turn STEP3 from 3 to 2 to bring the third pitch forward more often.
 
-Read the current pitch from the lit track. A silent lap keeps the address, so use HIT to hear participation. Read the numbered proof after releasing the dial. Five equal calibrated bands increase clockwise with 1% hysteresis beyond a boundary.
+Read the current pitch from the lit track. A silent lap keeps the address, so use HIT to hear participation. Lift your fingers to read the numbered dial. Five equal calibrated bands increase clockwise with 1% hysteresis beyond a boundary.
 
 **Curation.** Keep for shifting downbeats. Unlike Cut Map, each note competes on its own schedule, and skipped notes consume no clocks.
 
@@ -26,7 +26,7 @@ Drop cords straight below the moving bank. Read left to right. CLK · RST · LAP
 
 Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
-**Use the numbered proofs for the hand trial.** [Bare](Compact-numbered-visual_evidence.svg) · [Plugged](Compact-numbered-plugged.svg) · [1:1](Compact-numbered-print.svg) · [Mark clearances](Compact-numbered.json)
+**Independent proofs of the same numbered scales** [Bare](Compact-numbered-visual_evidence.svg) · [Plugged](Compact-numbered-plugged.svg) · [1:1](Compact-numbered-print.svg) · [Mark clearances](Compact-numbered.json)
 
 ### Play · 24 HP · 121.52 × 128.5 mm
 
@@ -38,7 +38,7 @@ Drop leads along the left edge in this order from the top. CLK / RST / LAP / CLA
 
 Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
-**Use the numbered proofs for the hand trial.** [Bare](Play-numbered-visual_evidence.svg) · [Plugged](Play-numbered-plugged.svg) · [1:1](Play-numbered-print.svg) · [Mark clearances](Play-numbered.json)
+**Independent proofs of the same numbered scales** [Bare](Play-numbered-visual_evidence.svg) · [Plugged](Play-numbered-plugged.svg) · [1:1](Play-numbered-print.svg) · [Mark clearances](Play-numbered.json)
 
 Both drawings match [all 16 roles and legends](../../C26/P129-Core.md) and the [front population](../../C26/P129-Core.csv). [Signal paths and paired gestures](study.json) · [Scale review](../review.md) · [Screen assumptions](../../panel-tools/README.md)
 
@@ -61,6 +61,13 @@ Entries give actual / required. Span is room left inside the 105 mm paired reach
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | sV1 / sV2 · 0.41 / 0.1 | kSTEP1 / kSTEP2 · 2.38 / 0.1 |
 | screw | kSTEP5 / M3-1 · 6.00276 / 0.05 | oCV / M3-2 · 8.5 / 0.05 |
+| sector-edge | numbers / edge · 1.68308 / 0.6 | numbers / edge · 2.68548 / 0.6 |
+| sector-label | numbers / kSTEP5 STEP5 · 0.9922 / 0.2 | numbers / kSTEP5 STEP5 · 3.53144 / 0.2 |
+| sector-lead | numbers / oLAP · 65.775 / 0.15 | numbers / iCLK · 11.6831 / 0.15 |
+| sector-screw | numbers / M3-1 · 5.38337 / 0.1 | numbers / M3-1 · 11.4321 / 0.1 |
+| sector-spacing | STEP1.5 / STEP2.3 · 2.79053 / 0.2 | STEP1.4 / STEP2.2 · 3.76035 / 0.2 |
+| sector-sweep | numbers / kSTEP1 · 1.74723 / 0.15 | numbers / kSTEP1 · 1.74723 / 0.15 |
+| sector-title | numbers / title · 3.3788 / 0.2 | numbers / title · 15.1271 / 0.2 |
 | span | kSTEP3 / sV3 · 38.75 / 0 | kSTEP3 / sV3 · 40.75 / 0 |
 | strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 55.44 / 12 | jack shoulders · 90 / 12 |

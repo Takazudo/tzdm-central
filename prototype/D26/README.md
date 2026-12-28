@@ -32,9 +32,9 @@ Remainder reserves 10 mm on each side for the numbered bank. Four intervals plus
 
 ### Remainder numbers
 
-Use the **numbered** bare, plugged and print links on all three Remainder comparisons. The ordinary shared views preserve the unmarked master. The cut is identical. The five continuous PTV09A-4025F-B104 controls have no mechanical index. Assuming a 300° sweep centred vertically, the proposed 2.4 mm Jost Bold digits lie at radius 8.75 mm, from −120° to +120° at 60° intervals. Read after releasing the dial. Check the electrical span, pointer alignment and 1% hysteresis on both sides of each threshold before crediting a setting.
+Each Remainder front shows counts 1 through 5 around each STEP dial in the bare, plugged and print views. The openings stay unchanged. The five continuous PTV09A-4025F-B104 controls have no mechanical index. Assuming a 300° sweep centred vertically, the proposed 2.4 mm Jost Bold digits lie at radius 8.75 mm, from −120° to +120° at 60° intervals. Read after releasing the dial. Check the electrical span, pointer alignment and 1% hysteresis on both sides of each threshold before crediting a setting.
 
-[Scale checks](scale.py) test all 25 outlines against the other numbers, controls, legends, title, screws, cable paths and edge. They preserve the original names when clearing the contours around each digit. The ordinary shared renderer has no STEP profile here. Hold the marked site comparison until the common renderer can include these marks for all six fronts, recompute the narrower trials with ink and verify the results.
+[Scale checks](scale.py) test all 25 outlines against the other numbers, controls, legends, title, screws, cable paths and edge. They preserve the original names when clearing the contours around each digit. The shared renderer applies the STEP profile to both fronts and all narrower trials. The separate proofs start from the plain master. Compare their SVG bytes with each standard drawing to catch missing, shifted or duplicated numbers.
 
 ## Mechanical assumptions
 

@@ -25,7 +25,7 @@ BANK = {
         "Keep FOOT on the side below RST and bring the other hand straight up under V5. The knobs are farther apart above the notes.",
         "The short diagonal from WIDTH to V5 keeps both in reach. Play removes the patch bundle from the lower end of the stroke."),
     "P129": ("Remainder", 16,
-        "Read the current pitch from the lit track. A silent lap keeps the address, so use HIT to hear participation. Read the numbered proof after releasing the dial. Five equal calibrated bands increase clockwise with 1% hysteresis beyond a boundary.",
+        "Read the current pitch from the lit track. A silent lap keeps the address, so use HIT to hear participation. Lift your fingers to read the numbered dial. Five equal calibrated bands increase clockwise with 1% hysteresis beyond a boundary.",
         "Odd dials sit high. The lower pair tuck between them, each still on its own track axis.",
         "The five dial centres share a straight line. Scan the five pointers from left to right above the voltages.",
         "The stagger saves width while keeping each number over its voltage. Play is easier to read across a single horizon, especially with the dial at 3."),
@@ -71,7 +71,7 @@ def plate_text(layout, model, key, play):
              group, layout["cable_path"], links, layout["width_source"]]
     if model == "P129":
         marked = " · ".join(f"[{text}]({name}-numbered-{role}.svg)" for role, text in views if role != "cut")
-        lines += [f"**Use the numbered proofs for the hand trial.** {marked} · [Mark clearances]({name}-numbered.json)"]
+        lines += [f"**Independent proofs of the same numbered scales** {marked} · [Mark clearances]({name}-numbered.json)"]
     return lines
 
 
