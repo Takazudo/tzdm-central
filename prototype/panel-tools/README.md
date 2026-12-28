@@ -88,6 +88,28 @@ The [count proofs](https://github.com/Takazudo/tzdm-central/blob/e413bc626f46102
 
 Recompute all margins and narrower trials with the marks present. In the 12 HP Compact proof the outermost number clears the edge by 1.0132 mm. Compressing those axes to 11 HP leaves 0.4809 mm against the 0.6 mm requirement. This rejects that arrangement only.
 
+### Provisional Bookends lengths
+
+For P122 Core, A and B only, put this entry in both layout intents before diagnosis, rendering and the width search. Save both intents in the width history. As with the other scales, omitting the entry preserves the unmarked drawings.
+
+```python
+intent["sectors"] = {"control": "kSPAN", "count": 3, "provisional": True}
+```
+
+The [Bookends proof](https://github.com/Takazudo/tzdm-central/blob/b6a03af062cf6d399850d3752dca95e48348c69e/prototype/D25/span.py) labels three lengths, **3, 4 and 5**, clockwise around the continuous SPAN dial. The centres lie on an 8.3 mm radius, with 4 at the top and 3 and 5 a third of a nominal 280° arc to either side. These positions assume equal bands. Verify the pointer, calibration and hysteresis. With HEAD, TAIL, GO and MEET patched, shorten the phrase from five to four while switching HIT3. Check that RATE stays fixed and the hand leaves the centre switch visible.
+
+### Provisional Remainder divisors
+
+For P129 Core, A and B only, add this entry to both layout intents before diagnosis, rendering and the width search. Save the intents in the width history. Omit the entry to preserve the original drawings.
+
+```python
+intent["sectors"] = {"bank": "STEP", "count": 5, "provisional": True}
+```
+
+Each of kSTEP1 through kSTEP5 is a continuous PTV09A-4025F-B104 with no detent. The [numbered proofs](https://github.com/Takazudo/tzdm-central/blob/56cafae2167d77f136ea14f4eba7c9e607b6d15e/prototype/D26/scale.py) place 1 through 5 clockwise on an 8.75 mm radius at −120°, −60°, 0°, 60° and 120° from the top. The angles are proposed print positions. Verify calibration, hysteresis and pointer alignment separately.
+
+The staggered 13 HP proof leaves 0.9922 mm between the numbers and the closest legend. Clear contours around each numeral, round the clipped ends and restore the original names. The bare, plugged and scale-print views must reproduce the proof and keep every cut unchanged. With V3 raised, change STEP3 by one sector, release the dial and check STEP2 and STEP4. A geometric pass leaves this hand test open.
+
 ## Width and motion assumptions
 
 [Project dimensions](../../doc/src/content/docs/architecture/dimensions.mdx) and the [panel guide](../../doc/src/content/docs/architecture/panels.mdx) take precedence. Use 128.5 mm high, grounded black anodised aluminium, 1.5 mm thick, with single white print. Keep all other nets isolated. Control support is assumed 10 mm back, 109.8 mm high and inset 0.1 mm at each side. At least two jack shoulders spanning 12 mm support this trial. The 1.4 mm toggle spacer, support stiffness, ground contact and jack thread engagement need physical review.
