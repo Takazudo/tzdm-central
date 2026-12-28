@@ -42,8 +42,8 @@ def plan(key, play=False):
     n = int(key[1:4])
     variant = key[5:]
     a, b = variant == "A", variant == "B"
-    hp = {91: (12, 15), 92: (9, 16 if a or b else 14), 93: (9, 14),
-          94: (10 if a or b else 9, 15 if a else 13), 95: (9, 14)}[n][play]
+    hp = {91: (11, 15), 92: (9, 16 if a or b else 14), 93: (9, 14),
+          94: (9 if a or b else 8, 15 if a else 13), 95: (9, 14)}[n][play]
     w = widths.WIDTHS[hp]
     points, offsets = [], []
 
@@ -56,8 +56,8 @@ def plan(key, play=False):
     def cables(names, bottom):
         for j, ref in enumerate(names):
             if bottom:
-                inset = 5.2 if n == 94 and b else 5.9
-                y = 106 if n == 94 and b and not j % 2 else 109
+                inset = 5.2 if n == 94 else 5.9
+                y = 106 if n == 94 and j % 2 == 0 else 109
                 put(ref, inset+j*(w-2*inset)/(len(names)-1), y, "Patch rail")
             else:
                 put(ref, 5.45, 19+j*90/(len(names)-1), "Patch column", shift=6.5 if j else 0)
@@ -78,15 +78,15 @@ def plan(key, play=False):
             if b:
                 put("tFLIP", 48, 80, "Regeneration")
         else:
-            bank(["TIME1"], [17.5], 41, "Delay pair")
-            bank(["TIME2"], [31.7], 41, "Delay pair")
-            put("sPASS", 43.2, 41, "Matrix", True)
-            put("sRETURN", 54.7, 41, "Matrix")
-            put("tKILL", 54, 82, "Matrix")
-            put("kDAMP", 24, 84, "Mix bus")
-            put("kWET", 40, 102, "Mix bus")
+            put("sTIME1", 17, 35, "Delay pair")
+            put("sTIME2", 31.15, 35, "Delay pair")
+            put("sPASS", 17, 88, "Matrix")
+            put("sRETURN", 31.15, 88, "Matrix")
+            put("tKILL", 47, 97, "Matrix")
+            put("kDAMP", 46.3, 24, "Mix bus")
+            put("kWET", 46.3, 48, "Mix bus")
             if b:
-                put("tFLIP", 40, 77, "Matrix")
+                put("tFLIP", 47, 73, "Matrix")
     elif n == 92:
         cables(["oDRIVE", "iPICK", "iIN", "iFIRE"]+(["iKICK"] if a else [])+
                (["oROOM"] if b else [])+["oWET", "oMIX"], play)
@@ -116,18 +116,23 @@ def plan(key, play=False):
             put("kSPEED", 23, 104, "Window")
             put("tHOLD", 38, 89, "Capture")
     elif n == 94:
-        cables((["iANCHOR"] if b and play else [])+["iIN", "iCV"]+(["iANCHOR"] if b and not play else [])+["oSUM", "oSHIFT"], not play)
+        cables((["iANCHOR"] if b else [])+["iIN", "iCV", "oSUM", "oSHIFT"], not (play or b))
         names = ["LAG", "DEPTH"]+(["RETURN"] if a else [])+["MIX"]
         if play:
             bank(names, [21+13*j for j in range(len(names))], 74, "Sweep")
             put("kRATE", 21, 25, "Motion")
             put("kDAMP", 41, 25, "Motion")
             put("tINVERT", w-8, 28, "Polarity")
+        elif b:
+            bank(names, [16.95, 28.285, 39.62], 40, "Sweep")
+            put("kRATE", 22, 74, "Motion")
+            put("kDAMP", 23, 104, "Motion")
+            put("tINVERT", 38, 89, "Polarity")
         else:
-            bank(names, [6+j*(w-12)/(len(names)-1) for j in range(len(names))], 40, "Sweep")
+            bank(names, [5.7+j*(w-11.4)/(len(names)-1) for j in range(len(names))], 40, "Sweep")
             put("kRATE", 9.3, 74, "Modulation")
             put("kDAMP", w-9.3, 74, "Colour")
-            put("tINVERT", w/2, 89, "Polarity")
+            put("tINVERT", w/2, 87, "Polarity")
     else:
         cables((["iFREEZE"] if a else [])+["iIN", "iKEY"]+["oLEFT", "oRIGHT"]+
                (["oTAPS"] if b else [])+["oENV"], play)
