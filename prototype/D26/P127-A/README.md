@@ -18,7 +18,7 @@ Leave both command cables and AUTO in place. Swap HOME4 and HOME5 together witho
 
 ### Compact · 14 HP · 70.8 × 128.5 mm
 
-The anchor row sits under the six notes. Find CALL and BACK together at bottom left. AUTO follows RST on the lower patch deck in Compact and BACK down the column in Play.
+The anchor row sits under the six notes. Find CALL and BACK together at bottom left. In Compact, AUTO is the third socket in the upper row, immediately after RST. In Play, AUTO is directly below BACK in the left column.
 
 Route the upper cords down between lower jacks to protect the edits above. Read rows from the top. CLK · RST · AUTO / CALL · BACK · JUMP · CV.
 
@@ -28,7 +28,7 @@ architecture/dimensions.mdx · project panel table
 
 ### Play · 20 HP · 101.3 × 128.5 mm
 
-Read the top anchors first. The command pair is stacked directly below the clock pair on the left. AUTO follows RST on the lower patch deck in Compact and BACK down the column in Play.
+Read the top anchors first. The command pair is stacked directly below the clock pair on the left. In Compact, AUTO is the third socket in the upper row, immediately after RST. In Play, AUTO is directly below BACK in the left column.
 
 Drop leads along the left edge in this order from the top. CLK / RST / CALL / BACK / AUTO / JUMP / CV.
 

@@ -7,8 +7,8 @@
     "tests": "NOT RUN",
     "family": "travel",
     "circuit_sha256": "1f4a8b89ac8fdb670e75d1bc5f28bc9d3fd563fd17b7f04a471ebc436c7b7742",
-    "gesture": "Feed CV to a pitch input through an attenuator. Send RIGHT to a closed hat and LEFT to a low drum. Clock to 3 with all levers down. Catch 2 and 6 together. Listen for three hats, four drum hits and a hat as the lamps visit 4, 5, 6, 5, 4, 3, 2, 3. Pause at 6. R should stay on until the next move. Lower TURN6 on the way back and let the next climb cross 7 to 1.",
-    "reject_test": "With both directions patched, raise TURN2 and TURN6 together. Drop only TURN6. Reject if TURN5 falls, V6 moves or the pause causes a second reversal.",
+    "gesture": "Feed CV to a pitch input through an attenuator. Send RIGHT to a closed hat and LEFT to a low drum. Start with every TURN lever down. Clock to 3, then raise TURN2 and TURN6 together. Keep both up for eight moves. Listen for three hats, four drum hits and a hat as the lamps visit 4, 5, 6, 5, 4, 3, 2, 3. Pause on the first visit to 6. R should stay on until the next move. On the next trip back from 6, lower only TURN6. Leave TURN2 up and listen for the next climb to wrap from 7 to 1.",
+    "reject_test": "With LEFT and RIGHT patched, start with every TURN lever down, raise TURN2 and TURN6 together, then lower only TURN6. TURN2 must stay up and TURN5 must stay down. Reject any unintended lever change, any movement of V6 or a second reversal during the pause.",
     "selection_reason": "Compact saves 6 HP against Play and matches the 16 HP sketch. Keep the direction lights near their outputs for a quick glance. Play gives a clearer approach to the endpoint pair from the top.",
     "selected": "Compact",
     "layouts": [
@@ -289,7 +289,7 @@
         "pass": true,
         "grouping": "Follow each track down to its TURN lever, then look between bank and sockets for L and R.",
         "cable_path": "Drop cords straight below the moving bank. Read left to right. CLK · RST · CV · LEFT · RIGHT.",
-        "reach": "Follow each track down to its TURN lever, then look between bank and sockets for L and R. With both directions patched, raise TURN2 and TURN6 together. Drop only TURN6. Reject if TURN5 falls, V6 moves or the pause causes a second reversal."
+        "reach": "Follow each track down to its TURN lever, then look between bank and sockets for L and R. With LEFT and RIGHT patched, start with every TURN lever down, raise TURN2 and TURN6 together, then lower only TURN6. TURN2 must stay up and TURN5 must stay down. Reject any unintended lever change, any movement of V6 or a second reversal during the pause."
       },
       {
         "id": "Play",
@@ -575,7 +575,7 @@
         "pass": true,
         "grouping": "Catch the two high levers from above. Follow the longer tracks of the hand down past the voltage row to the two direction lights.",
         "cable_path": "Drop leads along the left edge in this order from the top. CLK / RST / CV / LEFT / RIGHT.",
-        "reach": "Catch the two high levers from above. Follow the longer tracks of the hand down past the voltage row to the two direction lights. With both directions patched, raise TURN2 and TURN6 together. Drop only TURN6. Reject if TURN5 falls, V6 moves or the pause causes a second reversal."
+        "reach": "Catch the two high levers from above. Follow the longer tracks of the hand down past the voltage row to the two direction lights. With LEFT and RIGHT patched, start with every TURN lever down, raise TURN2 and TURN6 together, then lower only TURN6. TURN2 must stay up and TURN5 must stay down. Reject any unintended lever change, any movement of V6 or a second reversal during the pause."
       }
     ],
     "rejections": [
@@ -2950,9 +2950,9 @@
         "plugged": "P127-A/Compact-plugged.svg",
         "print": "P127-A/Compact-print.svg",
         "pass": true,
-        "grouping": "The anchor row sits under the six notes. Find CALL and BACK together at bottom left. AUTO follows RST on the lower patch deck in Compact and BACK down the column in Play.",
+        "grouping": "The anchor row sits under the six notes. Find CALL and BACK together at bottom left. In Compact, AUTO is the third socket in the upper row, immediately after RST. In Play, AUTO is directly below BACK in the left column.",
         "cable_path": "Route the upper cords down between lower jacks to protect the edits above. Read rows from the top. CLK · RST · AUTO / CALL · BACK · JUMP · CV.",
-        "reach": "The anchor row sits under the six notes. Find CALL and BACK together at bottom left. AUTO follows RST on the lower patch deck in Compact and BACK down the column in Play. Leave both command cables and AUTO in place. Swap HOME4 and HOME5 together without nudging either voltage. Reject a three-note fill or a second jump on the following 4."
+        "reach": "The anchor row sits under the six notes. Find CALL and BACK together at bottom left. In Compact, AUTO is the third socket in the upper row, immediately after RST. In Play, AUTO is directly below BACK in the left column. Leave both command cables and AUTO in place. Swap HOME4 and HOME5 together without nudging either voltage. Reject a three-note fill or a second jump on the following 4."
       },
       {
         "id": "Play",
@@ -3222,9 +3222,9 @@
         "plugged": "P127-A/Play-plugged.svg",
         "print": "P127-A/Play-print.svg",
         "pass": true,
-        "grouping": "Read the top anchors first. The command pair is stacked directly below the clock pair on the left. AUTO follows RST on the lower patch deck in Compact and BACK down the column in Play.",
+        "grouping": "Read the top anchors first. The command pair is stacked directly below the clock pair on the left. In Compact, AUTO is the third socket in the upper row, immediately after RST. In Play, AUTO is directly below BACK in the left column.",
         "cable_path": "Drop leads along the left edge in this order from the top. CLK / RST / CALL / BACK / AUTO / JUMP / CV.",
-        "reach": "Read the top anchors first. The command pair is stacked directly below the clock pair on the left. AUTO follows RST on the lower patch deck in Compact and BACK down the column in Play. Leave both command cables and AUTO in place. Swap HOME4 and HOME5 together without nudging either voltage. Reject a three-note fill or a second jump on the following 4."
+        "reach": "Read the top anchors first. The command pair is stacked directly below the clock pair on the left. In Compact, AUTO is the third socket in the upper row, immediately after RST. In Play, AUTO is directly below BACK in the left column. Leave both command cables and AUTO in place. Swap HOME4 and HOME5 together without nudging either voltage. Reject a three-note fill or a second jump on the following 4."
       }
     ],
     "rejections": [

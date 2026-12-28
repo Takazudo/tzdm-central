@@ -38,7 +38,7 @@ BANK = {
 CHANGES = {
     "P126-A": "KICK is the last input before CV.",
     "P126-B": "BOUNCE starts the red group ahead of CV.",
-    "P127-A": "AUTO follows RST on the lower patch deck in Compact and BACK down the column in Play.",
+    "P127-A": "In Compact, AUTO is the third socket in the upper row, immediately after RST. In Play, AUTO is directly below BACK in the left column.",
     "P127-B": "Find MAIN beside CV at the right end in Compact or directly below it in Play.",
     "P128-A": "BRAKE opens the bottom row in Compact and sits immediately below FOOT in Play.",
     "P128-B": "DRIVE leads the bottom row in Compact and follows FOOT down the left in Play.",

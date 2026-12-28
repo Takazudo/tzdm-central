@@ -2,9 +2,9 @@
 
 **Proposal · physical hold · hand and hardware trials unrun.**
 
-Feed CV to a pitch input through an attenuator. Send RIGHT to a closed hat and LEFT to a low drum. Clock to 3 with all levers down. Catch 2 and 6 together. Listen for three hats, four drum hits and a hat as the lamps visit 4, 5, 6, 5, 4, 3, 2, 3.
+Feed CV to a pitch input through an attenuator. Send RIGHT to a closed hat and LEFT to a low drum. Start with every TURN lever down. Clock to 3, then raise TURN2 and TURN6 together. Keep both up for eight moves. Listen for three hats, four drum hits and a hat as the lamps visit 4, 5, 6, 5, 4, 3, 2, 3.
 
-Pause at 6. R should stay on until the next move. Lower TURN6 on the way back and let the next climb cross 7 to 1.
+Pause on the first visit to 6. R should stay on until the next move. On the next trip back from 6, lower only TURN6. Leave TURN2 up and listen for the next climb to wrap from 7 to 1.
 
 Watch the lit note for position and the separate L or R light for the last move. Reset previews 1 and R. The red jack nuts identify outputs even when no pulse is present.
 
@@ -14,7 +14,7 @@ Watch the lit note for position and the separate L or R light for the last move.
 
 Compact saves 6 HP against Play and matches the 16 HP sketch. Keep the direction lights near their outputs for a quick glance. Play gives a clearer approach to the endpoint pair from the top.
 
-With both directions patched, raise TURN2 and TURN6 together. Drop only TURN6. Reject if TURN5 falls, V6 moves or the pause causes a second reversal.
+With LEFT and RIGHT patched, start with every TURN lever down, raise TURN2 and TURN6 together, then lower only TURN6. TURN2 must stay up and TURN5 must stay down. Reject any unintended lever change, any movement of V6 or a second reversal during the pause.
 
 ### Compact · 16 HP · 80.9 × 128.5 mm
 

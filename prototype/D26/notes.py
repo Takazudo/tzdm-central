@@ -2,9 +2,9 @@
 # Each version has its own patch, hand sequence, rejection and curation decision.
 MUSIC = {
     "P126-Core": (
-        "Feed CV to a pitch input through an attenuator. Send RIGHT to a closed hat and LEFT to a low drum. Clock to 3 with all levers down. Catch 2 and 6 together. Listen for three hats, four drum hits and a hat as the lamps visit 4, 5, 6, 5, 4, 3, 2, 3.",
-        "Pause at 6. R should stay on until the next move. Lower TURN6 on the way back and let the next climb cross 7 to 1.",
-        "With both directions patched, raise TURN2 and TURN6 together. Drop only TURN6. Reject if TURN5 falls, V6 moves or the pause causes a second reversal.",
+        "Feed CV to a pitch input through an attenuator. Send RIGHT to a closed hat and LEFT to a low drum. Start with every TURN lever down. Clock to 3, then raise TURN2 and TURN6 together. Keep both up for eight moves. Listen for three hats, four drum hits and a hat as the lamps visit 4, 5, 6, 5, 4, 3, 2, 3.",
+        "Pause on the first visit to 6. R should stay on until the next move. On the next trip back from 6, lower only TURN6. Leave TURN2 up and listen for the next climb to wrap from 7 to 1.",
+        "With LEFT and RIGHT patched, start with every TURN lever down, raise TURN2 and TURN6 together, then lower only TURN6. TURN2 must stay up and TURN5 must stay down. Reject any unintended lever change, any movement of V6 or a second reversal during the pause.",
         "Start here for a walking bass. Unlike Cut Map, the two walls reflect the phrase and each journey can play a different drum."),
     "P126-A": (
         "Take CV to a resonant filter, RIGHT to a click and LEFT to a tom. From 5 moving right, raise TURN6 and send the same sharp edge to CLK and KICK from separate buffered outputs. Expect two clicks at 6 and 7.",
