@@ -333,3 +333,18 @@ Calculated proposals only. The full JSON includes terminal functions, channel as
 - **High margin** · 2.515 − 2.0 = 0.515 V. A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2
 - **Low margin** · 0.8 − 0.369 = 0.431 V. Conditional sink and leakage limits, no pulls
 - **Carrier** · 48000 / 256 = 187.5 kHz. Free-running, wrap 255
+
+## Command deadline
+
+**Design hold · Timing tests NOT RUN.** For Core, A and B, measure from a clean input step into the valid range to the last output command write. Reject a delay over 150 µs. The following calculation assumes a 48 MHz clock and an input path taking at most 20 µs. Slow threshold crossings have no guaranteed bound.
+
+1. Prepare the possible decisions for each 100 µs tick from the previous committed state, deadlines and one control snapshot. Publish controls together every 1 ms. Before arming, complete the first bank and seed the previous levels from the actual inputs. An active veto takes effect immediately.
+2. Read the GPIO bank once. Use fresh A and B rises and the current veto level to select one prepared row using the version’s index map. Keep the actual input levels even on a veto. Commit only the selected row. Prepare the next bank in the rest of the frame.
+3. Budget 96 cycles for capture, 96 for readiness and fault checks, 144 for selection, 224 for stalls and phase, and 400 for the writes. Require the last command at cycle 960 on every branch, including veto. Varying the phase can shorten a pulse or break.
+4. Allow a missed sample to cost one whole 4,800-cycle frame. The conditional limit is 20 µs + (4,800 + 960) / 48 MHz = 140 µs. The 10 µs margin depends on receiver delay, clock tolerance and worst-case execution. Check PWM wrap and analog settling separately where applicable.
+
+Allow 1,376 preparation cycles for Core and B, leaving 2,464 spare. A uses ACC in bit 3 and nine alternatives, requiring 1,760 preparation cycles with 2,080 spare. At LIMIT consume coincident symbols and issue one MISS. RESET takes priority, suppressing even that MISS. In B a held RESET triggers CLEAR only on assertion.
+
+An incomplete bank, wrong generation, stale ADC reading, overflow or invalid row detected before selection calls for the independent zero row at the same phase. Invalidate both banks and require fresh startup. Never replay a stale decision. A stall, clock loss or overrun during output has no proven bounded recovery.
+
+Sweep input timing across the frame at full load with coincident expiries, controls and veto. Inject stale control generations and lost readiness. Reject any changed event, short break, missed preparation boundary, unsafe fault output or late command.

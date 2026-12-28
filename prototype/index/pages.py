@@ -5,6 +5,7 @@ import json
 import re
 
 from prototype.site.compiler import BASE, DATA, static_version, text
+from .procedures import PROCEDURES
 
 PARTS = "/docs/research/prototype-parts/"
 GUIDE = BASE + "first-picks/"
@@ -98,6 +99,8 @@ def detail(versions, names):
                      f"**Risk** · {text(choice['difficulty'])}",
                      f"**Cable path** · {text(choice['cables'])}",
                      f"**Next rehearsal** · {text(choice['nextTest'])}", appendix]
+    if key in PROCEDURES:
+        sections.append(PROCEDURES[key].guide)
     return page(key + " · " + row["name"], row["patch"], "\n\n".join(sections))
 
 
@@ -149,7 +152,8 @@ Open an example to see its grouped bill of materials filtered to one line. Expan
 
 ### Test the identity before reusing it
 
-- **One device, two suppliers.** DAC80502DRXT appears as C2861168 and 296-DAC80502DRXTTR-ND. Keep DRXR separate. Review capture in [P012]({BASE}p012/) and settling in [P069]({BASE}p069/) independently.
+- **One device, two suppliers.** Compare DAC80502DRXT under [C2861168 in P117-Core · L0106]({address('P117-Core', '&part=L0106')}) and [296-DAC80502DRXTTR-ND in P069-Core · L0089]({address('P069-Core', '&part=L0089')}). Keep DRXR separate.
+- **PLL capture.** Check the capture range of [CD4046BPWR in P012-Core · L0051]({address('P012-Core', '&part=L0051')}) independently of DAC settling.
 - **Missing code.** SSI2164S-TU in [P026]({BASE}p026/) still needs an exact tube label, supplier code and service decision. Retain the counted packages. A different 2164 designation cannot resolve those fields.
 - **Installed device and socket.** In [P038]({BASE}p038/) check the programmed NOISE2 label, insertion direction and power-up current separately from the socket. A service that fits the socket leaves the installation question open.
 - **A branch changes the research.** [P011-B]({address('P011-B', '&part=AD734ANZ')}) introduces AD734ANZ. Confirm the N-14 package and supplier reference before evaluating divider error.

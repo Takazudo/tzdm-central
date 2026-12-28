@@ -488,3 +488,16 @@ Calculated proposals only. The full JSON includes terminal functions, channel as
 - **Paired bus reserve** · 2000 − 300 − 153/0.4 − 250 = 1067.5 µs. 300 µs sample, three writes and one status read, 250 µs guards, monitors and compute
 - **Weight settling** · 12 × 4.30 kΩ × 10.5 nF = 541.8 µs. 13.01 kΩ total track chain, 1.01 kΩ isolation, require 1 ms stable
 - **Protected endpoint** · 4095 × 0.01 = 40.95 codes. Calibrated 1% dead bands at both ends
+
+## Conversion and recovery
+
+**Physical hold · Hardware tests NOT RUN.** Core, A and B use the proposed ADS8689IPWR conversion and DAC80502DRXR readout sequence. Keep the outputs isolated until the following checks pass.
+
+1. Hold SAR_RUN, CNV, SCK and ALLOW low at startup. Qualify both supplies. Hold converter reset for at least 10 µs on stable rails, then release with CNV and SCK low. Require RVS high and discard two successful conversions within 250 ms. Check AVCheck before and after each frame and every 2 ms while idle. Accept 4.80–5.20 V only if the rail-referred error is at most 40 mV.
+2. Allow a 10 µs switch break and 200 µs dwell. Start each visit with an empty queue and a fresh ID. Raise CNV and require RVS low then high within 10 µs. Lower CNV, confirm RVS low and wait 1 µs. With SDI grounded, clock exactly 32 bits at 4 MHz, sampling on rising edges. Require RVS low throughout, data in the upper 16 bits and zero padding below. Wait at least 1 µs after the transfer. Space samples by at least 300 µs.
+3. Require a complete frame for this visit within 300 µs, valid monitors and no overflow or reset. At the reset range, PICK ≈ (word − 32768) × 0.375 mV. Require two-point calibration and less than 10 mV residual before clipping. Never publish a partial bank. A plausible stale word can pass transport checks. Compare against a known changing input before re-priming.
+4. At address 0x48 use CONFIG 03h = 0, GAIN 04h = 0103h and SYNC 02h = 0003h. Write both shadows and trigger them together with 05h bit 4. Keep unused DB at zero. At startup check zero, half scale and zero behind the isolator, read back settings and shadows, and require two clear status reads at least 1 ms apart. Check STATUS 07h bit 0 every 2 ms even while idle. Require acknowledgement, status and used output monitors before committing within 2 ms.
+
+**Faults and watchdog.** On a frame error, missed deadline, failed acknowledgement or stuck bus, discard pending changes, suppress WROTE where present, isolate the outputs and repeat the cold checks with all selects low. Never retry half a pair. A healthy panel reset clears musical state and discards a complete in-flight transfer. A truncated transfer requires fault recovery. Check watchdog reset, brownout and supply loss separately because sampled checks can miss short glitches or a stalled processor.
+
+**SWD readback.** Use rack power only and target-referenced SWCLK, GND and SWDIO. Leave USB power disconnected. RUN has a 10 kΩ pull-up and a switched 1 kΩ path to ground. BOOT pulls QSPI_SS low through 1 kΩ during reset. Verify ROM entry, internal flash readback and default-low controls.

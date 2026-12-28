@@ -9,15 +9,24 @@ import { showDetail } from "./detail";
 const human = (value: string) => value[0].toUpperCase() + value.slice(1);
 const options = (strings: string[]): [string, string][] => strings.map(s => [s, human(s)]);
 
-// A new link owns its explicit set. Revisiting an older entry should retain edits
-// made on another instrument in this tab, including an explicit clear.
+// A shared URL owns its explicit set. Plain in-site links carry no set parameter.
+// History entries should follow later edits in this tab, including a clear.
 const storageKey = "prototype.selected";
+// Client-side route changes reuse this module without updating document.referrer.
+let currentSet: string | undefined;
 function initialSet(query: URLSearchParams) {
   const link = query.get("set") || "";
   try {
-    return history.state?.prototypeVisited ? sessionStorage.getItem(storageKey) ?? link : link;
-  } catch {
+    const revisit = history.state?.prototypeVisited;
+    if (!revisit && query.has("set")) return link;
+    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+    // A page restored from the back/forward cache can have an older in-memory copy.
+    if (revisit || internal || currentSet !== undefined) {
+      return sessionStorage.getItem(storageKey) ?? currentSet ?? link;
+    }
     return link;
+  } catch {
+    return currentSet ?? link;
   }
 }
 
@@ -57,6 +66,7 @@ function activate(root: HTMLElement, index: Index) {
   function sync() {
     const value = current().map(code).join(",");
     set("set", value);
+    currentSet = value;
     try {
       sessionStorage.setItem(storageKey, value);
     } catch {
@@ -195,6 +205,8 @@ function activate(root: HTMLElement, index: Index) {
       }));
   }
   function change(key: string, value: string) {
+    // Grouped line IDs are local to one BOM. Keep actual component searches.
+    if (key === "variant" && /^L\d+$/i.test(query.get("part")?.trim() ?? "")) query.delete("part");
     set(key, value);
     sync();
     updateSet();

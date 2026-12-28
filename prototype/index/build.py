@@ -17,6 +17,7 @@ from prototype.shared.designs import index_entry
 from prototype.shared.groups import owned
 from prototype.site.compiler import SOURCE, VIEWS, project, write_json
 from . import pages
+from .procedures import PROCEDURES
 
 DOCS = SOURCE.parent / "doc/src/content/docs"
 REGISTER = ("candidates.csv", "reuse.csv", "where-used.csv", "gaps.csv")
@@ -84,6 +85,11 @@ def render(target):
                  for note in detail["notes"] if not note.startswith(("[Bare]", "[Compare the family]"))]
         detail["notes"] = [n.replace("architecture/dimensions.mdx", "Panel and board dimensions")
                            for n in notes]
+        behavior = detail["circuit"]["behavior"]
+        if procedure := PROCEDURES.get(key[:4]):
+            require(procedure.reference in behavior["processing"], key + " procedure reference")
+            behavior["processing"] = behavior["processing"].replace(procedure.reference, "")
+            behavior["procedure"] = row["path"] + "#" + procedure.anchor
         write_json(file, detail)
         require(assembly == row["burden"], key + " assembly")
         decisions[key] = choice
@@ -125,6 +131,13 @@ def check_pages(dist, keys):
     edges = calculations = 0
     for key in keys:
         version = json.loads((dist / "prototype-data" / (key + ".json")).read_text())["circuit"]
+        behavior = version["behavior"]
+        require(not re.search(r"(engineering|evidence)\.md", behavior["processing"] or ""), key + " private reference")
+        if procedure := PROCEDURES.get(key[:4]):
+            path = "docs/prototype/" + key[:4].lower() + "/"
+            html = (dist / path / "index.html").read_text()
+            require(behavior["procedure"] == "/" + path + "#" + procedure.anchor and
+                    re.search(r'<h2 [^>]*\bid="?' + procedure.anchor + r'"?[ >]', html), key + " procedure target")
         paths = version["diagram"]["edges"]
         bundles[key[:4]] += len({(e["source"], e["destination"], e["kind"]) for e in paths})
         edges += len(paths)
