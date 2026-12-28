@@ -103,11 +103,11 @@ def panel(key, play=False, hp=None):
                 socket(ref, 5.25, 18+92*j/(len(inputs+outputs)-1), 6.65 if j else 0)
             left, right = 20, w-6
         else:
-            # Keep the long FLOOR legend ahead of all drops in the second file.
+            # Keep the long FLOOR legend ahead of all drops in the second column.
             for j, ref in enumerate(inputs):
                 socket(ref, 5.1, 19+21.9*j, 4.85 if j else 0)
             for j, ref in enumerate(outputs):
-                socket(ref, 15.45, 19+21.9*j, 5.85 if j else 0)
+                socket(ref, 15.3, 19+21.9*j, 5.65 if j else 0)
             left, right = 26.45, w-5.65
         for i in range(4):
             x = left+(right-left)*i/3
