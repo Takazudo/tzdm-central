@@ -65,7 +65,8 @@ def publish(rows):
         name, prior, lamp, hands = BANK[model]
         old = prior[("Core", "A", "B").index(variant)]
         gesture, benefit, test, low, side = NOTES[key]
-        reject = f"{hands} {test}"
+        # Relay Core needs two independent setups because NEXT ends the hold.
+        reject = test if key == "P101-Core" else f"{hands} {test}"
         compact, play = row["layouts"]
         hp = compact["hp"]
         diff = f"saves {old-hp} HP against the earlier {old} HP sketch" if hp < old else "keeps the earlier width"

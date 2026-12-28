@@ -1,12 +1,50 @@
 """Match front instances, diagrams, generated positions, scale and paired motions."""
 import csv
 import json
+import sys
 from collections import Counter
+from runpy import run_path
+from unittest.mock import patch
 from xml.etree import ElementTree
 
 from .build import ROOT, CIRCUITS
 from .fronts import panel, adapter
 from .scale import guide
+
+
+def relay_runs(design):
+    """Guard the two separate Core exercises against the C21 playback model."""
+    override, hold = design["reject_test"].split("\n\n")
+    assert "pulse NEXT" in override and "V4 should light with one new HIT" in override
+    assert "four more clocks" not in override
+    assert "unplug NEXT" in hold and "pulse NEXT" not in hold
+    assert "V3 must stay lit through four more clocks" in hold
+    assert "Drop WAIT3 low, then raise it again" in hold and "V4 light with one new HIT" in hold
+    assert "Leave NEXT empty" in design["gesture"]
+    card = (ROOT/design["comparison"]).read_text()
+    assert design["gesture"] in card and design["reject_test"] in card
+    assert all(front["reach"].endswith(design["reject_test"]) for front in design["layouts"])
+
+    # C21's standalone test runner imports its siblings by filename.
+    source = ROOT.parent / "C21"
+    with patch.object(sys, "path", [str(source), *sys.path]), patch.dict(sys.modules):
+        played = run_path(str(source / "test.py"))["played"]
+
+    # Qualified events in microseconds. Use a fresh WAIT2 to enter the occupied bank.
+    clock = [(0, "CLK"), (10000, "CLK")]
+    bank = clock + [(11000, "LOW2"), (20000, "WAIT2"), (25000, "NEXT")]
+    wins, starts, hits = played(bank, {2, 3, 4})
+    assert starts[2:] == [(20000, 3, True), (25000, 4, True)]
+    assert wins[-1] == (25000, 4, "NEXT") and hits[-1] == (26000, 28000)
+
+    # Start again with only WAIT3 patched and already high before entry.
+    waiting = clock + [(15000, "WAIT3"), (20000, "CLK")]
+    waiting += [(t, "CLK") for t in range(30000, 70000, 10000)]
+    assert played(waiting, {3})[1][2:] == [(20000, 3, True)]
+    wins, starts, hits = played(waiting + [(65000, "LOW3"), (70000, "WAIT3")], {3})
+    assert starts[2:] == [(20000, 3, True), (70000, 4, False)]
+    assert wins[-1] == (70000, 4, "WAIT") and hits[-1] == (71000, 73000)
+    print("PASS · Relay Core stage 4 at 25 ms by NEXT or 70 ms by fresh WAIT3")
 
 
 def check():
@@ -17,6 +55,8 @@ def check():
     for circuit, design in zip(CIRCUITS, designs, strict=True):
         key = circuit["key"]
         assert design["key"] == key
+        if key == "P101-Core":
+            relay_runs(design)
         refs = {r["source"]: r for r in interfaces if r["version"] == key}
         with (ROOT.parent/"C21"/f"{key}.csv").open() as handle:
             fitted = [r for r in csv.DictReader(handle) if r["control"]]

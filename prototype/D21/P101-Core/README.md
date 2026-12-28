@@ -2,7 +2,7 @@
 
 **Physical hold. All playing and bench checks are proposals.**
 
-Send CV to filter cutoff and HIT to the filter envelope. Clock short steps and hold the drummer’s gate high at WAIT3 before arrival. Count four more clocks. Let the gate fall and strike again. Listen for a single new attack on four.
+Send CV to filter cutoff and HIT to the filter envelope. Leave NEXT empty and patch only WAIT3 in the cue bank. Hold the drummer’s gate high before stage 3. Count four more clocks with V3 lit. Let the gate fall and strike again. Listen for one new attack as V4 lights.
 
 The lit V fader owns the live CV. A new CLK after an empty lane or NEXT anywhere can reserve another note. HIT follows playback by 1 ms and lasts 2 ms. With a WAIT cable, let that lane hear low after it starts, then a new rise. On overload the queue drains and the last lamp blinks at 4 Hz until reset.
 
@@ -12,7 +12,9 @@ The lit V fader owns the live CV. A new CLK after an empty lane or NEXT anywhere
 
 Compact at 12 HP keeps the earlier width and saves 6 HP against Play. It keeps the advance cable below the playing hand. Choose Play for repeated cue swaps.
 
-Fill WAIT2 and WAIT4, add WAIT3 between them. Sweep V3 and pulse NEXT with the other hand. Reject if a cue masks V2 or V4, or a finger catches WAIT3. Check that the third light stays on through all four clocks.
+Override run. Patch a trigger to NEXT. Fill WAIT2 and WAIT4, then patch WAIT3 between them. Keep WAIT3 low. Clock to 2 and pulse WAIT2 to reach 3. Sweep V3 and pulse NEXT with the other hand. V4 should light with one new HIT. Reject a masked V2 or V4 mark or a snag on WAIT3.
+
+Separate hold run. Reset, unplug NEXT and leave only WAIT3 patched in the bank. Hold WAIT3 high before entering 3. V3 must stay lit through four more clocks. Drop WAIT3 low, then raise it again. Only then should V4 light with one new HIT.
 
 ### Compact · 12 HP
 

@@ -22,9 +22,12 @@ BANK = {
 # Patch, comparison and curation, extra test, Compact route, Play route.
 NOTES = {
     "P101-Core": (
-        "Send CV to filter cutoff and HIT to the filter envelope. Clock short steps and hold the drummer’s gate high at WAIT3 before arrival. Count four more clocks. Let the gate fall and strike again. Listen for a single new attack on four.",
+        "Send CV to filter cutoff and HIT to the filter envelope. Leave NEXT empty and patch only WAIT3 in the cue bank. Hold the drummer’s gate high before stage 3. Count four more clocks with V3 lit. Let the gate fall and strike again. Listen for one new attack as V4 lights.",
         "Lead with this one for a duet. Unlike Guest List it can prolong the current sound indefinitely. A high level mistaken for a fresh edge would erase the pause.",
-        "Check that the third light stays on through all four clocks.",
+        "Override run. Patch a trigger to NEXT. Fill WAIT2 and WAIT4, then patch WAIT3 between them. Keep WAIT3 low. Clock to 2 and pulse WAIT2 to reach 3. "
+        "Sweep V3 and pulse NEXT with the other hand. V4 should light with one new HIT. Reject a masked V2 or V4 mark or a snag on WAIT3.\n\n"
+        "Separate hold run. Reset, unplug NEXT and leave only WAIT3 patched in the bank. Hold WAIT3 high before entering 3. "
+        "V3 must stay lit through four more clocks. Drop WAIT3 low, then raise it again. Only then should V4 light with one new HIT.",
         "Find NEXT between RST and HIT below the centre cue. Bring the override in from below to keep the five voltage marks visible.",
         "Run NEXT down the left between reset and HIT. The centre strip has a straight drop to WAIT3 for a late cue."),
     "P101-A": (
