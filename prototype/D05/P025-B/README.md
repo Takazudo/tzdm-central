@@ -2,26 +2,23 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Set NEED to three, DWELL to 100 ms and HANG to 50 ms. Enable every voter. Pulse POLL with all four gates high, then lower the sources. Watch COUNT remain full. Take USE3 OUT for an immediate one-step reduction after settling. Poll again to clear the vote and hear GROUP release.
+**Curation.** Keep for freezing a chord at the bar line while editing its membership. Core follows live levels and cannot retain a short vote through DWELL.
+
+Set NEED to four. Capture four high gates on POLL and release the keys. Once GROUP opens, take USE3 out before the next poll. Listen for the chorus to stop after HANG.
 
 Allow 25 ms for a switch and at least 8 ms each for a full timing reset and release recovery. Watch the short JOIN pulse on a scope. Recovery within HANG keeps GROUP high without another JOIN. COUNT targets 1.25 V per included high before loading.
 
-Keep for freezing a chord at the bar line while editing its membership. Core follows live levels and cannot retain a short vote through DWELL.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+Turn NEED clockwise from minimum. Aim for 10% of travel for one vote, 35% for two, 65% for three and 90% for four. There are no clicks. Stay more than three percentage points away from the nominal transitions at 20%, 50% and 80%. The standard drawing shows NEED alone. Shaft calibration and scale printing remain on hold.
+
+## Compare Compact and Play
+
+Set NEED to three, DWELL to 100 ms and HANG to 50 ms. Enable every voter. Pulse POLL with all four gates high, then lower the sources. Watch COUNT remain full. Take USE3 OUT for an immediate one-step reduction after settling. Poll again to clear the vote and hear GROUP release.
 
 Guard NEED and toggle only USE3 against a fresh four-high capture at three and at four required. Keep data stable for at least 1 ms either side of POLL. Reject any unpolled change from the sources. Watch for a split capture after a marginal edge.
 
-**NEED key · clockwise from minimum**
-
-| Votes | 1 | 2 | 3 | 4 |
-| --- | --- | --- | --- | --- |
-| Target setting | 10% | 35% | 65% | 90% |
-| Nominal region | 0–20% | 20–50% | 50–80% | 80–100% |
-
-Stay more than three percentage points away from each internal boundary. There is no click. [Compact dial study](Compact-NEED.svg) and [Play dial study](Play-NEED.svg) add the four targets to the standard fronts, which show NEED alone. Scale transfer to the actual shaft sweep and final print approval remain **on hold**.
+[Compact dial study](Compact-NEED.svg) and [Play dial study](Play-NEED.svg) show the proposed four settings. The nominal regions are 0–20%, 20–50%, 50–80% and 80–100%.
 
 Compact saves 5 HP against the 16 HP sketch and 5 HP against Play.
 

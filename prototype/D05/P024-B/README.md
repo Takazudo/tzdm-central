@@ -2,19 +2,21 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Advance a filter from STEP and trigger a falling envelope with CLEAR. Set A–B–A, LIMIT 300 ms and OPEN 50 ms. Play at 0, 100 and 250 ms. Look for nominal 0.8, 1.6 and 2.4 V before loading. Hold the top through PASS, then return to zero.
+**Curation.** Keep for suspense during partial words. Core only indicates BUSY. Confusing CLEAR with every wrong note would fire an unwanted fall.
+
+Stop after the second correct stroke and listen to the filter hold its position. Compare the fall on timeout with the immediate drop in STEP on a wrong stroke.
 
 The first correct hit stores the word and LIMIT. Timeout wins at equality. Simultaneous symbols miss. PASS ignores further strokes while open. RESET overrides even a coincident timeout.
 
-Keep for suspense during partial words. Core only indicates BUSY. Confusing CLEAR with every wrong note would fire an unwanted fall.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
+
+## Compare Compact and Play
+
+Advance a filter from STEP and trigger a falling envelope with CLEAR. Set A–B–A, LIMIT 300 ms and OPEN 50 ms. Play at 0, 100 and 250 ms. Look for nominal 0.8, 1.6 and 2.4 V before loading. Hold the top through PASS, then return to zero.
 
 With leads in both stroke jacks, flip KEY2 twice and verify the original outer positions. Guard LIMIT throughout. Try A–A for MISS and zero STEP without CLEAR. Let A time out for MISS plus CLEAR. Hold RESET from idle for just one CLEAR.
-
-Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
 The former 8 HP layout also fits at 7 HP without shrinking the timer pitch. Leaving the jacks in place gives CLEAR only 0.068 mm to the nearest lead. Moving both columns left by 2.5 mm preserves at least 0.3956 mm across all names. At the next size down, two fader grips beside the key stack need at least 5.55 + 11.10 + 10.10 + 4.55 = 31.30 mm across their overlapping strokes. That exceeds the 30 mm available at 6 HP for this grouping.
 

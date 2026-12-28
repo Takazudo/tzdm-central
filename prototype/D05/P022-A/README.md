@@ -2,15 +2,17 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Set TWICE to TWO, EXPIRE to 500 ms and LENGTH to 50 ms. Use PLAY to strike a tom. Lift ARM once and watch PEND across beats 200 ms apart. The first hit should leave a second pending. Return TWICE to ONE after the first hit. The second accepted beat should still play and clear PEND.
+**Curation.** Keep for paired pickups. Core needs another request. Here a missing second beat can leave a cue waiting, so keep CANCEL accessible.
+
+Watch PEND between the two replies. If the clock stops after the first hit, use CANCEL before restarting it to avoid a surprise second hit.
 
 Both thresholds stay live. Allow 25 ms between lever changes, 8 ms to recharge and at least 1 ms away from the beat and expiry edges. A second request cannot refresh a pending one. Beats during PLAY are ignored. CANCEL overrides even playback.
 
-Keep for paired pickups. Core needs another request. Here a missing second beat can leave a cue waiting, so keep CANCEL accessible.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+## Compare Compact and Play
+
+Set TWICE to TWO, EXPIRE to 500 ms and LENGTH to 50 ms. Use PLAY to strike a tom. Lift ARM once and watch PEND across beats 200 ms apart. The first hit should leave a second pending. Return TWICE to ONE after the first hit. The second accepted beat should still play and clear PEND.
 
 Protect TWICE with a fingertip while throwing ARM through a full stroke. Keep all inputs patched. Delay the second beat beyond EXPIRE and check it still plays. Repeat with CANCEL in the wait. Reject a surviving hit or a third strike.
 

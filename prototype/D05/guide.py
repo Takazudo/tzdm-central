@@ -32,13 +32,46 @@ BOUNDARY = {
 }
 LOGIC = ("Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. "
          "Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.")
-DIAL = ("**NEED key · clockwise from minimum**\n\n"
-        "| Votes | 1 | 2 | 3 | 4 |\n| --- | --- | --- | --- | --- |\n"
-        "| Target setting | 10% | 35% | 65% | 90% |\n"
-        "| Nominal region | 0–20% | 20–50% | 50–80% | 80–100% |\n\n"
-        "Stay more than three percentage points away from each internal boundary. There is no click. "
-        "[Compact dial study](Compact-NEED.svg) and [Play dial study](Play-NEED.svg) add the four targets to the standard fronts, which show NEED alone. "
-        "Scale transfer to the actual shaft sweep and final print approval remain **on hold**.")
+# The viewer already shows the patch above the guide. Give the player a
+# second listening cue here, then keep the full patch with the front comparison.
+LISTEN = {
+    "P021-Core": "Leave a little silence between flams. Sweep WINDOW slowly and listen for the last solo to disappear. "
+                 "If the rim gets longer too, check that your hand has stayed off WIDTH.",
+    "P021-A": "Put the clap in the centre and the two bells on opposite sides. Listen for the bell to cross the stereo field "
+              "as A moves from early to late. A dead tie should leave the clap alone.",
+    "P021-B": "Alternate which player starts each flam. Move WINA alone until the A-first pair splits. "
+              "Leave WINB long enough to keep the B-first pair together.",
+    "P022-Core": "Listen for the difference between a missed beat and an expired request. "
+                 "With no beat arriving, PEND should stay high until EXPIRE runs out. LATE marks the lost cue.",
+    "P022-A": "Watch PEND between the two replies. If the clock stops after the first hit, "
+              "use CANCEL before restarting it to avoid a surprise second hit.",
+    "P022-B": "Listen to SEND against a quiet, continuous tone from the same source. "
+              "Move LENGTH between cues and listen at both ends of the burst for clicks.",
+    "P023-Core": "Give the two voices different pitches. Trigger both together, reverse AWINS and try again. "
+                 "Listen for the pitch to change while the two LIFE settings stay fixed.",
+    "P023-A": "Start with a short FADE so you can hear the gap. Lengthen the tail until it bridges the silence. "
+              "Check OPEN1 and OPEN2 separately to tell overlapping tails from overlapping gates.",
+    "P023-B": "Set LOCK to HOLD and tap the other voice in time with the sustain. "
+              "Listen for LOST on each refused strike. Leave a rest after the sustain to catch any stray restart.",
+    "P024-Core": "Use a different sound for MISS and PASS. Change KEY2 once while BUSY is high. "
+                 "Finish the old pattern, then try the new middle stroke after PASS ends.",
+    "P024-A": "Keep the three strokes evenly spaced and vary only the last accent. "
+              "With HARD at ACC, listen for the fill to replace the MISS click on the accented take.",
+    "P024-B": "Stop after the second correct stroke and listen to the filter hold its position. "
+              "Compare the fall on timeout with the immediate drop in STEP on a wrong stroke.",
+    "P025-Core": "Let all four voices enter before taking USE3 out. Watch COUNT and listen to GROUP separately. "
+                 "With NEED at three, the count can fall without cutting the chorus.",
+    "P025-A": "With EXACT at ONLY and NEED at three, let the fourth voice enter for longer than HANG. "
+              "Take it out again and listen for the full DWELL before the chorus returns.",
+    "P025-B": "Set NEED to four. Capture four high gates on POLL and release the keys. "
+              "Once GROUP opens, take USE3 out before the next poll. Listen for the chorus to stop after HANG.",
+}
+DIAL = ("Turn NEED clockwise from minimum. Aim for 10% of travel for one vote, 35% for two, "
+        "65% for three and 90% for four. There are no clicks. Stay more than three percentage points "
+        "away from the nominal transitions at 20%, 50% and 80%. "
+        "The standard drawing shows NEED alone. Shaft calibration and scale printing remain on hold.")
+DIAL_REFERENCE = ("[Compact dial study](Compact-NEED.svg) and [Play dial study](Play-NEED.svg) "
+                  "show the proposed four settings. The nominal regions are 0–20%, 20–50%, 50–80% and 80–100%.")
 
 
 def measure(m):
@@ -75,13 +108,17 @@ def describe(root, record, alternate):
     record.update(gesture=note.patch, reject_test=note.reject, selection_reason=trade)
     count = len(small["parts"])
     out = [f"# {title} · {option}", "", "**Proposed · physical hold · hand and bench tests NOT RUN**", "",
-           note.patch, "", BOUNDARY[number], "", note.choice, "",
+           "**Curation.** " + note.choice, "", LISTEN[key], "", BOUNDARY[number], "",
            "Each slider’s red light follows the setting. Read height for value and watch the patched result for events. "
-           "At the bottom the lamp may be dark.", "", "## Try both fronts", "", note.reject, ""]
+           "At the bottom the lamp may be dark.", ""]
     if number == "P025":
         out += [DIAL, ""]
     if number in ("P021", "P023", "P024"):
         out += [LOGIC, ""]
+    # The viewer appends reject_test itself and treats introductory prose as plain text.
+    out += ["## Compare Compact and Play", "", note.patch, "", note.reject, ""]
+    if number == "P025":
+        out += [DIAL_REFERENCE, ""]
     if detail:
         out += [detail, ""]
     out += [trade.split(". ")[0]+".", "", f"[Signal diagram and {count} front roles](../../C05/{key}.md) · "

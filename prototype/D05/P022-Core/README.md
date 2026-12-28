@@ -2,15 +2,17 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Put a fill on PLAY, watch PEND and send LATE to a pulse monitor. Patch ASK, BEAT and CANCEL. Set LENGTH to 50 ms and EXPIRE to 500 ms. Lift ARM from REST to ASK before a beat and leave it up. PEND should fall on the beat and only one fill should sound. Return to REST before asking again.
+**Curation.** Keep for single fills. It avoids the second-beat commitment and the chance of leaving TWICE in TWO.
+
+Listen for the difference between a missed beat and an expired request. With no beat arriving, PEND should stay high until EXPIRE runs out. LATE marks the lost cue.
 
 Both thresholds stay live. Allow 25 ms between lever changes, 8 ms to recharge and at least 1 ms away from the beat and expiry edges. A second request cannot refresh a pending one. Beats during PLAY are ignored. CANCEL overrides even playback.
 
-Keep for single fills. It avoids the second-beat commitment and the chance of leaving TWICE in TWO.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+## Compare Compact and Play
+
+Put a fill on PLAY, watch PEND and send LATE to a pulse monitor. Patch ASK, BEAT and CANCEL. Set LENGTH to 50 ms and EXPIRE to 500 ms. Lift ARM from REST to ASK before a beat and leave it up. PEND should fall on the beat and only one fill should sound. Return to REST before asking again.
 
 Reach ARM with EXPIRE high and its cap guarded. Bend a lead toward the lever. Return EXPIRE to 500 ms. Try ASK at 0 and 100 ms with beats at 200 and 400. Expect one PLAY. Cancel a new request before the beat, then leave a fresh one for 600 ms with no beat. Expect LATE alone on expiry.
 

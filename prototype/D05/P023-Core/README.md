@@ -2,19 +2,21 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Drive two sustained sounds from OPEN1 and OPEN2 and a click from CUT. Set both LIFE sliders to 500 ms, GAP to 20 ms. Play A at zero, B at 100 ms, then A at 110 ms. Expect a click at 100, both gates low through the break and only voice one back at 120 ms.
+**Curation.** Keep for dry, mutually exclusive chops. A can leave audible tails across the same gate break.
+
+Give the two voices different pitches. Trigger both together, reverse AWINS and try again. Listen for the pitch to change while the two LIFE settings stay fixed.
 
 A life starts at opening. A replacement samples GAP once. New hits during that gap replace the pending voice without moving its deadline. Natural timeout also starts a gap, without CUT. KILL clears outputs and pending starts but respects the break.
 
-Keep for dry, mutually exclusive chops. A can leave audible tails across the same gate break.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
+
+## Compare Compact and Play
+
+Drive two sustained sounds from OPEN1 and OPEN2 and a click from CUT. Set both LIFE sliders to 500 ms, GAP to 20 ms. Play A at zero, B at 100 ms, then A at 110 ms. Expect a click at 100, both gates low through the break and only voice one back at 120 ms.
 
 Hold GAP at minimum and flip AWINS between fresh simultaneous strikes. Check the winner swaps without moving either life. Repeat the longer break with KILL during silence. Reject a delayed opening or an obsolete B.
-
-Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
 Compact saves 3 HP against the 10 HP sketch and 8 HP against Play.
 

@@ -2,19 +2,21 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Play a low drum from SOLOA, a thin one from SOLOB and a rim from MATCH. Feed A and B a repeating 15 ms flam. Park WIDTH at 2 ms and ride WINDOW up through 15 ms. Listen for the two late drums to give way to a single rim on the second strike.
+**Curation.** Keep for rehearsing together. One motion changes both players’ tolerance equally, whereas B needs two matched settings.
+
+Leave a little silence between flams. Sweep WINDOW slowly and listen for the last solo to disappear. If the rim gets longer too, check that your hand has stayed off WIDTH.
 
 CLEAR flushes waiting hits and truncates outputs. Use at least 8 ms between rises on each side. An exact deadline can still pair. The wait freezes on arrival and WIDTH on decision. Overlapping pulses on one output merge.
 
-Keep for rehearsing together. One motion changes both players’ tolerance equally, whereas B needs two matched settings.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
+
+## Compare Compact and Play
+
+Play a low drum from SOLOA, a thin one from SOLOB and a rim from MATCH. Feed A and B a repeating 15 ms flam. Park WIDTH at 2 ms and ride WINDOW up through 15 ms. Listen for the two late drums to give way to a single rim on the second strike.
 
 Rest a finger on WIDTH while crossing the seam in timing. With WINDOW at 20 ms send A at 0 and 10 ms, B at 15 ms. Expect MATCH at 15 and SOLOA at 30. Exchange sources for SOLOB. Reject a second rim, an early solo or a wider pulse.
-
-Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
 The first 6 HP pass kept the two jack columns straight at 5.06 and 18.65 mm, with WINDOW and WIDTH at 8 and 22 mm and MATCH shifted 6.84 mm right. It cleared the generator and motion checks, yet only 0.0328 mm separated the nearest straight lead from MATCH and 0.058 mm from CLEAR. The selected 6 HP arrangement moves the players outwards and steps the two shared sockets inward. Read MATCH first on the left, then CLEAR 3 mm lower on the right. Both names now have over 0.5 mm to a straight lead.
 

@@ -2,19 +2,21 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Use A–B–A to open a fill from PASS. Set LIMIT to 300 ms and OPEN to 50 ms. Choose ACC on HARD. Play at 0, 100 and 250 ms, holding ACC high from 248 to 252 ms. Repeat without accent for MISS. Set ANY before another phrase to hear it pass unaccented.
+**Curation.** Choose when a final emphasis should count as part of the word. Core hears the order alone. An accent near the sampling edge needs a fresh test.
+
+Keep the three strokes evenly spaced and vary only the last accent. With HARD at ACC, listen for the fill to replace the MISS click on the accented take.
 
 The first correct hit stores the word and LIMIT. Timeout wins at equality. Simultaneous symbols miss. PASS ignores further strokes while open. RESET overrides even a coincident timeout.
 
-Choose when a final emphasis should count as part of the word. Core hears the order alone. An accent near the sampling edge needs a fresh test.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
+
+## Compare Compact and Play
+
+Use A–B–A to open a fill from PASS. Set LIMIT to 300 ms and OPEN to 50 ms. Choose ACC on HARD. Play at 0, 100 and 250 ms, holding ACC high from 248 to 252 ms. Repeat without accent for MISS. Set ANY before another phrase to hear it pass unaccented.
 
 Select ACC again. Brace HARD while flicking KEY2 twice with A, B and ACC patched. Leave the outer keys fixed. Try an accent on the first hit alone and move HARD to ANY during BUSY. Reject a PASS because the requirement was captured on entry.
-
-Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
 Compact saves 5 HP against the 14 HP sketch and 5 HP against Play.
 

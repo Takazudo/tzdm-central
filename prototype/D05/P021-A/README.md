@@ -2,19 +2,21 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Patch the two solos to dry hits and MATCH to a clap. Add a left bell on LEAD and a right bell on LAG. Keep WIDTH at 2 ms and widen WINDOW to 20 ms. Move A from 10 ms ahead of B to 10 ms behind. The clap should remain while the bell changes side.
+**Curation.** Choose for a dialogue where the leader matters. Core saves two cables when only the clap is wanted.
+
+Put the clap in the centre and the two bells on opposite sides. Listen for the bell to cross the stereo field as A moves from early to late. A dead tie should leave the clap alone.
 
 CLEAR flushes waiting hits and truncates outputs. Use at least 8 ms between rises on each side. An exact deadline can still pair. The wait freezes on arrival and WIDTH on decision. Overlapping pulses on one output merge.
 
-Choose for a dialogue where the leader matters. Core saves two cables when only the clap is wanted.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
+
+## Compare Compact and Play
+
+Patch the two solos to dry hits and MATCH to a clap. Add a left bell on LEAD and a right bell on LAG. Keep WIDTH at 2 ms and widen WINDOW to 20 ms. Move A from 10 ms ahead of B to 10 ms behind. The clap should remain while the bell changes side.
 
 Keep the pulse fader still while moving the wait. With all eight leads in, trace both bells and feed one buffered pulse to both inputs. Expect only MATCH on a tie. A direction pulse there would turn timing uncertainty into a false accent.
-
-Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
 The first 6 HP pass kept the two jack columns straight at 5.06 and 18.65 mm, with WINDOW and WIDTH at 8 and 22 mm and MATCH shifted 6.84 mm right. It cleared the generator and motion checks, yet only 0.0328 mm separated the nearest straight lead from MATCH and 0.058 mm from CLEAR. The selected 6 HP arrangement moves the players outwards and steps the two shared sockets inward. Read MATCH first on the left, then CLEAR 3 mm lower on the right. Both names now have over 0.5 mm to a straight lead.
 

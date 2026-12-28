@@ -2,19 +2,21 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Send PASS to a short fill, MISS to a click and BUSY to a monitor. Set LIMIT to 300 ms, OPEN to 50 ms and the keys to A–B–A. Play the word at 0, 100 and 250 ms. While BUSY, change KEY2 to A. The original word should still pass. Try A–A–A next.
+**Curation.** Keep as the simplest three-hit lock. A adds an accent dependency that makes a wrong final hit harder to diagnose.
+
+Use a different sound for MISS and PASS. Change KEY2 once while BUSY is high. Finish the old pattern, then try the new middle stroke after PASS ends.
 
 The first correct hit stores the word and LIMIT. Timeout wins at equality. Simultaneous symbols miss. PASS ignores further strokes while open. RESET overrides even a coincident timeout.
 
-Keep as the simplest three-hit lock. A adds an accent dependency that makes a wrong final hit harder to diagnose.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
+
+## Compare Compact and Play
+
+Send PASS to a short fill, MISS to a click and BUSY to a monitor. Set LIMIT to 300 ms, OPEN to 50 ms and the keys to A–B–A. Play the word at 0, 100 and 250 ms. While BUSY, change KEY2 to A. The original word should still pass. Try A–A–A next.
 
 Restore A–B–A and keep the outside keys steady with both stroke inputs patched. Flip KEY2 twice quickly while guarding LIMIT. After settling, check the original password. A–A should miss on stroke two. Finish A–B–A at 400 ms and expect a timeout at 300. The late A can start a new word.
-
-Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
 Compact saves 4 HP against the 10 HP sketch and 8 HP against Play.
 

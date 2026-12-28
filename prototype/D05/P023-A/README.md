@@ -2,19 +2,21 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Feed two gain controls from E1 and E2 and scope the corresponding OPEN gates. Set LIFE1 and LIFE2 to 500 ms and GAP to 20 ms. Turn FADE to 100 ms. Strike A at zero and B at 100 ms. B should open at 120 while the first tail is still audible, near half at 150 ms.
+**Curation.** Choose for overlapping decay with exclusive gates. A long fade can mask a perfectly good break, so judge gate timing on OPEN as well as by ear.
+
+Start with a short FADE so you can hear the gap. Lengthen the tail until it bridges the silence. Check OPEN1 and OPEN2 separately to tell overlapping tails from overlapping gates.
 
 A life starts at opening. A replacement samples GAP once. New hits during that gap replace the pending voice without moving its deadline. Natural timeout also starts a gap, without CUT. KILL clears outputs and pending starts but respects the break.
 
-Choose for overlapping decay with exclusive gates. A long fade can mask a perfectly good break, so judge gate timing on OPEN as well as by ear.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
+
+## Compare Compact and Play
+
+Feed two gain controls from E1 and E2 and scope the corresponding OPEN gates. Set LIFE1 and LIFE2 to 500 ms and GAP to 20 ms. Turn FADE to 100 ms. Strike A at zero and B at 100 ms. B should open at 120 while the first tail is still audible, near half at 150 ms.
 
 Pinch FADE while guarding GAP. Change FADE during a release. The running tail should keep its captured duration. Reopen A while B decays and check only A restarts. Tie the strikes at minimum GAP and reverse AWINS without nudging either life.
-
-Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
 Compact saves 1 HP against the 12 HP sketch and 4 HP against Play.
 

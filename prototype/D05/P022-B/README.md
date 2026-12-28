@@ -2,15 +2,17 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Feed PASS a steady 2 V peak tone and monitor SEND beside PLAY. Set LENGTH to 50 ms, EXPIRE to 500 ms. Throw ARM once with ASK, BEAT and CANCEL connected. On the next eligible beat listen for a softened burst with positive polarity. Compare the sound at two lengths without changing the wait.
+**Curation.** Choose for a prepared sound that needs its own entrance. Core leaves that gain change to a separate instrument.
+
+Listen to SEND against a quiet, continuous tone from the same source. Move LENGTH between cues and listen at both ends of the burst for clicks.
 
 Both thresholds stay live. Allow 25 ms between lever changes, 8 ms to recharge and at least 1 ms away from the beat and expiry edges. A second request cannot refresh a pending one. Beats during PLAY are ignored. CANCEL overrides even playback.
 
-Choose for a prepared sound that needs its own entrance. Core leaves that gain change to a separate instrument.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+## Compare Compact and Play
+
+Feed PASS a steady 2 V peak tone and monitor SEND beside PLAY. Set LENGTH to 50 ms, EXPIRE to 500 ms. Throw ARM once with ASK, BEAT and CANCEL connected. On the next eligible beat listen for a softened burst with positive polarity. Compare the sound at two lengths without changing the wait.
 
 Shield EXPIRE while lifting ARM. Leave PASS and SEND dressed together. Cancel during the burst. PLAY should fall and SEND should soften closed. Listen for clicks and measure residual bleed during silence. A second burst from held ARM fails.
 

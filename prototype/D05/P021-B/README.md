@@ -2,19 +2,21 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Use a 12 ms offset and monitor both solos plus MATCH. Set WIDTH once at 2 ms. Park WINB at 25 ms and lower WINA to 5 ms. A first should leave two separate hits. B first should give one MATCH because B can wait for late A.
+**Curation.** Prefer for uneven response times between players. A reveals direction but cannot forgive one side more than the other.
+
+Alternate which player starts each flam. Move WINA alone until the A-first pair splits. Leave WINB long enough to keep the B-first pair together.
 
 CLEAR flushes waiting hits and truncates outputs. Use at least 8 ms between rises on each side. An exact deadline can still pair. The wait freezes on arrival and WIDTH on decision. Overlapping pulses on one output merge.
 
-Prefer for uneven response times between players. A reveals direction but cannot forgive one side more than the other.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
+
+## Compare Compact and Play
+
+Use a 12 ms offset and monitor both solos plus MATCH. Set WIDTH once at 2 ms. Park WINB at 25 ms and lower WINA to 5 ms. A first should leave two separate hits. B first should give one MATCH because B can wait for late A.
 
 Put one finger on each wait and reverse the allowances between phrases. Check the result reverses too. Keep WIDTH fixed. A shorter new allowance must neither retime a waiting strike nor hide an earlier deadline behind it.
-
-Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
 Compact saves 3 HP against the 10 HP sketch and 7 HP against Play.
 

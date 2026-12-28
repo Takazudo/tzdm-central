@@ -2,19 +2,21 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Patch a muted knock to LOST and sustained tones to OPEN1 and OPEN2. Choose HOLD, both lives 500 ms and GAP 20 ms. Start A at zero. B at 100 and A at 110 ms should knock twice while A keeps playing. Wait past 520 ms and check neither strike reappears.
+**Curation.** Keep for a protected sustain with audible refusals. Core would cut the held sound, even on a repeat from the same player.
+
+Set LOCK to HOLD and tap the other voice in time with the sustain. Listen for LOST on each refused strike. Leave a rest after the sustain to catch any stray restart.
 
 A life starts at opening. A replacement samples GAP once. New hits during that gap replace the pending voice without moving its deadline. Natural timeout also starts a gap, without CUT. KILL clears outputs and pending starts but respects the break.
 
-Keep for a protected sustain with audible refusals. Core would cut the held sound, even on a repeat from the same player.
-
 Each slider’s red light follows the setting. Read height for value and watch the patched result for events. At the bottom the lamp may be dark.
 
-## Try both fronts
+Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
+
+## Compare Compact and Play
+
+Patch a muted knock to LOST and sustained tones to OPEN1 and OPEN2. Choose HOLD, both lives 500 ms and GAP 20 ms. Start A at zero. B at 100 and A at 110 ms should knock twice while A keeps playing. Wait past 520 ms and check neither strike reappears.
 
 Feed a common pulse to both inputs. Keep LOCK stable while flipping AWINS at minimum GAP in FREE. Then restore 20 ms and HOLD. Start A at zero and try a fresh B at 510 after A times out at 500. Expect B at 520. Reject a LOCK that blocks a gap request or stores a refused attack.
-
-Examples give logical ticks only. The 140 µs calculation against a 150 µs command target leaves 10 µs conditionally. Receiver delay, A3/A4 silicon, pull-free levels, fixed write phase and worst execution time remain on hold.
 
 Compact saves 3 HP against the 12 HP sketch and 6 HP against Play.
 
