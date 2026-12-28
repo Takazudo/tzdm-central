@@ -1,0 +1,4416 @@
+[
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P096-Core",
+    "family": "interfaces-and-tests",
+    "tests": "NOT RUN",
+    "hold": true,
+    "circuit_sha256": "be529b1a99c0221137050dc1201e59f67d9d3d109fc36adc73821bd5c49b5898",
+    "gesture": "Put a contact pickup on a desk. Route HIT through a short delay, RUB through a low filter and GATE to an envelope. Alternate a tap with a dragged coin. Hold GAIN low while trying PAD, set SPLIT for a woody scrape, then trade KNOCK against SCRAPE.",
+    "reject_test": "Fit PIEZO and all three outputs. Hold GAIN near its foot and change PAD, then ride SCRAPE alone. Reject if the lead blocks PAD, KNOCK moves or a single knock produces two gates.",
+    "selection_reason": "Compact saves 3 HP against Play and 4 HP against the 12 HP sketch. Keep the two band strokes together. Play gives the input hand a separate starting height.",
+    "selected": "Compact",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 8,
+        "width_mm": 40.3,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "group": "Upper sockets",
+            "control": "iPIEZO",
+            "x": 8,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "oGATE",
+            "x": 25,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oHIT",
+            "x": 15,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oRUB",
+            "x": 32,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "sGAIN",
+            "x": 6,
+            "y": 33,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "tPAD",
+            "x": 6,
+            "y": 64,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "sKNOCK",
+            "x": 19,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Friction",
+            "control": "sSCRAPE",
+            "x": 33,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Crossover",
+            "control": "kSPLIT",
+            "x": 17,
+            "y": 76,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "kGUARD",
+            "x": 31,
+            "y": 64,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "kGUARD / neighbour",
+            "actual_mm": 0.3,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "oHIT / support",
+            "actual_mm": 0.77,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iPIEZO / oHIT",
+            "actual_mm": 15.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "kSPLIT / oGATE",
+            "actual_mm": 10.540659,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tPAD DIR / tPAD PAD",
+            "actual_mm": 0.7725,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tPAD PAD / tPAD",
+            "actual_mm": 0.1499,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "kGUARD / sSCRAPE",
+            "actual_mm": 5.534976,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sGAIN / sKNOCK",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iPIEZO / oHIT",
+            "actual_mm": 6.552945,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kGUARD / sSCRAPE",
+            "actual_mm": 0.384976,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "sSCRAPE / M3-1",
+            "actual_mm": 7.25,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sGAIN / tPAD",
+            "actual_mm": 55.55,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.505,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 28.301943,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "PAD sits under GAIN. The two lower sockets read HIT then RUB, following the order of the playing pair.",
+        "cable_path": "Fit the lower row first. Drop upper leads between the lower names. Bring PIEZO in with slack below the panel. Start at low GAIN. A harder strike may overload the pickup follower even with PAD engaged.",
+        "reach": "Pair GAIN with PAD, KNOCK with SCRAPE. Fit PIEZO and all three outputs. Hold GAIN near its foot and change PAD, then ride SCRAPE alone. Reject if the lead blocks PAD, KNOCK moves or a single knock produces two gates.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P096-Core/Compact-visual_evidence.svg",
+        "cut": "P096-Core/Compact-cut.svg",
+        "plugged": "P096-Core/Compact-plugged.svg",
+        "print": "P096-Core/Compact-print.svg"
+      },
+      {
+        "id": "Play",
+        "hp": 11,
+        "width_mm": 55.48,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "group": "Side patch",
+            "control": "iPIEZO",
+            "x": 5.8,
+            "y": 35.5,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oHIT",
+            "x": 5.8,
+            "y": 54.5,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oRUB",
+            "x": 5.8,
+            "y": 73.5,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oGATE",
+            "x": 5.8,
+            "y": 92.5,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "sGAIN",
+            "x": 22,
+            "y": 43,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "tPAD",
+            "x": 22,
+            "y": 78,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "sKNOCK",
+            "x": 36,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Friction",
+            "control": "sSCRAPE",
+            "x": 49,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Crossover",
+            "control": "kSPLIT",
+            "x": 28,
+            "y": 102,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "kGUARD",
+            "x": 45,
+            "y": 76,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iPIEZO / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iPIEZO / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iPIEZO / oHIT",
+            "actual_mm": 19.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iPIEZO / sGAIN",
+            "actual_mm": 8.7,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tPAD DIR / tPAD PAD",
+            "actual_mm": 0.7725,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tPAD PAD / tPAD",
+            "actual_mm": 0.1499,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sKNOCK / sSCRAPE",
+            "actual_mm": 6.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sKNOCK / sSCRAPE",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iPIEZO / sGAIN",
+            "actual_mm": 7.85,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sKNOCK / sSCRAPE",
+            "actual_mm": 2.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "sSCRAPE / M3-1",
+            "actual_mm": 7.25,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sGAIN / tPAD",
+            "actual_mm": 51.55,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 57.0,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "GAIN starts lower than the adjoining pair. Follow it down to PAD while the pickup cable falls outside the hand.",
+        "cable_path": "Drop the left stack vertically. Read each socket at its right shoulder. Bring PIEZO in with slack below the panel. Start at low GAIN. A harder strike may overload the pickup follower even with PAD engaged.",
+        "reach": "Pair GAIN with PAD, KNOCK with SCRAPE. Fit PIEZO and all three outputs. Hold GAIN near its foot and change PAD, then ride SCRAPE alone. Reject if the lead blocks PAD, KNOCK moves or a single knock produces two gates.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P096-Core/Play-visual_evidence.svg",
+        "cut": "P096-Core/Play-cut.svg",
+        "plugged": "P096-Core/Play-plugged.svg",
+        "print": "P096-Core/Play-print.svg"
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). kGUARD / kSPLIT fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kGUARD / kSPLIT",
+          "actual_mm": -3.186915,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). kGUARD / kSPLIT fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kGUARD / kSPLIT",
+          "actual_mm": -2.106167,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). kGUARD / kSPLIT fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kGUARD / kSPLIT",
+          "actual_mm": -0.877162,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "comparison": "P096-Core/README.md",
+    "width_history": "P096-Core/study.json"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P096-A",
+    "family": "interfaces-and-tests",
+    "tests": "NOT RUN",
+    "hold": true,
+    "circuit_sha256": "c8cc89924a2b4bd4f178309ce0d805b1c1fcb1116ec5ba6038e2ffd4b663bf85",
+    "gesture": "Record BODY on a third track beside HIT and RUB. Strike a pattern, pull GAIN down, switch PAD and bring the band faders up together. The raw track should carry the whole phrase through the dropout.",
+    "reject_test": "Patch every socket. Hold GAIN low while switching PAD, then solo SCRAPE and pull BODY straight down. Reject if the lead snags, the raw level tracks PAD or KNOCK shifts.",
+    "selection_reason": "Compact saves 3 HP against Play and 6 HP against the 14 HP sketch. Keep the two band strokes together. Play gives the input hand a separate starting height.",
+    "selected": "Compact",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 8,
+        "width_mm": 40.3,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "group": "Upper sockets",
+            "control": "iPIEZO",
+            "x": 13,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "oGATE",
+            "x": 27.3,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oBODY",
+            "x": 5.8,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oHIT",
+            "x": 20.15,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oRUB",
+            "x": 34.5,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "sGAIN",
+            "x": 6,
+            "y": 33,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "tPAD",
+            "x": 6,
+            "y": 64,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "sKNOCK",
+            "x": 19,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Friction",
+            "control": "sSCRAPE",
+            "x": 33,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Crossover",
+            "control": "kSPLIT",
+            "x": 17,
+            "y": 76,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "kGUARD",
+            "x": 31,
+            "y": 64,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "kGUARD / neighbour",
+            "actual_mm": 0.3,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "oBODY / support",
+            "actual_mm": 0.77,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iPIEZO / oBODY",
+            "actual_mm": 15.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iPIEZO / kSPLIT",
+            "actual_mm": 9.396078,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tPAD DIR / tPAD PAD",
+            "actual_mm": 0.7725,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tPAD PAD / tPAD",
+            "actual_mm": 0.1499,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "kGUARD / sSCRAPE",
+            "actual_mm": 5.534976,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sGAIN / sKNOCK",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iPIEZO / oGATE",
+            "actual_mm": 4.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kGUARD / sSCRAPE",
+            "actual_mm": 0.384976,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oBODY / M3-2",
+            "actual_mm": 6.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sGAIN / tPAD",
+            "actual_mm": 55.55,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.505,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 28.7,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "BODY starts the bottom row under pickup setup. Keep the two band plugs together to its right.",
+        "cable_path": "Fit the lower row first. Drop upper leads between the lower names. Bring PIEZO in with slack below the panel. Start at low GAIN. A harder strike may overload the pickup follower even with PAD engaged.",
+        "reach": "Pair GAIN with PAD, KNOCK with SCRAPE. Patch every socket. Hold GAIN low while switching PAD, then solo SCRAPE and pull BODY straight down. Reject if the lead snags, the raw level tracks PAD or KNOCK shifts.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P096-A/Compact-visual_evidence.svg",
+        "cut": "P096-A/Compact-cut.svg",
+        "plugged": "P096-A/Compact-plugged.svg",
+        "print": "P096-A/Compact-print.svg"
+      },
+      {
+        "id": "Play",
+        "hp": 11,
+        "width_mm": 55.48,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "group": "Side patch",
+            "control": "iPIEZO",
+            "x": 5.8,
+            "y": 26.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oBODY",
+            "x": 5.8,
+            "y": 45.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oHIT",
+            "x": 5.8,
+            "y": 64.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oRUB",
+            "x": 5.8,
+            "y": 83.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oGATE",
+            "x": 5.8,
+            "y": 102.0,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "sGAIN",
+            "x": 22,
+            "y": 43,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "tPAD",
+            "x": 22,
+            "y": 78,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "sKNOCK",
+            "x": 36,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Friction",
+            "control": "sSCRAPE",
+            "x": 49,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Crossover",
+            "control": "kSPLIT",
+            "x": 28,
+            "y": 102,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "kGUARD",
+            "x": 45,
+            "y": 76,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iPIEZO / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iPIEZO / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iPIEZO / oBODY",
+            "actual_mm": 19.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iPIEZO / sGAIN",
+            "actual_mm": 8.7,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sGAIN GAIN / oHIT HIT",
+            "actual_mm": 0.6928,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tPAD PAD / tPAD",
+            "actual_mm": 0.1499,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sKNOCK / sSCRAPE",
+            "actual_mm": 6.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sKNOCK / sSCRAPE",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "oBODY / sGAIN",
+            "actual_mm": 7.85,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sKNOCK / sSCRAPE",
+            "actual_mm": 2.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "sSCRAPE / M3-1",
+            "actual_mm": 7.25,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sGAIN / tPAD",
+            "actual_mm": 51.55,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 76.0,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "BODY immediately follows PIEZO in the left column. Move both recording leads left before touching the lower GAIN stop.",
+        "cable_path": "Drop the left stack vertically. Read each socket at its right shoulder. Bring PIEZO in with slack below the panel. Start at low GAIN. A harder strike may overload the pickup follower even with PAD engaged.",
+        "reach": "Pair GAIN with PAD, KNOCK with SCRAPE. Patch every socket. Hold GAIN low while switching PAD, then solo SCRAPE and pull BODY straight down. Reject if the lead snags, the raw level tracks PAD or KNOCK shifts.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P096-A/Play-visual_evidence.svg",
+        "cut": "P096-A/Play-cut.svg",
+        "plugged": "P096-A/Play-plugged.svg",
+        "print": "P096-A/Play-print.svg"
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iPIEZO / oGATE fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iPIEZO / oGATE",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). kGUARD / kSPLIT fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kGUARD / kSPLIT",
+          "actual_mm": -2.106167,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). kGUARD / kSPLIT fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kGUARD / kSPLIT",
+          "actual_mm": -0.877162,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "comparison": "P096-A/README.md",
+    "width_history": "P096-A/study.json"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P096-B",
+    "family": "interfaces-and-tests",
+    "tests": "NOT RUN",
+    "hold": true,
+    "circuit_sha256": "2702736d27305dc939be686160bd664af56828b88fb0b6651c78f8c25f0548bf",
+    "gesture": "Key MUTE high from a loudspeaker cue. Patch GATE to a struck voice and blend HIT and RUB into a separate return. Tap during the cue, release the key, then tap again. Only the fresh tap should start the voice.",
+    "reject_test": "Fit MUTE with PIEZO and all outputs. Hold GAIN down to change PAD and ride SCRAPE during the key. Reject accidental lever contact, interrupted RUB or a gate on release.",
+    "selection_reason": "Compact saves 3 HP against Play and 6 HP against the 14 HP sketch. Keep the two band strokes together. Play gives the input hand a separate starting height.",
+    "selected": "Compact",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 8,
+        "width_mm": 40.3,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "group": "Upper sockets",
+            "control": "iPIEZO",
+            "x": 13,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "oGATE",
+            "x": 27.3,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "iMUTE",
+            "x": 5.8,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oHIT",
+            "x": 20.15,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oRUB",
+            "x": 34.5,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "sGAIN",
+            "x": 6,
+            "y": 33,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "tPAD",
+            "x": 6,
+            "y": 64,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "sKNOCK",
+            "x": 19,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Friction",
+            "control": "sSCRAPE",
+            "x": 33,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Crossover",
+            "control": "kSPLIT",
+            "x": 17,
+            "y": 76,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "kGUARD",
+            "x": 31,
+            "y": 64,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "kGUARD / neighbour",
+            "actual_mm": 0.3,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iMUTE / support",
+            "actual_mm": 0.77,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iMUTE / iPIEZO",
+            "actual_mm": 15.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iPIEZO / kSPLIT",
+            "actual_mm": 9.396078,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tPAD DIR / tPAD PAD",
+            "actual_mm": 0.7725,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tPAD PAD / tPAD",
+            "actual_mm": 0.1499,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "kGUARD / sSCRAPE",
+            "actual_mm": 5.534976,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sGAIN / sKNOCK",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iPIEZO / oGATE",
+            "actual_mm": 4.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kGUARD / sSCRAPE",
+            "actual_mm": 0.384976,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "iMUTE / M3-2",
+            "actual_mm": 6.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sGAIN / tPAD",
+            "actual_mm": 55.55,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.505,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 28.7,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "MUTE leads the lower row to the left of HIT and RUB, away from the SCRAPE hand.",
+        "cable_path": "Fit the lower row first. Drop upper leads between the lower names. Bring PIEZO in with slack below the panel. Start at low GAIN. A harder strike may overload the pickup follower even with PAD engaged.",
+        "reach": "Pair GAIN with PAD, KNOCK with SCRAPE. Fit MUTE with PIEZO and all outputs. Hold GAIN down to change PAD and ride SCRAPE during the key. Reject accidental lever contact, interrupted RUB or a gate on release.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P096-B/Compact-visual_evidence.svg",
+        "cut": "P096-B/Compact-cut.svg",
+        "plugged": "P096-B/Compact-plugged.svg",
+        "print": "P096-B/Compact-print.svg"
+      },
+      {
+        "id": "Play",
+        "hp": 11,
+        "width_mm": 55.48,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "group": "Side patch",
+            "control": "iPIEZO",
+            "x": 5.8,
+            "y": 26.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "iMUTE",
+            "x": 5.8,
+            "y": 45.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oHIT",
+            "x": 5.8,
+            "y": 64.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oRUB",
+            "x": 5.8,
+            "y": 83.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oGATE",
+            "x": 5.8,
+            "y": 102.0,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "sGAIN",
+            "x": 22,
+            "y": 43,
+            "rotation": 0
+          },
+          {
+            "group": "Pickup",
+            "control": "tPAD",
+            "x": 22,
+            "y": 78,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "sKNOCK",
+            "x": 36,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Friction",
+            "control": "sSCRAPE",
+            "x": 49,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Crossover",
+            "control": "kSPLIT",
+            "x": 28,
+            "y": 102,
+            "rotation": 0
+          },
+          {
+            "group": "Impact",
+            "control": "kGUARD",
+            "x": 45,
+            "y": 76,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iMUTE / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iMUTE / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iMUTE / iPIEZO",
+            "actual_mm": 19.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iMUTE / sGAIN",
+            "actual_mm": 8.7,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sGAIN GAIN / oHIT HIT",
+            "actual_mm": 0.6928,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tPAD PAD / tPAD",
+            "actual_mm": 0.1499,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sKNOCK / sSCRAPE",
+            "actual_mm": 6.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sKNOCK / sSCRAPE",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iMUTE / sGAIN",
+            "actual_mm": 7.85,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sKNOCK / sSCRAPE",
+            "actual_mm": 2.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "sSCRAPE / M3-1",
+            "actual_mm": 7.25,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sGAIN / tPAD",
+            "actual_mm": 51.55,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 76.0,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "PIEZO and its key form the upper black pair. Trace GATE at the foot without crossing the band faders.",
+        "cable_path": "Drop the left stack vertically. Read each socket at its right shoulder. Bring PIEZO in with slack below the panel. Start at low GAIN. A harder strike may overload the pickup follower even with PAD engaged.",
+        "reach": "Pair GAIN with PAD, KNOCK with SCRAPE. Fit MUTE with PIEZO and all outputs. Hold GAIN down to change PAD and ride SCRAPE during the key. Reject accidental lever contact, interrupted RUB or a gate on release.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P096-B/Play-visual_evidence.svg",
+        "cut": "P096-B/Play-cut.svg",
+        "plugged": "P096-B/Play-plugged.svg",
+        "print": "P096-B/Play-print.svg"
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iMUTE / oHIT fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iMUTE / oHIT",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). kGUARD / kSPLIT fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kGUARD / kSPLIT",
+          "actual_mm": -2.106167,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). kGUARD / kSPLIT fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kGUARD / kSPLIT",
+          "actual_mm": -0.877162,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "comparison": "P096-B/README.md",
+    "width_history": "P096-B/study.json"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P099-Core",
+    "family": "interfaces-and-tests",
+    "tests": "NOT RUN",
+    "hold": true,
+    "circuit_sha256": "63d617365976111a87f086eea304b506016d47cd1e7fa02c4e7ac781adb48099",
+    "gesture": "Pass a quiet phrase through THRU. Add a low triangle at LEVEL, choose gaps and stretch SPACE. Take SEND through a filter, move PROBE from its input to its output and raise LISTEN. Compare the returning bursts on MON.",
+    "reject_test": "Fit THRU and SEND. Mark LEVEL and reconnect PROBE twice while working LISTEN. Reject a moved mark or blocked grip. With THRU quiet, check for low SEEN at open PROBE, then loop back near 796 Hz.",
+    "selection_reason": "Compact saves 3 HP against Play and 2 HP against the 10 HP sketch. Follow the source, clock and return in one row. Play drops the return below the other two for live probing.",
+    "selected": "Compact",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 8,
+        "width_mm": 40.3,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "group": "Upper sockets",
+            "control": "iTHRU",
+            "x": 13,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "iPROBE",
+            "x": 27.3,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oSEND",
+            "x": 5.8,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oSEEN",
+            "x": 20.15,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oMON",
+            "x": 34.5,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "sLEVEL",
+            "x": 6,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "sSPACE",
+            "x": 20,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Monitor",
+            "control": "sLISTEN",
+            "x": 34,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "kFREQ",
+            "x": 10,
+            "y": 64,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "kGATE",
+            "x": 24,
+            "y": 76,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "tBURST",
+            "x": 35.7,
+            "y": 65,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "tBURST / neighbour",
+            "actual_mm": 0.1,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "oMON / support",
+            "actual_mm": 0.77,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iPROBE / oMON",
+            "actual_mm": 15.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iPROBE / kGATE",
+            "actual_mm": 9.270422,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tBURST ON / tBURST BURST",
+            "actual_mm": 0.65675,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBURST ON / tBURST",
+            "actual_mm": 0.11475,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "kFREQ / sLEVEL",
+            "actual_mm": 5.932752,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sLEVEL / sSPACE",
+            "actual_mm": 14.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iPROBE / iTHRU",
+            "actual_mm": 4.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kFREQ / kGATE",
+            "actual_mm": 0.439089,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oSEND / M3-2",
+            "actual_mm": 6.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "iPROBE / sLISTEN",
+            "actual_mm": 27.459994,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.505,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 28.7,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "PROBE enters above the gap between SEEN and MON. Reach down from LISTEN to its right-hand monitor.",
+        "cable_path": "Fit the lower row first. Drop upper leads between the lower names. Leave slack for moving PROBE. Send MON to a rack mixer. Preserve headroom for THRU plus injection. BURST up gives continuous sound and down gives gaps. SPACE lengthens the cycle and GATE increases the on fraction.",
+        "reach": "Pair PROBE with LISTEN, SPACE with LISTEN. Fit THRU and SEND. Mark LEVEL and reconnect PROBE twice while working LISTEN. Reject a moved mark or blocked grip. With THRU quiet, check for low SEEN at open PROBE, then loop back near 796 Hz.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P099-Core/Compact-visual_evidence.svg",
+        "cut": "P099-Core/Compact-cut.svg",
+        "plugged": "P099-Core/Compact-plugged.svg",
+        "print": "P099-Core/Compact-print.svg"
+      },
+      {
+        "id": "Play",
+        "hp": 11,
+        "width_mm": 55.48,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "group": "Side patch",
+            "control": "iTHRU",
+            "x": 5.8,
+            "y": 26.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oSEND",
+            "x": 5.8,
+            "y": 45.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "iPROBE",
+            "x": 5.8,
+            "y": 64.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oMON",
+            "x": 5.8,
+            "y": 83.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oSEEN",
+            "x": 5.8,
+            "y": 102.0,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "sLEVEL",
+            "x": 22,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "sSPACE",
+            "x": 35,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Monitor",
+            "control": "sLISTEN",
+            "x": 49,
+            "y": 68,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "kFREQ",
+            "x": 26,
+            "y": 69,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "kGATE",
+            "x": 26,
+            "y": 95,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "tBURST",
+            "x": 38,
+            "y": 80,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iPROBE / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iPROBE / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iPROBE / oMON",
+            "actual_mm": 19.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iTHRU / sLEVEL",
+            "actual_mm": 8.7,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tBURST ON / tBURST BURST",
+            "actual_mm": 0.65675,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBURST ON / tBURST",
+            "actual_mm": 0.11475,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sLISTEN / tBURST",
+            "actual_mm": 6.25,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sLEVEL / sSPACE",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iTHRU / sLEVEL",
+            "actual_mm": 7.85,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kFREQ / tBURST",
+            "actual_mm": 0.812233,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "sSPACE / M3-1",
+            "actual_mm": 10.594358,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sSPACE / sLISTEN",
+            "actual_mm": 38.998106,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 76.0,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "PROBE starts the return section below SEND. The lowered LISTEN stroke is separated from the upper source pair.",
+        "cable_path": "Drop the left stack vertically. Read each socket at its right shoulder. Leave slack for moving PROBE. Send MON to a rack mixer. Preserve headroom for THRU plus injection. BURST up gives continuous sound and down gives gaps. SPACE lengthens the cycle and GATE increases the on fraction.",
+        "reach": "Pair PROBE with LISTEN, SPACE with LISTEN. Fit THRU and SEND. Mark LEVEL and reconnect PROBE twice while working LISTEN. Reject a moved mark or blocked grip. With THRU quiet, check for low SEEN at open PROBE, then loop back near 796 Hz.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P099-Core/Play-visual_evidence.svg",
+        "cut": "P099-Core/Play-cut.svg",
+        "plugged": "P099-Core/Play-plugged.svg",
+        "print": "P099-Core/Play-print.svg"
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iPROBE / iTHRU fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iPROBE / iTHRU",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). kFREQ / kGATE fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kFREQ / kGATE",
+          "actual_mm": -2.106167,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). kFREQ / kGATE fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kFREQ / kGATE",
+          "actual_mm": -0.877162,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "comparison": "P099-Core/README.md",
+    "width_history": "P099-Core/study.json"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P099-A",
+    "family": "interfaces-and-tests",
+    "tests": "NOT RUN",
+    "hold": true,
+    "circuit_sha256": "85d31ede5811179758ff403323c6a269544b15d0d9c2d4ddcdb64af7d049234b",
+    "gesture": "Insert a quiet noise source into EXT, send short bursts through a resonant patch and follow the return with PROBE. Lengthen SPACE until each tail clears. Unplug EXT to hear the local triangle again.",
+    "reject_test": "Keep THRU and SEND fitted. Reseat PROBE twice while adjusting LISTEN, then plug a silent source into EXT. Reject a bumped LEVEL, a caught probe or remaining local tone.",
+    "selection_reason": "Compact saves 3 HP against Play and 2 HP against the 10 HP sketch. Follow the source, clock and return in one row. Play drops the return below the other two for live probing.",
+    "selected": "Compact",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 8,
+        "width_mm": 40.3,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "group": "Upper sockets",
+            "control": "iTHRU",
+            "x": 5.3,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "iEXT",
+            "x": 17,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "iPROBE",
+            "x": 28.7,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oSEND",
+            "x": 11.2,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oSEEN",
+            "x": 22.9,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oMON",
+            "x": 34.9,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "sLEVEL",
+            "x": 6,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "sSPACE",
+            "x": 20,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Monitor",
+            "control": "sLISTEN",
+            "x": 34,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "kFREQ",
+            "x": 10,
+            "y": 64,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "kGATE",
+            "x": 24,
+            "y": 76,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "tBURST",
+            "x": 35.7,
+            "y": 65,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "tBURST / neighbour",
+            "actual_mm": 0.1,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iTHRU / support",
+            "actual_mm": 0.45,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iEXT / oSEEN",
+            "actual_mm": 15.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iPROBE / kGATE",
+            "actual_mm": 9.544829,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tBURST ON / tBURST BURST",
+            "actual_mm": 0.65675,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBURST ON / tBURST",
+            "actual_mm": 0.11475,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "kFREQ / sLEVEL",
+            "actual_mm": 5.932752,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sLEVEL / sSPACE",
+            "actual_mm": 14.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iEXT / iPROBE",
+            "actual_mm": 1.7,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kFREQ / kGATE",
+            "actual_mm": 0.439089,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oSEND / M3-2",
+            "actual_mm": 6.578931,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "iPROBE / sLISTEN",
+            "actual_mm": 27.568401,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.505,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 33.183731,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "EXT fits between THRU and PROBE in the upper row. Feed it down between SEND and SEEN.",
+        "cable_path": "Fit the lower row first. Drop upper leads between the lower names. Leave slack for moving PROBE. Send MON to a rack mixer. Preserve headroom for THRU plus injection. BURST up gives continuous sound and down gives gaps. SPACE lengthens the cycle and GATE increases the on fraction.",
+        "reach": "Pair PROBE with LISTEN, SPACE with LISTEN. Keep THRU and SEND fitted. Reseat PROBE twice while adjusting LISTEN, then plug a silent source into EXT. Reject a bumped LEVEL, a caught probe or remaining local tone.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P099-A/Compact-visual_evidence.svg",
+        "cut": "P099-A/Compact-cut.svg",
+        "plugged": "P099-A/Compact-plugged.svg",
+        "print": "P099-A/Compact-print.svg"
+      },
+      {
+        "id": "Play",
+        "hp": 11,
+        "width_mm": 55.48,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "group": "Side patch",
+            "control": "iEXT",
+            "x": 5.8,
+            "y": 18.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "iTHRU",
+            "x": 5.8,
+            "y": 36.4,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oSEND",
+            "x": 5.8,
+            "y": 54.8,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "iPROBE",
+            "x": 5.8,
+            "y": 73.2,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oMON",
+            "x": 5.8,
+            "y": 91.6,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oSEEN",
+            "x": 5.8,
+            "y": 110.0,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "sLEVEL",
+            "x": 22,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "sSPACE",
+            "x": 35,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Monitor",
+            "control": "sLISTEN",
+            "x": 49,
+            "y": 68,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "kFREQ",
+            "x": 26,
+            "y": 69,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "kGATE",
+            "x": 26,
+            "y": 95,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "tBURST",
+            "x": 38,
+            "y": 80,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iEXT / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iEXT / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iEXT / iTHRU",
+            "actual_mm": 18.4,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iEXT / sLEVEL",
+            "actual_mm": 8.7,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sLEVEL LEVEL / oSEND SEND",
+            "actual_mm": 0.436,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBURST ON / tBURST",
+            "actual_mm": 0.11475,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sLISTEN / tBURST",
+            "actual_mm": 6.25,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sLEVEL / sSPACE",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iTHRU / sLEVEL",
+            "actual_mm": 7.85,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kFREQ / tBURST",
+            "actual_mm": 0.812233,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oSEEN / M3-2",
+            "actual_mm": 7.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sSPACE / sLISTEN",
+            "actual_mm": 38.998106,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 92.0,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "Place the substitute at the very top, so replacing the source need not disturb the lower probe and monitor pair.",
+        "cable_path": "Drop the left stack vertically. Read each socket at its right shoulder. Leave slack for moving PROBE. Send MON to a rack mixer. Preserve headroom for THRU plus injection. BURST up gives continuous sound and down gives gaps. SPACE lengthens the cycle and GATE increases the on fraction.",
+        "reach": "Pair PROBE with LISTEN, SPACE with LISTEN. Keep THRU and SEND fitted. Reseat PROBE twice while adjusting LISTEN, then plug a silent source into EXT. Reject a bumped LEVEL, a caught probe or remaining local tone.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P099-A/Play-visual_evidence.svg",
+        "cut": "P099-A/Play-cut.svg",
+        "plugged": "P099-A/Play-plugged.svg",
+        "print": "P099-A/Play-print.svg"
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iEXT / iPROBE fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iEXT / iPROBE",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iEXT / iPROBE fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iEXT / iPROBE",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). kFREQ / kGATE fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kFREQ / kGATE",
+          "actual_mm": -0.877162,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "comparison": "P099-A/README.md",
+    "width_history": "P099-A/study.json"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P099-B",
+    "family": "interfaces-and-tests",
+    "tests": "NOT RUN",
+    "hold": true,
+    "circuit_sha256": "f35177bd3cdc5cd4c4de7fac54aed44efe08f212db2f2268df1a82ae4445478a",
+    "gesture": "Send bursts through a reverb. Return to PROBE, set SILENT to ALL and find a useful LISTEN level. Move to GAP and stretch SPACE. Hear the decay between injections while watching SEEN on a gate monitor.",
+    "reject_test": "Fit THRU and SEND. Reconnect PROBE twice while riding LISTEN. Reject a changed LEVEL or confusion between the two GAP positions. Try BURST up with SILENT down and verify the closed monitor.",
+    "selection_reason": "Compact saves 3 HP against Play and 5 HP against the 14 HP sketch. Follow the source, clock and return in one row. Play drops the return below the other two for live probing.",
+    "selected": "Compact",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 9,
+        "width_mm": 45.32,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "group": "Upper sockets",
+            "control": "iTHRU",
+            "x": 13,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "iPROBE",
+            "x": 27.3,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oSEND",
+            "x": 5.8,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oSEEN",
+            "x": 20.15,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oMON",
+            "x": 34.5,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "sLEVEL",
+            "x": 6,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "sSPACE",
+            "x": 20,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Monitor",
+            "control": "sLISTEN",
+            "x": 34,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "kFREQ",
+            "x": 10,
+            "y": 64,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "kGATE",
+            "x": 24,
+            "y": 76,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "tBURST",
+            "x": 35.7,
+            "y": 65,
+            "rotation": 0
+          },
+          {
+            "group": "Monitor",
+            "control": "tSILENT",
+            "x": 40,
+            "y": 81,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "sLEVEL / neighbour",
+            "actual_mm": 0.5,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "oMON / support",
+            "actual_mm": 0.77,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iPROBE / oMON",
+            "actual_mm": 15.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iPROBE / kGATE",
+            "actual_mm": 9.270422,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tSILENT ALL / tSILENT SILENT",
+            "actual_mm": 0.6299,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBURST ON / tBURST",
+            "actual_mm": 0.11475,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "kFREQ / sLEVEL",
+            "actual_mm": 5.932752,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sLEVEL / sSPACE",
+            "actual_mm": 14.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iPROBE / iTHRU",
+            "actual_mm": 4.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kFREQ / kGATE",
+            "actual_mm": 0.439089,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oSEND / M3-2",
+            "actual_mm": 6.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "iPROBE / sLISTEN",
+            "actual_mm": 27.459994,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 28.7,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "Find BURST above SILENT at the right edge. The upper lever changes excitation, the lower changes listening.",
+        "cable_path": "Fit the lower row first. Drop upper leads between the lower names. Leave slack for moving PROBE. Send MON to a rack mixer. Preserve headroom for THRU plus injection. BURST up gives continuous sound and down gives gaps. SPACE lengthens the cycle and GATE increases the on fraction.",
+        "reach": "Pair PROBE with LISTEN, SPACE with LISTEN, SILENT with LISTEN. Fit THRU and SEND. Reconnect PROBE twice while riding LISTEN. Reject a changed LEVEL or confusion between the two GAP positions. Try BURST up with SILENT down and verify the closed monitor.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P099-B/Compact-visual_evidence.svg",
+        "cut": "P099-B/Compact-cut.svg",
+        "plugged": "P099-B/Compact-plugged.svg",
+        "print": "P099-B/Compact-print.svg"
+      },
+      {
+        "id": "Play",
+        "hp": 12,
+        "width_mm": 60.6,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "group": "Side patch",
+            "control": "iTHRU",
+            "x": 5.8,
+            "y": 26.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oSEND",
+            "x": 5.8,
+            "y": 45.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "iPROBE",
+            "x": 5.8,
+            "y": 64.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oMON",
+            "x": 5.8,
+            "y": 83.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oSEEN",
+            "x": 5.8,
+            "y": 102.0,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "sLEVEL",
+            "x": 22,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "sSPACE",
+            "x": 35,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Monitor",
+            "control": "sLISTEN",
+            "x": 49,
+            "y": 68,
+            "rotation": 0
+          },
+          {
+            "group": "Injection",
+            "control": "kFREQ",
+            "x": 26,
+            "y": 69,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "kGATE",
+            "x": 26,
+            "y": 95,
+            "rotation": 0
+          },
+          {
+            "group": "Clock",
+            "control": "tBURST",
+            "x": 38,
+            "y": 80,
+            "rotation": 0
+          },
+          {
+            "group": "Monitor",
+            "control": "tSILENT",
+            "x": 51,
+            "y": 106,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iPROBE / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iPROBE / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iPROBE / oMON",
+            "actual_mm": 19.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iTHRU / sLEVEL",
+            "actual_mm": 8.7,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tSILENT ALL / tSILENT SILENT",
+            "actual_mm": 0.6299,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tBURST ON / tBURST",
+            "actual_mm": 0.11475,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sLISTEN / tBURST",
+            "actual_mm": 6.25,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sLEVEL / sSPACE",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iTHRU / sLEVEL",
+            "actual_mm": 7.85,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "kFREQ / tBURST",
+            "actual_mm": 0.812233,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "sSPACE / M3-1",
+            "actual_mm": 13.89084,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sSPACE / sLISTEN",
+            "actual_mm": 38.998106,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.495,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 76.0,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "SILENT sits below LISTEN. BURST stays left beside the clock control, separating the two GAP choices.",
+        "cable_path": "Drop the left stack vertically. Read each socket at its right shoulder. Leave slack for moving PROBE. Send MON to a rack mixer. Preserve headroom for THRU plus injection. BURST up gives continuous sound and down gives gaps. SPACE lengthens the cycle and GATE increases the on fraction.",
+        "reach": "Pair PROBE with LISTEN, SPACE with LISTEN, SILENT with LISTEN. Fit THRU and SEND. Reconnect PROBE twice while riding LISTEN. Reject a changed LEVEL or confusion between the two GAP positions. Try BURST up with SILENT down and verify the closed monitor.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P099-B/Play-visual_evidence.svg",
+        "cut": "P099-B/Play-cut.svg",
+        "plugged": "P099-B/Play-plugged.svg",
+        "print": "P099-B/Play-print.svg"
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iPROBE / iTHRU fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iPROBE / iTHRU",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iPROBE / iTHRU fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iPROBE / iTHRU",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). kFREQ / kGATE fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kFREQ / kGATE",
+          "actual_mm": -1.814512,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). kFREQ / kGATE fails reach.",
+        "limit": {
+          "check": "reach",
+          "pair": "kFREQ / kGATE",
+          "actual_mm": -0.708815,
+          "required_mm": 0.1,
+          "basis": "simultaneous grip across both strokes"
+        }
+      }
+    ],
+    "comparison": "P099-B/README.md",
+    "width_history": "P099-B/study.json"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P100-Core",
+    "family": "interfaces-and-tests",
+    "tests": "NOT RUN",
+    "hold": true,
+    "circuit_sha256": "ceb56830952ef77d55ea62d8de73e03260fa42bcc34cdb9e31b871236359b484",
+    "gesture": "Feed a variable delay. Set OPEN, CLOSE and WAIT near 10, 20 and 40 ms. Start with a 15 ms return and bring CLOSE down toward OPEN. Listen to voices keyed by GOOD then LATE. Disconnect BACK for MISS.",
+    "reject_test": "Fit all four event leads in order. Move CLOSE toward OPEN while protecting the WAIT mark. Reject a moved timeout or crossed outputs. Try 9, 15, 25 and 41 ms and expect EARLY, GOOD, LATE and MISS respectively.",
+    "selection_reason": "Compact saves 3 HP against Play and 3 HP against the 12 HP sketch. Scan one ordered row for the result. Play isolates WAIT more strongly but turns the event order vertical.",
+    "selected": "Compact",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 9,
+        "width_mm": 45.32,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "group": "Upper sockets",
+            "control": "iSTART",
+            "x": 11.9,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "iBACK",
+            "x": 35.25,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oEARLY",
+            "x": 5.2,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oGOOD",
+            "x": 18.15,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oLATE",
+            "x": 29.85,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oMISS",
+            "x": 40.1,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sOPEN",
+            "x": 6,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sCLOSE",
+            "x": 18,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Deadline",
+            "control": "sWAIT",
+            "x": 38,
+            "y": 46,
+            "rotation": 0
+          },
+          {
+            "group": "Input trip",
+            "control": "kTHR",
+            "x": 10,
+            "y": 69,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "oEARLY / neighbour",
+            "actual_mm": 0.2,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "oEARLY / support",
+            "actual_mm": 0.35,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iBACK / oLATE",
+            "actual_mm": 15.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iSTART / kTHR",
+            "actual_mm": 16.066769,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sOPEN OPEN / sCLOSE CLOSE",
+            "actual_mm": 4.0764,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "iSTART START / iSTART",
+            "actual_mm": 0.6572,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 5.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 12.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "oLATE / oMISS",
+            "actual_mm": 0.25,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "oLATE / oMISS",
+            "actual_mm": 0.25,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oEARLY / M3-2",
+            "actual_mm": 6.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sCLOSE / sWAIT",
+            "actual_mm": 58.029264,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 34.9,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "Read four events from left to right under START and BACK. WAIT starts lower across a conspicuous gap.",
+        "cable_path": "Fit the lower row first. Drop upper leads between the lower names. Split an external launch to START and the device, then return its pulse to BACK. Set THR while quiet. Let the window settle before launch. For a fresh trial allow at least 100 ms from launch and 2 ms low on the inputs. A busy START is ignored.",
+        "reach": "Pair OPEN with CLOSE, CLOSE with WAIT. Fit all four event leads in order. Move CLOSE toward OPEN while protecting the WAIT mark. Reject a moved timeout or crossed outputs. Try 9, 15, 25 and 41 ms and expect EARLY, GOOD, LATE and MISS respectively.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P100-Core/Compact-visual_evidence.svg",
+        "cut": "P100-Core/Compact-cut.svg",
+        "plugged": "P100-Core/Compact-plugged.svg",
+        "print": "P100-Core/Compact-print.svg"
+      },
+      {
+        "id": "Play",
+        "hp": 12,
+        "width_mm": 60.6,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "group": "Side patch",
+            "control": "iSTART",
+            "x": 5.8,
+            "y": 18.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "iBACK",
+            "x": 5.8,
+            "y": 36.4,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oEARLY",
+            "x": 5.8,
+            "y": 54.8,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oGOOD",
+            "x": 5.8,
+            "y": 73.2,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oLATE",
+            "x": 5.8,
+            "y": 91.6,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oMISS",
+            "x": 5.8,
+            "y": 110.0,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sOPEN",
+            "x": 22,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sCLOSE",
+            "x": 35,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Deadline",
+            "control": "sWAIT",
+            "x": 54,
+            "y": 69,
+            "rotation": 0
+          },
+          {
+            "group": "Input trip",
+            "control": "kTHR",
+            "x": 28,
+            "y": 80,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iBACK / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iBACK / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iBACK / iSTART",
+            "actual_mm": 18.4,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iBACK / sOPEN",
+            "actual_mm": 8.7,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sOPEN OPEN / oEARLY EARLY",
+            "actual_mm": 0.436,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "iSTART START / iSTART",
+            "actual_mm": 0.751969,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 6.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iBACK / sOPEN",
+            "actual_mm": 7.85,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 2.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oMISS / M3-2",
+            "actual_mm": 7.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sCLOSE / sWAIT",
+            "actual_mm": 36.799927,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.495,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 92.0,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "The deadline sits down and right of the paired edges. Read the four reports down the column after BACK.",
+        "cable_path": "Drop the left stack vertically. Read each socket at its right shoulder. Split an external launch to START and the device, then return its pulse to BACK. Set THR while quiet. Let the window settle before launch. For a fresh trial allow at least 100 ms from launch and 2 ms low on the inputs. A busy START is ignored.",
+        "reach": "Pair OPEN with CLOSE, CLOSE with WAIT. Fit all four event leads in order. Move CLOSE toward OPEN while protecting the WAIT mark. Reject a moved timeout or crossed outputs. Try 9, 15, 25 and 41 ms and expect EARLY, GOOD, LATE and MISS respectively.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P100-Core/Play-visual_evidence.svg",
+        "cut": "P100-Core/Play-cut.svg",
+        "plugged": "P100-Core/Play-plugged.svg",
+        "print": "P100-Core/Play-print.svg"
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). oEARLY / oGOOD fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "oEARLY / oGOOD",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). oEARLY / oGOOD fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "oEARLY / oGOOD",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). oGOOD / oLATE fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "oGOOD / oLATE",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). oLATE / oMISS fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "oLATE / oMISS",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      }
+    ],
+    "comparison": "P100-Core/README.md",
+    "width_history": "P100-Core/study.json"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P100-A",
+    "family": "interfaces-and-tests",
+    "tests": "NOT RUN",
+    "hold": true,
+    "circuit_sha256": "dd017f7db93d94ce15326388e322c6303e88e70ec5b84ae625dd0d1b9a142604",
+    "gesture": "Use a 10–30 ms window and 40 ms deadline. Patch CV to a recorder. Capture a 25 ms reply in RUN, then set HOLD to FIX. Try a late reply and an empty trial. Expect about 1.2 V after settling while event reports continue.",
+    "reject_test": "Fit the four events and CV. Move CLOSE toward OPEN with WAIT marked, then reach HOLD without nudging CLOSE. Reject a shifted deadline, changed frozen voltage or lost event. Release and test a new valid return.",
+    "selection_reason": "Compact saves 3 HP against Play and 5 HP against the 14 HP sketch. Scan one ordered row for the result. Play isolates WAIT more strongly but turns the event order vertical.",
+    "selected": "Compact",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 9,
+        "width_mm": 45.32,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "group": "Upper sockets",
+            "control": "iSTART",
+            "x": 11.9,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "iBACK",
+            "x": 24.4,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "oCV",
+            "x": 35.25,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oEARLY",
+            "x": 5.2,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oGOOD",
+            "x": 18.15,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oLATE",
+            "x": 29.85,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oMISS",
+            "x": 40.1,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sOPEN",
+            "x": 6,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sCLOSE",
+            "x": 18,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Deadline",
+            "control": "sWAIT",
+            "x": 38,
+            "y": 46,
+            "rotation": 0
+          },
+          {
+            "group": "Input trip",
+            "control": "kTHR",
+            "x": 10,
+            "y": 69,
+            "rotation": 0
+          },
+          {
+            "group": "Capture",
+            "control": "tHOLD",
+            "x": 25,
+            "y": 69,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "oEARLY / neighbour",
+            "actual_mm": 0.2,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "oEARLY / support",
+            "actual_mm": 0.35,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iBACK / oGOOD",
+            "actual_mm": 15.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iSTART / kTHR",
+            "actual_mm": 16.066769,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tHOLD RUN / tHOLD HOLD",
+            "actual_mm": 0.67075,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tHOLD RUN / tHOLD",
+            "actual_mm": 0.11475,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 5.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 12.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "oLATE / oMISS",
+            "actual_mm": 0.25,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "oLATE / oMISS",
+            "actual_mm": 0.25,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oEARLY / M3-2",
+            "actual_mm": 6.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "tHOLD / sCLOSE",
+            "actual_mm": 51.093576,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 34.9,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "HOLD sits below the window near the CV end of the upper sockets. Separate that cable from the event fan.",
+        "cable_path": "Fit the lower row first. Drop upper leads between the lower names. Split an external launch to START and the device, then return its pulse to BACK. Set THR while quiet. Let the window settle before launch. For a fresh trial allow at least 100 ms from launch and 2 ms low on the inputs. A busy START is ignored.",
+        "reach": "Pair OPEN with CLOSE, CLOSE with WAIT, HOLD with CLOSE. Fit the four events and CV. Move CLOSE toward OPEN with WAIT marked, then reach HOLD without nudging CLOSE. Reject a shifted deadline, changed frozen voltage or lost event. Release and test a new valid return.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P100-A/Compact-visual_evidence.svg",
+        "cut": "P100-A/Compact-cut.svg",
+        "plugged": "P100-A/Compact-plugged.svg",
+        "print": "P100-A/Compact-print.svg"
+      },
+      {
+        "id": "Play",
+        "hp": 12,
+        "width_mm": 60.6,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "group": "Side patch",
+            "control": "iSTART",
+            "x": 5.8,
+            "y": 18.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "iBACK",
+            "x": 5.8,
+            "y": 33.33,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oEARLY",
+            "x": 5.8,
+            "y": 48.67,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oGOOD",
+            "x": 5.8,
+            "y": 64.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oLATE",
+            "x": 5.8,
+            "y": 79.33,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oMISS",
+            "x": 5.8,
+            "y": 94.67,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oCV",
+            "x": 5.8,
+            "y": 110.0,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sOPEN",
+            "x": 22,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sCLOSE",
+            "x": 35,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Deadline",
+            "control": "sWAIT",
+            "x": 54,
+            "y": 69,
+            "rotation": 0
+          },
+          {
+            "group": "Input trip",
+            "control": "kTHR",
+            "x": 28,
+            "y": 80,
+            "rotation": 0
+          },
+          {
+            "group": "Capture",
+            "control": "tHOLD",
+            "x": 48,
+            "y": 106,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iBACK / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iBACK / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iBACK / iSTART",
+            "actual_mm": 15.33,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iBACK / sOPEN",
+            "actual_mm": 8.7,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "tHOLD RUN / tHOLD HOLD",
+            "actual_mm": 0.67075,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "tHOLD RUN / tHOLD",
+            "actual_mm": 0.11475,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 6.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iBACK / iSTART",
+            "actual_mm": 5.33,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 2.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oCV / M3-2",
+            "actual_mm": 7.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "tHOLD / sCLOSE",
+            "actual_mm": 13.620558,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.495,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 92.0,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "CV follows the four pulses at the foot of the stack. The opposite lower corner contains HOLD, well below CLOSE.",
+        "cable_path": "Drop the left stack vertically. Read each socket at its right shoulder. Split an external launch to START and the device, then return its pulse to BACK. Set THR while quiet. Let the window settle before launch. For a fresh trial allow at least 100 ms from launch and 2 ms low on the inputs. A busy START is ignored.",
+        "reach": "Pair OPEN with CLOSE, CLOSE with WAIT, HOLD with CLOSE. Fit the four events and CV. Move CLOSE toward OPEN with WAIT marked, then reach HOLD without nudging CLOSE. Reject a shifted deadline, changed frozen voltage or lost event. Release and test a new valid return.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P100-A/Play-visual_evidence.svg",
+        "cut": "P100-A/Play-cut.svg",
+        "plugged": "P100-A/Play-plugged.svg",
+        "print": "P100-A/Play-print.svg"
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iBACK / iSTART fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iBACK / iSTART",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iBACK / iSTART fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iBACK / iSTART",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iBACK / oCV fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iBACK / oCV",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). oLATE / oMISS fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "oLATE / oMISS",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      }
+    ],
+    "comparison": "P100-A/README.md",
+    "width_history": "P100-A/study.json"
+  },
+  {
+    "scope": "proposal",
+    "version": 1,
+    "key": "P100-B",
+    "family": "interfaces-and-tests",
+    "tests": "NOT RUN",
+    "hold": true,
+    "circuit_sha256": "7eb347e15bff23318d725cc9a7c126f15b54262968d601ded2f42e17fcea5af9",
+    "gesture": "Set 10, 20 and 40 ms. Launch an empty trial and raise CLEAR just before timeout. Hold it through another START. Release to quiet and try a fresh 15 ms return after 110 ms. Only the final GOOD should sound.",
+    "reject_test": "Fit CLEAR and all four event leads. Bring CLOSE near OPEN without moving WAIT. Reconnect CLEAR while watching the marks. Reject a snag or any MISS on a timely abort.",
+    "selection_reason": "Compact saves 3 HP against Play and 5 HP against the 14 HP sketch. Scan one ordered row for the result. Play isolates WAIT more strongly but turns the event order vertical.",
+    "selected": "Compact",
+    "layouts": [
+      {
+        "id": "Compact",
+        "hp": 9,
+        "width_mm": 45.32,
+        "height_mm": 128.5,
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "parts": [
+          {
+            "group": "Upper sockets",
+            "control": "iSTART",
+            "x": 11.9,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "iBACK",
+            "x": 24.4,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Upper sockets",
+            "control": "iCLEAR",
+            "x": 35.25,
+            "y": 96,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oEARLY",
+            "x": 5.2,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oGOOD",
+            "x": 18.15,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oLATE",
+            "x": 29.85,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Lower sockets",
+            "control": "oMISS",
+            "x": 40.1,
+            "y": 111,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sOPEN",
+            "x": 6,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sCLOSE",
+            "x": 18,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Deadline",
+            "control": "sWAIT",
+            "x": 38,
+            "y": 46,
+            "rotation": 0
+          },
+          {
+            "group": "Input trip",
+            "control": "kTHR",
+            "x": 10,
+            "y": 69,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "oEARLY / neighbour",
+            "actual_mm": 0.2,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "oEARLY / support",
+            "actual_mm": 0.35,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iBACK / oGOOD",
+            "actual_mm": 15.0,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iSTART / kTHR",
+            "actual_mm": 16.066769,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "iCLEAR CLEAR / iBACK BACK",
+            "actual_mm": 2.8736,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "iSTART START / iSTART",
+            "actual_mm": 0.6572,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 5.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 12.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "oLATE / oMISS",
+            "actual_mm": 0.25,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "oLATE / oMISS",
+            "actual_mm": 0.25,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oEARLY / M3-2",
+            "actual_mm": 6.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sCLOSE / sWAIT",
+            "actual_mm": 58.029264,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.475,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 34.9,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "CLEAR ends the upper input row. Pull it straight down between LATE and MISS, away from WAIT.",
+        "cable_path": "Fit the lower row first. Drop upper leads between the lower names. Split an external launch to START and the device, then return its pulse to BACK. Set THR while quiet. Let the window settle before launch. For a fresh trial allow at least 100 ms from launch and 2 ms low on the inputs. A busy START is ignored.",
+        "reach": "Pair OPEN with CLOSE, CLOSE with WAIT. Fit CLEAR and all four event leads. Bring CLOSE near OPEN without moving WAIT. Reconnect CLEAR while watching the marks. Reject a snag or any MISS on a timely abort.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P100-B/Compact-visual_evidence.svg",
+        "cut": "P100-B/Compact-cut.svg",
+        "plugged": "P100-B/Compact-plugged.svg",
+        "print": "P100-B/Compact-print.svg"
+      },
+      {
+        "id": "Play",
+        "hp": 12,
+        "width_mm": 60.6,
+        "height_mm": 128.5,
+        "width_source": "architecture/dimensions.mdx · project panel table",
+        "parts": [
+          {
+            "group": "Side patch",
+            "control": "iSTART",
+            "x": 5.8,
+            "y": 18.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "iBACK",
+            "x": 5.8,
+            "y": 33.33,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "iCLEAR",
+            "x": 5.8,
+            "y": 48.67,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oEARLY",
+            "x": 5.8,
+            "y": 64.0,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oGOOD",
+            "x": 5.8,
+            "y": 79.33,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oLATE",
+            "x": 5.8,
+            "y": 94.67,
+            "rotation": 0
+          },
+          {
+            "group": "Side patch",
+            "control": "oMISS",
+            "x": 5.8,
+            "y": 110.0,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sOPEN",
+            "x": 22,
+            "y": 34,
+            "rotation": 0
+          },
+          {
+            "group": "Window",
+            "control": "sCLOSE",
+            "x": 35,
+            "y": 34,
+            "rotation": 180
+          },
+          {
+            "group": "Deadline",
+            "control": "sWAIT",
+            "x": 54,
+            "y": 69,
+            "rotation": 0
+          },
+          {
+            "group": "Input trip",
+            "control": "kTHR",
+            "x": 28,
+            "y": 80,
+            "rotation": 0
+          }
+        ],
+        "margins": [
+          {
+            "check": "adjacent",
+            "pair": "iBACK / neighbour",
+            "actual_mm": 0.8,
+            "required_mm": 0.05,
+            "basis": "continuous obstacle flush to either module seam"
+          },
+          {
+            "check": "body",
+            "pair": "iBACK / support",
+            "actual_mm": 0.95,
+            "required_mm": 0.05,
+            "basis": "109.8 high support inset 0.1 per side"
+          },
+          {
+            "check": "column",
+            "pair": "iBACK / iSTART",
+            "actual_mm": 15.33,
+            "required_mm": 13.68,
+            "basis": "jack column pitch"
+          },
+          {
+            "check": "drape",
+            "pair": "iBACK / sOPEN",
+            "actual_mm": 8.7,
+            "required_mm": 0.1,
+            "basis": "hanging Ø4 cable vs hand, lever or indicator"
+          },
+          {
+            "check": "feature",
+            "pair": "white / thin",
+            "actual_mm": 0.15,
+            "required_mm": 0.15,
+            "basis": "certified lower threshold of generator thin test"
+          },
+          {
+            "check": "label",
+            "pair": "sOPEN OPEN / sCLOSE CLOSE",
+            "actual_mm": 5.0764,
+            "required_mm": 0.05,
+            "basis": "separate label boxes"
+          },
+          {
+            "check": "legend",
+            "pair": "iCLEAR CLEAR / iCLEAR",
+            "actual_mm": 0.657101,
+            "required_mm": 0.05,
+            "basis": "legend vs swept silhouette"
+          },
+          {
+            "check": "motion",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 6.3,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "pitch",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 13.0,
+            "required_mm": 9.7,
+            "basis": "no zero-room MIX4 exception"
+          },
+          {
+            "check": "plug",
+            "pair": "iBACK / iSTART",
+            "actual_mm": 5.33,
+            "required_mm": 0.1,
+            "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
+          },
+          {
+            "check": "print",
+            "pair": "white / edge",
+            "actual_mm": 0.6,
+            "required_mm": 0.6,
+            "basis": "draw bounds"
+          },
+          {
+            "check": "reach",
+            "pair": "sCLOSE / sOPEN",
+            "actual_mm": 2.0,
+            "required_mm": 0.1,
+            "basis": "simultaneous grip across both strokes"
+          },
+          {
+            "check": "screw",
+            "pair": "oMISS / M3-2",
+            "actual_mm": 7.5,
+            "required_mm": 0.05,
+            "basis": "full Ø6 head sweep vs hand or hardware"
+          },
+          {
+            "check": "span",
+            "pair": "sCLOSE / sWAIT",
+            "actual_mm": 36.799927,
+            "required_mm": 0,
+            "basis": "remaining two-finger span at opposite stops"
+          },
+          {
+            "check": "strip",
+            "pair": "M3 / rail",
+            "actual_mm": 2.495,
+            "required_mm": 0,
+            "basis": "5.08 threaded strip play"
+          },
+          {
+            "check": "support",
+            "pair": "jack shoulders",
+            "actual_mm": 92.0,
+            "required_mm": 12,
+            "basis": "minimum proposed support span at 10 mm"
+          },
+          {
+            "check": "web",
+            "pair": "M3-1 / edge",
+            "actual_mm": 0.905,
+            "required_mm": 0.8,
+            "basis": "metal from opening to edge"
+          }
+        ],
+        "grouping": "CLEAR is the last black socket before EARLY. Keep its loop on the left while pinching the two window edges.",
+        "cable_path": "Drop the left stack vertically. Read each socket at its right shoulder. Split an external launch to START and the device, then return its pulse to BACK. Set THR while quiet. Let the window settle before launch. For a fresh trial allow at least 100 ms from launch and 2 ms low on the inputs. A busy START is ignored.",
+        "reach": "Pair OPEN with CLOSE, CLOSE with WAIT. Fit CLEAR and all four event leads. Bring CLOSE near OPEN without moving WAIT. Reconnect CLEAR while watching the marks. Reject a snag or any MISS on a timely abort.",
+        "generator_errors": [],
+        "pass": true,
+        "visual_evidence": "P100-B/Play-visual_evidence.svg",
+        "cut": "P100-B/Play-cut.svg",
+        "plugged": "P100-B/Play-plugged.svg",
+        "print": "P100-B/Play-print.svg"
+      }
+    ],
+    "rejections": [
+      {
+        "hp": 5,
+        "why": "same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iBACK / iCLEAR fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iBACK / iCLEAR",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 6,
+        "why": "same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iBACK / iCLEAR fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iBACK / iCLEAR",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 7,
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iBACK / iCLEAR fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "iBACK / iCLEAR",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      },
+      {
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). oLATE / oMISS fails column.",
+        "limit": {
+          "check": "column",
+          "pair": "oLATE / oMISS",
+          "actual_mm": 0.0,
+          "required_mm": 13.68,
+          "basis": "jack column pitch"
+        }
+      }
+    ],
+    "comparison": "P100-B/README.md",
+    "width_history": "P100-B/study.json"
+  }
+]
