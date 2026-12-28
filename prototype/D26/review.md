@@ -1,6 +1,14 @@
 # Travel · reading the panels at scale
 
-**Author review by Codex. Independent visual review pending.** The [ledger](choices.md) links every pair, patch and margin table. Evidence applies to the drawings and records in `76913173959efc38f237d45a2c4584374273f763`, based on `2bd19e99f3d0ec2632e1fe96efbfa955e9a1c7c6`. Browser capture began with the proposed files in the working tree over `c9fe6355fc23376655dec215166b778ee13bce0a`. The proposal remains on physical hold.
+**Author review by Codex. Independent visual review pending.** The [ledger](choices.md) links every pair, patch and margin table. The original comparison used the drawings and records in `76913173959efc38f237d45a2c4584374273f763`, based on `2bd19e99f3d0ec2632e1fe96efbfa955e9a1c7c6`. Browser capture began with the proposed files in the working tree over `c9fe6355fc23376655dec215166b778ee13bce0a`. The proposal remains on physical hold.
+
+## Numbered Remainder review
+
+The revised drawings and records are in `673ae7faa2081a68f8a8248bbeeb7aa2ae9e178e` on integration base `db56421ca1c980e87956bc3c9cf3fe5285648fb7`. Both layouts now carry the shared STEP setting on Core, A and B. The title, STEP names, openings and control positions stay in place. Each dial gains 1 through 5 clockwise. Read the dial once the hand is clear.
+
+The six fronts reproduce all 18 original numbered bare, plugged and print drawings byte for byte, including a single scale description per drawing. The seven numeric checks for each front match the separate proof measurements. Across Travel, all 30 cuts, proposed widths and 104 narrower rejections are unchanged. The 0.1 mm grip gap at CLK and RST on Compact A and B still warrants a stiff-lead trial.
+
+The repeat build with D22 and D26 verified 240 drawings, including all 18 numbered Remainder files, against the authored sources. On `/docs/prototype/p129/`, the earlier A Compact and Play plugged capture showed a pointer without counts. At the same 4 px/mm the updated pair shows the five numbers around each pointer. The browser checks covered Core, A and B in both themes at 390, 800, 801 and 1440 px. The comparison rail scrolled inside the page with no page overflow. The bare and plugged images fetched by the built route matched their proof bytes. The stagger in Compact separates the dials vertically. Play gives the eye a straight row. Treat the displayed pointers as illustrations until the electrical span and hysteresis have been checked.
 
 ## Drawing review
 
