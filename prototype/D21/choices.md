@@ -1,6 +1,6 @@
 # Which front fits?
 
-Both rows of sockets are in reach on Compact. Play puts common cables on the left. Click a version for the patch, gesture, matched artwork, exact limits and narrower trials. The two grip columns give the closest pair and actual / required gap in mm. All 30 drawings clear the generator and straight cable tests. See [review](review.md) for the LIMIT marking exception and physical holds.
+Both rows of sockets are in reach on Compact. Play puts common cables on the left. Click a version for the patch, gesture, matched artwork, exact limits and narrower trials. The two grip columns give the closest pair and actual / required gap in mm. All 30 drawings clear the generator and straight cable tests. See [review](review.md) for the provisional LIMIT scale and physical holds.
 
 | Version | Controls | Preferred Compact HP | Play HP | Earlier HP | Compact grip | Play grip |
 | --- | --- | --- | --- | --- | --- | --- |

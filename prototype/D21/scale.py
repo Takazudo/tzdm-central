@@ -1,4 +1,4 @@
-"""Optional full-size sector study, separate from the unmodified standard views."""
+"""Independent full-size LIMIT proofs for comparison with the shared renderer."""
 from importlib import import_module
 
 from panels import panel_art as art

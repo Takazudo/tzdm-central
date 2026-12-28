@@ -55,7 +55,7 @@ def publish(rows):
               "Click a version for the patch, gesture, matched artwork, exact limits and narrower trials. "
               "The two grip columns give the closest pair and actual / required gap in mm. "
               "All 30 drawings clear the generator and straight cable tests. "
-              "See [review](review.md) for the LIMIT marking exception and physical holds.", "",
+              "See [review](review.md) for the provisional LIMIT scale and physical holds.", "",
               "| Version | Controls | Preferred Compact HP | Play HP | Earlier HP | Compact grip | Play grip |",
               "| --- | --- | --- | --- | --- | --- | --- |"]
     for row, c in zip(rows, CIRCUITS, strict=True):
@@ -86,7 +86,7 @@ def publish(rows):
         if key == "P101-B":
             for front in ("Compact", "Play"):
                 (ROOT/key/f"{front}-limit.svg").write_text(guide(c, front == "Play"))
-            lines += ["[Eight-sector LIMIT guide](../limit.md) · Marking open on both standard drawings.", ""]
+            lines += ["[Eight-sector LIMIT guide](../limit.md) · The bare, plugged and print views show provisional numbers on both fronts. Pointer alignment and electrical travel remain unverified.", ""]
         screens = []
         for layout, route in zip(row["layouts"], (low, side)):
             title = layout["id"]

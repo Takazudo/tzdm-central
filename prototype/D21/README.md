@@ -16,7 +16,7 @@ Start with CLK slow and RST low. Allow at least 500 ms for startup and wait for 
 
 Compact puts numbered jacks below the controls to protect the sweep and keeps CLK and RST first in a staggered lower row. Play moves shared cables to the left. On each front, follow the number on the cap to the matching jack even where the socket moves slightly sideways for cable clearance. Black nuts receive, red nuts send. Cyan outlines reserve rear bodies, amber shows the grip and grey traces a vertical lead. The contours follow functional paths through the shared circuit diagram. They do not depict wiring.
 
-Open the [drawing review](review.md) for the screen assumptions and the [LIMIT guide](limit.md) for Relay B. Compare at equal height using the [local harness](../panel-tools/README.md) with `--design-dir prototype/D21`. Print one sheet at 100% without fitting. Measure the 50 mm reference before testing reach.
+Open the [drawing review](review.md) for the screen assumptions and the [LIMIT guide](limit.md) for Relay B. Both fronts show provisional numbers 1 to 8 in the bare, plugged and print views. The plugged view leaves the pointer off until alignment is verified. Compare at equal height using the [local harness](../panel-tools/README.md) with `--design-dir prototype/D21`. Print one sheet at 100% without fitting. Measure the 50 mm reference before testing reach.
 
 Run from the repository root with the panel workflow dependencies.
 

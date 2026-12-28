@@ -2,11 +2,11 @@
 
 **Physical hold. All playing and bench checks are proposals.**
 
-Clock a bass line and plug a silent lead into WAIT3. Set LIMIT near the centre of sector three before arrival. Turn it up to eight while V3 sounds. Count three further clock rises this time and eight on the next visit.
+Clock a bass line and plug a silent lead into WAIT3. Aim LIMIT at 3 and let it settle before arrival. Turn it to 8 while V3 sounds. Count three further clock rises this time and eight on the next visit.
 
 The lit V fader owns the live CV. A new CLK after an empty lane or NEXT anywhere can reserve another note. HIT follows playback by 1 ms and lasts 2 ms. With a WAIT cable, let that lane hear low after it starts, then a new rise. On overload the queue drains and the last lamp blinks at 4 Hz until reset.
 
-**Curation.** Keep B for a drummer who sometimes leaves space. Core would wait forever. A stopped CLK also stops the deadline, so keep NEXT within reach. Standard drawings omit the eight sector numbers. Set by counting clocks pending scale review.
+**Curation.** Keep B for a drummer who sometimes leaves space. Core would wait forever. A stopped CLK also stops the deadline, so keep NEXT within reach. The eight numbers are provisional. Release the knob to read them and count clock rises to check the setting.
 
 ## Compare the reach
 
@@ -14,7 +14,7 @@ Compact at 12 HP keeps the earlier width and saves 6 HP against Play. It keeps t
 
 Fill WAIT2 and WAIT4, add WAIT3 between them. Sweep V3 and pulse NEXT with the other hand. Reject if a cue masks V2 or V4, or a finger catches WAIT3. Repeat with a cue on the last count. Demand one HIT, then test the setting by counting clocks with no cue.
 
-[Eight-sector LIMIT guide](../limit.md) · Marking open on both standard drawings.
+[Eight-sector LIMIT guide](../limit.md) · The bare, plugged and print views show provisional numbers on both fronts. Pointer alignment and electrical travel remain unverified.
 
 ### Compact · 12 HP
 
@@ -61,6 +61,13 @@ Actual / required in mm using the [panel screens](../../panel-tools/README.md). 
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | sV1 / sV2 · 0.15 / 0.1 | sV1 / sV2 · 4.075 / 0.1 |
 | screw | iCLK / M3-2 · 9.54934 / 0.05 | kLIMIT / M3-1 · 4.33981 / 0.05 |
+| sector-edge | numbers / edge · 9.81498 / 0.6 | numbers / edge · 3.53953 / 0.6 |
+| sector-label | numbers / kLIMIT LIMIT · 3.64351 / 0.2 | numbers / kLIMIT LIMIT · 3.64351 / 0.2 |
+| sector-lead | numbers / iWAIT4 · 58.4504 / 0.15 | numbers / iCLK · 59.8191 / 0.15 |
+| sector-screw | numbers / M3-1 · 13.4349 / 0.1 | numbers / M3-1 · 3.8151 / 0.1 |
+| sector-spacing | 6 / 7 · 3.38325 / 0.2 | 6 / 7 · 3.38325 / 0.2 |
+| sector-sweep | numbers / kLIMIT · 1.80922 / 0.15 | numbers / kLIMIT · 1.80922 / 0.15 |
+| sector-title | numbers / title · 9.4011 / 0.2 | numbers / title · 54.9312 / 0.2 |
 | span | sV3 / iNEXT · 33.5641 / 0 | sV3 / iWAIT3 · 47.75 / 0 |
 | strip | M3 / rail · 2.495 / 0 | M3 / rail · 2.605 / 0 |
 | support | jack shoulders · 54.7639 / 12 | jack shoulders · 108.401 / 12 |

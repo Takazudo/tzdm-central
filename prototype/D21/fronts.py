@@ -172,5 +172,8 @@ def panel(key, play):
                 bounce = 3
         put(jack, x if play else jack_x[j], lower + bounce, group)
 
-    return hp, parts, dict(signal=paths(n, a, b), offsets=offsets, pairs=pairs,
-                           faders=adapter.tracks(parts))
+    intent = dict(signal=paths(n, a, b), offsets=offsets, pairs=pairs,
+                  faders=adapter.tracks(parts))
+    if key == "P101-B":
+        intent["sectors"] = {"control": "kLIMIT", "count": 8, "provisional": True}
+    return hp, parts, intent

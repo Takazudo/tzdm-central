@@ -37,8 +37,8 @@ NOTES = {
         "PARK finishes the lower row after CV. Feed the adjacent waits down through the stagger and take the long gate out to the right.",
         "Take PARK from the foot of the left stack. Keep the two gate cords left of the waiting pitches."),
     "P101-B": (
-        "Clock a bass line and plug a silent lead into WAIT3. Set LIMIT near the centre of sector three before arrival. Turn it up to eight while V3 sounds. Count three further clock rises this time and eight on the next visit.",
-        "Keep B for a drummer who sometimes leaves space. Core would wait forever. A stopped CLK also stops the deadline, so keep NEXT within reach. Standard drawings omit the eight sector numbers. Set by counting clocks pending scale review.",
+        "Clock a bass line and plug a silent lead into WAIT3. Aim LIMIT at 3 and let it settle before arrival. Turn it to 8 while V3 sounds. Count three further clock rises this time and eight on the next visit.",
+        "Keep B for a drummer who sometimes leaves space. Core would wait forever. A stopped CLK also stops the deadline, so keep NEXT within reach. The eight numbers are provisional. Release the knob to read them and count clock rises to check the setting.",
         "Repeat with a cue on the last count. Demand one HIT, then test the setting by counting clocks with no cue.",
         "Set LIMIT above V3 and approach it over the top. Route the clock below the waits and leave the centre free for NEXT.",
         "Move the deadline hand to the high right corner across from the clock. Keep NEXT on the left for an independent escape."),

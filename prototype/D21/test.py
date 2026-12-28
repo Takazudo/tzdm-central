@@ -47,6 +47,31 @@ def relay_runs(design):
     print("PASS · Relay Core stage 4 at 25 ms by NEXT or 70 ms by fresh WAIT3")
 
 
+def check_limit(circuit, layout, intent):
+    """The independent proofs fix the proposed ink and metal, not calibration."""
+    assert intent["sectors"] == {"control": "kLIMIT", "count": 8, "provisional": True}
+    assert {m["check"] for m in layout["margins"] if m["check"].startswith("sector-")} == {
+        "sector-" + name for name in ("spacing", "sweep", "lead", "label", "title", "screw", "edge")
+    }
+    proof = (ROOT/"P101-B"/f"{layout['id']}-limit.svg").read_text()
+    assert guide(circuit, layout["id"] == "Play") == proof
+    expected = ElementTree.fromstring(proof)
+    for view in ("cut", "visual_evidence", "plugged", "print"):
+        svg = ElementTree.parse(ROOT/layout[view])
+        metal = ".//*[@id='metal']"
+        ink = ".//*[@id='print']"
+        assert svg.find(metal).attrib == expected.find(metal).attrib
+        if view == "cut":
+            assert svg.find(ink) is None
+            continue
+        assert svg.find(ink).attrib == expected.find(ink).attrib
+        assert any("Provisional LIMIT" in (d.text or "") for d in svg.findall(".//{*}desc"))
+        if view == "plugged":
+            dial, = (g for g in svg.findall(".//{*}g") if g.findtext("{*}title") == "LIMIT")
+            assert dial.find("{*}circle") is not None
+            assert dial.find("{*}path[@stroke='white']") is None
+
+
 def check():
     designs = json.loads((ROOT/"records.json").read_text())
     with (ROOT.parent/"C21/interfaces.csv").open() as handle:
@@ -86,9 +111,11 @@ def check():
             sheet = ElementTree.parse(ROOT/layout["print"])
             assert sheet.find(".//*[@id='reference']").get("d") == "M5 138v4m0 -2h50m0 -2v4"
             if key == "P101-B":
-                assert guide(circuit, play) == (ROOT/key/f"{layout['id']}-limit.svg").read_text()
+                check_limit(circuit, layout, intent)
+            else:
+                assert "sectors" not in intent
         print(key, len(fitted), "front instances · both layouts match")
-    print("PASS · 253 interfaces, 30 fronts, two sector studies")
+    print("PASS · 253 interfaces, 30 fronts, six standard views matched both LIMIT proofs")
 
 
 if __name__ == "__main__":
