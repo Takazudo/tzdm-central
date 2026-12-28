@@ -129,10 +129,10 @@ NOTES = {
         "Find BURST above SILENT at the right edge. The upper lever changes excitation, the lower changes listening.",
         "SILENT sits below LISTEN. BURST stays left beside the clock control, separating the two GAP choices."),
     "P100-Core": Lesson(
-        "Feed a variable delay. Set OPEN, CLOSE and WAIT near 10, 20 and 40 ms. Start with a 15 ms return and bring CLOSE down toward OPEN. Listen to voices keyed by GOOD then LATE. Disconnect BACK for MISS.",
+        "Feed a variable delay. Set OPEN, CLOSE and WAIT to 10, 20 and 40 ms. Listen for GOOD with a 15 ms return. Lower CLOSE to 14 ms and launch again to hear LATE. Disconnect BACK and launch once more for MISS.",
         "One report per accepted launch distinguishes an early return from an absent one. The endpoints belong to GOOD and a return exactly on the later deadline still counts as LATE.",
         "A stale edge can pose as the next reply. Real threshold skew makes near-boundary classifications uncertain.",
-        "Fit all four event leads in order. Move CLOSE toward OPEN while protecting the WAIT mark. Reject a moved timeout or crossed outputs. Try 9, 15, 25 and 41 ms and expect EARLY, GOOD, LATE and MISS respectively.",
+        "Fit all four event leads in order. Move CLOSE toward OPEN while watching the WAIT mark. Reject any movement of WAIT. Restore CLOSE to 20 ms and reconnect BACK. Check OPEN at 10 ms and WAIT at 40 ms. On separate launches, try returns of 9, 15, 25 and 41 ms. Expect EARLY, GOOD, LATE and MISS respectively. Reject crossed outputs or a second report after MISS.",
         "Choose for sorting responses directly into trigger lanes. Check the returned edges with a common clock.",
         "Read four events from left to right under START and BACK. WAIT starts lower across a conspicuous gap.",
         "The deadline sits down and right of the paired edges. Read the four reports down the column after BACK."),

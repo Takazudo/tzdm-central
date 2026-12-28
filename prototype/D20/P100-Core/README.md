@@ -2,7 +2,7 @@
 
 **Physical hold · hand and bench tests NOT RUN.**
 
-Feed a variable delay. Set OPEN, CLOSE and WAIT near 10, 20 and 40 ms. Start with a 15 ms return and bring CLOSE down toward OPEN. Listen to voices keyed by GOOD then LATE. Disconnect BACK for MISS.
+Feed a variable delay. Set OPEN, CLOSE and WAIT to 10, 20 and 40 ms. Listen for GOOD with a 15 ms return. Lower CLOSE to 14 ms and launch again to hear LATE. Disconnect BACK and launch once more for MISS.
 
 One report per accepted launch distinguishes an early return from an absent one. The endpoints belong to GOOD and a return exactly on the later deadline still counts as LATE.
 
@@ -18,7 +18,7 @@ Split an external launch to START and the device, then return its pulse to BACK.
 
 Compact saves 3 HP against Play and 3 HP against the 12 HP sketch. Scan one ordered row for the result. Play isolates WAIT more strongly but turns the event order vertical.
 
-**Try both.** Fit all four event leads in order. Move CLOSE toward OPEN while protecting the WAIT mark. Reject a moved timeout or crossed outputs. Try 9, 15, 25 and 41 ms and expect EARLY, GOOD, LATE and MISS respectively.
+**Try both.** Fit all four event leads in order. Move CLOSE toward OPEN while watching the WAIT mark. Reject any movement of WAIT. Restore CLOSE to 20 ms and reconnect BACK. Check OPEN at 10 ms and WAIT at 40 ms. On separate launches, try returns of 9, 15, 25 and 41 ms. Expect EARLY, GOOD, LATE and MISS respectively. Reject crossed outputs or a second report after MISS.
 
 ### Compact · 9 HP · 45.32 × 128.5 mm
 
