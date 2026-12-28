@@ -40,6 +40,36 @@ def check_chain(gates, registers, signal, request):
     assert not any(f"on {signal} rise" in x for x in registers)
 
 
+def regulator_evidence(row):
+    lines = row["population"]["lines"]
+    parts = {i:l["order_code"] for l in lines for i in l["instances"]}
+    assert parts["logic.ic"]=="C87360"
+    assert parts["threshold.top"]=="C105575" and parts["threshold.foot"]=="C98220"
+    assert row["hold"] and row["tests"]=="NOT RUN"
+    failure = row["behavior"]["failure"]
+    assert "C87360 minimum load HOLD" in failure and "1…40 mA output" in failure
+    gates = {x[1:-5] for x in parts if x.startswith("i") and x.endswith(".pull")}
+    dividers = {name for name in gates if name+"Top" in parts}
+    expected = {"CLK","RST"} if row["key"].startswith(("P117","P119")) else set()
+    if row["key"].startswith("P119"):
+        expected.add("TEXT")
+    if row["key"]=="P119-B":
+        expected.add("SWAP")
+    assert dividers==expected
+    for name in dividers:
+        assert parts["i"+name+".pull"]=="C99782"
+        assert parts[name+"Top"]=="C98220" and parts[name+"Bottom"]=="C105575"
+    entries = [x for x in row["calculations"] if x["subject"]=="C87360 static subtotal"]
+    assert len(entries)==1
+    entry = entries[0]
+    assert all(gate in entry["assumptions"] for gate in gates)
+    assert "Minimum load HOLD" in entry["assumptions"]
+    # Independent nominal subtotal and adverse high-current corner, both partial.
+    conductance = 1/30000+len(dividers)/34700
+    assert entry["units"]=="mA" and isclose(entry["result"],5000*conductance,abs_tol=5e-7)
+    assert 5250*conductance/.99<1
+
+
 def obligations(row):
     key = row["key"]
     s,v = int(key[1:4]),key.split("-")[1]
@@ -361,6 +391,12 @@ def main():
         key = row["key"]
         check_circuit(row,versions[key])
         API["reconcile"](row,plans[key])
+        regulator_evidence(row)
+        rejects(regulator_evidence,dict(row,behavior=dict(row["behavior"],failure="")))
+        wrong = deepcopy(row["calculations"])
+        subtotal = next(x for x in wrong if x["subject"]=="C87360 static subtotal")
+        subtotal["result"] += 7  # counting regulator overhead toward output load
+        rejects(regulator_evidence,dict(row,calculations=wrong))
         n,fitted = obligations(row)
         total+=fitted
         assert {x["id"] for x in front if x["key"]==key}==set(versions[key]["controls"])
@@ -383,7 +419,7 @@ def main():
         except ValueError:
             continue
         raise AssertionError(kind)
-    print(total,"instances across separate alternatives. Eight calculation suites including timing and control rejections plus seven population rejection tests passed.")
+    print(total,"instances across separate alternatives. Eight calculation suites, 15 minimum-load checks with 30 rejections and seven population rejection tests passed.")
 
 
 if __name__=="__main__":

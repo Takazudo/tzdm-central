@@ -30,6 +30,36 @@ The following read-only comparisons use the exact module revisions in [usage](..
 * Rail calculations in each report use 6 mA per quad including parked sections, 0.05 mA per switch package, 5 mA per OTA package and 1 mA per dual comparator. The last two are planning allowances. Positive reserve 6 mA covers buffered tracks, summing loads and cable drive. Negative reserve 8 mA covers sinking and clamps in normal operation. Verify with lamps at maximum. The 7 mA regulator overhead and 3 mA logic allowance include the threshold, switching and timing networks. A 10 kΩ timing arm takes at most 0.531 mA at turn-on. At 20 mA total, the 100 Ω feed drops 2 V, leaving 9.3 V, and dissipates 40 mW. UA78L05ACDR input power ≤240 mW implies 27.6 °C rise using 115 °C/W. Reject any steady rail above 96 mA, 80% of the mirrored 1206L016WR hold at 50 °C. This is a continuous screen. Inrush, 5 mA store steps, six simultaneous reset drains, a sustained short, rail imbalance and shared return heating still need separate testing.
 * The engine keeps timing, precision storage and conversion local. Front includes control buffering, gate receivers and cable drivers. Protect the single ground crossing from lamp return bounce. At 14 mA, 30 mΩ adds 0.42 mV before joint and shared supply currents. Test synchronous lamp and DAC steps. Nominal connector heights total 11.7 mm versus 12 mm posts. The shared tolerance stack permits 0.18 mm interference. Check contact engagement, exposed services, screw and cable clearances. No board fit assertion follows from counting connectors.
 
+## Logic regulator minimum load
+
+**HOLD for P116 through P120, Core, A and B, both fronts.** Each uses one engine logic.ic, TI UA78L05ACDR, SOIC-8 D, C87360. The [owner output-voltage fact](../../.claude/skills/component-ti-ua78l05acdr/facts.json) and [TI SLVS010X §6.7, printed pp. 6–7](https://www.ti.com/lit/ds/symlink/ua78l.pdf#page=6) give the full-temperature limits below at 7…20 V on pin 8 and **1…40 mA out of pin 1**. Use the common 0…125 °C junction range. Section 6.3 extends only the new AC chip to −40 °C. Apply the wider legacy interval while chip identity remains open.
+
+| Chip | Output in that test range | Below 1 mA |
+| --- | --- | --- |
+| Legacy | 4.75…5.25 V | No bound established here |
+| New | 4.85…5.15 V | No bound established here |
+
+The additional 1…70 mA rows use the table's default input and retain the same lower endpoint. The 100 mA device rating and stability without an external capacitor cannot establish light-load accuracy. TI uses 0.33 µF input and 0.1 µF output in this table. Check the proposed 1 µF and 10 µF effective values, transients and thermal conditions separately. On supply collapse with a light load, also review reverse current under [§8.2.2.6](https://www.ti.com/lit/ds/symlink/ua78l.pdf#page=22).
+
+### Static counterexample to relying on the feed budget
+
+Start normally, then assert panel RST and hold CLK and every other gate receiver high. RST takes priority. Leave +5 V mode contacts open. The comparator outputs release their 4.7 kΩ pull-ups. In contrast, at idle with CLK and RST low, two sinking receivers alone would draw about 2 × 5/4.7 = 2.13 mA assuming zero collector voltage. That idle state cannot stand in for held reset. No input combination is prohibited to recover a load guarantee.
+
+At an assumed 5 V the permanent threshold divider draws 5/30 = 0.167 mA. Each released digital receiver adds a nominal 5/34.7 = 0.144 mA through its pull-up and GPIO divider. These are partial DC sums, excluding feedback, leakage, clamps, GPIO bias and IC currents. They illustrate the missing evidence. They cannot predict the actual light-load voltage or prove that current falls below 1 mA.
+
+| Options | Additional state or paths | Nominal subtotal, mA |
+| --- | --- | ---: |
+| P116 all | Open CUT contacts on A. PEAK normal on B uses +REF | 0.167 |
+| P117 all | Two GPIO dividers. Contact pulls use 3V2 | 0.455 |
+| P118 all | Both band collectors released at equal reset voltages. Hold SNAP high on A | 0.167 |
+| P119 Core and A | Three GPIO dividers including TEXT | 0.599 |
+| P119 B | Four GPIO dividers including TEXT and SWAP | 0.743 |
+| P120 all | Open MUTE contacts on A. On B keep the cable fixed and drive DEFER high so both flag collectors release | 0.167 |
+
+The 7 mA regulator overhead belongs to input demand. The 3 or 3.1 mA reserve includes threshold and switching allowances. Neither supplies a minimum pin 1 load. Do not credit separate reference, lamp or processor supplies, transient timer currents, or unproven logic bias. Even the four-divider subtotal at 5.25 V and −1% resistance is only (5.25/30 + 4 × 5.25/34.7)/0.99 ≈ 0.788 mA. No guaranteed remainder has been established. Keep all estimates that depend on the +5 V range conditional, including threshold, GPIO and Schmitt margins, pulse timing, component stress and rail heating.
+
+**Qualification exit, tests NOT RUN.** Establish both lower and upper pin 1 current bounds for every permitted static state across tolerance, temperature and supply, including grounded inputs, held reset, released collectors, open contacts and stopped clocks. Verify pin 8 after the feed drop. Require the cited voltage range under documented conditions or equivalent manufacturer evidence covering the actual light-load range. Separately check startup, transitions, collapse and hot operation before using the derived margins. If the evidence cannot close, refer a guaranteed load or regulator change for design review with revised current, thermal and population accounting. No preload, substitution or new playing restriction is included.
+
 ## Address and memory qualification
 
 SNAP on Bowline A and deferHigh on Heelprint B could violate the register slew budget if clocked directly. At 23 pF and 10.1 kΩ, ln(9)RC ≈ 510 ns. The [SN74HC74PWR recommended conditions](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf#page=4), SCLS094F p. 4, limit transitions to 500 ns at 4.5 V and 400 ns at 6 V. Each collector now sees one SN74HC132 input, followed by another inverter to preserve rising polarity. Use the same pair on present for the data and clear logic. Keep hysteresis on the raw pulse collector. At 100 pF total including input, connector where used, parasitics and probe, 4.7 kΩ and 10 kΩ +1% give 1.04 and 2.22 µs estimated collector rises. Check both edges and low levels at load.

@@ -17,7 +17,7 @@ Play CLK by hand. Patch bass to A and DOWN, ping to B and UP. Retune the third a
 
 High and low ≥6 ms each. Pick for 1.40 ms after the guard, capture the answer for 1.40 ms from fall. Each 262 µs nominal trigger starts at store closure. RST wins over either edge. A fall needs a prior press. Discard invalid pairs and rearm from low after reset.
 
-Track endpoints define the usable span. Negative external pulses are invalid. A rail fault can leave a saturated held voltage. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — an orphan release follows reset. Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.
+Track endpoints define the usable span. Negative external pulses are invalid. A rail fault can leave a saturated held voltage. C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — an orphan release follows reset. Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.
 
 ## Panel contract
 
@@ -78,9 +78,10 @@ Two independent four-way banks select V and REL, each through 1 kΩ into a 1 MΩ
 | Acquisition to 0.1% | ln(1000) × 1.401 kΩ × 105 nF | 1016.16534 µs | RON ≤400 Ω, 1 kΩ ±0.1%, 100 nF ±5% |
 | Drift example | 2 nA × 0.5 s / 95 nF | 10.526316 mV | Per holding interval, room leakage assumption only |
 | Delivered answer | 2 | 2 V | REL set to 2 V before fall, ideal |
+| C87360 static subtotal | 5/(20+10) | 0.166667 mA | Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD. |
 | Lamp ceiling | 4 × 2.31 | 9.24 mA | All red meters, 5.01 V / 2178 Ω rounded up |
 | Reference load | 4 × 0.627 + 4 × 0.063 + 1.1 | 3.86 mA | −20% track tolerance, inverter and other loads. DEC driven by ENV |
-| Logic feed | 7 + 2 × 1.13 + 0 × 0.54 + 3 | 12.26 mA | IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve |
+| Logic feed | 7 + 2 × 1.13 + 0 × 0.54 + 3 | 12.26 mA | Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current |
 | Positive rail | 36.15 + 1 + 12.26 + 3.86 + 9.24 + 0 + 1.2 + 6 | 69.71 mA | Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads |
 | Negative rail | 36.15 + 8 | 44.15 mA | Amplifiers and switch allowance plus sinking reserve. Magnitude |
 

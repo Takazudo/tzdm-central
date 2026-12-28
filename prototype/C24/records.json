@@ -819,7 +819,7 @@
    "simultaneous": "RST wins over CLK. Charge from fixed +REF after the guard. All other tails continue.",
    "clipping": "Use 0…5 V peaks. Overdrive can charge beyond range, reverse the lamp path or saturate the buffer. No precision limiter.",
    "inactive": "Tails continue to decay between visits. No clocks means no new peak.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — peak stacking on a revisit.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — peak stacking on a revisit.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -853,6 +853,13 @@
     "assumptions": "Three contributors, three silent. Illustrative buffered levels."
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10)",
+    "result": 0.166667,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "6 × 2.31",
     "result": 13.86,
@@ -871,7 +878,7 @@
     "formula": "7 + 2 × 1.13 + 0 × 0.54 + 3",
     "result": 12.26,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -11327,7 +11334,7 @@
    "simultaneous": "RST wins over CLK. Latch CUT1…CUT6 on guard rise. After the guard, charge from +REF and dump only the flagged predecessor, including six on entry to one.",
    "clipping": "Use 0…5 V peaks. Overdrive can charge beyond range, reverse the lamp path or saturate the buffer. No precision limiter.",
    "inactive": "Tails continue to decay between visits. No clocks means no new peak.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — wrong neighbour killed at wrap.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — wrong neighbour killed at wrap.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -11361,6 +11368,13 @@
     "assumptions": "Three contributors, three silent. Second voice cut by third."
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10)",
+    "result": 0.166667,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Leave the +5 V switch contacts open. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "6 × 2.31",
     "result": 13.86,
@@ -11379,7 +11393,7 @@
     "formula": "7 + 2 × 1.13 + 6 × 0.54 + 3",
     "result": 15.5,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -24475,7 +24489,7 @@
    "simultaneous": "RST wins over CLK. Track PEAK during the guard, then isolate it before writing only the selected store. Other tails continue.",
    "clipping": "Use 0…5 V peaks. Overdrive can charge beyond range, reverse the lamp path or saturate the buffer. No precision limiter.",
    "inactive": "Tails continue to decay between visits. No clocks means no new peak.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — peak feedthrough into old tails.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — peak feedthrough into old tails.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -24509,6 +24523,13 @@
     "assumptions": "Three contributors, three silent. Illustrative buffered levels."
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10)",
+    "result": 0.166667,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "6 × 2.31",
     "result": 13.86,
@@ -24527,7 +24548,7 @@
     "formula": "7 + 2 × 1.13 + 0 × 0.54 + 3",
     "result": 12.26,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -35185,7 +35206,7 @@
    "simultaneous": "RST, new CLK, deadline, then scans. Entry sees last stable snapshot. A new clock may truncate an already high pulse. Finish any active 24-bit SPI frame. Discard unstarted writes and old triggers, then send the latest first accent or zero for mute or reset after ≥2 µs SYNC high.",
    "clipping": "Clamp travel to 1…5 strikes and accent to 1.5…4.5 V on hits. Invalid periods lose prediction and restart as unmeasured.",
    "inactive": "Muted entries still advance. After the final group event wait without repeating and hold ACC until mute, reset or the next strike.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — an obsolete hit escapes cancellation.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — an obsolete hit escapes cancellation.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -35240,6 +35261,13 @@
     "assumptions": "First of five, ordinary order, ideal gain two"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10) + 2 × 5/(4.7+10+20)",
+    "result": 0.454851,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "5 × 2.31",
     "result": 11.55,
@@ -35258,7 +35286,7 @@
     "formula": "7 + 2 × 1.13 + 0 × 0.54 + 3",
     "result": 12.26,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -43568,7 +43596,7 @@
    "simultaneous": "RST, new CLK, deadline, then scans. Entry sees last stable snapshot. A new clock may truncate an already high pulse. Finish any active 24-bit SPI frame. Discard unstarted writes and old triggers, then send the latest first accent or zero for mute or reset after ≥2 µs SYNC high.",
    "clipping": "Clamp travel to 1…5 strikes and accent to 1.5…4.5 V on hits. Invalid periods lose prediction and restart as unmeasured.",
    "inactive": "Muted entries still advance. After the final group event wait without repeating and hold ACC until mute, reset or the next strike.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — warp bunches hits.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — warp bunches hits.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -43630,6 +43658,13 @@
     "assumptions": "Five hits, LEAN fully late, before fixed lead"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10) + 2 × 5/(4.7+10+20)",
+    "result": 0.454851,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "5 × 2.31",
     "result": 11.55,
@@ -43648,7 +43683,7 @@
     "formula": "7 + 2 × 1.13 + 0 × 0.54 + 3",
     "result": 12.26,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -52342,7 +52377,7 @@
    "simultaneous": "RST, new CLK, deadline, then scans. Entry sees last stable snapshot. A new clock may truncate an already high pulse. Finish any active 24-bit SPI frame. Discard unstarted writes and old triggers, then send the latest first accent or zero for mute or reset after ≥2 µs SYNC high.",
    "clipping": "Clamp travel to 1…5 strikes and accent to 1.5…4.5 V on hits. Invalid periods lose prediction and restart as unmeasured.",
    "inactive": "Muted entries still advance. After the final group event wait without repeating and hold ACC until mute, reset or the next strike.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — accent reversal also changes timing.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — accent reversal also changes timing.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -52397,6 +52432,13 @@
     "assumptions": "First of five, FLIP up, ideal gain two"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10) + 2 × 5/(4.7+10+20)",
+    "result": 0.454851,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "5 × 2.31",
     "result": 11.55,
@@ -52415,7 +52457,7 @@
     "formula": "7 + 2 × 1.13 + 0 × 0.54 + 3",
     "result": 12.26,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -60802,7 +60844,7 @@
    "simultaneous": "RST wins, then address blanking, then any fast track, then compare. Clear old arrival even if the target is unchanged.",
    "clipping": "Track endpoints bound the target. The steering amplifier deliberately limits in flight. Check recovery and reject a stuck rail.",
    "inactive": "Both outputs start low. Between clocks track changes to the selected controls. A visit already marked cannot emit again.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — equality fails to rearm.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — equality fails to rearm.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -60836,6 +60878,13 @@
     "assumptions": "Nominal, widest control if present"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10)",
+    "result": 0.166667,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Reset makes RAW and BOW equal, releasing both window collectors. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "4 × 2.31",
     "result": 9.24,
@@ -60854,7 +60903,7 @@
     "formula": "7 + 2 × 1.13 + 2 × 0.54 + 3",
     "result": 13.34,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -70018,7 +70067,7 @@
    "simultaneous": "RST wins, then address blanking, then any fast track, then compare. Clear old arrival even if the target is unchanged.",
    "clipping": "Track endpoints bound the target. The steering amplifier deliberately limits in flight. Check recovery and reject a stuck rail.",
    "inactive": "Both outputs start low. Between clocks track changes to the selected controls. A visit already marked cannot emit again.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — a forced arrival retriggers.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — a forced arrival retriggers.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -70066,6 +70115,13 @@
     "assumptions": "Require 2 ms settled fast connection after blanking"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10)",
+    "result": 0.166667,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST, SNAP high together after startup. Reset makes RAW and BOW equal, releasing both window collectors. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "4 × 2.31",
     "result": 9.24,
@@ -70084,7 +70140,7 @@
     "formula": "7 + 3 × 1.13 + 2 × 0.54 + 3.1",
     "result": 14.57,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -79950,7 +80006,7 @@
    "simultaneous": "RST wins, then address blanking, then any fast track, then compare. Clear old arrival even if the target is unchanged.",
    "clipping": "Track endpoints bound the target. The steering amplifier deliberately limits in flight. Check recovery and reject a stuck rail.",
    "inactive": "Both outputs start low. Between clocks track changes to the selected controls. A visit already marked cannot emit again.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — band adjustment changes the glide.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — band adjustment changes the glide.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -79984,6 +80040,13 @@
     "assumptions": "Nominal, widest control if present"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10)",
+    "result": 0.166667,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Reset makes RAW and BOW equal, releasing both window collectors. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "4 × 2.31",
     "result": 9.24,
@@ -80002,7 +80065,7 @@
     "formula": "7 + 2 × 1.13 + 2 × 0.54 + 3",
     "result": 13.34,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -89140,7 +89203,7 @@
    "simultaneous": "RST wins. At equal timestamps apply CLK, then the current prediction’s boundary, then captured TEXT. Ignore changes to a latched route until fall.",
    "clipping": "Clip width to [0,1]. Out-of-range periods restart at the initial estimate. Inputs above 5 V can exceed comparator common mode.",
    "inactive": "Before first clock or after an interval expires, GATE is low. A latched strike still owns its output until falling.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — split strikes at closure.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — split strikes at closure.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -89195,6 +89258,13 @@
     "assumptions": "Example 32-code calibration error, inside linear region"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10) + 3 × 5/(4.7+10+20)",
+    "result": 0.598943,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST, TEXT high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "5 × 2.31",
     "result": 11.55,
@@ -89213,7 +89283,7 @@
     "formula": "7 + 3 × 1.13 + 0 × 0.54 + 3",
     "result": 13.39,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -96796,7 +96866,7 @@
    "simultaneous": "RST wins. At equal timestamps apply CLK, then the current prediction’s boundary, then captured TEXT. Ignore changes to a latched route until fall.",
    "clipping": "Clip width to [0,1]. Out-of-range periods restart at the initial estimate. Inputs above 5 V can exceed comparator common mode.",
    "inactive": "Before first clock or after an interval expires, GATE is low. A latched strike still owns its output until falling.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — pickup moves a held strike.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — pickup moves a held strike.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -96851,6 +96921,13 @@
     "assumptions": "Example 32-code calibration error, inside linear region"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10) + 3 × 5/(4.7+10+20)",
+    "result": 0.598943,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST, TEXT high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "5 × 2.31",
     "result": 11.55,
@@ -96869,7 +96946,7 @@
     "formula": "7 + 3 × 1.13 + 0 × 0.54 + 3",
     "result": 13.39,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -104708,7 +104785,7 @@
    "simultaneous": "RST wins. At equal timestamps apply CLK, then the current prediction’s boundary, then captured TEXT. Ignore changes to a latched route until fall.",
    "clipping": "Clip width to [0,1]. Out-of-range periods restart at the initial estimate. Inputs above 5 V can exceed comparator common mode.",
    "inactive": "Before first clock or after an interval expires, GATE is low. A latched strike still owns its output until falling.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — live inversion steals an active route.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — live inversion steals an active route.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -104763,6 +104840,13 @@
     "assumptions": "Example 32-code calibration error, inside linear region"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10) + 4 × 5/(4.7+10+20)",
+    "result": 0.743036,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST, TEXT, SWAP high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "5 × 2.31",
     "result": 11.55,
@@ -104781,7 +104865,7 @@
     "formula": "7 + 4 × 1.13 + 0 × 0.54 + 3",
     "result": 14.52,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -112478,7 +112562,7 @@
    "simultaneous": "RST wins over either edge. A fall needs a prior press. Discard invalid pairs and rearm from low after reset.",
    "clipping": "Track endpoints define the usable span. Negative external pulses are invalid. A rail fault can leave a saturated held voltage.",
    "inactive": "A and B retain charge independently. Waiting indefinitely loses voltage. Pulses rest low.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — an orphan release follows reset.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — an orphan release follows reset.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -112512,6 +112596,13 @@
     "assumptions": "REL set to 2 V before fall, ideal"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10)",
+    "result": 0.166667,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "4 × 2.31",
     "result": 9.24,
@@ -112530,7 +112621,7 @@
     "formula": "7 + 2 × 1.13 + 0 × 0.54 + 3",
     "result": 12.26,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -121755,7 +121846,7 @@
    "simultaneous": "RST wins over either edge. A fall needs a prior press. Discard invalid pairs and rearm from low after reset.",
    "clipping": "Track endpoints define the usable span. Negative external pulses are invalid. A rail fault can leave a saturated held voltage.",
    "inactive": "A and B retain charge independently. Waiting indefinitely loses voltage. Pulses rest low.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — mute alters the bass or clears b.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — mute alters the bass or clears b.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -121789,6 +121880,13 @@
     "assumptions": "B held at 1 V through muted 2 V release"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10)",
+    "result": 0.166667,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Leave the +5 V switch contacts open. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "4 × 2.31",
     "result": 9.24,
@@ -121807,7 +121905,7 @@
     "formula": "7 + 2 × 1.13 + 4 × 0.54 + 3",
     "result": 14.42,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",
@@ -132359,7 +132457,7 @@
    "simultaneous": "RST wins over either edge. A fall needs a prior press. Discard invalid pairs and rearm from low after reset. DEFER at a simultaneous CLK fall takes the previous completed word. New commit replaces any remaining word. Exclude ±100 µs about actual commit.",
    "clipping": "Track endpoints define the usable span. Negative external pulses are invalid. A rail fault can leave a saturated held voltage.",
    "inactive": "A and B retain charge independently. Waiting indefinitely loses voltage. Pulses rest low.",
-   "failure": "Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — a replacement leaks before delivery.",
+   "failure": "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — a replacement leaks before delivery.",
    "recovery": "Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
    "impedance": "Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
    "depth_with_cable": "Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -132400,6 +132498,13 @@
     "assumptions": "2 then 3 V queued before DEFER"
    },
    {
+    "subject": "C87360 static subtotal",
+    "formula": "5/(20+10)",
+    "result": 0.166667,
+    "units": "mA",
+    "assumptions": "Hold CLK, RST high together after startup. Use the fixed DEFER cable with tip high so both flags release. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD."
+   },
+   {
     "subject": "Lamp ceiling",
     "formula": "4 × 2.31",
     "result": 9.24,
@@ -132418,7 +132523,7 @@
     "formula": "7 + 2 × 1.13 + 2 × 0.54 + 3.1",
     "result": 13.44,
     "units": "mA",
-    "assumptions": "IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"
+    "assumptions": "Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"
    },
    {
     "subject": "Positive rail",

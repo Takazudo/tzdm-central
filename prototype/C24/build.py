@@ -21,6 +21,33 @@ TOPOLOGY = {
 120:("Read the same address twice with separate acquisition phases","Two four-way banks, independent buffered stores and reset paths")}
 
 
+REGULATOR_HOLD = (
+    "C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of "
+    "1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins "
+    "and all +5 V timing and stress estimates remain conditional.")
+
+
+def static_load(row,s):
+    """Resistive paths with every gate collector released. No claimed load floor."""
+    key = row["key"]
+    gates = [n["id"].split(".")[0][1:] for n in row["population"]["needs"] if n["role"]=="gate load"]
+    divided = len(gates) if s in (117,119) else 0
+    state = "Hold "+", ".join(gates)+" high together after startup."
+    if key in ("P116-A","P120-A"):
+        state += " Leave the +5 V switch contacts open."
+    if s==118:
+        state += " Reset makes RAW and BOW equal, releasing both window collectors."
+    if key=="P120-B":
+        state += " Use the fixed DEFER cable with tip high so both flags release."
+    formula = "5/(20+10)"
+    if divided:
+        formula += f" + {divided} × 5/(4.7+10+20)"
+    return calc("C87360 static subtotal",formula,5/30+divided*5/34.7,"mA",
+                state+" Nominal 5 V, kΩ. Count only the CREF divider"+
+                (" and released GPIO divider paths" if divided else "")+
+                ". Other DC contributions lack a demonstrated floor. Minimum load HOLD.")
+
+
 def power(row,s):
     codes = Counter()
     pop = row["population"]
@@ -41,9 +68,10 @@ def power(row,s):
     plus = amps+cmp+logic+ref+lamp+cpu+1.2+6
     minus = amps+8
     row["calculations"].extend([
+        static_load(row,s),
         calc("Lamp ceiling",f"{sliders} × 2.31",lamp,"mA","All red meters, 5.01 V / 2178 Ω rounded up"),
         calc("Reference load",f"{0 if s==116 else sliders} × 0.627 + {knobs} × 0.063 + 1.1",ref,"mA","−20% track tolerance, inverter and other loads. DEC driven by ENV"),
-        calc("Logic feed",f"7 + {gates} × 1.13 + {switches+extra} × 0.54 + {reserve}",logic,"mA","IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve"),
+        calc("Logic feed",f"7 + {gates} × 1.13 + {switches+extra} × 0.54 + {reserve}",logic,"mA","Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current"),
         calc("Positive rail",f"{amps:g} + {cmp} + {logic:g} + {ref:g} + {lamp:g} + {cpu} + 1.2 + 6",plus,"mA","Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads"),
         calc("Negative rail",f"{amps:g} + 8",minus,"mA","Amplifiers and switch allowance plus sinking reserve. Magnitude")])
     assert logic < 20 and ref < 10 and max(plus,minus)<96, (row["key"],plus,minus,logic)
@@ -69,7 +97,7 @@ def create(identity):
         hold=True,tests="NOT RUN",patch=PATCH[s][j],controls=b.controls,supplemental=[],
         diagram=dict(drawing=key+".md",blocks=b.blocks,edges=b.edges),
         behavior=dict(startup=start,timing=timing,reset=RESET[s],simultaneous=ties,clipping=LIMITS[s],
-            inactive=INACTIVE[s],failure="Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — "+risk.lower()+".",
+            inactive=INACTIVE[s],failure=REGULATOR_HOLD+" Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — "+risk.lower()+".",
             recovery="Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.",
             impedance="Keep raw wipers and tip feedback on front, high impedance stores, timing and converter inputs on engine. Cross via buffers or defined logic levels.",
             depth_with_cable="Two boards. Allow 10 mm front offset and 12 mm posts, approximately 43.3 mm to mated power and 53 mm with bend. Reserve 5 mm extra until tested.",
@@ -166,6 +194,8 @@ def files():
 **Proposed only. Physical hold. Hardware tests NOT RUN.** Each option is one complete population for either front. Select a row for the playing states, diagram, analog or scheduling assumptions, pressure test, connector order, channel assignments and BOM. All grouped lines have an open assembly route. The final column flags other open fields including contact, programming, lamp and identity evidence. Each expanded CSV row is one proposed part. Never sum its repeated group quantity.
 
 """+table(["Option","Front","Fitted","Pairs","IC/used/parked/bypass","Open lines","+ / − mA","Other gaps by code"],summary_rows)+"""
+
+**[C87360 minimum load HOLD](evidence.md#logic-regulator-minimum-load) applies to all fifteen options.** The current columns budget rack demand. The last column tracks grouped part evidence. The separate operating-condition hold is recorded in each study under C87360 static subtotal and in its failure conditions. No additional load has been selected.
 
 [Engineering and sourcing](evidence.md) · [Circuit records](records.json) · [Independent recipe obligations](recipes.json) · [Panel handoff](interfaces.csv)
 

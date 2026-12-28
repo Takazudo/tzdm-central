@@ -17,7 +17,7 @@ Run the odd envelopes to separate noise gates. Let the first voice ring through 
 
 10 ms minimum period. Hold both clock levels ≥2 ms. A 262 µs nominal guard precedes a 1.40 ms write. HIT lasts about 700 µs from write start. RST wins over CLK. Charge from fixed +REF after the guard. All other tails continue.
 
-Use 0…5 V peaks. Overdrive can charge beyond range, reverse the lamp path or saturate the buffer. No precision limiter. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — peak stacking on a revisit. Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.
+Use 0…5 V peaks. Overdrive can charge beyond range, reverse the lamp path or saturate the buffer. No precision limiter. C87360 minimum load HOLD. The 4.75…5.25 V assumption for logic.ic requires evidence of 1…40 mA output at 7…20 V input under TI SLVS010X §6.7. Until then CREF, receiver margins and all +5 V timing and stress estimates remain conditional. Ignore outputs on supply loss, overload, invalid timing or missed deadlines. Watch for this failure mode — peak stacking on a revisit. Clear the fault, discharge reservoirs, restart and verify idle levels before the first clock.
 
 ## Panel contract
 
@@ -81,9 +81,10 @@ Charge or discharge through 1 kΩ into 100 nF, so a revisit overwrites residual 
 | Full decay | 1 MΩ × 100 nF × (10+1) | 1.1 s | Linear track, unity buffers, nominal |
 | Loaded overwrite error | 5000 × (1−d × (1−exp(−1050/(1.401 × d × 105)))) | 10.992929 mV | 0→5 V in 1.05 ms with DEC at zero, d = 990/(990+1.401), 990 kΩ drain, 400 Ω switch, 1001 Ω feed, 105 nF. Before buffer errors |
 | Mean after entry | (4+5+1)/6 | 1.666667 V | Three contributors, three silent. Illustrative buffered levels. |
+| C87360 static subtotal | 5/(20+10) | 0.166667 mA | Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD. |
 | Lamp ceiling | 6 × 2.31 | 13.86 mA | All red meters, 5.01 V / 2178 Ω rounded up |
 | Reference load | 0 × 0.627 + 0 × 0.063 + 1.1 | 1.1 mA | −20% track tolerance, inverter and other loads. DEC driven by ENV |
-| Logic feed | 7 + 2 × 1.13 + 0 × 0.54 + 3 | 12.26 mA | IQ, gate pull-ups, 10 kΩ contacts or flags, threshold and switching reserve |
+| Logic feed | 7 + 2 × 1.13 + 0 × 0.54 + 3 | 12.26 mA | Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current |
 | Positive rail | 48.15 + 1 + 12.26 + 1.1 + 13.86 + 0 + 1.2 + 6 | 83.57 mA | Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads |
 | Negative rail | 48.15 + 8 | 56.15 mA | Amplifiers and switch allowance plus sinking reserve. Magnitude |
 

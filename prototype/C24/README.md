@@ -20,6 +20,8 @@
 | [P120-A](P120-A.md) | 18 | 225 | 10 | 39/123/6/49 | 169 | 71.87 / 44.15 | C151161, C17590043, C2167479, C2500, C41417360, C47546, C541850, C56407603, C7501626, C908280 |
 | [P120-B](P120-B.md) | 15 | 270 | 9 | 50/154/9/63 | 215 | 77.99 / 50.25 | C151161, C155248, C17590043, C2167479, C2500, C41417360, C47546, C541850, C56407603, C7501626 |
 
+**[C87360 minimum load HOLD](evidence.md#logic-regulator-minimum-load) applies to all fifteen options.** The current columns budget rack demand. The last column tracks grouped part evidence. The separate operating-condition hold is recorded in each study under C87360 static subtotal and in its failure conditions. No additional load has been selected.
+
 [Engineering and sourcing](evidence.md) · [Circuit records](records.json) · [Independent recipe obligations](recipes.json) · [Panel handoff](interfaces.csv)
 
 Both arrangements keep the full control set. Preserve the first letter of the source key as its role and use the label field separately. W1 through W5 shorten WIDTH to protect the digit. Switch captions read up then down. No centre clicks. Reverse the track terminals when rotating a slider to keep upward travel positive. Front parts include integral lamps. No separate lamp rods, DNP, sockets or alternates. Knobs, fasteners, nut and washer sets, spacers, panel and removable leads are counted separately in each report.
