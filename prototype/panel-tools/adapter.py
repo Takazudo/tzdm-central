@@ -5,6 +5,7 @@ from panels import panel_art as art
 from prototype.shared.contract import require, typed
 from prototype.shared.schema import Placement
 from .widths import WIDTHS
+from . import sectors
 from .geometry import screen
 
 
@@ -92,7 +93,7 @@ def signal_paths(circuit, controls, paths):
 
 
 def build(circuit, hp, placements, study):
-    typed(study, Study, "study")
+    typed(sectors.base_study(study), Study, "study")
     typed(placements, list[Placement], "placements")
     require(type(hp) is int and hp in WIDTHS, f"unsupported HP {hp}")
     controls = {c["id"]: c for c in circuit["controls"] + circuit["supplemental"]}
@@ -103,6 +104,8 @@ def build(circuit, hp, placements, study):
     require(study["faders"] == tracks(placements), "PTL30 track direction, B+/E− or dummy L")
     lines = signal_paths(circuit, controls, study["signal"])
     mpns = {key: line["mpn"] or "" for line in circuit["population"]["lines"] for key in line["controls"]}
+    if "sectors" in study:
+        sectors.check_target(circuit, controls, mpns)
     parts = []
     for p in sorted(placements, key=lambda v: v["control"]):
         key = p["control"]
@@ -141,6 +144,9 @@ def build(circuit, hp, placements, study):
 def diagnose(circuit, hp, placements, study):
     panel, rotations = build(circuit, hp, placements, study)
     try:
-        return screen(panel, rotations, study["pairs"])
+        report = screen(panel, rotations, study["pairs"])
+        if "sectors" in study:
+            sectors.numerals(panel, report)
+        return report
     except KeyError as exc:
         raise ValueError(f"unsupported Jost glyph {exc}") from exc

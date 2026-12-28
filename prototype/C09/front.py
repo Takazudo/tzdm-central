@@ -2,7 +2,7 @@
 from .parts import ROLES, finish
 
 FUNCTION = {
-    41: {"A":"Listen between windows. Also time the edits unless TRIG replaces that duty",
+    41: {"A":"Listen between windows. Also time the edits",
          "B":"Supply the insert before LEVEL", "W-CV":"Add to WIDTH before the period product",
          "WIDTH":"Increase B time from none to a full stored period", "SOFT":"Lengthen both seam transitions",
          "LEVEL":"Raise insert gain from silence to unity", "SHIFT":"Move the rising threshold through zero",
@@ -15,7 +15,7 @@ FUNCTION = {
          "DOWN":"Sum of quadrature products", "BOTH":"Listen to the BLEND wiper",
          "I":"Replace the cosine carrier", "Q":"Replace its lagging sine partner",
          "LOOP":"Send more UP into the next shift"},
-    43: {"IN":"Excite all six sections unless split", "F-CV":"Raise the common corner",
+    43: {"IN":"Excite all six sections", "F-CV":"Raise the common corner",
          "DRY":"Bring the original into MIX", "SWEEP":"Raise all six corners together",
          "SPREAD":"Lower the last four corners in two steps", "SPLIT":"Replace the signal entering stage four",
          "FLIP":"Normal or invert taps 2 and 6", "MIX":"Sum dry and active taps",
@@ -62,6 +62,10 @@ def surface(b):
     for c in controls:
         prefix, name = c[0], c[1:]
         what = FUNCTION[idx][name]
+        if c == "iA" and "iTRIG" in controls:
+            what += " unless TRIG replaces that duty"
+        if c == "iIN" and "iSPLIT" in controls:
+            what += " unless split"
         span = SPANS[idx].get(name,"0…1 travel")
         label = name
         normal, priority, lamp, states = "Live position, clockwise increases", "live", None, []

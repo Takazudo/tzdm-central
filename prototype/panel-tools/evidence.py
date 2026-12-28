@@ -8,6 +8,7 @@ from prototype.shared.groups import owned
 from prototype.shared.schema import Placement
 from .adapter import Study, build, diagnose, tracks
 from .geometry import body
+from .sectors import base_study
 from .render import render
 from .widths import WIDTHS, source
 
@@ -84,7 +85,14 @@ def verify(directory, circuit, design):
     check_design(design, circuit)
     distinct(circuit, design["layouts"])
     history = decode(owned(directory, design["width_history"]).read_text(encoding="utf-8"))
-    typed(history, History, "history")
+    core = dict(history) if isinstance(history, dict) else history
+    if isinstance(core, dict):
+        for name in ("Compact", "Play"):
+            if name in core:
+                core[name] = base_study(core[name])
+    typed(core, History, "history")
+    require(history["Compact"].get("sectors") == history["Play"].get("sectors"),
+            "sector markings changed between layouts")
     require(history["Compact"]["signal"] == history["Play"]["signal"], "functional paths changed")
     require(history["Compact"]["pairs"] == history["Play"]["pairs"], "paired task changed")
     for layout in design["layouts"]:
