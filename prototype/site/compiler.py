@@ -9,7 +9,7 @@ import re
 import shutil
 from xml.etree import ElementTree
 
-from prototype.shared.contract import GROUPS, catalog, require
+from prototype.shared.contract import GROUPS, catalog, decode, require
 from prototype.shared.groups import load_group, owned, records
 
 SOURCE = Path(__file__).resolve().parents[1]
@@ -48,16 +48,28 @@ def expanded_csv(path, key, population):
                                  ", ".join(line["evidence"]), "HOLD", "NOT RUN"])
 
 
+def public_sources(sources):
+    # The central selection governs its own IDs. Prototype-specific citations
+    # (including pinned design references) keep their existing destinations.
+    policy = decode((SOURCE.parent / "circuit/publication/selection.json").read_text(encoding="utf-8"))
+    metadata_only = set(policy["sourceIds"]) - set(policy["linkableSourceIds"])
+    for source in sources:
+        private = "/.claude/" in source["url"]
+        if private:
+            require(source["verdict"] == "UNSOURCED", "review non-public evidence link")
+        if private or source["id"] in metadata_only:
+            yield {**source, "url": None}
+        else:
+            yield source
+
+
 def project(entry, circuit, design, destination):
     key = entry["key"]
     ddir = SOURCE / entry["design_group"]
     pop = circuit["population"]
     pop.pop("csv")
     expanded_csv(destination / f"{key}.csv", key, pop)
-    for source in circuit["sources"]:
-        if "/.claude/" in source["url"]:
-            require(source["verdict"] == "UNSOURCED", "review non-public evidence link")
-            source["url"] = None
+    circuit["sources"] = list(public_sources(circuit["sources"]))
     # Only wire data intended for readers. Local evidence paths do not resolve on the site.
     circuit.pop("analysis")
     circuit["diagram"].pop("drawing")

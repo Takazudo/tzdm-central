@@ -1,5 +1,27 @@
 import assert from "node:assert/strict";
 
+// Both citations remain UNSOURCED. Only the approved mirror may be a link.
+async function evidenceLinks(browser, origin, base, inspect) {
+  const page = await browser.newPage({viewport:{width:390,height:844}});
+  await page.goto(origin + base + "p001/?variant=A&part=C908280");
+  const line = page.locator(".pt-report details details").filter({hasText:"two-state toggle"});
+  await line.locator("summary").click();
+  const prefix = "src-toggle-2ms1t1b1m2qes-5-";
+  const official = line.locator("p").filter({hasText:prefix + "official · UNSOURCED"});
+  for (const colorScheme of ["light","dark"]) {
+    await page.emulateMedia({colorScheme});
+    for (const width of [390,800,801,1440]) {
+      await page.setViewportSize({width,height:width === 390 ? 844 : 900});
+      await official.evaluate(p => p.scrollIntoView({block:"center"}));
+      await inspect(page, width + "-" + colorScheme + "-toggle-sources");
+    }
+  }
+  assert.equal(await official.locator("a").count(), 0);
+  const mirror = line.getByRole("link", {name:prefix + "mirror", exact:true});
+  assert.match(await mirror.getAttribute("href"), /^https:\/\//);
+  await page.close();
+}
+
 // A live resize can change the column count while the same comparison stays mounted.
 async function resizeComparisons(browser, origin, base, inspect) {
   const failures = [];
@@ -58,6 +80,7 @@ async function resizeComparisons(browser, origin, base, inspect) {
 }
 
 export async function regressions(browser, origin, base, inspect) {
+  await evidenceLinks(browser, origin, base, inspect);
   await resizeComparisons(browser, origin, base, inspect);
   const failures = [];
   async function exercise(width, colorScheme) {

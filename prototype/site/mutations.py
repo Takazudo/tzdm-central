@@ -47,6 +47,12 @@ def exercise(dist):
     payload = json.loads(detail.read_bytes())
     payload["circuit"]["diagram"]["blocks"][0]["behavior"] = "Wrong behavior"
     reject("architecture", detail, encode(payload))
+    toggle = data / "P001-A.json"
+    for suffix, url in (("official", "https://example.invalid/withheld"), ("mirror", None)):
+        payload = json.loads(toggle.read_bytes())
+        sid = "src-toggle-2ms1t1b1m2qes-5-" + suffix
+        next(s for s in payload["circuit"]["sources"] if s["id"] == sid)["url"] = url
+        reject("source " + suffix, toggle, encode(payload))
     drawing = data / "P001-Core-Compact-print.svg"
     reject("ruler", drawing, drawing.read_bytes().replace(b"m0 -2h50m", b"m0 -2h45m", 1))
     index = data / "index.json"
