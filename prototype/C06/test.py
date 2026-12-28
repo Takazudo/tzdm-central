@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from itertools import product
 from prototype.shared.contract import catalog
-from .parts import ROOT
+from .parts import ROOT, OWNER
 from .plan import quantities
 
 
@@ -130,12 +130,41 @@ def ledger(row,front,expected):
     assert row['hold'] and row['tests']=='NOT RUN'
 
 
+def project_sources(data):
+    """The catalog pins the owner bundle. Its selected project source can be older."""
+    usage=json.loads((ROOT.parents[1]/'catalog/usage.json').read_text())
+    seen=set()
+    for row in data:
+        refs={s['id']:s for s in row['sources']}
+        for s in refs.values():
+            if '/.claude/' in s['url']:
+                assert s['verdict']=='UNSOURCED', (row['key'],s['id'])
+        for line in row['population']['lines']:
+            code=line['order_code']
+            if code not in OWNER:continue
+            owner=OWNER[code]
+            ref=refs['owner-'+code]
+            assert ref['id'] in line['evidence'] and ref['verdict']=='NEEDS BENCH'
+            assert ref['authority']=='project' and ref['url']==owner['owner']
+            module=ref['url'].split('/')[4]
+            assert usage['modules'][module]==owner['catalog_pin']
+            part,=[p for p in usage['parts'] if p['lcsc']==code and module in p['modules']]
+            assert all(part[k]==owner[k]==line[k] for k in ('manufacturer','mpn','package'))
+            assert ref['url']==f"https://github.com/Takazudo/{module}/blob/{ref['revision']}/hardware/shared/gen/spec.py"
+            assert re.fullmatch('[0-9a-f]{40}',ref['revision']) and ref['date']==owner['project_date']
+            assert owner['project_source']=='src-'+owner['record'][4:]+'-project'
+            assert all(t in ref['locator'] for t in (owner['project_source'],part['mpn'],code))
+            seen.add(code)
+    assert seen==set(OWNER)
+
+
 def main():
     if not __debug__:raise ValueError('assertions required')
     data=parse('records.json')
     controls=parse('interfaces.json')
     expected=catalog()[1]
     assert len(data)==len(controls)==15
+    project_sources(data)
     for row in data:
         k=row['key']
         ledger(row,controls[k],expected[k])
