@@ -139,6 +139,11 @@ try {
   await search.fill("no such study");
   assert.match(await status.textContent(), /No layouts/);
   await byName("Reset").click();
+  assert.equal(await status.textContent(), "1–20 of 130 layouts");
+  // Start the navigation scenario on a fresh document. The exhaustive filter
+  // and pagination traversal above can fill Chromium's session history.
+  await page.goto(url);
+  await figures.first().waitFor();
   for (const layer of [...Object.keys(counts), "screw"]) {
     const choice = pv.locator('input[name="' + layer + '"]');
     await choice.uncheck();
@@ -157,15 +162,22 @@ try {
   await pv.locator('input[name="slider"]').uncheck();
   await pv.locator('input[type="range"]').press("ArrowRight");
   const panel = figures.first().locator("button");
+  const listUrl = page.url();
   await panel.press("Enter");
+  await byName("Return to results").first().waitFor();
+  const focusedUrl = page.url();
+  assert.equal(new URL(focusedUrl).searchParams.get("front"), "P061-Core-Compact");
   await page.reload();
   await figures.first().waitFor();
   assert.equal(await search.inputValue(), "P061");
   assert.equal(await pv.locator('input[name="slider"]').isChecked(), false);
   assert.equal(new URL(page.url()).searchParams.get("size"), "3.2");
   await page.goBack();
+  await page.waitForURL(listUrl);
+  await byName("Enlarge P061-Core-Compact").waitFor();
   assert.equal(new URL(page.url()).searchParams.has("front"), false);
   await page.goForward();
+  await page.waitForURL(focusedUrl);
   await byName("Return to results").first().click();
   await page.route("**/fronts.json", route => route.fulfill({status:503,body:""}), {times:1});
   await page.reload();
