@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 TOPOLOGY = {
 116:("Through zero or full recharge, each voice retains a separate history","Six switched stores with live bootstrapped decay and a passive mean follower"),
 117:("Latch sector levels and prepare one amplitude per event","Five filtered ADC inputs, dual SPI DAC with A at gain two"),
-118:("Select target and speed in parallel. Integrate until the moving CV enters the window","Two four-way switch banks, OTA, steering amplifier and dual threshold detector"),
+118:("Select target and speed together. BOW keeps following RAW. A separate latch lets NEAR pulse only on the first in-band result per visit","Two four-way switch banks, OTA, steering amplifier and dual threshold detector"),
 119:("Sample width without changing the route of a held strike","Five filtered and protected ADC paths, no analog signal routing"),
 120:("Read the same address twice with separate acquisition phases","Two four-way banks, independent buffered stores and reset paths")}
 
@@ -85,7 +85,10 @@ def create(identity):
     timing = TIMING[s]
     if key=="P120-B":
         timing += " B copy adds 1.4 ms nominal plus selection delay. Hold DEFER high and low ≥1 ms."
-    b,out = build(identity,timing,TOPOLOGY[s])
+    topology = TOPOLOGY[s]
+    if key=="P117-A":
+        topology = (topology[0],"Six filtered ADC inputs (REP1…5 and LEAN), dual SPI DAC with A at gain two")
+    b,out = build(identity,timing,topology)
     risk, procedure, criterion = TESTS[s][j]
     start = "Wait 500 ms for both rails and reference, apply RST ≥10 ms and allow 5 ms low before a fresh clock. "
     start += ("Complete boot and eight stable scans first. Ignore held inputs until low." if b.cpu else
