@@ -10,7 +10,7 @@ CURVE lengthens the glide. Wait a second at each endpoint. Both banks invert the
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Use B for rehearsing four feeds on a stereo desk. Verify the west and east means separately before trusting the audition.
+**Curation.** Use B for rehearsing four feeds on a stereo desk. Verify the west and east means separately before trusting the audition.
 
 Try to disprove it. Cable all six outputs. Fail if a stereo lead obscures SW, FOLD mutes a corner or either mean swaps front and rear sides. A stereo check loses front-to-back information.
 

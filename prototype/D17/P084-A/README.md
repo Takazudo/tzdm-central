@@ -10,7 +10,7 @@ CURVE lengthens the glide. Wait a second at each endpoint. Both banks invert the
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Keep A for two identifiable sounds travelling opposite each other. Core can only spread a copy. Check peaks when the two overlap.
+**Curation.** Keep A for two identifiable sounds travelling opposite each other. Core can only spread a copy. Check peaks when the two overlap.
 
 Try to disprove it. Cable the map, ORBIT and REAR. Check SW against the REAR lead and watch the cap. Fail if the opposite voice crosses into the main bank or opening the normal silences NE.
 

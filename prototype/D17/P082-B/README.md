@@ -10,7 +10,7 @@ Limit L, R and any SIDEIN to Â±2 V peak including DC and transients. Attenuate Â
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Keep B for swapping upper placement without an external source. Equal widths in REV change phase through the crossover, so use Core for an unchanged stereo reference.
+**Curation.** Keep B for swapping upper placement without an external source. Equal widths in REV change phase through the crossover, so use Core for an unchanged stereo reference.
 
 Try to disprove it. Wire both stereo pairs. Check both state names after each throw. Fail if the wrong switch moves, the lower band reverses too or MONO changes SIDE.
 

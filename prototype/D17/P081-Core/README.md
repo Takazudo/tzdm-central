@@ -10,7 +10,7 @@ Set levels first. All three subtraction paths use one reference amount. AVG prec
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Start with Core for a group that shares a backing voice. Unlike the external reference version it needs no fourth feed, and unlike AB mode its fully subtracted outputs should add to silence.
+**Curation.** Start with Core for a group that shares a backing voice. Unlike the external reference version it needs no fourth feed, and unlike AB mode its fully subtracted outputs should add to silence.
 
 Try to disprove it. Wire all three pairs and AVG. Fail if the hand drags C or if the three residuals fail to cancel when summed at full rejection. A delayed copy can spoil the null.
 

@@ -27,7 +27,7 @@ FRONT = {
 LIMITS = (
     "Set levels first. All three subtraction paths use one reference amount. AVG precedes that amount. Leave 40 ms for contact changes and keep each difference within ±9 V.",
     "Limit L, R and any SIDEIN to ±2 V peak including DC and transients. Attenuate ±5 V upstream to 0.4 or less. Start TRIM at or below 55% electrical travel. Keep WIDTH within 0–5 V. Positive CV narrows both bands. SIDE stays live through MONO, which defeats LEAN as well as spread.",
-    "SEND drives both loops. ALEV and BLEV set send levels. FXA and FXB bring the signed returns back at SUM alongside DRY. Allow 80 ms per throw.",
+    "SEND drives both loops. ALEV and BLEV set send levels. FXA and FXB bring the signed returns back at SUM alongside DRY. On INVA and INVB, NOR keeps the return polarity and INV reverses it. Allow 80 ms per throw. The upper legend assumes throw 3 open, the lower throw 1 grounded. Confirm both contact assignments and lever direction on a sample.",
     "CURVE lengthens the glide. Wait a second at each endpoint. Both banks invert the audio. The orbit clamps at each end and needs another ramp for another turn.",
     "Use 0/5 V requests at least 2 ms long. HOLD extends requests. FADE has two speeds with hysteresis near noon, fast below and slow above. BED raises the losers. Full BED can mask a change in winner. Hotter enclosures remain on hold.",
 )
@@ -45,6 +45,8 @@ def inputs():
             mpn, code = FRONT[ident[0]]
             require(control["label"] == ident[1:] and control["centre_zero"] == ident.startswith("b"), ident)
             require(bool(control["lamp"]) == ident.startswith("s"), ident)
+            if ident in ("tINVA", "tINVB"):
+                require(control["states"] == ["NOR", "INV"], f"{key} {ident} polarity order")
             expected[ident] = dict(control, mpn=mpn, code=code)
         require(not c["supplemental"] and list(expected.values()) == manifest[key], key)
         found = Counter()
@@ -77,7 +79,7 @@ def guide(c, d, history, number, sketch):
     lines = [f"# {key} · {TITLES[number]}", "**Proposed front · Physical hold · Hardware and hand tests NOT RUN**",
              note.listen, note.gesture, LIMITS[number],
              "The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.",
-             "Curation. " + note.choice, "Try to disprove it. " + note.reject,
+             "**Curation.** " + note.choice, "Try to disprove it. " + note.reject,
              "## Compare at equal scale", d["selection_reason"],
              f"[Circuit and signal flow](../../C17/{key}.md) · [Population](../../C17/{key}.csv) · "
              "[Paths and track directions](study.json) · [Review method](../README.md)",

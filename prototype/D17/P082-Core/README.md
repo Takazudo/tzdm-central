@@ -10,7 +10,7 @@ Limit L, R and any SIDEIN to Â±2 V peak including DC and transients. Attenuate Â
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Start with Core to test complementary width. It keeps the original high difference with no replacement or reversal and makes a unity sweep easy to judge.
+**Curation.** Start with Core to test complementary width. It keeps the original high difference with no replacement or reversal and makes a unity sweep easy to judge.
 
 Try to disprove it. Cable L, R, LEFT, RIGHT and SIDE. Fail on a disturbed click, an interrupted SIDE or a hollow spot at equal widths. Give the crossover 100 ms to settle.
 

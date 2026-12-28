@@ -10,7 +10,7 @@ Set levels first. All three subtraction paths use one reference amount. AVG prec
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Keep B for a featured third singer against two backing voices. Core lets that singer move the reference. AB keeps it independent while still subtracting from the solo.
+**Curation.** Keep B for a featured third singer against two backing voices. Core lets that singer move the reference. AB keeps it independent while still subtracting from the solo.
 
 Try to disprove it. Cable all pairs and AVG. Throw OMIT under the level bank. Reject a brushed cap or any change in AVG from moving C in AB. Keep opposite peaks below the ±9 V difference budget.
 

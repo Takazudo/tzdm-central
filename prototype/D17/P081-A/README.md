@@ -10,7 +10,7 @@ Set levels first. All three subtraction paths use one reference amount. AVG prec
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Choose A to subtract a dedicated backing stem without altering the local monitor. Reject a delayed or unrelated stem if it adds an echo instead of removing the bed.
+**Curation.** Choose A to subtract a dedicated backing stem without altering the local monitor. Reject a delayed or unrelated stem if it adds an echo instead of removing the bed.
 
 Try to disprove it. Patch all eight sockets. Reach REF with the C and REJECT caps level. Reject if either cap moves, AVG follows the insert or a silent cord behaves like an empty jack.
 

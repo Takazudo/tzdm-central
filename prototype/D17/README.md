@@ -6,13 +6,13 @@
 | --- | --- | --- | --- | --- |
 | Remove a shared voice | [Mean · 10 HP](P081-Core/README.md) | [Reference bus · 11 HP](P081-A/README.md) | [Leave C out · 10 HP](P081-B/README.md) | 20 |
 | Split stereo width | [Native side · 9 HP](P082-Core/README.md) | [Side insert · 11 HP](P082-A/README.md) | [Reverse highs · 10 HP](P082-B/README.md) | 17 |
-| Reverse a return | [Two loops](../C17/P083-Core.md) | [Series option](../C17/P083-A.md) | [Duck the tails](../C17/P083-B.md) | On hold |
+| Reverse a return | [Two loops · 11 HP](P083-Core/README.md) | [Series option · 11 HP](P083-A/README.md) | [Duck the tails · 11 HP](P083-B/README.md) | 20 |
 | Move through four corners | [Single voice · 8 HP](P084-Core/README.md) | [Opposite source · 9 HP](P084-A/README.md) | [Stereo audition · 10 HP](P084-B/README.md) | 14 |
 | Choose a foreground | [Live requests · 10 HP](P085-Core/README.md) | [Freeze the decision · 11 HP](P085-A/README.md) | [Recover the background · 11 HP](P085-B/README.md) | 20 |
 
 The linked front studies favour Compact. These are the narrowest passing alternatives tested here. Play buys a different cable route or hand position. No width is proven optimal. All listening, paper, cable, sample and mechanical tests are proposals.
 
-**Parallel Returns remains open.** The three linked circuits specify a plus sign above INVA and INVB. Each sign clears its own swept lever by only 0.046 mm against the 0.050 mm screen. Moving the lever and both states together cannot improve that distance. Neither the 11 HP lower bank nor the 20 HP side arrangement qualifies. The [listening notes](playing.py) and [positions](fronts.py) retain these three studies for a fresh trial once the state names are reviewed. No substitute legends or incomplete group export are supplied.
+**Reading the polarity switches.** On INVA and INVB the upper NOR keeps the sign and the lower INV reverses it. The proposed contacts are throw 3 open and throw 1 grounded respectively. Check the actual throw direction and contact sequence on a sample. The 11 HP arrangement keeps all three dials in a single row. The 20 HP panel puts both switches above the trims and keeps leads to the left for frequent reversals.
 
 ## What to compare
 

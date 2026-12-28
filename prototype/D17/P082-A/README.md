@@ -10,7 +10,7 @@ Limit L, R and any SIDEIN to Â±2 V peak including DC and transients. Attenuate Â
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Use A when the upper image needs its own rhythm. A silent insert removes the native upper residual, unlike closing the entire spread with MONO.
+**Curation.** Use A when the upper image needs its own rhythm. A silent insert removes the native upper residual, unlike closing the entire spread with MONO.
 
 Try to disprove it. With both stereo pairs patched, pull SIDEIN and restore it while watching AIR. Fail if the cap moves, LEAN slips or the low drone disappears with the plug.
 

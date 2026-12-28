@@ -10,7 +10,7 @@ Use 0/5 V requests at least 2 ms long. HOLD extends requests. FADE has two speed
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Start with Core to hear each policy change immediately. Unlike LOCK it always follows current extended requests, even during a fade.
+**Curation.** Start with Core to hear each policy change immediately. Unlike LOCK it always follows current extended requests, even during a fade.
 
 Try to disprove it. Fill all six inputs and both outputs. Reject a hidden priority marking, any shift in HOLD or FADE or a missing successor. A long release tail can imitate a stuck key.
 

@@ -10,7 +10,7 @@ Use 0/5 V requests at least 2 ms long. HOLD extends requests. FADE has two speed
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Pick B to send the background to its own effect. Core would discard that portion. Raising BED reduces what REST can deliver.
+**Curation.** Pick B to send the background to its own effect. Core would discard that portion. Raising BED reduces what REST can deliver.
 
 Try to disprove it. Populate all three pairs and all outputs. Reject a bumped time dial, a concealed ORDER or a dip in the reconstructed mix. Check matching before blaming the fade.
 

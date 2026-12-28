@@ -10,7 +10,7 @@ CURVE lengthens the glide. Wait a second at each endpoint. Both banks invert the
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Start with Core for one moving source and its own quieter opposite. It tests the travel law without a second sound masking a bad handover.
+**Curation.** Start with Core for one moving source and its own quieter opposite. It tests the travel law without a second sound masking a bad handover.
 
 Try to disprove it. Connect all four corners. Reject reversed rear order, a displaced cap during the SW change or a jump between settled endpoint levels. Overdrive parks at an end instead of wrapping.
 

@@ -10,7 +10,7 @@ Use 0/5 V requests at least 2 ms long. HOLD extends requests. FADE has two speed
 
 The red lamps follow manual travel only, up to a proposed 2.31 mA. Read the fader position independently of the sound.
 
-Curation. Keep A to freeze a verse while cueing the next one. It holds the requests and order together. BUSY alone cannot identify the frozen winner.
+**Curation.** Keep A to freeze a verse while cueing the next one. It holds the requests and order together. BUSY alone cannot identify the frozen winner.
 
 Try to disprove it. Plug every key plus LOCK. Reject loss of the state labels, a disturbed timing setting or an early handover. Repeat after a cold start with LOCK high to expose a stale winner.
 
