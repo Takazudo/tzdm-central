@@ -57,6 +57,9 @@ def advice(path, fallback):
 
 
 def check_outputs(dist: Path, keys):
+    policy = decode((SOURCE.parent / "circuit/publication/selection.json").read_text(encoding="utf-8"))
+    selected = set(policy["sourceIds"])
+    linkable = set(policy["linkableSourceIds"])
     data = dist / "prototype-data"
     index = decode((data / "index.json").read_text())
     rows = index["versions"]
@@ -70,6 +73,12 @@ def check_outputs(dist: Path, keys):
         for record in (c, d):
             require(record["key"] == key and record["hold"] and record["tests"] == "NOT RUN",
                     f"{key}: missing physical hold")
+        for source, public in zip(circuit["sources"], c["sources"], strict=True):
+            sid = source["id"]
+            url = source["url"]
+            if "/.claude/" in url or (sid in selected and sid not in linkable):
+                url = None
+            require(public == dict(source, url=url), f"{key}: incorrect source projection for {sid}")
         pop = circuit["population"]
         require(c["population"] == {k: v for k, v in pop.items() if k != "csv"}, f"{key}: population")
         blocks = circuit["diagram"]["blocks"]
