@@ -37,7 +37,12 @@ def audit(c, identity):
     for play in (False, True):
         hp, points, intent = panel(c["key"], play)
         front, _ = adapter.build(c, hp, points, intent)
+        if c["key"].startswith(("P097-", "P098-")):
+            polarity = "tPHASE" if c["key"].startswith("P097-") else "tFLIP"
+            assert controls[polarity]["states"] == ["NOR", "INV"]
         if c["key"] == "P097-B" and play:
+            phase = next(p for p in points if p["control"] == "tPHASE")
+            assert (phase["x"], phase["y"]) == (28, 92)
             # The state-legend screen can stop render() before it checks MAIN
             # against the full PHASE hardware. Exercise that check independently.
             errors = panel_art.check(generator_panel(front))
