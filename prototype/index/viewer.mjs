@@ -49,6 +49,39 @@ async function capture(name) {
       }));
   });
 }
+async function deepLinkReturn() {
+  const id = "P130-Core-Compact";
+  const link = url + "?page=7&front=" + id + "&zoom=6.0";
+  const button = pv.locator(`[data-front="${id}"] button:focus`);
+  for (const width of [390, 1440]) {
+    const height = width === 390 ? 844 : 900;
+    await page.setViewportSize({ width, height });
+    for (const mode of ["direct", "reload"]) {
+      await page.goto(link);
+      await button.waitFor();
+      if (mode === "reload") {
+        await page.reload();
+        await button.waitFor();
+      }
+      await capture(`${width}-${mode}-focused`);
+      assert.equal(await button.getAttribute("aria-label"), "Return to results");
+      // Locator.press would move focus and could scroll an offscreen target into view.
+      await page.keyboard.press("Enter");
+      await pv.locator(`[data-front="${id}"] button:focus[aria-label="Enlarge ${id}"]`).waitFor();
+      await capture(`${width}-${mode}-returned`);
+      assert.equal(new URL(page.url()).searchParams.get("page"), "7");
+      assert.equal(await figures.count(), 10);
+      const { y, height: h } = await button.boundingBox();
+      console.log(width, mode, "P130 focused list button", y, y + h);
+      assert(y >= 0 && y + h <= height, "Returned panel outside viewport");
+      assert(await button.evaluate(b => {
+        const r = b.getBoundingClientRect();
+        return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }), "Focused panel must be uncovered");
+    }
+  }
+}
+
 async function mobileDrawing() {
   await page.setViewportSize({ width: 390, height: 844 });
   const session = await page.context().newCDPSession(page);
@@ -151,6 +184,7 @@ async function artworkRecovery() {
 }
 
 try {
+  await deepLinkReturn();
   await mobileDrawing();
   await artworkRecovery();
   for (const colorScheme of ["light", "dark"]) for (const width of [390, 800, 801, 1440]) {

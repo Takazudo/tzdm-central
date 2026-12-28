@@ -179,7 +179,8 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
     const selected = list.find(item => item.id === params.get("front"));
     const old = focus;
     if (!old && selected) {
-      scroll = window.scrollY;
+      // A direct link or reload has no list position to restore. Centre the card on return.
+      scroll = stage.querySelector(`[data-front="${selected.id}"]`) ? window.scrollY : undefined;
       pans.clear();
       for (const drawing of stage.querySelectorAll<HTMLElement>(".pv-drawing")) {
         if (drawing.scrollLeft) pans.set(drawing.parentElement!.dataset.front!, drawing.scrollLeft);
