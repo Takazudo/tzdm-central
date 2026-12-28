@@ -44,9 +44,9 @@ def paths(n, v):
             lines += ["tTAIL time hands oPED", "tTAIL time path oMAIN", "tTAIL time path oCUE"]
         pairs = ["sSEND sBACK", "sBACK sTHROW"] + (["tTAIL sTHROW"] if a else [])
     elif n == 98:
-        adjusted = ("iB kPHASE" if a else "iB")+" kLEVEL bFINE tFLIP"
+        test = "iB kPHASE" if a else "iB"
         lines = ["iA path sREF oMATCH"]
-        for source in ["iA", adjusted]:
+        for source in ["iA", test+" kLEVEL tFLIP", test+" bFINE tFLIP"]:
             lines.append(source+" path sRESID oNULL")
             if b:
                 lines.append(source+" path oPEAK")

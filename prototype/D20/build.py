@@ -106,10 +106,21 @@ def pair(c):
 
 def build():
     circuits = json.loads((ROOT.parent/"C20/records.json").read_text(encoding="utf-8"))
-    rows = []
+    rows, blocked = [], []
     for c in circuits:
-        rows.append(pair(c))
+        failures = []
+        for play in (False, True):
+            hp, parts, intent = panel(c["key"], play)
+            report = adapter.diagnose(c, hp, parts, intent)
+            failures.extend(report.failures() + report.warnings)
+        if failures:
+            blocked.append(c["key"])
+            print(c["key"], failures)
+        else:
+            rows.append(pair(c))
     save(ROOT/"records.json", rows)
+    if blocked or len(rows) != 15:
+        raise SystemExit(f"Incomplete D20. Failed panel screens for {blocked}")
 
 
 if __name__ == "__main__":
