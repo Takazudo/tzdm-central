@@ -6,7 +6,7 @@ Patch BOW to pitch and NEAR to a woodblock. Compare RAW and BOW on a scope. At a
 
 Unlike SNAP the wider test can count a near miss. Closing and reopening it during an already counted visit cannot add another attack.
 
-Red light shows each V setting, dark at zero. Follow RAW to see the selected target and BOW to hear the approach. Clockwise GL slows it. Entry clears the arrival flag, even between equal steps. Reset clears the glide and inhibits NEAR.
+Red light shows each V setting, dark at zero. Follow RAW to see the selected target and BOW to hear the approach. Clockwise GL slows it. BOW keeps following RAW after the first NEAR pulse. Each visit allows one pulse, even between equal steps. Reset clears the glide and inhibits NEAR.
 
 **Curation.** Retain as a second attack pattern if the band can be ridden without steering pitch.
 

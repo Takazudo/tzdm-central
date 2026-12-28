@@ -8,13 +8,15 @@ Choose this over FLIP for a timing change. The continuous centre mark means even
 
 The red lamp shows the REP setting, dark at the foot even for a single stroke. It cannot confirm ON or count events. Read the scale after lifting your finger. After reset allow a first beat of one strike if enabled. Each new clock cancels the old queue.
 
-Use the separate numbered proofs for count selection. The standard views omit the sector ink. Aim at a number and count HIT to check it. The boundaries depend on calibration and hysteresis.
+Read 1 to 5 up the right side of each REP slot on the bare, plugged or print view. Aim at a number and count HIT to check it. The boundaries depend on calibration and hysteresis.
+
+LEAN is the sixth sampled control alongside the five REP tracks. Align its pointer with the upper tick for even spacing. There is no click.
 
 **Curation.** Keep for dense rolls. Compare five strokes against two before attributing silence to a fault.
 
 ## Compare the two fronts
 
-Choose Compact at 12 HP. It saves 5 HP against Play and 2 HP against the first sketch. Find the shared LEAN dial above REP3. Five count strips require 55.50 mm across the seams. Proposed 11 HP misses by 0.02 mm.
+Choose Compact at 12 HP. It saves 5 HP against Play and 2 HP against the first sketch. Find the shared LEAN dial above REP3. Five count strips require 55.50 mm across the seams. Proposed 11 HP misses by 0.02 mm. At 11 HP the outer numbers also fall inside the 0.6 mm print margin.
 
 Run the clock pair down separately from the three voice leads. On Play pull the left bundle aside before flipping ON1. Leave all five sector scales clear.
 
@@ -26,7 +28,7 @@ Trace REP down to ON. CLK and RST enter below the first pair. HIT, ACC and END l
 
 architecture/dimensions.mdx · project panel table
 
-[Numbered bare](Compact-marked-visual_evidence.svg) · [Numbered plugged](Compact-marked-plugged.svg) · [Numbered scale sheet](Compact-marked-print.svg)
+Reference proofs · [Bare](Compact-marked-visual_evidence.svg) · [Plugged](Compact-marked-plugged.svg) · [Scale sheet](Compact-marked-print.svg)
 
 [Bare](Compact-visual_evidence.svg) · [Cutouts](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [Scale sheet](Compact-print.svg)
 
@@ -36,7 +38,7 @@ Mute from above the REP bank. Read the five sockets in one column on the left, w
 
 Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
-[Numbered bare](Play-marked-visual_evidence.svg) · [Numbered plugged](Play-marked-plugged.svg) · [Numbered scale sheet](Play-marked-print.svg)
+Reference proofs · [Bare](Play-marked-visual_evidence.svg) · [Plugged](Play-marked-plugged.svg) · [Scale sheet](Play-marked-print.svg)
 
 [Bare](Play-visual_evidence.svg) · [Cutouts](Play-cut.svg) · [Plugged](Play-plugged.svg) · [Scale sheet](Play-print.svg)
 
@@ -63,6 +65,13 @@ Actual / required in mm. Span reports room left inside the 105 mm reach limit. F
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | sREP1 / sREP2 · 1 / 0.1 | sREP1 / sREP2 · 1 / 0.1 |
 | screw | iCLK / M3-2 · 8.5 / 0.05 | tON5 / M3-1 · 8.99138 / 0.05 |
+| sector-edge | numbers / edge · 1.0132 / 0.6 | numbers / edge · 9.65 / 0.6 |
+| sector-label | numbers / sREP5 REP5 · 7.42901 / 0.2 | numbers / sREP5 REP5 · 6.42704 / 0.2 |
+| sector-lead | numbers / iCLK · 44.4107 / 0.15 | numbers / iCLK · 15.946 / 0.15 |
+| sector-screw | numbers / M3-1 · 18.4728 / 0.1 | numbers / M3-1 · 39.2114 / 0.1 |
+| sector-spacing | REP1 2 / REP1 3 · 4.24801 / 0.2 | REP1 2 / REP1 3 · 4.24801 / 0.2 |
+| sector-sweep | numbers / sREP1 · 0.396 / 0.15 | numbers / sREP1 · 0.396 / 0.15 |
+| sector-title | numbers / title · 15.1476 / 0.2 | numbers / title · 36.675 / 0.2 |
 | span | tON4 / kLEAN · 34.7672 / 0 | tON4 / kLEAN · 27.4467 / 0 |
 | strip | M3 / rail · 2.495 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 48 / 12 | jack shoulders · 88 / 12 |
@@ -79,4 +88,4 @@ Body area alone first fits the support rectangle at 6 HP. Each trial scales x po
 | 8 | same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iCLK / iRST fails column. | iCLK / iRST · 0 / 13.68 |
 | 9 | same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iCLK / iRST fails column. | iCLK / iRST · 0 / 13.68 |
 | 10 | same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). sREP1 / sREP2 fails reach. | sREP1 / sREP2 · -1 / 0.1 |
-| 11 | same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sREP2 / sREP3 fails reach. | sREP2 / sREP3 · -0.0139 / 0.1 |
+| 11 | same bank at reduced pitch, 55.48 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). numbers / edge fails sector-edge. | numbers / edge · 0.4809 / 0.6 |

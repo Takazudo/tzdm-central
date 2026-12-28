@@ -139,4 +139,7 @@ def panel(key, play):
             pairs.append(["kGL2", "kBAND"])
         if not bow and a:
             pairs.append(["kREL3", "tMUTE3"])
-    return hp, parts, dict(signal=paths, pairs=pairs, offsets=offsets, faders=adapter.tracks(parts))
+    intent = dict(signal=paths, pairs=pairs, offsets=offsets, faders=adapter.tracks(parts))
+    if n == 117:
+        intent["sectors"] = dict(bank="REP", count=5, lean=a, provisional=True)
+    return hp, parts, intent

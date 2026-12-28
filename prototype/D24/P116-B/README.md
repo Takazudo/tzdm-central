@@ -8,13 +8,15 @@ Use this instead of CUT for changing attack weight while older tails keep decayi
 
 The red light reads the tail scaled by its DEC setting. A fully lowered fader can look dark on a hit. Watch HIT for the dry pattern and MIX for the mean of all six envelopes. Reset drains every tail.
 
+On Compact a straight cable drop can catch a lower plug. Check the bend with all six ENV leads fitted before relying on access to MIX and HIT.
+
 **Curation.** Keep as the dynamics option if a zero accent really clears a previously loud stage.
 
 ## Compare the two fronts
 
 Choose Compact at 14 HP. It saves 4 HP against Play and keeps the sketch width. PEAK fills the centre gap between RST and MIX. Six aligned fingers require 66.6 mm across the seams.
 
-Drop the six ENV cords through the spaces between the lower plugs on Compact. On Play dress the shared leads down the left edge. Keep the lower stops free.
+On Compact, bring the six ENV leads forward before dropping them past the lower plugs. Check the bend and collar clearance with every lead fitted. On Play dress the shared leads down the left edge. Keep the lower stops free.
 
 **Try both arrangements.** Run all six leads and PEAK. Keep DEC2 low and DEC1 high while sweeping DEC3. Reject a snag, a moved PEAK plug or a jump on an older tail when the accent changes.
 

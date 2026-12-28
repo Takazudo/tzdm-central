@@ -8,13 +8,15 @@ Choose this over CUT when every decay should survive the next attack. A second l
 
 The red light reads the tail scaled by its DEC setting. A fully lowered fader can look dark on a hit. Watch HIT for the dry pattern and MIX for the mean of all six envelopes. Reset drains every tail.
 
+On Compact a straight cable drop can catch a lower plug. Check the bend with all six ENV leads fitted before relying on access to MIX and HIT.
+
 **Curation.** Start here for overlapping percussion. Check recharge consistency before trusting a dense roll.
 
 ## Compare the two fronts
 
 Choose Compact at 14 HP. It saves 4 HP against Play and keeps the sketch width. A long open gap below DEC keeps the lowest stop away from the six plugs. Six aligned fingers require 66.6 mm across the seams.
 
-Drop the six ENV cords through the spaces between the lower plugs on Compact. On Play dress the shared leads down the left edge. Keep the lower stops free.
+On Compact, bring the six ENV leads forward before dropping them past the lower plugs. Check the bend and collar clearance with every lead fitted. On Play dress the shared leads down the left edge. Keep the lower stops free.
 
 **Try both arrangements.** Fit all six ENV leads and monitor MIX. Hold DEC1 high and DEC2 low. Sweep DEC3 both ways. Reject if a cable moves or a neighbour shifts. Compare two slow tails over two laps for an excessive MIX peak.
 

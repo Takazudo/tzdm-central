@@ -8,13 +8,15 @@ Core leaves both tails alive. Here the arriving column owns the cut, so six can 
 
 The red light reads the tail scaled by its DEC setting. A fully lowered fader can look dark on a hit. Watch HIT for the dry pattern and MIX for the mean of all six envelopes. Reset drains every tail.
 
+On Compact a straight cable drop can catch a lower plug. Check the bend with all six ENV leads fitted before relying on access to MIX and HIT.
+
 **Curation.** Keep for a closed and open drum pair. Prove the wrap direction with a slow clock first.
 
 ## Compare the two fronts
 
 Choose Compact at 14 HP. It saves 4 HP against Play and keeps the sketch width. CUT sits between DEC and ENV. Reach below DEC1 to silence six. Six aligned fingers require 66.6 mm across the seams.
 
-Drop the six ENV cords through the spaces between the lower plugs on Compact. On Play dress the shared leads down the left edge. Keep the lower stops free.
+On Compact, bring the six ENV leads forward before dropping them past the lower plugs. Check the bend and collar clearance with every lead fitted. On Play dress the shared leads down the left edge. Keep the lower stops free.
 
 **Try both arrangements.** Cable every ENV. Keep DEC1 high and DEC2 low while riding DEC3. Touch DEC1 and CUT1 together, then switch to RING. Reject a brushed fader, a hidden MIX legend or a cut of five instead of six.
 

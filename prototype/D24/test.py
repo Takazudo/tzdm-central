@@ -3,7 +3,7 @@ import csv
 import json
 from collections import Counter
 from .build import ROOT, SOURCE
-from .fronts import adapter, panel
+from .fronts import adapter, panel, widths
 from .scale import proofs
 from prototype.shared.contract import require
 
@@ -19,6 +19,7 @@ def main():
     circuits = json.loads((SOURCE / "records.json").read_text())
     designs = json.loads((ROOT / "records.json").read_text())
     require(len(manifest) == len(lookup) == 233 and len(designs) == len(circuits) == 15, "coverage")
+    require(sum(c["population"]["fitted"] for c in circuits) == 3240, "C24 fitted instances")
     for c, design in zip(circuits, designs, strict=True):
         key = c["key"]
         controls = c["controls"] + c["supplemental"]
@@ -62,12 +63,22 @@ def main():
                 require(part.name == control["label"] and list(part.ends) == control["states"], key)
             if key == "P120-B":
                 require(["iDEFER", "path", "time", "oUP"] in intent["signal"], "presence sense")
-            if key.startswith("P117"):
+            if key.startswith("P117-"):
+                require(intent.get("sectors") == dict(bank="REP", count=5, lean=key == "P117-A",
+                                                      provisional=True), (key, name, "scale"))
+                if name == "Compact":
+                    # The measured ink and hand are independent reasons to reject this trial.
+                    narrow = [dict(pt, x=round(pt["x"] * widths.WIDTHS[11] / p.w, 4)) for pt in points]
+                    failures = adapter.diagnose(c, 11, narrow, intent).failures()
+                    require({"sector-edge", "reach"} <= {m["check"] for m in failures}, key)
                 for view, svg in proofs(c, hp, points, intent):
                     file = f"{name}-marked-{view}.svg"
-                    require((ROOT/key/file).read_bytes() == svg.encode() and file in guide, file)
+                    require(file in guide and (ROOT/key/file).read_bytes() ==
+                            (ROOT/layout[view]).read_bytes() == svg.encode(), file)
+            else:
+                require("sectors" not in intent, (key, "unexpected scale"))
     require(not lookup, "unmatched interfaces")
-    print("PASS · 233 C24 controls, 30 placement sets, 18 numbered scale views · physical hold")
+    print("PASS · 233 C24 controls, 3240 fitted instances, 30 fronts, 18 standard views match proofs · physical hold")
 
 
 if __name__ == "__main__":

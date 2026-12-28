@@ -6,7 +6,7 @@ Send BOW to oscillator pitch, RAW to a scope and NEAR to a bell. Set an equal lo
 
 Unlike SNAP this lets the distance and time decide every attack. Equal neighbours can still give two bells if the voltage is already close.
 
-Red light shows each V setting, dark at zero. Follow RAW to see the selected target and BOW to hear the approach. Clockwise GL slows it. Entry clears the arrival flag, even between equal steps. Reset clears the glide and inhibits NEAR.
+Red light shows each V setting, dark at zero. Follow RAW to see the selected target and BOW to hear the approach. Clockwise GL slows it. BOW keeps following RAW after the first NEAR pulse. Each visit allows one pulse, even between equal steps. Reset clears the glide and inhibits NEAR.
 
 **Curation.** Keep as the reference glide. Check chatter at the edge of the arrival band.
 

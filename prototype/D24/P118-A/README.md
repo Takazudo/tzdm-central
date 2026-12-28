@@ -6,7 +6,7 @@ Patch RAW and BOW to a two-channel scope and NEAR to a short pluck. Make a long 
 
 BAND can bring the pluck forward while leaving pitch alone. SNAP moves the pitch itself. A second forced arrival in this visit earns no second pluck.
 
-Red light shows each V setting, dark at zero. Follow RAW to see the selected target and BOW to hear the approach. Clockwise GL slows it. Entry clears the arrival flag, even between equal steps. Reset clears the glide and inhibits NEAR.
+Red light shows each V setting, dark at zero. Follow RAW to see the selected target and BOW to hear the approach. Clockwise GL slows it. BOW keeps following RAW after the first NEAR pulse. Each visit allows one pulse, even between equal steps. Reset clears the glide and inhibits NEAR.
 
 **Curation.** Keep for synchronising a late slide to a drum. Check acquisition and the once-only flag together.
 

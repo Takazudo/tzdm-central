@@ -36,6 +36,8 @@ def write(circuits, designs):
         reason = (f"Choose Compact at {small} HP. It saves {large-small} HP against Play "
                   + (f"and {saved} HP against the first sketch. " if saved else "and keeps the sketch width. ")
                   + first + " " + BOUNDS[model])
+        if model == "P117":
+            reason += " At 11 HP the outer numbers also fall inside the 0.6 mm print margin."
         if key == "P120-A":
             reason += " Six plugs in a straight line need 60.6 mm including the two edge allowances. Play leaves more margin."
         row.update(gesture=patch, reject_test=reject, selection_reason=reason)
@@ -45,8 +47,12 @@ def write(circuits, designs):
         lines = [f"# {title} · {version}", "**Proposal · physical hold · hand and hardware tests NOT RUN.**",
                  patch, difference, lamps]
         if model == "P117":
-            lines.append("Use the separate numbered proofs for count selection. The standard views omit the sector ink. "
+            lines.append("Read 1 to 5 up the right side of each REP slot on the bare, plugged or print view. "
                          "Aim at a number and count HIT to check it. The boundaries depend on calibration and hysteresis.")
+            if version == "A":
+                lines.append("LEAN is the sixth sampled control alongside the five REP tracks. Align its pointer with the upper tick for even spacing. There is no click.")
+        if model == "P116":
+            lines.append("On Compact a straight cable drop can catch a lower plug. Check the bend with all six ENV leads fitted before relying on access to MIX and HIT.")
         lines += ["**Curation.** "+advice, "## Compare the two fronts", reason, cables,
                   "**Try both arrangements.** "+reject]
         maps = []
@@ -58,7 +64,7 @@ def write(circuits, designs):
                           layout["grouping"], layout["width_source"]])
             links = {"visual_evidence":"Bare", "cut":"Cutouts", "plugged":"Plugged", "print":"Scale sheet"}
             if model == "P117":
-                lines.append(" · ".join(f"[Numbered {label.lower()}]({name}-marked-{view}.svg)"
+                lines.append("Reference proofs · "+" · ".join(f"[{label}]({name}-marked-{view}.svg)"
                                         for view, label in links.items() if view != "cut"))
             lines.append(" · ".join(f"[{label}]({Path(layout[view]).name})" for view, label in links.items()))
             margins = {m["check"]: m for m in layout["margins"]}

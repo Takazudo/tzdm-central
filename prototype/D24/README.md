@@ -18,7 +18,9 @@ For the first listening session try **Afterglow A** against Core. With the same 
 
 Compact keeps the number of HP low by moving plugs below the bank and, for full-size paired knobs, by staggering alternate grips. Play separates the timing bundle from the main hand. Follow each group on the bare front, check the cutouts and then trace the plugged view. Amber shows hand space, cyan shows rear envelopes and grey shows a model of vertically hanging leads. Black input and red output nuts show direction. Check the 50 mm line at actual size on each scale sheet before trying either front. No ruler, hand or hardware trial has been performed.
 
-Needlework has **separate numbered proofs** in every comparison. Use these for the REP count test and the LEAN centre reference. The common four-view export accepts a special scale only for Relay, so it omits these marks. The numbered proofs keep the same cuts and positions. Carry the scale into the common renderer and recheck both layouts of all three versions before accepting the integrated artwork.
+**Needlework** shows five counts beside every REP slot on the bare, plugged and scale views. Set the lever at a number, lift your finger and count the strikes at HIT. Only A has the continuous LEAN control. Use its upper tick for even spacing. Check the pointer against the sound because there is no detent. The linked reference proofs preserve the same ink for comparison.
+
+**Afterglow Compact** needs a cable trial. The six ENV cords run between lower labels in projection, but straight drops can catch the lower plugs. Bring the cords forward, then down. If the bend pulls on the lower row or blocks a fader, compare Play with its separate left column.
 
 ## A rule for paired rows
 
