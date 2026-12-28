@@ -1,0 +1,315 @@
+---
+title: "P046 · Strike Position Bar"
+description: "Loop STRIKE with HARD up. Listen to TOP while sliding POS through the centre and opening SPREAD."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P048 · Sympathetic Bridge](/docs/prototype/p048/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P046-Core
+
+Loop STRIKE with HARD up. Listen to TOP while sliding POS through the centre and opening SPREAD.
+
+Centre TUNE, set FREQ low and leave EXC silent. Loop STRIKE into a long RING. Bring HARD up once. Listen to BODY while sliding POS into the quiet middle band, then open SPREAD with the other hand and isolate TOP. Listen for the low pitch to survive as the highest one climbs.
+
+Centre TUNE, set FREQ low and leave EXC silent. Loop STRIKE into a long RING. Bring HARD up once. Listen to BODY while sliding POS into the quiet middle band, then open SPREAD with the other hand and isolate TOP. Listen for the low pitch to survive as the highest one climbs.
+
+[Compact · 9 HP](/prototype-data/P046-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P046-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P046-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P046-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P046-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P046-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P046-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P046-Core-Play-print.svg)
+
+Preferred front · Compact. 247 proposed fitted parts. [Expanded CSV](/prototype-data/P046-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P046-Core.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Strike envelope and zone selection** · EXC sums with the pulse. A simultaneous movement can split the pulse between zones.
+- **Three damped modes and listening taps** · A new hit samples the active current paths for its duration. The ringing state then evolves independently of POS.
+
+[Compare P046-Core with the other versions](/docs/prototype/p046/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Finding a quiet node by sliding is more tangible than balancing partials.
+
+**Risk** · The middle node also silences the fundamental or gates a stored tail.
+
+**Cable path** · Fit the lower row (BODY, TOP) first, then the upper (STRIKE, EXC, P-CV). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves +1.580 mm in projection. Check clearance again with angled leads.
+
+**Next rehearsal** · With STRIKE looping, mark the quiet POS setting. Turn TUNE, then return to the mark without moving HARD. Reject a grip that catches the position lever, or a null that silences the whole bar.
+
+#### P046-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STRIKE<small>5 V logic</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXC<small>audio</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>P-CV, POS, HARD<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · mixed</small></span><span>BODY, TOP<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RING, SPREAD, FREQ, TUNE<small>buffered DC</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>hit, malletMiddle, topDrive, edge<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.-REF | hands.-REF | -REF | power |
+| rack.5V | hands.5V | 5V | power |
+| rack.CREF | hands.CREF | CREF | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V CREF | excite.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| rack.VCC VEE GND ±REF 5V CREF | body.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| hands.STRIKE | excite.STRIKE | STRIKE | 5 V logic |
+| hands.EXC | excite.EXC | EXC | audio |
+| hands.P-CV | excite.P-CV | P-CV | buffered DC |
+| hands.POS | excite.POS | POS | buffered DC |
+| hands.HARD | excite.HARD | HARD | buffered DC |
+| body.BODY | send.BODY | BODY | audio |
+| body.TOP | send.TOP | TOP | audio |
+| hands.RING | body.RING | RING | buffered DC |
+| hands.SPREAD | body.SPREAD | SPREAD | buffered DC |
+| hands.FREQ | body.FREQ | FREQ | buffered DC |
+| hands.TUNE | body.TUNE | TUNE | buffered DC |
+| excite.hit, malletMiddle, topDrive, edge | body.hit, malletMiddle, topDrive, edge | hit, malletMiddle, topDrive, edge | audio and gain commands |
+
+#### P046-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First mode** · G(50/81 − 0.25)/(2π R × 10 nF) = 44.190539 Hz. 100 kΩ, mid FREQ, signed control centred
+- **Leak-only 60 dB decay** · ln(1000) × 10 MΩ × 10 nF = 0.690776 s. Ideal undriven system with additional damping set to zero
+- **Middle drive outside node** · 5 × 0.1 × 0.51 = 0.255 V. Magnitude of a lone hit at the acceleration sum
+- **Highest upper frequency** · G(50/61−0.5−0.05−0.25)/(2π × 22 kΩ × 10 nF) = 675.446867 Hz. Nominal extreme controls, check adverse EC sign
+- **LED bank** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 4 × 0.625 + signed and plain tracks + 1.1 = 4.913 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator input** · 6.5 + 3 × 1.13 + timed and socket loads = 10.89 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 15.0282 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 11.9778 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 4 + 3 × 8 + 8 × 3 + 0.05 × 1 = 72.05 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 108.293 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 82.05 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = -12.293 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 2.2841 W. Rail input including protection. Excludes shorts and inrush
+
+### P046-A
+
+Let the bar ring, tap DAMP during the tail, then strike again immediately.
+
+Clock STRIKE slowly, set POS near one end and raise RING. Feed a delayed pulse to DAMP. Listen to BODY with TOP beside it. Move the pulse closer to the following hit until the next attack cuts across the roughly 26 ms brake window.
+
+Clock STRIKE slowly, set POS near one end and raise RING. Feed a delayed pulse to DAMP. Listen to BODY with TOP beside it. Move the pulse closer to the following hit until the next attack cuts across the roughly 26 ms brake window.
+
+[Compact · 9 HP](/prototype-data/P046-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P046-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P046-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P046-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P046-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P046-A-Play-plugged.svg) · [Cutouts](/prototype-data/P046-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P046-A-Play-print.svg)
+
+Preferred front · Compact. 273 proposed fitted parts. [Expanded CSV](/prototype-data/P046-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P046-A.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Strike envelope and zone selection** · STRIKE wins simultaneous rises after propagation. Holding DAMP through STRIKE release cannot request another brake. Check the release aperture separately.
+- **Three damped modes and listening taps** · When armed, a fresh DAMP rise starts about 26 ms of 22 kΩ shunts across all six states. STRIKE cancels the window. The interlock holds clear low through any overlap until both gates are low.
+
+[Compare P046-A with the other versions](/docs/prototype/p046/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Killing just the tail gives each strike a playable ending without retuning.
+
+**Risk** · Stored brake time steals the next attack.
+
+**Cable path** · Fit the lower row (DAMP, BODY, TOP) first, then the upper (STRIKE, EXC, P-CV). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves -0.136 mm in projection. Bring the cord forward over the boot and check the bend with real leads.
+
+**Next rehearsal** · Hold a POS null with HARD fixed. Reach for the DAMP lead, adjust TUNE and return. Hold DAMP through a fresh strike and reject a stolen attack or a brake that fires again on release.
+
+#### P046-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STRIKE, DAMP<small>5 V logic</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXC<small>audio</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>P-CV, POS, HARD<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · mixed</small></span><span>BODY, TOP<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RING, SPREAD, FREQ, TUNE<small>buffered DC</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>hit, malletMiddle, topDrive, edge<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>BRAKE<small>logic</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.-REF | hands.-REF | -REF | power |
+| rack.5V | hands.5V | 5V | power |
+| rack.CREF | hands.CREF | CREF | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V CREF | excite.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| rack.VCC VEE GND ±REF 5V CREF | body.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| hands.STRIKE | excite.STRIKE | STRIKE | 5 V logic |
+| hands.DAMP | excite.DAMP | DAMP | 5 V logic |
+| hands.EXC | excite.EXC | EXC | audio |
+| hands.P-CV | excite.P-CV | P-CV | buffered DC |
+| hands.POS | excite.POS | POS | buffered DC |
+| hands.HARD | excite.HARD | HARD | buffered DC |
+| body.BODY | send.BODY | BODY | audio |
+| body.TOP | send.TOP | TOP | audio |
+| hands.RING | body.RING | RING | buffered DC |
+| hands.SPREAD | body.SPREAD | SPREAD | buffered DC |
+| hands.FREQ | body.FREQ | FREQ | buffered DC |
+| hands.TUNE | body.TUNE | TUNE | buffered DC |
+| excite.hit, malletMiddle, topDrive, edge | body.hit, malletMiddle, topDrive, edge | hit, malletMiddle, topDrive, edge | audio and gain commands |
+| excite.BRAKE | body.BRAKE | BRAKE | logic |
+
+#### P046-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First mode** · G(50/81 − 0.25)/(2π R × 10 nF) = 44.190539 Hz. 100 kΩ, mid FREQ, signed control centred
+- **Leak-only 60 dB decay** · ln(1000) × 10 MΩ × 10 nF = 0.690776 s. Ideal undriven system with additional damping set to zero
+- **Middle drive outside node** · 5 × 0.1 × 0.51 = 0.255 V. Magnitude of a lone hit at the acceleration sum
+- **Highest upper frequency** · G(50/61−0.5−0.05−0.25)/(2π × 22 kΩ × 10 nF) = 675.446867 Hz. Nominal extreme controls, check adverse EC sign
+- **Clear assertion RC estimate** · −ln(0.30) × (4.7 + 2.2 + 2.2) × 1.01 × 1.05 = 11.619 µs. 1 nF each, 70% rising threshold model. Verify propagation separately
+- **Guard discharge estimate** · −ln(0.20) × 2.2 × 1.01 × 1.05 = 3.75498 µs. 20% falling threshold model, starting with guard fully charged
+- **Brake residual time to −20 dB** · ln(10) × (22000 + 350) × 10 nF = 0.514628 ms. 350 Ω assumed on resistance on both states
+- **LED bank** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 4 × 0.625 + signed and plain tracks + 1.1 = 4.913 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator input** · 6.5 + 4 × 1.13 + timed and socket loads = 12.52 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations. Add 0.5 mA for the latch and RC switching
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 17.2776 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 15.8318 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 4 + 3 × 8 + 8 × 3 + 0.05 × 3 = 72.15 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 110.023 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 82.15 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = -14.023 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 2.3061 W. Rail input including protection. Excludes shorts and inrush
+
+### P046-B
+
+Strike near one end. Keep POS fixed while moving PICK through the centre and back.
+
+Set pitch once, put POS near the low end and strike with HARD partway up. Sustain with RING. Slide PICK from bottom to middle to top during the tail. Compare BODY and TOP. Expect a missing middle component, then its return with a stronger top.
+
+Set pitch once, put POS near the low end and strike with HARD partway up. Sustain with RING. Slide PICK from bottom to middle to top during the tail. Compare BODY and TOP. Expect a missing middle component, then its return with a stronger top.
+
+[Compact · 12 HP](/prototype-data/P046-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P046-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P046-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P046-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P046-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P046-B-Play-plugged.svg) · [Cutouts](/prototype-data/P046-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P046-B-Play-print.svg)
+
+Preferred front · Compact. 263 proposed fitted parts. [Expanded CSV](/prototype-data/P046-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P046-B.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Strike envelope and zone selection** · POS acts on new energy while PICK acts immediately on stored energy. Switching during a pulse can click.
+- **Three damped modes and listening taps** · PICK below 1.67 V passes midX. Between 1.67 and 3.33 V it rejects midX. Above 3.33 V it restores midX and doubles the TOP contribution.
+
+[Compare P046-B with the other versions](/docs/prototype/p046/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A second spatial control needs a blind comparison to justify three HP.
+
+**Risk** · A pickup switch unloads a resonator or substitutes for strike weighting.
+
+**Cable path** · Fit the lower row (BODY, TOP) first, then the upper (STRIKE, EXC, P-CV). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves +5.400 mm in projection. Check clearance again with angled leads.
+
+**Next rehearsal** · Return to the POS null after tuning. With HARD parked, take POS and PICK to opposite ends on successive hits. Reject a layout that makes the two weights easy to exchange or a pickup that drains the stored mode.
+
+#### P046-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STRIKE<small>5 V logic</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXC<small>audio</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>P-CV, POS, HARD<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · mixed</small></span><span>BODY, TOP<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RING, SPREAD, FREQ, TUNE, PICK<small>buffered DC</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>hit, malletMiddle, topDrive, edge<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>lowMark and highMark<small>DC reference</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.-REF | hands.-REF | -REF | power |
+| rack.5V | hands.5V | 5V | power |
+| rack.CREF | hands.CREF | CREF | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V CREF | excite.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| rack.VCC VEE GND ±REF 5V CREF | body.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| hands.STRIKE | excite.STRIKE | STRIKE | 5 V logic |
+| hands.EXC | excite.EXC | EXC | audio |
+| hands.P-CV | excite.P-CV | P-CV | buffered DC |
+| hands.POS | excite.POS | POS | buffered DC |
+| hands.HARD | excite.HARD | HARD | buffered DC |
+| body.BODY | send.BODY | BODY | audio |
+| body.TOP | send.TOP | TOP | audio |
+| hands.RING | body.RING | RING | buffered DC |
+| hands.SPREAD | body.SPREAD | SPREAD | buffered DC |
+| hands.FREQ | body.FREQ | FREQ | buffered DC |
+| hands.TUNE | body.TUNE | TUNE | buffered DC |
+| hands.PICK | body.PICK | PICK | buffered DC |
+| excite.hit, malletMiddle, topDrive, edge | body.hit, malletMiddle, topDrive, edge | hit, malletMiddle, topDrive, edge | audio and gain commands |
+| excite.lowMark and highMark | body.lowMark and highMark | lowMark and highMark | DC reference |
+
+#### P046-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First mode** · G(50/81 − 0.25)/(2π R × 10 nF) = 44.190539 Hz. 100 kΩ, mid FREQ, signed control centred
+- **Leak-only 60 dB decay** · ln(1000) × 10 MΩ × 10 nF = 0.690776 s. Ideal undriven system with additional damping set to zero
+- **Middle drive outside node** · 5 × 0.1 × 0.51 = 0.255 V. Magnitude of a lone hit at the acceleration sum
+- **Highest upper frequency** · G(50/61−0.5−0.05−0.25)/(2π × 22 kΩ × 10 nF) = 675.446867 Hz. Nominal extreme controls, check adverse EC sign
+- **End pickup boost** · 20 log10(2) = 6.0206 dB. Two equal legs, no clipping
+- **LED bank** · 5 × 2.31 = 11.55 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 5 × 0.625 + signed and plain tracks + 1.1 = 5.538 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator input** · 6.5 + 5 × 1.13 + timed and socket loads = 13.15 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 18.147 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 17.4652 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 4 + 3 × 9 + 8 × 3 + 0.05 × 2 = 75.1 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 117.538 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 85.1 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = -21.538 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 2.4317 W. Rail input including protection. Excludes shorts and inrush

@@ -1,0 +1,167 @@
+"""Render only editorial and electrical fields intended for the instrument guide."""
+from collections import defaultdict
+from urllib.parse import quote
+import json
+import re
+
+from prototype.site.compiler import BASE, DATA, static_version, text
+
+PARTS = "/docs/research/prototype-parts/"
+GUIDE = BASE + "first-picks/"
+NAV = f"[Choose a first patch]({GUIDE}) · [Browse families]({BASE}#families) · [Research parts]({PARTS})"
+STATUS = "**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front."
+
+
+def page(title, description, body):
+    return f"""---
+title: {json.dumps(title, ensure_ascii=False)}
+description: {json.dumps(description, ensure_ascii=False)}
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+{body.strip()}
+"""
+
+
+def address(key, query=""):
+    return f"{BASE}{key[:4].lower()}/?variant={key[5:]}" + query
+
+
+def collection(studies):
+    families = defaultdict(list)
+    for key, rows in studies.items():
+        row = rows[0]
+        families[row["family"].replace("-", " ")].append(
+            f"[{key} · {text(row['name'])}]({row['path']})")
+    sections = [f"### [{family.capitalize()}]({BASE}?family={quote(family)})\n\n" + " · ".join(links)
+                for family, links in families.items()]
+    return page("Prototype", "Try 130 gestures across 20 families of proposed 3U instruments.", f"""
+Start with [one fader]({BASE}p061/) or [compare three shortlists]({GUIDE}). Core, A and B change what you can play. Compact and Play change where your hands land.
+
+{NAV}
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+{STATUS} Follow an instrument for both panel arrangements, signal paths, calculations and individual parts. A and B each change Core independently.
+
+## Families
+
+""" + "\n\n".join(sections))
+
+
+def diagram(circuit):
+    # Parallel wires share an arrow. Keep individual terminals in the table.
+    graph = circuit["diagram"]
+    blocks = {b["id"]: b for b in graph["blocks"]}
+    bundles = defaultdict(list)
+    paths = ["| From | To | Signal | Domain |", "| --- | --- | --- | --- |"]
+    for e in graph["edges"]:
+        bundles[e["source"], e["destination"], e["kind"]].append(e["signal"])
+        paths.append("| " + " | ".join(text(e[k]) for k in ("output", "input", "signal", "kind")) + " |")
+
+    def terminal(key):
+        b = blocks[key]
+        return (f'<span><strong>{text(key)}</strong><small>{text(b["board"])} · '
+                f'{text(b["domain"])}</small></span>')
+
+    flow = []
+    for (start, end, domain), wires in bundles.items():
+        flow.append(f'<div class="prototype-signal">{terminal(start)}<span>{text(", ".join(wires))}'
+                    f'<small>{text(domain)}</small></span>{terminal(end)}</div>')
+    return "\n\n".join([*flow, "\n".join(paths)])
+
+
+def engineering(circuit, decision):
+    key = decision["key"]
+    rows = [f"#### {key} signal flow", diagram(circuit), f"#### {key} calculations",
+            "Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits."]
+    for c in circuit["calculations"]:
+        assumption = re.sub(r"(engineering|evidence)\.md", "the electrical study", c["assumptions"])
+        rows.append(f"- **{text(c['subject'])}** · {text(c['formula'])} = {c['result']} {text(c['units'])}. {text(assumption)}")
+    return "\n\n".join(rows[:4] + ["\n".join(rows[4:])])
+
+
+def detail(versions, names):
+    row, decision, _ = versions[0]
+    key, peer = row["key"][:4], decision["relative"]
+    sections = [f"[All proposals]({BASE}) · Compare [{peer} · {text(names[peer])}]({BASE}{peer.lower()}/) · [Candidate evidence]({PARTS})",
+                "<PrototypeViewer />", "## Plain guide and downloads", STATUS]
+    for v, choice, appendix in versions:
+        k = v["key"]
+        sections += [static_version(v),
+                     f"[Compare {k} with the other versions]({address(k, '&compare=variants&view=plugged')})",
+                     f"**{text(choice['decision'].capitalize())}** · {text(choice['reason'])}",
+                     f"**Risk** · {text(choice['difficulty'])}",
+                     f"**Cable path** · {text(choice['cables'])}",
+                     f"**Next rehearsal** · {text(choice['nextTest'])}", appendix]
+    return page(key + " · " + row["name"], row["patch"], "\n\n".join(sections))
+
+
+def picks(sets, index, totals):
+    sections = [f"""[Browse all instruments]({BASE}) · [Check candidate parts]({PARTS})
+
+## Start with one stroke
+
+Sketch a slow rise and a fast fall on [Fader Velocity]({BASE}p061/?view=plugged). Predict when position, direction and attack should change. A noisy contact could masquerade as an accent. Trace the entire stroke with POS, UP and DOWN patched. Try the 12 HP Play front if a cord cuts across the 8 HP Compact stroke.
+
+{STATUS} This is a desk review. Each set assumes external clocks, voices and monitoring as needed. Open a set to compare the fronts at equal scale, replace a version or export the selection. The calculator counts one version per instrument. Its quantity excludes finishing hardware and leads. Assembly routes remain proposals.
+
+## Three different questions
+
+The narrowest set leaves every assembly route unresolved. Even the familiar parts in the third set need a fresh check of suffix, package, operating conditions and service."""]
+
+    for group in sets:
+        keys = group["choices"]
+        selection = ",".join(k + "-" + index[k]["selected"] for k in keys)
+        count, mpns, unresolved = totals[group["id"]]
+        sections.append(f"### {group['title']}")
+        sections.append(f"[Open the {group['hp']} HP set]({BASE}?set={selection}) · {count} proposed fitted parts · {mpns} distinct full MPNs · {unresolved} instances with unresolved assembly")
+        sections.append("\n".join(f"- [{text(index[k]['name'])} · {k}]({address(k)}) — {text(note)}"
+                                  for k, note in keys.items()))
+    sections.append(f"""## Play the same move twice
+
+- Swap two heights halfway through a lap. [P006]({BASE}p006/) sorts pitches. [Rank]({BASE}p106/?variant=A) keeps a trigger attached to each source and lets you prepare a new order behind a freeze cue.
+- Put a short peak between clocks. [Peak Loop]({BASE}p007/) should remember the peak. [Carbon]({BASE}p111/) samples the visit instead.
+- Set two adjacent turns. Compare [Fork Map]({BASE}p008/) changing stride at a threshold with [Pendulum]({BASE}p126/) turning at a marked landing.
+
+## When to wait
+
+[Hem]({BASE}p110/?compare=variants) stays on editorial hold across Core, LOCK and PAIR. A cut followed by a full-length fade can request two starts at the same instant. One NEXT wire cannot deliver two simultaneous rising edges. Keep both fronts for each version while that timing requirement is unresolved.
+
+**Advance** means rehearse next. **Develop further** asks for a specific uncertainty to be resolved first. **Combine** suggests a comparison with a related idea. **Hold** flags an obstacle. All four decisions retain the physical hold.""")
+    return page("Which gesture would you miss?", "Compare three proposed sets by hand movement, width and assembly uncertainty.", "\n\n".join(sections))
+
+
+def research(candidates):
+    sections = [f"""[Prototype]({BASE}) · [Compare shortlists]({GUIDE}) · [Current module usage](/docs/project/catalog/)
+
+## Follow a proposed part
+
+Open an example to see its grouped bill of materials filtered to one line. Expand that line to check instance IDs, tolerance, rating, assembly rationale, unresolved fields and dated evidence. Choose the MPN to search across versions. A search includes partial matches. Use the exact route and the quantity in its version column for accounting.
+
+{STATUS} These 150 manufacturer, package and supplier combinations cover 120 full ordering strings. Of those, 57 appear in both the inventory and current designs, 34 only in current designs and 29 in neither. Even a familiar part can have an unresolved assembly route. No stock, price or substitution is assumed.
+
+[Candidate details]({DATA}candidates.csv) · [Exact quantities per option]({DATA}where-used.csv) · [Open fields and next checks]({DATA}gaps.csv) · [Reuse by study]({DATA}reuse.csv)
+
+### Test the identity before reusing it
+
+- **One device, two suppliers.** DAC80502DRXT appears as C2861168 and 296-DAC80502DRXTTR-ND. Keep DRXR separate. Review capture in [P012]({BASE}p012/) and settling in [P069]({BASE}p069/) independently.
+- **Missing code.** SSI2164S-TU in [P026]({BASE}p026/) still needs an exact tube label, supplier code and service decision. Retain the counted packages. A different 2164 designation cannot resolve those fields.
+- **Installed device and socket.** In [P038]({BASE}p038/) check the programmed NOISE2 label, insertion direction and power-up current separately from the socket. A service that fits the socket leaves the installation question open.
+- **A branch changes the research.** [P011-B]({address('P011-B', '&part=AD734ANZ')}) introduces AD734ANZ. Confirm the N-14 package and supplier reference before evaluating divider error.
+
+## Candidate register
+
+| Manufacturer and MPN | Package | Supplier and code | Example | Open fields |
+| --- | --- | --- | --- | --- |"""]
+    for r in sorted(candidates, key=lambda r: (r["manufacturer"], r["mpn"], r["route"])):
+        mpn, k, line = r["mpn"], r["example_version"], r["example_line"]
+        gaps = ", ".join(json.loads(r["open_fields"])) or "No declared gap"
+        sections.append(f"| {text(r['manufacturer'])} [{text(mpn)}]({BASE}?component={quote(mpn, safe='')}) | "
+                        f"{text(r['package'])} | {text(r['supplier'])} {text(r['order_code'] or 'Unresolved')} | "
+                        f"[{k} · {line}]({address(k, '&part=' + quote(line))}) | {text(gaps)} |")
+    return page("Prototype parts", "Check the evidence for a proposed use and trace it to the individual instrument.", "\n".join(sections))

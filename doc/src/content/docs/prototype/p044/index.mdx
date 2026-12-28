@@ -1,0 +1,327 @@
+---
+title: "P044 · Spectral Imprint"
+description: "Patch speech and sustained noise. Lower LOWMID as HIMID comes up, then move SHIFT one band."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P089 · Spectral Balance](/docs/prototype/p089/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P044-Core
+
+Patch speech and sustained noise. Lower LOWMID as HIMID comes up, then move SHIFT one band.
+
+Patch spoken syllables to VOICE and steady noise to CARR. Start with a quick ATTACK, short DECAY and SHIFT at its click. Listen to OUT as LOWMID falls and HIMID rises. Then step SHIFT upward.
+
+Use Core for a live articulation transfer. Unlike HOLD it always follows the speaker. Broad overlap and the attack threshold can bury quiet consonants.
+
+[Compact · 9 HP](/prototype-data/P044-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P044-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P044-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P044-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P044-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P044-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P044-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P044-Core-Play-print.svg)
+
+Preferred front · Compact. 352 proposed fitted parts. [Expanded CSV](/prototype-data/P044-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P044-Core.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference plus 5 V logic
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Decode band direction and sampling** · Choose a single adjacent destination. Unfilled outer band stays closed.
+- **Transfer four contours onto an independent carrier** · Separate voice and carrier with corresponding filters. Detect positive peaks, smooth each, scale with the fader, map to a destination and servo its gain. SHIFT has a central direct zone. Clockwise sends contour n to carrier n+1. Counterclockwise selects n−1.
+
+[Compare P044-Core with the other versions](/docs/prototype/p044/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Four envelopes articulate a carrier if adjacent bands read independently.
+
+**Risk** · Loaded middle filters may overlap enough to erase the intended articulation.
+
+**Cable path** · Patch the foot left to right. Drop leads below the bank so neither hand crosses a plug. VOICE → CARR → ENV → OUT.
+
+**Next rehearsal** · Fill both source sockets. Read the two middle names aloud, pull LOWMID fully down and push HIMID fully up. Reject merged names, moved BASS or AIR, or an apparent change in ENV caused solely by SHIFT.
+
+#### P044-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ATTACK, DECAY, SHIFT, BASS, LOWMID, HIMID, AIR, VOICE, CARR<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>contour1, contour2, contour3, contour4<small>buffered returns</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, ENV<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>UPPER LOWER rising1…4<small>5 V logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN STOP allow1…4 DIRECT<small>switch commands</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | logic supply |
+| rack.GND | hands.GND | GND | logic supply |
+| hands.ATTACK | path.ATTACK | ATTACK | buffered input or wiper |
+| hands.DECAY | path.DECAY | DECAY | buffered input or wiper |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered input or wiper |
+| hands.BASS | path.BASS | BASS | buffered input or wiper |
+| hands.LOWMID | path.LOWMID | LOWMID | buffered input or wiper |
+| hands.HIMID | path.HIMID | HIMID | buffered input or wiper |
+| hands.AIR | path.AIR | AIR | buffered input or wiper |
+| hands.VOICE | path.VOICE | VOICE | buffered input or wiper |
+| hands.CARR | path.CARR | CARR | buffered input or wiper |
+| path.contour1 | hands.contour1 | contour1 | buffered returns |
+| path.contour2 | hands.contour2 | contour2 | buffered returns |
+| path.contour3 | hands.contour3 | contour3 | buffered returns |
+| path.contour4 | hands.contour4 | contour4 | buffered returns |
+| path.OUT | send.OUT | OUT | pre-driver |
+| path.ENV | send.ENV | ENV | pre-driver |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.UPPER LOWER rising1…4 | time.UPPER LOWER rising1…4 | UPPER LOWER rising1…4 | 5 V logic |
+| time.RUN STOP allow1…4 DIRECT | path.RUN STOP allow1…4 DIRECT | RUN STOP allow1…4 DIRECT | switch commands |
+
+#### P044-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Negative half-cycle** · (11.3/51 − 3/100)/(2/51 + 1/100 + 1/3000) = 3.86624 V at +. Each band at −3 V, nominal resistors, ideal enabled switch
+- **Zero-store turn-on** · (11.3/51)/(2/51 + 1/100) × 100/3000 = 0.15007 V voice. Deliberate input threshold above silence. Weak attacks can be missed
+- **Startup discharge** · 6.91 × 1.865 kΩ × 1.1 µF = 14.17587 ms. 0.1% at 350 Ω assumed switch resistance, qualify STOP width separately
+- **Isolated band corners** · 1/(2π × 100 kΩ × 10 nF) = 159.155 Hz. Other isolated poles 723 and 3386 Hz, buffered middle poles
+- **Fast charge** · (350 Ω + 2.55 kΩ ∥ 100 kΩ) × 1 µF = 2.8366 ms. 350 Ω assumed switch, continuously enabled, ignore concurrent bleed
+- **Low band injection** · 3 × (3/5) × 20/51 = 0.70588 V peak. 3 V held peak and 3 V corresponding carrier before overlap or loading
+- **Comparator dividers** · 8 × 12 V / 50.949 kΩ = 1.88424 mA. Round up to 2 mA for eight VCC arms, ignoring the positive sense voltages
+- **Positive reference** · 4 × .625 + 2 × .063 + 1 × 1.25 + 1.1 = 4.976 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 4 × 2.31 = 9.24 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · 9 + 9 × .53 + gate allowance = 13.77 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 44.45 + 9.24 + 4.976 + 1.2 + 13.77 + 5 + 6 + 2 = 86.636 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages, drive reserve and sense arms
+- **Negative rail** · 44.45 + 8 = 52.45 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 9.364 mA. Continuous screen only. Recheck hot PTC resistance and combined faults
+
+### P044-A
+
+Open BASS and listen for high noise shaped by a low burst when FLIP is thrown.
+
+Play low bursts at VOICE against broadband CARR. Set ATTACK short and DECAY long enough to hear the tail. Centre SHIFT and raise BASS alone. At low monitoring level compare NORM with FLIP, then raise SHIFT.
+
+Keep A for contrary motion across the whole spectrum. Core’s adjacent shift cannot send the first band to the fourth. Check switching clicks and destination bleed.
+
+[Compact · 9 HP](/prototype-data/P044-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P044-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P044-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P044-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P044-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P044-A-Play-plugged.svg) · [Cutouts](/prototype-data/P044-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P044-A-Play-print.svg)
+
+Preferred front · Compact. 370 proposed fitted parts. [Expanded CSV](/prototype-data/P044-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P044-A.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference plus 5 V logic
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Decode band direction and sampling** · Choose a single adjacent destination. Unfilled outer band stays closed.
+- **Transfer four contours onto an independent carrier** · Separate voice and carrier with corresponding filters. Detect positive peaks, smooth each, scale with the fader, map to a destination and servo its gain. NORM uses direct order. FLIP sends 1→4, 2→3, 3→2 and 4→1 before the adjacent shift. ENV remains in source order.
+
+[Compare P044-A with the other versions](/docs/prototype/p044/?variant=A&compare=variants&view=plugged)
+
+**Advance** · A reversed spectrum turns a low beat into a bright rhythmic answer.
+
+**Risk** · Direction changes can momentarily join two charged outputs.
+
+**Cable path** · Patch the foot left to right. Drop leads below the bank so neither hand crosses a plug. VOICE → CARR → ENV → OUT.
+
+**Next rehearsal** · Connect both sources and ENV. In each lever state, lower LOWMID and raise HIMID together while holding the outer settings by eye. Reject ambiguous state text, a bumped outer control or a reversal that moves the fader identities.
+
+#### P044-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ATTACK, DECAY, SHIFT, BASS, LOWMID, HIMID, AIR, VOICE, CARR<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FLIP<small>5 V state</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>contour1, contour2, contour3, contour4<small>buffered returns</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, ENV<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>UPPER LOWER rising1…4 FLIP<small>5 V logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN STOP allow1…4 DIRECT notFLIP<small>switch commands</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | logic supply |
+| rack.GND | hands.GND | GND | logic supply |
+| hands.ATTACK | path.ATTACK | ATTACK | buffered input or wiper |
+| hands.DECAY | path.DECAY | DECAY | buffered input or wiper |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered input or wiper |
+| hands.BASS | path.BASS | BASS | buffered input or wiper |
+| hands.LOWMID | path.LOWMID | LOWMID | buffered input or wiper |
+| hands.HIMID | path.HIMID | HIMID | buffered input or wiper |
+| hands.AIR | path.AIR | AIR | buffered input or wiper |
+| hands.VOICE | path.VOICE | VOICE | buffered input or wiper |
+| hands.CARR | path.CARR | CARR | buffered input or wiper |
+| hands.FLIP | path.FLIP | FLIP | 5 V state |
+| path.contour1 | hands.contour1 | contour1 | buffered returns |
+| path.contour2 | hands.contour2 | contour2 | buffered returns |
+| path.contour3 | hands.contour3 | contour3 | buffered returns |
+| path.contour4 | hands.contour4 | contour4 | buffered returns |
+| path.OUT | send.OUT | OUT | pre-driver |
+| path.ENV | send.ENV | ENV | pre-driver |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.UPPER LOWER rising1…4 FLIP | time.UPPER LOWER rising1…4 FLIP | UPPER LOWER rising1…4 FLIP | 5 V logic |
+| time.RUN STOP allow1…4 DIRECT notFLIP | path.RUN STOP allow1…4 DIRECT notFLIP | RUN STOP allow1…4 DIRECT notFLIP | switch commands |
+
+#### P044-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Reversed bass** · 5 − 1 = 4 carrier band. Direct SHIFT, FLIP held and lowest envelope alone
+- **Negative half-cycle** · (11.3/51 − 3/100)/(2/51 + 1/100 + 1/3000) = 3.86624 V at +. Each band at −3 V, nominal resistors, ideal enabled switch
+- **Zero-store turn-on** · (11.3/51)/(2/51 + 1/100) × 100/3000 = 0.15007 V voice. Deliberate input threshold above silence. Weak attacks can be missed
+- **Startup discharge** · 6.91 × 1.865 kΩ × 1.1 µF = 14.17587 ms. 0.1% at 350 Ω assumed switch resistance, qualify STOP width separately
+- **Isolated band corners** · 1/(2π × 100 kΩ × 10 nF) = 159.155 Hz. Other isolated poles 723 and 3386 Hz, buffered middle poles
+- **Fast charge** · (350 Ω + 2.55 kΩ ∥ 100 kΩ) × 1 µF = 2.8366 ms. 350 Ω assumed switch, continuously enabled, ignore concurrent bleed
+- **Low band injection** · 3 × (3/5) × 20/51 = 0.70588 V peak. 3 V held peak and 3 V corresponding carrier before overlap or loading
+- **Comparator dividers** · 8 × 12 V / 50.949 kΩ = 1.88424 mA. Round up to 2 mA for eight VCC arms, ignoring the positive sense voltages
+- **Positive reference** · 4 × .625 + 2 × .063 + 1 × 1.25 + 1.1 = 4.976 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 4 × 2.31 = 9.24 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · 9 + 9 × .53 + gate allowance = 13.77 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 44.55 + 9.24 + 4.976 + 1.2 + 13.77 + 5 + 6 + 2 = 86.736 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages, drive reserve and sense arms
+- **Negative rail** · 44.55 + 8 = 52.55 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 9.264 mA. Continuous screen only. Recheck hot PTC resistance and combined faults
+
+### P044-B
+
+Catch a vowel with HOLD, remove VOICE and carve the captured spectrum with the faders.
+
+Start HOLD low. Feed VOICE a sustained vowel and CARR a saw chord. Set response by ear, centre SHIFT and lift HOLD to 5 V. Stop speaking, trade LOWMID for HIMID, then release the gate.
+
+Choose B for carving a still frame. Core loses the sound as the voice decays. Hold duration remains conditional on leakage and acquisition.
+
+[Compact · 9 HP](/prototype-data/P044-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P044-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P044-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P044-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P044-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P044-B-Play-plugged.svg) · [Cutouts](/prototype-data/P044-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P044-B-Play-print.svg)
+
+Preferred front · Compact. 388 proposed fitted parts. [Expanded CSV](/prototype-data/P044-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P044-B.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference plus 5 V logic
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Decode band direction and sampling** · Choose a single adjacent destination. Unfilled outer band stays closed.
+- **Transfer four contours onto an independent carrier** · Separate voice and carrier with corresponding filters. Detect positive peaks, smooth each, scale with the fader, map to a destination and servo its gain. STOP clears memory. Low tracks live followers, high opens all four switches. Live followers keep running. Starting high retains zero until release.
+
+[Compare P044-B with the other versions](/docs/prototype/p044/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Frozen colour depends on the four holds ageing together.
+
+**Risk** · Leakage and charge injection disturb weak consonants first.
+
+**Cable path** · Patch the four lower sockets first. Feed the gate lead between the two inputs and away from SHIFT. Read the gate first, then the foot. HOLD → VOICE → CARR → ENV → OUT.
+
+**Next rehearsal** · Fit VOICE, CARR and HOLD. While high, take LOWMID to minimum and HIMID to maximum. Reject movement at either outer band or a gate mistaken for ENV. Watch for a drooping held shape during one warm second.
+
+#### P044-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, CREF, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ATTACK, DECAY, SHIFT, BASS, LOWMID, HIMID, AIR, VOICE, CARR<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOLD<small>5 V state</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>contour1, contour2, contour3, contour4<small>buffered returns</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, ENV<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>UPPER LOWER rising1…4 HOLD<small>5 V logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN STOP allow1…4 DIRECT TRACK<small>switch commands</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | logic supply |
+| rack.CREF | hands.CREF | CREF | logic supply |
+| rack.GND | hands.GND | GND | logic supply |
+| hands.ATTACK | path.ATTACK | ATTACK | buffered input or wiper |
+| hands.DECAY | path.DECAY | DECAY | buffered input or wiper |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered input or wiper |
+| hands.BASS | path.BASS | BASS | buffered input or wiper |
+| hands.LOWMID | path.LOWMID | LOWMID | buffered input or wiper |
+| hands.HIMID | path.HIMID | HIMID | buffered input or wiper |
+| hands.AIR | path.AIR | AIR | buffered input or wiper |
+| hands.VOICE | path.VOICE | VOICE | buffered input or wiper |
+| hands.CARR | path.CARR | CARR | buffered input or wiper |
+| hands.HOLD | path.HOLD | HOLD | 5 V state |
+| path.contour1 | hands.contour1 | contour1 | buffered returns |
+| path.contour2 | hands.contour2 | contour2 | buffered returns |
+| path.contour3 | hands.contour3 | contour3 | buffered returns |
+| path.contour4 | hands.contour4 | contour4 | buffered returns |
+| path.OUT | send.OUT | OUT | pre-driver |
+| path.ENV | send.ENV | ENV | pre-driver |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.UPPER LOWER rising1…4 HOLD | time.UPPER LOWER rising1…4 HOLD | UPPER LOWER rising1…4 HOLD | 5 V logic |
+| time.RUN STOP allow1…4 DIRECT TRACK | path.RUN STOP allow1…4 DIRECT TRACK | RUN STOP allow1…4 DIRECT TRACK | switch commands |
+
+#### P044-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Negative half-cycle** · (11.3/51 − 3/100)/(2/51 + 1/100 + 1/3000) = 3.86624 V at +. Each band at −3 V, nominal resistors, ideal enabled switch
+- **Zero-store turn-on** · (11.3/51)/(2/51 + 1/100) × 100/3000 = 0.15007 V voice. Deliberate input threshold above silence. Weak attacks can be missed
+- **Startup discharge** · 6.91 × 1.865 kΩ × 1.1 µF = 14.17587 ms. 0.1% at 350 Ω assumed switch resistance, qualify STOP width separately
+- **Isolated band corners** · 1/(2π × 100 kΩ × 10 nF) = 159.155 Hz. Other isolated poles 723 and 3386 Hz, buffered middle poles
+- **Fast charge** · (350 Ω + 2.55 kΩ ∥ 100 kΩ) × 1 µF = 2.8366 ms. 350 Ω assumed switch, continuously enabled, ignore concurrent bleed
+- **Low band injection** · 3 × (3/5) × 20/51 = 0.70588 V peak. 3 V held peak and 3 V corresponding carrier before overlap or loading
+- **Hold droop** · 1.18 nA × 1 s / 95 nF = 12.421 mV. Conditional room leakage only, exclude board contamination
+- **Comparator dividers** · 8 × 12 V / 50.949 kΩ = 1.88424 mA. Round up to 2 mA for eight VCC arms, ignoring the positive sense voltages
+- **Positive reference** · 4 × .625 + 2 × .063 + 1 × 1.25 + 1.1 = 4.976 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 4 × 2.31 = 9.24 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · 9 + 9 × .53 + gate allowance = 14.9 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 45.55 + 9.24 + 4.976 + 1.2 + 14.9 + 6 + 6 + 2 = 89.866 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages, drive reserve and sense arms
+- **Negative rail** · 45.55 + 8 = 53.55 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 6.134 mA. Continuous screen only. Recheck hot PTC resistance and combined faults

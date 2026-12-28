@@ -1,0 +1,427 @@
+---
+title: "P040 · Unequal Clipping"
+description: "Patch CLIP and CUT. Send a 3 V peak sine. Put BOTTOM at its deepest limit and TOP halfway, then raise DRIVE while leaving KNEE hard and OFFSET centred."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P045 · Slope Distortion](/docs/prototype/p045/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P040-Core
+
+Patch CLIP and CUT. Send a 3 V peak sine. Put BOTTOM at its deepest limit and TOP halfway, then raise DRIVE while leaving KNEE hard and OFFSET centred.
+
+Set OFFSET at zero and KNEE hard. Park BOTTOM fully up for −5 V and TOP halfway for +3 V. Lift DRIVE toward 1.5×. On a 3 V peak sine expect the positive crest alone to lose 1.5 V. Compare CLIP to CUT, then soften KNEE to hear rounding enter CUT before the stops.
+
+Keep for independent half cycles. A in LINK would force the negative side to follow TOP.
+
+[Compact · 8 HP](/prototype-data/P040-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P040-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P040-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P040-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P040-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P040-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P040-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P040-Core-Play-print.svg)
+
+Preferred front · Compact. 146 proposed fitted parts. [Expanded CSV](/prototype-data/P040-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P040-Core.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Set drive and DC** · Drive both half cycles, then translate by OFFSET
+- **Set positive and negative limits** · Map fader ends to magnitudes of 1 to 5 V
+- **Round before limiting** · Crossfade raw and diode-compressed drive
+- **Enforce independent stops** · Select the lesser of KNEE and ceiling, then the greater of that and floor
+- **Separate lost peaks** · CUT = driven input minus the clamped signal, always before post gain or return
+
+[Compare P040-Core with the other versions](/docs/prototype/p040/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Separating shaved peaks makes asymmetry easy to hear and adjust.
+
+**Risk** · Inactive clamp saturation delays handover.
+
+**Cable path** · Drop IN left of CLIP. Drop D-CV right of CUT. Read the straight leads from left to right — IN, CLIP, CUT, D-CV.
+
+**Next rehearsal** · Cable both outputs. Fail if the DRIVE stroke shifts BOTTOM or the clamp hangs after a large crest. Lower drive and check CUT approaches zero with hard knee and no clipping.
+
+#### P040-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>push</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>limits</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>knee</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>shave</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>residual</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>push</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF<small>analog</small></span><span><strong>limits</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>IN, D-CV, DRIVE, OFFSET<small>analog</small></span><span><strong>push</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>push</strong><small>engine · analog</small></span><span>driven<small>analog</small></span><span><strong>knee</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>push</strong><small>engine · analog</small></span><span>driven<small>analog</small></span><span><strong>residual</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>TOP, BOTTOM<small>analog</small></span><span><strong>limits</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>limits</strong><small>engine · analog</small></span><span>ceiling, floor<small>analog</small></span><span><strong>shave</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>knee</strong><small>engine · analog</small></span><span>driven, soft<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>KNEE<small>analog</small></span><span><strong>knee</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>knee</strong><small>engine · analog</small></span><span>KNEE<small>analog</small></span><span><strong>shave</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>shave</strong><small>engine · analog</small></span><span>hard<small>analog</small></span><span><strong>residual</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>residual</strong><small>engine · analog</small></span><span>hard, CUT<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.VCC | push.VCC | VCC | power |
+| rack.VEE | push.VEE | VEE | power |
+| rack.GND | push.GND | GND | power |
+| rack.VCC | limits.VCC | VCC | power |
+| rack.VEE | limits.VEE | VEE | power |
+| rack.GND | limits.GND | GND | power |
+| rack.VCC | knee.VCC | VCC | power |
+| rack.VEE | knee.VEE | VEE | power |
+| rack.GND | knee.GND | GND | power |
+| rack.VCC | shave.VCC | VCC | power |
+| rack.VEE | shave.VEE | VEE | power |
+| rack.GND | shave.GND | GND | power |
+| rack.VCC | residual.VCC | VCC | power |
+| rack.VEE | residual.VEE | VEE | power |
+| rack.GND | residual.GND | GND | power |
+| rack.-REF | push.-REF | -REF | analog |
+| rack.+REF | limits.+REF | +REF | analog |
+| face.IN | push.IN | IN | analog |
+| face.D-CV | push.D-CV | D-CV | analog |
+| face.DRIVE | push.DRIVE | DRIVE | analog |
+| face.OFFSET | push.OFFSET | OFFSET | analog |
+| push.driven | knee.driven | driven | analog |
+| push.driven | residual.driven | driven | analog |
+| face.TOP | limits.TOP | TOP | analog |
+| face.BOTTOM | limits.BOTTOM | BOTTOM | analog |
+| limits.ceiling | shave.ceiling | ceiling | analog |
+| limits.floor | shave.floor | floor | analog |
+| knee.driven | face.driven | driven | analog |
+| knee.soft | face.soft | soft | analog |
+| face.KNEE | knee.KNEE | KNEE | analog |
+| knee.KNEE | shave.KNEE | KNEE | analog |
+| shave.hard | residual.hard | hard | analog |
+| residual.hard | face.hard | hard | analog |
+| residual.CUT | face.CUT | CUT | analog |
+
+#### P040-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Positive turn-on angle** · asin(3/4.5) = 41.8103 degrees. hard branch, unbiased
+- **Peak cut** · 4.5 − 3 = 1.5 V. same instant as positive peak
+- **Highest driven magnitude** · 3 × 10^(0.24/0.66) + 1 = 7.930389 V. maximum positive offset, drive and CV
+- **MIN pull to +12** · (12 + 9) / 21.78 = 0.964187 mA. MIN follows −9 V at the worst pull corner
+- **MAX pull to −12** · (12 + 5.1) / 21.78 = 0.785124 mA. MAX can reach the high stop at +5.1 V
+- **Standby per bus** · (9 + 5.1) / 21.78 = 0.647383 mA. One losing branch per bus, active feedback error included in reserve
+- **MIN winner sink** · (21 + 14.1) / 21.78 = 1.61157 mA. Upper pull plus standby
+- **MAX winner source** · (17.1 + 14.1) / 21.78 = 1.432507 mA. Independent extrema deliberately summed
+- **Clamp supply reserve** · round up (35.1 + 31.2) / 21.78 = 3.1 mA. Added to each rail beyond the ordinary 10 mA drive reserve
+- **Positive rail** · 53 + 1.2 + 3.788 + 7.05 + 10 + 3.1 = 78.14 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 53 + 1.25 + 0 + 10 + 3.1 = 67.35 mA. Proposed package and load envelope in the electrical study, no short
+
+### P040-A
+
+Patch CLIP and CUT. Send a 3 V peak sine. Put BOTTOM at its deepest limit and TOP halfway, then raise DRIVE while leaving KNEE hard and OFFSET centred. Engage LINK. Lower BOTTOM to remove makeup without moving either threshold.
+
+Begin in SPLIT with hard KNEE, centred OFFSET and a high BOTTOM. Raise DRIVE against a halfway TOP. Switch to LINK and lower BOTTOM. Both onsets should now follow TOP. BOTTOM changes CLIP makeup alone. Monitor CUT for an unchanged residual as makeup falls.
+
+Hold for current and switching. Retain for matching the loudness of symmetric clipping without a separate gain hand on Core.
+
+[Compact · 8 HP](/prototype-data/P040-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P040-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P040-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P040-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P040-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P040-A-Play-plugged.svg) · [Cutouts](/prototype-data/P040-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P040-A-Play-print.svg)
+
+Preferred front · Compact. 190 proposed fitted parts. [Expanded CSV](/prototype-data/P040-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P040-A.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Set drive and DC** · Drive both half cycles, then translate by OFFSET
+- **Set positive and negative limits** · Map fader ends to magnitudes of 1 to 5 V
+- **Round before limiting** · Crossfade raw and diode-compressed drive
+- **Enforce independent stops** · Select the lesser of KNEE and ceiling, then the greater of that and floor
+- **Separate lost peaks** · CUT = driven input minus the clamped signal, always before post gain or return
+
+[Compare P040-A with the other versions](/docs/prototype/p040/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · LINK changes the BOTTOM fader from negative threshold to makeup gain. Check for a level jump as TOP takes over both limits.
+
+**Risk** · Bottom motion still moves the negative onset in LINK.
+
+**Cable path** · Drop IN left of CLIP. Drop D-CV right of CUT. Read the straight leads from left to right — IN, CLIP, CUT, D-CV.
+
+**Next rehearsal** · Patch CLIP and CUT. Fail if DRIVE knocks BOTTOM, a linked BOTTOM changes the floor or bounce restores SPLIT. Check the level jump before comparing by ear.
+
+#### P040-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>push</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>power</small></span><span><strong>limits</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>knee</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>shave</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>residual</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>push</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF<small>analog</small></span><span><strong>limits</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>IN, D-CV, DRIVE, OFFSET<small>analog</small></span><span><strong>push</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>push</strong><small>engine · analog</small></span><span>driven<small>analog</small></span><span><strong>knee</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>push</strong><small>engine · analog</small></span><span>driven<small>analog</small></span><span><strong>residual</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>TOP, BOTTOM<small>analog</small></span><span><strong>limits</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>LINK<small>logic</small></span><span><strong>limits</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>limits</strong><small>engine · mixed</small></span><span>split, linked<small>logic</small></span><span><strong>residual</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>limits</strong><small>engine · mixed</small></span><span>BOTTOM<small>analog</small></span><span><strong>residual</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>limits</strong><small>engine · mixed</small></span><span>ceiling, chosenOut<small>analog</small></span><span><strong>shave</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>knee</strong><small>engine · analog</small></span><span>driven, soft<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>KNEE<small>analog</small></span><span><strong>knee</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>knee</strong><small>engine · analog</small></span><span>KNEE<small>analog</small></span><span><strong>shave</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>shave</strong><small>engine · analog</small></span><span>hard<small>analog</small></span><span><strong>residual</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>residual</strong><small>engine · mixed</small></span><span>postOut, CUT<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.VCC | push.VCC | VCC | power |
+| rack.VEE | push.VEE | VEE | power |
+| rack.GND | push.GND | GND | power |
+| rack.VCC | limits.VCC | VCC | power |
+| rack.VEE | limits.VEE | VEE | power |
+| rack.GND | limits.GND | GND | power |
+| rack.VCC | knee.VCC | VCC | power |
+| rack.VEE | knee.VEE | VEE | power |
+| rack.GND | knee.GND | GND | power |
+| rack.VCC | shave.VCC | VCC | power |
+| rack.VEE | shave.VEE | VEE | power |
+| rack.GND | shave.GND | GND | power |
+| rack.VCC | residual.VCC | VCC | power |
+| rack.VEE | residual.VEE | VEE | power |
+| rack.GND | residual.GND | GND | power |
+| rack.-REF | push.-REF | -REF | analog |
+| rack.+REF | limits.+REF | +REF | analog |
+| face.IN | push.IN | IN | analog |
+| face.D-CV | push.D-CV | D-CV | analog |
+| face.DRIVE | push.DRIVE | DRIVE | analog |
+| face.OFFSET | push.OFFSET | OFFSET | analog |
+| push.driven | knee.driven | driven | analog |
+| push.driven | residual.driven | driven | analog |
+| face.TOP | limits.TOP | TOP | analog |
+| face.BOTTOM | limits.BOTTOM | BOTTOM | analog |
+| rack.5V | face.5V | 5V | power |
+| face.LINK | limits.LINK | LINK | logic |
+| rack.5V | limits.5V | 5V | power |
+| limits.split | residual.split | split | logic |
+| limits.linked | residual.linked | linked | logic |
+| limits.BOTTOM | residual.BOTTOM | BOTTOM | analog |
+| limits.ceiling | shave.ceiling | ceiling | analog |
+| limits.chosenOut | shave.chosenOut | chosenOut | analog |
+| knee.driven | face.driven | driven | analog |
+| knee.soft | face.soft | soft | analog |
+| face.KNEE | knee.KNEE | KNEE | analog |
+| knee.KNEE | shave.KNEE | KNEE | analog |
+| shave.hard | residual.hard | hard | analog |
+| residual.postOut | face.postOut | postOut | analog |
+| residual.CUT | face.CUT | CUT | analog |
+
+#### P040-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Positive turn-on angle** · asin(3/4.5) = 41.8103 degrees. hard branch, unbiased
+- **Peak cut** · 4.5 − 3 = 1.5 V. same instant as positive peak
+- **Highest driven magnitude** · 3 × 10^(0.24/0.66) + 1 = 7.930389 V. maximum positive offset, drive and CV
+- **MIN pull to +12** · (12 + 9) / 21.78 = 0.964187 mA. MIN follows −9 V at the worst pull corner
+- **MAX pull to −12** · (12 + 5.1) / 21.78 = 0.785124 mA. MAX can reach the high stop at +5.1 V
+- **Standby per bus** · (9 + 5.1) / 21.78 = 0.647383 mA. One losing branch per bus, active feedback error included in reserve
+- **MIN winner sink** · (21 + 14.1) / 21.78 = 1.61157 mA. Upper pull plus standby
+- **MAX winner source** · (17.1 + 14.1) / 21.78 = 1.432507 mA. Independent extrema deliberately summed
+- **Clamp supply reserve** · round up (35.1 + 31.2) / 21.78 = 3.1 mA. Added to each rail beyond the ordinary 10 mA drive reserve
+- **LINK high floor** · 4.75 × 9.90 / 10.901 − 0.005 = 4.308824 V. Logic-powered throw, minimum pull-down and 5 mV leakage budget
+- **LINK open ceiling** · 2 µA × (10.10 + 1.001) kΩ = 0.022202 V. Both Schmitt inputs counted, compare with 0.9 V low threshold
+- **Largest linked output** · 5 × 10^(0.1/0.66) = 7.087371 V peak. neglect switch loss
+- **Guaranteed resistor load floor** · 4750 / (4400 × 1.01) = 1.068857 mA. Within the regulated window. Even at 1 mA the load line is below 4.75 V.
+- **Preload ceiling** · 5250 / (4400 × 0.99) = 1.205234 mA. Steady 5.25 V
+- **Logic output allowance** · 1.21 + 0 × 1.13 + 0 × 0.18 + 1 × 2.76 + 0 × 10 + 3 = 6.97 mA. Bleed, collector pulls, divider, LINK overlap, noise and logic reserve. No noise source.
+- **Logic feed sum** · 6.97 + 9 = 15.97 mA. Includes bias allowance. Reserve 22 mA at VCC.
+- **Regulator input floor** · 11.3 − 22 × 50.5 / 1000 = 10.189 V. Both feed arms present
+- **Per feed resistor ceiling** · (22 × 0.0505)² / 99 × 1000 = 12.467889 mW. Two 100 Ω arms, ±1%, steady screen
+- **Regulator power ceiling** · 12 × 22 = 264 mW. Conservative full input power
+- **Regulator junction screen** · 50 + 115 × 0.012 × 22 = 80.36 °C. At 50 °C ambient using SOIC estimate, check local heating
+- **Positive rail** · 65.1 + 23.2 + 3.788 + 7.05 + 10 + 3.1 = 112.24 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 65.1 + 1.25 + 0 + 10 + 3.1 = 79.45 mA. Proposed package and load envelope in the electrical study, no short
+
+### P040-B
+
+Patch CLIP and CUT. Send a 3 V peak sine. Put BOTTOM at its deepest limit and TOP halfway, then raise DRIVE while leaving KNEE hard and OFFSET centred. Patch a treated CUT into RETURN and fade it back with ADD. Try a straight cable as the first treatment.
+
+Set hard KNEE and zero OFFSET. Park BOTTOM high, TOP halfway and ADD down. Raise DRIVE. Start with a direct CUT to RETURN cable at reduced level, then try a filtered return. Keep RETURN within ±3 V. Raising ADD should bring a straight return toward the driven waveform on CLIP. A filtered return restores only the treated peaks. CUT should stay independent.
+
+Hold for current and feedback checks. Keep for replacing the missing crest in place, a path absent on Core.
+
+[Compact · 10 HP](/prototype-data/P040-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P040-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P040-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P040-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P040-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P040-B-Play-plugged.svg) · [Cutouts](/prototype-data/P040-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P040-B-Play-print.svg)
+
+Preferred front · Compact. 167 proposed fitted parts. [Expanded CSV](/prototype-data/P040-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P040-B.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Set drive and DC** · Drive both half cycles, then translate by OFFSET
+- **Set positive and negative limits** · Map fader ends to magnitudes of 1 to 5 V
+- **Round before limiting** · Crossfade raw and diode-compressed drive
+- **Enforce independent stops** · Select the lesser of KNEE and ceiling, then the greater of that and floor
+- **Separate lost peaks** · CUT = driven input minus the clamped signal, always before post gain or return
+
+[Compare P040-B with the other versions](/docs/prototype/p040/?variant=B&compare=variants&view=plugged)
+
+**Hold** · An outside return risks level surprises before the removed peaks are bounded.
+
+**Risk** · A misplaced residual sense turns the return into feedback.
+
+**Cable path** · Drop IN left of CLIP. Drop D-CV right of CUT. Drop RETURN right of D-CV. Read the straight leads from left to right — IN, CLIP, CUT, D-CV, RETURN.
+
+**Next rehearsal** · Monitor both outputs into high impedance. Fail if the RETURN loop catches ADD during DRIVE, BOTTOM shifts or the return feeds CUT and builds gain.
+
+#### P040-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>push</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>limits</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>knee</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>shave</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>residual</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>push</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF<small>analog</small></span><span><strong>limits</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>IN, D-CV, DRIVE, OFFSET<small>analog</small></span><span><strong>push</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>push</strong><small>engine · analog</small></span><span>driven<small>analog</small></span><span><strong>knee</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>push</strong><small>engine · analog</small></span><span>driven<small>analog</small></span><span><strong>residual</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>TOP, BOTTOM<small>analog</small></span><span><strong>limits</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>limits</strong><small>engine · analog</small></span><span>ceiling, floor<small>analog</small></span><span><strong>shave</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>knee</strong><small>engine · analog</small></span><span>driven, soft<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>KNEE<small>analog</small></span><span><strong>knee</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>knee</strong><small>engine · analog</small></span><span>KNEE<small>analog</small></span><span><strong>shave</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>shave</strong><small>engine · analog</small></span><span>hard<small>analog</small></span><span><strong>residual</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>ADD<small>analog</small></span><span><strong>residual</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>residual</strong><small>engine · analog</small></span><span>postOut, CUT<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.VCC | push.VCC | VCC | power |
+| rack.VEE | push.VEE | VEE | power |
+| rack.GND | push.GND | GND | power |
+| rack.VCC | limits.VCC | VCC | power |
+| rack.VEE | limits.VEE | VEE | power |
+| rack.GND | limits.GND | GND | power |
+| rack.VCC | knee.VCC | VCC | power |
+| rack.VEE | knee.VEE | VEE | power |
+| rack.GND | knee.GND | GND | power |
+| rack.VCC | shave.VCC | VCC | power |
+| rack.VEE | shave.VEE | VEE | power |
+| rack.GND | shave.GND | GND | power |
+| rack.VCC | residual.VCC | VCC | power |
+| rack.VEE | residual.VEE | VEE | power |
+| rack.GND | residual.GND | GND | power |
+| rack.-REF | push.-REF | -REF | analog |
+| rack.+REF | limits.+REF | +REF | analog |
+| face.IN | push.IN | IN | analog |
+| face.D-CV | push.D-CV | D-CV | analog |
+| face.DRIVE | push.DRIVE | DRIVE | analog |
+| face.OFFSET | push.OFFSET | OFFSET | analog |
+| push.driven | knee.driven | driven | analog |
+| push.driven | residual.driven | driven | analog |
+| face.TOP | limits.TOP | TOP | analog |
+| face.BOTTOM | limits.BOTTOM | BOTTOM | analog |
+| limits.ceiling | shave.ceiling | ceiling | analog |
+| limits.floor | shave.floor | floor | analog |
+| knee.driven | face.driven | driven | analog |
+| knee.soft | face.soft | soft | analog |
+| face.KNEE | knee.KNEE | KNEE | analog |
+| knee.KNEE | shave.KNEE | KNEE | analog |
+| shave.hard | residual.hard | hard | analog |
+| face.ADD | residual.ADD | ADD | analog |
+| residual.postOut | face.postOut | postOut | analog |
+| residual.CUT | face.CUT | CUT | analog |
+
+#### P040-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Positive turn-on angle** · asin(3/4.5) = 41.8103 degrees. hard branch, unbiased
+- **Peak cut** · 4.5 − 3 = 1.5 V. same instant as positive peak
+- **Highest driven magnitude** · 3 × 10^(0.24/0.66) + 1 = 7.930389 V. maximum positive offset, drive and CV
+- **MIN pull to +12** · (12 + 9) / 21.78 = 0.964187 mA. MIN follows −9 V at the worst pull corner
+- **MAX pull to −12** · (12 + 5.1) / 21.78 = 0.785124 mA. MAX can reach the high stop at +5.1 V
+- **Standby per bus** · (9 + 5.1) / 21.78 = 0.647383 mA. One losing branch per bus, active feedback error included in reserve
+- **MIN winner sink** · (21 + 14.1) / 21.78 = 1.61157 mA. Upper pull plus standby
+- **MAX winner source** · (17.1 + 14.1) / 21.78 = 1.432507 mA. Independent extrema deliberately summed
+- **Clamp supply reserve** · round up (35.1 + 31.2) / 21.78 = 3.1 mA. Added to each rail beyond the ordinary 10 mA drive reserve
+- **Returned peak** · 3 + 1.5 × 1000/1001.5 = 4.497753 V. direct CUT return at the worked peak
+- **Post-sum headroom** · 11.3 − (5+3) = 3.3 V. limit and treated return aligned
+- **Positive rail** · 71 + 1.2 + 3.788 + 11.25 + 10 + 3.1 = 100.34 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 71 + 1.25 + 4.2 + 10 + 3.1 = 89.55 mA. Proposed package and load envelope in the electrical study, no short

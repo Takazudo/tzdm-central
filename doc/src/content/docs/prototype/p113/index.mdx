@@ -1,0 +1,367 @@
+---
+title: "P113 · Patina"
+description: "Charge all four taps and stop the clock. Sweep only LOSS4 while a sustained chord is fading."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P003 · Voltage Canon](/docs/prototype/p003/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P113-Core
+
+Charge all four taps and stop the clock. Sweep only LOSS4 while a sustained chord is fading.
+
+Set LOSS1 high, LOSS4 low and the middle pair between them. Feed 4 V to IN and hold LOAD for four beats. Release LOAD and stop the clock. Watch CELL1 and CELL4 diverge, then restart and compare the filter on READ to the four taps. Glance at the lit LOSS slider for the READ address. All four memories keep leaking between visits.
+
+Keep as a decay study. Rank after checking whether leakage masks the slow end.
+
+[Compact · 9 HP](/prototype-data/P113-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P113-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P113-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P113-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P113-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P113-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P113-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P113-Core-Play-print.svg)
+
+Preferred front · Compact. 165 proposed fitted parts. [Expanded CSV](/prototype-data/P113-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P113-Core.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20 ms minimum period, high and low each ≥2 ms. A stopped clock retains the address.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Change one tail with LOAD patched
+- **Transfer the active signal** · Read four continuously fading taps
+- **Isolate cables** · CELL1–4 and READ
+
+[Compare P113-Core with the other versions](/docs/prototype/p113/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Age becomes timbre if intentional decay exceeds uncontrolled leakage.
+
+**Risk** · Dirt or follower bias dominates the longest tail.
+
+**Cable path** · Take the CELL cords down first. Bring the common LOAD cord out in front so it can be pulled without lifting a tap.
+
+**Next rehearsal** · Connect all four CELL leads and READ. Reinsert LOAD while moving LOSS4 to minimum beside stationary LOSS3. Reject a snag, a jump on three or tails that pause when CLK stops.
+
+#### P113-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN<small>buffered analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>CELL1–4 and READ<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>INIT<small>reset discharge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEEN<small>first visit latch</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4<small>5 V delayed make</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1–4<small>stage select</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>raw conditioned rise</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>LOAD<small>conditioned logic</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>CELL1–4<small>buffered taps</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LOSS1–4<small>local bleed targets</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND<small>return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack 5V | time 5V | 5V | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN | route IN | IN | buffered analog |
+| route CELL1–4 and READ | out CELL1–4 and READ | CELL1–4 and READ | analog or event |
+| time INIT | route INIT | INIT | reset discharge |
+| time SEEN | route SEEN | SEEN | first visit latch |
+| time L1 | hand L1 | L1 | 5 V delayed make |
+| time L2 | hand L2 | L2 | 5 V delayed make |
+| time L3 | hand L3 | L3 | 5 V delayed make |
+| time L4 | hand L4 | L4 | 5 V delayed make |
+| hand L1–4 | route L1–4 | L1–4 | stage select |
+| sense CLK | route CLK | CLK | raw conditioned rise |
+| sense LOAD | route LOAD | LOAD | conditioned logic |
+| route CELL1–4 | hand CELL1–4 | CELL1–4 | buffered taps |
+| hand LOSS1–4 | route LOSS1–4 | LOSS1–4 | local bleed targets |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+
+#### P113-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Worked visit** · 4 exp(−0.1 × 1/0.1) at full loss = 1.4715178 V. Ideal values for the patch below
+- **Positive rail** · 6×4 + 0.025×3 + 2 + 20 + 5 = 51.075 mA. Allocated ceilings in the electrical study, no continuous faults
+- **Negative magnitude** · 6×4 + 0.025×3 + 5 = 29.075 mA. Includes unused sections and load allowance
+- **Hot positive reserve** · 96 − positive demand − 12/1.485 = 36.8441919 mA. One grounded short, excludes inrush and capacitive peaks
+- **One output fault** · 24²/1485 = 0.3878788 W. Opposing rail fault, check 0.5 W derating
+- **Cable pole** · 1515 × 500 pF = 0.7575 µs. Fast path, verify full loop stability separately
+- **Break pulse** · 0.7 × 100 kΩ × 10 nF = 700 µs. Typical coefficient. Check 500–1000 µs and wrap before release
+- **Acquisition** · (1515 + 355) × 105 nF = 196.35 µs. 355 Ω provisional switch bound. At least 2 ms on-time
+- **Discharge** · (10100 + 355) × 105 nF = 1.097775 ms. Worst modeled reset pole. RST high ≥20 ms
+- **Half loss** · 1 MΩ × 100 nF / 0.5 = 200 ms. Ideal exponential. End resistance and leakage limit minimum loss
+- **Long tail error** · 2 nA / 95 nF = 21.05263 mV/s. Leakage scenario, separate from intended bleed
+
+### P113-A
+
+Leave LOAD high, then press all four tails down together with DRY. Release DRY into the still selected step.
+
+Feed 4 V and hold LOAD high. Stop on two. Send a high gate to DRY for 8 ms. Follow the four CELL traces as they drain. Release DRY, leave LOAD high briefly and listen for just the second tone to swell again on READ. Glance at the lit LOSS slider for the READ address. All four memories keep leaking between visits.
+
+Reserve for abrupt phrase endings. Verify that a held LOAD cannot mask the drain and that clearing does not advance the scan.
+
+[Compact · 9 HP](/prototype-data/P113-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P113-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P113-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P113-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P113-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P113-A-Play-plugged.svg) · [Cutouts](/prototype-data/P113-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P113-A-Play-print.svg)
+
+Preferred front · Compact. 173 proposed fitted parts. [Expanded CSV](/prototype-data/P113-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P113-A.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20 ms minimum period, high and low each ≥2 ms. A stopped clock retains the address.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Change one tail with LOAD patched
+- **Transfer the active signal** · Read four continuously fading taps
+- **Isolate cables** · CELL1–4 and READ
+
+[Compare P113-A with the other versions](/docs/prototype/p113/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare a global drain with the canon’s recirculation as opposite memory gestures.
+
+**Risk** · Competing charge and drain leave a pedestal on the selected lane.
+
+**Cable path** · Take the CELL cords down first. Bring the common LOAD cord out in front so it can be pulled without lifting a tap.
+
+**Next rehearsal** · Fit the tap bank and DRY. While DRY is high, reconnect LOAD and slide LOSS4 down without moving LOSS3. Reject a charged tap during the veto or a return on another address.
+
+#### P113-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN<small>buffered analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>CELL1–4 and READ<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>INIT<small>reset discharge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEEN<small>first visit latch</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4<small>5 V delayed make</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1–4<small>stage select</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>raw conditioned rise</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>LOAD, DRY<small>conditioned logic</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>CELL1–4<small>buffered taps</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LOSS1–4<small>local bleed targets</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND<small>return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack 5V | time 5V | 5V | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN | route IN | IN | buffered analog |
+| route CELL1–4 and READ | out CELL1–4 and READ | CELL1–4 and READ | analog or event |
+| time INIT | route INIT | INIT | reset discharge |
+| time SEEN | route SEEN | SEEN | first visit latch |
+| time L1 | hand L1 | L1 | 5 V delayed make |
+| time L2 | hand L2 | L2 | 5 V delayed make |
+| time L3 | hand L3 | L3 | 5 V delayed make |
+| time L4 | hand L4 | L4 | 5 V delayed make |
+| hand L1–4 | route L1–4 | L1–4 | stage select |
+| sense CLK | route CLK | CLK | raw conditioned rise |
+| sense LOAD | route LOAD | LOAD | conditioned logic |
+| sense DRY | route DRY | DRY | conditioned logic |
+| route CELL1–4 | hand CELL1–4 | CELL1–4 | buffered taps |
+| hand LOSS1–4 | route LOSS1–4 | LOSS1–4 | local bleed targets |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+
+#### P113-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Worked visit** · 4 exp(−0.008/(10455 × 105 nF)) upper estimate = 0.0027362 V. Ideal values for the patch below
+- **Positive rail** · 6×4 + 0.025×3 + 2 + 20 + 5 = 51.075 mA. Allocated ceilings in the electrical study, no continuous faults
+- **Negative magnitude** · 6×4 + 0.025×3 + 5 = 29.075 mA. Includes unused sections and load allowance
+- **Hot positive reserve** · 96 − positive demand − 12/1.485 = 36.8441919 mA. One grounded short, excludes inrush and capacitive peaks
+- **One output fault** · 24²/1485 = 0.3878788 W. Opposing rail fault, check 0.5 W derating
+- **Cable pole** · 1515 × 500 pF = 0.7575 µs. Fast path, verify full loop stability separately
+- **Break pulse** · 0.7 × 100 kΩ × 10 nF = 700 µs. Typical coefficient. Check 500–1000 µs and wrap before release
+- **Acquisition** · (1515 + 355) × 105 nF = 196.35 µs. 355 Ω provisional switch bound. At least 2 ms on-time
+- **Discharge** · (10100 + 355) × 105 nF = 1.097775 ms. Worst modeled reset pole. RST high ≥20 ms
+- **Half loss** · 1 MΩ × 100 nF / 0.5 = 200 ms. Ideal exponential. End resistance and leakage limit minimum loss
+- **Long tail error** · 2 nA / 95 nF = 21.05263 mV/s. Leakage scenario, separate from intended bleed
+
+### P113-B
+
+Send the four taps to individual voices and MEAN to the master VCA. Change the clock rate without reloading.
+
+Connect MEAN to the level of a drone and READ to its filter. From reset, load only one cell near 4 V and lower LOAD. Start with slow loss and raise LOSS4 on a later four-cell pass. Compare the smoother loudness fall with the stepped filter. Glance at the lit LOSS slider for the READ address. All four memories keep leaking between visits.
+
+Shortlist for linked dynamics. Check the average against four simultaneous tap readings with the clock parked.
+
+[Compact · 9 HP](/prototype-data/P113-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P113-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P113-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P113-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P113-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P113-B-Play-plugged.svg) · [Cutouts](/prototype-data/P113-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P113-B-Play-print.svg)
+
+Preferred front · Compact. 173 proposed fitted parts. [Expanded CSV](/prototype-data/P113-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P113-B.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20 ms minimum period, high and low each ≥2 ms. A stopped clock retains the address.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Change one tail with LOAD patched
+- **Transfer the active signal** · Read four continuously fading taps
+- **Isolate cables** · CELL1–4 and READ, MEAN
+
+[Compare P113-B with the other versions](/docs/prototype/p113/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · An average could hide a single bad cell unless individual taps remain accessible.
+
+**Risk** · Using the switched bus for the mean imprints the clock on the envelope.
+
+**Cable path** · Take the CELL cords down first. Bring the common LOAD cord out in front so it can be pulled without lifting a tap.
+
+**Next rehearsal** · Plug all four taps and both mixes. Trace MEAN, reinsert LOAD and pull LOSS4 to the bottom beside LOSS3. Reject if the patch disturbs three or if MEAN steps with CLK while the four measured voltages stay steady.
+
+#### P113-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN<small>buffered analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>CELL1–4 and READ, MEAN<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>INIT<small>reset discharge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEEN<small>first visit latch</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4<small>5 V delayed make</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1–4<small>stage select</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>raw conditioned rise</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>LOAD<small>conditioned logic</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>CELL1–4<small>buffered taps</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LOSS1–4<small>local bleed targets</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND<small>return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack 5V | time 5V | 5V | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN | route IN | IN | buffered analog |
+| route CELL1–4 and READ, MEAN | out CELL1–4 and READ, MEAN | CELL1–4 and READ, MEAN | analog or event |
+| time INIT | route INIT | INIT | reset discharge |
+| time SEEN | route SEEN | SEEN | first visit latch |
+| time L1 | hand L1 | L1 | 5 V delayed make |
+| time L2 | hand L2 | L2 | 5 V delayed make |
+| time L3 | hand L3 | L3 | 5 V delayed make |
+| time L4 | hand L4 | L4 | 5 V delayed make |
+| hand L1–4 | route L1–4 | L1–4 | stage select |
+| sense CLK | route CLK | CLK | raw conditioned rise |
+| sense LOAD | route LOAD | LOAD | conditioned logic |
+| route CELL1–4 | hand CELL1–4 | CELL1–4 | buffered taps |
+| hand LOSS1–4 | route LOSS1–4 | LOSS1–4 | local bleed targets |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+
+#### P113-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Worked visit** · (4 + 2 + 1 + 0) / 4 = 1.75 V. Ideal values for the patch below
+- **Positive rail** · 6×4 + 0.025×3 + 2 + 20 + 5 = 51.075 mA. Allocated ceilings in the electrical study, no continuous faults
+- **Negative magnitude** · 6×4 + 0.025×3 + 5 = 29.075 mA. Includes unused sections and load allowance
+- **Hot positive reserve** · 96 − positive demand − 12/1.485 = 36.8441919 mA. One grounded short, excludes inrush and capacitive peaks
+- **One output fault** · 24²/1485 = 0.3878788 W. Opposing rail fault, check 0.5 W derating
+- **Cable pole** · 1515 × 500 pF = 0.7575 µs. Fast path, verify full loop stability separately
+- **Break pulse** · 0.7 × 100 kΩ × 10 nF = 700 µs. Typical coefficient. Check 500–1000 µs and wrap before release
+- **Acquisition** · (1515 + 355) × 105 nF = 196.35 µs. 355 Ω provisional switch bound. At least 2 ms on-time
+- **Discharge** · (10100 + 355) × 105 nF = 1.097775 ms. Worst modeled reset pole. RST high ≥20 ms
+- **Half loss** · 1 MΩ × 100 nF / 0.5 = 200 ms. Ideal exponential. End resistance and leakage limit minimum loss
+- **Long tail error** · 2 nA / 95 nF = 21.05263 mV/s. Leakage scenario, separate from intended bleed

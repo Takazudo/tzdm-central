@@ -1,0 +1,280 @@
+---
+title: "P002 · Split Sentence"
+description: "Alternate two trigger hands over a single bass line and land both on one beat."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P122 · Bookends](/docs/prototype/p122/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P002-Core
+
+Alternate two trigger hands over a single bass line and land both on one beat.
+
+Leave GLIDE low. Touch A3 and B1 together, then trade phrases by feel. Read the red faders as preset heights. Use WHO on an external indicator to see which lane owns CV.
+
+Choose Core for call and response with a single moving voice. B adds held lines that this patch would leave unused.
+
+[Compact · 14 HP](/prototype-data/P002-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P002-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P002-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P002-Core-Compact-print.svg)
+
+[Play · 19 HP](/prototype-data/P002-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P002-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P002-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P002-Core-Play-print.svg)
+
+Preferred front · Compact. 190 proposed fitted parts. [Expanded CSV](/prototype-data/P002-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P002-Core.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Precision reference on front
+- **Read GLIDE, A1, A2, A3, B1, B2, B3, TRIGA, TRIGB, RESET** · Ground empty tips, buffer wipers and resolve gate levels
+- **Timestamp, arbitrate and advance independent cursors** · 100 µs inclusive arbitration window. Separate windows by ≥10 ms, gate high and low ≥1 ms. 2 ms pulses. Allow 100 ms for slow glide.
+- **Resolve two onset streams, then slew the winning target** · Point each requesting bank to its cursor then advance it modulo three. Keep that address between requests. Break the owner path before changing selects and reconnect only the winner after 5 µs. HIT once. Winner follows live fader movements through GLIDE. Silent lanes retain their address.
+- **Drive CV, HIT, WHO** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P002-Core with the other versions](/docs/prototype/p002/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Competing hands make lively accents but the losing cursor moves unseen.
+
+**Risk** · Edge skew creates a sixth hit or loses B’s place.
+
+**Cable path** · Compact collects both trigger cords on the left. Play splits them to opposite ends. Let every cable exit below the phrase to leave the A3 to B1 crossing free.
+
+**Next rehearsal** · With both trigger plugs fitted, find B1 immediately after A3 without looking. Reject a wrong first touch or an accidental glide change during the exchange.
+
+#### P002-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGA, TRIGB, RESET<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GLIDE, A1, A2, A3, B1, B2, B3<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, WHO<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SELA1…B3, WINA/B, STOP<small>3V2</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.TRIGA | time.TRIGA | TRIGA | gate 5 V |
+| hands.TRIGB | time.TRIGB | TRIGB | gate 5 V |
+| hands.RESET | time.RESET | RESET | gate 5 V |
+| hands.GLIDE | path.GLIDE | GLIDE | control or CV |
+| hands.A1 | path.A1 | A1 | control or CV |
+| hands.A2 | path.A2 | A2 | control or CV |
+| hands.A3 | path.A3 | A3 | control or CV |
+| hands.B1 | path.B1 | B1 | control or CV |
+| hands.B2 | path.B2 | B2 | control or CV |
+| hands.B3 | path.B3 | B3 | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.HIT | send.HIT | HIT | logic |
+| time.WHO | send.WHO | WHO | logic |
+| time.SELA1…B3, WINA/B, STOP | path.SELA1…B3, WINA/B, STOP | SELA1…B3, WINA/B, STOP | 3V2 |
+
+#### P002-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Arbitration reserve** · 100 − 40 = 60 µs. Post-comparator timestamps
+- **Lamp ceiling** · 6 × 2.31 = 13.86 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 6 × 0.625 + 1 × 0.063 + 0.1 + 0 + 1 = 4.913 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 3 × 1.13 + 0.0 + 2 = 12.39 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 24.15 + 13.86 + 4.913 + 1.2 + 12.39 + 18 + 5 + 2 + 6 = 87.513 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 24.15 + 5 + 8 = 37.15 mA. Amplifiers and switches, OTA and return allowance
+
+### P002-A
+
+Interrupt the answering line for a quarter second while monitoring discarded notes.
+
+Start with both caps at mid travel. From A3, reach down and right to B1 on Compact. On Play, lift across the GLIDE and LOCK column to B1 at the same height. Use one finger on each knob to compare a slower slide with a missing answer. The red caps show programmed heights even on discarded notes.
+
+Keep A for rhythmic interruption. Core gives both hands a turn immediately and cannot turn discarded notes into percussion.
+
+[Compact · 14 HP](/prototype-data/P002-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P002-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P002-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P002-A-Compact-print.svg)
+
+[Play · 19 HP](/prototype-data/P002-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P002-A-Play-plugged.svg) · [Cutouts](/prototype-data/P002-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P002-A-Play-print.svg)
+
+Preferred front · Compact. 202 proposed fitted parts. [Expanded CSV](/prototype-data/P002-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P002-A.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Precision reference on front
+- **Read GLIDE, A1, A2, A3, B1, B2, B3, TRIGA, TRIGB, RESET, LOCK** · Ground empty tips, buffer wipers and resolve gate levels
+- **Timestamp, arbitrate and advance independent cursors** · 100 µs inclusive arbitration window. Separate windows by ≥10 ms, gate high and low ≥1 ms. 2 ms pulses. Allow 100 ms for slow glide.
+- **Resolve two onset streams, then slew the winning target** · Point each requesting bank to its cursor then advance it modulo three. Keep that address between requests. Break the owner path before changing selects and reconnect only the winner after 5 µs. HIT once. After a win, latch 500u ms from LOCK at the first timestamp. During &#91;start, expiry) discard the other hand without moving it and send LOST once per rejected window. Same-hand wins re-arm. Test the old lock before granting a simultaneous pair. At zero restore free arbitration.
+- **Drive CV, HIT, WHO, LOST** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P002-A with the other versions](/docs/prototype/p002/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Lost pulses make lockout teachable at the same width.
+
+**Risk** · A rejected event advances its cursor or prolongs the lock.
+
+**Cable path** · Take the compact trigger pair down at left and LOST at the far right. On Play bring LOST straight down under LOCK and keep the two outside trigger leads apart.
+
+**Next rehearsal** · Fit TRIGA, TRIGB and LOST. Centre both caps by eye, then find B1 by feel from A3. Turn LOCK without altering GLIDE. Reject a missed lane, a moved neighbor or B2 after just one rejected B.
+
+#### P002-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGA, TRIGB, RESET<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LOCK<small>buffered dial</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GLIDE, A1, A2, A3, B1, B2, B3<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, WHO, LOST<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SELA1…B3, WINA/B, STOP<small>3V2</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.TRIGA | time.TRIGA | TRIGA | gate 5 V |
+| hands.TRIGB | time.TRIGB | TRIGB | gate 5 V |
+| hands.RESET | time.RESET | RESET | gate 5 V |
+| hands.LOCK | time.LOCK | LOCK | buffered dial |
+| hands.GLIDE | path.GLIDE | GLIDE | control or CV |
+| hands.A1 | path.A1 | A1 | control or CV |
+| hands.A2 | path.A2 | A2 | control or CV |
+| hands.A3 | path.A3 | A3 | control or CV |
+| hands.B1 | path.B1 | B1 | control or CV |
+| hands.B2 | path.B2 | B2 | control or CV |
+| hands.B3 | path.B3 | B3 | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.HIT | send.HIT | HIT | logic |
+| time.WHO | send.WHO | WHO | logic |
+| time.LOST | send.LOST | LOST | logic |
+| time.SELA1…B3, WINA/B, STOP | path.SELA1…B3, WINA/B, STOP | SELA1…B3, WINA/B, STOP | 3V2 |
+
+#### P002-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Lock expiry** · 0.5 × 500 = 250 ms. Ideal linear half travel
+- **Lamp ceiling** · 6 × 2.31 = 13.86 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 6 × 0.625 + 2 × 0.063 + 0.1 + 0 + 1 = 4.976 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 3 × 1.13 + 0.0 + 2 = 12.39 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 24.15 + 13.86 + 4.976 + 1.2 + 12.39 + 18 + 5 + 2 + 6 = 87.576 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 24.15 + 5 + 8 = 37.15 mA. Amplifiers and switches, OTA and return allowance
+
+### P002-B
+
+Send both phrases to separate voices with the shared glide still driving a third.
+
+Preset A1 and B1 on their red caps. Strike both lanes, then move B1 while holding GLIDE. The cap light follows the edit even though the saved voice should stay put.
+
+Feature B for canon. Core supplies only the winning contour. Keep sustained-chord claims on hold until retention is measured.
+
+[Compact · 16 HP](/prototype-data/P002-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P002-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P002-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P002-B-Compact-print.svg)
+
+[Play · 21 HP](/prototype-data/P002-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P002-B-Play-plugged.svg) · [Cutouts](/prototype-data/P002-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P002-B-Play-print.svg)
+
+Preferred front · Compact. 210 proposed fitted parts. [Expanded CSV](/prototype-data/P002-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P002-B.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Precision reference on front
+- **Read GLIDE, A1, A2, A3, B1, B2, B3, TRIGA, TRIGB, RESET** · Ground empty tips, buffer wipers and resolve gate levels
+- **Timestamp, arbitrate and advance independent cursors** · 100 µs inclusive arbitration window. Separate windows by ≥10 ms, gate high and low ≥1 ms. 2 ms pulses. Allow 100 ms for slow glide.
+- **Resolve two onset streams, then slew the winning target** · Point each requesting bank to its cursor then advance it modulo three. Keep that address between requests. Break the owner path before changing selects and reconnect only the winner after 5 µs. HIT once. After 10 µs bus settling assert SAVE for both admitted lanes independently for 1.5 ms. CVA and CVB track only during SAVE and then hold, including the losing member of a tie. Common CV still follows the winning fader through GLIDE.
+- **Drive CV, HIT, WHO, CVA, CVB** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P002-B with the other versions](/docs/prototype/p002/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Compare retained voices with the opposing readers before spending two more HP.
+
+**Risk** · The losing lane never samples, or charge leaks away between its notes.
+
+**Cable path** · Drop all eight leads below the row. On Compact follow the two adjacent red lane nuts before CV. On Play fan each outer pair toward its own voice.
+
+**Next rehearsal** · Patch both requests, CVA, CVB and CV. Cross from A3 to B1 by touch and trace the held B lead. Reject a swapped lane or a changed held voice before its next capture.
+
+#### P002-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGA, TRIGB, RESET<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GLIDE, A1, A2, A3, B1, B2, B3<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV, CVA, CVB<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, WHO<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SELA1…B3, WINA/B, STOP, SAVEA/B<small>3V2</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.TRIGA | time.TRIGA | TRIGA | gate 5 V |
+| hands.TRIGB | time.TRIGB | TRIGB | gate 5 V |
+| hands.RESET | time.RESET | RESET | gate 5 V |
+| hands.GLIDE | path.GLIDE | GLIDE | control or CV |
+| hands.A1 | path.A1 | A1 | control or CV |
+| hands.A2 | path.A2 | A2 | control or CV |
+| hands.A3 | path.A3 | A3 | control or CV |
+| hands.B1 | path.B1 | B1 | control or CV |
+| hands.B2 | path.B2 | B2 | control or CV |
+| hands.B3 | path.B3 | B3 | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| path.CVA | send.CVA | CVA | analog CV |
+| path.CVB | send.CVB | CVB | analog CV |
+| time.HIT | send.HIT | HIT | logic |
+| time.WHO | send.WHO | WHO | logic |
+| time.SELA1…B3, WINA/B, STOP, SAVEA/B | path.SELA1…B3, WINA/B, STOP, SAVEA/B | SELA1…B3, WINA/B, STOP, SAVEA/B | 3V2 |
+
+#### P002-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Lane hold loss** · 1.18 nA × 1 s / 95 nF = 12.422 mV. Conditional room screen rounded up, warm hold unresolved
+- **Warm retention hold** · 16.4 nA × 1 s / 95 nF = 172.632 mV. Fails even assuming room insulation. Actual hot leakage unbounded by cited data
+- **Lamp ceiling** · 6 × 2.31 = 13.86 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 6 × 0.625 + 1 × 0.063 + 0.1 + 0 + 1 = 4.913 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 3 × 1.13 + 0.0 + 2 = 12.39 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 30.2 + 13.86 + 4.913 + 1.2 + 12.39 + 18 + 5 + 2 + 6 = 93.563 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 30.2 + 5 + 8 = 43.2 mA. Amplifiers and switches, OTA and return allowance

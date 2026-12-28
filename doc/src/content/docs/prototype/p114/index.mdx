@@ -1,0 +1,490 @@
+---
+title: "P114 · Palimpsest"
+description: "Set DUB2 halfway and DUB3 to zero. Fade in a 4 V note over three visits and freeze it with HOLD."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P093 · Hiss Freeze](/docs/prototype/p093/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P114-Core
+
+Set DUB2 halfway and DUB3 to zero. Fade in a 4 V note over three visits and freeze it with HOLD.
+
+Reset, feed 4 V, set DUB2 to half, DUB3 to zero and DUB4 to full. Listen to LOOP and OLD through separate filter inputs. On successive second beats expect LOOP near 2, 3 and 3.5 V. Raise HOLD for one lap. Both monitors should agree at 3.5 V there. The lit weight shows the visited slot. Read the cap height for the overdub fraction. Listen to the monitors to check for a write.
+
+Lead with the half-weight exercise. Qualify the zero endpoint and small residual steps before trusting long fades.
+
+[Compact · 12 HP](/prototype-data/P114-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P114-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P114-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P114-Core-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P114-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P114-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P114-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P114-Core-Play-print.svg)
+
+Preferred front · Compact. 222 proposed fitted parts. [Expanded CSV](/prototype-data/P114-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P114-Core.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20 ms minimum period, high and low each ≥2 ms. A stopped clock retains the address.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Keep an untouched slot between two moving weights
+- **Transfer the active signal** · Interpolate into one addressed memory
+- **Isolate cables** · LOOP and OLD
+
+[Compare P114-Core with the other versions](/docs/prototype/p114/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · A shallow overdub lets a player reshape a phrase over several passes.
+
+**Risk** · Low-weight arithmetic creeps at zero or stalls before the target.
+
+**Cable path** · Dress the monitor leads together below OLD and LOOP. Keep HOLD separate from the clock lead on the way out.
+
+**Next rehearsal** · Fit both monitors. Keep one finger at the foot of DUB3 and move two and four to opposite ends, then reverse them. Reject if the protected step drifts or the outside fingers dislodge the middle one.
+
+#### P114-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST, HOLD<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN<small>buffered analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>LOOP and OLD<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>GPIO clamps and converter supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>control supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>converter supply</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5<small>3V2 output, cold low</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>5V<small>ADC analog supply</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>CNV, SCK, ALLOW<small>3V2 output, cold low</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SAR&#95;RUN<small>3V2, low resets ADC</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>RVS<small>3V2 conversion status</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>BIT<small>3V2 SAR result, MSB first</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>AVCheck<small>half AVDD monitor</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>open drain I²C at 3V2</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>SDA<small>ACK and readback</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>DACheck, DBCheck<small>0–2.5 V monitor</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>WEIGHT1, WEIGHT2, WEIGHT3, WEIGHT4, WEIGHT5<small>0–3.15 V travel</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN | route IN | IN | buffered analog |
+| route LOOP and OLD | out LOOP and OLD | LOOP and OLD | analog or event |
+| time 3V2 | sense 3V2 | 3V2 | GPIO clamps and converter supply |
+| sense 3V2 | hand 3V2 | 3V2 | control supply |
+| sense 3V2 | route 3V2 | 3V2 | converter supply |
+| time L1 | hand L1 | L1 | 3V2 output, cold low |
+| time L2 | hand L2 | L2 | 3V2 output, cold low |
+| time L3 | hand L3 | L3 | 3V2 output, cold low |
+| time L4 | hand L4 | L4 | 3V2 output, cold low |
+| time L5 | hand L5 | L5 | 3V2 output, cold low |
+| sense 5V | route 5V | 5V | ADC analog supply |
+| time CNV | route CNV | CNV | 3V2 output, cold low |
+| time SCK | route SCK | SCK | 3V2 output, cold low |
+| time SAR&#95;RUN | route SAR&#95;RUN | SAR&#95;RUN | 3V2, low resets ADC |
+| route RVS | time RVS | RVS | 3V2 conversion status |
+| route BIT | time BIT | BIT | 3V2 SAR result, MSB first |
+| route AVCheck | time AVCheck | AVCheck | half AVDD monitor |
+| time SDA | route SDA | SDA | open drain I²C at 3V2 |
+| time SCL | route SCL | SCL | open drain I²C at 3V2 |
+| route SDA | time SDA | SDA | ACK and readback |
+| time ALLOW | route ALLOW | ALLOW | 3V2 output, cold low |
+| route DACheck | time DACheck | DACheck | 0–2.5 V monitor |
+| route DBCheck | time DBCheck | DBCheck | 0–2.5 V monitor |
+| sense HOLD | time HOLD | HOLD | conditioned logic |
+| hand WEIGHT1 | time WEIGHT1 | WEIGHT1 | 0–3.15 V travel |
+| hand WEIGHT2 | time WEIGHT2 | WEIGHT2 | 0–3.15 V travel |
+| hand WEIGHT3 | time WEIGHT3 | WEIGHT3 | 0–3.15 V travel |
+| hand WEIGHT4 | time WEIGHT4 | WEIGHT4 | 0–3.15 V travel |
+| hand WEIGHT5 | time WEIGHT5 | WEIGHT5 | 0–3.15 V travel |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+
+#### P114-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Worked visit** · 4 × (1 − 0.5³) = 3.5 V. Ideal values for the patch below
+- **Positive rail** · 6×2 + 0.025×1 + 2 + 20 + 30 + 5 = 69.025 mA. Allocated ceilings in the electrical study, no continuous faults
+- **Negative magnitude** · 6×2 + 0.025×1 + 5 = 17.025 mA. Includes unused sections and load allowance
+- **Hot positive reserve** · 96 − positive demand − 12/1.485 = 18.8941919 mA. One grounded short, excludes inrush and capacitive peaks
+- **One output fault** · 24²/1485 = 0.3878788 W. Opposing rail fault, check 0.5 W derating
+- **Cable pole** · 1515 × 500 pF = 0.7575 µs. Fast path, verify full loop stability separately
+- **Input scale** · 6 × 4096 / 65536 = 0.375 mV/code. Bipolar default, subtract 32768 codes before calibration
+- **Input fault margin** · 15 − 12 = 3 V. Protected input, even with reference at zero. Verify transients and return continuity
+- **Acquisition time** · 12 × 1.515 kΩ × 1.05 nF = 19.089 µs. External RC only. Qualify internal settling within 200 µs
+- **AVDD monitor pole** · 25.5255 kΩ × 1.05 nF = 26.801775 µs. Fast dips may escape sampled supervision
+- **DAC ideal scale** · 5000 / 65536 = 0.0762939 mV/code. Twofold buffer, before offset and loading
+- **Paired bus reserve** · 2000 − 300 − 153/0.4 − 250 = 1067.5 µs. 300 µs sample, three writes and one status read, 250 µs guards, monitors and compute
+- **Weight settling** · 12 × 4.30 kΩ × 10.5 nF = 541.8 µs. 13.01 kΩ total track chain, 1.01 kΩ isolation, require 1 ms stable
+- **Protected endpoint** · 4095 × 0.01 = 40.95 codes. Calibrated 1% dead bands at both ends
+
+### P114-A
+
+Overdub a complete phrase, regret the second pass halfway through it and pulse UNDO. Listen at the next downbeat.
+
+Write a 1 V row at full weight. On the next lap overwrite with 4 V and pulse UNDO during beat three. Leave the weights high. At the next one, both OLD and LOOP should return to 1 V for all five beats. Expect writing to resume the lap after. The lit weight shows the visited slot. Read the cap height for the overdub fraction. Listen to the monitors to check for a write.
+
+Keep for rehearsing risky passes. Check the boundary case under HOLD and make sure a spent snapshot cannot be recalled twice.
+
+[Compact · 12 HP](/prototype-data/P114-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P114-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P114-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P114-A-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P114-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P114-A-Play-plugged.svg) · [Cutouts](/prototype-data/P114-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P114-A-Play-print.svg)
+
+Preferred front · Compact. 232 proposed fitted parts. [Expanded CSV](/prototype-data/P114-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P114-A.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20 ms minimum period, high and low each ≥2 ms. A stopped clock retains the address.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Keep an untouched slot between two moving weights
+- **Transfer the active signal** · Interpolate into one addressed memory
+- **Isolate cables** · LOOP and OLD
+
+[Compare P114-A with the other versions](/docs/prototype/p114/?variant=A&compare=variants&view=plugged)
+
+**Advance** · One-lap undo makes risky overdubs inviting without adding panel width.
+
+**Risk** · A rolling backup mixes positions from two different passes.
+
+**Cable path** · Dress the monitor leads together below OLD and LOOP. Keep HOLD separate from the clock lead on the way out.
+
+**Next rehearsal** · Connect UNDO and both monitors. On a second trial hold DUB3 at zero, oppose two and four and request recall with HOLD high. Reject a moved centre or a mixed row after the boundary. A request without history should do nothing.
+
+#### P114-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST, HOLD, UNDO<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN<small>buffered analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>LOOP and OLD<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>GPIO clamps and converter supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>control supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>converter supply</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5<small>3V2 output, cold low</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>5V<small>ADC analog supply</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>CNV, SCK, ALLOW<small>3V2 output, cold low</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SAR&#95;RUN<small>3V2, low resets ADC</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>RVS<small>3V2 conversion status</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>BIT<small>3V2 SAR result, MSB first</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>AVCheck<small>half AVDD monitor</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>open drain I²C at 3V2</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>SDA<small>ACK and readback</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>DACheck, DBCheck<small>0–2.5 V monitor</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>WEIGHT1, WEIGHT2, WEIGHT3, WEIGHT4, WEIGHT5<small>0–3.15 V travel</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN | route IN | IN | buffered analog |
+| route LOOP and OLD | out LOOP and OLD | LOOP and OLD | analog or event |
+| time 3V2 | sense 3V2 | 3V2 | GPIO clamps and converter supply |
+| sense 3V2 | hand 3V2 | 3V2 | control supply |
+| sense 3V2 | route 3V2 | 3V2 | converter supply |
+| time L1 | hand L1 | L1 | 3V2 output, cold low |
+| time L2 | hand L2 | L2 | 3V2 output, cold low |
+| time L3 | hand L3 | L3 | 3V2 output, cold low |
+| time L4 | hand L4 | L4 | 3V2 output, cold low |
+| time L5 | hand L5 | L5 | 3V2 output, cold low |
+| sense 5V | route 5V | 5V | ADC analog supply |
+| time CNV | route CNV | CNV | 3V2 output, cold low |
+| time SCK | route SCK | SCK | 3V2 output, cold low |
+| time SAR&#95;RUN | route SAR&#95;RUN | SAR&#95;RUN | 3V2, low resets ADC |
+| route RVS | time RVS | RVS | 3V2 conversion status |
+| route BIT | time BIT | BIT | 3V2 SAR result, MSB first |
+| route AVCheck | time AVCheck | AVCheck | half AVDD monitor |
+| time SDA | route SDA | SDA | open drain I²C at 3V2 |
+| time SCL | route SCL | SCL | open drain I²C at 3V2 |
+| route SDA | time SDA | SDA | ACK and readback |
+| time ALLOW | route ALLOW | ALLOW | 3V2 output, cold low |
+| route DACheck | time DACheck | DACheck | 0–2.5 V monitor |
+| route DBCheck | time DBCheck | DBCheck | 0–2.5 V monitor |
+| sense HOLD | time HOLD | HOLD | conditioned logic |
+| sense UNDO | time UNDO | UNDO | conditioned logic |
+| hand WEIGHT1 | time WEIGHT1 | WEIGHT1 | 0–3.15 V travel |
+| hand WEIGHT2 | time WEIGHT2 | WEIGHT2 | 0–3.15 V travel |
+| hand WEIGHT3 | time WEIGHT3 | WEIGHT3 | 0–3.15 V travel |
+| hand WEIGHT4 | time WEIGHT4 | WEIGHT4 | 0–3.15 V travel |
+| hand WEIGHT5 | time WEIGHT5 | WEIGHT5 | 0–3.15 V travel |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+
+#### P114-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Worked visit** · Restore second-lap start = 0 + 0.5 × 4 = 2 V. Ideal values for the patch below
+- **Positive rail** · 6×2 + 0.025×1 + 2 + 20 + 30 + 5 = 69.025 mA. Allocated ceilings in the electrical study, no continuous faults
+- **Negative magnitude** · 6×2 + 0.025×1 + 5 = 17.025 mA. Includes unused sections and load allowance
+- **Hot positive reserve** · 96 − positive demand − 12/1.485 = 18.8941919 mA. One grounded short, excludes inrush and capacitive peaks
+- **One output fault** · 24²/1485 = 0.3878788 W. Opposing rail fault, check 0.5 W derating
+- **Cable pole** · 1515 × 500 pF = 0.7575 µs. Fast path, verify full loop stability separately
+- **Input scale** · 6 × 4096 / 65536 = 0.375 mV/code. Bipolar default, subtract 32768 codes before calibration
+- **Input fault margin** · 15 − 12 = 3 V. Protected input, even with reference at zero. Verify transients and return continuity
+- **Acquisition time** · 12 × 1.515 kΩ × 1.05 nF = 19.089 µs. External RC only. Qualify internal settling within 200 µs
+- **AVDD monitor pole** · 25.5255 kΩ × 1.05 nF = 26.801775 µs. Fast dips may escape sampled supervision
+- **DAC ideal scale** · 5000 / 65536 = 0.0762939 mV/code. Twofold buffer, before offset and loading
+- **Paired bus reserve** · 2000 − 300 − 153/0.4 − 250 = 1067.5 µs. 300 µs sample, three writes and one status read, 250 µs guards, monitors and compute
+- **Weight settling** · 12 × 4.30 kΩ × 10.5 nF = 541.8 µs. 13.01 kΩ total track chain, 1.01 kΩ isolation, require 1 ms stable
+- **Protected endpoint** · 4095 × 0.01 = 40.95 codes. Calibrated 1% dead bands at both ends
+
+### P114-B
+
+Raise ODD and hear each overdub twice. Lower it halfway through an answering lap.
+
+Raise ODD before the first clock. Start from zero with IN at 4 V, DUB2 halfway and three down. Watch LOOP on the second beat of four laps for 2, 2, 3, 3 V. Drop to ALL halfway through an answering lap and listen for the next downbeat. The lit weight shows the visited slot. Read the cap height for the overdub fraction. Listen to the monitors to check for a write.
+
+Prefer for call and response when the player can count the wrap. Test parity through a whole lap of HOLD since there is no separate odd-lap lamp.
+
+[Compact · 12 HP](/prototype-data/P114-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P114-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P114-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P114-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P114-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P114-B-Play-plugged.svg) · [Cutouts](/prototype-data/P114-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P114-B-Play-print.svg)
+
+Preferred front · Compact. 225 proposed fitted parts. [Expanded CSV](/prototype-data/P114-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P114-B.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20 ms minimum period, high and low each ≥2 ms. A stopped clock retains the address.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Keep an untouched slot between two moving weights
+- **Transfer the active signal** · Interpolate into one addressed memory
+- **Isolate cables** · LOOP and OLD
+
+[Compare P114-B with the other versions](/docs/prototype/p114/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Alternating writes need a clear record cue after a long hold.
+
+**Risk** · A live parity switch can split the answer into recorded and protected halves.
+
+**Cable path** · Dress the monitor leads together below OLD and LOOP. Keep HOLD separate from the clock lead on the way out.
+
+**Next rehearsal** · Patch both monitors. Park DUB3 low while two and four trade ends. Then hold two and change ODD during beat three. Reject an immediate write on an inhibited lap or confusion between ALL and HOLD.
+
+#### P114-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST, HOLD<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN<small>buffered analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>LOOP and OLD<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>GPIO clamps and converter supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>control supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>converter supply</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5<small>3V2 output, cold low</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>5V<small>ADC analog supply</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>CNV, SCK, ALLOW<small>3V2 output, cold low</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SAR&#95;RUN<small>3V2, low resets ADC</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>RVS<small>3V2 conversion status</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>BIT<small>3V2 SAR result, MSB first</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>AVCheck<small>half AVDD monitor</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>open drain I²C at 3V2</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>SDA<small>ACK and readback</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>DACheck, DBCheck<small>0–2.5 V monitor</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>ODD<small>active low, 1 kΩ to GPIO</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>WEIGHT1, WEIGHT2, WEIGHT3, WEIGHT4, WEIGHT5<small>0–3.15 V travel</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN | route IN | IN | buffered analog |
+| route LOOP and OLD | out LOOP and OLD | LOOP and OLD | analog or event |
+| time 3V2 | sense 3V2 | 3V2 | GPIO clamps and converter supply |
+| sense 3V2 | hand 3V2 | 3V2 | control supply |
+| sense 3V2 | route 3V2 | 3V2 | converter supply |
+| time L1 | hand L1 | L1 | 3V2 output, cold low |
+| time L2 | hand L2 | L2 | 3V2 output, cold low |
+| time L3 | hand L3 | L3 | 3V2 output, cold low |
+| time L4 | hand L4 | L4 | 3V2 output, cold low |
+| time L5 | hand L5 | L5 | 3V2 output, cold low |
+| sense 5V | route 5V | 5V | ADC analog supply |
+| time CNV | route CNV | CNV | 3V2 output, cold low |
+| time SCK | route SCK | SCK | 3V2 output, cold low |
+| time SAR&#95;RUN | route SAR&#95;RUN | SAR&#95;RUN | 3V2, low resets ADC |
+| route RVS | time RVS | RVS | 3V2 conversion status |
+| route BIT | time BIT | BIT | 3V2 SAR result, MSB first |
+| route AVCheck | time AVCheck | AVCheck | half AVDD monitor |
+| time SDA | route SDA | SDA | open drain I²C at 3V2 |
+| time SCL | route SCL | SCL | open drain I²C at 3V2 |
+| route SDA | time SDA | SDA | ACK and readback |
+| time ALLOW | route ALLOW | ALLOW | 3V2 output, cold low |
+| route DACheck | time DACheck | DACheck | 0–2.5 V monitor |
+| route DBCheck | time DBCheck | DBCheck | 0–2.5 V monitor |
+| sense HOLD | time HOLD | HOLD | conditioned logic |
+| hand ODD | time ODD | ODD | active low, 1 kΩ to GPIO |
+| hand WEIGHT1 | time WEIGHT1 | WEIGHT1 | 0–3.15 V travel |
+| hand WEIGHT2 | time WEIGHT2 | WEIGHT2 | 0–3.15 V travel |
+| hand WEIGHT3 | time WEIGHT3 | WEIGHT3 | 0–3.15 V travel |
+| hand WEIGHT4 | time WEIGHT4 | WEIGHT4 | 0–3.15 V travel |
+| hand WEIGHT5 | time WEIGHT5 | WEIGHT5 | 0–3.15 V travel |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+| rack GND | sense GND | GND | return |
+
+#### P114-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Worked visit** · With w = 0.5, visits 1–3 yield 2, 2, 3 = 3 V. Ideal values for the patch below
+- **Positive rail** · 6×2 + 0.025×1 + 2 + 20 + 30 + 5 = 69.025 mA. Allocated ceilings in the electrical study, no continuous faults
+- **Negative magnitude** · 6×2 + 0.025×1 + 5 = 17.025 mA. Includes unused sections and load allowance
+- **Hot positive reserve** · 96 − positive demand − 12/1.485 = 18.8941919 mA. One grounded short, excludes inrush and capacitive peaks
+- **One output fault** · 24²/1485 = 0.3878788 W. Opposing rail fault, check 0.5 W derating
+- **Cable pole** · 1515 × 500 pF = 0.7575 µs. Fast path, verify full loop stability separately
+- **Input scale** · 6 × 4096 / 65536 = 0.375 mV/code. Bipolar default, subtract 32768 codes before calibration
+- **Input fault margin** · 15 − 12 = 3 V. Protected input, even with reference at zero. Verify transients and return continuity
+- **Acquisition time** · 12 × 1.515 kΩ × 1.05 nF = 19.089 µs. External RC only. Qualify internal settling within 200 µs
+- **AVDD monitor pole** · 25.5255 kΩ × 1.05 nF = 26.801775 µs. Fast dips may escape sampled supervision
+- **DAC ideal scale** · 5000 / 65536 = 0.0762939 mV/code. Twofold buffer, before offset and loading
+- **Paired bus reserve** · 2000 − 300 − 153/0.4 − 250 = 1067.5 µs. 300 µs sample, three writes and one status read, 250 µs guards, monitors and compute
+- **Weight settling** · 12 × 4.30 kΩ × 10.5 nF = 541.8 µs. 13.01 kΩ total track chain, 1.01 kΩ isolation, require 1 ms stable
+- **Protected endpoint** · 4095 × 0.01 = 40.95 codes. Calibrated 1% dead bands at both ends

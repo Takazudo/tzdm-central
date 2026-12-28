@@ -1,0 +1,348 @@
+---
+title: "P082 · Hinge Stereo"
+description: "Patch opposed sweeps, close BASS, then match both widths and check MONO."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P084 · Turntable Field](/docs/prototype/p084/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P082-Core
+
+Patch opposed sweeps, close BASS, then match both widths and check MONO.
+
+Hold AIR while turning SPLIT, then move both caps apart. Rest a finger on LEAN and throw MONO to MONO and back to ST. Watch the centre tick on release.
+
+Start with Core to test complementary width. It keeps the original high difference with no replacement or reversal and makes a unity sweep easy to judge.
+
+[Compact · 9 HP](/prototype-data/P082-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P082-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P082-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P082-Core-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P082-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P082-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P082-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P082-Core-Play-print.svg)
+
+Preferred front · Compact. 194 proposed fitted parts. [Expanded CSV](/prototype-data/P082-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P082-Core.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read L, R, WIDTH, BASS, AIR, SPLIT, TRIM, LEAN, MONO** · Ground unused tips except named switched normals
+- **Separate upper and lower stereo width** · Split the difference signal once. Recombine selected bands, trim and narrow by CV before adding signed mid steering. At equal gains low plus error residual equals the original side. LEAN at centre removes mid steering.
+- **Drive LEFT, RIGHT, SIDE** · Dedicated isolated outputs
+- **Resolve MONO** · Schmitt qualification before switching
+
+[Compare P082-Core with the other versions](/docs/prototype/p082/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Opening treble around a stable bass needs a convincing mono return.
+
+**Risk** · Wrong integrator sign or a delayed residual creates a notch.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow LEFT → RIGHT → SIDE → L → R → WIDTH.
+
+**Next rehearsal** · Cable L, R, LEFT, RIGHT and SIDE. Fail on a disturbed click, an interrupted SIDE or a hollow spot at equal widths. Give the crossover 100 ms to settle.
+
+#### P082-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>mono and band enables<small>0/5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>L, R, GND, WIDTH, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>LEFT, RIGHT, GND, SIDE, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BASS, AIR, GND, SPLIT, TRIM, GND, LEAN, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>sideMix, mid, GND, negMid, GND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MONORC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.mono and band enables | path.mono and band enables | mono and band enables | 0/5 V logic |
+| hands.L | path.L | L | audio or CV |
+| hands.R | path.R | R | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.WIDTH | path.WIDTH | WIDTH | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.LEFT | send.LEFT | LEFT | audio |
+| path.RIGHT | send.RIGHT | RIGHT | audio |
+| path.GND | send.GND | GND | audio |
+| path.SIDE | send.SIDE | SIDE | audio |
+| path.GND | send.GND | GND | audio |
+| hands.BASS | path.BASS | BASS | buffered track |
+| hands.AIR | path.AIR | AIR | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.SPLIT | path.SPLIT | SPLIT | buffered track |
+| hands.TRIM | path.TRIM | TRIM | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.LEAN | path.LEAN | LEAN | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.sideMix | hands.sideMix | sideMix | track drive |
+| path.mid | hands.mid | mid | track drive |
+| path.GND | hands.GND | GND | track drive |
+| path.negMid | hands.negMid | negMid | track drive |
+| path.GND | hands.GND | GND | track drive |
+| hands.MONORC | time.MONORC | MONORC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+
+#### P082-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Upper residual at 100 Hz** · 100 / √(100² + 3121²) = 0.032 V/V. Ideal one-pole high-pass at maximum split
+- **Lamp drive** · 2 × 2.31 = 4.62 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 2.324 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 4 × 6 + 6 × 3 + 1 × 8 + 1 × 0.05 = 50.05 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Minimum regulator load** · 4.75 × (1/4.7 + 1/51) / 1.02 − 0.05 = 1.0321 mA. Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls
+- **Maximum regulator load** · 1.25 + 2 + 0.54 × 1 + 1.14 × 0 + 0 = 3.79 mA. Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted
+- **5 V regulator input** · 7 + maximum load = 10.79 mA. Includes bias allowance, excludes power-up
+- **Minimum regulator supply** · 11.3 − 0.102 × input current in mA = 10.1994 V. 100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output
+- **Regulator dissipation** · 12 × 7 + 7.25 × maximum load = 111.4775 mW. At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature
+- **SPLIT at 0 V** · 10^(−0.2 × (5−SPLIT)/0.66)/(2π × 51 kΩ × 1 nF) = 95.3012 Hz. Nominal VCA law at 25 °C, before compensation correction
+- **SPLIT at 5 V** · 10^(−0.2 × (5−SPLIT)/0.66)/(2π × 51 kΩ × 1 nF) = 3120.6852 Hz. Nominal VCA law at 25 °C, before compensation correction
+- **Peak error demand** · Peak of compensated low − side = 3.8758 V. ±2 V opposed reversal over 100 µs, SPLIT minimum. See transient calculation
+- **Peak band demand** · Peak of compensated low plus selected upper input = 2.0052 V. Native low plus high. Both widths full, before TRIM
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 76.984 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 59.05 mA. 8 mA signal reserve and 1 mA for negative reference distribution
+
+### P082-A
+
+Give the treble path a different texture while a low side drone continues.
+
+Set TRIM first. Open AIR against BASS, then hold AIR as you lower SPLIT. Glance at the inserted lead and check MONO twice with LEAN parked at the click.
+
+Use A when the upper image needs its own rhythm. A silent insert removes the native upper residual, unlike closing the entire spread with MONO.
+
+[Compact · 10 HP](/prototype-data/P082-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P082-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P082-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P082-A-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P082-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P082-A-Play-plugged.svg) · [Cutouts](/prototype-data/P082-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P082-A-Play-print.svg)
+
+Preferred front · Compact. 201 proposed fitted parts. [Expanded CSV](/prototype-data/P082-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P082-A.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read L, R, WIDTH, BASS, AIR, SPLIT, TRIM, LEAN, MONO, SIDEIN** · Ground unused tips except named switched normals
+- **Separate upper and lower stereo width** · Split the difference signal once. Recombine selected bands, trim and narrow by CV before adding signed mid steering. SIDEIN breaks the high residual normal, with no additional filter. AIR weights the entire inserted signal.
+- **Drive LEFT, RIGHT, SIDE** · Dedicated isolated outputs
+- **Resolve MONO** · Schmitt qualification before switching
+
+[Compare P082-A with the other versions](/docs/prototype/p082/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Foreign high texture could swamp the image near crossover.
+
+**Risk** · Accidentally replacing the side before the filter would erase the drone.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow LEFT → RIGHT → SIDE → L → R → WIDTH → SIDEIN.
+
+**Next rehearsal** · With both stereo pairs patched, pull SIDEIN and restore it while watching AIR. Fail if the cap moves, LEAN slips or the low drone disappears with the plug.
+
+#### P082-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>mono and band enables<small>0/5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>L, R, GND, WIDTH, SIDEIN, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>LEFT, RIGHT, GND, SIDE, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BASS, AIR, GND, SPLIT, TRIM, GND, LEAN, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>sideMix, mid, GND, negMid, GND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MONORC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>high, GND<small>normal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.mono and band enables | path.mono and band enables | mono and band enables | 0/5 V logic |
+| hands.L | path.L | L | audio or CV |
+| hands.R | path.R | R | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.WIDTH | path.WIDTH | WIDTH | audio or CV |
+| hands.SIDEIN | path.SIDEIN | SIDEIN | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.LEFT | send.LEFT | LEFT | audio |
+| path.RIGHT | send.RIGHT | RIGHT | audio |
+| path.GND | send.GND | GND | audio |
+| path.SIDE | send.SIDE | SIDE | audio |
+| path.GND | send.GND | GND | audio |
+| hands.BASS | path.BASS | BASS | buffered track |
+| hands.AIR | path.AIR | AIR | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.SPLIT | path.SPLIT | SPLIT | buffered track |
+| hands.TRIM | path.TRIM | TRIM | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.LEAN | path.LEAN | LEAN | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.sideMix | hands.sideMix | sideMix | track drive |
+| path.mid | hands.mid | mid | track drive |
+| path.GND | hands.GND | GND | track drive |
+| path.negMid | hands.negMid | negMid | track drive |
+| path.GND | hands.GND | GND | track drive |
+| hands.MONORC | time.MONORC | MONORC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+| path.high | hands.high | high | normal |
+| path.GND | hands.GND | GND | normal |
+
+#### P082-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Low-band retention** · 3121 / √(100² + 3121²) = 0.99949 V/V. Upper normal disconnected, low path unchanged
+- **Lamp drive** · 2 × 2.31 = 4.62 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 2.324 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 4 × 6 + 6 × 3 + 1 × 8 + 1 × 0.05 = 50.05 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Minimum regulator load** · 4.75 × (1/4.7 + 1/51) / 1.02 − 0.05 = 1.0321 mA. Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls
+- **Maximum regulator load** · 1.25 + 2 + 0.54 × 1 + 1.14 × 0 + 0 = 3.79 mA. Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted
+- **5 V regulator input** · 7 + maximum load = 10.79 mA. Includes bias allowance, excludes power-up
+- **Minimum regulator supply** · 11.3 − 0.102 × input current in mA = 10.1994 V. 100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output
+- **Regulator dissipation** · 12 × 7 + 7.25 × maximum load = 111.4775 mW. At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature
+- **SPLIT at 0 V** · 10^(−0.2 × (5−SPLIT)/0.66)/(2π × 51 kΩ × 1 nF) = 95.3012 Hz. Nominal VCA law at 25 °C, before compensation correction
+- **SPLIT at 5 V** · 10^(−0.2 × (5−SPLIT)/0.66)/(2π × 51 kΩ × 1 nF) = 3120.6852 Hz. Nominal VCA law at 25 °C, before compensation correction
+- **Peak error demand** · Peak of compensated low − side = 3.8758 V. ±2 V opposed reversal over 100 µs, SPLIT minimum. See transient calculation
+- **Peak band demand** · Peak of compensated low plus selected upper input = 4 V. Coherent 2 V insert with initial low. Both widths full, before TRIM
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 76.984 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 59.05 mA. 8 mA signal reserve and 1 mA for negative reference distribution
+
+### P082-B
+
+Reverse only the fast movement in an opposed stereo sweep and check the centre.
+
+Set LEAN at zero. Move AIR against BASS and set SPLIT under the held upper stroke. Leave CROSS in REV and toggle MONO twice with a finger guarding LEAN.
+
+Keep B for swapping upper placement without an external source. Equal widths in REV change phase through the crossover, so use Core for an unchanged stereo reference.
+
+[Compact · 9 HP](/prototype-data/P082-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P082-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P082-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P082-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P082-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P082-B-Play-plugged.svg) · [Cutouts](/prototype-data/P082-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P082-B-Play-print.svg)
+
+Preferred front · Compact. 210 proposed fitted parts. [Expanded CSV](/prototype-data/P082-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P082-B.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read L, R, WIDTH, BASS, AIR, SPLIT, TRIM, LEAN, MONO, CROSS** · Ground unused tips except named switched normals
+- **Separate upper and lower stereo width** · Split the difference signal once. Recombine selected bands, trim and narrow by CV before adding signed mid steering. REV changes +high to −high. MONO masks both side bands and LEAN at the outputs, without changing SIDE.
+- **Drive LEFT, RIGHT, SIDE** · Dedicated isolated outputs
+- **Resolve MONO, CROSS** · Schmitt qualification before switching
+
+[Compare P082-B with the other versions](/docs/prototype/p082/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Reversing only the highs makes the split audible without moving bass.
+
+**Risk** · Polarity selection may reverse the entire side instead.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow LEFT → RIGHT → SIDE → L → R → WIDTH.
+
+**Next rehearsal** · Wire both stereo pairs. Check both state names after each throw. Fail if the wrong switch moves, the lower band reverses too or MONO changes SIDE.
+
+#### P082-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>mono and band enables<small>0/5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>L, R, GND, WIDTH, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>LEFT, RIGHT, GND, SIDE, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BASS, AIR, GND, SPLIT, TRIM, GND, LEAN, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>sideMix, mid, GND, negMid, GND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MONORC, CROSSRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.mono and band enables | path.mono and band enables | mono and band enables | 0/5 V logic |
+| hands.L | path.L | L | audio or CV |
+| hands.R | path.R | R | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.WIDTH | path.WIDTH | WIDTH | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.LEFT | send.LEFT | LEFT | audio |
+| path.RIGHT | send.RIGHT | RIGHT | audio |
+| path.GND | send.GND | GND | audio |
+| path.SIDE | send.SIDE | SIDE | audio |
+| path.GND | send.GND | GND | audio |
+| hands.BASS | path.BASS | BASS | buffered track |
+| hands.AIR | path.AIR | AIR | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.SPLIT | path.SPLIT | SPLIT | buffered track |
+| hands.TRIM | path.TRIM | TRIM | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.LEAN | path.LEAN | LEAN | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.sideMix | hands.sideMix | sideMix | track drive |
+| path.mid | hands.mid | mid | track drive |
+| path.GND | hands.GND | GND | track drive |
+| path.negMid | hands.negMid | negMid | track drive |
+| path.GND | hands.GND | GND | track drive |
+| hands.MONORC | time.MONORC | MONORC | filtered contact |
+| hands.CROSSRC | time.CROSSRC | CROSSRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+
+#### P082-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Phase at crossover** · arg((1−j)/(1+j)) = -90 degrees. Matched band gains, ideal complementary split
+- **Lamp drive** · 2 × 2.31 = 4.62 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 2.324 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 4 × 6 + 7 × 3 + 1 × 8 + 1 × 0.05 = 53.05 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Minimum regulator load** · 4.75 × (1/4.7 + 1/51) / 1.02 − 0.05 = 1.0321 mA. Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls
+- **Maximum regulator load** · 1.25 + 2 + 0.54 × 2 + 1.14 × 0 + 0 = 4.33 mA. Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted
+- **5 V regulator input** · 7 + maximum load = 11.33 mA. Includes bias allowance, excludes power-up
+- **Minimum regulator supply** · 11.3 − 0.102 × input current in mA = 10.1443 V. 100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output
+- **Regulator dissipation** · 12 × 7 + 7.25 × maximum load = 115.3925 mW. At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature
+- **SPLIT at 0 V** · 10^(−0.2 × (5−SPLIT)/0.66)/(2π × 51 kΩ × 1 nF) = 95.3012 Hz. Nominal VCA law at 25 °C, before compensation correction
+- **SPLIT at 5 V** · 10^(−0.2 × (5−SPLIT)/0.66)/(2π × 51 kΩ × 1 nF) = 3120.6852 Hz. Nominal VCA law at 25 °C, before compensation correction
+- **Peak error demand** · Peak of compensated low − side = 3.8758 V. ±2 V opposed reversal over 100 µs, SPLIT minimum. See transient calculation
+- **Peak band demand** · Peak of compensated low plus selected upper input = 5.7437 V. Reversed high through CROSS. Both widths full, before TRIM
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 80.524 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 62.05 mA. 8 mA signal reserve and 1 mA for negative reference distribution

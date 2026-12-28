@@ -1,0 +1,282 @@
+---
+title: "P015 · Divider Chords"
+description: "Listen to BASE and HIT with equal full weights and a 1.875 V threshold."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P025 · Gate Vote](/docs/prototype/p025/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P015-Core
+
+Listen to BASE and HIT with equal full weights and a 1.875 V threshold.
+
+Reset, clock CLK and number beats from one. Send BASE to a click, HIT to a drum and ACC to a meter. With all weights full and THRESH at 1.875 V expect hits on 6, 10, 12, 14 and 15. Drop DIV7 and bring it back until beat 14 returns.
+
+Pick Core to hear coincidences over a repeating 210-beat cycle. Keep the sum at least 75 mV from the trip point for a clear comparison. A move during settling can land on either decision.
+
+[Compact · 9 HP](/prototype-data/P015-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P015-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P015-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P015-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P015-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P015-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P015-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P015-Core-Play-print.svg)
+
+Preferred front · Compact. 173 proposed fitted parts. [Expanded CSV](/prototype-data/P015-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P015-Core.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read DIV2, DIV3, DIV5, DIV7, THRESH, CLK, RESET** · Condition patch inputs and isolate wipers
+- **Count residues and arbitrate decisions** · Accept 0.5…100 Hz with ≥1 ms high and low. Update flags within 10 µs, sample 200 µs later and emit 1 ms BASE and any hit together.
+- **Turn coincident divisions into weighted accents** · Advance four independent residues, present one flag word, average the live weights and read the settled comparator.
+- **Drive ACC, HIT, BASE** · Isolate each patch load
+
+[Compare P015-Core with the other versions](/docs/prototype/p015/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Weighted divisions invite long patterns but hide which sum crossed.
+
+**Risk** · Transient sums at a mask change could add an extra beat.
+
+**Cable path** · Take the lower leads straight out below the sweep. Read left to right — CLK, RESET, BASE, ACC, HIT.
+
+**Next rehearsal** · Turn THRESH while raising DIV7. Keep DIV5 still and count fifteen BASE pulses. Reject an obscured seventh track, a moved fifth weight or an extra HIT between beats even if ACC moves.
+
+#### P015-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DIV2, DIV3, DIV5, DIV7, THRESH<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, BASE<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ACC<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2, SEL2, SEL3, SEL5, SEL7<small>synchronous flags and collector supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>THRESHOK<small>sampled 3V2</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | 5 V receiver |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.DIV2 | path.DIV2 | DIV2 | buffered settings |
+| hands.DIV3 | path.DIV3 | DIV3 | buffered settings |
+| hands.DIV5 | path.DIV5 | DIV5 | buffered settings |
+| hands.DIV7 | path.DIV7 | DIV7 | buffered settings |
+| hands.THRESH | path.THRESH | THRESH | buffered settings |
+| time.HIT | send.HIT | HIT | 3.2 V logic |
+| time.BASE | send.BASE | BASE | 3.2 V logic |
+| path.ACC | send.ACC | ACC | analog voltage |
+| time.3V2, SEL2, SEL3, SEL5, SEL7 | path.3V2, SEL2, SEL3, SEL5, SEL7 | 3V2, SEL2, SEL3, SEL5, SEL7 | synchronous flags and collector supply |
+| path.THRESHOK | time.THRESHOK | THRESHOK | sampled 3V2 |
+
+#### P015-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Beat six** · (5 + 5 + 0 + 0) / 4 = 2.5 V. Residues for 2 and 3 both zero
+- **Converter boot stress** · 81.853 − 18 + 60 = 123.853 mA. 100 mA after conversion and 10 mA reserve at the rack. Above 96 mA and excludes capacitor charging
+- **Lamp allowance** · 4 × 2.42 = 9.68 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 4 × 0.625 + 1 × 0.063 + 1.1 = 3.663 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 0 × 0.54 + 2 = 11.26 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 30.05 + 2 + 11.26 + 3.663 + 9.68 + 18 + 1.2 + 6 = 81.853 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 30.05 + 8 = 38.05 mA. Dual-supply packages plus inversion and sinking allowance
+
+### P015-A
+
+Advance the two longest accents just before beat four. Keep DIV2 and DIV3 playing.
+
+Use equal full weights with THRESH at 1.875 V. Patch BASE to a click and HIT to a low drum. Reset and count the next CLK rise as beat one. Send both SHIFT pulses between beats three and four, with a low gap between them. Expect one queued move. Beat four combines 2 and 5. Beat six combines 2, 3 and 7. Listen for the earlier accent.
+
+Choose A to roll the slow accents over an unchanged two and three. The skipped phase does not make an intermediate strike. Leave time to distinguish a queued request from the clock edge.
+
+[Compact · 9 HP](/prototype-data/P015-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P015-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P015-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P015-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P015-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P015-A-Play-plugged.svg) · [Cutouts](/prototype-data/P015-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P015-A-Play-print.svg)
+
+Preferred front · Compact. 184 proposed fitted parts. [Expanded CSV](/prototype-data/P015-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P015-A.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read DIV2, DIV3, DIV5, DIV7, THRESH, CLK, RESET, SHIFT** · Condition patch inputs and isolate wipers
+- **Count residues and arbitrate decisions** · Accept 0.5…100 Hz with ≥1 ms high and low. Update flags within 10 µs, sample 200 µs later and emit 1 ms BASE and any hit together.
+- **Turn coincident divisions into weighted accents** · Advance four independent residues, present one flag word, average the live weights and read the settled comparator.
+- **Drive ACC, HIT, BASE** · Isolate each patch load
+
+[Compare P015-A with the other versions](/docs/prototype/p015/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Selective slips reward a phase map before a live shuffle.
+
+**Risk** · An extra increment can leak into the short divisions.
+
+**Cable path** · Take the lower leads straight out below the sweep. Read left to right — CLK, RESET, SHIFT, BASE, ACC, HIT.
+
+**Next rehearsal** · Raise DIV7 while turning THRESH and watch ACC. Verify DIV5 stays put. Queue another move then reset before CLK. Reject a carried shift or an extra BASE pulse.
+
+#### P015-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET, SHIFT<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DIV2, DIV3, DIV5, DIV7, THRESH<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, BASE<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ACC<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2, SEL2, SEL3, SEL5, SEL7<small>synchronous flags and collector supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>THRESHOK<small>sampled 3V2</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | 5 V receiver |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.SHIFT | time.SHIFT | SHIFT | 5 V receiver |
+| hands.DIV2 | path.DIV2 | DIV2 | buffered settings |
+| hands.DIV3 | path.DIV3 | DIV3 | buffered settings |
+| hands.DIV5 | path.DIV5 | DIV5 | buffered settings |
+| hands.DIV7 | path.DIV7 | DIV7 | buffered settings |
+| hands.THRESH | path.THRESH | THRESH | buffered settings |
+| time.HIT | send.HIT | HIT | 3.2 V logic |
+| time.BASE | send.BASE | BASE | 3.2 V logic |
+| path.ACC | send.ACC | ACC | analog voltage |
+| time.3V2, SEL2, SEL3, SEL5, SEL7 | path.3V2, SEL2, SEL3, SEL5, SEL7 | 3V2, SEL2, SEL3, SEL5, SEL7 | synchronous flags and collector supply |
+| path.THRESHOK | time.THRESHOK | THRESHOK | sampled 3V2 |
+
+#### P015-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Shifted sixth beat** · 3 × 5 / 4 = 3.75 V. One queued extra count
+- **Converter boot stress** · 83.983 − 18 + 60 = 125.983 mA. 100 mA after conversion and 10 mA reserve at the rack. Above 96 mA and excludes capacitor charging
+- **Lamp allowance** · 4 × 2.42 = 9.68 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 4 × 0.625 + 1 × 0.063 + 1.1 = 3.663 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 3 × 1.13 + 0 × 0.54 + 2 = 12.39 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 30.05 + 3 + 12.39 + 3.663 + 9.68 + 18 + 1.2 + 6 = 83.983 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 30.05 + 8 = 38.05 mA. Dual-supply packages plus inversion and sinking allowance
+
+### P015-B
+
+Send single divisions to a soft drum and coincidences to the main drum.
+
+Patch SOFT to a quiet drum and HIT to a loud one. Reset and clock fifteen beats with full weights, LOW at 0.625 V and THRESH at 1.875 V. Hear soft strokes on 2, 3, 4, 5, 7, 8 and 9. Expect hard strokes on 6, 10, 12, 14 and 15.
+
+Pick B when single divisions deserve a second voice. Core leaves these beats silent. Keep at least 150 mV between the two settings when testing the reversed window.
+
+[Compact · 9 HP](/prototype-data/P015-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P015-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P015-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P015-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P015-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P015-B-Play-plugged.svg) · [Cutouts](/prototype-data/P015-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P015-B-Play-print.svg)
+
+Preferred front · Compact. 185 proposed fitted parts. [Expanded CSV](/prototype-data/P015-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P015-B.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read DIV2, DIV3, DIV5, DIV7, THRESH, CLK, RESET, LOW** · Condition patch inputs and isolate wipers
+- **Count residues and arbitrate decisions** · Accept 0.5…100 Hz with ≥1 ms high and low. Update flags within 10 µs, sample 200 µs later and emit 1 ms BASE and any hit together.
+- **Turn coincident divisions into weighted accents** · Advance four independent residues, present one flag word, average the live weights and read the settled comparator.
+- **Drive ACC, HIT, BASE, SOFT** · Isolate each patch load
+
+[Compare P015-B with the other versions](/docs/prototype/p015/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A soft drum reveals near misses without widening the bank.
+
+**Risk** · Window overlap can double-trigger the drums.
+
+**Cable path** · Take the lower leads straight out below the sweep. Read left to right — CLK, RESET, BASE, ACC, HIT, SOFT.
+
+**Next rehearsal** · Watch ACC while turning THRESH and raising DIV7 without bumping DIV5. Raise LOW clearly above THRESH. Reject a surviving soft hit, a simultaneous pair or confusion between the two drum leads.
+
+#### P015-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DIV2, DIV3, DIV5, DIV7, THRESH, LOW<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, BASE, SOFT<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ACC<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2, SEL2, SEL3, SEL5, SEL7<small>synchronous flags and collector supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>THRESHOK, LOWOK<small>sampled 3V2</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | 5 V receiver |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.DIV2 | path.DIV2 | DIV2 | buffered settings |
+| hands.DIV3 | path.DIV3 | DIV3 | buffered settings |
+| hands.DIV5 | path.DIV5 | DIV5 | buffered settings |
+| hands.DIV7 | path.DIV7 | DIV7 | buffered settings |
+| hands.THRESH | path.THRESH | THRESH | buffered settings |
+| hands.LOW | path.LOW | LOW | buffered settings |
+| time.HIT | send.HIT | HIT | 3.2 V logic |
+| time.BASE | send.BASE | BASE | 3.2 V logic |
+| time.SOFT | send.SOFT | SOFT | 3.2 V logic |
+| path.ACC | send.ACC | ACC | analog voltage |
+| time.3V2, SEL2, SEL3, SEL5, SEL7 | path.3V2, SEL2, SEL3, SEL5, SEL7 | 3V2, SEL2, SEL3, SEL5, SEL7 | synchronous flags and collector supply |
+| path.THRESHOK, LOWOK | time.THRESHOK, LOWOK | THRESHOK, LOWOK | sampled 3V2 |
+
+#### P015-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Soft margin** · 5 / 4 − 0.625 = 0.625 V. Beat seven, equal nominal weights
+- **Converter boot stress** · 87.916 − 18 + 60 = 129.916 mA. 100 mA after conversion and 10 mA reserve at the rack. Above 96 mA and excludes capacitor charging
+- **Lamp allowance** · 4 × 2.42 = 9.68 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 4 × 0.625 + 2 × 0.063 + 1.1 = 3.726 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 0 × 0.54 + 2 = 11.26 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 36.05 + 2 + 11.26 + 3.726 + 9.68 + 18 + 1.2 + 6 = 87.916 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 36.05 + 8 = 44.05 mA. Dual-supply packages plus inversion and sinking allowance

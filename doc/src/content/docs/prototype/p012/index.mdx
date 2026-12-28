@@ -1,0 +1,300 @@
+---
+title: "P012 · Clock Flywheel"
+description: "Clap a 4 Hz reference into REF. Listen to LOCAL and watch ERROR while changing inertia."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P029 · Harmonic Lock](/docs/prototype/p029/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P012-Core
+
+Clap a 4 Hz reference into REF. Listen to LOCAL and watch ERROR while changing inertia.
+
+Set RATE near centre and hold RESET for a second. Send 4 Hz to REF, LOCAL to a hat and ERROR to a meter. In TRACK, step to 5 Hz and compare both INERT stops. After capture select HOLD before a one-second silence, then restore REF and TRACK.
+
+Start with Core to hear the return to a single beat without A’s octave choice. Allow up to 15 seconds to settle. The tuning extremes may stall.
+
+[Compact · 7 HP](/prototype-data/P012-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P012-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P012-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P012-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P012-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P012-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P012-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P012-Core-Play-print.svg)
+
+Preferred front · Compact. 118 proposed fitted parts. [Expanded CSV](/prototype-data/P012-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P012-Core.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read COAST, RATE, INERT, REF, RESET** · Condition patch inputs and isolate wipers
+- **Compare rising edges and divide the oscillator** · Track reference rises at 4…5 Hz. Wait for acquisition before selecting HOLD. Switch filter time constant 10 ms.
+- **Pull a square wave toward a reference and hold its tuning** · Phase II drives a series resistance into storage. A follower isolates the oscillator. ERROR subtracts the rate setting.
+- **Drive LOCAL, HALF, ERROR** · Isolate each patch load
+
+[Compare P012-Core with the other versions](/docs/prototype/p012/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Coasting through a missing beat is attractive but recovery can lurch.
+
+**Risk** · Tuning spread or loop oscillation can prevent capture.
+
+**Cable path** · Dress the left stack straight down, top to foot in this order — REF, RESET, LOCAL, HALF, ERROR.
+
+**Next rehearsal** · Flip COAST and pull INERT down without moving RATE. Watch ERROR and compare LOCAL against HALF. Reject a tempo touch, a slower catch at minimum inertia or 5% drift through the gap.
+
+#### P012-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>COASTRC<small>filtered switch sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>REF, RESET<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>LOCAL, HALF<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ERROR<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>pcFeed<small>correction current</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INERT return<small>variable resistance return</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, tracking enable<small>5 V gates</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>tune<small>VCO control</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| hands.COASTRC | time.COASTRC | COASTRC | filtered switch sense |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.REF | time.REF | REF | 5 V receiver |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.RATE | path.RATE | RATE | buffered settings |
+| time.LOCAL | send.LOCAL | LOCAL | 5 V logic |
+| time.HALF | send.HALF | HALF | 5 V logic |
+| path.ERROR | send.ERROR | ERROR | analog voltage |
+| time.pcFeed | hands.pcFeed | pcFeed | correction current |
+| hands.INERT return | path.INERT return | INERT return | variable resistance return |
+| time.STOP, tracking enable | path.STOP, tracking enable | STOP, tracking enable | 5 V gates |
+| path.tune | time.tune | tune | VCO control |
+
+#### P012-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **VCO request** · 5 × 64 = 320 Hz. ONE feedback at the faster endpoint
+- **Lamp allowance** · 2 × 2.42 = 4.84 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 2 × 0.625 + 0 × 0.063 + 1.1 = 2.35 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 1 × 0.54 + 4 = 13.8 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 24.05 + 1 + 13.8 + 2.35 + 4.84 + 0 + 1.2 + 6 = 53.24 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 24.05 + 8 = 32.05 mA. Dual-supply packages plus inversion and sinking allowance
+
+### P012-A
+
+Follow a drum at twice its speed while HALF marks the original beat.
+
+With RATE central and RESET held for one second, set DOUBLE to TWO and let the switch settle for at least 50 ms before release. Feed REF at 4 Hz and send LOCAL to hats and HALF to a drum. In TRACK allow 15 seconds. Count 16 hats and eight drum beats over eight reference periods.
+
+Choose A for double-time with the original beat still available. A live ratio change risks a false edge. Verify the higher tuning range before depending on it.
+
+[Compact · 7 HP](/prototype-data/P012-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P012-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P012-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P012-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P012-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P012-A-Play-plugged.svg) · [Cutouts](/prototype-data/P012-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P012-A-Play-print.svg)
+
+Preferred front · Compact. 128 proposed fitted parts. [Expanded CSV](/prototype-data/P012-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P012-A.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read COAST, RATE, INERT, REF, RESET, DOUBLE** · Condition patch inputs and isolate wipers
+- **Compare rising edges and divide the oscillator** · Track reference rises at 4…5 Hz. Wait for acquisition before selecting HOLD. Switch filter time constant 10 ms.
+- **Pull a square wave toward a reference and hold its tuning** · Phase II drives a series resistance into storage. A follower isolates the oscillator. ERROR subtracts the rate setting.
+- **Drive LOCAL, HALF, ERROR** · Isolate each patch load
+
+[Compare P012-A with the other versions](/docs/prototype/p012/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Doubling obscures false locks until basic recovery is legible.
+
+**Risk** · The faster demand may exceed the upper VCO range.
+
+**Cable path** · Dress the left stack straight down, top to foot in this order — REF, RESET, LOCAL, HALF, ERROR.
+
+**Next rehearsal** · Move COAST through a short gap, then pull down INERT. Reject accidental DOUBLE movement. Repeat in ONE under reset and count eight LOCAL edges in eight periods. Watch for a stray HALF on reset.
+
+#### P012-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>COASTRC, DOUBLERC<small>filtered switch sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>REF, RESET<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>LOCAL, HALF<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ERROR<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>pcFeed<small>correction current</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INERT return<small>variable resistance return</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, tracking enable<small>5 V gates</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>tune<small>VCO control</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| hands.COASTRC | time.COASTRC | COASTRC | filtered switch sense |
+| hands.DOUBLERC | time.DOUBLERC | DOUBLERC | filtered switch sense |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.REF | time.REF | REF | 5 V receiver |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.RATE | path.RATE | RATE | buffered settings |
+| time.LOCAL | send.LOCAL | LOCAL | 5 V logic |
+| time.HALF | send.HALF | HALF | 5 V logic |
+| path.ERROR | send.ERROR | ERROR | analog voltage |
+| time.pcFeed | hands.pcFeed | pcFeed | correction current |
+| hands.INERT return | path.INERT return | INERT return | variable resistance return |
+| time.STOP, tracking enable | path.STOP, tracking enable | STOP, tracking enable | 5 V gates |
+| path.tune | time.tune | tune | VCO control |
+
+#### P012-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Required upper frequency** · 5 × 2 × 64 = 640 Hz. Half-rate feedback
+- **Lamp allowance** · 2 × 2.42 = 4.84 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 2 × 0.625 + 0 × 0.063 + 1.1 = 2.35 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 2 × 0.54 + 4 = 14.34 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 24.05 + 1 + 14.34 + 2.35 + 4.84 + 0 + 1.2 + 6 = 53.78 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 24.05 + 8 = 32.05 mA. Dual-supply packages plus inversion and sinking allowance
+
+### P012-B
+
+Patch LOCK to an accent enable and make the drummer drift at the edge of tolerance.
+
+Centre RATE and TOL, reset for a second, then send a 4 Hz pulse to REF. Clock a drum from LOCAL and enable an accent with LOCK. In TRACK compare two small phase errors, a large one and three small ones. At the detector try 2, 2, 8, 2, 2, 2 ms. Expect the accent only on the last return.
+
+Pick B for a visible entrance cue instead of judging Core by ear. Zero tolerance is unreliable and loss of both clocks can leave history stale. Reset before counting again.
+
+[Compact · 8 HP](/prototype-data/P012-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P012-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P012-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P012-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P012-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P012-B-Play-plugged.svg) · [Cutouts](/prototype-data/P012-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P012-B-Play-print.svg)
+
+Preferred front · Compact. 140 proposed fitted parts. [Expanded CSV](/prototype-data/P012-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P012-B.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read COAST, RATE, INERT, REF, RESET, TOL** · Condition patch inputs and isolate wipers
+- **Compare rising edges and divide the oscillator** · Track reference rises at 4…5 Hz. Wait for acquisition before selecting HOLD. Switch filter time constant 10 ms. Measure each phase-low interval. Three successive returns below tolerance assert LOCK. Any prolonged error, reset or HOLD clears the history. The first interval after reset must start with phaseOK high.
+- **Pull a square wave toward a reference and hold its tuning** · Phase II drives a series resistance into storage. A follower isolates the oscillator. ERROR subtracts the rate setting.
+- **Drive LOCAL, HALF, ERROR, LOCK** · Isolate each patch load
+
+[Compare P012-B with the other versions](/docs/prototype/p012/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · The lock gate can cue a return if its tolerance avoids flicker.
+
+**Risk** · Acquisition glitches can masquerade as consecutive good comparisons.
+
+**Cable path** · Dress the left stack straight down, top to foot in this order — REF, RESET, LOCAL, HALF, ERROR, LOCK.
+
+**Next rehearsal** · Monitor ERROR. Move COAST to HOLD while touching TOL and verify LOCK clears after debounce. Return to TRACK and lower INERT without brushing RATE. Reject a cue before three fresh good comparisons.
+
+#### P012-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>COASTRC<small>filtered switch sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>REF, RESET<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE, TOL<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>LOCAL, HALF, LOCK<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ERROR<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>pcFeed<small>correction current</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INERT return<small>variable resistance return</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, tracking enable<small>5 V gates</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>tune<small>VCO control</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>notphaseOK, lateOK<small>phase width</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>good<small>overrun clears history</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| hands.COASTRC | time.COASTRC | COASTRC | filtered switch sense |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.REF | time.REF | REF | 5 V receiver |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.RATE | path.RATE | RATE | buffered settings |
+| hands.TOL | path.TOL | TOL | buffered settings |
+| time.LOCAL | send.LOCAL | LOCAL | 5 V logic |
+| time.HALF | send.HALF | HALF | 5 V logic |
+| time.LOCK | send.LOCK | LOCK | 5 V logic |
+| path.ERROR | send.ERROR | ERROR | analog voltage |
+| time.pcFeed | hands.pcFeed | pcFeed | correction current |
+| hands.INERT return | path.INERT return | INERT return | variable resistance return |
+| time.STOP, tracking enable | path.STOP, tracking enable | STOP, tracking enable | 5 V gates |
+| path.tune | time.tune | tune | VCO control |
+| time.notphaseOK, lateOK | path.notphaseOK, lateOK | notphaseOK, lateOK | phase width |
+| path.good | time.good | good | overrun clears history |
+
+#### P012-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Half tolerance** · −100 ln(1 − (2.5 / 11) / 5) = 4.652 ms. 100 ms RC with full 5 V logic swing
+- **Lamp allowance** · 2 × 2.42 = 4.84 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 2 × 0.625 + 1 × 0.063 + 1.1 = 2.413 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 2 × 0.54 + 4 = 14.34 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 30.05 + 2 + 14.34 + 2.413 + 4.84 + 0 + 1.2 + 6 = 60.843 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 30.05 + 8 = 38.05 mA. Dual-supply packages plus inversion and sinking allowance

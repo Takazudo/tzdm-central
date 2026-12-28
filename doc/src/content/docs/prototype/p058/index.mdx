@@ -1,0 +1,303 @@
+---
+title: "P058 · Crest Relay"
+description: "Hold PLAY high and patch A and B to two oscillators. Increase OVER while watching PASS."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P051 · Voice Handover](/docs/prototype/p051/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P058-Core
+
+Hold PLAY high and patch A and B to two oscillators. Increase OVER while watching PASS.
+
+Send A and B to separate filter cutoffs and PASS to a pulse display. With PLAY high, reset, set unequal RATEA and RATEB and leave ROUND low. A rises first. B leaves the top when A arrives. At B’s trough A starts down.
+
+Shortlist for alternating gestures. Verify the raw transfer with ROUND down before listening to the softened version.
+
+[Compact · 7 HP](/prototype-data/P058-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P058-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P058-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P058-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P058-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P058-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P058-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P058-Core-Play-print.svg)
+
+Preferred front · Compact. 292 proposed fitted parts. [Expanded CSV](/prototype-data/P058-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P058-Core.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition RESET, PLAY, RATEA, RATEB, OVER, ROUND** · Switched zero normals and isolated sensing
+- **Pass motion at the crest of A and trough of B** · Each pair of endpoint detectors sets a direction latch. The opposite endpoint clears the edge register. Only an owner crossing while playing can start a pulse. That pulse sets the next owner immediately. Start with A ascending. B starts down at the crest. A subsequently leaves its crest going down.
+- **Qualify RUN, STOP, direction and motion grants** · RUN and PLAY allow motion. A renewed high A or low B clocks acceptance. Nominal PASS is 7 ms, with outgoing overlap allowed only above the OVER cutoff. Settle at minimum for 2 ms to disable both extensions.
+- **Drive A, B, PASS** · No output normals
+
+[Compare P058-Core with the other versions](/docs/prototype/p058/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Alternating parked crests need an obvious cue for the next owner.
+
+**Risk** · A parked comparator may issue a second handoff before a fresh excursion.
+
+**Cable path** · Read left to right. Inputs RESET → PLAY sit above outputs A → B → PASS. The PLAY lead clears the PASS lettering by 0.861 mm. Lift the upper leads forward when exchanging B.
+
+**Next rehearsal** · Set both rates together, then leave them fixed. With both outputs patched, sweep OVER while touching ROUND. At minimum count a single PASS per exchange and check A visits the trough before handing over at another crest. Reject a bumped rate or repeated pass.
+
+#### P058-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>high and low A/B, extra windows and OVER cutoff<small>0/5 V thresholds</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN, STOP, direction and motion grants<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET, PLAY, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>A, B, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>PASS, GND<small>logic pulse or level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATEA, RATEB, GND, OVER, ROUND, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.high and low A/B, extra windows and OVER cutoff | time.high and low A/B, extra windows and OVER cutoff | high and low A/B, extra windows and OVER cutoff | 0/5 V thresholds |
+| time.RUN, STOP, direction and motion grants | path.RUN, STOP, direction and motion grants | RUN, STOP, direction and motion grants | logic enable |
+| hands.RESET | time.RESET | RESET | 0/5 V |
+| hands.PLAY | time.PLAY | PLAY | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| path.A | send.A | A | slow CV |
+| path.B | send.B | B | slow CV |
+| path.GND | send.GND | GND | slow CV |
+| time.PASS | send.PASS | PASS | logic pulse or level |
+| time.GND | send.GND | GND | logic pulse or level |
+| hands.RATEA | path.RATEA | RATEA | buffered setting |
+| hands.RATEB | path.RATEB | RATEB | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.OVER | path.OVER | OVER | buffered setting |
+| hands.ROUND | path.ROUND | ROUND | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+
+#### P058-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Half-scale overlap** · −10 ln(1−1.25/5) = 2.876821 ms. OVER at 2.5 V and discharged timer
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 2.154 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 6 × 1 + 1 × 5 + 2 × 6 + 3 × 0.05 = 41.15 mA. Per package, in order. OPA4197IPWR, OPA4196ID, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 2 + 0.54 × 7 = 16.04 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 136.052 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 82.474 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 53.15 mA. Signal reserve and inverted reference. Fault currents separate
+
+### P058-A
+
+Choose B with LEAD before reset, then start the second voice from above.
+
+Send A to pan and B to a resonant filter. With PLAY high, set LEAD down to B at least 50 ms before releasing RESET. Listen for the filter to descend first. Repeat with LEAD up to A and hear pan move first.
+
+Choose for a composed opening. Keep the lever away from the hand that rides the overlap.
+
+[Compact · 7 HP](/prototype-data/P058-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P058-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P058-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P058-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P058-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P058-A-Play-plugged.svg) · [Cutouts](/prototype-data/P058-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P058-A-Play-print.svg)
+
+Preferred front · Compact. 304 proposed fitted parts. [Expanded CSV](/prototype-data/P058-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P058-A.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition RESET, PLAY, RATEA, RATEB, OVER, ROUND, LEAD** · Switched zero normals and isolated sensing
+- **Pass motion at the crest of A and trough of B** · Each pair of endpoint detectors sets a direction latch. The opposite endpoint clears the edge register. Only an owner crossing while playing can start a pulse. That pulse sets the next owner immediately. LEAD only drives the owner latch during reset. Keep the normal A-low, B-high seeds for both choices.
+- **Qualify RUN, STOP, direction and motion grants** · RUN and PLAY allow motion. A renewed high A or low B clocks acceptance. Nominal PASS is 7 ms, with outgoing overlap allowed only above the OVER cutoff. Settle at minimum for 2 ms to disable both extensions.
+- **Drive A, B, PASS** · No output normals
+
+[Compare P058-A with the other versions](/docs/prototype/p058/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare lead exchange with voice transfer before adding startup choices.
+
+**Risk** · Changing the leader near reset release can corrupt ownership.
+
+**Cable path** · Read left to right. Inputs RESET → PLAY sit above outputs A → B → PASS. Fit B before PLAY. Approach LEAD from the left, check A above the lever and B below it, then reset.
+
+**Next rehearsal** · Watch PASS with both outputs fitted. Compare both starting orders with the rate pair untouched, then increase OVER beside ROUND. Reject a hidden A or B switch mark, a rate bump or a live flip that issues a pulse.
+
+#### P058-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>high and low A/B, extra windows and OVER cutoff<small>0/5 V thresholds</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN, STOP, direction and motion grants<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET, PLAY, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>A, B, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>PASS, GND<small>logic pulse or level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATEA, RATEB, GND, OVER, ROUND, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAD, GND<small>5 V mode</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.high and low A/B, extra windows and OVER cutoff | time.high and low A/B, extra windows and OVER cutoff | high and low A/B, extra windows and OVER cutoff | 0/5 V thresholds |
+| time.RUN, STOP, direction and motion grants | path.RUN, STOP, direction and motion grants | RUN, STOP, direction and motion grants | logic enable |
+| hands.RESET | time.RESET | RESET | 0/5 V |
+| hands.PLAY | time.PLAY | PLAY | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| path.A | send.A | A | slow CV |
+| path.B | send.B | B | slow CV |
+| path.GND | send.GND | GND | slow CV |
+| time.PASS | send.PASS | PASS | logic pulse or level |
+| time.GND | send.GND | GND | logic pulse or level |
+| hands.RATEA | path.RATEA | RATEA | buffered setting |
+| hands.RATEB | path.RATEB | RATEB | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.OVER | path.OVER | OVER | buffered setting |
+| hands.ROUND | path.ROUND | ROUND | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.LEAD | time.LEAD | LEAD | 5 V mode |
+| hands.GND | time.GND | GND | 5 V mode |
+
+#### P058-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **B first flight** · 4.8 / (5 × 7.2) × 1000 = 133.333333 ms. 7.2 per second OTA coefficient, 5 V drive
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 2.154 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 6 × 1 + 1 × 5 + 2 × 6 + 3 × 0.05 = 41.15 mA. Per package, in order. OPA4197IPWR, OPA4196ID, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 2 + 0.54 × 8 = 16.58 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 139.454 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 83.014 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 53.15 mA. Signal reserve and inverted reference. Fault currents separate
+
+### P058-B
+
+Patch OPPOSE to flip the second resting voltage without disturbing the exchange.
+
+Patch A and B to matched scope channels and PASS to a counter. Set OVER and ROUND low. Hold PLAY high and reset. At the first transfer mark A’s resting crest. At the next transfer B parks at its trough and A starts down. Raise OPPOSE during B’s rest. Compare the new B level with the earlier A crest.
+
+Choose Compact for a fixed six-lead patch and Play for frequent swaps. Avoid an exposed pitch destination unless the step is wanted.
+
+[Compact · 7 HP](/prototype-data/P058-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P058-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P058-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P058-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P058-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P058-B-Play-plugged.svg) · [Cutouts](/prototype-data/P058-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P058-B-Play-print.svg)
+
+Preferred front · Compact. 317 proposed fitted parts. [Expanded CSV](/prototype-data/P058-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P058-B.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition RESET, PLAY, RATEA, RATEB, OVER, ROUND, OPPOSE** · Switched zero normals and isolated sensing
+- **Pass motion at the crest of A and trough of B** · Each pair of endpoint detectors sets a direction latch. The opposite endpoint clears the edge register. Only an owner crossing while playing can start a pulse. That pulse sets the next owner immediately. Select B or its complement about 2.5 V after the parked cell and smoothing. A live change can step the output.
+- **Qualify RUN, STOP, direction and motion grants** · RUN and PLAY allow motion. A renewed high A or low B clocks acceptance. Nominal PASS is 7 ms, with outgoing overlap allowed only above the OVER cutoff. Settle at minimum for 2 ms to disable both extensions.
+- **Drive A, B, PASS** · No output normals
+
+[Compare P058-B with the other versions](/docs/prototype/p058/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Inverting a parked wave can make the gate itself an unwanted step.
+
+**Risk** · A polarity change could couple into the held state and request PASS.
+
+**Cable path** · Read left to right. Inputs RESET → PLAY → OPPOSE sit above outputs A → B → PASS. Fit A, B and PASS before RESET, PLAY and OPPOSE. Bring the upper cords forward over the plug bodies. With all six fitted, follow PASS just right of OPPOSE. Choose Play if the lower plugs need frequent changes.
+
+**Next rehearsal** · Fit all six leads. Find OPPOSE, set both rates and ride OVER beside ROUND. Return OVER to minimum. Count one normal PASS per handover. Between handovers, toggle OPPOSE twice while B remains parked. Reject a rate bump, any additional PASS caused by OPPOSE or a pair of settled B readings with the gate low and high that fail to sum to about 5 V.
+
+#### P058-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>high and low A/B, extra windows and OVER cutoff<small>0/5 V thresholds</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN, STOP, direction and motion grants, OPPOSE<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET, PLAY, GND, OPPOSE, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>A, B, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>PASS, GND<small>logic pulse or level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATEA, RATEB, GND, OVER, ROUND, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.high and low A/B, extra windows and OVER cutoff | time.high and low A/B, extra windows and OVER cutoff | high and low A/B, extra windows and OVER cutoff | 0/5 V thresholds |
+| time.RUN, STOP, direction and motion grants, OPPOSE | path.RUN, STOP, direction and motion grants, OPPOSE | RUN, STOP, direction and motion grants, OPPOSE | logic enable |
+| hands.RESET | time.RESET | RESET | 0/5 V |
+| hands.PLAY | time.PLAY | PLAY | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| hands.OPPOSE | time.OPPOSE | OPPOSE | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| path.A | send.A | A | slow CV |
+| path.B | send.B | B | slow CV |
+| path.GND | send.GND | GND | slow CV |
+| time.PASS | send.PASS | PASS | logic pulse or level |
+| time.GND | send.GND | GND | logic pulse or level |
+| hands.RATEA | path.RATEA | RATEA | buffered setting |
+| hands.RATEB | path.RATEB | RATEB | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.OVER | path.OVER | OVER | buffered setting |
+| hands.ROUND | path.ROUND | ROUND | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+
+#### P058-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Opposed resting voltage** · 5 − 0.10 = 4.9 V. After filter settles, before switch loss
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 2.154 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 7 × 1 + 1 × 5 + 2 × 6 + 4 × 0.05 = 42.2 mA. Per package, in order. OPA4197IPWR, OPA4196ID, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 3 + 0.54 × 7 = 17.17 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 143.171 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 85.654 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 54.2 mA. Signal reserve and inverted reference. Fault currents separate

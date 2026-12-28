@@ -1,0 +1,288 @@
+---
+title: "P087 · Attack Share"
+description: "Feed a drum to IN, send TIP into a short effect and return REST dry. Extend SLOW without changing FAST, then move EDGE alone."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P096 · Contact Split](/docs/prototype/p096/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P087-Core
+
+Feed a drum to IN, send TIP into a short effect and return REST dry. Extend SLOW without changing FAST, then move EDGE alone.
+
+Feed a plucked string to IN with SENSE empty. Centre BIAS, open both strips and send TIP through a short echo with REST dry. Set FAST once and lengthen SLOW. Bring EDGE down until only a small echo answers each pick.
+
+Shortlist for an effects send if the unity return survives the subtraction test. Phase and loading still matter.
+
+[Compact · 10 HP](/prototype-data/P087-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P087-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P087-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P087-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P087-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P087-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P087-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P087-Core-Play-print.svg)
+
+Preferred front · Compact. 147 proposed fitted parts. [Expanded CSV](/prototype-data/P087-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P087-Core.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Distribute an edge and its exact remainder** · Subtract two filtered copies of the rectified detector. Increase the share with BIAS, clamp negatives and subtract the actual extracted audio before either fader. At full faders the original is recovered by summing the two contributions.
+
+[Compare P087-Core with the other versions](/docs/prototype/p087/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Treating an attack separately preserves body through an extreme effect.
+
+**Risk** · Phase lag in the subtraction path can leave a narrow spike at the split.
+
+**Cable path** · Read left to right below the moving bank. IN → SENSE → TIP → REST → SUM. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Plug TIP and REST. Brace FAST while turning SLOW, then ride EDGE alone. Reject a displaced FAST or BODY. Compare an impulse through SUM against IN for a residual spike.
+
+#### P087-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TIP, REST, SUM<small>buffered signal</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, SENSE, immediate, average, BIAS<small>buffered audio or contour</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>rect, extracted, remainder<small>absolute audio and split</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| hands.TIP | send.TIP | TIP | buffered signal |
+| hands.REST | send.REST | REST | buffered signal |
+| hands.SUM | send.SUM | SUM | buffered signal |
+| hands.IN | path.IN | IN | buffered audio or contour |
+| hands.SENSE | path.SENSE | SENSE | buffered audio or contour |
+| hands.immediate | path.immediate | immediate | buffered audio or contour |
+| hands.average | path.average | average | buffered audio or contour |
+| hands.BIAS | path.BIAS | BIAS | buffered audio or contour |
+| path.rect | hands.rect | rect | absolute audio and split |
+| path.extracted | hands.extracted | extracted | absolute audio and split |
+| path.remainder | hands.remainder | remainder | absolute audio and split |
+
+#### P087-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Reference termination** · −5 × 10/51 = -0.98039 V. Independent 10 kΩ transimpedance at nominal unity. The 66 pF feedback pole has τ = 0.66 µs
+- **Peak select** · 10 × (5/51 + 5/1000 − 0.60/1000) = 1.02439 V. Nominal unity onset at +0.60 V drive, 0.60 V model. A 2 V step reaches 1.452 V in 1 ms
+- **Overload return** · 1.45226 × 100 − 5000/51 − 5 − 0.6 = 41.58678 µA. At −0.6 V drive the first diode returns surplus from servoNull into drive, away from refNull
+- **Half split** · (0.54/10 − 5/1000 + 0.975/1000) × 51/5 = 0.50975 ratio. Approximate settled drive 0.975 V including the bleed. 2 V in gives 1.019 V TIP and 0.981 V REST
+- **Cable phase error** · 100 × x / √(1+x²), x = 2π × 5 kHz × (1.5 kΩ ∥ 100 kΩ) × 1 nF = 4.63775 %. Residual with DC correction only. Divide each measured complex spectrum by its own H(f)
+- **Reconstruction** · 3 × (1 − 100/101.5) = 0.04433 V peak. DC example only. Internal sum is IN. See the frequency-dependent test below
+- **Timing separation** · 20 × .99 × .09 − (1.001+120) × .0105 = 0.51149 ms. Assume 90 nF effective or more, ±20% pot and 5% FAST cap. Recheck bias
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 7 × 6 + 3 × 1 + 1 × 8 + 0 × 0.05 = 53.0 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 2 × .063 + 1 × 1.25 + 1.22 = 3.846 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · No 5 V logic = 0 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 53.0 + 4.9 + 3.846 + 1.2 + 0 + 0 + 10.4 = 73.346 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 53.0 + 10.4 + 1.25 × 1 + 4.9 = 69.55 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 22.654 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling
+
+### P087-A
+
+Hold a chord, switch RELS to REL and send the tail to a delay. Restore ATK to compare the onset.
+
+Hold a carrier at IN. Patch a sharply gated chord to SENSE and route TIP through reverb. Set BIAS to its click and compare ATK with REL on RELS between phrases. Listen for the wash to move from key press to key lift.
+
+Keep for key-off accents. Check switching transients with the return muted before trusting live changes.
+
+[Compact · 10 HP](/prototype-data/P087-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P087-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P087-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P087-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P087-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P087-A-Play-plugged.svg) · [Cutouts](/prototype-data/P087-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P087-A-Play-print.svg)
+
+Preferred front · Compact. 160 proposed fitted parts. [Expanded CSV](/prototype-data/P087-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P087-A.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Distribute an edge and its exact remainder** · Subtract two filtered copies of the rectified detector. Increase the share with BIAS, clamp negatives and subtract the actual extracted audio before either fader. ATK reads FAST minus SLOW. REL reads SLOW minus FAST. Both share one signed bias and servo.
+
+[Compare P087-A with the other versions](/docs/prototype/p087/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Release isolation risks following the next onset in busy playing.
+
+**Risk** · A switch transient may inject a false decay or one polarity may leak into the other.
+
+**Cable path** · Read left to right below the moving bank. IN → SENSE → TIP → REST → SUM. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · With both returns patched, set REL below ATK, extend SLOW with a finger on FAST, then pull EDGE. Reject an unreadable switch end, a disturbed time setting or a false burst on the opposite edge.
+
+#### P087-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TIP, REST, SUM<small>buffered signal</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, SENSE, immediate, average, BIAS<small>buffered audio or contour</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>rect, extracted, remainder<small>absolute audio and split</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>attack, release<small>difference polarity</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>difference<small>selected sign</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| hands.TIP | send.TIP | TIP | buffered signal |
+| hands.REST | send.REST | REST | buffered signal |
+| hands.SUM | send.SUM | SUM | buffered signal |
+| hands.IN | path.IN | IN | buffered audio or contour |
+| hands.SENSE | path.SENSE | SENSE | buffered audio or contour |
+| hands.immediate | path.immediate | immediate | buffered audio or contour |
+| hands.average | path.average | average | buffered audio or contour |
+| hands.BIAS | path.BIAS | BIAS | buffered audio or contour |
+| path.rect | hands.rect | rect | absolute audio and split |
+| path.extracted | hands.extracted | extracted | absolute audio and split |
+| path.remainder | hands.remainder | remainder | absolute audio and split |
+| path.attack | hands.attack | attack | difference polarity |
+| path.release | hands.release | release | difference polarity |
+| hands.difference | path.difference | difference | selected sign |
+
+#### P087-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Release detail** · 2 × (exp(−1/7) − exp(−1/0.51)) = 1.45226 V. 1 ms after dropping a 2 V plateau with REL selected, before contact loss
+- **Reference termination** · −5 × 10/51 = -0.98039 V. Independent 10 kΩ transimpedance at nominal unity. The 66 pF feedback pole has τ = 0.66 µs
+- **Peak select** · 10 × (5/51 + 5/1000 − 0.60/1000) = 1.02439 V. Nominal unity onset at +0.60 V drive, 0.60 V model. A 2 V step reaches 1.452 V in 1 ms
+- **Overload return** · 1.45226 × 100 − 5000/51 − 5 − 0.6 = 41.58678 µA. At −0.6 V drive the first diode returns surplus from servoNull into drive, away from refNull
+- **Half split** · (0.54/10 − 5/1000 + 0.975/1000) × 51/5 = 0.50975 ratio. Approximate settled drive 0.975 V including the bleed. 2 V in gives 1.019 V TIP and 0.981 V REST
+- **Cable phase error** · 100 × x / √(1+x²), x = 2π × 5 kHz × (1.5 kΩ ∥ 100 kΩ) × 1 nF = 4.63775 %. Residual with DC correction only. Divide each measured complex spectrum by its own H(f)
+- **Reconstruction** · 3 × (1 − 100/101.5) = 0.04433 V peak. DC example only. Internal sum is IN. See the frequency-dependent test below
+- **Timing separation** · 20 × .99 × .09 − (1.001+120) × .0105 = 0.51149 ms. Assume 90 nF effective or more, ±20% pot and 5% FAST cap. Recheck bias
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 8 × 6 + 3 × 1 + 1 × 8 + 0 × 0.05 = 59.0 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 2 × .063 + 1 × 1.25 + 1.22 = 3.846 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · No 5 V logic = 0 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 59.0 + 4.9 + 3.846 + 1.2 + 0 + 0 + 10.4 = 79.346 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 59.0 + 10.4 + 1.25 × 1 + 4.9 = 75.55 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 16.654 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling
+
+### P087-B
+
+Patch HIT to a clock input. Lower EDGE fully and adjust THR to clock only pronounced attacks while leaving the sustained return.
+
+Send a kick to IN and a rim pattern to SENSE. Set FAST short and BIAS neutral. Lower EDGE, listen to REST and raise THR until only hard rims at HIT trigger another drum. Fade TIP back in.
+
+Prioritize as a rhythm bridge if the threshold holds. A positive bias above THR can leave HIT high between notes.
+
+[Compact · 10 HP](/prototype-data/P087-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P087-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P087-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P087-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P087-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P087-B-Play-plugged.svg) · [Cutouts](/prototype-data/P087-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P087-B-Play-print.svg)
+
+Preferred front · Compact. 175 proposed fitted parts. [Expanded CSV](/prototype-data/P087-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P087-B.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Distribute an edge and its exact remainder** · Subtract two filtered copies of the rectified detector. Increase the share with BIAS, clamp negatives and subtract the actual extracted audio before either fader. HIT is a level gate before both faders. Its width follows the difference. Positive BIAS above THR can hold it high without an onset.
+
+[Compare P087-B with the other versions](/docs/prototype/p087/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A clock from the same edge keeps the answering voice in the gesture.
+
+**Risk** · Detector ripple near threshold could clock twice.
+
+**Cable path** · Read left to right below the moving bank. IN → SENSE → TIP → REST → SUM. Let leads hang down so no return climbs over a cap. Fit HIT first and lift its cord forward over IN, keeping both input legends visible.
+
+**Next rehearsal** · Fit HIT before IN, then TIP and REST. Pin FAST, turn SLOW and check THR stays put. Sweep EDGE alone. Reject a masked input name, a second clock on one rim or a clock that follows EDGE.
+
+#### P087-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TIP, REST, SUM<small>buffered signal</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, SENSE, immediate, average, BIAS<small>buffered audio or contour</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>rect, extracted, remainder<small>absolute audio and split</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>THR<small>threshold</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>HIT<small>5 V gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| hands.TIP | send.TIP | TIP | buffered signal |
+| hands.REST | send.REST | REST | buffered signal |
+| hands.SUM | send.SUM | SUM | buffered signal |
+| hands.IN | path.IN | IN | buffered audio or contour |
+| hands.SENSE | path.SENSE | SENSE | buffered audio or contour |
+| hands.immediate | path.immediate | immediate | buffered audio or contour |
+| hands.average | path.average | average | buffered audio or contour |
+| hands.BIAS | path.BIAS | BIAS | buffered audio or contour |
+| path.rect | hands.rect | rect | absolute audio and split |
+| path.extracted | hands.extracted | extracted | absolute audio and split |
+| path.remainder | hands.remainder | remainder | absolute audio and split |
+| hands.THR | path.THR | THR | threshold |
+| path.HIT | send.HIT | HIT | 5 V gate |
+
+#### P087-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **HIT midpoint** · (2.5/51+5/1000)/(1/51+1/10+1/1000) = 0.44789 V. Before ±11.75 mV hysteresis, independent of EDGE
+- **Reference termination** · −5 × 10/51 = -0.98039 V. Independent 10 kΩ transimpedance at nominal unity. The 66 pF feedback pole has τ = 0.66 µs
+- **Peak select** · 10 × (5/51 + 5/1000 − 0.60/1000) = 1.02439 V. Nominal unity onset at +0.60 V drive, 0.60 V model. A 2 V step reaches 1.452 V in 1 ms
+- **Overload return** · 1.45226 × 100 − 5000/51 − 5 − 0.6 = 41.58678 µA. At −0.6 V drive the first diode returns surplus from servoNull into drive, away from refNull
+- **Half split** · (0.54/10 − 5/1000 + 0.975/1000) × 51/5 = 0.50975 ratio. Approximate settled drive 0.975 V including the bleed. 2 V in gives 1.019 V TIP and 0.981 V REST
+- **Cable phase error** · 100 × x / √(1+x²), x = 2π × 5 kHz × (1.5 kΩ ∥ 100 kΩ) × 1 nF = 4.63775 %. Residual with DC correction only. Divide each measured complex spectrum by its own H(f)
+- **Reconstruction** · 3 × (1 − 100/101.5) = 0.04433 V peak. DC example only. Internal sum is IN. See the frequency-dependent test below
+- **Timing separation** · 20 × .99 × .09 − (1.001+120) × .0105 = 0.51149 ms. Assume 90 nF effective or more, ±20% pot and 5% FAST cap. Recheck bias
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 8 × 6 + 3 × 1 + 1 × 8 + 0 × 0.05 = 59.0 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 3 × .063 + 1 × 1.25 + 1.22 = 3.909 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 1 × .54 + 0 × 1.35 = 9.54 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 59.0 + 4.9 + 3.909 + 1.2 + 9.54 + 1 + 10.4 = 89.949 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 59.0 + 10.4 + 1.25 × 1 + 4.9 = 75.55 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 6.051 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling

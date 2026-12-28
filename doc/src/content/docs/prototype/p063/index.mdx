@@ -1,0 +1,289 @@
+---
+title: "P063 · Four-zone Sweep"
+description: "Patch four envelopes to four voices and pass one hand from the first to the last."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P005 · Voltage Landmarks](/docs/prototype/p005/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P063-Core
+
+Patch four envelopes to four voices and pass one hand from the first to the last.
+
+Connect A through D to four tuned VCA voices. Start with SOFT low and DEPTH clicked. Sweep SCAN slowly through the chord. Push up OVER with the other hand halfway between voices. Listen for more simultaneous notes and stronger peaks. Return SCAN low and repeat with a 0 to 5 V TRAVEL ramp and positive full DEPTH.
+
+Shortlist as a chord scanner after comparing levels at narrow and wide overlap.
+
+[Compact · 8 HP](/prototype-data/P063-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P063-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P063-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P063-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P063-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P063-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P063-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P063-Core-Play-print.svg)
+
+Preferred front · Compact. 181 proposed fitted parts. [Expanded CSV](/prototype-data/P063-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P063-Core.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF** · Reverse isolation and separate current protection
+- **Condition SCAN, OVER, SOFT, DEPTH, TRAVEL** · Follow local wipers and read grounded input normals
+- **Turn travel into four envelopes** · x = SCAN + DEPTH × TRAVEL. Each distance d = x − centre gives u = max(0, −d). A second rectifier delivers max(0, W − d − 2u). W = 5 × 22/122 + 0.51 OVER. A series resistor and a diode to 5 − 0.51 SOFT compress the peaks. The reference ladder places the peaks at 0, 5/3, 10/3 and 5 V. More OVER trades isolation for level as well as width.
+- **Drive A, B, C, D** · Sense the actual tip at low frequency
+
+[Compare P063-Core with the other versions](/docs/prototype/p063/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · A single uninterrupted stroke can orchestrate four entrances.
+
+**Risk** · The narrowest setting can cut a hole between voices if the ladder or width shifts.
+
+**Cable path** · Lead TRAVEL down the left edge. Trace A through D along the bottom in voice order.
+
+**Next rehearsal** · Leave five cords hanging. Sweep SCAN fully while riding OVER. Reject a touched plug, unreadable A, missing voice or peak arriving out of order.
+
+#### P063-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SCAN, OVER, GND, SOFT, DEPTH, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>backwards, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRAVEL, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>AZone, GND<small>CV to A</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>BZone, GND<small>CV to B</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CZone, GND<small>CV to C</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>DZone, GND<small>CV to D</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply and reference |
+| hands.SCAN | path.SCAN | SCAN | control voltage |
+| hands.OVER | path.OVER | OVER | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.SOFT | path.SOFT | SOFT | control voltage |
+| hands.DEPTH | path.DEPTH | DEPTH | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| path.backwards | hands.backwards | backwards | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| hands.TRAVEL | path.TRAVEL | TRAVEL | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.AZone | send.AZone | AZone | CV to A |
+| path.GND | send.GND | GND | CV to A |
+| path.BZone | send.BZone | BZone | CV to B |
+| path.GND | send.GND | GND | CV to B |
+| path.CZone | send.CZone | CZone | CV to C |
+| path.GND | send.GND | GND | CV to C |
+| path.DZone | send.DZone | DZone | CV to D |
+| path.GND | send.GND | GND | CV to D |
+
+#### P063-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Narrow crossover level** · 5 × 22/122 − 5/6 = 0.06831 V. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 2 × 2.31 = 4.62 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 3.784 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 60.0 mA. Standing current allowance including parked sections
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 77.604 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 74.88 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve
+
+### P063-A
+
+Sweep through the sequence and bring the first voice back under the fourth.
+
+Put a bass drone on A and a high note on D through separate VCAs, with B and C filling the chord. Centre DEPTH and lower OVER. Sweep to D in OFF, then repeat in ADD D. The bass should return with the high note. D should keep its own peak.
+
+Keep for octave returns if the summed bass leaves enough headroom.
+
+[Compact · 8 HP](/prototype-data/P063-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P063-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P063-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P063-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P063-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P063-A-Play-plugged.svg) · [Cutouts](/prototype-data/P063-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P063-A-Play-print.svg)
+
+Preferred front · Compact. 195 proposed fitted parts. [Expanded CSV](/prototype-data/P063-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P063-A.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF** · Reverse isolation and separate current protection
+- **Condition SCAN, OVER, SOFT, DEPTH, TRAVEL, WRAP** · Follow local wipers and read grounded input normals
+- **Turn travel into four envelopes** · x = SCAN + DEPTH × TRAVEL. Each distance d = x − centre gives u = max(0, −d). A second rectifier delivers max(0, W − d − 2u). W = 5 × 22/122 + 0.51 OVER. A series resistor and a diode to 5 − 0.51 SOFT compress the peaks. OFF keeps A alone. ADD D sums the separately rounded fourth window with the first. D remains independent.
+- **Drive A, B, C, D** · Sense the actual tip at low frequency
+
+[Compare P063-A with the other versions](/docs/prototype/p063/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Returning to the first voice needs a smooth transition at the top.
+
+**Risk** · A wide overlap can make the returning voice audible too early.
+
+**Cable path** · Lead TRAVEL down the left edge. Trace A through D along the bottom in voice order.
+
+**Next rehearsal** · Fit TRAVEL and four output leads. Ride OVER through two full scans. Change WRAP between passes, allow 40 ms and reject any cord over a state, interrupted throw or disappearing D.
+
+#### P063-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WRAP<small>local control to A</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SCAN, OVER, GND, SOFT, DEPTH, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>backwards, AZone, GND, wrapped, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRAVEL, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>BZone, GND<small>CV to B</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CZone, GND<small>CV to C</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>DZone, GND<small>CV to D</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply and reference |
+| hands.WRAP | send.WRAP | WRAP | local control to A |
+| hands.SCAN | path.SCAN | SCAN | control voltage |
+| hands.OVER | path.OVER | OVER | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.SOFT | path.SOFT | SOFT | control voltage |
+| hands.DEPTH | path.DEPTH | DEPTH | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| path.backwards | hands.backwards | backwards | buffered track or switch source |
+| path.AZone | hands.AZone | AZone | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| path.wrapped | hands.wrapped | wrapped | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| hands.TRAVEL | path.TRAVEL | TRAVEL | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.BZone | send.BZone | BZone | CV to B |
+| path.GND | send.GND | GND | CV to B |
+| path.CZone | send.CZone | CZone | CV to C |
+| path.GND | send.GND | GND | CV to C |
+| path.DZone | send.DZone | DZone | CV to D |
+| path.GND | send.GND | GND | CV to D |
+
+#### P063-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Upper return at minimum width** · 5 × 22/122 × 1000/1001.5 = 0.90029 V. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 2 × 2.31 = 4.62 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 3.784 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 66.0 mA. Standing current allowance including parked sections
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 83.604 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 80.88 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve
+
+### P063-B
+
+Hold an overlap chord and pull just the second voice into the background.
+
+Feed four drum resonators through VCAs from A through D. Centre DEPTH, ease SOFT down and lift all four level sliders. Sweep SCAN with moderate OVER, then drop LC. The third accent and its light should disappear while the fourth still lands on time.
+
+Reserve the wider bank for accent work. Confirm fingertip separation, lamp visibility and simultaneous rail load first.
+
+[Compact · 14 HP](/prototype-data/P063-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P063-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P063-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P063-B-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P063-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P063-B-Play-plugged.svg) · [Cutouts](/prototype-data/P063-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P063-B-Play-print.svg)
+
+Preferred front · Compact. 192 proposed fitted parts. [Expanded CSV](/prototype-data/P063-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P063-B.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF** · Reverse isolation and separate current protection
+- **Condition SCAN, OVER, SOFT, DEPTH, TRAVEL, LA, LB, LC, LD** · Follow local wipers and read grounded input normals
+- **Turn travel into four envelopes** · x = SCAN + DEPTH × TRAVEL. Each distance d = x − centre gives u = max(0, −d). A second rectifier delivers max(0, W − d − 2u). W = 5 × 22/122 + 0.51 OVER. A series resistor and a diode to 5 − 0.51 SOFT compress the peaks. LA, LB, LC and LD divide their own rounded windows. Full-down extinguishes only that lane and its lamp.
+- **Drive A, B, C, D** · Sense the actual tip at low frequency
+
+[Compare P063-B with the other versions](/docs/prototype/p063/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Six more HP of local levels distract from the continuous stroke.
+
+**Risk** · Wiper or lamp current can move an adjacent voice.
+
+**Cable path** · Lead TRAVEL down the left edge. Trace A through D along the bottom in voice order.
+
+**Next rehearsal** · Hang five leads. Sweep SCAN while opening OVER, then hold SCAN at the last peak and lower LD. Reject a shifted neighbour, a blocked D plug or a change in C from that move.
+
+#### P063-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LA wiper<small>local control to A</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LB wiper<small>local control to B</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LC wiper<small>local control to C</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LD wiper<small>local control to D</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SCAN, OVER, GND, SOFT, DEPTH, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>backwards, AZone, GND, BZone, CZone, GND, DZone, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRAVEL, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply and reference |
+| hands.LA wiper | send.LA wiper | LA wiper | local control to A |
+| hands.LB wiper | send.LB wiper | LB wiper | local control to B |
+| hands.LC wiper | send.LC wiper | LC wiper | local control to C |
+| hands.LD wiper | send.LD wiper | LD wiper | local control to D |
+| hands.SCAN | path.SCAN | SCAN | control voltage |
+| hands.OVER | path.OVER | OVER | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.SOFT | path.SOFT | SOFT | control voltage |
+| hands.DEPTH | path.DEPTH | DEPTH | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| path.backwards | hands.backwards | backwards | buffered track or switch source |
+| path.AZone | hands.AZone | AZone | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| path.BZone | hands.BZone | BZone | buffered track or switch source |
+| path.CZone | hands.CZone | CZone | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| path.DZone | hands.DZone | DZone | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| hands.TRAVEL | path.TRAVEL | TRAVEL | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+
+#### P063-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Half B at midpoint** · (5 × 22/122 + 0.51 × 5 − 5/6) / 2 = 1.30915 V. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 6 × 2.31 = 13.86 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 3.784 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 66.0 mA. Standing current allowance including parked sections
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 92.844 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 90.12 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve

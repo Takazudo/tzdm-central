@@ -21,6 +21,7 @@ pnpm circuit:generate
 pnpm check
 pnpm build
 pnpm check:site
+python3 -B -m prototype.index.build --check doc/dist
 node scripts/publication.mjs
 git diff --exit-code
 pnpm exec wrangler deploy --dry-run

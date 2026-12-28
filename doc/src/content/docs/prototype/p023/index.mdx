@@ -1,0 +1,333 @@
+---
+title: "P023 · Choke Latch"
+description: "Hold the bass with A and interrupt it with a snare on B. Change AWINS with a shared trigger, listening for silence between gates."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P017 · Rested Voices](/docs/prototype/p017/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P023-Core
+
+Hold the bass with A and interrupt it with a snare on B. Change AWINS with a shared trigger, listening for silence between gates.
+
+Drive two sustained sounds from OPEN1 and OPEN2 and a click from CUT. Set both LIFE sliders to 500 ms, GAP to 20 ms. Play A at zero, B at 100 ms, then A at 110 ms. Expect a click at 100, both gates low through the break and only voice one back at 120 ms.
+
+Keep for dry, mutually exclusive chops. A can leave audible tails across the same gate break.
+
+[Compact · 7 HP](/prototype-data/P023-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P023-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P023-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P023-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P023-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P023-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P023-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P023-Core-Play-print.svg)
+
+Preferred front · Compact. 165 proposed fitted parts. [Expanded CSV](/prototype-data/P023-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P023-Core.json)
+
+- **Accept rack power** · Separate protected rails with local storage
+- **Recognize A, B, KILL** · Compare against a shared filtered threshold
+- **Set LIFE1, LIFE2, GAP** · Separate manual changes from incoming triggers
+- **Drive OPEN1, OPEN2, CUT** · Isolate each patch lead
+- **Break one sustain before making the next** · One pending winner and two mutually exclusive open states
+
+[Compare P023-Core with the other versions](/docs/prototype/p023/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · A tiny gap between rivals gives the player deliberate negative space.
+
+**Risk** · An obsolete winner could open for one tick.
+
+**Cable path** · Take KILL and CUT down together and keep the voice leads on their numbered sides. Below the top row read each name above and to the right of its socket.
+
+**Next rehearsal** · Hold GAP at minimum and flip AWINS between fresh simultaneous strikes. Check the winner swaps without moving either life. Repeat the longer break with KILL during silence. Reject a delayed opening or an obsolete B.
+
+#### P023-Core signal flow
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>VCC, VEE<small>protected rail</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>rack feed<small>VCC and GND</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>engine</strong><small>Rear · logic</small></span><span>3V2<small>toggle pull-up supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>A, B, KILL<small>conditioned edge or level, 2.74 V nominal high, both pulls off</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LIFE1, LIFE2, GAP<small>filtered ADC 0–2.5 V</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>AWINS<small>active-low GPIO</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>engine</strong><small>Rear · logic</small></span><span>OPEN1, OPEN2, CUT<small>0 / 3.2 V</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND<small>dedicated return</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| power sends VCC | receive receives VCC | VCC | protected rail |
+| power sends VEE | receive receives VEE | VEE | protected rail |
+| receive sends supplies | hand receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | drive receives supplies | supplies | VCC, VEE and GND |
+| power sends rack feed | engine receives rack feed | rack feed | VCC and GND |
+| engine sends 3V2 | hand receives 3V2 | 3V2 | toggle pull-up supply |
+| receive sends A | engine receives A | A | conditioned edge or level, 2.74 V nominal high, both pulls off |
+| receive sends B | engine receives B | B | conditioned edge or level, 2.74 V nominal high, both pulls off |
+| receive sends KILL | engine receives KILL | KILL | conditioned edge or level, 2.74 V nominal high, both pulls off |
+| hand sends LIFE1 | engine receives LIFE1 | LIFE1 | filtered ADC 0–2.5 V |
+| hand sends LIFE2 | engine receives LIFE2 | LIFE2 | filtered ADC 0–2.5 V |
+| hand sends GAP | engine receives GAP | GAP | filtered ADC 0–2.5 V |
+| hand sends AWINS | engine receives AWINS | AWINS | active-low GPIO |
+| engine sends OPEN1 | drive receives OPEN1 | OPEN1 | 0 / 3.2 V |
+| engine sends OPEN2 | drive receives OPEN2 | OPEN2 | 0 / 3.2 V |
+| engine sends CUT | drive receives CUT | CUT | 0 / 3.2 V |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+
+#### P023-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Residual gap on last change** · 20 − (110 − 100) = 10 ms. Fixed break deadline survives winner changes
+- **Rising gate** · 5 × 10/30 × 1.1 = 1.83333 V. Low collector ideal, source resistance negligible
+- **Load ratio** · 100 / (100 + 1.5) = 0.98522 V/V. Single 100 kΩ destination
+- **Lamp bank** · 3 × 5 / 2.2 = 6.81818 mA. All faders up, nominal current resistors
+- **Positive rail** · 3 × 6 + 2 × 0.8 + 3 × 3 + 20 + 6 + 0 + 21 = 75.6 mA. Quads, dual comparators, lamps with tracks, local 5 V branch, auxiliary, cell, processor
+- **Negative rail magnitude** · 3 × 6 + 6 + 0 = 24 mA. Quads, auxiliary and cell
+- **Remaining positive budget** · 96 − 75.6 = 20.4 mA. Provisional hot PTC screen at 50 °C, no fault
+- **ADC top** · 4096 × 2.5 / 3.2 = 3200 codes. 12-bit ideal, reference nominal
+- **Tick capacity** · 48 MHz × 100 µs = 4800 cycles. Include worst-case simultaneous events
+- **Decision alternatives** · 4 input combinations + 1 veto = 5 rows. Control snapshot and previous levels fixed for this tick
+- **Decision storage** · 2 × (16 + 5 × 64) + 64 = 736 bytes. Two banks with index map, commands and deltas plus one independent mute row
+- **Sample through final write** · 96 + 96 + 144 + 224 + 400 = 960 cycles. Capture, readiness, selection, front stall reserve, fixed output phase
+- **Next tick preparation** · 0 × 60 + 128 + 336 + 144 × 5 + 400 + 176 = 1760 cycles. Scan, controls, common state, each alternative, pack commands, back stall reserve
+- **Allocated cycles** · 960 + 1760 = 2720 cycles. Include every alternative even when only one can be used
+- **Frame spare** · 4800 − 2720 = 2080 cycles. No work from this tick may spill into the next sample
+- **Conditional input to command** · 20 + (4800 + 960)/48 = 140.0 µs. Receiver and synchronization, worst phase, selection through last write. Unverified limits
+- **Conditional command margin** · 150 − 20 − (4800 + 960)/48 = 10.0 µs. Nominal clock only. No timing qualification
+- **High margin** · 2.515 − 2.0 = 0.515 V. A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2
+- **Low margin** · 0.8 − 0.369 = 0.431 V. Conditional sink and leakage limits, no pulls
+
+### P023-A
+
+Hold the bass with A and interrupt it with a snare on B. Use E1 and E2 on two attenuators and lengthen FADE to let the tails overlap.
+
+Feed two gain controls from E1 and E2 and scope the corresponding OPEN gates. Set LIFE1 and LIFE2 to 500 ms and GAP to 20 ms. Turn FADE to 100 ms. Strike A at zero and B at 100 ms. B should open at 120 while the first tail is still audible, near half at 150 ms.
+
+Choose for overlapping decay with exclusive gates. A long fade can mask a perfectly good break, so judge gate timing on OPEN as well as by ear.
+
+[Compact · 11 HP](/prototype-data/P023-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P023-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P023-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P023-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P023-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P023-A-Play-plugged.svg) · [Cutouts](/prototype-data/P023-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P023-A-Play-print.svg)
+
+Preferred front · Compact. 192 proposed fitted parts. [Expanded CSV](/prototype-data/P023-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P023-A.json)
+
+- **Accept rack power** · Separate protected rails with local storage
+- **Recognize A, B, KILL** · Compare against a shared filtered threshold
+- **Set LIFE1, LIFE2, GAP, FADE** · Separate manual changes from incoming triggers
+- **Drive OPEN1, OPEN2, CUT, E1, E2** · Isolate each patch lead
+- **Break one sustain before making the next** · One pending winner and two mutually exclusive open states
+
+[Compare P023-A with the other versions](/docs/prototype/p023/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare four extra HP of fades with voice recovery on the same long tail.
+
+**Risk** · A fading tail might follow the wrong retrigger.
+
+**Cable path** · Take KILL and CUT down together and keep the voice leads on their numbered sides. Below the top row read each name above and to the right of its socket.
+
+**Next rehearsal** · Pinch FADE while guarding GAP. Change FADE during a release. The running tail should keep its captured duration. Reopen A while B decays and check only A restarts. Tie the strikes at minimum GAP and reverse AWINS without nudging either life.
+
+#### P023-A signal flow
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>VCC, VEE<small>protected rail</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>rack feed<small>VCC and GND</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>engine</strong><small>Rear · logic</small></span><span>3V2<small>toggle pull-up supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>A, B, KILL<small>conditioned edge or level, 2.74 V nominal high, both pulls off</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LIFE1, LIFE2, GAP, FADE<small>filtered ADC 0–2.5 V</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>AWINS<small>active-low GPIO</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>engine</strong><small>Rear · logic</small></span><span>OPEN1, OPEN2, CUT<small>0 / 3.2 V</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>engine</strong><small>Rear · logic</small></span><span>E1, E2<small>187.5 kHz PWM</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND<small>dedicated return</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| power sends VCC | receive receives VCC | VCC | protected rail |
+| power sends VEE | receive receives VEE | VEE | protected rail |
+| receive sends supplies | hand receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | drive receives supplies | supplies | VCC, VEE and GND |
+| power sends rack feed | engine receives rack feed | rack feed | VCC and GND |
+| engine sends 3V2 | hand receives 3V2 | 3V2 | toggle pull-up supply |
+| receive sends A | engine receives A | A | conditioned edge or level, 2.74 V nominal high, both pulls off |
+| receive sends B | engine receives B | B | conditioned edge or level, 2.74 V nominal high, both pulls off |
+| receive sends KILL | engine receives KILL | KILL | conditioned edge or level, 2.74 V nominal high, both pulls off |
+| hand sends LIFE1 | engine receives LIFE1 | LIFE1 | filtered ADC 0–2.5 V |
+| hand sends LIFE2 | engine receives LIFE2 | LIFE2 | filtered ADC 0–2.5 V |
+| hand sends GAP | engine receives GAP | GAP | filtered ADC 0–2.5 V |
+| hand sends FADE | engine receives FADE | FADE | filtered ADC 0–2.5 V |
+| hand sends AWINS | engine receives AWINS | AWINS | active-low GPIO |
+| engine sends OPEN1 | drive receives OPEN1 | OPEN1 | 0 / 3.2 V |
+| engine sends OPEN2 | drive receives OPEN2 | OPEN2 | 0 / 3.2 V |
+| engine sends CUT | drive receives CUT | CUT | 0 / 3.2 V |
+| engine sends E1 | drive receives E1 | E1 | 187.5 kHz PWM |
+| engine sends E2 | drive receives E2 | E2 | 187.5 kHz PWM |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+
+#### P023-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Residual gap on last change** · 20 − (110 − 100) = 10 ms. Fixed break deadline survives winner changes
+- **E1 at 150 ms** · 3.2 × 128 / 256 × 100 / 101.5 = 1.57635 V. Release began at 100 ms, 100 ms duration, no new A
+- **Rising gate** · 5 × 10/30 × 1.1 = 1.83333 V. Low collector ideal, source resistance negligible
+- **Load ratio** · 100 / (100 + 1.5) = 0.98522 V/V. Single 100 kΩ destination
+- **Lamp bank** · 3 × 5 / 2.2 = 6.81818 mA. All faders up, nominal current resistors
+- **Positive rail** · 5 × 6 + 2 × 0.8 + 3 × 3 + 20 + 6 + 0 + 21 = 87.6 mA. Quads, dual comparators, lamps with tracks, local 5 V branch, auxiliary, cell, processor
+- **Negative rail magnitude** · 5 × 6 + 6 + 0 = 36 mA. Quads, auxiliary and cell
+- **Remaining positive budget** · 96 − 87.6 = 8.4 mA. Provisional hot PTC screen at 50 °C, no fault
+- **ADC top** · 4096 × 2.5 / 3.2 = 3200 codes. 12-bit ideal, reference nominal
+- **Tick capacity** · 48 MHz × 100 µs = 4800 cycles. Include worst-case simultaneous events
+- **Decision alternatives** · 4 input combinations + 1 veto = 5 rows. Control snapshot and previous levels fixed for this tick
+- **Decision storage** · 2 × (16 + 5 × 64) + 64 = 736 bytes. Two banks with index map, commands and deltas plus one independent mute row
+- **Sample through final write** · 96 + 96 + 144 + 224 + 400 = 960 cycles. Capture, readiness, selection, front stall reserve, fixed output phase
+- **Next tick preparation** · 0 × 60 + 128 + 336 + 144 × 5 + 400 + 176 = 1760 cycles. Scan, controls, common state, each alternative, pack commands, back stall reserve
+- **Allocated cycles** · 960 + 1760 = 2720 cycles. Include every alternative even when only one can be used
+- **Frame spare** · 4800 − 2720 = 2080 cycles. No work from this tick may spill into the next sample
+- **Conditional input to command** · 20 + (4800 + 960)/48 = 140.0 µs. Receiver and synchronization, worst phase, selection through last write. Unverified limits
+- **Conditional command margin** · 150 − 20 − (4800 + 960)/48 = 10.0 µs. Nominal clock only. No timing qualification
+- **High margin** · 2.515 − 2.0 = 0.515 V. A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2
+- **Low margin** · 0.8 − 0.369 = 0.431 V. Conditional sink and leakage limits, no pulls
+- **Carrier** · 48000 / 256 = 187.5 kHz. Free-running, wrap 255
+
+### P023-B
+
+Hold the bass with A and interrupt it with a snare on B. Select HOLD and send rejected strikes to a quiet click via LOST.
+
+Patch a muted knock to LOST and sustained tones to OPEN1 and OPEN2. Choose HOLD, both lives 500 ms and GAP 20 ms. Start A at zero. B at 100 and A at 110 ms should knock twice while A keeps playing. Wait past 520 ms and check neither strike reappears.
+
+Keep for a protected sustain with audible refusals. Core would cut the held sound, even on a repeat from the same player.
+
+[Compact · 9 HP](/prototype-data/P023-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P023-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P023-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P023-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P023-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P023-B-Play-plugged.svg) · [Cutouts](/prototype-data/P023-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P023-B-Play-print.svg)
+
+Preferred front · Compact. 173 proposed fitted parts. [Expanded CSV](/prototype-data/P023-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P023-B.json)
+
+- **Accept rack power** · Separate protected rails with local storage
+- **Recognize A, B, KILL** · Compare against a shared filtered threshold
+- **Set LIFE1, LIFE2, GAP** · Separate manual changes from incoming triggers
+- **Drive OPEN1, OPEN2, CUT, LOST** · Isolate each patch lead
+- **Break one sustain before making the next** · One pending winner and two mutually exclusive open states
+
+[Compare P023-B with the other versions](/docs/prototype/p023/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · An interruption light would help explain a locked gate when LOST is unpatched.
+
+**Risk** · A denied attack might emerge after timeout.
+
+**Cable path** · Take KILL and CUT down together and keep the voice leads on their numbered sides. Below the top row read each name above and to the right of its socket.
+
+**Next rehearsal** · Feed a common pulse to both inputs. Keep LOCK stable while flipping AWINS at minimum GAP in FREE. Then restore 20 ms and HOLD. Start A at zero and try a fresh B at 510 after A times out at 500. Expect B at 520. Reject a LOCK that blocks a gap request or stores a refused attack.
+
+#### P023-B signal flow
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>VCC, VEE<small>protected rail</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>supplies<small>VCC, VEE and GND</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>rack feed<small>VCC and GND</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>engine</strong><small>Rear · logic</small></span><span>3V2<small>toggle pull-up supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>receive</strong><small>Front · mixed</small></span><span>A, B, KILL<small>conditioned edge or level, 2.74 V nominal high, both pulls off</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LIFE1, LIFE2, GAP<small>filtered ADC 0–2.5 V</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>AWINS, LOCK<small>active-low GPIO</small></span><span><strong>engine</strong><small>Rear · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>engine</strong><small>Rear · logic</small></span><span>OPEN1, OPEN2, CUT, LOST<small>0 / 3.2 V</small></span><span><strong>drive</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>power</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND<small>dedicated return</small></span><span><strong>receive</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| power sends VCC | receive receives VCC | VCC | protected rail |
+| power sends VEE | receive receives VEE | VEE | protected rail |
+| receive sends supplies | hand receives supplies | supplies | VCC, VEE and GND |
+| receive sends supplies | drive receives supplies | supplies | VCC, VEE and GND |
+| power sends rack feed | engine receives rack feed | rack feed | VCC and GND |
+| engine sends 3V2 | hand receives 3V2 | 3V2 | toggle pull-up supply |
+| receive sends A | engine receives A | A | conditioned edge or level, 2.74 V nominal high, both pulls off |
+| receive sends B | engine receives B | B | conditioned edge or level, 2.74 V nominal high, both pulls off |
+| receive sends KILL | engine receives KILL | KILL | conditioned edge or level, 2.74 V nominal high, both pulls off |
+| hand sends LIFE1 | engine receives LIFE1 | LIFE1 | filtered ADC 0–2.5 V |
+| hand sends LIFE2 | engine receives LIFE2 | LIFE2 | filtered ADC 0–2.5 V |
+| hand sends GAP | engine receives GAP | GAP | filtered ADC 0–2.5 V |
+| hand sends AWINS | engine receives AWINS | AWINS | active-low GPIO |
+| hand sends LOCK | engine receives LOCK | LOCK | active-low GPIO |
+| engine sends OPEN1 | drive receives OPEN1 | OPEN1 | 0 / 3.2 V |
+| engine sends OPEN2 | drive receives OPEN2 | OPEN2 | 0 / 3.2 V |
+| engine sends CUT | drive receives CUT | CUT | 0 / 3.2 V |
+| engine sends LOST | drive receives LOST | LOST | 0 / 3.2 V |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+| power sends GND | receive receives GND | GND | dedicated return |
+
+#### P023-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Residual gap on last change** · 20 − (110 − 100) = 10 ms. Fixed break deadline survives winner changes
+- **Lock remaining** · 500 − 110 = 390 ms. Second denied strike does not reset LIFE1
+- **Rising gate** · 5 × 10/30 × 1.1 = 1.83333 V. Low collector ideal, source resistance negligible
+- **Load ratio** · 100 / (100 + 1.5) = 0.98522 V/V. Single 100 kΩ destination
+- **Lamp bank** · 3 × 5 / 2.2 = 6.81818 mA. All faders up, nominal current resistors
+- **Positive rail** · 3 × 6 + 2 × 0.8 + 3 × 3 + 20 + 6 + 0 + 21 = 75.6 mA. Quads, dual comparators, lamps with tracks, local 5 V branch, auxiliary, cell, processor
+- **Negative rail magnitude** · 3 × 6 + 6 + 0 = 24 mA. Quads, auxiliary and cell
+- **Remaining positive budget** · 96 − 75.6 = 20.4 mA. Provisional hot PTC screen at 50 °C, no fault
+- **ADC top** · 4096 × 2.5 / 3.2 = 3200 codes. 12-bit ideal, reference nominal
+- **Tick capacity** · 48 MHz × 100 µs = 4800 cycles. Include worst-case simultaneous events
+- **Decision alternatives** · 4 input combinations + 1 veto = 5 rows. Control snapshot and previous levels fixed for this tick
+- **Decision storage** · 2 × (16 + 5 × 64) + 64 = 736 bytes. Two banks with index map, commands and deltas plus one independent mute row
+- **Sample through final write** · 96 + 96 + 144 + 224 + 400 = 960 cycles. Capture, readiness, selection, front stall reserve, fixed output phase
+- **Next tick preparation** · 0 × 60 + 128 + 336 + 144 × 5 + 400 + 176 = 1760 cycles. Scan, controls, common state, each alternative, pack commands, back stall reserve
+- **Allocated cycles** · 960 + 1760 = 2720 cycles. Include every alternative even when only one can be used
+- **Frame spare** · 4800 − 2720 = 2080 cycles. No work from this tick may spill into the next sample
+- **Conditional input to command** · 20 + (4800 + 960)/48 = 140.0 µs. Receiver and synchronization, worst phase, selection through last write. Unverified limits
+- **Conditional command margin** · 150 − 20 − (4800 + 960)/48 = 10.0 µs. Nominal clock only. No timing qualification
+- **High margin** · 2.515 − 2.0 = 0.515 V. A3 or A4, no pulls. Conditional 3.3 V table screen pending verification at 3V2
+- **Low margin** · 0.8 − 0.369 = 0.431 V. Conditional sink and leakage limits, no pulls

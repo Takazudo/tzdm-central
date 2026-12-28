@@ -1,0 +1,326 @@
+---
+title: "P037 · Moving Pass Window"
+description: "Use a busy loop and patch both edge CVs. Raise LOW past HIGH with two fingers, then reopen while monitoring BAND. Mix REST back in at equal gain."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P086 · Ghost Window](/docs/prototype/p086/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P037-Core
+
+Use a busy loop and patch both edge CVs. Raise LOW past HIGH with two fingers, then reopen while monitoring BAND. Mix REST back in at equal gain.
+
+Centre SHIFT and set SLOPE steep. With one finger on each edge, close the opening from both ends and exchange heights. Reverse the move. Listen for a thinner BAND through the crossing. Finite slopes leave sound. Add REST at unity to recover the dry loop, then move SHIFT without changing the gap.
+
+Keep as the continuous pass version. Unlike A in OUT, both edges shape one series path and SLOPE always works.
+
+[Compact · 8 HP](/prototype-data/P037-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P037-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P037-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P037-Core-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P037-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P037-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P037-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P037-Core-Play-print.svg)
+
+Preferred front · Compact. 153 proposed fitted parts. [Expanded CSV](/prototype-data/P037-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P037-Core.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Move independent boundaries** · Pre-sum each external modulation with its slider before common shift
+- **Separate pass and reject bands** · Each pole makes L = k(X−L)/s and H = X−L
+- **Return the complement** · REST = original input minus selected BAND
+
+[Compare P037-Core with the other versions](/docs/prototype/p037/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Crossing LOW and HIGH lets two fingers fade BAND while REST carries the dry signal minus BAND. At the shared corner frequency, BAND still passes half the input amplitude at shallow SLOPE or a quarter at steep SLOPE.
+
+**Risk** · Phase rotation lifts REST above its expected peak.
+
+**Cable path** · Drop L-CV between IN and BAND. Drop H-CV between BAND and REST. Read the straight leads from left to right — IN, L-CV, BAND, H-CV, REST.
+
+**Next rehearsal** · Patch L-CV and H-CV. Fail if either lead separates the fingers or REST overloads while BAND fades. Allow 40 ms after each sweep.
+
+#### P037-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>edges</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>poles</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>subtract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>IN, SLOPE<small>analog</small></span><span><strong>poles</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>poles</strong><small>engine · analog</small></span><span>IN, SLOPE<small>analog</small></span><span><strong>subtract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>SHIFT, LOW, L-CV, HIGH, H-CV<small>analog</small></span><span><strong>edges</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>edges</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>edges</strong><small>engine · analog</small></span><span>ECL, ECH<small>analog</small></span><span><strong>poles</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>poles</strong><small>engine · analog</small></span><span>L2, L4<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>subtract</strong><small>engine · analog</small></span><span>REST<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.VCC | edges.VCC | VCC | power |
+| rack.VEE | edges.VEE | VEE | power |
+| rack.GND | edges.GND | GND | power |
+| rack.VCC | poles.VCC | VCC | power |
+| rack.VEE | poles.VEE | VEE | power |
+| rack.GND | poles.GND | GND | power |
+| rack.VCC | subtract.VCC | VCC | power |
+| rack.VEE | subtract.VEE | VEE | power |
+| rack.GND | subtract.GND | GND | power |
+| face.IN | poles.IN | IN | analog |
+| poles.IN | subtract.IN | IN | analog |
+| face.SHIFT | edges.SHIFT | SHIFT | analog |
+| rack.-REF | edges.-REF | -REF | analog |
+| face.LOW | edges.LOW | LOW | analog |
+| face.L-CV | edges.L-CV | L-CV | analog |
+| edges.ECL | poles.ECL | ECL | analog |
+| face.HIGH | edges.HIGH | HIGH | analog |
+| face.H-CV | edges.H-CV | H-CV | analog |
+| edges.ECH | poles.ECH | ECH | analog |
+| poles.L2 | face.L2 | L2 | analog |
+| poles.L4 | face.L4 | L4 | analog |
+| face.SLOPE | poles.SLOPE | SLOPE | analog |
+| poles.SLOPE | subtract.SLOPE | SLOPE | analog |
+| subtract.REST | face.REST | REST | analog |
+
+#### P037-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Unity-cell corner** · 1/(2π × 20000 × 1 nF) = 7957.747155 Hz. 1 nF C0G nominal
+- **Open centre** · 1/(1+100/1600) = 0.941176 V/V. 100 Hz lower and 1600 Hz upper at 400 Hz
+- **Reversed steep** · (1/17)² = 0.00346 V/V. same tone and swapped edges
+- **Worst slow decay** · 1/(2π × 7958 × 10^(−1.4/0.66)) = 0.002644 s. one pole at maximum EC
+- **Positive rail** · 62 + 1.2 + 3.163 + 4.7 + 10 + 0 = 81.06 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 62 + 1.25 + 0 + 10 + 0 = 73.25 mA. Proposed package and load envelope in the electrical study, no short
+
+### P037-A
+
+Use a busy loop and patch both edge CVs. Raise LOW past HIGH with two fingers, then reopen while monitoring BAND. Mix REST back in at equal gain. Select OUT to listen to both excluded regions, then PASS to return to the window.
+
+Set ORDER to PASS and turn SLOPE up. Cross LOW and HIGH on a noisy chord, reopen them and change to OUT while listening to BAND. In OUT, BAND carries half the sum below LOW and above HIGH. Turn SLOPE back as a control experiment. Only PASS should respond. REST remains dry minus the selection.
+
+Keep for cutting the middle out of a chord. Core’s subtraction alone cannot choose the independent outer filters.
+
+[Compact · 8 HP](/prototype-data/P037-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P037-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P037-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P037-A-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P037-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P037-A-Play-plugged.svg) · [Cutouts](/prototype-data/P037-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P037-A-Play-print.svg)
+
+Preferred front · Compact. 177 proposed fitted parts. [Expanded CSV](/prototype-data/P037-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P037-A.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Move independent boundaries** · Pre-sum each external modulation with its slider before common shift
+- **Separate pass and reject bands** · Each pole makes L = k(X−L)/s and H = X−L
+- **Return the complement** · REST = original input minus selected BAND
+
+[Compare P037-A with the other versions](/docs/prototype/p037/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Outer bands give the same two-handed move a contrasting answer.
+
+**Risk** · Reusing the series high tap would suppress the wrong outer band.
+
+**Cable path** · Drop L-CV between IN and BAND. Drop H-CV between BAND and REST. Read the straight leads from left to right — IN, L-CV, BAND, H-CV, REST.
+
+**Next rehearsal** · Fit both CV leads and exchange heights. Fail if a knuckle flips ORDER, the wrong outside band vanishes or a switch break produces an unacceptable click.
+
+#### P037-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>edges</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>poles</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>subtract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>IN<small>analog</small></span><span><strong>poles</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>poles</strong><small>engine · analog</small></span><span>IN, ORDER<small>analog</small></span><span><strong>subtract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>SHIFT, LOW, L-CV, HIGH, H-CV<small>analog</small></span><span><strong>edges</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>edges</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>edges</strong><small>engine · analog</small></span><span>ECL, ECH<small>analog</small></span><span><strong>poles</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>poles</strong><small>engine · analog</small></span><span>L2, L4, outer<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>ORDER<small>mode</small></span><span><strong>poles</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>subtract</strong><small>engine · analog</small></span><span>REST<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.VCC | edges.VCC | VCC | power |
+| rack.VEE | edges.VEE | VEE | power |
+| rack.GND | edges.GND | GND | power |
+| rack.VCC | poles.VCC | VCC | power |
+| rack.VEE | poles.VEE | VEE | power |
+| rack.GND | poles.GND | GND | power |
+| rack.VCC | subtract.VCC | VCC | power |
+| rack.VEE | subtract.VEE | VEE | power |
+| rack.GND | subtract.GND | GND | power |
+| face.IN | poles.IN | IN | analog |
+| poles.IN | subtract.IN | IN | analog |
+| face.SHIFT | edges.SHIFT | SHIFT | analog |
+| rack.-REF | edges.-REF | -REF | analog |
+| face.LOW | edges.LOW | LOW | analog |
+| face.L-CV | edges.L-CV | L-CV | analog |
+| edges.ECL | poles.ECL | ECL | analog |
+| face.HIGH | edges.HIGH | HIGH | analog |
+| face.H-CV | edges.H-CV | H-CV | analog |
+| edges.ECH | poles.ECH | ECH | analog |
+| poles.L2 | face.L2 | L2 | analog |
+| poles.L4 | face.L4 | L4 | analog |
+| poles.outer | face.outer | outer | analog |
+| face.ORDER | poles.ORDER | ORDER | mode |
+| poles.ORDER | subtract.ORDER | ORDER | analog |
+| subtract.REST | face.REST | REST | analog |
+
+#### P037-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Unity-cell corner** · 1/(2π × 20000 × 1 nF) = 7957.747155 Hz. 1 nF C0G nominal
+- **Open centre** · 1/(1+100/1600) = 0.941176 V/V. 100 Hz lower and 1600 Hz upper at 400 Hz
+- **Reversed steep** · (1/17)² = 0.00346 V/V. same tone and swapped edges
+- **Worst slow decay** · 1/(2π × 7958 × 10^(−1.4/0.66)) = 0.002644 s. one pole at maximum EC
+- **Outer split centre** · 0.5 × (1/(1+4j) + 1/(1−4j)) = 0.058824 V/V. 400 Hz, 100/1600 Hz, before contact loading
+- **Positive rail** · 76 + 1.2 + 3.163 + 4.7 + 10 + 0 = 95.06 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 76 + 1.25 + 0 + 10 + 0 = 87.25 mA. Proposed package and load envelope in the electrical study, no short
+
+### P037-B
+
+Use a busy loop and patch both edge CVs. Raise LOW past HIGH with two fingers, then reopen while monitoring BAND. Mix REST back in at equal gain. Raise LOCK on a narrow opening, move both sliders, then transpose the frozen window with SHIFT.
+
+Track with LOCK low for at least 1 ms. Capture a narrow opening high. Nudge SHIFT during repeated short holds while moving the two edges toward a wider next opening. Expect BAND to follow SHIFT during the hold, then jump to the new slider and CV sums on release. Try 100 ms high at room temperature and compare REST at unity.
+
+Hold for drift and current review. This is the only window that can prepare a new opening while transposing the old one.
+
+[Compact · 9 HP](/prototype-data/P037-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P037-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P037-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P037-B-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P037-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P037-B-Play-plugged.svg) · [Cutouts](/prototype-data/P037-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P037-B-Play-print.svg)
+
+Preferred front · Play. 187 proposed fitted parts. [Expanded CSV](/prototype-data/P037-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P037-B.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Move independent boundaries** · Pre-sum each external modulation with its slider before common shift
+- **Separate pass and reject bands** · Each pole makes L = k(X−L)/s and H = X−L
+- **Return the complement** · REST = original input minus selected BAND
+
+[Compare P037-B with the other versions](/docs/prototype/p037/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Freezing width while moving centre depends on two holds drifting together.
+
+**Risk** · Leakage destroys interval agreement when warm.
+
+**Cable path** · Drop L-CV left of IN. Drop H-CV between IN and BAND. Drop LOCK between BAND and REST. Read the straight leads from left to right — L-CV, IN, H-CV, BAND, LOCK, REST.
+
+**Next rehearsal** · Cable both CVs and LOCK. Cross the sliders during repeated holds. Fail if the gate hides H-CV, either edge creeps or SHIFT also freezes. Hot leakage already threatens interval accuracy.
+
+#### P037-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>power</small></span><span><strong>edges</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>poles</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>subtract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>IN, SLOPE<small>analog</small></span><span><strong>poles</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>poles</strong><small>engine · analog</small></span><span>IN, SLOPE<small>analog</small></span><span><strong>subtract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>SHIFT, LOW, L-CV, HIGH, H-CV<small>analog</small></span><span><strong>edges</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>edges</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>LOCK<small>logic</small></span><span><strong>edges</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>edges</strong><small>engine · mixed</small></span><span>ECL, ECH<small>analog</small></span><span><strong>poles</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>poles</strong><small>engine · analog</small></span><span>L2, L4<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>subtract</strong><small>engine · analog</small></span><span>REST<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.5V | face.5V | 5V | power |
+| rack.VCC | edges.VCC | VCC | power |
+| rack.VEE | edges.VEE | VEE | power |
+| rack.GND | edges.GND | GND | power |
+| rack.VCC | poles.VCC | VCC | power |
+| rack.VEE | poles.VEE | VEE | power |
+| rack.GND | poles.GND | GND | power |
+| rack.VCC | subtract.VCC | VCC | power |
+| rack.VEE | subtract.VEE | VEE | power |
+| rack.GND | subtract.GND | GND | power |
+| face.IN | poles.IN | IN | analog |
+| poles.IN | subtract.IN | IN | analog |
+| face.SHIFT | edges.SHIFT | SHIFT | analog |
+| rack.-REF | edges.-REF | -REF | analog |
+| face.LOCK | edges.LOCK | LOCK | logic |
+| rack.5V | edges.5V | 5V | power |
+| face.LOW | edges.LOW | LOW | analog |
+| face.L-CV | edges.L-CV | L-CV | analog |
+| edges.ECL | poles.ECL | ECL | analog |
+| face.HIGH | edges.HIGH | HIGH | analog |
+| face.H-CV | edges.H-CV | H-CV | analog |
+| edges.ECH | poles.ECH | ECH | analog |
+| poles.L2 | face.L2 | L2 | analog |
+| poles.L4 | face.L4 | L4 | analog |
+| face.SLOPE | poles.SLOPE | SLOPE | analog |
+| poles.SLOPE | subtract.SLOPE | SLOPE | analog |
+| subtract.REST | face.REST | REST | analog |
+
+#### P037-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Unity-cell corner** · 1/(2π × 20000 × 1 nF) = 7957.747155 Hz. 1 nF C0G nominal
+- **Open centre** · 1/(1+100/1600) = 0.941176 V/V. 100 Hz lower and 1600 Hz upper at 400 Hz
+- **Reversed steep** · (1/17)² = 0.00346 V/V. same tone and swapped edges
+- **Worst slow decay** · 1/(2π × 7958 × 10^(−1.4/0.66)) = 0.002644 s. one pole at maximum EC
+- **Acquisition to 0.1%** · ln(1000) × (1 kΩ + 250 Ω) × 21 nF = 181.33 µs. 250 Ω assumed switch bound, confirm at low rails
+- **Hold error** · (20 + 20 + 60) pA × 0.1 s / 19 nF = 0.526316 mV. room-temperature switch, input and board allocations
+- **Hot input alone** · 15 nA × 0.1 s / 19 nF = 78.947 mV. full-temperature amplifier bound, fails precision hold
+- **Guaranteed resistor load floor** · 4750 / (4400 × 1.01) = 1.068857 mA. Within the regulated window. Even at 1 mA the load line is below 4.75 V.
+- **Preload ceiling** · 5250 / (4400 × 0.99) = 1.205234 mA. Steady 5.25 V
+- **Logic output allowance** · 1.21 + 1 × 1.13 + 1 × 0.18 + 0 × 2.76 + 0 × 10 + 3 = 5.52 mA. Bleed, collector pulls, divider, LINK overlap, noise and logic reserve. No noise source.
+- **Logic feed sum** · 5.52 + 9 = 14.52 mA. Includes bias allowance. Reserve 22 mA at VCC.
+- **Regulator input floor** · 11.3 − 22 × 50.5 / 1000 = 10.189 V. Both feed arms present
+- **Per feed resistor ceiling** · (22 × 0.0505)² / 99 × 1000 = 12.467889 mW. Two 100 Ω arms, ±1%, steady screen
+- **Regulator power ceiling** · 12 × 22 = 264 mW. Conservative full input power
+- **Regulator junction screen** · 50 + 115 × 0.012 × 22 = 80.36 °C. At 50 °C ambient using SOIC estimate, check local heating
+- **Positive rail** · 68.1 + 24 + 3.163 + 4.7 + 10 + 0 = 109.96 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 68.1 + 1.25 + 0 + 10 + 0 = 79.35 mA. Proposed package and load envelope in the electrical study, no short

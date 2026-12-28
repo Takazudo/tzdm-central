@@ -1,0 +1,283 @@
+---
+title: "P014 · Gate Tailor"
+description: "Play 40, 120 and 80 ms gates spaced 300 ms apart. Set FIRST to 60 ms at unity scale."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P053 · Held-time Release](/docs/prototype/p053/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P014-Core
+
+Play 40, 120 and 80 ms gates spaced 300 ms apart. Set FIRST to 60 ms at unity scale.
+
+Patch GATE from a sequence of 40, 120 and 80 ms notes 300 ms apart. Set FIRST to 60 ms, SCALE halfway and CEIL high. Reset. Send COPY to a voice and LEN to a meter. Expect 60, 40 then 120 ms after loading. Lower CEIL before the next long note.
+
+Choose Core for articulation one note behind the fingers. Raising CEIL after recording has stopped cannot lengthen that note. Leave at least 5 ms high and 5 ms low for the handoff.
+
+[Compact · 7 HP](/prototype-data/P014-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P014-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P014-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P014-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P014-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P014-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P014-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P014-Core-Play-print.svg)
+
+Preferred front · Compact. 186 proposed fitted parts. [Expanded CSV](/prototype-data/P014-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P014-Core.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read CEIL, SCALE, FIRST, GATE, RESET** · Condition patch inputs and isolate wipers
+- **Separate measurement, loading and expiry** · Use ≥5 ms highs and ≥5 ms gaps. After a 1.54 ms loading interval the copied duration starts. CUT flags an interrupted copy.
+- **Copy the last complete width onto a new articulation** · Integrate high time up to a ceiling, save on release, then play a separate ramp against a snapshot on the next rise.
+- **Drive COPY, LEN, CUT** · Isolate each patch load
+
+[Compare P014-Core with the other versions](/docs/prototype/p014/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · A short reply to the previous long note teaches rhythmic memory quickly.
+
+**Risk** · A short gap can corrupt the held width or miss CUT.
+
+**Cable path** · Dress the left stack straight down, top to foot in this order — GATE, RESET, COPY, LEN, CUT.
+
+**Next rehearsal** · Turn CEIL while holding SCALE and reset without touching FIRST. Reject a changed opening note. On another run interrupt a long copy with a new rise after a valid gap. Expect exactly one CUT.
+
+#### P014-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, RESET<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CEIL, SCALE, FIRST<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>COPY, CUT<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>LEN<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>basis<small>buffered scale endpoint</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, save, attack, busy, valid, charge and zero windows<small>5 V gates</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>within, aboveMin, finished<small>collector states</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.GATE | time.GATE | GATE | 5 V receiver |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.CEIL | path.CEIL | CEIL | buffered settings |
+| hands.SCALE | path.SCALE | SCALE | buffered settings |
+| hands.FIRST | path.FIRST | FIRST | buffered settings |
+| time.COPY | send.COPY | COPY | 5 V logic |
+| time.CUT | send.CUT | CUT | 5 V logic |
+| path.LEN | send.LEN | LEN | analog voltage |
+| path.basis | hands.basis | basis | buffered scale endpoint |
+| time.STOP, save, attack, busy, valid, charge and zero windows | path.STOP, save, attack, busy, valid, charge and zero windows | STOP, save, attack, busy, valid, charge and zero windows | 5 V gates |
+| path.within, aboveMin, finished | time.within, aboveMin, finished | within, aboveMin, finished | collector states |
+
+#### P014-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Second stored voltage** · 0.120 × 5 / (2 MΩ × 100 nF) = 3 V. Before comparator and hold errors
+- **Lamp allowance** · 2 × 2.42 = 4.84 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 2 × 0.625 + 1 × 0.063 + 1.1 = 2.413 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 3 × 0.54 + 2 = 12.88 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 36.15 + 3 + 12.88 + 2.413 + 4.84 + 0 + 1.2 + 6 = 66.483 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 36.15 + 8 = 44.15 mA. Dual-supply packages plus inversion and sinking allowance
+
+### P014-A
+
+Turn a 120 ms held articulation into a rest at 1.5× scale.
+
+Send COPY to a rim and CUT to a contrasting tick. Set CEIL high, raise SCALE fully and select END on REST. Start each run by recording a 120 ms note at GATE. Wait 300 ms after its release. Send a 20 ms gate and time the rest from its rising edge. In the first run leave GATE low after that pulse and listen for the rim at about 181 ms. In a separate run follow the 20 ms gate with 70 ms low and attack again at 90 ms. Expect CUT alone at that attack and no rim from the interrupted rest.
+
+Choose A to play the silence left by the preceding note. Core sustains the borrowed gate instead. Leave REST settled across loading to avoid an ambiguous mode.
+
+[Compact · 7 HP](/prototype-data/P014-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P014-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P014-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P014-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P014-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P014-A-Play-plugged.svg) · [Cutouts](/prototype-data/P014-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P014-A-Play-print.svg)
+
+Preferred front · Compact. 206 proposed fitted parts. [Expanded CSV](/prototype-data/P014-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P014-A.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read CEIL, SCALE, FIRST, GATE, RESET, REST** · Condition patch inputs and isolate wipers
+- **Separate measurement, loading and expiry** · Use ≥5 ms highs and ≥5 ms gaps. After a 1.54 ms loading interval the copied duration starts. CUT flags an interrupted copy.
+- **Copy the last complete width onto a new articulation** · Integrate high time up to a ceiling, save on release, then play a separate ramp against a snapshot on the next rise.
+- **Drive COPY, LEN, CUT** · Isolate each patch load
+
+[Compare P014-A with the other versions](/docs/prototype/p014/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare the delayed end strike with release timing on a held contour.
+
+**Risk** · An interrupted rest could falsely announce its natural end.
+
+**Cable path** · Dress the left stack straight down, top to foot in this order — GATE, RESET, COPY, LEN, CUT.
+
+**Next rehearsal** · Hold SCALE, switch REST between phrases and lower CEIL for the next recording. Return to GATE mode and reset. Reject a shifted FIRST, a marker on an interrupted rest or a double strike.
+
+#### P014-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESTRC<small>filtered switch sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, RESET<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CEIL, SCALE, FIRST<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>COPY, CUT<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>LEN<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>basis<small>buffered scale endpoint</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, save, attack, busy, valid, charge and zero windows<small>5 V gates</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>within, aboveMin, finished<small>collector states</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| hands.RESTRC | time.RESTRC | RESTRC | filtered switch sense |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.GATE | time.GATE | GATE | 5 V receiver |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.CEIL | path.CEIL | CEIL | buffered settings |
+| hands.SCALE | path.SCALE | SCALE | buffered settings |
+| hands.FIRST | path.FIRST | FIRST | buffered settings |
+| time.COPY | send.COPY | COPY | 5 V logic |
+| time.CUT | send.CUT | CUT | 5 V logic |
+| path.LEN | send.LEN | LEN | analog voltage |
+| path.basis | hands.basis | basis | buffered scale endpoint |
+| time.STOP, save, attack, busy, valid, charge and zero windows | path.STOP, save, attack, busy, valid, charge and zero windows | STOP, save, attack, busy, valid, charge and zero windows | 5 V gates |
+| path.within, aboveMin, finished | time.within, aboveMin, finished | within, aboveMin, finished | collector states |
+
+#### P014-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Playback threshold** · 120 × 0.025 × 1.5 = 4.5 V. Matched nominal ramp slopes
+- **Lamp allowance** · 2 × 2.42 = 4.84 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 2 × 0.625 + 1 × 0.063 + 1.1 = 2.413 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 4 × 0.54 + 2 = 13.42 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 36.15 + 3 + 13.42 + 2.413 + 4.84 + 0 + 1.2 + 6 = 67.023 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 36.15 + 8 = 44.15 mA. Dual-supply packages plus inversion and sinking allowance
+
+### P014-B
+
+Use CHANGE to accent the jump from 40 to 120 ms and soften the fall back to 80 ms.
+
+Send COPY to a voice and CHANGE to a bipolar accent input. Set CEIL high. With GATE low, pulse RESET to clear both memories before each run. Play 40, 120 and 80 ms gates with attacks 300 ms apart. Read LEN and CHANGE 5 ms after each release. Expect +1, +2 then −1 V on CHANGE. Set CEIL to 100 ms, reset both memories again and repeat the sequence for +1, +1.5 and −0.5 V.
+
+Choose B to accent a jump in length even when Core would play the same final width. The first reading subtracts zero. Ignore the brief transfer through zero at release.
+
+[Compact · 7 HP](/prototype-data/P014-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P014-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P014-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P014-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P014-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P014-B-Play-plugged.svg) · [Cutouts](/prototype-data/P014-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P014-B-Play-print.svg)
+
+Preferred front · Compact. 212 proposed fitted parts. [Expanded CSV](/prototype-data/P014-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P014-B.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read CEIL, SCALE, FIRST, GATE, RESET** · Condition patch inputs and isolate wipers
+- **Separate measurement, loading and expiry** · Use ≥5 ms highs and ≥5 ms gaps. After a 1.54 ms loading interval the copied duration starts. CUT flags an interrupted copy. At release transfer old LEN to prior before storing the new width. CHANGE can visit zero during transfer. Read the signed difference after 4 ms.
+- **Copy the last complete width onto a new articulation** · Integrate high time up to a ceiling, save on release, then play a separate ramp against a snapshot on the next rise.
+- **Drive COPY, LEN, CUT, CHANGE** · Isolate each patch load
+
+[Compare P014-B with the other versions](/docs/prototype/p014/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Signed change exposes phrasing but tiny timing differences may dominate.
+
+**Risk** · Transfer overlap can make both stores equal.
+
+**Cable path** · Dress the left stack straight down, top to foot in this order — GATE, RESET, COPY, LEN, CUT, CHANGE.
+
+**Next rehearsal** · Ride SCALE while lowering CEIL before the long gate. Trace the signed output separately from CUT and reset both memories. Reject a changed FIRST or an old difference surviving reset.
+
+#### P014-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, RESET<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CEIL, SCALE, FIRST<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>COPY, CUT<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>LEN, CHANGE<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>basis<small>buffered scale endpoint</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, save, attack, busy, valid, charge and zero windows, priorRead<small>5 V gates</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>within, aboveMin, finished<small>collector states</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.GATE | time.GATE | GATE | 5 V receiver |
+| hands.RESET | time.RESET | RESET | 5 V receiver |
+| hands.CEIL | path.CEIL | CEIL | buffered settings |
+| hands.SCALE | path.SCALE | SCALE | buffered settings |
+| hands.FIRST | path.FIRST | FIRST | buffered settings |
+| time.COPY | send.COPY | COPY | 5 V logic |
+| time.CUT | send.CUT | CUT | 5 V logic |
+| path.LEN | send.LEN | LEN | analog voltage |
+| path.CHANGE | send.CHANGE | CHANGE | analog voltage |
+| path.basis | hands.basis | basis | buffered scale endpoint |
+| time.STOP, save, attack, busy, valid, charge and zero windows, priorRead | path.STOP, save, attack, busy, valid, charge and zero windows, priorRead | STOP, save, attack, busy, valid, charge and zero windows, priorRead | 5 V gates |
+| path.within, aboveMin, finished | time.within, aboveMin, finished | within, aboveMin, finished | collector states |
+
+#### P014-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Last difference** · (80 − 120) × 0.025 = -1 V. Latest minus prior, input widths in ms
+- **Lamp allowance** · 2 × 2.42 = 4.84 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 2 × 0.625 + 1 × 0.063 + 1.1 = 2.413 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 3 × 0.54 + 2 = 12.88 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 42.15 + 3 + 12.88 + 2.413 + 4.84 + 0 + 1.2 + 6 = 72.483 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 42.15 + 8 = 50.15 mA. Dual-supply packages plus inversion and sinking allowance

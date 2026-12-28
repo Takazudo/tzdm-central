@@ -62,3 +62,9 @@ Agent-facing commands (new component bundles, online source refresh) are listed 
 ## Package versions
 
 Both `@takazudo/zudo-circuit-doc` and `create-zudo-circuit-doc` are published on npm. This project depends on `@takazudo/zudo-circuit-doc` through the version range in `package.json`. To upgrade, raise that range and run `pnpm install`.
+
+## Prototype
+
+[Start with a playing gesture](doc/src/content/docs/prototype/first-picks/index.mdx) or open `/docs/prototype/` after the standard site build. The 130 proposals cover 390 independent versions and 780 fronts. Their complete proposed populations and [candidate research](doc/src/content/docs/research/prototype-parts/index.mdx) stay separate from module usage and release data. Physical development remains on hold.
+
+The [site projection](prototype/index/README.md) joins the reviewed records during the build. Run `python3 -B -m prototype.index.build --check doc/dist` and `node scripts/prototype-ui.mjs` on the built site. The full panel replay needs the [pinned panel tools](prototype/panel-tools/README.md).

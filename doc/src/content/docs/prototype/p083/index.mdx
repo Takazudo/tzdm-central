@@ -1,0 +1,325 @@
+---
+title: "P083 · Parallel Returns"
+description: "Loop both sends straight back and reverse the first wet strip."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P109 · Return Trip](/docs/prototype/p109/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P083-Core
+
+Loop both sends straight back and reverse the first wet strip.
+
+Read the red return levels, then reach INVA with a finger still on ALEV. Repeat INVB with BLEV and bring the two wet caps back together.
+
+Start with Core for subtracting one processor from another. Both sends follow the same source even when a return changes sign.
+
+[Compact · 11 HP](/prototype-data/P083-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P083-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P083-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P083-Core-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P083-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P083-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P083-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P083-Core-Play-print.svg)
+
+Preferred front · Compact. 206 proposed fitted parts. [Expanded CSV](/prototype-data/P083-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P083-Core.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read IN, RETA, RETB, DRY, FXA, FXB, SEND, ALEV, BLEV, INVA, INVB** · Ground unused tips except named switched normals
+- **Balance dry and two independently reversible returns** · Each wet level closes before its delayed sign changes and returns after a second guard. The dry path remains outside these switches. Both loops start from IN after common SEND. Their return polarities do not affect either send.
+- **Drive SEND1, SEND2, SUM** · Dedicated isolated outputs
+- **Resolve INVA, INVB** · Schmitt qualification before switching
+
+[Compare P083-Core with the other versions](/docs/prototype/p083/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Parallel returns with a dry reference invite immediate ear comparisons.
+
+**Risk** · A contact transition or loop latency can spoil the null.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow SEND1 → SEND2 → SUM → RETA → RETB → IN.
+
+**Next rehearsal** · With both loops filled, reject a bumped FXB or DRY, a cord across either lever or a persistent direct-loop residual. Processor latency can defeat a null even at equal levels.
+
+#### P083-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>polarity, fade and send enables<small>0/5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ALEV, BLEV<small>send level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, RETA, GND, RETB, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>SUM, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DRY, FXA, GND, FXB, SEND, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>drive, GND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INVARC, INVBRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.polarity, fade and send enables | path.polarity, fade and send enables | polarity, fade and send enables | 0/5 V logic |
+| hands.ALEV | send.ALEV | ALEV | send level |
+| hands.BLEV | send.BLEV | BLEV | send level |
+| hands.IN | path.IN | IN | audio or CV |
+| hands.RETA | path.RETA | RETA | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.RETB | path.RETB | RETB | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.SUM | send.SUM | SUM | audio |
+| path.GND | send.GND | GND | audio |
+| hands.DRY | path.DRY | DRY | buffered track |
+| hands.FXA | path.FXA | FXA | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.FXB | path.FXB | FXB | buffered track |
+| hands.SEND | path.SEND | SEND | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.drive | hands.drive | drive | track drive |
+| path.GND | hands.GND | GND | track drive |
+| hands.INVARC | time.INVARC | INVARC | filtered contact |
+| hands.INVBRC | time.INVBRC | INVBRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+
+#### P083-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Two wet returns in phase** · 2 × 2 × 20/51 = 1.56863 V. Unity gains and unloaded direct returns
+- **Lamp drive** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 2.954 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 4 × 6 + 6 × 3 + 1 × 8 + 2 × 0.05 = 50.1 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Minimum regulator load** · 4.75 × (1/4.7 + 1/51) / 1.02 − 0.05 = 1.0321 mA. Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls
+- **Maximum regulator load** · 1.25 + 2 + 0.54 × 2 + 1.14 × 0 + 0 = 4.33 mA. Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted
+- **5 V regulator input** · 7 + maximum load = 11.33 mA. Includes bias allowance, excludes power-up
+- **Minimum regulator supply** · 11.3 − 0.102 × input current in mA = 10.1443 V. 100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output
+- **Regulator dissipation** · 12 × 7 + 7.25 × maximum load = 115.3925 mW. At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 80.514 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 59.1 mA. 8 mA signal reserve and 1 mA for negative reference distribution
+
+### P083-A
+
+Feed two distinct tones at IN and RETA, then drive B from A.
+
+Set SEND low enough for two passes. Compare the wet caps, then hold ALEV while switching INVA. Keep BLEV stable under INVB. Read PAR or SER before restoring DRY.
+
+Pick A for a chain that can return to parallel during a phrase. Unlike a patch from SUM it can feed A onward without recirculating B.
+
+[Compact · 11 HP](/prototype-data/P083-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P083-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P083-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P083-A-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P083-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P083-A-Play-plugged.svg) · [Cutouts](/prototype-data/P083-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P083-A-Play-print.svg)
+
+Preferred front · Compact. 238 proposed fitted parts. [Expanded CSV](/prototype-data/P083-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P083-A.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read IN, RETA, RETB, DRY, FXA, FXB, SEND, ALEV, BLEV, INVA, INVB, ORDER** · Ground unused tips except named switched normals
+- **Balance dry and two independently reversible returns** · Each wet level closes before its delayed sign changes and returns after a second guard. The dry path remains outside these switches. SER takes RETA before its sign and fader, through a second cell sharing SEND, into BLEV. PAR restores IN.
+- **Drive SEND1, SEND2, SUM** · Dedicated isolated outputs
+- **Resolve INVA, INVB, ORDER** · Schmitt qualification before switching
+
+[Compare P083-A with the other versions](/docs/prototype/p083/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare the serial option with a sequenced return before complicating sends.
+
+**Risk** · A wrong tap makes the chain respond to FXA or INVA.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow SEND1 → SEND2 → SUM → RETA → RETB → IN.
+
+**Next rehearsal** · Fill both loops. Throw ORDER, wait 80 ms and reach INVA from ALEV without moving ORDER, FXB or DRY. Fail if closing FXA starves SEND2. Cascaded SEND gain can surprise.
+
+#### P083-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>polarity, fade and send enables<small>0/5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ALEV, BLEV<small>send level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, RETA, GND, RETB, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>SUM, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DRY, FXA, GND, FXB, SEND, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>drive, driveB, GND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INVARC, INVBRC, GND, ORDERRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.polarity, fade and send enables | path.polarity, fade and send enables | polarity, fade and send enables | 0/5 V logic |
+| hands.ALEV | send.ALEV | ALEV | send level |
+| hands.BLEV | send.BLEV | BLEV | send level |
+| hands.IN | path.IN | IN | audio or CV |
+| hands.RETA | path.RETA | RETA | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.RETB | path.RETB | RETB | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.SUM | send.SUM | SUM | audio |
+| path.GND | send.GND | GND | audio |
+| hands.DRY | path.DRY | DRY | buffered track |
+| hands.FXA | path.FXA | FXA | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.FXB | path.FXB | FXB | buffered track |
+| hands.SEND | path.SEND | SEND | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.drive | hands.drive | drive | track drive |
+| path.driveB | hands.driveB | driveB | track drive |
+| path.GND | hands.GND | GND | track drive |
+| hands.INVARC | time.INVARC | INVARC | filtered contact |
+| hands.INVBRC | time.INVBRC | INVBRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+| hands.ORDERRC | time.ORDERRC | ORDERRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+
+#### P083-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Series drive** · 1 × 1 × 0.5 = 0.5 V. Independent source on RETA, unloaded send
+- **Lamp drive** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 2.954 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 4 × 6 + 7 × 3 + 2 × 8 + 3 × 0.05 = 61.15 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Minimum regulator load** · 4.75 × (1/4.7 + 1/51) / 1.02 − 0.05 = 1.0321 mA. Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls
+- **Maximum regulator load** · 1.25 + 2 + 0.54 × 3 + 1.14 × 0 + 0 = 4.87 mA. Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted
+- **5 V regulator input** · 7 + maximum load = 11.87 mA. Includes bias allowance, excludes power-up
+- **Minimum regulator supply** · 11.3 − 0.102 × input current in mA = 10.0893 V. 100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output
+- **Regulator dissipation** · 12 × 7 + 7.25 × maximum load = 119.3075 mW. At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 92.104 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 70.15 mA. 8 mA signal reserve and 1 mA for negative reference distribution
+
+### P083-B
+
+Key both sustained returns with a drum peak while listening for the dry attack.
+
+Set SEND and DRY once. Pair FXA with FXB to match the tails. Check INVA against ALEV and INVB against BLEV between key hits, watching the caps stay still.
+
+Choose B when clear attacks matter more than changing route. The key acts after the wet sum, leaving both send settings intact.
+
+[Compact · 11 HP](/prototype-data/P083-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P083-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P083-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P083-B-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P083-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P083-B-Play-plugged.svg) · [Cutouts](/prototype-data/P083-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P083-B-Play-print.svg)
+
+Preferred front · Compact. 250 proposed fitted parts. [Expanded CSV](/prototype-data/P083-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P083-B.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read IN, RETA, RETB, DRY, FXA, FXB, SEND, ALEV, BLEV, INVA, INVB, DUCK** · Ground unused tips except named switched normals
+- **Balance dry and two independently reversible returns** · Each wet level closes before its delayed sign changes and returns after a second guard. The dry path remains outside these switches. DUCK full-wave peaks attenuate only the combined wet bus. Silent DUCK lets it recover.
+- **Drive SEND1, SEND2, SUM** · Dedicated isolated outputs
+- **Resolve INVA, INVB** · Schmitt qualification before switching
+
+[Compare P083-B with the other versions](/docs/prototype/p083/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Ducking two effects needs recovery that preserves the quieter tail.
+
+**Risk** · A common final gain cell could duck dry as well.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow SEND1 → SEND2 → SUM → RETA → RETB → IN → DUCK.
+
+**Next rehearsal** · Patch both loops and DUCK. Set INVB to NOR, INVA to INV and trim ALEV without moving FXB or DRY. Fail if a key lead blocks the throw or dry falls with wet. Fast repeated peaks may keep the tails down.
+
+#### P083-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>polarity, fade and send enables<small>0/5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ALEV, BLEV<small>send level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, RETA, GND, RETB, DUCK, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>SUM, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DRY, FXA, GND, FXB, SEND, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>drive, GND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INVARC, INVBRC, GND<small>filtered contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.polarity, fade and send enables | path.polarity, fade and send enables | polarity, fade and send enables | 0/5 V logic |
+| hands.ALEV | send.ALEV | ALEV | send level |
+| hands.BLEV | send.BLEV | BLEV | send level |
+| hands.IN | path.IN | IN | audio or CV |
+| hands.RETA | path.RETA | RETA | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| hands.RETB | path.RETB | RETB | audio or CV |
+| hands.DUCK | path.DUCK | DUCK | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.SUM | send.SUM | SUM | audio |
+| path.GND | send.GND | GND | audio |
+| hands.DRY | path.DRY | DRY | buffered track |
+| hands.FXA | path.FXA | FXA | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.FXB | path.FXB | FXB | buffered track |
+| hands.SEND | path.SEND | SEND | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.drive | hands.drive | drive | track drive |
+| path.GND | hands.GND | GND | track drive |
+| hands.INVARC | time.INVARC | INVARC | filtered contact |
+| hands.INVBRC | time.INVBRC | INVBRC | filtered contact |
+| hands.GND | time.GND | GND | filtered contact |
+
+#### P083-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Settled wet attenuation** · −(5−0.65) × 100/104.7 × 20/120 / 0.033 = -20.98 dB. 0.65 V detector drop, nominal plateau and 25 °C
+- **Lamp drive** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 2.954 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 4 × 6 + 8 × 3 + 2 × 8 + 2 × 0.05 = 64.1 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Minimum regulator load** · 4.75 × (1/4.7 + 1/51) / 1.02 − 0.05 = 1.0321 mA. Parallel kΩ, ±2% envelope, 50 µA backfeed allowance, no credit for CMOS or pulls
+- **Maximum regulator load** · 1.25 + 2 + 0.54 × 2 + 1.14 × 0 + 0 = 4.33 mA. Fixed shunt, logic reserve, toggle and gate pulls, divider and four local 51 kΩ pulls if fitted
+- **5 V regulator input** · 7 + maximum load = 11.33 mA. Includes bias allowance, excludes power-up
+- **Minimum regulator supply** · 11.3 − 0.102 × input current in mA = 10.1443 V. 100 Ω feed at +2%, upper supply ≤12 V. Require 7…20 V and 1…40 mA load for 4.75…5.25 V output
+- **Regulator dissipation** · 12 × 7 + 7.25 × maximum load = 115.3925 mW. At 12 V input and 4.75 V output, ignoring feed drop. Check actual junction temperature
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 94.514 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 73.1 mA. 8 mA signal reserve and 1 mA for negative reference distribution

@@ -1,0 +1,295 @@
+---
+title: "P010 · Grid Intervals"
+description: "Clock the columns quickly and the rows slowly. Move ROW2 to transpose one whole trip across the grid."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P123 · Margins](/docs/prototype/p123/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P010-Core
+
+Clock the columns quickly and the rows slowly. Move ROW2 to transpose one whole trip across the grid.
+
+Set RANGE once. Ride ROW2 against COL2 and glance at the two red lamps. They meter their individual offsets. Check XCV for melody and YCV for transposition before listening to the half-sum.
+
+Lead with Core for a riff that changes key without changing contour. A adds a way to move both axes from one pulse.
+
+[Compact · 14 HP](/prototype-data/P010-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P010-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P010-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P010-Core-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P010-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P010-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P010-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P010-Core-Play-print.svg)
+
+Preferred front · Compact. 185 proposed fitted parts. [Expanded CSV](/prototype-data/P010-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P010-Core.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read RANGE, ROW1, ROW2, ROW3, COL1, COL2, COL3, XCLK, YCLK, RESET** · Ground empty tips, sense movements and drive integral lamps
+- **Collect axis edges** · Minimum interval 25 ms (40 Hz), logic pulse target 7 ms, qualify 3…12 ms. Request inhibition ends after WINDOW. START freezes requests and blanks both axes. COMMIT clocks each armed counter once. Q3 extends its own reset. OPEN restores the two levels. JUDGE samples both Q0s and any threshold before REPORT.
+- **Transpose a column by a row** · X selects COL, Y selects ROW. RANGE sets the common upper rail. Set rows 0,2,4 V and columns 1,3,5 V. The three SUM rows are &#91;0.5,1.5,2.5&#93;, &#91;1.5,2.5,3.5&#93;, &#91;2.5,3.5,4.5&#93; V.
+- **Drive XCV, YCV, SUM, HOME** · Individually isolate the tips from the internal decision paths
+
+[Compare P010-Core with the other versions](/docs/prototype/p010/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Two short banks give nine sums and one-hand transposition.
+
+**Risk** · Decoded rollover can momentarily report the origin between two address changes.
+
+**Cable path** · Connect both outside axis voltages first. Bring the clocks and RESET forward of the four output plugs and keep RESET central. Compact’s closest lower plugs are HOME and SUM. At 16 mm pitch, Ø10 mm bodies leave 6 mm in projection. That spacing alone cannot establish a cable route. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Find COL1 from ROW3 with both clocks running. Move only COL1. Reject any shift of YCV, a touched ROW3 or an extra HOME during simultaneous wrapping.
+
+#### P010-Core signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN30, notN32, notN34, notN39, notN41, notN43<small>column then row selects</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>XCLK, YCLK, RESET<small>logic 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROW1, ROW2, ROW3, COL1, COL2, COL3<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>XCV, YCV, SUM<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>HOME<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.notN30, notN32, notN34, notN39, notN41, notN43 | path.notN30, notN32, notN34, notN39, notN41, notN43 | notN30, notN32, notN34, notN39, notN41, notN43 | column then row selects |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.XCLK | time.XCLK | XCLK | logic 5 V |
+| hands.YCLK | time.YCLK | YCLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.ROW1 | path.ROW1 | ROW1 | buffered volts |
+| hands.ROW2 | path.ROW2 | ROW2 | buffered volts |
+| hands.ROW3 | path.ROW3 | ROW3 | buffered volts |
+| hands.COL1 | path.COL1 | COL1 | buffered volts |
+| hands.COL2 | path.COL2 | COL2 | buffered volts |
+| hands.COL3 | path.COL3 | COL3 | buffered volts |
+| path.XCV | send.XCV | XCV | analog volts |
+| path.YCV | send.YCV | YCV | analog volts |
+| path.SUM | send.SUM | SUM | analog volts |
+| time.HOME | send.HOME | HOME | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P010-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Maximum cell** · (4 + 5)/2 = 4.5 V. Ideal patch at the stated settings before errors unless noted
+- **Window nominal** · 0.7 × 100 kΩ × 100 nF = 7 ms. 4.5 V approximation transferred to 5 V, verify under bias
+- **Closed level error** · 5 × 1865 / (990000 + 1865) = 9.40148 mV. High series resistance, low bleed, conditional Ron
+- **Counter reset target** · 0.7 × 10 kΩ × 1 nF = 7 µs. Must clear Q3 and recover before OPEN
+- **Half-sum resistor error** · 5 × (0.5005 − 0.5) = 2.5 mV. Opposite ±0.1% errors with a 5 V spread
+- **Track and reference network** · 6 × 0.627 + 1 × 0.063 + 0 × 1.26 + 0.1 = 3.925 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 6 × 2.31 = 13.86 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 3 × 1.13 + 0 × 0.54 + 20 × 0.16 = 15.59 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 36.1 + 3.925 + 13.86 + 15.59 + 8.20 = 77.675 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 36.1 + 8 = 44.1 mA. Quads and switches plus sink allowance including signed loads
+
+### P010-A
+
+Accent a diagonal with MOVE. Patch both ordinary clocks too and send a diagonal across a simultaneous wrap.
+
+Hold ROW3 as a landmark and reach for COL1. Follow each lamp as an offset meter. Use MOVE for the diagonal accent and check the two axis outputs after a wrap.
+
+Keep A to give a drummer a dedicated diagonal accent. Two ordinary clocks can move both axes on Core but cannot identify who requested that move.
+
+[Compact · 14 HP](/prototype-data/P010-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P010-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P010-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P010-A-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P010-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P010-A-Play-plugged.svg) · [Cutouts](/prototype-data/P010-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P010-A-Play-print.svg)
+
+Preferred front · Compact. 206 proposed fitted parts. [Expanded CSV](/prototype-data/P010-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P010-A.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read RANGE, ROW1, ROW2, ROW3, COL1, COL2, COL3, XCLK, YCLK, RESET, DIAG** · Ground empty tips, sense movements and drive integral lamps
+- **Collect axis edges** · Minimum interval 25 ms (40 Hz), logic pulse target 7 ms, qualify 3…12 ms. Request inhibition ends after WINDOW. START freezes requests and blanks both axes. COMMIT clocks each armed counter once. Q3 extends its own reset. OPEN restores the two levels. JUDGE samples both Q0s and any threshold before REPORT.
+- **Transpose a column by a row** · The DIAG request joins both axes before the count. OR requests per axis, irrespective of simultaneous XCLK or YCLK. Two ordinary clocks together move diagonally without emitting MOVE.
+- **Drive XCV, YCV, SUM, HOME, MOVE** · Individually isolate the tips from the internal decision paths
+
+[Compare P010-A with the other versions](/docs/prototype/p010/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A diagonal accent depends on the order of coincident moves.
+
+**Risk** · Wiring clock pins together could count one axis twice or mask DIAG held under an ordinary high gate.
+
+**Cable path** · Start at MOVE and patch the other four outputs. Bring all four incoming leads forward of the five plugs, keeping DIAG identifiable beside RESET. Compact’s closest lower plugs are HOME and MOVE. At 12 mm pitch, Ø10 mm bodies leave 2 mm in projection. A Ø4 mm cord would need another 2 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Patch all nine ports. Trace DIAG to MOVE, then nudge COL1 alone near the wrap. Reject a disturbed ROW3, two advances or a MOVE pulse on coincident ordinary clocks.
+
+#### P010-A signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN35, notN37, notN39, notN45, notN47, notN49<small>column then row selects</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>XCLK, YCLK, RESET, DIAG<small>logic 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROW1, ROW2, ROW3, COL1, COL2, COL3<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>XCV, YCV, SUM<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>HOME, MOVE<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.notN35, notN37, notN39, notN45, notN47, notN49 | path.notN35, notN37, notN39, notN45, notN47, notN49 | notN35, notN37, notN39, notN45, notN47, notN49 | column then row selects |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.XCLK | time.XCLK | XCLK | logic 5 V |
+| hands.YCLK | time.YCLK | YCLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.DIAG | time.DIAG | DIAG | logic 5 V |
+| hands.ROW1 | path.ROW1 | ROW1 | buffered volts |
+| hands.ROW2 | path.ROW2 | ROW2 | buffered volts |
+| hands.ROW3 | path.ROW3 | ROW3 | buffered volts |
+| hands.COL1 | path.COL1 | COL1 | buffered volts |
+| hands.COL2 | path.COL2 | COL2 | buffered volts |
+| hands.COL3 | path.COL3 | COL3 | buffered volts |
+| path.XCV | send.XCV | XCV | analog volts |
+| path.YCV | send.YCV | YCV | analog volts |
+| path.SUM | send.SUM | SUM | analog volts |
+| time.HOME | send.HOME | HOME | logic level |
+| time.MOVE | send.MOVE | MOVE | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P010-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First coordinated move** · (2 + 3)/2 = 2.5 V. Ideal patch at the stated settings before errors unless noted
+- **Window nominal** · 0.7 × 100 kΩ × 100 nF = 7 ms. 4.5 V approximation transferred to 5 V, verify under bias
+- **Closed level error** · 5 × 1865 / (990000 + 1865) = 9.40148 mV. High series resistance, low bleed, conditional Ron
+- **Counter reset target** · 0.7 × 10 kΩ × 1 nF = 7 µs. Must clear Q3 and recover before OPEN
+- **Half-sum resistor error** · 5 × (0.5005 − 0.5) = 2.5 mV. Opposite ±0.1% errors with a 5 V spread
+- **Track and reference network** · 6 × 0.627 + 1 × 0.063 + 0 × 1.26 + 0.1 = 3.925 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 6 × 2.31 = 13.86 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 4 × 1.13 + 0 × 0.54 + 23 × 0.16 = 17.2 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 42.1 + 3.925 + 13.86 + 17.20 + 8.20 = 85.285 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 42.1 + 8 = 50.1 mA. Quads and switches plus sink allowance including signed loads
+
+### P010-B
+
+Set a high threshold and use the grid as a rhythm mask. Move LIMIT through a sustained SUM without immediately changing the gate.
+
+Set RANGE first. Ride ROW2 against LIMIT and watch the local lamp while monitoring HIGH. RANGE changes both banks and leaves the absolute comparison setting alone.
+
+Choose B for a repeating accent mask. Unlike A’s short diagonal cue, HIGH can sustain a sound until another move.
+
+[Compact · 14 HP](/prototype-data/P010-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P010-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P010-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P010-B-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P010-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P010-B-Play-plugged.svg) · [Cutouts](/prototype-data/P010-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P010-B-Play-print.svg)
+
+Preferred front · Compact. 200 proposed fitted parts. [Expanded CSV](/prototype-data/P010-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P010-B.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read RANGE, ROW1, ROW2, ROW3, COL1, COL2, COL3, XCLK, YCLK, RESET, LIMIT** · Ground empty tips, sense movements and drive integral lamps
+- **Collect axis edges** · Minimum interval 25 ms (40 Hz), logic pulse target 7 ms, qualify 3…12 ms. Request inhibition ends after WINDOW. START freezes requests and blanks both axes. COMMIT clocks each armed counter once. Q3 extends its own reset. OPEN restores the two levels. JUDGE samples both Q0s and any threshold before REPORT.
+- **Transpose a column by a row** · Latch the comparison of the internal half-sum and LIMIT only at JUDGE after a move. HIGH is a sustained gate. RANGE scales the grid, LIMIT stays absolute. HOME remains independent.
+- **Drive XCV, YCV, SUM, HOME, HIGH** · Individually isolate the tips from the internal decision paths
+
+[Compare P010-B with the other versions](/docs/prototype/p010/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Try the same sums against paired limits before adding another threshold.
+
+**Risk** · Sampling during blanking substitutes the transition dip for the new SUM.
+
+**Cable path** · Fit HIGH first. Take RESET down to its left and XCLK near XCV, with all three upper leads forward of the lower plugs. Compact’s closest lower plugs are HIGH and SUM. At 12 mm pitch, Ø10 mm bodies leave 2 mm in projection. A Ø4 mm cord would need another 2 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Patch HIGH and SUM, drive the axes at different rates and find COL1 from ROW3. Reject a moved neighbour or a gate transition caused by a threshold sweep alone. Repeat clear of equality to separate comparator error from a false update.
+
+#### P010-B signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN30, notN32, notN34, notN39, notN41, notN43<small>column then row selects</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>over<small>open collector 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>bias reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>XCLK, YCLK, RESET<small>logic 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROW1, ROW2, ROW3, COL1, COL2, COL3, LIMIT<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>XCV, YCV, SUM<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>HOME, HIGH<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.notN30, notN32, notN34, notN39, notN41, notN43 | path.notN30, notN32, notN34, notN39, notN41, notN43 | notN30, notN32, notN34, notN39, notN41, notN43 | column then row selects |
+| path.over | time.over | over | open collector 5 V |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| hands.+REF | path.+REF | +REF | bias reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.XCLK | time.XCLK | XCLK | logic 5 V |
+| hands.YCLK | time.YCLK | YCLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.ROW1 | path.ROW1 | ROW1 | buffered volts |
+| hands.ROW2 | path.ROW2 | ROW2 | buffered volts |
+| hands.ROW3 | path.ROW3 | ROW3 | buffered volts |
+| hands.COL1 | path.COL1 | COL1 | buffered volts |
+| hands.COL2 | path.COL2 | COL2 | buffered volts |
+| hands.COL3 | path.COL3 | COL3 | buffered volts |
+| hands.LIMIT | path.LIMIT | LIMIT | buffered volts |
+| path.XCV | send.XCV | XCV | analog volts |
+| path.YCV | send.YCV | YCV | analog volts |
+| path.SUM | send.SUM | SUM | analog volts |
+| time.HOME | send.HOME | HOME | logic level |
+| time.HIGH | send.HIGH | HIGH | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P010-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Third column on row two above limit** · (2 + 5)/2 − 3 = 0.5 V. Ideal patch at the stated settings before errors unless noted
+- **Window nominal** · 0.7 × 100 kΩ × 100 nF = 7 ms. 4.5 V approximation transferred to 5 V, verify under bias
+- **Closed level error** · 5 × 1865 / (990000 + 1865) = 9.40148 mV. High series resistance, low bleed, conditional Ron
+- **Counter reset target** · 0.7 × 10 kΩ × 1 nF = 7 µs. Must clear Q3 and recover before OPEN
+- **Half-sum resistor error** · 5 × (0.5005 − 0.5) = 2.5 mV. Opposite ±0.1% errors with a 5 V spread
+- **Track and reference network** · 6 × 0.627 + 2 × 0.063 + 0 × 1.26 + 0.1 = 3.988 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 6 × 2.31 = 13.86 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 3 × 1.13 + 1 × 0.54 + 20 × 0.16 = 16.13 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 42.1 + 3.988 + 13.86 + 16.13 + 9.20 = 85.278 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 42.1 + 8 = 50.1 mA. Quads and switches plus sink allowance including signed loads

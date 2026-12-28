@@ -1,0 +1,312 @@
+---
+title: "P052 · Accumulating Accent"
+description: "Send six taps to a filter cutoff and listen for a higher crest when the taps bunch together."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P018 · Charge Beats](/docs/prototype/p018/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P052-Core
+
+Send six taps to a filter cutoff and listen for a higher crest when the taps bunch together.
+
+Patch ENV to filter cutoff and LIMIT to a gate display. Give TRIG six 20 ms taps at 2 Hz, clear, then repeat at 10 Hz. Set STEP once and ease LEAK down until the faster phrase sounds brighter.
+
+Try first for phrase dynamics if fast taps remain distinct and the ceiling holds.
+
+[Compact · 7 HP](/prototype-data/P052-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P052-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P052-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P052-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P052-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P052-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P052-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P052-Core-Play-print.svg)
+
+Preferred front · Compact. 161 proposed fitted parts. [Expanded CSV](/prototype-data/P052-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P052-Core.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Count fixed packets** · CLEAR dominates both edge paths. Two overlapping pulses cancel for their overlap.
+- **Build and leak finite charge packets** · Successive edges add to the surviving voltage. CAP limits the store. KNEE changes the slope of the last approach. Only positive packets are admitted. LEAK raises discharge conductance.
+
+[Compare P052-Core with the other versions](/docs/prototype/p052/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Density becomes brightness without a second hand on the filter.
+
+**Risk** · The shot could count a held trigger twice or miss its next edge.
+
+**Cable path** · Let TRIG / CLEAR drop between or outside the red nuts. Keep all leads below the dials.
+
+**Next rehearsal** · While taps repeat, lower CAP and roll KNEE wider. Reject any movement of STEP or a double count on one held input. Hold CLEAR at least 5 ms and release with TRIG low. Listen for a clean return.
+
+#### P052-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEP, LEAK, CAP, KNEE<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, CLEAR<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, error, soft<small>buffered track ends</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, LIMIT<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN STOP add LIMIT<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>near above zero<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.STEP | path.STEP | STEP | buffered CV |
+| hands.LEAK | path.LEAK | LEAK | buffered CV |
+| hands.CAP | path.CAP | CAP | buffered CV |
+| hands.KNEE | path.KNEE | KNEE | buffered CV |
+| hands.TRIG | time.TRIG | TRIG | conditioned logic |
+| hands.CLEAR | time.CLEAR | CLEAR | conditioned logic |
+| path.ENV | hands.ENV | ENV | buffered track ends |
+| path.error | hands.error | error | buffered track ends |
+| path.soft | hands.soft | soft | buffered track ends |
+| path.ENV | send.ENV | ENV | CV or gate to matching driver |
+| path.LIMIT | send.LIMIT | LIMIT | CV or gate to matching driver |
+| time.RUN STOP add LIMIT | path.RUN STOP add LIMIT | RUN STOP add LIMIT | 5 V control |
+| path.near above zero | time.near above zero | near above zero | collector status |
+
+#### P052-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Six taps at 2 Hz** · 0.32725 × Σ exp(−n / (2 × 0.1)), n=0…5 = 0.32947 V. STEP 2.5 V, LEAK zero, CAP 5 V, hard knee. Instantaneous packet approximation
+- **Six taps at 10 Hz** · 0.32725 × Σ exp(−n / (10 × 0.1)), n=0…5 = 0.51642 V. STEP 2.5 V, LEAK zero, CAP 5 V, hard knee. Instantaneous packet approximation
+- **Clear residual** · 5 × exp(−5 ms / (1.865 kΩ × 210 nF)) = 0.01427 mV. Assume 350 Ω closed switch, 1% resistor and 5% capacitor maxima, no injection
+- **Dual supply packages** · 2 × 6 + 5 × 1 + 1 × 5 + 1 × 0.05 = 22.05 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 3 × 0.625 + 1 × 0.063 + 0 × 1.25 + 1.6 = 3.538 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 2 + 0.54 × 3 = 13.88 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 9.89812 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 22.05 + 3 + 6.93 + 3.538 + 1.2 + 13.88 + 6 = 56.598 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 22.05 + 8 = 30.05 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 39.402 mA. 50 °C fuse screen, excludes faults and inrush
+
+### P052-A
+
+Send a second rhythm to SUB to cut accents out of a rising phrase.
+
+Patch ENV to cutoff and watch LIMIT. Set STEP halfway and LEAK low. Build a bright phrase on TRIG, then send a separate rhythm to SUB to take steps out. Keep rising edges on each input at least 10 ms apart.
+
+Hold back. Opposite ±15% shot errors predict 98.175 mV of residue, above the proposed 80 mV limit. Recheck matching and floor undershoot before shortlisting.
+
+[Compact · 7 HP](/prototype-data/P052-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P052-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P052-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P052-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P052-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P052-A-Play-plugged.svg) · [Cutouts](/prototype-data/P052-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P052-A-Play-print.svg)
+
+Preferred front · Compact. 184 proposed fitted parts. [Expanded CSV](/prototype-data/P052-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P052-A.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Count fixed packets** · CLEAR dominates both edge paths. Two overlapping pulses cancel for their overlap.
+- **Build and leak finite charge packets** · Successive edges add to the surviving voltage. CAP limits the store. KNEE changes the slope of the last approach. Two shot sections. Each passes only the part of its pulse outside the other. A near-zero detector prevents negative runaway.
+
+[Compare P052-A with the other versions](/docs/prototype/p052/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Share a subtraction study with Charge Beats and compare zero recovery.
+
+**Risk** · Unequal pulse lengths turn coincident taps into unwanted accents.
+
+**Cable path** · Compact cable clearance and insertion remain unverified. In front view the Ø4 mm leads from TRIG, SUB and CLEAR overlap the Ø10 mm plug outlines at ENV and LIMIT by 0.86 mm. Try the lower row first, then bow the upper leads outward from the face, clear of the boots. Reverse the insertion order and try removing each plug with the others connected. Reject the arrangement if a lead bears on a boot, hides a name or blocks a grip.
+
+**Next rehearsal** · Alternate TRIG and SUB while tuning KNEE and lowering CAP. Reject contact with STEP or CLEAR. Then align the inputs and inspect the residue. Clear with both inputs low before playing again.
+
+#### P052-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEP, LEAK, CAP, KNEE<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, CLEAR, SUB<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, error, soft<small>buffered track ends</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, LIMIT<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN STOP add LIMIT remove<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>near above zero<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.STEP | path.STEP | STEP | buffered CV |
+| hands.LEAK | path.LEAK | LEAK | buffered CV |
+| hands.CAP | path.CAP | CAP | buffered CV |
+| hands.KNEE | path.KNEE | KNEE | buffered CV |
+| hands.TRIG | time.TRIG | TRIG | conditioned logic |
+| hands.CLEAR | time.CLEAR | CLEAR | conditioned logic |
+| hands.SUB | time.SUB | SUB | conditioned logic |
+| path.ENV | hands.ENV | ENV | buffered track ends |
+| path.error | hands.error | error | buffered track ends |
+| path.soft | hands.soft | soft | buffered track ends |
+| path.ENV | send.ENV | ENV | CV or gate to matching driver |
+| path.LIMIT | send.LIMIT | LIMIT | CV or gate to matching driver |
+| time.RUN STOP add LIMIT remove | path.RUN STOP add LIMIT remove | RUN STOP add LIMIT remove | 5 V control |
+| path.near above zero | time.near above zero | near above zero | collector status |
+
+#### P052-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Coincident mismatch** · 25 µA × 2.618 ms × 0.30 / 200 nF = 98.175 mV. Opposite ±15% width errors exceed the proposed 80 mV limit. Qualification held
+- **Subtraction** · 1.50 − 25 µA × 2.618 ms / 0.2 µF = 1.17275 V. One full negative packet away from ground, neglect bleed
+- **Six taps at 2 Hz** · 0.32725 × Σ exp(−n / (2 × 0.1)), n=0…5 = 0.32947 V. STEP 2.5 V, LEAK zero, CAP 5 V, hard knee. Instantaneous packet approximation
+- **Six taps at 10 Hz** · 0.32725 × Σ exp(−n / (10 × 0.1)), n=0…5 = 0.51642 V. STEP 2.5 V, LEAK zero, CAP 5 V, hard knee. Instantaneous packet approximation
+- **Clear residual** · 5 × exp(−5 ms / (1.865 kΩ × 210 nF)) = 0.01427 mV. Assume 350 Ω closed switch, 1% resistor and 5% capacitor maxima, no injection
+- **Dual supply packages** · 2 × 6 + 5 × 1 + 1 × 5 + 2 × 0.05 = 22.1 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 3 × 0.625 + 1 × 0.063 + 0 × 1.25 + 1.6 = 3.538 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 3 + 0.54 × 3 = 15.01 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 9.78399 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 22.1 + 4 + 6.93 + 3.538 + 1.2 + 15.01 + 6 = 58.778 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 22.1 + 8 = 30.1 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 37.222 mA. 50 °C fuse screen, excludes faults and inrush
+
+### P052-B
+
+Drive the main cutoff from ENV and a brighter layer from HIGH. Sweep MARK across the figure.
+
+Send ENV to a filter and HIGH to a harmony VCA. Mark a point below CAP with MARK. Feed TRIG a short roll. Listen for the second voice only as the positive excess grows and check LIMIT near the ceiling.
+
+Keep for layered patches once the threshold offset is bounded on both sides.
+
+[Compact · 7 HP](/prototype-data/P052-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P052-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P052-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P052-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P052-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P052-B-Play-plugged.svg) · [Cutouts](/prototype-data/P052-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P052-B-Play-print.svg)
+
+Preferred front · Compact. 186 proposed fitted parts. [Expanded CSV](/prototype-data/P052-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P052-B.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Count fixed packets** · CLEAR dominates both edge paths. Two overlapping pulses cancel for their overlap.
+- **Build and leak finite charge packets** · Successive edges add to the surviving voltage. CAP limits the store. KNEE changes the slope of the last approach. A positive difference driver gives continuous excess. LIMIT still tracks the ceiling.
+
+[Compare P052-B with the other versions](/docs/prototype/p052/?variant=B&compare=variants&view=plugged)
+
+**Advance** · The upper slice lets only the busiest phrases open another register.
+
+**Risk** · Offset around MARK could turn the upper layer on early.
+
+**Cable path** · Compact cable clearance and insertion remain unverified. In front view the Ø4 mm leads from TRIG and CLEAR overlap the Ø10 mm plug outlines at HIGH, ENV and LIMIT by 0.86 mm. Try the lower row first, then bow the upper leads outward from the face, clear of the boots. Reverse the insertion order and try removing each plug with the others connected. Reject the arrangement if a lead bears on a boot, hides a name or blocks a grip.
+
+**Next rehearsal** · Leave STEP fixed, slide CAP down and soften KNEE. Then pinch MARK and KNEE separately and together. Reject drift of STEP or harmony below MARK. Compare again after CLEAR.
+
+#### P052-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEP, LEAK, CAP, KNEE, MARK<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, CLEAR<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, error, soft<small>buffered track ends</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, LIMIT, HIGH<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN STOP add LIMIT show<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>near above zero overMark<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.STEP | path.STEP | STEP | buffered CV |
+| hands.LEAK | path.LEAK | LEAK | buffered CV |
+| hands.CAP | path.CAP | CAP | buffered CV |
+| hands.KNEE | path.KNEE | KNEE | buffered CV |
+| hands.MARK | path.MARK | MARK | buffered CV |
+| hands.TRIG | time.TRIG | TRIG | conditioned logic |
+| hands.CLEAR | time.CLEAR | CLEAR | conditioned logic |
+| path.ENV | hands.ENV | ENV | buffered track ends |
+| path.error | hands.error | error | buffered track ends |
+| path.soft | hands.soft | soft | buffered track ends |
+| path.ENV | send.ENV | ENV | CV or gate to matching driver |
+| path.LIMIT | send.LIMIT | LIMIT | CV or gate to matching driver |
+| path.HIGH | send.HIGH | HIGH | CV or gate to matching driver |
+| time.RUN STOP add LIMIT show | path.RUN STOP add LIMIT show | RUN STOP add LIMIT show | 5 V control |
+| path.near above zero overMark | time.near above zero overMark | near above zero overMark | collector status |
+
+#### P052-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **High register** · 1.50 − 1.00 = 0.5 V. Before selector loss, 1 V mark
+- **Six taps at 2 Hz** · 0.32725 × Σ exp(−n / (2 × 0.1)), n=0…5 = 0.32947 V. STEP 2.5 V, LEAK zero, CAP 5 V, hard knee. Instantaneous packet approximation
+- **Six taps at 10 Hz** · 0.32725 × Σ exp(−n / (10 × 0.1)), n=0…5 = 0.51642 V. STEP 2.5 V, LEAK zero, CAP 5 V, hard knee. Instantaneous packet approximation
+- **Clear residual** · 5 × exp(−5 ms / (1.865 kΩ × 210 nF)) = 0.01427 mV. Assume 350 Ω closed switch, 1% resistor and 5% capacitor maxima, no injection
+- **Dual supply packages** · 3 × 6 + 5 × 1 + 1 × 5 + 2 × 0.05 = 28.1 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 3 × 0.625 + 2 × 0.063 + 0 × 1.25 + 1.6 = 3.601 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 2 + 0.54 × 4 = 14.42 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 9.84358 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 28.1 + 3 + 6.93 + 3.601 + 1.2 + 14.42 + 6 = 63.251 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 28.1 + 8 = 36.1 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 32.749 mA. 50 °C fuse screen, excludes faults and inrush

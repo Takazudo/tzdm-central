@@ -1,0 +1,397 @@
+---
+title: "P038 · Moving Vocal Tract"
+description: "Feed a 4 V peak saw. Add air with BREATH and space the three peaks. With SCALE patched, narrow WIDTH while turning SIZE through zero. Compare the three bands in VOICE with F3 alone on HIGH. Then hold SIZE and SCALE at zero. With F3 down, raise F2 from bottom to top and listen for the pitch on HIGH to stay put."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P027 · Vowel Packets](/docs/prototype/p027/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P038-Core
+
+Feed a 4 V peak saw. Add air with BREATH and space the three peaks. With SCALE patched, narrow WIDTH while turning SIZE through zero. Compare the three bands in VOICE with F3 alone on HIGH. Then hold SIZE and SCALE at zero. With F3 down, raise F2 from bottom to top and listen for the pitch on HIGH to stay put.
+
+Use BREATH to add air to the saw. Space F1, F2 and F3 by ear. Stop touching the peaks. Pull WIDTH down while turning SIZE across zero. Track the three peaks in VOICE. HIGH always isolates the F3 band. Raise F2 above F3 to hear the distinction. With SCALE steady, the spacing in octaves should survive the move. Mute both sources and check the ringing dies away.
+
+Retain as a reference on power hold. It exposes joint bandwidth and transposition without A’s stationary notch.
+
+[Compact · 10 HP](/prototype-data/P038-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P038-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P038-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P038-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P038-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P038-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P038-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P038-Core-Play-print.svg)
+
+Preferred front · Compact. 223 proposed fitted parts. [Expanded CSV](/prototype-data/P038-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P038-Core.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Excite the resonators** · Blend the external source with AC coupled white noise
+- **Maintain octave intervals** · Offset the common bus separately for each resonance
+- **Three parallel state-variable bands** · Integrate inverted high then inverted band, feed both back
+- **Isolate the F3 band on HIGH** · Average the three B voltages for VOICE
+
+[Compare P038-Core with the other versions](/docs/prototype/p038/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Moving three peaks together suggests a voice if the spacing survives.
+
+**Risk** · The narrow loop self-excites at the high end.
+
+**Cable path** · Read the straight leads from left to right — IN, SCALE, VOICE, HIGH.
+
+**Next rehearsal** · Cable SCALE. Fail if F3 moves with WIDTH, a fourth pitch control seems to appear or the narrowest peak sustains itself.
+
+#### P038-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>power</small></span><span><strong>source</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>pitch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>tract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>voice</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>pitch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>source</strong><small>engine · mixed</small></span><span>air<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>BREATH<small>analog</small></span><span><strong>source</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>source</strong><small>engine · mixed</small></span><span>BREATH<small>analog</small></span><span><strong>tract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>SIZE, SCALE, WIDTH, F1, F2, F3<small>analog</small></span><span><strong>pitch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · analog</small></span><span>damping, EC1, EC2, EC3<small>analog</small></span><span><strong>tract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>tract</strong><small>engine · analog</small></span><span>B1, B2, B3<small>analog</small></span><span><strong>voice</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>voice</strong><small>engine · analog</small></span><span>VOICE, B3<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.VCC | source.VCC | VCC | power |
+| rack.VEE | source.VEE | VEE | power |
+| rack.GND | source.GND | GND | power |
+| rack.VCC | pitch.VCC | VCC | power |
+| rack.VEE | pitch.VEE | VEE | power |
+| rack.GND | pitch.GND | GND | power |
+| rack.VCC | tract.VCC | VCC | power |
+| rack.VEE | tract.VEE | VEE | power |
+| rack.GND | tract.GND | GND | power |
+| rack.VCC | voice.VCC | VCC | power |
+| rack.VEE | voice.VEE | VEE | power |
+| rack.GND | voice.GND | GND | power |
+| rack.5V | source.5V | 5V | power |
+| rack.-REF | pitch.-REF | -REF | analog |
+| source.air | face.air | air | analog |
+| face.BREATH | source.BREATH | BREATH | analog |
+| source.BREATH | tract.BREATH | BREATH | analog |
+| face.SIZE | pitch.SIZE | SIZE | analog |
+| face.SCALE | pitch.SCALE | SCALE | analog |
+| face.WIDTH | pitch.WIDTH | WIDTH | analog |
+| pitch.damping | tract.damping | damping | analog |
+| face.F1 | pitch.F1 | F1 | analog |
+| pitch.EC1 | tract.EC1 | EC1 | analog |
+| tract.B1 | voice.B1 | B1 | analog |
+| face.F2 | pitch.F2 | F2 | analog |
+| pitch.EC2 | tract.EC2 | EC2 | analog |
+| tract.B2 | voice.B2 | B2 | analog |
+| face.F3 | pitch.F3 | F3 | analog |
+| pitch.EC3 | tract.EC3 | EC3 | analog |
+| tract.B3 | voice.B3 | B3 | analog |
+| voice.VOICE | face.VOICE | VOICE | analog |
+| voice.B3 | face.B3 | B3 | analog |
+
+#### P038-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **F1 at centre** · 7957.75 × 10^(−0.75/0.66) = 581.335246 Hz. all three faders 2.5 V, SIZE and SCALE zero
+- **Peak ratio** · 10^(0.2/0.66) = 2.009233 ratio. equal fader voltages
+- **Aligned peak ceiling** · 4 × 0.1 × 10^(0.5/0.66) = 2.288947 V peak. three equal peaks averaged, sine only
+- **Decay to 1%** · ln(100) × 5.723 / (π × 121) = 0.06934 s. slowest 121 Hz, narrowest band
+- **Crossed F2** · 7957.75 × 10^(−(0.8 − 0.1 × 5)/0.66) = 2794.118602 Hz. F2 fully up, SIZE and SCALE zero
+- **Crossed F3 on HIGH** · 7957.75 × 10^(−0.6/0.66) = 981.068614 Hz. F3 fully down, SIZE and SCALE zero
+- **Guaranteed resistor load floor** · 4750 / (4400 × 1.01) = 1.068857 mA. Within the regulated window. Even at 1 mA the load line is below 4.75 V.
+- **Preload ceiling** · 5250 / (4400 × 0.99) = 1.205234 mA. Steady 5.25 V
+- **Logic output allowance** · 1.21 + 0 × 1.13 + 0 × 0.18 + 0 × 2.76 + 1 × 10 + 3 = 14.21 mA. Bleed, collector pulls, divider, LINK overlap, noise and logic reserve. NOISE2 current unknown, 10 mA is a conditional allocation only.
+- **Logic feed sum** · 14.21 + 9 = 23.21 mA. Includes bias allowance. Reserve 25 mA at VCC.
+- **Regulator input floor** · 11.3 − 25 × 50.5 / 1000 = 10.0375 V. Both feed arms present
+- **Per feed resistor ceiling** · (25 × 0.0505)² / 99 × 1000 = 16.100063 mW. Two 100 Ω arms, ±1%, steady screen
+- **Regulator power ceiling** · 12 × 25 = 300 mW. Conservative full input power
+- **Regulator junction screen** · 50 + 115 × 0.012 × 25 = 84.5 °C. At 50 °C ambient using SOIC estimate, check local heating
+- **Positive rail** · 96 + 26.2 + 4.413 + 9.4 + 10 + 0 = 146.01 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 96 + 1.25 + 0 + 10 + 0 = 107.25 mA. Proposed package and load envelope in the electrical study, no short
+
+### P038-A
+
+Feed a 4 V peak saw. Move BREATH toward air, tune the three bands, then move SIZE through its click with SCALE patched and F3 untouched. Hold SIZE, SCALE and F3 steady. Raise NASAL as F2 crosses 1.59 kHz. Listen for the F3 band on HIGH to stay unchanged even when F2 is higher.
+
+Set BREATH toward air. Keep SCALE and F3 steady with SIZE at its click. Raise NASAL while sweeping F2 through 1.59 kHz. Then steer WIDTH and SIZE together. The middle feed should dip near the fixed notch while HIGH, the F3 band, stays unchanged with SIZE fixed. Translate the vowel away from that frequency to hear the dip lose its effect.
+
+Hold for current and notch matching. Keep the experiment for a stationary hollow spot that Core’s three moving peaks cannot provide.
+
+[Compact · 12 HP](/prototype-data/P038-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P038-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P038-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P038-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P038-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P038-A-Play-plugged.svg) · [Cutouts](/prototype-data/P038-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P038-A-Play-print.svg)
+
+Preferred front · Compact. 239 proposed fitted parts. [Expanded CSV](/prototype-data/P038-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P038-A.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Excite the resonators** · Blend the external source with AC coupled white noise
+- **Maintain octave intervals** · Offset the common bus separately for each resonance
+- **Three parallel state-variable bands** · Integrate inverted high then inverted band, feed both back
+- **Preserve a high solo** · Average the three B voltages for VOICE
+- **Cut only the middle excitation** · Bootstrap the common returns of a balanced twin T
+
+[Compare P038-A with the other versions](/docs/prototype/p038/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A nasal notch needs a clear advantage over moving the middle peak.
+
+**Risk** · Unmatched bridge ratios turn a null into a resonant boost.
+
+**Cable path** · Read the straight leads from left to right — IN, SCALE, VOICE, HIGH.
+
+**Next rehearsal** · With SCALE patched, trade NASAL against F2. Fail if WIDTH moves too, a bridge mismatch makes a boost or HIGH changes from NASAL alone.
+
+#### P038-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>power</small></span><span><strong>source</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>pitch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>tract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>voice</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>pitch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>source</strong><small>engine · mixed</small></span><span>air<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>BREATH<small>analog</small></span><span><strong>source</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>source</strong><small>engine · mixed</small></span><span>BREATH<small>analog</small></span><span><strong>tract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>notch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>source</strong><small>engine · mixed</small></span><span>BREATH<small>analog</small></span><span><strong>notch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>notch</strong><small>engine · analog</small></span><span>dip<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>NASAL<small>analog</small></span><span><strong>notch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>notch</strong><small>engine · analog</small></span><span>NASAL<small>analog</small></span><span><strong>tract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>SIZE, SCALE, WIDTH, F1, F2, F3<small>analog</small></span><span><strong>pitch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · analog</small></span><span>damping, EC1, EC2, EC3<small>analog</small></span><span><strong>tract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>tract</strong><small>engine · analog</small></span><span>B1, B2, B3<small>analog</small></span><span><strong>voice</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>voice</strong><small>engine · analog</small></span><span>VOICE, B3<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.VCC | source.VCC | VCC | power |
+| rack.VEE | source.VEE | VEE | power |
+| rack.GND | source.GND | GND | power |
+| rack.VCC | pitch.VCC | VCC | power |
+| rack.VEE | pitch.VEE | VEE | power |
+| rack.GND | pitch.GND | GND | power |
+| rack.VCC | tract.VCC | VCC | power |
+| rack.VEE | tract.VEE | VEE | power |
+| rack.GND | tract.GND | GND | power |
+| rack.VCC | voice.VCC | VCC | power |
+| rack.VEE | voice.VEE | VEE | power |
+| rack.GND | voice.GND | GND | power |
+| rack.5V | source.5V | 5V | power |
+| rack.-REF | pitch.-REF | -REF | analog |
+| source.air | face.air | air | analog |
+| face.BREATH | source.BREATH | BREATH | analog |
+| source.BREATH | tract.BREATH | BREATH | analog |
+| rack.VCC | notch.VCC | VCC | power |
+| rack.VEE | notch.VEE | VEE | power |
+| rack.GND | notch.GND | GND | power |
+| source.BREATH | notch.BREATH | BREATH | analog |
+| notch.dip | face.dip | dip | analog |
+| face.NASAL | notch.NASAL | NASAL | analog |
+| notch.NASAL | tract.NASAL | NASAL | analog |
+| face.SIZE | pitch.SIZE | SIZE | analog |
+| face.SCALE | pitch.SCALE | SCALE | analog |
+| face.WIDTH | pitch.WIDTH | WIDTH | analog |
+| pitch.damping | tract.damping | damping | analog |
+| face.F1 | pitch.F1 | F1 | analog |
+| pitch.EC1 | tract.EC1 | EC1 | analog |
+| tract.B1 | voice.B1 | B1 | analog |
+| face.F2 | pitch.F2 | F2 | analog |
+| pitch.EC2 | tract.EC2 | EC2 | analog |
+| tract.B2 | voice.B2 | B2 | analog |
+| face.F3 | pitch.F3 | F3 | analog |
+| pitch.EC3 | tract.EC3 | EC3 | analog |
+| tract.B3 | voice.B3 | B3 | analog |
+| voice.VOICE | face.VOICE | VOICE | analog |
+| voice.B3 | face.B3 | B3 | analog |
+
+#### P038-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **F1 at centre** · 7957.75 × 10^(−0.75/0.66) = 581.335246 Hz. all three faders 2.5 V, SIZE and SCALE zero
+- **Peak ratio** · 10^(0.2/0.66) = 2.009233 ratio. equal fader voltages
+- **Aligned peak ceiling** · 4 × 0.1 × 10^(0.5/0.66) = 2.288947 V peak. three equal peaks averaged, sine only
+- **Decay to 1%** · ln(100) × 5.723 / (π × 121) = 0.06934 s. slowest 121 Hz, narrowest band
+- **Nasal null** · 1/(2π × 10 kΩ × 10 nF) = 1591.55 Hz. ideal matched twin T
+- **Notch bandwidth** · 1591.55 / 5.25 = 303.15 Hz. unity buffer, matched bridge
+- **Guaranteed resistor load floor** · 4750 / (4400 × 1.01) = 1.068857 mA. Within the regulated window. Even at 1 mA the load line is below 4.75 V.
+- **Preload ceiling** · 5250 / (4400 × 0.99) = 1.205234 mA. Steady 5.25 V
+- **Logic output allowance** · 1.21 + 0 × 1.13 + 0 × 0.18 + 0 × 2.76 + 1 × 10 + 3 = 14.21 mA. Bleed, collector pulls, divider, LINK overlap, noise and logic reserve. NOISE2 current unknown, 10 mA is a conditional allocation only.
+- **Logic feed sum** · 14.21 + 9 = 23.21 mA. Includes bias allowance. Reserve 25 mA at VCC.
+- **Regulator input floor** · 11.3 − 25 × 50.5 / 1000 = 10.0375 V. Both feed arms present
+- **Per feed resistor ceiling** · (25 × 0.0505)² / 99 × 1000 = 16.100063 mW. Two 100 Ω arms, ±1%, steady screen
+- **Regulator power ceiling** · 12 × 25 = 300 mW. Conservative full input power
+- **Regulator junction screen** · 50 + 115 × 0.012 × 25 = 84.5 °C. At 50 °C ambient using SOIC estimate, check local heating
+- **Positive rail** · 96 + 26.2 + 4.413 + 13.6 + 10 + 0 = 150.21 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 96 + 1.25 + 4.2 + 10 + 0 = 111.45 mA. Proposed package and load envelope in the electrical study, no short
+
+### P038-B
+
+Feed a 4 V peak saw. Move BREATH toward air, tune the three bands, then move SIZE through its click with SCALE patched and F3 untouched. Hold WHISP during a sustained vowel. Release it to bring the previous BREATH mix back.
+
+Start near the saw end of BREATH. Hold a vowel and give WHISP a 100 ms high gate. Release, then repeat as WIDTH narrows and SIZE passes its click. Listen for the pitched source to fade to air at the same resonances and the preset blend to return on release. Compare shorter gates for partial fades.
+
+Hold for power and feedthrough. Choose for repeatable consonants that return to the previous blend without turning BREATH as Core requires.
+
+[Compact · 10 HP](/prototype-data/P038-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P038-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P038-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P038-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P038-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P038-B-Play-plugged.svg) · [Cutouts](/prototype-data/P038-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P038-B-Play-print.svg)
+
+Preferred front · Compact. 246 proposed fitted parts. [Expanded CSV](/prototype-data/P038-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P038-B.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Excite the resonators** · Blend the external source with AC coupled white noise
+- **Maintain octave intervals** · Offset the common bus separately for each resonance
+- **Three parallel state-variable bands** · Integrate inverted high then inverted band, feed both back
+- **Preserve a high solo** · Average the three B voltages for VOICE
+
+[Compare P038-B with the other versions](/docs/prototype/p038/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Switching to breath while keeping the vowel makes articulation immediate.
+
+**Risk** · Multiplier feedthrough leaves a pitched whistle over the breath.
+
+**Cable path** · Drop WHISP between SCALE and VOICE. Read the straight leads from left to right — IN, SCALE, WHISP, VOICE, HIGH.
+
+**Next rehearsal** · Patch SCALE and WHISP. Fail if the gate cord covers SIZE, F3 shifts under a finger or a pitched whistle persists in the air.
+
+#### P038-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>power</small></span><span><strong>source</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>pitch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>tract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>voice</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>pitch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>source</strong><small>engine · mixed</small></span><span>air<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>BREATH<small>analog</small></span><span><strong>source</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>WHISP<small>logic</small></span><span><strong>source</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>source</strong><small>engine · mixed</small></span><span>fade<small>analog</small></span><span><strong>tract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>SIZE, SCALE, WIDTH, F1, F2, F3<small>analog</small></span><span><strong>pitch</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · analog</small></span><span>damping, EC1, EC2, EC3<small>analog</small></span><span><strong>tract</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>tract</strong><small>engine · analog</small></span><span>B1, B2, B3<small>analog</small></span><span><strong>voice</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>voice</strong><small>engine · analog</small></span><span>VOICE, B3<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.5V | face.5V | 5V | power |
+| rack.VCC | source.VCC | VCC | power |
+| rack.VEE | source.VEE | VEE | power |
+| rack.GND | source.GND | GND | power |
+| rack.VCC | pitch.VCC | VCC | power |
+| rack.VEE | pitch.VEE | VEE | power |
+| rack.GND | pitch.GND | GND | power |
+| rack.VCC | tract.VCC | VCC | power |
+| rack.VEE | tract.VEE | VEE | power |
+| rack.GND | tract.GND | GND | power |
+| rack.VCC | voice.VCC | VCC | power |
+| rack.VEE | voice.VEE | VEE | power |
+| rack.GND | voice.GND | GND | power |
+| rack.5V | source.5V | 5V | power |
+| rack.-REF | pitch.-REF | -REF | analog |
+| source.air | face.air | air | analog |
+| face.BREATH | source.BREATH | BREATH | analog |
+| face.WHISP | source.WHISP | WHISP | logic |
+| source.fade | tract.fade | fade | analog |
+| face.SIZE | pitch.SIZE | SIZE | analog |
+| face.SCALE | pitch.SCALE | SCALE | analog |
+| face.WIDTH | pitch.WIDTH | WIDTH | analog |
+| pitch.damping | tract.damping | damping | analog |
+| face.F1 | pitch.F1 | F1 | analog |
+| pitch.EC1 | tract.EC1 | EC1 | analog |
+| tract.B1 | voice.B1 | B1 | analog |
+| face.F2 | pitch.F2 | F2 | analog |
+| pitch.EC2 | tract.EC2 | EC2 | analog |
+| tract.B2 | voice.B2 | B2 | analog |
+| face.F3 | pitch.F3 | F3 | analog |
+| pitch.EC3 | tract.EC3 | EC3 | analog |
+| tract.B3 | voice.B3 | B3 | analog |
+| voice.VOICE | face.VOICE | VOICE | analog |
+| voice.B3 | face.B3 | B3 | analog |
+
+#### P038-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **F1 at centre** · 7957.75 × 10^(−0.75/0.66) = 581.335246 Hz. all three faders 2.5 V, SIZE and SCALE zero
+- **Peak ratio** · 10^(0.2/0.66) = 2.009233 ratio. equal fader voltages
+- **Aligned peak ceiling** · 4 × 0.1 × 10^(0.5/0.66) = 2.288947 V peak. three equal peaks averaged, sine only
+- **Decay to 1%** · ln(100) × 5.723 / (π × 121) = 0.06934 s. slowest 121 Hz, narrowest band
+- **Fade to 99%** · ln(100) × 14.7 kΩ × 1 µF = 67.696 ms. nominal capacitance, fully charged gate
+- **Product headroom** · (4 + 2.5) × 5.25/10 = 3.4125 V. opposing peaks at high gate, steady white bias
+- **Guaranteed resistor load floor** · 4750 / (4400 × 1.01) = 1.068857 mA. Within the regulated window. Even at 1 mA the load line is below 4.75 V.
+- **Preload ceiling** · 5250 / (4400 × 0.99) = 1.205234 mA. Steady 5.25 V
+- **Logic output allowance** · 1.21 + 1 × 1.13 + 1 × 0.18 + 0 × 2.76 + 1 × 10 + 3 = 15.52 mA. Bleed, collector pulls, divider, LINK overlap, noise and logic reserve. NOISE2 current unknown, 10 mA is a conditional allocation only.
+- **Logic feed sum** · 15.52 + 9 = 24.52 mA. Includes bias allowance. Reserve 25 mA at VCC.
+- **Regulator input floor** · 11.3 − 25 × 50.5 / 1000 = 10.0375 V. Both feed arms present
+- **Per feed resistor ceiling** · (25 × 0.0505)² / 99 × 1000 = 16.100063 mW. Two 100 Ω arms, ±1%, steady screen
+- **Regulator power ceiling** · 12 × 25 = 300 mW. Conservative full input power
+- **Regulator junction screen** · 50 + 115 × 0.012 × 25 = 84.5 °C. At 50 °C ambient using SOIC estimate, check local heating
+- **Positive rail** · 102 + 27 + 4.413 + 9.4 + 10 + 0 = 152.81 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 102 + 1.25 + 0 + 10 + 0 = 113.25 mA. Proposed package and load envelope in the electrical study, no short

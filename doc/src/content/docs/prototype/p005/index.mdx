@@ -1,0 +1,285 @@
+---
+title: "P005 · Voltage Landmarks"
+description: "Use a triangular LFO to address five fixed colours. Jump from the bottom to the top."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P039 · Voltage Terraces](/docs/prototype/p039/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P005-Core
+
+Use a triangular LFO to address five fixed colours. Jump from the bottom to the top.
+
+Centre SHIFT, leave HYST halfway and shape BAND4 against BAND5. Check the centre mark as the other hand moves. The red caps indicate programmed heights. Use TOP to identify the highest occupied band.
+
+Lead with Core for free-running accents at band changes. B makes the rhythm depend on a separate clock.
+
+[Compact · 12 HP](/prototype-data/P005-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P005-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P005-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P005-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P005-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P005-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P005-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P005-Core-Play-print.svg)
+
+Preferred front · Compact. 209 proposed fitted parts. [Expanded CSV](/prototype-data/P005-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P005-Core.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Precision reference on front
+- **Read BAND1, BAND2, BAND3, BAND4, BAND5, HYST, SHIFT, SCAN** · Ground empty tips, buffer wipers and resolve gate levels
+- **Capture an address after a settling interval** · Admit changes ≥5 ms apart. Group threshold crossings within 200 µs. Capture at about 262 µs and strobe STEP for about 700 µs.
+- **Translate four live comparisons into one settled address** · Compare X = SCAN + SHIFT/5 with 1, 2, 3 and 4 V. A high comparison lowers its own release point by 0.051 × HYST volts. OR the bit mismatches and start wait on a rise. At wait end latch all bits and a changed flag. Blank switches during wait, then delay enable for &#126;10 µs and pulse only if changed. Decode the count plus one. Same level in two bands still gives STEP.
+- **Drive CV, STEP, TOP** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P005-Core with the other versions](/docs/prototype/p005/?variant=Core&compare=variants&view=plugged)
+
+**Combine** · Compare hand-tuned steps with uniform terraces using the same slow sweep.
+
+**Risk** · A fast sweep rings the detector four times or a slow one chatters.
+
+**Cable path** · Keep the input at bottom left and drop the drum and TOP leads at right. Both arrangements leave all five vertical paths open, with a longer journey between SCAN and TOP on Play.
+
+**Next rehearsal** · Leave SCAN and TOP patched. Slide BAND4 and BAND5 independently while holding SHIFT at zero. Reject if the centre tick disappears, HYST moves or a single jump produces multiple accents.
+
+#### P005-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BAND1, BAND2, BAND3, BAND4, BAND5, HYST, SHIFT, SCAN<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STEP, TOP<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>T1…4 thermometer<small>5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>feedback complements, band enables<small>5 V</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.BAND1 | path.BAND1 | BAND1 | control or CV |
+| hands.BAND2 | path.BAND2 | BAND2 | control or CV |
+| hands.BAND3 | path.BAND3 | BAND3 | control or CV |
+| hands.BAND4 | path.BAND4 | BAND4 | control or CV |
+| hands.BAND5 | path.BAND5 | BAND5 | control or CV |
+| hands.HYST | path.HYST | HYST | control or CV |
+| hands.SHIFT | path.SHIFT | SHIFT | control or CV |
+| hands.SCAN | path.SCAN | SCAN | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.STEP | send.STEP | STEP | logic |
+| time.TOP | send.TOP | TOP | logic |
+| path.T1…4 thermometer | time.T1…4 thermometer | T1…4 thermometer | 5 V |
+| time.feedback complements, band enables | path.feedback complements, band enables | feedback complements, band enables | 5 V |
+
+#### P005-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Midpoint dead band** · 2.5 × 51 / 1000 = 127.5 mV. Ideal feedback switch
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 5 × 0.625 + 1 × 0.063 + 0.1 + 1.25 + 1 = 5.538 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 0 × 1.13 + 2.7 + 2 = 11.7 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 36.2 + 11.55 + 5.538 + 1.2 + 11.7 + 0 + 0 + 2 + 6 = 74.188 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 36.2 + 0 + 8 = 44.2 mA. Amplifiers and switches, OTA and return allowance
+
+### P005-A
+
+Make the same occupied band play a different fader on the downward stroke.
+
+Set HYST low, centre SHIFT and move FALL from NORM to MIRROR. Give BAND2 and BAND4 very different heights. Compare the red caps as programmed levels. Read the actual high band from TOP.
+
+Choose A for a different answer to the same sweep. Core recalls the same fader in each occupied band on both strokes.
+
+[Compact · 12 HP](/prototype-data/P005-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P005-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P005-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P005-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P005-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P005-A-Play-plugged.svg) · [Cutouts](/prototype-data/P005-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P005-A-Play-print.svg)
+
+Preferred front · Compact. 236 proposed fitted parts. [Expanded CSV](/prototype-data/P005-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P005-A.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Precision reference on front
+- **Read BAND1, BAND2, BAND3, BAND4, BAND5, HYST, SHIFT, SCAN, FALL** · Ground empty tips, buffer wipers and resolve gate levels
+- **Capture an address after a settling interval** · Admit changes ≥5 ms apart. Group threshold crossings within 200 µs. Capture at about 262 µs and strobe STEP for about 700 µs.
+- **Translate four live comparisons into one settled address** · Compare X = SCAN + SHIFT/5 with 1, 2, 3 and 4 V. A high comparison lowers its own release point by 0.051 × HYST volts. OR the bit mismatches and start wait on a rise. At wait end latch all bits and a changed flag. Blank switches during wait, then delay enable for &#126;10 µs and pulse only if changed. On take, latch a descent for any high-to-low bit. If no bit differs, feed back the old direction so the same fader resumes without STEP. FALL enabled maps index i to 6−i on descending band entries. Retain direction between changes. Switching FALL can remap immediately without STEP. Allow 30 ms debounce.
+- **Drive CV, STEP, TOP** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P005-A with the other versions](/docs/prototype/p005/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A different return tune is worth tracing reversals near a boundary.
+
+**Risk** · A cancelled crossing can erase the last descent without a STEP.
+
+**Cable path** · Let the SCAN lead fall below BAND1 and the three red cords fall to its right. On Play leave the approach to FALL clear above TOP. Check the lever with the stiffest plug fitted.
+
+**Next rehearsal** · With SCAN and all three outputs patched, sweep BAND4 and BAND5 separately while reading the SHIFT tick. Find FALL from SHIFT and test both throws. Reject any touched cap, hidden MIRROR or lost zero.
+
+#### P005-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FALLFilter<small>switch</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BAND1, BAND2, BAND3, BAND4, BAND5, HYST, SHIFT, SCAN<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STEP, TOP<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>T1…4 thermometer<small>5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>feedback complements, band enables<small>5 V</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.FALLFilter | time.FALLFilter | FALLFilter | switch |
+| hands.BAND1 | path.BAND1 | BAND1 | control or CV |
+| hands.BAND2 | path.BAND2 | BAND2 | control or CV |
+| hands.BAND3 | path.BAND3 | BAND3 | control or CV |
+| hands.BAND4 | path.BAND4 | BAND4 | control or CV |
+| hands.BAND5 | path.BAND5 | BAND5 | control or CV |
+| hands.HYST | path.HYST | HYST | control or CV |
+| hands.SHIFT | path.SHIFT | SHIFT | control or CV |
+| hands.SCAN | path.SCAN | SCAN | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.STEP | send.STEP | STEP | logic |
+| time.TOP | send.TOP | TOP | logic |
+| path.T1…4 thermometer | time.T1…4 thermometer | T1…4 thermometer | 5 V |
+| time.feedback complements, band enables | path.feedback complements, band enables | feedback complements, band enables | 5 V |
+
+#### P005-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Mirror index** · 6 − 2 = 4 position. Direction registered on accepted change
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 5 × 0.625 + 1 × 0.063 + 0.1 + 1.25 + 1 = 5.538 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 0 × 1.13 + 3.24 + 2 = 12.24 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 36.25 + 11.55 + 5.538 + 1.2 + 12.24 + 0 + 0 + 2 + 6 = 74.778 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 36.25 + 0 + 8 = 44.25 mA. Amplifiers and switches, OTA and return allowance
+
+### P005-B
+
+Clock the LFO only where the rhythm needs a change and hold its address between beats.
+
+Set HYST low and centre SHIFT. Ride BAND4 and BAND5 separately while waiting for the next clock. The red cap shows a live level. The sampled band address can remain unchanged.
+
+Prefer B for syncopation. Core sounds every settled transition and can add hits between beats.
+
+[Compact · 12 HP](/prototype-data/P005-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P005-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P005-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P005-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P005-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P005-B-Play-plugged.svg) · [Cutouts](/prototype-data/P005-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P005-B-Play-print.svg)
+
+Preferred front · Compact. 223 proposed fitted parts. [Expanded CSV](/prototype-data/P005-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P005-B.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Precision reference on front
+- **Read BAND1, BAND2, BAND3, BAND4, BAND5, HYST, SHIFT, SCAN, CLOCK** · Ground empty tips, buffer wipers and resolve gate levels
+- **Capture an address after a settling interval** · Admit changes ≥5 ms apart. Group threshold crossings within 200 µs. Capture at about 262 µs and strobe STEP for about 700 µs.
+- **Translate four live comparisons into one settled address** · Compare X = SCAN + SHIFT/5 with 1, 2, 3 and 4 V. A high comparison lowers its own release point by 0.051 × HYST volts. OR the bit mismatches and start wait on a rise. At wait end latch all bits and a changed flag. Blank switches during wait, then delay enable for &#126;10 µs and pulse only if changed. First register all four comparisons on CLOCK rise. Compare only the sampled word. No sampling on falling edges or on an unchanged high. CLOCK high and low ≥1 ms, period ≥5 ms. Keep SCAN stable ±50 µs around the aperture.
+- **Drive CV, STEP, TOP** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P005-B with the other versions](/docs/prototype/p005/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Clocked plateaux need an explicit winner on a simultaneous crossing.
+
+**Risk** · A moving comparator leaks past the sampling edge.
+
+**Cable path** · Both leads enter from the bottom left and hang below the playing row. Send the three red leads toward the right so a clock change can be made from the left.
+
+**Next rehearsal** · Fit CLOCK beside SCAN and patch STEP. Cross the upper faders with SHIFT at its click. Reject a hidden zero, a touched HYST or a fresh address on a falling edge.
+
+#### P005-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLOCK<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BAND1, BAND2, BAND3, BAND4, BAND5, HYST, SHIFT, SCAN<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STEP, TOP<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>T1…4 thermometer<small>5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>feedback complements, band enables<small>5 V</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLOCK | time.CLOCK | CLOCK | gate 5 V |
+| hands.BAND1 | path.BAND1 | BAND1 | control or CV |
+| hands.BAND2 | path.BAND2 | BAND2 | control or CV |
+| hands.BAND3 | path.BAND3 | BAND3 | control or CV |
+| hands.BAND4 | path.BAND4 | BAND4 | control or CV |
+| hands.BAND5 | path.BAND5 | BAND5 | control or CV |
+| hands.HYST | path.HYST | HYST | control or CV |
+| hands.SHIFT | path.SHIFT | SHIFT | control or CV |
+| hands.SCAN | path.SCAN | SCAN | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.STEP | send.STEP | STEP | logic |
+| time.TOP | send.TOP | TOP | logic |
+| path.T1…4 thermometer | time.T1…4 thermometer | T1…4 thermometer | 5 V |
+| time.feedback complements, band enables | path.feedback complements, band enables | feedback complements, band enables | 5 V |
+
+#### P005-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Latched band** · 1 + 1 + 1 + 1 + 1 = 5 position. 4.5 V stable at aperture
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 5 × 0.625 + 1 × 0.063 + 0.1 + 1.25 + 1 = 5.538 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 1 × 1.13 + 2.7 + 2 = 12.83 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 36.2 + 11.55 + 5.538 + 1.2 + 12.83 + 0 + 0 + 3 + 6 = 76.318 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 36.2 + 0 + 8 = 44.2 mA. Amplifiers and switches, OTA and return allowance

@@ -1,0 +1,311 @@
+---
+title: "P018 · Charge Beats"
+description: "Feed unrelated clocks to A and B. Set LEAK low and weigh B until it completes two A packets."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P052 · Accumulating Accent](/docs/prototype/p052/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P018-Core
+
+Feed unrelated clocks to A and B. Set LEAK low and weigh B until it completes two A packets.
+
+Set LEAK once, balance both amounts together and then raise AMTB alone. Keep a finger there as you turn LINE until the beat moves.
+
+Keep as the simplest way to hear accumulation. Check for drift over widely spaced hits before judging small weights.
+
+[Compact · 7 HP](/prototype-data/P018-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P018-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P018-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P018-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P018-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P018-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P018-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P018-Core-Play-print.svg)
+
+Preferred front · Compact. 164 proposed fitted parts. [Expanded CSV](/prototype-data/P018-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P018-Core.json)
+
+- **Derive protected rails** · Feed both boards and threshold network
+- **Read LINE, AMTA, AMTB, LEAK, A, B, RESET** · Translate hand position and patch voltage
+- **Sum signed currents and bleed stored charge** · Both current cells sink during their own packet. Use two positive weights and a common trip.
+- **Admit edge packets outside reset** · Each fresh rising edge starts a nominal 700 µs current packet. Equal timing values on two independent sections allow overlap. A and B add at a virtual ground. LEVEL rises until the buffered mean of LINE and +5 V is crossed. FIRE then runs about 7 ms, dumps both currents and discharges the common store. Require ≥10 ms between hits on one lane, low ≥0.5 ms. No queued hits.
+- **Drive LEVEL, FIRE** · Keep tip faults behind 1.5 kΩ
+
+[Compare P018-Core with the other versions](/docs/prototype/p018/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · AMTA and AMTB let you weight fixed-duration trigger packets by hand. Check whether a held beat can fire twice.
+
+**Risk** · A held B or residual charge might cross twice.
+
+**Cable path** · Bring A and B in under their faders. Route RESET down beside B and drop the output leads below the lower row.
+
+**Next rehearsal** · Patch both clocks and hold B high for one second. Reject an obscured LINE pointer, a repeated FIRE or LEVEL above 50 mV after the discharge interval.
+
+#### P018-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, CREF<small>supply and bias</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>A, B, RESET<small>5 V edge</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LINE, AMTA, AMTB, LEAK<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>LEVEL<small>DC</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>FIRE<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>LEVEL before tip stage<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>RESET<small>5 V discharge command</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ready<small>5 V release comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>above<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>charge, dump, reset<small>5 V enables</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | power |
+| rack.VCC, VEE, GND, 5V, +REF, CREF | path.VCC, VEE, GND, 5V, +REF, CREF | VCC, VEE, GND, 5V, +REF, CREF | supply and bias |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.A | time.A | A | 5 V edge |
+| hands.B | time.B | B | 5 V edge |
+| hands.RESET | time.RESET | RESET | 5 V edge |
+| hands.LINE | path.LINE | LINE | buffered control |
+| hands.AMTA | path.AMTA | AMTA | buffered control |
+| hands.AMTB | path.AMTB | AMTB | buffered control |
+| hands.LEAK | path.LEAK | LEAK | buffered control |
+| path.LEVEL | send.LEVEL | LEVEL | DC |
+| time.FIRE | send.FIRE | FIRE | logic |
+| send.LEVEL before tip stage | hands.LEVEL before tip stage | LEVEL before tip stage | track drive |
+| time.RESET | path.RESET | RESET | 5 V discharge command |
+| path.ready | time.ready | ready | 5 V release comparator |
+| path.above | time.above | above | 5 V comparator |
+| time.charge, dump, reset | path.charge, dump, reset | charge, dump, reset | 5 V enables |
+
+#### P018-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Unreset trial** · 0.75 + 0.75 + 1.25 = 2.75 V. Calibrated packet sizes, no leak
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. All faders at full voltage
+- **Reference output** · 3 × 0.626 + 1 × 0.063 + 1.3 = 3.241 mA. Allow all tracks, inverter and auxiliary loads even if a follower supplies a track
+- **Logic feed** · 7 + 3 × 1.13 + 3 × 0.54 + 2 = 14.01 mA. Regulator overhead, gate and other pull-ups, divider and switching reserve
+- **Bipolar devices** · 5 × 6 + 2 × 0.05 + 1 × 5 = 35.1 mA. Per rail for quad amplifiers, switches and dual OTAs
+- **Positive rail** · 35.1 + 3 + 3.241 + 1.2 + 6.93 + 14.01 + 0 + 6 = 69.481 mA. Bipolar devices, comparators, reference load and overhead, lamps, logic, processor input and signal reserve
+- **Negative rail magnitude** · 35.1 + 8 = 43.1 mA. Bipolar devices plus return reserve
+
+### P018-A
+
+Set B to subtract and play a cancellation rhythm against A. Return to ADD without touching either amount.
+
+Stop both clocks low after the SUB run. Hold RESET high to empty the remaining charge, switch DRAIN to ADD and wait 50 ms. Release RESET, keep both inputs low for at least 8 ms and check LEVEL is near zero. Start the same pattern with a fresh A edge. For a separate reach test, start at 3.5 V on LINE. Balance the two amounts, raise AMTB and lower LINE toward its 2.5 V minimum with the other hand. Watch LEVEL.
+
+Keep for rhythmic cancellation once the guard stays quiet near zero. Avoid promising independent lanes at the floor.
+
+[Compact · 7 HP](/prototype-data/P018-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P018-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P018-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P018-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P018-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P018-A-Play-plugged.svg) · [Cutouts](/prototype-data/P018-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P018-A-Play-print.svg)
+
+Preferred front · Compact. 180 proposed fitted parts. [Expanded CSV](/prototype-data/P018-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P018-A.json)
+
+- **Derive protected rails** · Feed both boards and threshold network
+- **Read LINE, AMTA, AMTB, LEAK, A, B, RESET, DRAIN** · Translate hand position and patch voltage
+- **Sum signed currents and bleed stored charge** · SUB changes the sign of the B current. Below the 49.5 mV guard during B, divert both currents and close the discharge path. A simultaneous A packet is inhibited at the floor. Change mode between packets and allow 50 ms settling.
+- **Admit edge packets outside reset** · Each fresh rising edge starts a nominal 700 µs current packet. Equal timing values on two independent sections allow overlap. A and B add at a virtual ground. LEVEL rises until the buffered mean of LINE and +5 V is crossed. FIRE then runs about 7 ms, dumps both currents and discharges the common store. Require ≥10 ms between hits on one lane, low ≥0.5 ms. No queued hits.
+- **Drive LEVEL, FIRE** · Keep tip faults behind 1.5 kΩ
+
+[Compare P018-A with the other versions](/docs/prototype/p018/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Subtraction makes silence an active response to the other hand.
+
+**Risk** · Guard chatter could leave a negative residue or retrigger FIRE.
+
+**Cable path** · Bring A and B in under their faders. Route RESET down beside B and drop the output leads below the lower row.
+
+**Next rehearsal** · Patch both clocks. Reject if the switch catches the LINE grip, if a subtracting pulse leaves more than 60 mV after the zero clamp, or if a simultaneous A survives an active floor guard.
+
+#### P018-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, CREF<small>supply and bias</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>A, B, RESET<small>5 V edge</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DRAINraw<small>mode contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LINE, AMTA, AMTB, LEAK<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>LEVEL<small>DC</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>FIRE<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>LEVEL before tip stage<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>RESET<small>5 V discharge command</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ready<small>5 V release comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>above, positive<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>charge, dump, reset, DRAIN and complement<small>5 V enables</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | power |
+| rack.VCC, VEE, GND, 5V, +REF, CREF | path.VCC, VEE, GND, 5V, +REF, CREF | VCC, VEE, GND, 5V, +REF, CREF | supply and bias |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.A | time.A | A | 5 V edge |
+| hands.B | time.B | B | 5 V edge |
+| hands.RESET | time.RESET | RESET | 5 V edge |
+| hands.DRAINraw | time.DRAINraw | DRAINraw | mode contact |
+| hands.LINE | path.LINE | LINE | buffered control |
+| hands.AMTA | path.AMTA | AMTA | buffered control |
+| hands.AMTB | path.AMTB | AMTB | buffered control |
+| hands.LEAK | path.LEAK | LEAK | buffered control |
+| path.LEVEL | send.LEVEL | LEVEL | DC |
+| time.FIRE | send.FIRE | FIRE | logic |
+| send.LEVEL before tip stage | hands.LEVEL before tip stage | LEVEL before tip stage | track drive |
+| time.RESET | path.RESET | RESET | 5 V discharge command |
+| path.ready | time.ready | ready | 5 V release comparator |
+| path.above, positive | time.above, positive | above, positive | 5 V comparator |
+| time.charge, dump, reset, DRAIN and complement | path.charge, dump, reset, DRAIN and complement | charge, dump, reset, DRAIN and complement | 5 V enables |
+
+#### P018-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Clamp intercept** · 5 × 10 / (1000 + 10) = 0.0495 V. Before comparator error and switch delay
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. All faders at full voltage
+- **Reference output** · 3 × 0.626 + 1 × 0.063 + 1.3 = 3.241 mA. Allow all tracks, inverter and auxiliary loads even if a follower supplies a track
+- **Logic feed** · 7 + 3 × 1.13 + 5 × 0.54 + 2 = 15.09 mA. Regulator overhead, gate and other pull-ups, divider and switching reserve
+- **Bipolar devices** · 5 × 6 + 2 × 0.05 + 1 × 5 = 35.1 mA. Per rail for quad amplifiers, switches and dual OTAs
+- **Positive rail** · 35.1 + 4 + 3.241 + 1.2 + 6.93 + 15.09 + 0 + 6 = 71.561 mA. Bipolar devices, comparators, reference load and overhead, lamps, logic, processor input and signal reserve
+- **Negative rail magnitude** · 35.1 + 8 = 43.1 mA. Bipolar devices plus return reserve
+
+### P018-B
+
+Patch NEAR to a quieter voice and FIRE to a downbeat. Raise WARN to delay the cue.
+
+Keep LEAK at minimum and start discharged for the three-hit comparison. The second A takes LEVEL past the 1.25 V warning point. On a separate run, raise LEAK and listen for a delayed or missing beat as charge drains between hits. Return LEAK to minimum before balancing both weights, raising AMTB and trimming LINE. Adjust WARN alone to move the pickup.
+
+Keep as a cue source, conditional on the receiving voice accepting a 700 µs pulse. Closely spaced cues may sound like one strike.
+
+[Compact · 9 HP](/prototype-data/P018-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P018-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P018-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P018-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P018-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P018-B-Play-plugged.svg) · [Cutouts](/prototype-data/P018-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P018-B-Play-print.svg)
+
+Preferred front · Compact. 191 proposed fitted parts. [Expanded CSV](/prototype-data/P018-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P018-B.json)
+
+- **Derive protected rails** · Feed both boards and threshold network
+- **Read LINE, AMTA, AMTB, LEAK, A, B, RESET, WARN** · Translate hand position and patch voltage
+- **Sum signed currents and bleed stored charge** · WARN spans 0…tripDrive. The mean of twice WARN, tripDrive and ground sets a 25…75% warning. On upward entry issue one 700 µs cue. New entries require falling below that threshold. FIRE blocks additional requests.
+- **Admit edge packets outside reset** · Each fresh rising edge starts a nominal 700 µs current packet. Equal timing values on two independent sections allow overlap. A and B add at a virtual ground. LEVEL rises until the buffered mean of LINE and +5 V is crossed. FIRE then runs about 7 ms, dumps both currents and discharges the common store. Require ≥10 ms between hits on one lane, low ≥0.5 ms. No queued hits.
+- **Drive LEVEL, FIRE, NEAR** · Keep tip faults behind 1.5 kΩ
+
+[Compare P018-B with the other versions](/docs/prototype/p018/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A second threshold must leave enough time to anticipate the main strike.
+
+**Risk** · Two simultaneous fast packets can leave too little separation to hear the cue.
+
+**Cable path** · Bring A and B in under their faders. Route RESET down beside B and drop the output leads below the lower row.
+
+**Next rehearsal** · Patch both outputs alongside A and B. Reject if LINE is hidden or WARN moves LEAK. Overlap full packets and check the NEAR edge still precedes FIRE.
+
+#### P018-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, CREF<small>supply and bias</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>A, B, RESET<small>5 V edge</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LINE, AMTA, AMTB, LEAK, WARN<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>LEVEL<small>DC</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>FIRE, NEAR<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>LEVEL before tip stage<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>tripDrive<small>warning scale</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>RESET<small>5 V discharge command</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ready<small>5 V release comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>above, warning<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>charge, dump, reset<small>5 V enables</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | power |
+| rack.VCC, VEE, GND, 5V, +REF, CREF | path.VCC, VEE, GND, 5V, +REF, CREF | VCC, VEE, GND, 5V, +REF, CREF | supply and bias |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.A | time.A | A | 5 V edge |
+| hands.B | time.B | B | 5 V edge |
+| hands.RESET | time.RESET | RESET | 5 V edge |
+| hands.LINE | path.LINE | LINE | buffered control |
+| hands.AMTA | path.AMTA | AMTA | buffered control |
+| hands.AMTB | path.AMTB | AMTB | buffered control |
+| hands.LEAK | path.LEAK | LEAK | buffered control |
+| hands.WARN | path.WARN | WARN | buffered control |
+| path.LEVEL | send.LEVEL | LEVEL | DC |
+| time.FIRE | send.FIRE | FIRE | logic |
+| time.NEAR | send.NEAR | NEAR | logic |
+| send.LEVEL before tip stage | hands.LEVEL before tip stage | LEVEL before tip stage | track drive |
+| path.tripDrive | hands.tripDrive | tripDrive | warning scale |
+| time.RESET | path.RESET | RESET | 5 V discharge command |
+| path.ready | time.ready | ready | 5 V release comparator |
+| path.above, warning | time.above, warning | above, warning | 5 V comparator |
+| time.charge, dump, reset | path.charge, dump, reset | charge, dump, reset | 5 V enables |
+
+#### P018-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Minimum warning headroom** · 2.5 × (1 − 0.75) = 0.625 V. At minimum LINE and maximum WARN
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. All faders at full voltage
+- **Reference output** · 4 × 0.626 + 1 × 0.063 + 1.3 = 3.867 mA. Allow all tracks, inverter and auxiliary loads even if a follower supplies a track
+- **Logic feed** · 7 + 3 × 1.13 + 4 × 0.54 + 2 = 14.55 mA. Regulator overhead, gate and other pull-ups, divider and switching reserve
+- **Bipolar devices** · 6 × 6 + 2 × 0.05 + 1 × 5 = 41.1 mA. Per rail for quad amplifiers, switches and dual OTAs
+- **Positive rail** · 41.1 + 4 + 3.867 + 1.2 + 9.24 + 14.55 + 0 + 6 = 79.957 mA. Bipolar devices, comparators, reference load and overhead, lamps, logic, processor input and signal reserve
+- **Negative rail magnitude** · 41.1 + 8 = 49.1 mA. Bipolar devices plus return reserve

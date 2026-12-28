@@ -1,0 +1,303 @@
+---
+title: "P029 · Harmonic Lock"
+description: "Send a steady 110 Hz sine into AUDIO. Start near centre with full RANGE. Change X3 while extending GLIDE, then step the input to 165 Hz."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P012 · Clock Flywheel](/docs/prototype/p012/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P029-Core
+
+Send a steady 110 Hz sine into AUDIO. Start near centre with full RANGE. Change X3 while extending GLIDE, then step the input to 165 Hz.
+
+Feed 110 Hz into AUDIO. Raise RANGE and listen to TRACK at 220 Hz in 2X, then 330 Hz in 3X. Raise BLEND towards wet and extend GLIDE. Step to 165 Hz and listen for the approach to 495 Hz through MIX.
+
+Keep for monophonic lines. Time capture, overshoot and loss of lock against the expected 220 and 330 Hz plateaux.
+
+[Compact · 7 HP](/prototype-data/P029-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P029-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P029-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P029-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P029-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P029-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P029-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P029-Core-Play-print.svg)
+
+Preferred front · Compact. 159 proposed fitted parts. [Expanded CSV](/prototype-data/P029-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P029-Core.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read GLIDE, BLEND, CENTER, RANGE, X3, AUDIO, G-CV** · Buffer jacks and tracks. Meter physical travel separately.
+- **Compare rising edges** · Return the divided clock to comparator II
+- **Translate phase into pitch** · Filter sourcing and sinking pulses. Return a variable proportion of correction through the front interpolator.
+- **Drive TRACK, ERROR, MIX** · Drive one cable per jack
+
+[Compare P029-Core with the other versions](/docs/prototype/p029/?variant=Core&compare=variants&view=plugged)
+
+**Combine** · Share capture tests with the flywheel before trusting harmonic identity.
+
+**Risk** · Extra rising edges can lock to a partial. The slow filter may hunt.
+
+**Cable path** · Trace top to bottom, left to right within a row (TRACK / ERROR / MIX → AUDIO / G-CV). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Connect AUDIO and G-CV. Lower GLIDE as you flip X3, then raise BLEND while holding GLIDE. Reject a moved RANGE mark or an unreadable throw.
+
+#### P029-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>X3Filter<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GLIDE, BLEND, RANGE, AUDIO, G-CV<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LoopReturn<small>buffered internal source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, ERROR, MIX<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>Squared<small>5 V input edges</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>PCII, TrackLogic, STOP<small>three-state phase, square and reset</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>VcoIn<small>attenuated and clamped VCO command</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.X3Filter | time.X3Filter | X3Filter | logic or RC sense |
+| hands.GLIDE | path.GLIDE | GLIDE | buffered CV and audio |
+| hands.BLEND | path.BLEND | BLEND | buffered CV and audio |
+| hands.RANGE | path.RANGE | RANGE | buffered CV and audio |
+| hands.AUDIO | path.AUDIO | AUDIO | buffered CV and audio |
+| hands.G-CV | path.G-CV | G-CV | buffered CV and audio |
+| path.LoopReturn | hands.LoopReturn | LoopReturn | buffered internal source |
+| path.TRACK | send.TRACK | TRACK | audio and monitor |
+| path.ERROR | send.ERROR | ERROR | audio and monitor |
+| path.MIX | send.MIX | MIX | audio and monitor |
+| path.Squared | time.Squared | Squared | 5 V input edges |
+| time.PCII, TrackLogic, STOP | path.PCII, TrackLogic, STOP | PCII, TrackLogic, STOP | three-state phase, square and reset |
+| path.VcoIn | time.VcoIn | VcoIn | attenuated and clamped VCO command |
+
+#### P029-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Fastest target** · 3 × 165 = 495 Hz. One clean rising edge per input period
+- **Shared analog per rail** · 30 + 8 + 0 + 0.05 = 38.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 2 × 0.625 + 0 × 1.25 + 2 × 0.063 + 0 × 0.67 + 1 = 2.376 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 2 × 2.31 = 4.62 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 0 × 1.13 + 4 × 0.54 + 2 = 11.16 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 38.05 + 1.60 + 0 × 6.5 + 11.16 + 2.376 + 1.2 + 4.62 + 6 = 65.006 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 38.05 + 0 + 8 = 46.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (65.006 + 46.050) = 1332.672 mW. All input power as heat. Excludes shorts, inrush and external faults
+
+### P029-A
+
+Lock to the third harmonic of 110 Hz, raise HOLD before a rest and remove AUDIO. Restore the source before releasing HOLD. Follow ERROR while the tuning is frozen.
+
+Select 3X and catch 330 Hz from a 110 Hz input. Raise HOLD before a rest, mute AUDIO and compare the held TRACK with moving ERROR. Restore AUDIO before releasing the gate.
+
+Keep for rests only if drift and the reacquisition jump are acceptable. Startup reset takes precedence over HOLD.
+
+[Compact · 8 HP](/prototype-data/P029-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P029-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P029-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P029-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P029-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P029-A-Play-plugged.svg) · [Cutouts](/prototype-data/P029-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P029-A-Play-print.svg)
+
+Preferred front · Compact. 172 proposed fitted parts. [Expanded CSV](/prototype-data/P029-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P029-A.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read GLIDE, BLEND, CENTER, RANGE, X3, AUDIO, G-CV, HOLD** · Buffer jacks and tracks. Meter physical travel separately.
+- **Compare rising edges** · Return the divided clock to comparator II
+- **Translate phase into pitch** · Filter sourcing and sinking pulses. Return a variable proportion of correction through the front interpolator. STOP overrides HOLD for initialization. High HOLD freezes only pin 9 after acquisition. ERROR continues to show the live filter. Release can jump.
+- **Drive TRACK, ERROR, MIX** · Drive one cable per jack
+
+[Compare P029-A with the other versions](/docs/prototype/p029/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Holding a mistaken harmonic prolongs the error across rests.
+
+**Risk** · The filter can wind down behind the open switch. Leakage moves TRACK during the rest.
+
+**Cable path** · Trace top to bottom, left to right within a row (TRACK / ERROR / MIX → AUDIO / G-CV / HOLD). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Patch HOLD, AUDIO and G-CV. Flip X3 against a falling GLIDE before the rest. Release HOLD as BLEND rises, with RANGE still at its mark.
+
+#### P029-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>X3Filter, HOLD<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GLIDE, BLEND, RANGE, AUDIO, G-CV<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LoopReturn<small>buffered internal source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, ERROR, MIX<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>Squared<small>5 V input edges</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>PCII, TrackLogic, STOP<small>three-state phase, square and reset</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>VcoIn<small>attenuated and clamped VCO command</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>N12<small>reset override</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.X3Filter | time.X3Filter | X3Filter | logic or RC sense |
+| hands.HOLD | time.HOLD | HOLD | logic or RC sense |
+| hands.GLIDE | path.GLIDE | GLIDE | buffered CV and audio |
+| hands.BLEND | path.BLEND | BLEND | buffered CV and audio |
+| hands.RANGE | path.RANGE | RANGE | buffered CV and audio |
+| hands.AUDIO | path.AUDIO | AUDIO | buffered CV and audio |
+| hands.G-CV | path.G-CV | G-CV | buffered CV and audio |
+| path.LoopReturn | hands.LoopReturn | LoopReturn | buffered internal source |
+| path.TRACK | send.TRACK | TRACK | audio and monitor |
+| path.ERROR | send.ERROR | ERROR | audio and monitor |
+| path.MIX | send.MIX | MIX | audio and monitor |
+| path.Squared | time.Squared | Squared | 5 V input edges |
+| time.PCII, TrackLogic, STOP | path.PCII, TrackLogic, STOP | PCII, TrackLogic, STOP | three-state phase, square and reset |
+| path.VcoIn | time.VcoIn | VcoIn | attenuated and clamped VCO command |
+| time.N12 | path.N12 | N12 | reset override |
+
+#### P029-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Leakage ceiling** · 95 nF × 5 mV / 0.25 s = 1.9 nA. Minimum capacitance, negligible charge step
+- **Shared analog per rail** · 30 + 8 + 0 + 0.05 = 38.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 2 × 0.625 + 0 × 1.25 + 2 × 0.063 + 0 × 0.67 + 1 = 2.376 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 2 × 2.31 = 4.62 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 1 × 1.13 + 4 × 0.54 + 2 = 12.29 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 38.05 + 2.40 + 0 × 6.5 + 12.29 + 2.376 + 1.2 + 4.62 + 6 = 66.936 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 38.05 + 0 + 8 = 46.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (66.936 + 46.050) = 1355.832 mW. All input power as heat. Excludes shorts, inrush and external faults
+
+### P029-B
+
+Lock to 220 Hz and move BLEND fully wet. Raise FOLD to hear the corners turn back. Compare the unaffected TRACK separately.
+
+Select 2X and catch 220 Hz from a 110 Hz input. Let the square settle for one second. Raise BLEND fully wet and sweep FOLD. Compare the returning corners in MIX with the direct square on TRACK.
+
+Keep if both knees are visible after settling. A clipped square or a level change alone fails the test.
+
+[Compact · 7 HP](/prototype-data/P029-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P029-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P029-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P029-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P029-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P029-B-Play-plugged.svg) · [Cutouts](/prototype-data/P029-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P029-B-Play-print.svg)
+
+Preferred front · Compact. 201 proposed fitted parts. [Expanded CSV](/prototype-data/P029-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P029-B.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read GLIDE, BLEND, CENTER, RANGE, X3, AUDIO, G-CV, FOLD** · Buffer jacks and tracks. Meter physical travel separately.
+- **Compare rising edges** · Return the divided clock to comparator II
+- **Translate phase into pitch** · Filter sourcing and sinking pulses. Return a variable proportion of correction through the front interpolator. AC couple only the Slope input. Add the bent-minus-clean difference in proportion to cell gain. At zero FOLD the wet source is effectively the clean square. TRACK is upstream.
+- **Drive TRACK, ERROR, MIX** · Drive one cable per jack
+
+[Compare P029-B with the other versions](/docs/prototype/p029/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A clean tracking output helps distinguish folding from loss of lock.
+
+**Risk** · A clipped square alone changes level and has no fold. The integrated slope must cross both knees.
+
+**Cable path** · Trace top to bottom, left to right within a row (TRACK / ERROR / MIX → AUDIO / G-CV). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Patch AUDIO and G-CV. Flip X3 while lowering GLIDE. Move FOLD against BLEND without nudging RANGE or losing sight of ERROR.
+
+#### P029-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>X3Filter<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GLIDE, BLEND, RANGE, AUDIO, G-CV, FOLD<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LoopReturn<small>buffered internal source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, ERROR, MIX<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>Squared<small>5 V input edges</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>PCII, TrackLogic, STOP<small>three-state phase, square and reset</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>VcoIn<small>attenuated and clamped VCO command</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.X3Filter | time.X3Filter | X3Filter | logic or RC sense |
+| hands.GLIDE | path.GLIDE | GLIDE | buffered CV and audio |
+| hands.BLEND | path.BLEND | BLEND | buffered CV and audio |
+| hands.RANGE | path.RANGE | RANGE | buffered CV and audio |
+| hands.AUDIO | path.AUDIO | AUDIO | buffered CV and audio |
+| hands.G-CV | path.G-CV | G-CV | buffered CV and audio |
+| hands.FOLD | path.FOLD | FOLD | buffered CV and audio |
+| path.LoopReturn | hands.LoopReturn | LoopReturn | buffered internal source |
+| path.TRACK | send.TRACK | TRACK | audio and monitor |
+| path.ERROR | send.ERROR | ERROR | audio and monitor |
+| path.MIX | send.MIX | MIX | audio and monitor |
+| path.Squared | time.Squared | Squared | 5 V input edges |
+| time.PCII, TrackLogic, STOP | path.PCII, TrackLogic, STOP | PCII, TrackLogic, STOP | three-state phase, square and reset |
+| path.VcoIn | time.VcoIn | VcoIn | attenuated and clamped VCO command |
+
+#### P029-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Settled Slope peak** · 25 × 0.1/(0.1−0.0100022) × &#91;tanh(1/(1980 × 0.0100022)) − tanh(1/198)&#93; = 1.261159 V. 495 Hz, 50% duty, 5 V swing. Only the Slope branch blocks the TRACK mean
+- **Shared analog per rail** · 36 + 8 + 0 + 0.05 = 44.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 3 × 0.625 + 0 × 1.25 + 2 × 0.063 + 0 × 0.67 + 1 = 3.001 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 3 × 2.31 = 6.93 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 0 × 1.13 + 4 × 0.54 + 2 = 11.16 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 44.05 + 1.60 + 0 × 6.5 + 11.16 + 3.001 + 1.2 + 6.93 + 6 = 73.941 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 44.05 + 0 + 8 = 52.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (73.941 + 52.050) = 1511.892 mW. All input power as heat. Excludes shorts, inrush and external faults

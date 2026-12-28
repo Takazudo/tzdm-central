@@ -1,0 +1,299 @@
+---
+title: "P119 · Letterpress"
+description: "Route a busy TEXT pattern to bright and dark hats via PASS and GAP. Shut W4 completely for one beat in five."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P021 · Near Unison](/docs/prototype/p021/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P119-Core
+
+Route a busy TEXT pattern to bright and dark hats via PASS and GAP. Shut W4 completely for one beat in five.
+
+Clock at 400 ms and feed busier pulses to TEXT. Trigger a bright hat from PASS and a dull one from GAP. Close W4 before the fourth clock and hear that whole beat go dull. Watch GATE as you reopen it.
+
+Start here for complementary rhythms. Check a sustained strike before trying short ticks.
+
+[Compact · 12 HP](/prototype-data/P119-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P119-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P119-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P119-Core-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P119-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P119-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P119-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P119-Core-Play-print.svg)
+
+Preferred front · Compact. 177 proposed fitted parts. [Expanded CSV](/prototype-data/P119-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P119-Core.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read WIDTH1, WIDTH2, WIDTH3, WIDTH4, WIDTH5, CLK, RST, TEXT** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · 20 ms…4 s periods. CLK high and low ≥1 ms. TEXT levels ≥200 µs. Quantize to 1 µs. Require ≥50 µs per predicted phase at interior widths and ≤10 µs service including coincident events.
+- **Acquire calibrated opening fractions** · Sample width without changing the route of a held strike
+- **Drive GATE, PASS, GAP** · Isolate cables and feed back slow levels
+
+[Compare P119-Core with the other versions](/docs/prototype/p119/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Routing whole strikes preserves articulation but prediction can miss a tempo jump.
+
+**Risk** · Split strikes at closure
+
+**Cable path** · Drop TEXT between the output labels on Compact. Take the timing leads down the outside of Play. Trace PASS and GAP as a pair before closing a beat.
+
+**Next rehearsal** · Patch TEXT, PASS and GAP. Locate W4 on cue without reading the next label. Reject a moved W3. Hold TEXT across closure, then compare fully open and shut beats for a second onset.
+
+#### P119-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST, TEXT<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH1, WIDTH2, WIDTH3, WIDTH4, WIDTH5<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>GATE, PASS, GAP<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2, GND<small>local supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>five samples<small>0…2.5 V ADC</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.TEXT | time.TEXT | TEXT | collector at 5 V |
+| hands.WIDTH1 | path.WIDTH1 | WIDTH1 | buffered control |
+| hands.WIDTH2 | path.WIDTH2 | WIDTH2 | buffered control |
+| hands.WIDTH3 | path.WIDTH3 | WIDTH3 | buffered control |
+| hands.WIDTH4 | path.WIDTH4 | WIDTH4 | buffered control |
+| hands.WIDTH5 | path.WIDTH5 | WIDTH5 | buffered control |
+| time.GATE | send.GATE | GATE | gate or pulse |
+| time.PASS | send.PASS | PASS | gate or pulse |
+| time.GAP | send.GAP | GAP | gate or pulse |
+| time.3V2, GND | path.3V2, GND | 3V2, GND | local supply |
+| path.five samples | time.five samples | five samples | 0…2.5 V ADC |
+
+#### P119-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First interior opening** · max(50,round(20000/3040)) = 50 µs. Code 81 of 3200, anchored at the start
+- **Last interior closure** · 20000 − min(19950,round(20000×3039/3040)) = 50 µs. Code 3119 of 3200
+- **Settled GATE margin** · 50 − 10 − 10.4 = 29.6 µs. Minimum phase less service and conditional cable settling, 100 kΩ and 1 nF
+- **Open span** · 0.25 × 400 = 100 ms. D/T=0.25 at 400 ms period
+- **PASS example** · 60…140 = 80 ms. Rise before closure. Route sticks
+- **Width uncertainty** · 20 ms × 32/(3200×0.95) = 0.210526 ms. Example 32-code calibration error, inside linear region
+- **C87360 static subtotal** · 5/(20+10) + 3 × 5/(4.7+10+20) = 0.598943 mA. Hold CLK, RST, TEXT high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 5 × 0.627 + 0 × 0.063 + 1.1 = 4.235 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 3 × 1.13 + 0 × 0.54 + 3 = 13.39 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 30 + 2 + 13.39 + 4.235 + 11.55 + 20 + 1.2 + 6 = 88.375 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 30 + 8 = 38.0 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude
+
+### P119-A
+
+Give the third hat only the last quarter of its beat. Compare BACK3 up and down against CLK.
+
+Use a 400 ms beat. Set W4 near a quarter opening and raise BACK4 to END. Patch TEXT to a fast stream and listen to PASS against GAP. The bright group should move to roughly the last 100 ms.
+
+Keep for pickups with steady time. Audition a tempo jump before using the end as a cue.
+
+[Compact · 12 HP](/prototype-data/P119-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P119-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P119-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P119-A-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P119-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P119-A-Play-plugged.svg) · [Cutouts](/prototype-data/P119-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P119-A-Play-print.svg)
+
+Preferred front · Compact. 198 proposed fitted parts. [Expanded CSV](/prototype-data/P119-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P119-A.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read WIDTH1, WIDTH2, WIDTH3, WIDTH4, WIDTH5, CLK, RST, TEXT, BACK1, BACK2, BACK3, BACK4, BACK5** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · 20 ms…4 s periods. CLK high and low ≥1 ms. TEXT levels ≥200 µs. Quantize to 1 µs. Require ≥50 µs per predicted phase at interior widths and ≤10 µs service including coincident events.
+- **Acquire calibrated opening fractions** · Sample width without changing the route of a held strike
+- **Drive GATE, PASS, GAP** · Isolate cables and feed back slow levels
+
+[Compare P119-A with the other versions](/docs/prototype/p119/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Windows tied to beat endings make pickups easy to imagine and edit.
+
+**Risk** · Pickup moves a held strike
+
+**Cable path** · Drop TEXT between the output labels on Compact. Take the timing leads down the outside of Play. Trace PASS and GAP as a pair before closing a beat.
+
+**Next rehearsal** · Cable both voices and TEXT. Touch W4 and BACK4 together, close W4 and reopen to a quarter. Reject a confused digit or reversed END and START. Hold TEXT from 360 to 440 ms and check for one uninterrupted PASS.
+
+#### P119-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST, TEXT<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BACK1, BACK2, BACK3, BACK4, BACK5<small>contact sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH1, WIDTH2, WIDTH3, WIDTH4, WIDTH5<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>GATE, PASS, GAP<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2, GND<small>local supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>five samples<small>0…2.5 V ADC</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| time.3V2 | hands.3V2 | 3V2 | logic supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.TEXT | time.TEXT | TEXT | collector at 5 V |
+| hands.BACK1 | time.BACK1 | BACK1 | contact sense |
+| hands.BACK2 | time.BACK2 | BACK2 | contact sense |
+| hands.BACK3 | time.BACK3 | BACK3 | contact sense |
+| hands.BACK4 | time.BACK4 | BACK4 | contact sense |
+| hands.BACK5 | time.BACK5 | BACK5 | contact sense |
+| hands.WIDTH1 | path.WIDTH1 | WIDTH1 | buffered control |
+| hands.WIDTH2 | path.WIDTH2 | WIDTH2 | buffered control |
+| hands.WIDTH3 | path.WIDTH3 | WIDTH3 | buffered control |
+| hands.WIDTH4 | path.WIDTH4 | WIDTH4 | buffered control |
+| hands.WIDTH5 | path.WIDTH5 | WIDTH5 | buffered control |
+| time.GATE | send.GATE | GATE | gate or pulse |
+| time.PASS | send.PASS | PASS | gate or pulse |
+| time.GAP | send.GAP | GAP | gate or pulse |
+| time.3V2, GND | path.3V2, GND | 3V2, GND | local supply |
+| path.five samples | time.five samples | five samples | 0…2.5 V ADC |
+
+#### P119-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First interior opening** · max(50,round(20000/3040)) = 50 µs. Code 81 of 3200, anchored at the end with BACK up
+- **Last interior closure** · 20000 − min(19950,round(20000×3039/3040)) = 50 µs. Code 3119 of 3200
+- **Settled GATE margin** · 50 − 10 − 10.4 = 29.6 µs. Minimum phase less service and conditional cable settling, 100 kΩ and 1 nF
+- **Open span** · 0.25 × 400 = 100 ms. D/T=0.25 at 400 ms period
+- **PASS example** · 360…440 = 80 ms. Rise inside trailing window
+- **Width uncertainty** · 20 ms × 32/(3200×0.95) = 0.210526 ms. Example 32-code calibration error, inside linear region
+- **C87360 static subtotal** · 5/(20+10) + 3 × 5/(4.7+10+20) = 0.598943 mA. Hold CLK, RST, TEXT high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 5 × 0.627 + 0 × 0.063 + 1.1 = 4.235 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 3 × 1.13 + 0 × 0.54 + 3 = 13.39 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 30 + 2 + 13.39 + 4.235 + 11.55 + 20 + 1.2 + 6 = 88.375 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 30 + 8 = 38.0 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude
+
+### P119-B
+
+Hold one long strike through an inversion. Release it and play a second strike with SWAP still high.
+
+Open W4 fully. Feed a long strike to TEXT with SWAP low and raise SWAP while it sounds. Release TEXT and strike again inside the same window. Listen for PASS then GAP while GATE stays high.
+
+Use for call and response when one external gate should exchange voices mid-pattern.
+
+[Compact · 12 HP](/prototype-data/P119-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P119-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P119-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P119-B-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P119-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P119-B-Play-plugged.svg) · [Cutouts](/prototype-data/P119-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P119-B-Play-print.svg)
+
+Preferred front · Compact. 188 proposed fitted parts. [Expanded CSV](/prototype-data/P119-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P119-B.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read WIDTH1, WIDTH2, WIDTH3, WIDTH4, WIDTH5, CLK, RST, TEXT, SWAP** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · 20 ms…4 s periods. CLK high and low ≥1 ms. TEXT levels ≥200 µs. Quantize to 1 µs. Require ≥50 µs per predicted phase at interior widths and ≤10 µs service including coincident events.
+- **Acquire calibrated opening fractions** · Sample width without changing the route of a held strike
+- **Drive GATE, PASS, GAP** · Isolate cables and feed back slow levels
+
+[Compare P119-B with the other versions](/docs/prototype/p119/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Live reversals need an unmistakable handoff for a strike already high.
+
+**Risk** · Live inversion steals an active route
+
+**Cable path** · Drop TEXT between the output labels on Compact. Take the timing leads down the outside of Play. Trace PASS and GAP as a pair before closing a beat.
+
+**Next rehearsal** · Patch all four inputs and both destinations. Close W4 without brushing W3, then raise SWAP and send a new hit. Reject a split held hit, a lifted GATE or a displaced SWAP cord.
+
+#### P119-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST, TEXT, SWAP<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH1, WIDTH2, WIDTH3, WIDTH4, WIDTH5<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>GATE, PASS, GAP<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2, GND<small>local supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>five samples<small>0…2.5 V ADC</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.TEXT | time.TEXT | TEXT | collector at 5 V |
+| hands.SWAP | time.SWAP | SWAP | collector at 5 V |
+| hands.WIDTH1 | path.WIDTH1 | WIDTH1 | buffered control |
+| hands.WIDTH2 | path.WIDTH2 | WIDTH2 | buffered control |
+| hands.WIDTH3 | path.WIDTH3 | WIDTH3 | buffered control |
+| hands.WIDTH4 | path.WIDTH4 | WIDTH4 | buffered control |
+| hands.WIDTH5 | path.WIDTH5 | WIDTH5 | buffered control |
+| time.GATE | send.GATE | GATE | gate or pulse |
+| time.PASS | send.PASS | PASS | gate or pulse |
+| time.GAP | send.GAP | GAP | gate or pulse |
+| time.3V2, GND | path.3V2, GND | 3V2, GND | local supply |
+| path.five samples | time.five samples | five samples | 0…2.5 V ADC |
+
+#### P119-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First interior opening** · max(50,round(20000/3040)) = 50 µs. Code 81 of 3200, anchored at the start
+- **Last interior closure** · 20000 − min(19950,round(20000×3039/3040)) = 50 µs. Code 3119 of 3200
+- **Settled GATE margin** · 50 − 10 − 10.4 = 29.6 µs. Minimum phase less service and conditional cable settling, 100 kΩ and 1 nF
+- **Open span** · 0.25 × 400 = 100 ms. D/T=0.25 at 400 ms period
+- **PASS example** · 130…210 = 80 ms. Rise outside with SWAP high
+- **Width uncertainty** · 20 ms × 32/(3200×0.95) = 0.210526 ms. Example 32-code calibration error, inside linear region
+- **C87360 static subtotal** · 5/(20+10) + 4 × 5/(4.7+10+20) = 0.743036 mA. Hold CLK, RST, TEXT, SWAP high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 5 × 0.627 + 0 × 0.063 + 1.1 = 4.235 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 4 × 1.13 + 0 × 0.54 + 3 = 14.52 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 30 + 2 + 14.52 + 4.235 + 11.55 + 20 + 1.2 + 6 = 89.505 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 30 + 8 = 38.0 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude

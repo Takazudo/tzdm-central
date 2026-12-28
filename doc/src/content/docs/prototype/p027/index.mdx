@@ -1,0 +1,310 @@
+---
+title: "P027 · Vowel Packets"
+description: "Hold BASE near 55 Hz, open LENGTH and sweep VOWEL. Raise ATTACK until the sharp beginning becomes a rounded vowel."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P038 · Moving Vocal Tract](/docs/prototype/p038/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P027-Core
+
+Hold BASE near 55 Hz, open LENGTH and sweep VOWEL. Raise ATTACK until the sharp beginning becomes a rounded vowel.
+
+Monitor BURST over a low BASE. Begin with a short LENGTH and fast ATTACK. Raise VOWEL as LENGTH opens, then soften the onset. Look for a moving spectral peak at unchanged packet spacing.
+
+Use as the first articulation study. If a long attack swallows a short chirp, extend LENGTH before judging silence.
+
+[Compact · 8 HP](/prototype-data/P027-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P027-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P027-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P027-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P027-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P027-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P027-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P027-Core-Play-print.svg)
+
+Preferred front · Compact. 214 proposed fitted parts. [Expanded CSV](/prototype-data/P027-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P027-Core.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read VOWEL, LENGTH, ATTACK, FREQ, TUNE, PITCH, V-CV, L-CV** · Buffer jacks and tracks. Meter physical travel separately.
+- **Frame each syllable** · Start the discharge before allowing a new attack
+- **Shape one carrier** · Compare one shared age ramp with the end command. Convert remaining attack distance to exponential gain.
+- **Drive BASE, BURST** · Drive one cable per jack
+
+[Compare P027-Core with the other versions](/docs/prototype/p027/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A simple stretch finds vowels if burst edges do not dominate.
+
+**Risk** · Resetting a nonzero carrier before the gain closes may make an audible tick.
+
+**Cable path** · Trace top to bottom, left to right within a row (PITCH / V-CV / L-CV → BASE / BURST). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Patch V-CV and L-CV. Sweep LENGTH against ATTACK, then ride VOWEL with LENGTH held. Reject any movement of TUNE or change of BASE pitch.
+
+#### P027-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VOWEL, LENGTH, ATTACK, FREQ, TUNE, PITCH, V-CV, L-CV<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BASE, BURST<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>N5<small>regulated negative</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>Cycle<small>5 V collector, rising on saw wrap</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Clear<small>5 V sync and envelope restart</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BeforeEnd<small>collector window</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN21 and N21<small>gate and inverse</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.VOWEL | path.VOWEL | VOWEL | buffered CV and audio |
+| hands.LENGTH | path.LENGTH | LENGTH | buffered CV and audio |
+| hands.ATTACK | path.ATTACK | ATTACK | buffered CV and audio |
+| hands.FREQ | path.FREQ | FREQ | buffered CV and audio |
+| hands.TUNE | path.TUNE | TUNE | buffered CV and audio |
+| hands.PITCH | path.PITCH | PITCH | buffered CV and audio |
+| hands.V-CV | path.V-CV | V-CV | buffered CV and audio |
+| hands.L-CV | path.L-CV | L-CV | buffered CV and audio |
+| path.BASE | send.BASE | BASE | audio and monitor |
+| path.BURST | send.BURST | BURST | audio and monitor |
+| rack.N5 | path.N5 | N5 | regulated negative |
+| path.Cycle | time.Cycle | Cycle | 5 V collector, rising on saw wrap |
+| time.Clear | path.Clear | Clear | 5 V sync and envelope restart |
+| path.BeforeEnd | time.BeforeEnd | BeforeEnd | collector window |
+| time.notN21 and N21 | path.notN21 and N21 | notN21 and N21 | gate and inverse |
+
+#### P027-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Half length threshold** · (2.5/51 + 5/499)/(1/51 + 1/200 + 1/499 + 1/100) = 1.612583 V. L-CV grounded, resistances in kΩ
+- **Shared analog per rail** · 33 + 8 + 0 + 0.05 = 41.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 3 × 0.625 + 1 × 1.25 + 1 × 0.063 + 2 × 0.67 + 1 = 5.528 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 3 × 2.31 = 6.93 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 0 × 1.13 + 2 × 0.54 + 2 = 10.08 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 41.05 + 0.80 + 2 × 6.5 + 10.08 + 5.528 + 1.2 + 6.93 + 6 = 84.588 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 41.05 + 22 + 8 = 71.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (84.588 + 71.050) = 1867.656 mW. All input power as heat. Excludes shorts, inrush and external faults
+
+### P027-A
+
+Set a sharp 55 Hz pulse train. Insert a sustained external voice into INSERT, then stretch LENGTH and move VOWEL. The internal pitch should now be inaudible.
+
+Listen to BURST, then feed a sustained spoken vowel to INSERT. Stretch LENGTH across the consonants. Raise ATTACK to soften the slices. Sweep VOWEL and listen for unwanted internal carrier bleed.
+
+Keep for external textures. Check the changeover click at low monitor level before treating this as a live switch.
+
+[Compact · 8 HP](/prototype-data/P027-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P027-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P027-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P027-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P027-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P027-A-Play-plugged.svg) · [Cutouts](/prototype-data/P027-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P027-A-Play-print.svg)
+
+Preferred front · Compact. 221 proposed fitted parts. [Expanded CSV](/prototype-data/P027-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P027-A.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read VOWEL, LENGTH, ATTACK, FREQ, TUNE, PITCH, V-CV, L-CV, INSERT** · Buffer jacks and tracks. Meter physical travel separately.
+- **Frame each syllable** · Start the discharge before allowing a new attack
+- **Shape one carrier** · Compare one shared age ramp with the end command. Convert remaining attack distance to exponential gain. A plug opens CarrierTN. A plugged zero is silence. The unused carrier still syncs. Allow a switching click.
+- **Drive BASE, BURST** · Drive one cable per jack
+
+[Compare P027-A with the other versions](/docs/prototype/p027/?variant=A&compare=variants&view=plugged)
+
+**Advance** · A familiar recorded consonant makes the short window easy to hear.
+
+**Risk** · An interrupted normal can leave the original carrier audible or load the external source.
+
+**Cable path** · Trace top to bottom, left to right within a row (INSERT / BASE / BURST → PITCH / V-CV / L-CV). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Leave both CVs and INSERT connected. Move LENGTH and ATTACK together while checking BASE. Remove INSERT and sweep VOWEL with LENGTH fixed. Reject a shifted TUNE pointer.
+
+#### P027-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VOWEL, LENGTH, ATTACK, FREQ, TUNE, PITCH, V-CV, L-CV, INSERT<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CarrierTN<small>buffered internal source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BASE, BURST<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>N5<small>regulated negative</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>Cycle<small>5 V collector, rising on saw wrap</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Clear<small>5 V sync and envelope restart</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BeforeEnd<small>collector window</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN21 and N21<small>gate and inverse</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.VOWEL | path.VOWEL | VOWEL | buffered CV and audio |
+| hands.LENGTH | path.LENGTH | LENGTH | buffered CV and audio |
+| hands.ATTACK | path.ATTACK | ATTACK | buffered CV and audio |
+| hands.FREQ | path.FREQ | FREQ | buffered CV and audio |
+| hands.TUNE | path.TUNE | TUNE | buffered CV and audio |
+| hands.PITCH | path.PITCH | PITCH | buffered CV and audio |
+| hands.V-CV | path.V-CV | V-CV | buffered CV and audio |
+| hands.L-CV | path.L-CV | L-CV | buffered CV and audio |
+| hands.INSERT | path.INSERT | INSERT | buffered CV and audio |
+| path.CarrierTN | hands.CarrierTN | CarrierTN | buffered internal source |
+| path.BASE | send.BASE | BASE | audio and monitor |
+| path.BURST | send.BURST | BURST | audio and monitor |
+| rack.N5 | path.N5 | N5 | regulated negative |
+| path.Cycle | time.Cycle | Cycle | 5 V collector, rising on saw wrap |
+| time.Clear | path.Clear | Clear | 5 V sync and envelope restart |
+| path.BeforeEnd | time.BeforeEnd | BeforeEnd | collector window |
+| time.notN21 and N21 | path.notN21 and N21 | notN21 and N21 | gate and inverse |
+
+#### P027-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loaded normal transfer** · 1000 / (1000 + 1.5) = 0.998502 V/V. 1 MΩ tip shunt, 1.5 kΩ isolator
+- **Shared analog per rail** · 33 + 8 + 0 + 0.05 = 41.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 3 × 0.625 + 1 × 1.25 + 1 × 0.063 + 2 × 0.67 + 1 = 5.528 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 3 × 2.31 = 6.93 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 0 × 1.13 + 2 × 0.54 + 2 = 10.08 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 41.05 + 0.80 + 2 × 6.5 + 10.08 + 5.528 + 1.2 + 6.93 + 6 = 84.588 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 41.05 + 22 + 8 = 71.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (84.588 + 71.050) = 1867.656 mW. All input power as heat. Excludes shorts, inrush and external faults
+
+### P027-B
+
+Hold a 55 Hz BASE. Select ODD with a long vowel and compare the gaps against the unbroken BASE. Return to ALL without changing tuning.
+
+Set a long bright BURST and hold BASE at 55 Hz. Compare ALL with ODD. Expect the first qualified packet and every other one after it, roughly 36 ms apart in ODD.
+
+Retain as a pulse accent. Allow the switch to settle before startup and reject a missing first odd launch.
+
+[Compact · 9 HP](/prototype-data/P027-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P027-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P027-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P027-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P027-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P027-B-Play-plugged.svg) · [Cutouts](/prototype-data/P027-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P027-B-Play-print.svg)
+
+Preferred front · Compact. 222 proposed fitted parts. [Expanded CSV](/prototype-data/P027-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P027-B.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read VOWEL, LENGTH, ATTACK, FREQ, TUNE, PITCH, V-CV, L-CV, ODD** · Buffer jacks and tracks. Meter physical travel separately.
+- **Frame each syllable** · Start the discharge before allowing a new attack
+- **Shape one carrier** · Compare one shared age ramp with the end command. Convert remaining attack distance to exponential gain. Phase starts low, toggles high on the first qualified Clear and keeps toggling regardless of Thin. In ODD play when Phase is high. An omitted packet still clears age and syncs the carrier.
+- **Drive BASE, BURST** · Drive one cable per jack
+
+[Compare P027-B with the other versions](/docs/prototype/p027/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Omitting packets may read as a pitch drop instead of an accent.
+
+**Risk** · A suppressed window may reopen during the clear transition.
+
+**Cable path** · Trace top to bottom, left to right within a row (PITCH / V-CV / L-CV → BASE / BURST). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · With V-CV and L-CV present, hold LENGTH at each stop while flipping ODD both ways. Sweep ATTACK and LENGTH together. Reject a shifted cap, BASE pitch or fine pointer.
+
+#### P027-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ODDFilter<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VOWEL, LENGTH, ATTACK, FREQ, TUNE, PITCH, V-CV, L-CV<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BASE, BURST<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>N5<small>regulated negative</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>Cycle<small>5 V collector, rising on saw wrap</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Clear<small>5 V sync and envelope restart</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BeforeEnd<small>collector window</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN23 and N23<small>gate and inverse</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.ODDFilter | time.ODDFilter | ODDFilter | logic or RC sense |
+| hands.VOWEL | path.VOWEL | VOWEL | buffered CV and audio |
+| hands.LENGTH | path.LENGTH | LENGTH | buffered CV and audio |
+| hands.ATTACK | path.ATTACK | ATTACK | buffered CV and audio |
+| hands.FREQ | path.FREQ | FREQ | buffered CV and audio |
+| hands.TUNE | path.TUNE | TUNE | buffered CV and audio |
+| hands.PITCH | path.PITCH | PITCH | buffered CV and audio |
+| hands.V-CV | path.V-CV | V-CV | buffered CV and audio |
+| hands.L-CV | path.L-CV | L-CV | buffered CV and audio |
+| path.BASE | send.BASE | BASE | audio and monitor |
+| path.BURST | send.BURST | BURST | audio and monitor |
+| rack.N5 | path.N5 | N5 | regulated negative |
+| path.Cycle | time.Cycle | Cycle | 5 V collector, rising on saw wrap |
+| time.Clear | path.Clear | Clear | 5 V sync and envelope restart |
+| path.BeforeEnd | time.BeforeEnd | BeforeEnd | collector window |
+| time.notN23 and N23 | path.notN23 and N23 | notN23 and N23 | gate and inverse |
+
+#### P027-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Odd repeat period** · 2000 / 55 = 36.363636 ms. Continuous divider phase
+- **Shared analog per rail** · 33 + 8 + 0 + 0.05 = 41.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 3 × 0.625 + 1 × 1.25 + 1 × 0.063 + 2 × 0.67 + 1 = 5.528 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 3 × 2.31 = 6.93 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 0 × 1.13 + 3 × 0.54 + 2 = 10.62 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 41.05 + 0.80 + 2 × 6.5 + 10.62 + 5.528 + 1.2 + 6.93 + 6 = 85.128 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 41.05 + 22 + 8 = 71.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (85.128 + 71.050) = 1874.136 mW. All input power as heat. Excludes shorts, inrush and external faults

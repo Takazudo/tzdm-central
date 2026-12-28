@@ -1,0 +1,179 @@
+---
+title: "Prototype parts"
+description: "Check the evidence for a proposed use and trace it to the individual instrument."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[Prototype](/docs/prototype/) · [Compare shortlists](/docs/prototype/first-picks/) · [Current module usage](/docs/project/catalog/)
+
+## Follow a proposed part
+
+Open an example to see its grouped bill of materials filtered to one line. Expand that line to check instance IDs, tolerance, rating, assembly rationale, unresolved fields and dated evidence. Choose the MPN to search across versions. A search includes partial matches. Use the exact route and the quantity in its version column for accounting.
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front. These 150 manufacturer, package and supplier combinations cover 120 full ordering strings. Of those, 57 appear in both the inventory and current designs, 34 only in current designs and 29 in neither. Even a familiar part can have an unresolved assembly route. No stock, price or substitution is assumed.
+
+[Candidate details](/prototype-data/candidates.csv) · [Exact quantities per option](/prototype-data/where-used.csv) · [Open fields and next checks](/prototype-data/gaps.csv) · [Reuse by study](/prototype-data/reuse.csv)
+
+### Test the identity before reusing it
+
+- **One device, two suppliers.** DAC80502DRXT appears as C2861168 and 296-DAC80502DRXTTR-ND. Keep DRXR separate. Review capture in [P012](/docs/prototype/p012/) and settling in [P069](/docs/prototype/p069/) independently.
+- **Missing code.** SSI2164S-TU in [P026](/docs/prototype/p026/) still needs an exact tube label, supplier code and service decision. Retain the counted packages. A different 2164 designation cannot resolve those fields.
+- **Installed device and socket.** In [P038](/docs/prototype/p038/) check the programmed NOISE2 label, insertion direction and power-up current separately from the socket. A service that fits the socket leaves the installation question open.
+- **A branch changes the research.** [P011-B](/docs/prototype/p011/?variant=B&part=AD734ANZ) introduces AD734ANZ. Confirm the N-14 package and supplier reference before evaluating divider error.
+
+## Candidate register
+
+| Manufacturer and MPN | Package | Supplier and code | Example | Open fields |
+| --- | --- | --- | --- | --- |
+| ALFA RPAR [AS3340AD](/docs/prototype/?component=AS3340AD) | SOIC-16, 150 mil | JLCPCB C9900110722 | [P026-Core · L0056](/docs/prototype/p026/?variant=Core&part=L0056) | assembly, brand |
+| ALFA RPAR [AS3340AD](/docs/prototype/?component=AS3340AD) | SOIC-16 | JLCPCB C9900110722 | [P031-Core · L0105](/docs/prototype/p031/?variant=Core&part=L0105) | assembly, manufacturer evidence, supplier suffix |
+| Abracon [ABM8-272-T3](/docs/prototype/?component=ABM8-272-T3) | SMD3225-4P | JLCPCB C20625731 | [P001-Core · L0059](/docs/prototype/p001/?variant=Core&part=L0059) | assembly |
+| Abracon [AOTA-B201610S3R3-101-T](/docs/prototype/?component=AOTA-B201610S3R3-101-T) | 0806 | JLCPCB C42411119 | [P001-Core · L0057](/docs/prototype/p001/?variant=Core&part=L0057) | assembly |
+| Analog Devices [AD633ARZ](/docs/prototype/?component=AD633ARZ) | 8-SOIC | DigiKey 505-AD633ARZ-ND | [P036-Core · L0092](/docs/prototype/p036/?variant=Core&part=L0092) | assembly, error |
+| Analog Devices [AD633ARZ](/docs/prototype/?component=AD633ARZ) | SOIC&#95;N R-8 | DigiKey 505-AD633ARZ-ND | [P041-Core · L0174](/docs/prototype/p041/?variant=Core&part=L0174) | assembly, rail transfer |
+| Analog Devices [AD633ARZ-R7](/docs/prototype/?component=AD633ARZ-R7) | SOIC&#95;N-8 R-8 | LCSC C77810 | [P031-B · L0142](/docs/prototype/p031/?variant=B&part=L0142) | assembly, derated error |
+| Analog Devices [AD633JRZ-RL](/docs/prototype/?component=AD633JRZ-RL) | SOIC-8 | JLCPCB C650392 | [P102-Core · L0119](/docs/prototype/p102/?variant=Core&part=L0119) | application, assembly |
+| Analog Devices [AD734ANZ](/docs/prototype/?component=AD734ANZ) | PDIP-14 (N-14) | Mouser 584-AD734ANZ | [P011-B · L0110](/docs/prototype/p011/?variant=B&part=L0110) | assembly, current supply route, divider accuracy |
+| Analog Devices [LT5400ACMS8E-1#PBF](/docs/prototype/?component=LT5400ACMS8E-1%23PBF) | 8-MSOP-EP | DigiKey 505-LT5400ACMS8E-1#PBF-ND | [P098-Core · L0028](/docs/prototype/p098/?variant=Core&part=L0028) | assembly |
+| Bourns [PTL30-10R0-103B2](/docs/prototype/?component=PTL30-10R0-103B2) | 30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT) | JLCPCB C17590043 | [P001-Core · L0020](/docs/prototype/p001/?variant=Core&part=L0020) | assembly, lamp |
+| Bourns [PTV09A-4025F-B104](/docs/prototype/?component=PTV09A-4025F-B104) | 9 mm potentiometer, rear mount, 25 mm flat shaft (THT) | JLCPCB C5830005 | [P001-Core · L0023](/docs/prototype/p001/?variant=Core&part=L0023) | assembly |
+| Bourns [PTV09A-4225F-B103](/docs/prototype/?component=PTV09A-4225F-B103) | 9 mm potentiometer, rear mount, 25 mm flat shaft, centre click (THT) | JLCPCB C5440403 | [P004-Core · L0041](/docs/prototype/p004/?variant=Core&part=L0041) | assembly |
+| Bourns [TC33X-2-103E](/docs/prototype/?component=TC33X-2-103E) | SMD-3 3.8×3.6 mm | LCSC C719176 | [P031-Core · L0046](/docs/prototype/p031/?variant=Core&part=L0046) | assembly, manufacturer evidence, track rating |
+| Bourns [TC33X-2-103E](/docs/prototype/?component=TC33X-2-103E) | 3 mm SMD trimmer | JLCPCB C719176 | [P026-Core · L0072](/docs/prototype/p026/?variant=Core&part=L0072) | assembly |
+| Bourns [TC33X-2-203E](/docs/prototype/?component=TC33X-2-203E) | 3 mm SMD trimmer | JLCPCB C720648 | [P026-Core · L0074](/docs/prototype/p026/?variant=Core&part=L0074) | assembly |
+| Bourns [TC33X-2-203E](/docs/prototype/?component=TC33X-2-203E) | SMD-3 3.8×3.6 mm | LCSC C720648 | [P031-Core · L0050](/docs/prototype/p031/?variant=Core&part=L0050) | assembly, manufacturer evidence, track rating |
+| Bourns [TC33X-2-501E](/docs/prototype/?component=TC33X-2-501E) | SMD-3 3.8×3.6 mm | LCSC C720649 | [P031-Core · L0049](/docs/prototype/p031/?variant=Core&part=L0049) | assembly, manufacturer evidence, track rating |
+| Bourns [TC33X-2-501E](/docs/prototype/?component=TC33X-2-501E) | 3 mm SMD trimmer | JLCPCB C720649 | [P026-Core · L0073](/docs/prototype/p026/?variant=Core&part=L0073) | assembly |
+| CONNFLY [DS1001-01-08BT1NSF6X-JKB](/docs/prototype/?component=DS1001-01-08BT1NSF6X-JKB) | DIP-8 2.54 mm | LCSC C72129 | [P033-Core · L0036](/docs/prototype/p033/?variant=Core&part=L0036) | assembly, manufacturer evidence |
+| CONNFLY [DS1001-01-08BT1NSF6X-JKB](/docs/prototype/?component=DS1001-01-08BT1NSF6X-JKB) | DIP-8 socket | LCSC C72129 | [P047-Core · L0047](/docs/prototype/p047/?variant=Core&part=L0047) | assembly, contacts |
+| CONNFLY [DS1001-01-08BT1NSF6X-JKB](/docs/prototype/?component=DS1001-01-08BT1NSF6X-JKB) | DIP-8 socket, 7.62 mm between rows (THT) | JLCPCB C72129 | [P038-Core · L0155](/docs/prototype/p038/?variant=Core&part=L0155) | fit |
+| Changjiang Microelectronics Tech [FNR4030S100MT](/docs/prototype/?component=FNR4030S100MT) | SMD,4x4mm | JLCPCB C167879 | [P001-Core · L0038](/docs/prototype/p001/?variant=Core&part=L0038) | assembly, manufacturer evidence |
+| Changjiang Microelectronics Tech [FNR4030S4R7MT](/docs/prototype/?component=FNR4030S4R7MT) | SMD,4x4mm | JLCPCB C167874 | [P001-Core · L0044](/docs/prototype/p001/?variant=Core&part=L0044) | assembly, manufacturer evidence |
+| Coolaudio [V3102D](/docs/prototype/?component=V3102D) | DIL-8 | Cabintech V3102D | [P047-Core · L0091](/docs/prototype/p047/?variant=Core&part=L0091) | assembly, external excitation |
+| Coolaudio [V3207D](/docs/prototype/?component=V3207D) | DIL-8 | Cabintech V3207D | [P047-Core · L0093](/docs/prototype/p047/?variant=Core&part=L0093) | assembly, clock and bias |
+| Dailywell [2MS1T1B1M2QES-5](/docs/prototype/?component=2MS1T1B1M2QES-5) | miniature toggle, SPDT ON-ON, 10-48 bushing (THT) | JLCPCB C908280 | [P001-A · L0034](/docs/prototype/p001/?variant=A&part=L0034) | assembly, contacts, manufacturer evidence |
+| Diodes Incorporated [1N4148W-7-F](/docs/prototype/?component=1N4148W-7-F) | SOD-123 | JLCPCB C83528 | [P107-Core · L0042](/docs/prototype/p107/?variant=Core&part=L0042) | application, assembly |
+| Diodes Incorporated [AP7365-WG-7](/docs/prototype/?component=AP7365-WG-7) | SOT-25 | JLCPCB C264087 | [P001-Core · L0049](/docs/prototype/p001/?variant=Core&part=L0049) | assembly |
+| Diodes Incorporated [BAV199-7-F](/docs/prototype/?component=BAV199-7-F) | SOT23 | JLCPCB C155248 | [P003-Core · L0022](/docs/prototype/p003/?variant=Core&part=L0022) | assembly, pinout |
+| Electric Druid [NOISE2](/docs/prototype/?component=NOISE2) | DIP-8 | Electric Druid NOISE2 | [P033-Core · L0104](/docs/prototype/p033/?variant=Core&part=L0104) | assembly, current and restart, programmed device identity, supplier suffix |
+| Electric Druid [NOISE2](/docs/prototype/?component=NOISE2) | DIP-8, programmed chip | Electric Druid NOISE2 | [P038-Core · L0154](/docs/prototype/p038/?variant=Core&part=L0154) | brand, rating |
+| HOAUC [HYCW-PJ301CM-146B](/docs/prototype/?component=HYCW-PJ301CM-146B) | 3.5 mm mono panel jack with switch, threaded bushing, 3 PCB terminals (THT) | JLCPCB C56407603 | [P001-Core · L0024](/docs/prototype/p001/?variant=Core&part=L0024) | assembly, manufacturer evidence, model |
+| Kingbright [APG1005SEC/E-T](/docs/prototype/?component=APG1005SEC%2FE-T) | 0402 (1.0 x 0.5 mm) SMD LED | LCSC C5360599 | [P126-Core · L0104](/docs/prototype/p126/?variant=Core&part=L0104) | assembly, brightness |
+| Littelfuse [1206L016WR](/docs/prototype/?component=1206L016WR) | 1206 | JLCPCB C151161 | [P001-Core · L0003](/docs/prototype/p001/?variant=Core&part=L0003) | assembly, manufacturer evidence |
+| Murata [GRM1885C1H103JA01D](/docs/prototype/?component=GRM1885C1H103JA01D) | 0603 | JLCPCB C85973 | [P001-Core · L0072](/docs/prototype/p001/?variant=Core&part=L0072) | assembly |
+| Nexperia [74HC4051PW,118](/docs/prototype/?component=74HC4051PW%2C118) | TSSOP-16 | JLCPCB C5645 | [P028-Core · L0135](/docs/prototype/p028/?variant=Core&part=L0135) | application, assembly, suffix |
+| Nexperia [BAT54S,215](/docs/prototype/?component=BAT54S%2C215) | SOT23 | JLCPCB C47546 | [P001-Core · L0027](/docs/prototype/p001/?variant=Core&part=L0027) | assembly, suffix |
+| Nexperia [BAV99,215](/docs/prototype/?component=BAV99%2C215) | SOT23 | JLCPCB C2500 | [P001-Core · L0022](/docs/prototype/p001/?variant=Core&part=L0022) | assembly, manufacturer evidence |
+| Nexperia [BCM847BS,115](/docs/prototype/?component=BCM847BS%2C115) | SOT363 | LCSC C396099 | [P049-Core · L0053](/docs/prototype/p049/?variant=Core&part=L0053) | assembly, matching |
+| Nexperia [BCM857BS,115](/docs/prototype/?component=BCM857BS%2C115) | SOT363-3 (SC-88, TSSOP6) | JLCPCB C105887 | [P019-Core · L0061](/docs/prototype/p019/?variant=Core&part=L0061) | assembly, collector transfer, low-current matching |
+| Princeton Technology [PT2399S](/docs/prototype/?component=PT2399S) | SOP-16 300 mil | LCSC C85146 | [P091-Core · L0103](/docs/prototype/p091/?variant=Core&part=L0103) | application, assembly |
+| Raspberry Pi [RP2354B](/docs/prototype/?component=RP2354B) | QFN-80-EP(10x10) | JLCPCB C39843328 | [P001-Core · L0054](/docs/prototype/p001/?variant=Core&part=L0054) | assembly, programming |
+| Samsung Electro-Mechanics [CL05A475MP5NRNC](/docs/prototype/?component=CL05A475MP5NRNC) | 0402 | JLCPCB C23733 | [P001-Core · L0056](/docs/prototype/p001/?variant=Core&part=L0056) | assembly |
+| Samsung Electro-Mechanics [CL10A105KB8NNNC](/docs/prototype/?component=CL10A105KB8NNNC) | 0603 | JLCPCB C15849 | [P001-Core · L0007](/docs/prototype/p001/?variant=Core&part=L0007) | assembly |
+| Samsung Electro-Mechanics [CL10C102JB8NNNC](/docs/prototype/?component=CL10C102JB8NNNC) | 0603 | JLCPCB C163508 | [P001-Core · L0033](/docs/prototype/p001/?variant=Core&part=L0033) | assembly |
+| Samsung Electro-Mechanics [CL21A226MAQNNNE](/docs/prototype/?component=CL21A226MAQNNNE) | 0805 | JLCPCB C45783 | [P001-Core · L0045](/docs/prototype/p001/?variant=Core&part=L0045) | assembly |
+| Samsung Electro-Mechanics [CL31A106KBHNNNE](/docs/prototype/?component=CL31A106KBHNNNE) | 1206 | JLCPCB C13585 | [P001-Core · L0004](/docs/prototype/p001/?variant=Core&part=L0004) | assembly |
+| Sound Semiconductor [SSI2130Q-RT](/docs/prototype/?component=SSI2130Q-RT) | QFN-32 4×4 | Electrokit 41019298 | [P035-Core · L0123](/docs/prototype/p035/?variant=Core&part=L0123) | assembly |
+| Sound Semiconductor [SSI2164S-TU](/docs/prototype/?component=SSI2164S-TU) | 16-lead SOP, 150 mil | Thonk Ecomp&#95;Chip&#95;SSI&#95;2164&#95;Red | [P022-B · L0112](/docs/prototype/p022/?variant=B&part=L0112) | application, assembly, order&#95;code |
+| Sound Semiconductor [SSI2164S-TU](/docs/prototype/?component=SSI2164S-TU) | 16-lead SOP, 150 mil | Electrokit 4101 9303 | [P036-Core · L0089](/docs/prototype/p036/?variant=Core&part=L0089) | tube qualification |
+| Sound Semiconductor [SSI2164S-TU](/docs/prototype/?component=SSI2164S-TU) | 16-lead SOP | Thonk Ecomp&#95;Chip&#95;SSI&#95;2164&#95;Red | [P046-Core · L0182](/docs/prototype/p046/?variant=Core&part=L0182) | assembly, suffix |
+| Sound Semiconductor [SSI2164S-TU](/docs/prototype/?component=SSI2164S-TU) | SOP-16 tube | Thonk Ecomp&#95;Chip&#95;SSI&#95;2164&#95;Red | [P041-Core · L0171](/docs/prototype/p041/?variant=Core&part=L0171) | assembly, order&#95;code |
+| Sound Semiconductor [SSI2164S-TU](/docs/prototype/?component=SSI2164S-TU) | 16-lead SOP 150 mil | Electrokit 41019303 | [P032-Core · L0103](/docs/prototype/p032/?variant=Core&part=L0103) | assembly |
+| Sound Semiconductor [SSI2164S-TU](/docs/prototype/?component=SSI2164S-TU) | 16-lead SOP, 150 mil | Thonk Unresolved | [P026-Core · L0176](/docs/prototype/p026/?variant=Core&part=L0176) | assembly, order&#95;code |
+| TDK [CGA5L2C0G1H104J160AA](/docs/prototype/?component=CGA5L2C0G1H104J160AA) | 1206 | LCSC C2167479 | [P002-B · L0084](/docs/prototype/p002/?variant=B&part=L0084) | assembly, warm insulation |
+| Texas Instruments [ADS8689IPWR](/docs/prototype/?component=ADS8689IPWR) | TSSOP-16 (PW) | DigiKey 296-48486-2-ND | [P111-Core · L0084](/docs/prototype/p111/?variant=Core&part=L0084) | application, assembly |
+| Texas Instruments [ADS8866IDGSR](/docs/prototype/?component=ADS8866IDGSR) | VSSOP-10 DGS | DigiKey 296-39885-2-ND | [P069-Core · L0085](/docs/prototype/p069/?variant=Core&part=L0085) | assembly, dynamic accuracy |
+| Texas Instruments [CD4017BM96](/docs/prototype/?component=CD4017BM96) | SOIC-16 | JLCPCB C11349 | [P107-Core · L0039](/docs/prototype/p107/?variant=Core&part=L0039) | application, assembly |
+| Texas Instruments [CD4017BM96](/docs/prototype/?component=CD4017BM96) | SOIC-16 (D) | LCSC C11349 | [P004-Core · L0134](/docs/prototype/p004/?variant=Core&part=L0134) | assembly |
+| Texas Instruments [CD4029BM96](/docs/prototype/?component=CD4029BM96) | SOIC-16 | DigiKey 296-38054-1-ND | [P126-Core · L0079](/docs/prototype/p126/?variant=Core&part=L0079) | application, assembly |
+| Texas Instruments [CD4046BPWR](/docs/prototype/?component=CD4046BPWR) | TSSOP-16 (PW) | LCSC C2651240 | [P012-Core · L0051](/docs/prototype/p012/?variant=Core&part=L0051) | assembly, capture |
+| Texas Instruments [CD4046BPWR](/docs/prototype/?component=CD4046BPWR) | TSSOP-16 (PW) | DigiKey 296-14109-2-ND | [P029-Core · L0047](/docs/prototype/p029/?variant=Core&part=L0047) | assembly |
+| Texas Instruments [CD74HC221M96](/docs/prototype/?component=CD74HC221M96) | SOIC-16 (D) | JLCPCB C133954 | [P003-Core · L0112](/docs/prototype/p003/?variant=Core&part=L0112) | assembly |
+| Texas Instruments [DAC80502DRXR](/docs/prototype/?component=DAC80502DRXR) | WSON-10 (DRX) | JLCPCB C1880990 | [P104-Core · L0134](/docs/prototype/p104/?variant=Core&part=L0134) | application, assembly |
+| Texas Instruments [DAC80502DRXT](/docs/prototype/?component=DAC80502DRXT) | WSON-10 DRX | DigiKey 296-DAC80502DRXTTR-ND | [P069-Core · L0089](/docs/prototype/p069/?variant=Core&part=L0089) | assembly, dynamic accuracy |
+| Texas Instruments [DAC80502DRXT](/docs/prototype/?component=DAC80502DRXT) | WSON-10 (DRX) | LCSC C2861168 | [P117-Core · L0106](/docs/prototype/p117/?variant=Core&part=L0106) | assembly |
+| Texas Instruments [LM13700MX/NOPB](/docs/prototype/?component=LM13700MX%2FNOPB) | SOIC-16 (D) | JLCPCB C174050 | [P002-Core · L0106](/docs/prototype/p002/?variant=Core&part=L0106) | assembly |
+| Texas Instruments [LM393BIPWR](/docs/prototype/?component=LM393BIPWR) | TSSOP-8 (PW) | JLCPCB C2869777 | [P001-Core · L0069](/docs/prototype/p001/?variant=Core&part=L0069) | assembly |
+| Texas Instruments [LMC555CMX/NOPB](/docs/prototype/?component=LMC555CMX%2FNOPB) | SOIC-8 D | LCSC C90760 | [P047-Core · L0086](/docs/prototype/p047/?variant=Core&part=L0086) | assembly |
+| Texas Instruments [MC79L05ACDR](/docs/prototype/?component=MC79L05ACDR) | SOIC-8 (D) | JLCPCB C7374 | [P026-Core · L0048](/docs/prototype/p026/?variant=Core&part=L0048) | assembly |
+| Texas Instruments [MC79L05ACDR](/docs/prototype/?component=MC79L05ACDR) | SOIC-8 | LCSC C7374 | [P031-Core · L0102](/docs/prototype/p031/?variant=Core&part=L0102) | assembly |
+| Texas Instruments [OPA1652AIDR](/docs/prototype/?component=OPA1652AIDR) | D SOIC-8 reel | LCSC C30025 | [P092-Core · L0067](/docs/prototype/p092/?variant=Core&part=L0067) | application, assembly |
+| Texas Instruments [OPA1652AIDR](/docs/prototype/?component=OPA1652AIDR) | SOIC-8 (D) | LCSC C30025 | [P096-Core · L0077](/docs/prototype/p096/?variant=Core&part=L0077) | assembly |
+| Texas Instruments [OPA2197IDR](/docs/prototype/?component=OPA2197IDR) | SOIC-8 (D) | JLCPCB C139363 | [P098-Core · L0049](/docs/prototype/p098/?variant=Core&part=L0049) | assembly |
+| Texas Instruments [OPA4191IPWR](/docs/prototype/?component=OPA4191IPWR) | TSSOP-14 PW | LCSC C5214822 | [P041-Core · L0123](/docs/prototype/p041/?variant=Core&part=L0123) | assembly, loop stability |
+| Texas Instruments [OPA4196ID](/docs/prototype/?component=OPA4196ID) | SOIC-14 (D) | LCSC C2865003 | [P056-Core · L0114](/docs/prototype/p056/?variant=Core&part=L0114) | assembly, closed-loop response |
+| Texas Instruments [OPA4197IPWR](/docs/prototype/?component=OPA4197IPWR) | TSSOP-14 (PW) | JLCPCB C2057327 | [P001-Core · L0067](/docs/prototype/p001/?variant=Core&part=L0067) | assembly |
+| Texas Instruments [OPA4990IPWR](/docs/prototype/?component=OPA4990IPWR) | TSSOP-14 (PW) | TI store OPA4990IPWR | [P071-Core · L0098](/docs/prototype/p071/?variant=Core&part=L0098) | assembly, dynamic load |
+| Texas Instruments [OPA4991IPWR](/docs/prototype/?component=OPA4991IPWR) | TSSOP-14 (PW) | JLCPCB C2873620 | [P026-Core · L0193](/docs/prototype/p026/?variant=Core&part=L0193) | assembly |
+| Texas Instruments [OPA4991IPWR](/docs/prototype/?component=OPA4991IPWR) | TSSOP-14 PW | LCSC C2873620 | [P046-Core · L0168](/docs/prototype/p046/?variant=Core&part=L0168) | assembly |
+| Texas Instruments [OPA4991IPWR](/docs/prototype/?component=OPA4991IPWR) | TSSOP-14 (PW) | LCSC C2873620 | [P081-Core · L0090](/docs/prototype/p081/?variant=Core&part=L0090) | assembly |
+| Texas Instruments [OPA551UA](/docs/prototype/?component=OPA551UA) | D SOIC-8 tube | DigiKey OPA551UA-ND | [P092-Core · L0117](/docs/prototype/p092/?variant=Core&part=L0117) | application, assembly |
+| Texas Instruments [PCM3060PWR](/docs/prototype/?component=PCM3060PWR) | PW TSSOP-28 reel | DigiKey 296-38201-2-ND | [P093-Core · L0120](/docs/prototype/p093/?variant=Core&part=L0120) | application, assembly |
+| Texas Instruments [REF5050AIDGKR](/docs/prototype/?component=REF5050AIDGKR) | VSSOP-8 (DGK) | JLCPCB C194571 | [P001-Core · L0012](/docs/prototype/p001/?variant=Core&part=L0012) | assembly |
+| Texas Instruments [SN74HC132PWR](/docs/prototype/?component=SN74HC132PWR) | TSSOP-14 (PW) | LCSC C132995 | [P003-Core · L0102](/docs/prototype/p003/?variant=Core&part=L0102) | assembly |
+| Texas Instruments [SN74HC132PWR](/docs/prototype/?component=SN74HC132PWR) | TSSOP-14 (PW) | JLCPCB C132995 | [P022-Core · L0069](/docs/prototype/p022/?variant=Core&part=L0069) | application, assembly |
+| Texas Instruments [SN74HC138PWR](/docs/prototype/?component=SN74HC138PWR) | TSSOP-16 (PW) | DigiKey 296-8228-1-ND | [P126-Core · L0081](/docs/prototype/p126/?variant=Core&part=L0081) | application, assembly |
+| Texas Instruments [SN74HC148DR](/docs/prototype/?component=SN74HC148DR) | SOIC-16 (D) | LCSC C6819 | [P028-Core · L0121](/docs/prototype/p028/?variant=Core&part=L0121) | assembly |
+| Texas Instruments [SN74HC161PWR](/docs/prototype/?component=SN74HC161PWR) | TSSOP-16 | LCSC C543083 | [P031-Core · L0121](/docs/prototype/p031/?variant=Core&part=L0121) | assembly |
+| Texas Instruments [SN74HC74PWR](/docs/prototype/?component=SN74HC74PWR) | TSSOP-14 (PW) | LCSC C6761 | [P003-Core · L0108](/docs/prototype/p003/?variant=Core&part=L0108) | assembly |
+| Texas Instruments [SN74HC74PWR](/docs/prototype/?component=SN74HC74PWR) | TSSOP-14 (PW) | JLCPCB C6761 | [P022-Core · L0083](/docs/prototype/p022/?variant=Core&part=L0083) | application, assembly |
+| Texas Instruments [SN74HC86PWR](/docs/prototype/?component=SN74HC86PWR) | TSSOP-14 (PW) | DigiKey 296-8376-2-ND | [P009-Core · L0053](/docs/prototype/p009/?variant=Core&part=L0053) | assembly |
+| Texas Instruments [TMUX6112PWR](/docs/prototype/?component=TMUX6112PWR) | TSSOP-16 (PW) | JLCPCB C2673384 | [P001-Core · L0097](/docs/prototype/p001/?variant=Core&part=L0097) | application, assembly |
+| Texas Instruments [TMUX6112PWR](/docs/prototype/?component=TMUX6112PWR) | TSSOP-16 PW | JLCPCB C2673384 | [P046-Core · L0179](/docs/prototype/p046/?variant=Core&part=L0179) | assembly |
+| Texas Instruments [TPS562208DDCR](/docs/prototype/?component=TPS562208DDCR) | SOT-6 | JLCPCB C91301 | [P001-Core · L0041](/docs/prototype/p001/?variant=Core&part=L0041) | assembly |
+| Texas Instruments [UA78L05ACDR](/docs/prototype/?component=UA78L05ACDR) | SOIC-8 (D) | JLCPCB C87360 | [P001-Core · L0006](/docs/prototype/p001/?variant=Core&part=L0006) | assembly |
+| Vishay [SS14-E3/61T](/docs/prototype/?component=SS14-E3%2F61T) | SMA (DO-214AC) | JLCPCB C47460 | [P001-Core · L0002](/docs/prototype/p001/?variant=Core&part=L0002) | assembly |
+| XFCN [PM254V-11-03-H85](/docs/prototype/?component=PM254V-11-03-H85) | 1x3 socket, 2.54 mm, 8.5 mm high (THT) | JLCPCB C541850 | [P001-Core · L0035](/docs/prototype/p001/?variant=Core&part=L0035) | assembly, manufacturer evidence |
+| XKB Connection [TS-1187A-B-A-B](/docs/prototype/?component=TS-1187A-B-A-B) | SMD-4P,5.1x5.1mm | JLCPCB C318884 | [P001-Core · L0064](/docs/prototype/p001/?variant=Core&part=L0064) | assembly, manufacturer evidence |
+| XUNPU [IDC2.54-01-05PZS](/docs/prototype/?component=IDC2.54-01-05PZS) | 2x5 shrouded header, 2.54 mm (THT) | JLCPCB C7501626 | [P001-Core · L0001](/docs/prototype/p001/?variant=Core&part=L0001) | assembly, key, manufacturer evidence |
+| YAGEO [CC0402JRNPO9BN150](/docs/prototype/?component=CC0402JRNPO9BN150) | 0402 | JLCPCB C106997 | [P001-Core · L0061](/docs/prototype/p001/?variant=Core&part=L0061) | assembly |
+| YAGEO [CC0402KRX7R7BB104](/docs/prototype/?component=CC0402KRX7R7BB104) | 0402 | JLCPCB C60474 | [P001-Core · L0055](/docs/prototype/p001/?variant=Core&part=L0055) | assembly |
+| YAGEO [CC0603JRNPO9BN101](/docs/prototype/?component=CC0603JRNPO9BN101) | 0603 | JLCPCB C14665 | [P108-Core · L0104](/docs/prototype/p108/?variant=Core&part=L0104) | application, assembly |
+| YAGEO [CC0603JRNPO9BN220](/docs/prototype/?component=CC0603JRNPO9BN220) | 0603 | JLCPCB C105620 | [P001-Core · L0019](/docs/prototype/p001/?variant=Core&part=L0019) | assembly |
+| YAGEO [CC0603JRNPO9BN470](/docs/prototype/?component=CC0603JRNPO9BN470) | 0603 | JLCPCB C105622 | [P040-Core · L0083](/docs/prototype/p040/?variant=Core&part=L0083) | No declared gap |
+| YAGEO [CC0603JRNPO9BN561](/docs/prototype/?component=CC0603JRNPO9BN561) | 0603 | JLCPCB C107054 | [P022-B · L0069](/docs/prototype/p022/?variant=B&part=L0069) | application, assembly, manufacturer evidence |
+| YAGEO [CC0603JRNPO9BN561](/docs/prototype/?component=CC0603JRNPO9BN561) | 0603 | LCSC C107054 | [P032-Core · L0043](/docs/prototype/p032/?variant=Core&part=L0043) | assembly, manufacturer evidence |
+| YAGEO [CC0603KRX7R9BB104](/docs/prototype/?component=CC0603KRX7R9BB104) | 0603 | JLCPCB C14663 | [P001-Core · L0011](/docs/prototype/p001/?variant=Core&part=L0011) | assembly, effective capacitance |
+| YAGEO [RC0402FR-071KL](/docs/prototype/?component=RC0402FR-071KL) | 0402 | JLCPCB C106235 | [P001-Core · L0060](/docs/prototype/p001/?variant=Core&part=L0060) | assembly |
+| YAGEO [RC0402FR-0733RL](/docs/prototype/?component=RC0402FR-0733RL) | 0402 | JLCPCB C138002 | [P001-Core · L0058](/docs/prototype/p001/?variant=Core&part=L0058) | assembly |
+| YAGEO [RC0603FR-07100KL](/docs/prototype/?component=RC0603FR-07100KL) | 0603 | JLCPCB C14675 | [P001-Core · L0025](/docs/prototype/p001/?variant=Core&part=L0025) | assembly |
+| YAGEO [RC0603FR-07100RL](/docs/prototype/?component=RC0603FR-07100RL) | 0603 | JLCPCB C105588 | [P001-Core · L0005](/docs/prototype/p001/?variant=Core&part=L0005) | assembly |
+| YAGEO [RC0603FR-0710KL](/docs/prototype/?component=RC0603FR-0710KL) | 0603 | JLCPCB C98220 | [P001-Core · L0010](/docs/prototype/p001/?variant=Core&part=L0010) | assembly |
+| YAGEO [RC0603FR-0710ML](/docs/prototype/?component=RC0603FR-0710ML) | 0603 | JLCPCB C114606 | [P046-Core · L0105](/docs/prototype/p046/?variant=Core&part=L0105) | assembly |
+| YAGEO [RC0603FR-0710RL](/docs/prototype/?component=RC0603FR-0710RL) | 0603 | JLCPCB C109318 | [P001-Core · L0052](/docs/prototype/p001/?variant=Core&part=L0052) | assembly |
+| YAGEO [RC0603FR-0712K1L](/docs/prototype/?component=RC0603FR-0712K1L) | 0603 | JLCPCB C123417 | [P128-Core · L0108](/docs/prototype/p128/?variant=Core&part=L0108) | assembly |
+| YAGEO [RC0603FR-0715KL](/docs/prototype/?component=RC0603FR-0715KL) | 0603 | JLCPCB C114661 | [P026-Core · L0115](/docs/prototype/p026/?variant=Core&part=L0115) | assembly |
+| YAGEO [RC0603FR-071M2L](/docs/prototype/?component=RC0603FR-071M2L) | 0603 | JLCPCB C137774 | [P026-Core · L0061](/docs/prototype/p026/?variant=Core&part=L0061) | assembly |
+| YAGEO [RC0603FR-071ML](/docs/prototype/?component=RC0603FR-071ML) | 0603 | JLCPCB C105578 | [P001-Core · L0028](/docs/prototype/p001/?variant=Core&part=L0028) | assembly |
+| YAGEO [RC0603FR-071R2L](/docs/prototype/?component=RC0603FR-071R2L) | 0603 | JLCPCB C137771 | [P001-Core · L0015](/docs/prototype/p001/?variant=Core&part=L0015) | assembly |
+| YAGEO [RC0603FR-07200KL](/docs/prototype/?component=RC0603FR-07200KL) | 0603 | JLCPCB C105574 | [P026-Core · L0063](/docs/prototype/p026/?variant=Core&part=L0063) | assembly |
+| YAGEO [RC0603FR-0720KL](/docs/prototype/?component=RC0603FR-0720KL) | 0603 | JLCPCB C105575 | [P001-Core · L0009](/docs/prototype/p001/?variant=Core&part=L0009) | assembly |
+| YAGEO [RC0603FR-0722KL](/docs/prototype/?component=RC0603FR-0722KL) | 0603 | JLCPCB C114065 | [P001-Core · L0040](/docs/prototype/p001/?variant=Core&part=L0040) | assembly |
+| YAGEO [RC0603FR-0724KL](/docs/prototype/?component=RC0603FR-0724KL) | 0603 | LCSC C137760 | [P031-Core · L0045](/docs/prototype/p031/?variant=Core&part=L0045) | assembly, manufacturer evidence |
+| YAGEO [RC0603FR-0724KL](/docs/prototype/?component=RC0603FR-0724KL) | 0603 | JLCPCB C137760 | [P026-Core · L0057](/docs/prototype/p026/?variant=Core&part=L0057) | assembly |
+| YAGEO [RC0603FR-07270RL](/docs/prototype/?component=RC0603FR-07270RL) | 0603 | LCSC C137754 | [P035-Core · L0053](/docs/prototype/p035/?variant=Core&part=L0053) | assembly, manufacturer evidence |
+| YAGEO [RC0603FR-072K2L](/docs/prototype/?component=RC0603FR-072K2L) | 0603 | JLCPCB C114662 | [P001-Core · L0021](/docs/prototype/p001/?variant=Core&part=L0021) | assembly |
+| YAGEO [RC0603FR-072M49L](/docs/prototype/?component=RC0603FR-072M49L) | 0603 | JLCPCB C482797 | [P026-Core · L0064](/docs/prototype/p026/?variant=Core&part=L0064) | assembly |
+| YAGEO [RC0603FR-0737K4L](/docs/prototype/?component=RC0603FR-0737K4L) | 0603 | JLCPCB C163425 | [P003-Core · L0058](/docs/prototype/p003/?variant=Core&part=L0058) | assembly |
+| YAGEO [RC0603FR-07470RL](/docs/prototype/?component=RC0603FR-07470RL) | 0603 | LCSC C114669 | [P031-Core · L0063](/docs/prototype/p031/?variant=Core&part=L0063) | assembly, manufacturer evidence |
+| YAGEO [RC0603FR-07470RL](/docs/prototype/?component=RC0603FR-07470RL) | 0603 | JLCPCB C114669 | [P026-Core · L0068](/docs/prototype/p026/?variant=Core&part=L0068) | assembly |
+| YAGEO [RC0603FR-0748K7L](/docs/prototype/?component=RC0603FR-0748K7L) | 0603 | JLCPCB C165749 | [P001-Core · L0046](/docs/prototype/p001/?variant=Core&part=L0046) | assembly |
+| YAGEO [RC0603FR-07499KL](/docs/prototype/?component=RC0603FR-07499KL) | 0603 | JLCPCB C131054 | [P026-Core · L0066](/docs/prototype/p026/?variant=Core&part=L0066) | assembly |
+| YAGEO [RC0603FR-07499KL](/docs/prototype/?component=RC0603FR-07499KL) | 0603 | LCSC C131054 | [P031-Core · L0055](/docs/prototype/p031/?variant=Core&part=L0055) | assembly, manufacturer evidence |
+| YAGEO [RC0603FR-07499RL](/docs/prototype/?component=RC0603FR-07499RL) | 0603 | LCSC C137714 | [P032-Core · L0042](/docs/prototype/p032/?variant=Core&part=L0042) | assembly, manufacturer evidence |
+| YAGEO [RC0603FR-07499RL](/docs/prototype/?component=RC0603FR-07499RL) | 0603 | JLCPCB C137714 | [P022-Core · L0049](/docs/prototype/p022/?variant=Core&part=L0049) | application, assembly, manufacturer evidence |
+| YAGEO [RC0603FR-074K7L](/docs/prototype/?component=RC0603FR-074K7L) | 0603 | JLCPCB C99782 | [P001-Core · L0029](/docs/prototype/p001/?variant=Core&part=L0029) | assembly, divider ratio |
+| YAGEO [RC0603FR-078K2L](/docs/prototype/?component=RC0603FR-078K2L) | 0603 | JLCPCB C114637 | [P097-Core · L0069](/docs/prototype/p097/?variant=Core&part=L0069) | assembly |
+| YAGEO [RC1206FR-7W1K5L](/docs/prototype/?component=RC1206FR-7W1K5L) | 1206 | JLCPCB C4049550 | [P001-Core · L0031](/docs/prototype/p001/?variant=Core&part=L0031) | assembly, repetitive pulse |
+| YAGEO [RT0603BRD07100KL](/docs/prototype/?component=RT0603BRD07100KL) | 0603 | JLCPCB C122538 | [P001-Core · L0032](/docs/prototype/p001/?variant=Core&part=L0032) | assembly |
+| YAGEO [RT0603BRD0710KL](/docs/prototype/?component=RT0603BRD0710KL) | 0603 | JLCPCB C95204 | [P061-A · L0120](/docs/prototype/p061/?variant=A&part=L0120) | assembly |
+| YAGEO [RT0603BRD071K5L](/docs/prototype/?component=RT0603BRD071K5L) | 0603 | JLCPCB C705741 | [P026-Core · L0059](/docs/prototype/p026/?variant=Core&part=L0059) | assembly |
+| YAGEO [RT0603BRD071K5L](/docs/prototype/?component=RT0603BRD071K5L) | 0603 | LCSC C705741 | [P031-Core · L0048](/docs/prototype/p031/?variant=Core&part=L0048) | assembly, manufacturer evidence |
+| YAGEO [RT0603BRD071KL](/docs/prototype/?component=RT0603BRD071KL) | 0603 | JLCPCB C110776 | [P001-Core · L0051](/docs/prototype/p001/?variant=Core&part=L0051) | assembly |
+| YAGEO [RT0603BRD073K01L](/docs/prototype/?component=RT0603BRD073K01L) | 0603 | JLCPCB C705772 | [P001-Core · L0050](/docs/prototype/p001/?variant=Core&part=L0050) | assembly |
+| YAGEO [RT0603BRD0751KL](/docs/prototype/?component=RT0603BRD0751KL) | 0603 | JLCPCB C861458 | [P001-Core · L0017](/docs/prototype/p001/?variant=Core&part=L0017) | assembly |
+| YAGEO [RT0603BRD075K76L](/docs/prototype/?component=RT0603BRD075K76L) | 0603 | JLCPCB C861489 | [P026-Core · L0058](/docs/prototype/p026/?variant=Core&part=L0058) | assembly |
+| YAGEO [RT0603BRD075K76L](/docs/prototype/?component=RT0603BRD075K76L) | 0603 | LCSC C861489 | [P031-Core · L0047](/docs/prototype/p031/?variant=Core&part=L0047) | assembly, manufacturer evidence |
+| hanxia [HX PZ2.54-1x3P TP-YQ](/docs/prototype/?component=HX%20PZ2.54-1x3P%20TP-YQ) | 1x3 pin header, 2.54 mm, staggered SMD feet, vertical | JLCPCB C41417360 | [P001-Core · L0034](/docs/prototype/p001/?variant=Core&part=L0034) | assembly, manufacturer evidence |

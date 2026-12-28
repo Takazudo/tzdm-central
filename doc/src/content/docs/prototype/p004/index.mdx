@@ -1,0 +1,316 @@
+---
+title: "P004 · Interval Stair"
+description: "Tilt the third interval until successive laps drift upward. Reverse at the ceiling."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P065 · Pitch Mirror](/docs/prototype/p065/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P004-Core
+
+Tilt the third interval until successive laps drift upward. Reverse at the ceiling.
+
+Set HOME and SPAN once. Read their red caps for the origin and available range. Hold INC2 steady while returning INC3 to its click. Watch LAP on a separate pulse indicator.
+
+Choose Core to hear the net transposition of a loop. A replaces the ceiling with a restart voltage, changing that musical effect.
+
+[Compact · 8 HP](/prototype-data/P004-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P004-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P004-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P004-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P004-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P004-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P004-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P004-Core-Play-print.svg)
+
+Preferred front · Compact. 173 proposed fitted parts. [Expanded CSV](/prototype-data/P004-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P004-Core.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Provide precision reference on engine
+- **Read CLK, RESET, HOME, SPAN, INC1, INC2, INC3** · Ground empty tips, buffer wipers and resolve gate levels
+- **Phase the accumulator and wrap the decoder** · ≤100 Hz, ≥1 ms high and low. Read 262 µs, gap 7 µs, copy 262 µs. EDGE and LAP about 700 µs each.
+- **Trial the addition and store only the bounded value** · INC tracks run between −SPAN and SPAN. Add selected interval to CV, sample trial, choose the corresponding rail at ≤0 or ≥5 V, otherwise trial. At equality allow comparator uncertainty. EDGE tests each proposal including repeated outward steps. End copy advances CD4017. Q3 triggers a stretched reset to Q0. The next addition uses the actual clamped CV, never a hidden overrun.
+- **Drive CV, EDGE, LAP** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P004-Core with the other versions](/docs/prototype/p004/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · A tiny signed mismatch transposes a whole lap without another clock.
+
+**Risk** · The stored state retains excess voltage beyond the rail.
+
+**Cable path** · In Compact let the clock and reset leads drop between the output names. On Play keep timing left and take all three red nuts straight down in one row.
+
+**Next rehearsal** · Patch CLK, LAP and both neighboring modules. Find INC3 by touch and return it to centre five times. Reject any movement of INC2 or SPAN, especially with SPAN at mid travel.
+
+#### P004-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOME, SPAN, INC1, INC2, INC3<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>EDGE, LAP<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>negSpan<small>pot drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>read, copy, STOP<small>5 V phases</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>low, high<small>5 V limit flags</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>window<small>5 V limit selection</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>step1…3<small>5 V one-hot</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V, +REF | path.VCC, VEE, GND, 5V, +REF | VCC, VEE, GND, 5V, +REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | gate 5 V |
+| hands.RESET | time.RESET | RESET | gate 5 V |
+| hands.HOME | path.HOME | HOME | control or CV |
+| hands.SPAN | path.SPAN | SPAN | control or CV |
+| hands.INC1 | path.INC1 | INC1 | control or CV |
+| hands.INC2 | path.INC2 | INC2 | control or CV |
+| hands.INC3 | path.INC3 | INC3 | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.EDGE | send.EDGE | EDGE | logic |
+| time.LAP | send.LAP | LAP | logic |
+| path.negSpan | hands.negSpan | negSpan | pot drive |
+| time.read, copy, STOP | path.read, copy, STOP | read, copy, STOP | 5 V phases |
+| path.low, high | time.low, high | low, high | 5 V limit flags |
+| time.window | path.window | window | 5 V limit selection |
+| time.step1…3 | path.step1…3 | step1…3 | 5 V one-hot |
+
+#### P004-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **After four** · 2 + 0.5 − 0.25 + 0 + 0.5 = 2.75 V. 50 Hz and calibrated increments
+- **Trial and reset resistor peak screen** · 24² / 1485 = 0.388 W. Full rail reversal envelope, zero switch resistance. Pulse qualification open
+- **Trial 0.1% acquisition** · ln(1000) × (1515 + 350) × 10.5 nF = 135.3 µs. Upper RC estimate rounded up before amplifier recovery
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 2 × 0.625 + 0 × 0.063 + 0.1 + 0 + 1 = 2.35 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 2 × 1.13 + 1.62 + 2 = 12.88 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 42.15 + 4.62 + 2.35 + 1.2 + 12.88 + 0 + 0 + 2 + 6 = 71.2 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 42.15 + 0 + 8 = 50.15 mA. Amplifiers and switches, OTA and return allowance
+
+### P004-A
+
+Turn a ceiling strike into the start of another climb without restarting the interval order.
+
+Set the red HOME and SPAN faders to 2 and 4 V. Hold HOME and select HOME on REHOME. Turn the first increment fully positive and the next slightly below centre to −0.25 V. Watch the third tick as the phrase comes round.
+
+Choose A to turn the ceiling into a repeat point. Core can stay at the rail for several beats before the walk turns around.
+
+[Compact · 8 HP](/prototype-data/P004-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P004-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P004-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P004-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P004-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P004-A-Play-plugged.svg) · [Cutouts](/prototype-data/P004-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P004-A-Play-print.svg)
+
+Preferred front · Compact. 184 proposed fitted parts. [Expanded CSV](/prototype-data/P004-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P004-A.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Provide precision reference on engine
+- **Read CLK, RESET, HOME, SPAN, INC1, INC2, INC3, REHOME** · Ground empty tips, buffer wipers and resolve gate levels
+- **Phase the accumulator and wrap the decoder** · ≤100 Hz, ≥1 ms high and low. Read 262 µs, gap 7 µs, copy 262 µs. EDGE and LAP about 700 µs each.
+- **Trial the addition and store only the bounded value** · INC tracks run between −SPAN and SPAN. Add selected interval to CV, sample trial, choose the corresponding rail at ≤0 or ≥5 V, otherwise trial. At equality allow comparator uncertainty. EDGE tests each proposal including repeated outward steps. End copy advances CD4017. Q3 triggers a stretched reset to Q0. REHOME replaces either rail with HOME on that same copy. EDGE remains visible and the interval order continues. Keep switch stable 30 ms before a boundary.
+- **Drive CV, EDGE, LAP** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P004-A with the other versions](/docs/prototype/p004/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Returning at the rail turns accumulated error into a repeatable hook.
+
+**Risk** · The boundary comparator releases before HOME has been captured.
+
+**Cable path** · On Compact take CLK and RESET down between the three lower red names. On Play patch timing at the lower left and drop EDGE and LAP below the step bank so neither crosses a click.
+
+**Next rehearsal** · Patch CLK, LAP and EDGE. Brace INC2, return INC3 to its click five times in both modes and reach REHOME without moving HOME. Reject a hidden sign, a bumped lever or retriggered interval one.
+
+#### P004-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>REHOMEFilter<small>switch</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOME, SPAN, INC1, INC2, INC3<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>EDGE, LAP<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>negSpan<small>pot drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>read, copy, STOP<small>5 V phases</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>low, high<small>5 V limit flags</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>window, home override<small>5 V limit selection</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>step1…3<small>5 V one-hot</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V, +REF | path.VCC, VEE, GND, 5V, +REF | VCC, VEE, GND, 5V, +REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | gate 5 V |
+| hands.RESET | time.RESET | RESET | gate 5 V |
+| hands.REHOMEFilter | time.REHOMEFilter | REHOMEFilter | switch |
+| hands.HOME | path.HOME | HOME | control or CV |
+| hands.SPAN | path.SPAN | SPAN | control or CV |
+| hands.INC1 | path.INC1 | INC1 | control or CV |
+| hands.INC2 | path.INC2 | INC2 | control or CV |
+| hands.INC3 | path.INC3 | INC3 | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.EDGE | send.EDGE | EDGE | logic |
+| time.LAP | send.LAP | LAP | logic |
+| path.negSpan | hands.negSpan | negSpan | pot drive |
+| time.read, copy, STOP | path.read, copy, STOP | read, copy, STOP | 5 V phases |
+| path.low, high | time.low, high | low, high | 5 V limit flags |
+| time.window, home override | path.window, home override | window, home override | 5 V limit selection |
+| time.step1…3 | path.step1…3 | step1…3 | 5 V one-hot |
+
+#### P004-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Boundary excess** · 2 + 4 − 5 = 1 V. Upper comparator selects home
+- **Trial and reset resistor peak screen** · 24² / 1485 = 0.388 W. Full rail reversal envelope, zero switch resistance. Pulse qualification open
+- **Trial 0.1% acquisition** · ln(1000) × (1515 + 350) × 10.5 nF = 135.3 µs. Upper RC estimate rounded up before amplifier recovery
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 2 × 0.625 + 0 × 0.063 + 0.1 + 0 + 1 = 2.35 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 2 × 1.13 + 2.16 + 2 = 13.42 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 42.15 + 4.62 + 2.35 + 1.2 + 13.42 + 0 + 0 + 2 + 6 = 71.74 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 42.15 + 0 + 8 = 50.15 mA. Amplifiers and switches, OTA and return allowance
+
+### P004-B
+
+Let another player oppose the first interval with a signed auxiliary voltage.
+
+Set HOME to 2 V and the first increment to +0.5 V. While one hand centres INC3, let the other ride DEPTH. The red caps describe origin and span. Read signed values from the pointers.
+
+Keep B for two-player changes of direction. Core can change the repeating intervals but offers no per-clock external contribution.
+
+[Compact · 8 HP](/prototype-data/P004-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P004-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P004-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P004-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P004-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P004-B-Play-plugged.svg) · [Cutouts](/prototype-data/P004-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P004-B-Play-print.svg)
+
+Preferred front · Compact. 184 proposed fitted parts. [Expanded CSV](/prototype-data/P004-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P004-B.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Provide precision reference on engine
+- **Read CLK, RESET, HOME, SPAN, INC1, INC2, INC3, ADD, DEPTH** · Ground empty tips, buffer wipers and resolve gate levels
+- **Phase the accumulator and wrap the decoder** · ≤100 Hz, ≥1 ms high and low. Read 262 µs, gap 7 µs, copy 262 µs. EDGE and LAP about 700 µs each.
+- **Trial the addition and store only the bounded value** · INC tracks run between −SPAN and SPAN. Add selected interval to CV, sample trial, choose the corresponding rail at ≤0 or ≥5 V, otherwise trial. At equality allow comparator uncertainty. EDGE tests each proposal including repeated outward steps. End copy advances CD4017. Q3 triggers a stretched reset to Q0. Drive the detented DEPTH ends with −ADD and ADD. Sum its buffered wiper with the selected interval before limiting. A grounded empty jack contributes zero at any setting.
+- **Drive CV, EDGE, LAP** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P004-B with the other versions](/docs/prototype/p004/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Invite a second hand once centre errors can be separated from intended drift.
+
+**Risk** · Centre offset accumulates even with the detent engaged.
+
+**Cable path** · Compact offsets the lower three red jacks from the input row. Drop ADD between EDGE and CV. On Play take the steering cable down at far right, away from the two timing plugs.
+
+**Next rehearsal** · Loop CLK and LAP with ADD patched. Return INC3 to zero five times while another hand sweeps DEPTH. Reject contact with INC2, a snag at ADD or loss of either centre mark.
+
+#### P004-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOME, SPAN, INC1, INC2, INC3, DEPTH, ADD<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>EDGE, LAP<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>negSpan, negAdd<small>pot drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>read, copy, STOP<small>5 V phases</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>low, high<small>5 V limit flags</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>window<small>5 V limit selection</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>step1…3<small>5 V one-hot</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V, +REF | path.VCC, VEE, GND, 5V, +REF | VCC, VEE, GND, 5V, +REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | gate 5 V |
+| hands.RESET | time.RESET | RESET | gate 5 V |
+| hands.HOME | path.HOME | HOME | control or CV |
+| hands.SPAN | path.SPAN | SPAN | control or CV |
+| hands.INC1 | path.INC1 | INC1 | control or CV |
+| hands.INC2 | path.INC2 | INC2 | control or CV |
+| hands.INC3 | path.INC3 | INC3 | control or CV |
+| hands.DEPTH | path.DEPTH | DEPTH | control or CV |
+| hands.ADD | path.ADD | ADD | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.EDGE | send.EDGE | EDGE | logic |
+| time.LAP | send.LAP | LAP | logic |
+| path.negSpan | hands.negSpan | negSpan | pot drive |
+| path.negAdd | hands.negAdd | negAdd | pot drive |
+| time.read, copy, STOP | path.read, copy, STOP | read, copy, STOP | 5 V phases |
+| path.low, high | time.low, high | low, high | 5 V limit flags |
+| time.window | path.window | window | 5 V limit selection |
+| time.step1…3 | path.step1…3 | step1…3 | 5 V one-hot |
+
+#### P004-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Signed contribution** · 2 × (2 × 0.25 − 1) = -1 V. Quarter-turn linear depth
+- **Trial and reset resistor peak screen** · 24² / 1485 = 0.388 W. Full rail reversal envelope, zero switch resistance. Pulse qualification open
+- **Trial 0.1% acquisition** · ln(1000) × (1515 + 350) × 10.5 nF = 135.3 µs. Upper RC estimate rounded up before amplifier recovery
+- **Reachable trial reversal** · (0 + 5 + 2) − (0 − 5 − 2) = 14 V. Ideal continuous controls, previous trial low and committed CV zero
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 2 × 0.625 + 0 × 0.063 + 0.1 + 0 + 1 = 2.35 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 2 × 1.13 + 1.62 + 2 = 12.88 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 42.15 + 4.62 + 2.35 + 1.2 + 12.88 + 0 + 0 + 2 + 6 = 71.2 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 42.15 + 0 + 8 = 50.15 mA. Amplifiers and switches, OTA and return allowance

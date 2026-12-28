@@ -1,0 +1,345 @@
+---
+title: "P078 · Grain Spill"
+description: "Strike once at minimum LOAD, then repeat with eight grains. Move EMPTY up as the second handful spills."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P033 · Crackle Field](/docs/prototype/p033/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P078-Core
+
+Strike once at minimum LOAD, then repeat with eight grains. Move EMPTY up as the second handful spills.
+
+Set TONE and WIDTH once. Pin GRAIN low with one finger while LOAD rises and EMPTY falls. Reverse EMPTY after the next HIT. LOAD is read at entry, EMPTY at subsequent bounces.
+
+Keep Core for learning how population and loss differ before adding CUP. At high density a single TICK can cover coincident events. Listen for a buzz in RAIN instead of counting grains by pulses.
+
+[Compact · 7 HP](/prototype-data/P078-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P078-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P078-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P078-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P078-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P078-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P078-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P078-Core-Play-print.svg)
+
+Preferred front · Compact. 182 proposed fitted parts. [Expanded CSV](/prototype-data/P078-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P078-Core.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Schedule a bounded independent lifetime per grain** · GP8 PWM, GP9 marker
+- **Convert collisions into a coloured pulse train** · Smooth the PWM stream, reject DC and translate TICK to a patch pulse.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P078-Core with the other versions](/docs/prototype/p078/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A cluster of independent hits needs a clear upper event budget.
+
+**Risk** · Timer collisions could serialize voices, steal energy or keep a grain alive indefinitely.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → SHAKE → RAIN → TICK.
+
+**Next rehearsal** · Patch SHAKE and TICK as well as HIT and RAIN. Fail if the held GRAIN blocks either stroke, if SHAKE revives spent grains or if a new event occurs two seconds after entry.
+
+#### P078-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>GP8 PWM, GP9 marker<small>digital 3V2</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TONE, WIDTH, GND, LOAD, EMPTY, GND, GRAIN, GND<small>buffered track</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SHAKE, GND<small>buffered input</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RAIN, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TICK, GND<small>pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.GP8 PWM, GP9 marker | path.GP8 PWM, GP9 marker | GP8 PWM, GP9 marker | digital 3V2 |
+| hands.TONE | time.TONE | TONE | buffered track |
+| hands.WIDTH | time.WIDTH | WIDTH | buffered track |
+| hands.GND | time.GND | GND | buffered track |
+| hands.LOAD | time.LOAD | LOAD | buffered track |
+| hands.EMPTY | time.EMPTY | EMPTY | buffered track |
+| hands.GND | time.GND | GND | buffered track |
+| hands.GRAIN | time.GRAIN | GRAIN | buffered track |
+| hands.GND | time.GND | GND | buffered track |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.SHAKE | time.SHAKE | SHAKE | buffered input |
+| hands.GND | time.GND | GND | buffered input |
+| path.RAIN | send.RAIN | RAIN | audio |
+| path.GND | send.GND | GND | audio |
+| path.TICK | send.TICK | TICK | pulse |
+| path.GND | send.GND | GND | pulse |
+
+#### P078-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **ADC settling** · 6.91 × 5 kΩ × 10 nF = 345.5 µs. Track step to 0.1%, ideal bucket. Leave 1 ms before accepting a new setting
+- **SHAKE conversion** · 4 V × 0.5 × 4096 / 3.2 = 2560 codes. 12 nominal bits. One input code represents 1.5625 mV
+- **Carrier rejection** · 20 log10(1 + (2π × 375000 × 10 µs)²) = 54.904077 dB. Two independent 10 kΩ × 1 nF poles. Check AM sidebands and aliases
+- **Third collision energy** · 0.8² = 0.64 relative. EMPTY halfway, first energy unity.
+- **Busy frame** · 96 MHz / 31.25 kHz − 8 × 240 − 640 = 512 cycles. Reserve 240 cycles per active slot and 640 for I/O and clipping. Deadline must survive all simultaneous events
+- **Click duration** · (8 + 48 × 0.25) / 31250 = 0.64 ms. GRAIN at one quarter. No change in timer intervals
+- **Dual supply packages** · 6 × 2 + 4 + 8 × 0 + .1 × 0 + 5 × 0 = 16.0 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 2 + 1.2 = 3.201 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 5.020 + 9 = 14.02 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 14.020 × .0505 = 10.59199 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 14.020 = 69.3476 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Processor rack allowance** · 4.5 × 65 / (11.3 × .8) + 4 = 36.356195 mA. 65 mA including I/O and divider at converter output, 80% target efficiency plus reserve
+- **Positive rail** · 16 + 0.8 + 3.201 + 1.2 + 6.93 + 14.02 + 36.35619 + 6 = 84.507195 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 16 + 8 = 24.0 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 84.50719 = 11.492805 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve
+
+### P078-A
+
+Play two equal handfuls at mid EMPTY. Flip CUP before the second and count how long faint collisions continue.
+
+Fix TONE and WIDTH, check the CUP legend and hold GRAIN low. Move LOAD and EMPTY in opposition, settle LOAD before the hit and add a brief SHAKE as the tail thins.
+
+Use A for a fuller scatter at a fixed loss setting. Core dissipates the entire decrement. The hard time limit may cut off the contrast when loss is already low.
+
+[Compact · 7 HP](/prototype-data/P078-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P078-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P078-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P078-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P078-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P078-A-Play-plugged.svg) · [Cutouts](/prototype-data/P078-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P078-A-Play-print.svg)
+
+Preferred front · Compact. 189 proposed fitted parts. [Expanded CSV](/prototype-data/P078-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P078-A.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Schedule a bounded independent lifetime per grain** · GP8 PWM, GP9 marker
+- **Convert collisions into a coloured pulse train** · Smooth the PWM stream, reject DC and translate TICK to a patch pulse.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P078-A with the other versions](/docs/prototype/p078/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Recirculation can hide runaway density even with an elapsed-time bound.
+
+**Risk** · Repeated refunds could bypass the hard deadline.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → SHAKE → RAIN → TICK.
+
+**Next rehearsal** · With SHAKE and TICK occupied, reject a change of CUP during the two strokes or any collision after the two-second ceiling. Compare matched dry and returned tails for runaway energy.
+
+#### P078-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>GP8 PWM, GP9 marker<small>digital 3V2</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TONE, WIDTH, GND, LOAD, EMPTY, GND, GRAIN, GND<small>buffered track</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SHAKE, GND<small>buffered input</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RAIN, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TICK, GND<small>pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CUP, GND<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.GP8 PWM, GP9 marker | path.GP8 PWM, GP9 marker | GP8 PWM, GP9 marker | digital 3V2 |
+| time.3V2 | hands.3V2 | 3V2 | supply |
+| time.GND | hands.GND | GND | supply |
+| hands.TONE | time.TONE | TONE | buffered track |
+| hands.WIDTH | time.WIDTH | WIDTH | buffered track |
+| hands.GND | time.GND | GND | buffered track |
+| hands.LOAD | time.LOAD | LOAD | buffered track |
+| hands.EMPTY | time.EMPTY | EMPTY | buffered track |
+| hands.GND | time.GND | GND | buffered track |
+| hands.GRAIN | time.GRAIN | GRAIN | buffered track |
+| hands.GND | time.GND | GND | buffered track |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.SHAKE | time.SHAKE | SHAKE | buffered input |
+| hands.GND | time.GND | GND | buffered input |
+| path.RAIN | send.RAIN | RAIN | audio |
+| path.GND | send.GND | GND | audio |
+| path.TICK | send.TICK | TICK | pulse |
+| path.GND | send.GND | GND | pulse |
+| hands.CUP | time.CUP | CUP | contact |
+| hands.GND | time.GND | GND | contact |
+
+#### P078-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **ADC settling** · 6.91 × 5 kΩ × 10 nF = 345.5 µs. Track step to 0.1%, ideal bucket. Leave 1 ms before accepting a new setting
+- **SHAKE conversion** · 4 V × 0.5 × 4096 / 3.2 = 2560 codes. 12 nominal bits. One input code represents 1.5625 mV
+- **Carrier rejection** · 20 log10(1 + (2π × 375000 × 10 µs)²) = 54.904077 dB. Two independent 10 kΩ × 1 nF poles. Check AM sidebands and aliases
+- **Third collision energy** · 0.85² = 0.7225 relative. EMPTY halfway, first energy unity. CUP enabled.
+- **Busy frame** · 96 MHz / 31.25 kHz − 8 × 240 − 640 = 512 cycles. Reserve 240 cycles per active slot and 640 for I/O and clipping. Deadline must survive all simultaneous events
+- **Click duration** · (8 + 48 × 0.25) / 31250 = 0.64 ms. GRAIN at one quarter. No change in timer intervals
+- **Dual supply packages** · 6 × 2 + 4 + 8 × 0 + .1 × 0 + 5 × 0 = 16.0 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 2 + 1.2 = 3.201 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 5.020 + 9 = 14.02 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 14.020 × .0505 = 10.59199 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 14.020 = 69.3476 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Processor rack allowance** · 4.5 × 65 / (11.3 × .8) + 4 = 36.356195 mA. 65 mA including I/O and divider at converter output, 80% target efficiency plus reserve
+- **Positive rail** · 16 + 0.8 + 3.201 + 1.2 + 6.93 + 14.02 + 36.35619 + 6 = 84.507195 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 16 + 8 = 24.0 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 84.50719 = 11.492805 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve
+
+### P078-B
+
+Feed a rising envelope to SIZE at fixed SHAKE and LOAD. Listen for longer clicks over the same rhythm.
+
+Set WIDTH and TONE, lower GRAIN and hold it down. Counter-move LOAD and EMPTY, then settle both and compare two SIZE values. Watch the GRAIN lamp stay at its manual setting.
+
+Choose B to animate the grain length over a steady pattern. A changes the energy history. Merged clicks could sound like an increased population even with identical timestamps.
+
+[Compact · 7 HP](/prototype-data/P078-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P078-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P078-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P078-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P078-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P078-B-Play-plugged.svg) · [Cutouts](/prototype-data/P078-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P078-B-Play-print.svg)
+
+Preferred front · Compact. 190 proposed fitted parts. [Expanded CSV](/prototype-data/P078-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P078-B.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Schedule a bounded independent lifetime per grain** · GP8 PWM, GP9 marker
+- **Convert collisions into a coloured pulse train** · Smooth the PWM stream, reject DC and translate TICK to a patch pulse.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P078-B with the other versions](/docs/prototype/p078/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Modulating click length deserves a check for overlapping attacks.
+
+**Risk** · Long impulses might move future deadlines or obscure TICK.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → SIZE → SHAKE → RAIN → TICK.
+
+**Next rehearsal** · With all five leads hanging, reject contact between the SIZE lead and a held cap. Compare matched runs. Any shifted TICK or extra event when only SIZE changes defeats the patch.
+
+#### P078-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>GP8 PWM, GP9 marker<small>digital 3V2</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TONE, WIDTH, GND, LOAD, EMPTY, GND, GRAIN, GND<small>buffered track</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SHAKE, SIZE, GND<small>buffered input</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RAIN, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TICK, GND<small>pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.GP8 PWM, GP9 marker | path.GP8 PWM, GP9 marker | GP8 PWM, GP9 marker | digital 3V2 |
+| hands.TONE | time.TONE | TONE | buffered track |
+| hands.WIDTH | time.WIDTH | WIDTH | buffered track |
+| hands.GND | time.GND | GND | buffered track |
+| hands.LOAD | time.LOAD | LOAD | buffered track |
+| hands.EMPTY | time.EMPTY | EMPTY | buffered track |
+| hands.GND | time.GND | GND | buffered track |
+| hands.GRAIN | time.GRAIN | GRAIN | buffered track |
+| hands.GND | time.GND | GND | buffered track |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.SHAKE | time.SHAKE | SHAKE | buffered input |
+| hands.SIZE | time.SIZE | SIZE | buffered input |
+| hands.GND | time.GND | GND | buffered input |
+| path.RAIN | send.RAIN | RAIN | audio |
+| path.GND | send.GND | GND | audio |
+| path.TICK | send.TICK | TICK | pulse |
+| path.GND | send.GND | GND | pulse |
+
+#### P078-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **ADC settling** · 6.91 × 5 kΩ × 10 nF = 345.5 µs. Track step to 0.1%, ideal bucket. Leave 1 ms before accepting a new setting
+- **SHAKE conversion** · 4 V × 0.5 × 4096 / 3.2 = 2560 codes. 12 nominal bits. One input code represents 1.5625 mV
+- **Carrier rejection** · 20 log10(1 + (2π × 375000 × 10 µs)²) = 54.904077 dB. Two independent 10 kΩ × 1 nF poles. Check AM sidebands and aliases
+- **Third collision energy** · 0.8² = 0.64 relative. EMPTY halfway, first energy unity.
+- **Busy frame** · 96 MHz / 31.25 kHz − 8 × 240 − 640 = 512 cycles. Reserve 240 cycles per active slot and 640 for I/O and clipping. Deadline must survive all simultaneous events
+- **Click duration** · (8 + 48 × 0.75) / 31250 = 1.408 ms. GRAIN at one quarter with SIZE at +2.5 V. No change in timer intervals
+- **Dual supply packages** · 6 × 2 + 4 + 8 × 0 + .1 × 0 + 5 × 0 = 16.0 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 2 + 1.2 = 3.201 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 5.020 + 9 = 14.02 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 14.020 × .0505 = 10.59199 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 14.020 = 69.3476 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Processor rack allowance** · 4.5 × 65 / (11.3 × .8) + 4 = 36.356195 mA. 65 mA including I/O and divider at converter output, 80% target efficiency plus reserve
+- **Positive rail** · 16 + 0.8 + 3.201 + 1.2 + 6.93 + 14.02 + 36.35619 + 6 = 84.507195 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 16 + 8 = 24.0 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 84.50719 = 11.492805 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve

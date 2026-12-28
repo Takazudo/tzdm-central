@@ -1,0 +1,306 @@
+---
+title: "P026 · Alternating Sync Duet"
+description: "Hold ROOT at 110 Hz. Pull RATIOA up and RATIOB down, then move BLEND through centre. Listen for a repeating two-cycle accent. Select ALL to remove that alternation."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P030 · Mutual Pull Drone](/docs/prototype/p030/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P026-Core
+
+Hold ROOT at 110 Hz. Pull RATIOA up and RATIOB down, then move BLEND through centre. Listen for a repeating two-cycle accent. Select ALL to remove that alternation.
+
+Listen to PAIR over a 110 Hz ROOT. Select ALT, raise RATIOA and lower RATIOB to unequal non-integer ratios. Fade from A to B and stop halfway. Compare the rough two-cycle pulse with ALL.
+
+Lead with the dry duet. Check for an 18.18 ms reset interval per voice in ALT before interpreting the undertone.
+
+[Compact · 9 HP](/prototype-data/P026-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P026-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P026-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P026-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P026-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P026-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P026-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P026-Core-Play-print.svg)
+
+Preferred front · Compact. 254 proposed fitted parts. [Expanded CSV](/prototype-data/P026-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P026-Core.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read FREQ, TUNE, BOTH, RATIOA, RATIOB, BLEND, PITCH, A-CV, B-CV** · Buffer jacks and tracks. Meter physical travel separately.
+- **Commit pair assignments** · Delay the root wrap until the sampled controls settle
+- **Generate three pitches** · Sum currents into pin 15 on all three cores. Steer pin 6 on the two slaves and crossfade the buffered triangles.
+- **Drive ROOT, A, B, PAIR** · Drive one cable per jack
+
+[Compare P026-Core with the other versions](/docs/prototype/p026/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A two-cycle undertone needs stable alternation across pitch changes.
+
+**Risk** · An opposite-polarity tail at pin 6 can reset a voice twice.
+
+**Cable path** · Trace top to bottom, left to right within a row (ROOT / A / B / PAIR → PITCH / A-CV / B-CV). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Patch A-CV and B-CV. Cross the ratio hands to opposite stops, ease RATIOB back as BLEND rises and reject any accidental change of BOTH.
+
+#### P026-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BOTHFilter<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREQ, TUNE, RATIOA, RATIOB, BLEND, PITCH, A-CV, B-CV<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ROOT, A, B, PAIR<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>N5<small>regulated negative</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>Cycle<small>5 V collector, rising on saw wrap</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN21 to A, notN26 to B<small>steered positive reset</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.BOTHFilter | time.BOTHFilter | BOTHFilter | logic or RC sense |
+| hands.FREQ | path.FREQ | FREQ | buffered CV and audio |
+| hands.TUNE | path.TUNE | TUNE | buffered CV and audio |
+| hands.RATIOA | path.RATIOA | RATIOA | buffered CV and audio |
+| hands.RATIOB | path.RATIOB | RATIOB | buffered CV and audio |
+| hands.BLEND | path.BLEND | BLEND | buffered CV and audio |
+| hands.PITCH | path.PITCH | PITCH | buffered CV and audio |
+| hands.A-CV | path.A-CV | A-CV | buffered CV and audio |
+| hands.B-CV | path.B-CV | B-CV | buffered CV and audio |
+| path.ROOT | send.ROOT | ROOT | audio and monitor |
+| path.A | send.A | A | audio and monitor |
+| path.B | send.B | B | audio and monitor |
+| path.PAIR | send.PAIR | PAIR | audio and monitor |
+| rack.N5 | path.N5 | N5 | regulated negative |
+| path.Cycle | time.Cycle | Cycle | 5 V collector, rising on saw wrap |
+| time.notN21 to A | path.notN21 to A | notN21 to A | steered positive reset |
+| time.notN26 to B | path.notN26 to B | notN26 to B | steered positive reset |
+
+#### P026-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **A reset interval** · 2 × 1000 / 110 = 18.181818 ms. ALT, steady root
+- **Shared analog per rail** · 36 + 8 + 0 + 0.00 = 44.0 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 3 × 0.625 + 1 × 1.25 + 1 × 0.063 + 3 × 0.67 + 1 = 6.198 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 3 × 1.08 = 3.24 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 0 × 1.13 + 2 × 0.54 + 2 = 10.08 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 44.00 + 0.80 + 3 × 6.5 + 10.08 + 6.198 + 1.2 + 3.24 + 6 = 91.018 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 44.00 + 30 + 8 = 82.0 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (91.018 + 82.000) = 2076.216 mW. All input power as heat. Excludes shorts, inrush and external faults
+
+### P026-A
+
+Patch a gate across the third root wrap in ALT. Listen for A to drift through its turn while B keeps the fourth. Keep SKIP high to hear the following assignment return.
+
+With BLEND centred in ALT, send SKIP low for the first two ROOT wraps and high across the third and fourth. A should run free on three, B restart on four and A return on five even if high persists.
+
+Keep for deliberate gaps. Reject the rhythm if a held high repeats the omission. A short gate between samples can vanish.
+
+[Compact · 10 HP](/prototype-data/P026-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P026-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P026-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P026-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P026-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P026-A-Play-plugged.svg) · [Cutouts](/prototype-data/P026-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P026-A-Play-print.svg)
+
+Preferred front · Compact. 269 proposed fitted parts. [Expanded CSV](/prototype-data/P026-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P026-A.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read FREQ, TUNE, BOTH, RATIOA, RATIOB, BLEND, PITCH, A-CV, B-CV, SKIP** · Buffer jacks and tracks. Meter physical travel separately.
+- **Commit pair assignments** · Delay the root wrap until the sampled controls settle
+- **Generate three pitches** · Sum currents into pin 15 on all three cores. Steer pin 6 on the two slaves and crossfade the buffered triangles. Sample SKIP on Beat. Inhibit a low-to-high sample once, including both destinations in ALL. A sampled low re-arms it. A high at start cancels A.
+- **Drive ROOT, A, B, PAIR** · Drive one cable per jack
+
+[Compare P026-A with the other versions](/docs/prototype/p026/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Skipping one reset creates a solo without losing the other voice’s place.
+
+**Risk** · A level gate can accidentally delete several turns or change parity.
+
+**Cable path** · Trace top to bottom, left to right within a row (ROOT / A / B / PAIR → PITCH / A-CV / B-CV / SKIP). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Cable both ratio CVs and SKIP. Spread the ratios under a held gate, ride BLEND against B and return to the SKIP lead without brushing BOTH.
+
+#### P026-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BOTHFilter, SKIP<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREQ, TUNE, RATIOA, RATIOB, BLEND, PITCH, A-CV, B-CV<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ROOT, A, B, PAIR<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>N5<small>regulated negative</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>Cycle<small>5 V collector, rising on saw wrap</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN23 to A, notN28 to B<small>steered positive reset</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.BOTHFilter | time.BOTHFilter | BOTHFilter | logic or RC sense |
+| hands.SKIP | time.SKIP | SKIP | logic or RC sense |
+| hands.FREQ | path.FREQ | FREQ | buffered CV and audio |
+| hands.TUNE | path.TUNE | TUNE | buffered CV and audio |
+| hands.RATIOA | path.RATIOA | RATIOA | buffered CV and audio |
+| hands.RATIOB | path.RATIOB | RATIOB | buffered CV and audio |
+| hands.BLEND | path.BLEND | BLEND | buffered CV and audio |
+| hands.PITCH | path.PITCH | PITCH | buffered CV and audio |
+| hands.A-CV | path.A-CV | A-CV | buffered CV and audio |
+| hands.B-CV | path.B-CV | B-CV | buffered CV and audio |
+| path.ROOT | send.ROOT | ROOT | audio and monitor |
+| path.A | send.A | A | audio and monitor |
+| path.B | send.B | B | audio and monitor |
+| path.PAIR | send.PAIR | PAIR | audio and monitor |
+| rack.N5 | path.N5 | N5 | regulated negative |
+| path.Cycle | time.Cycle | Cycle | 5 V collector, rising on saw wrap |
+| time.notN23 to A | path.notN23 to A | notN23 to A | steered positive reset |
+| time.notN28 to B | path.notN28 to B | notN28 to B | steered positive reset |
+
+#### P026-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **A interval across skipped assignment** · 4 × 1000 / 110 = 36.363636 ms. ALT with one skipped A
+- **Shared analog per rail** · 36 + 8 + 0 + 0.00 = 44.0 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 3 × 0.625 + 1 × 1.25 + 1 × 0.063 + 3 × 0.67 + 1 = 6.198 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 3 × 1.08 = 3.24 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 1 × 1.13 + 2 × 0.54 + 2 = 11.21 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 44.00 + 1.60 + 3 × 6.5 + 11.21 + 6.198 + 1.2 + 3.24 + 6 = 92.948 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 44.00 + 30 + 8 = 82.0 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (92.948 + 82.000) = 2099.376 mW. All input power as heat. Excludes shorts, inrush and external faults
+
+### P026-B
+
+Set both voices above ROOT, patch oppositely moving A-CV and B-CV and lift CROSS. Compare the sidebands of A and B separately before bringing PAIR up.
+
+Keep ALT and a steady ROOT. Detune the two ratios above unison. Move A-CV and B-CV in opposition. Lift CROSS slowly and pan BLEND while comparing each triangle with PAIR.
+
+Keep as the abrasive option if both slopes recover at low CROSS. Check the negative FM peak before judging extremes.
+
+[Compact · 9 HP](/prototype-data/P026-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P026-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P026-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P026-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P026-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P026-B-Play-plugged.svg) · [Cutouts](/prototype-data/P026-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P026-B-Play-print.svg)
+
+Preferred front · Compact. 273 proposed fitted parts. [Expanded CSV](/prototype-data/P026-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P026-B.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read FREQ, TUNE, BOTH, RATIOA, RATIOB, BLEND, PITCH, A-CV, B-CV, CROSS** · Buffer jacks and tracks. Meter physical travel separately.
+- **Commit pair assignments** · Delay the root wrap until the sampled controls settle
+- **Generate three pitches** · Sum currents into pin 15 on all three cores. Steer pin 6 on the two slaves and crossfade the buffered triangles. Cross-feed centred triangles even in ALL. Turn CROSS down to recover nearly free slopes. BLEND never controls FM depth.
+- **Drive ROOT, A, B, PAIR** · Drive one cable per jack
+
+[Compare P026-B with the other versions](/docs/prototype/p026/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Cross modulation can mask whether the alternating reset itself works.
+
+**Risk** · Linear current reversal can stall one oscillator and conceal the sync pattern.
+
+**Cable path** · Trace top to bottom, left to right within a row (ROOT / A / B / PAIR → PITCH / A-CV / B-CV). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Patch both CVs. Take the ratios to opposite ends with BOTH fixed. Pin CROSS low, sweep BLEND, then reverse those two fingers. Reject if a neighbouring cap moves.
+
+#### P026-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BOTHFilter<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREQ, TUNE, RATIOA, RATIOB, BLEND, PITCH, A-CV, B-CV, CROSS<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ROOT, A, B, PAIR<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>N5<small>regulated negative</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>Cycle<small>5 V collector, rising on saw wrap</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notN21 to A, notN26 to B<small>steered positive reset</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.BOTHFilter | time.BOTHFilter | BOTHFilter | logic or RC sense |
+| hands.FREQ | path.FREQ | FREQ | buffered CV and audio |
+| hands.TUNE | path.TUNE | TUNE | buffered CV and audio |
+| hands.RATIOA | path.RATIOA | RATIOA | buffered CV and audio |
+| hands.RATIOB | path.RATIOB | RATIOB | buffered CV and audio |
+| hands.BLEND | path.BLEND | BLEND | buffered CV and audio |
+| hands.PITCH | path.PITCH | PITCH | buffered CV and audio |
+| hands.A-CV | path.A-CV | A-CV | buffered CV and audio |
+| hands.B-CV | path.B-CV | B-CV | buffered CV and audio |
+| hands.CROSS | path.CROSS | CROSS | buffered CV and audio |
+| path.ROOT | send.ROOT | ROOT | audio and monitor |
+| path.A | send.A | A | audio and monitor |
+| path.B | send.B | B | audio and monitor |
+| path.PAIR | send.PAIR | PAIR | audio and monitor |
+| rack.N5 | path.N5 | N5 | regulated negative |
+| path.Cycle | time.Cycle | Cycle | 5 V collector, rising on saw wrap |
+| time.notN21 to A | path.notN21 to A | notN21 to A | steered positive reset |
+| time.notN26 to B | path.notN26 to B | notN26 to B | steered positive reset |
+
+#### P026-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Peak linear fraction** · 100 × (11.3 / 6) / 1 MΩ ÷ (11.3 / 1.2 MΩ) = 20 percent. Ideal centred triangle at unity cell gain
+- **Shared analog per rail** · 36 + 8 + 0 + 0.00 = 44.0 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 4 × 0.625 + 1 × 1.25 + 1 × 0.063 + 3 × 0.67 + 1 = 6.823 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 4 × 1.08 = 4.32 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 0 × 1.13 + 2 × 0.54 + 2 = 10.08 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 44.00 + 0.80 + 3 × 6.5 + 10.08 + 6.823 + 1.2 + 4.32 + 6 = 92.723 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 44.00 + 30 + 8 = 82.0 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (92.723 + 82.000) = 2096.676 mW. All input power as heat. Excludes shorts, inrush and external faults
