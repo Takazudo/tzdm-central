@@ -8,11 +8,11 @@ Expect a 300 Hz beat independent of the internal right pitch. A second moving be
 
 **Red sliders** · LEAK, DRIVE. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Read DRIVE for multiplication and LEAK for the deliberately added high pair. Darkness cannot prove that the carriers cancel.
 
-**For the collection** · Take A over Core for playing against a second oscillator. Avoid it when a common tuning sweep must move both carriers together.
-
-[Signal flow and 10 front roles](../../C07/P034-A.md) · [Proposed parts](../../C07/P034-A-bom.md) · [Instance list](../../C07/P034-A.csv) · [Electrical limits](../../C07/engineering.md#p034)
+**Curation.** Take A over Core for playing against a second oscillator. Avoid it when a common tuning sweep must move both carriers together.
 
 ## Compare at equal height
+
+[Signal flow and 10 front roles](../../C07/P034-A.md) · [Proposed parts](../../C07/P034-A-bom.md) · [Instance list](../../C07/P034-A.csv) · [Electrical limits](../../C07/engineering.md#p034)
 
 Prefer Compact at 8 HP. ALT occupies the far right below DRIVE. Read RAW and DIFF through the gaps between three incoming leads. It saves 4 HP against Play and 2 HP against the 10 HP sketch. Play offers a different reach. ALT is the last black nut before RAW. Keep the substitution hand on the left and the trim hand on the right.
 

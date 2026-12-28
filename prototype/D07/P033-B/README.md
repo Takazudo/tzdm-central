@@ -8,11 +8,11 @@ PAIR sets the gap after the first close. REST starts only after the second close
 
 **Red sliders** · SPARKS, REST, WIDTH. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Glance at REST for the quiet setting and WIDTH for the open time. SPARKS shows a threshold command. Count events at TICKS.
 
-**For the collection** · Choose B over Core for a double attack with a single colour. Count groups separately from gates when comparing density.
-
-[Signal flow and 9 front roles](../../C07/P033-B.md) · [Proposed parts](../../C07/P033-B-bom.md) · [Instance list](../../C07/P033-B.csv) · [Electrical limits](../../C07/engineering.md#p033)
+**Curation.** Choose B over Core for a double attack with a single colour. Count groups separately from gates when comparing density.
 
 ## Compare at equal height
+
+[Signal flow and 9 front roles](../../C07/P033-B.md) · [Proposed parts](../../C07/P033-B-bom.md) · [Instance list](../../C07/P033-B.csv) · [Electrical limits](../../C07/engineering.md#p033)
 
 Prefer Compact at 8 HP. PAIR sits on the left below the detector. COLOR stays on the right below WIDTH. It saves 4 HP against Play and 4 HP against the 12 HP sketch. Play offers a different reach. The low PAIR dial is under the timing pair. COLOR is at the top of the opposite column.
 

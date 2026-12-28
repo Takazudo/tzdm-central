@@ -8,11 +8,11 @@ The DIV2 clock still cuts the deep pair on its low half. Expect roughly a quarte
 
 **Red sliders** · DIV2, DIV3, DIV5, DIV7, DRY, CHOP. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Read the relative heights of DIV2, DIV3, DIV5 and DIV7 against DRY. A lit bar can still be silent during clear or a missing clock.
 
-**For the collection** · Keep B for rhythmic subtraction below a steady high note. A would restart the whole low chord. Use Play if the stacked controls invite a wrong pull.
-
-[Signal flow and 13 front roles](../../C07/P031-B.md) · [Proposed parts](../../C07/P031-B-bom.md) · [Instance list](../../C07/P031-B.csv) · [Electrical limits](../../C07/engineering.md#p031)
+**Curation.** Keep B for rhythmic subtraction below a steady high note. A would restart the whole low chord. Use Play if the stacked controls invite a wrong pull.
 
 ## Compare at equal height
+
+[Signal flow and 13 front roles](../../C07/P031-B.md) · [Proposed parts](../../C07/P031-B-bom.md) · [Instance list](../../C07/P031-B.csv) · [Electrical limits](../../C07/engineering.md#p031)
 
 Prefer Compact at 12 HP. DRY starts 5 mm lower than the four registers and sits directly over CHOP. CV moves up between EXT and MIX to leave LOW left of the CHOP stroke. It saves 7 HP against Play and 6 HP against the 18 HP sketch. Play offers a different reach. CHOP drops below and to the right of DRY. The CV lead joins the left stack instead of emerging below the gate.
 

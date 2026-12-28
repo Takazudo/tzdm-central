@@ -8,11 +8,11 @@ Expect internal noise with the timing of the peaks. A sustained high level shoul
 
 **Red sliders** · SPARKS, REST, WIDTH. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Glance at REST for the quiet setting and WIDTH for the open time. SPARKS shows a threshold command. Count events at TICKS.
 
-**For the collection** · Prefer A to Core for following footsteps. Return to internal detection by unplugging SOURCE when peaks are too small.
-
-[Signal flow and 9 front roles](../../C07/P033-A.md) · [Proposed parts](../../C07/P033-A-bom.md) · [Instance list](../../C07/P033-A.csv) · [Electrical limits](../../C07/engineering.md#p033)
+**Curation.** Prefer A to Core for following footsteps. Return to internal detection by unplugging SOURCE when peaks are too small.
 
 ## Compare at equal height
+
+[Signal flow and 9 front roles](../../C07/P033-A.md) · [Proposed parts](../../C07/P033-A-bom.md) · [Instance list](../../C07/P033-A.csv) · [Electrical limits](../../C07/engineering.md#p033)
 
 Prefer Compact at 7 HP. SOURCE ends the upper socket row. Its rightward spacing leaves a window for GRAIN between two leads. It saves 5 HP against Play and 7 HP against the 14 HP sketch. Play offers a different reach. The long SOURCE name steps farther right than the other labels. It sits between the CVs and the two outputs.
 

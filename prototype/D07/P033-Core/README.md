@@ -8,11 +8,11 @@ The gaps should open before the bursts lengthen. Compare starts in equal windows
 
 **Red sliders** · SPARKS, REST, WIDTH. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Glance at REST for the quiet setting and WIDTH for the open time. SPARKS shows a threshold command. Count events at TICKS.
 
-**For the collection** · Choose Core for an independent bed of noise. A earns its extra socket when the performance must follow another rhythm.
-
-[Signal flow and 8 front roles](../../C07/P033-Core.md) · [Proposed parts](../../C07/P033-Core-bom.md) · [Instance list](../../C07/P033-Core.csv) · [Electrical limits](../../C07/engineering.md#p033)
+**Curation.** Choose Core for an independent bed of noise. A earns its extra socket when the performance must follow another rhythm.
 
 ## Compare at equal height
+
+[Signal flow and 8 front roles](../../C07/P033-Core.md) · [Proposed parts](../../C07/P033-Core-bom.md) · [Instance list](../../C07/P033-Core.csv) · [Electrical limits](../../C07/engineering.md#p033)
 
 Prefer Compact at 7 HP. The two CVs sit above offset outputs. Find COLOR just below WIDTH. It saves 5 HP against Play and 5 HP against the 12 HP sketch. Play offers a different reach. COLOR heads the right edge with a long drop to WIDTH. Leave the lower centre clear for the wrist.
 

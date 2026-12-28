@@ -73,11 +73,12 @@ def compare(circuit):
     for s in switches:
         text.extend([f"**{s['label']}** · {s['states'][0]} above, {s['states'][1]} below. "
                      "Verify the open and grounded positions on a sample.", ""])
-    text += ["**For the collection** · "+trial.pick, "",
+    text += ["**Curation.** "+trial.pick, "",
+             "## Compare at equal height", "",
              f"[Signal flow and {count} front roles](../../C07/{key}.md) · "
              f"[Proposed parts](../../C07/{key}-bom.md) · [Instance list](../../C07/{key}.csv) · "
              f"[Electrical limits](../../C07/engineering.md#{model.lower()})", "",
-             "## Compare at equal height", "", reason, "", "**Try on both** · "+trial.hands, ""]
+             reason, "", "**Try on both** · "+trial.hands, ""]
     for row in layouts:
         text += [f"### {row['id']} · {row['hp']} HP", "",
                  f"{row['width_mm']} × 128.5 mm · {row['width_source']}", "",

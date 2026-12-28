@@ -8,11 +8,11 @@ Look for 200 and 1200 Hz at PROD. Unplug FOLLOW and expect the product to fall a
 
 **Red sliders** · ANGLE, DEPTH. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Read ANGLE for the resting blend and DEPTH for available travel. Neither shows instantaneous phase or endpoint dwell.
 
-**For the collection** · Select B over Core to hear a separate ring product. Keep the four red outputs together even if the extra tap costs width.
-
-[Signal flow and 11 front roles](../../C07/P032-B.md) · [Proposed parts](../../C07/P032-B-bom.md) · [Instance list](../../C07/P032-B.csv) · [Electrical limits](../../C07/engineering.md#p032)
+**Curation.** Select B over Core to hear a separate ring product. Keep the four red outputs together even if the extra tap costs width.
 
 ## Compare at equal height
+
+[Signal flow and 11 front roles](../../C07/P032-B.md) · [Proposed parts](../../C07/P032-B-bom.md) · [Instance list](../../C07/P032-B.csv) · [Electrical limits](../../C07/engineering.md#p032)
 
 Prefer Compact at 9 HP. FOLLOW terminates the input row. Read PROD at the far right below it, past the three phase taps. It saves 2 HP against Play and 3 HP against the 12 HP sketch. Play offers a different reach. Trace the offset FOLLOW name down through the phase taps to the last red nut, PROD.
 

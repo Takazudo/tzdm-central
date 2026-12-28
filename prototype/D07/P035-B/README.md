@@ -10,11 +10,11 @@ The triangle should keep running backwards with adjustable pitch until release. 
 
 **AC** · DC above, AC below. Verify the open and grounded positions on a sample.
 
-**For the collection** · Choose B to sustain a reverse interval while changing pitch. Core suffices for moving sweeps. Keep long holds conditional on measured droop.
-
-[Signal flow and 13 front roles](../../C07/P035-B.md) · [Proposed parts](../../C07/P035-B-bom.md) · [Instance list](../../C07/P035-B.csv) · [Electrical limits](../../C07/engineering.md#p035)
+**Curation.** Choose B to sustain a reverse interval while changing pitch. Core suffices for moving sweeps. Keep long holds conditional on measured droop.
 
 ## Compare at equal height
+
+[Signal flow and 13 front roles](../../C07/P035-B.md) · [Proposed parts](../../C07/P035-B-bom.md) · [Instance list](../../C07/P035-B.csv) · [Electrical limits](../../C07/engineering.md#p035)
 
 Prefer Compact at 9 HP. FREEZE ends the input row below BACK. Take REV from the red socket just inside it. It saves 5 HP against Play and 5 HP against the 14 HP sketch. Play offers a different reach. Find FREEZE as the fourth socket down, the last input before FULL. The coupling lever stays high on the other side.
 

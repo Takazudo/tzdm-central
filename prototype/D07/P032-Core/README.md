@@ -8,11 +8,11 @@ COS should lead SIN by a quarter cycle. TURN should sweep toward both without ob
 
 **Red sliders** · ANGLE, DEPTH. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Read ANGLE for the resting blend and DEPTH for available travel. Neither shows instantaneous phase or endpoint dwell.
 
-**For the collection** · Choose Core to animate a reference while keeping two fixed phases. B adds a product that needs a second source.
-
-[Signal flow and 9 front roles](../../C07/P032-Core.md) · [Proposed parts](../../C07/P032-Core-bom.md) · [Instance list](../../C07/P032-Core.csv) · [Electrical limits](../../C07/engineering.md#p032)
+**Curation.** Choose Core to animate a reference while keeping two fixed phases. B adds a product that needs a second source.
 
 ## Compare at equal height
+
+[Signal flow and 9 front roles](../../C07/P032-Core.md) · [Proposed parts](../../C07/P032-Core-bom.md) · [Instance list](../../C07/P032-Core.csv) · [Electrical limits](../../C07/engineering.md#p032)
 
 Prefer Compact at 7 HP. The step down from FREQ to TUNE repeats in the two tracks. TURN sits at the end of the three red nuts. It saves 4 HP against Play and 3 HP against the 10 HP sketch. Play offers a different reach. The first two phase taps precede TURN in the column. A 19 mm drop picks out the excursion hand.
 

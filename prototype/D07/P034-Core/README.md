@@ -8,11 +8,11 @@ Expect 200 Hz and 8.2 kHz before filtering at the starting point. The lower tone
 
 **Red sliders** · LEAK, DRIVE. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Read DRIVE for multiplication and LEAK for the deliberately added high pair. Darkness cannot prove that the carriers cancel.
 
-**For the collection** · Pick Core to play a low beat and deliberately reveal its parents. B is useful when the upper product needs a separate destination.
-
-[Signal flow and 9 front roles](../../C07/P034-Core.md) · [Proposed parts](../../C07/P034-Core-bom.md) · [Instance list](../../C07/P034-Core.csv) · [Electrical limits](../../C07/engineering.md#p034)
+**Curation.** Pick Core to play a low beat and deliberately reveal its parents. B is useful when the upper product needs a separate destination.
 
 ## Compare at equal height
+
+[Signal flow and 9 front roles](../../C07/P034-Core.md) · [Proposed parts](../../C07/P034-Core-bom.md) · [Instance list](../../C07/P034-Core.csv) · [Electrical limits](../../C07/engineering.md#p034)
 
 Prefer Compact at 8 HP. The low dial visually splits the fader labels. The two red nuts sit at the outside corners. It saves 4 HP against Play and 2 HP against the 10 HP sketch. Play offers a different reach. TRIM sits below GAP in a straight line. Pull DRIVE with the free hand below the tuning pair.
 

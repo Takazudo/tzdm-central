@@ -10,11 +10,11 @@ Compare the way the returning REV bends FULL on either side. Reduce MOD or INDEX
 
 **AC** · DC above, AC below. Verify the open and grounded positions on a sample.
 
-**For the collection** · Choose A over Core for self-modulation during reverse travel. Keep the wider choice available if two adjacent centre clicks cause confusion.
-
-[Signal flow and 13 front roles](../../C07/P035-A.md) · [Proposed parts](../../C07/P035-A-bom.md) · [Instance list](../../C07/P035-A.csv) · [Electrical limits](../../C07/engineering.md#p035)
+**Curation.** Choose A over Core for self-modulation during reverse travel. Keep the wider choice available if two adjacent centre clicks cause confusion.
 
 ## Compare at equal height
+
+[Signal flow and 13 front roles](../../C07/P035-A.md) · [Proposed parts](../../C07/P035-A-bom.md) · [Instance list](../../C07/P035-A.csv) · [Electrical limits](../../C07/engineering.md#p035)
 
 Prefer Compact at 9 HP. BAL is the lower of two signed dials between the tracks. Read the lower tick before adding feedback. It saves 5 HP against Play and 5 HP against the 14 HP sketch. Play offers a different reach. A 42 mm vertical separation puts BAL beside the bottom of BACK. It is a longer return to BIAS.
 

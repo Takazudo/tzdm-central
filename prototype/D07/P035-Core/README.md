@@ -10,11 +10,11 @@ SIGN should go high once per reverse interval. Follow FULL through each turn and
 
 **AC** · DC above, AC below. Verify the open and grounded positions on a sample.
 
-**For the collection** · Keep Core for continuous reversals with a separate gated voice. B is for sustaining a particular modulation value.
-
-[Signal flow and 12 front roles](../../C07/P035-Core.md) · [Proposed parts](../../C07/P035-Core-bom.md) · [Instance list](../../C07/P035-Core.csv) · [Electrical limits](../../C07/engineering.md#p035)
+**Curation.** Keep Core for continuous reversals with a separate gated voice. B is for sustaining a particular modulation value.
 
 ## Compare at equal height
+
+[Signal flow and 12 front roles](../../C07/P035-Core.md) · [Proposed parts](../../C07/P035-Core-bom.md) · [Instance list](../../C07/P035-Core.csv) · [Electrical limits](../../C07/engineering.md#p035)
 
 Prefer Compact at 9 HP. Use the gap below the stepped pitch pair to find BIAS. The rightmost red nut follows BACK. It saves 5 HP against Play and 1 HP against the 10 HP sketch. Play offers a different reach. BIAS sits off the right of INDEX. The lowest two sockets are REV and SIGN, in that order.
 

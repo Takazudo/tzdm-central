@@ -8,11 +8,11 @@ Expect a fixed top over 210, 140, 84 and 60 Hz. LOW isolates the last two. Uneve
 
 **Red sliders** · DIV2, DIV3, DIV5, DIV7, DRY. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Read the relative heights of DIV2, DIV3, DIV5 and DIV7 against DRY. A lit bar can still be silent during clear or a missing clock.
 
-**For the collection** · Choose Core for a sustained pedal chord. A adds a phrase restart that interrupts the bass.
-
-[Signal flow and 11 front roles](../../C07/P031-Core.md) · [Proposed parts](../../C07/P031-Core-bom.md) · [Instance list](../../C07/P031-Core.csv) · [Electrical limits](../../C07/engineering.md#p031)
+**Curation.** Choose Core for a sustained pedal chord. A adds a phrase restart that interrupts the bass.
 
 ## Compare at equal height
+
+[Signal flow and 11 front roles](../../C07/P031-Core.md) · [Proposed parts](../../C07/P031-Core-bom.md) · [Instance list](../../C07/P031-Core.csv) · [Electrical limits](../../C07/engineering.md#p031)
 
 Prefer Compact at 12 HP. The lower DRY start breaks the divisor line. The empty space between EXT and MIX separates sources from returns. It saves 5 HP against Play and 2 HP against the 14 HP sketch. Play offers a different reach. DRY starts above the bank. Hold it there by sight while the two middle fingers rise.
 

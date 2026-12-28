@@ -8,11 +8,11 @@ DRY should remain as the bass tails die. Listen for the same chord attack after 
 
 **Red sliders** · DIV2, DIV3, DIV5, DIV7, DRY. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Read the relative heights of DIV2, DIV3, DIV5 and DIV7 against DRY. A lit bar can still be silent during clear or a missing clock.
 
-**For the collection** · Prefer A to Core for repeated downbeats if the four counters restart together. Keep Core for uninterrupted low drone.
-
-[Signal flow and 12 front roles](../../C07/P031-A.md) · [Proposed parts](../../C07/P031-A-bom.md) · [Instance list](../../C07/P031-A.csv) · [Electrical limits](../../C07/engineering.md#p031)
+**Curation.** Prefer A to Core for repeated downbeats if the four counters restart together. Keep Core for uninterrupted low drone.
 
 ## Compare at equal height
+
+[Signal flow and 12 front roles](../../C07/P031-A.md) · [Proposed parts](../../C07/P031-A-bom.md) · [Instance list](../../C07/P031-A.csv) · [Electrical limits](../../C07/engineering.md#p031)
 
 Prefer Compact at 12 HP. START is the third socket from the left, immediately before the first red output, MIX. It saves 5 HP against Play and 2 HP against the 14 HP sketch. Play offers a different reach. Trace START as the third socket down. The clear lead stays away from the high DRY stop.
 

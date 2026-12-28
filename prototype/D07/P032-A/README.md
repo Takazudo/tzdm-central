@@ -10,11 +10,11 @@ Expect all three signs to reverse while SIN and COS keep their spacing. Compare 
 
 **HALF** · NORM above, INV below. Verify the open and grounded positions on a sample.
 
-**For the collection** · Pick A for an opposite reference without repatching. Core is preferable for uninterrupted sweeps if the switch clicks.
-
-[Signal flow and 10 front roles](../../C07/P032-A.md) · [Proposed parts](../../C07/P032-A-bom.md) · [Instance list](../../C07/P032-A.csv) · [Electrical limits](../../C07/engineering.md#p032)
+**Curation.** Pick A for an opposite reference without repatching. Core is preferable for uninterrupted sweeps if the switch clicks.
 
 ## Compare at equal height
+
+[Signal flow and 10 front roles](../../C07/P032-A.md) · [Proposed parts](../../C07/P032-A-bom.md) · [Instance list](../../C07/P032-A.csv) · [Electrical limits](../../C07/engineering.md#p032)
 
 Prefer Compact at 7 HP. HALF is a central landmark between the long strokes. Approach it head on after releasing both fingers. It saves 4 HP against Play and 3 HP against the 10 HP sketch. Play offers a different reach. The lever sits over DEPTH, away from the middle of ANGLE. Read NORM above INV.
 

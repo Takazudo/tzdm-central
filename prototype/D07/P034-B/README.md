@@ -8,11 +8,11 @@ Expect a 200 Hz low tone and an 8.2 kHz upper tone to rise together. Compare at 
 
 **Red sliders** · LEAK, DRIVE. Brightness follows the physical setting (0–2.3 mA target). An external command leaves that indication alone. Read DRIVE for multiplication and LEAK for the deliberately added high pair. Darkness cannot prove that the carriers cancel.
 
-**For the collection** · Prefer B to Core for splitting the two bands. Keep the high output distinct from LEAK, which adds carriers to DIFF.
-
-[Signal flow and 10 front roles](../../C07/P034-B.md) · [Proposed parts](../../C07/P034-B-bom.md) · [Instance list](../../C07/P034-B.csv) · [Electrical limits](../../C07/engineering.md#p034)
+**Curation.** Prefer B to Core for splitting the two bands. Keep the high output distinct from LEAK, which adds carriers to DIFF.
 
 ## Compare at equal height
+
+[Signal flow and 10 front roles](../../C07/P034-B.md) · [Proposed parts](../../C07/P034-B-bom.md) · [Instance list](../../C07/P034-B.csv) · [Electrical limits](../../C07/engineering.md#p034)
 
 Prefer Compact at 8 HP. DIFF lies between RAW and SUM. Reach in from below for the middle return. It saves 4 HP against Play and 2 HP against the 10 HP sketch. Play offers a different reach. Follow the left column down past RAW and DIFF to SUM. Upper product and high carrier spill have separate jobs.
 
