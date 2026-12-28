@@ -107,13 +107,22 @@ def panel(key, play):
         if bow and b:
             place("kBAND", 65 if play else w/2, 99 if play else 17, "Arrival band")
             paths.append(["kBAND", "path", "time", "oNEAR"])
+        # The shared dial or mute row takes the top of Compact.
+        # Alternate low dials while keeping each shaft on its fader axis.
+        if play:
+            level_y, dial_y, stagger = 58, 22, 0
+        elif bow and b:
+            level_y, dial_y, stagger = 48, 78, 14
+        elif not bow and a:
+            level_y, dial_y, stagger = 49, 79.5, 12
+        else:
+            level_y, dial_y, stagger = 35, 65.5, 14
         for j in range(1, 5):
             x = 24 + (j-1)*18.7 if play else 9.4 + (j-1)*(w-18.8)/3
             group = ("Destination " if bow else "Press and release ") + str(j)
             level, dial = f"sV{j}", ("kGL" if bow else "kREL")+str(j)
-            raise_row = (b if bow else a)
-            place(level, x, 58 if play else (48 if bow else 49) if raise_row else 35, group)
-            place(dial, x, 22 if play else ((78 if bow else 79.5) if raise_row else 65.5)+(j%2==0)*(14 if bow or not raise_row else 12), group)
+            place(level, x, level_y, group)
+            place(dial, x, dial_y + (stagger if j % 2 == 0 else 0), group)
             paths += [[level, "path", "oRAW" if bow else "oA"], [dial, "path", "oBOW" if bow else "oB"]]
             if bow:
                 paths.append([dial, "path", "time", "oNEAR"])
@@ -124,7 +133,7 @@ def panel(key, play):
         if bow and a:
             paths.append(["iSNAP", "time", "path", "oBOW"])
         if not bow:
-            paths.append(["iDEFER" if b else "iCLK", "time", "oUP"])
+            paths.append(["iDEFER", "path", "time", "oUP"] if b else ["iCLK", "time", "oUP"])
         pairs = [["sV2", "kGL2"]] if bow else [["sV3", "kREL3"]]
         if bow and b:
             pairs.append(["kGL2", "kBAND"])
