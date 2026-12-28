@@ -5,6 +5,7 @@ import type { Child, ReadonlySignal, Signal } from "@takazudo/zfb/zudo-react";
 import data from "./panels.json";
 
 interface Part {
+  rotation?: number;
   ref: string;
   kind: string;
   name: string;
@@ -31,7 +32,7 @@ interface Panel {
 export const PANELS = data as Panel[];
 const MODULES = [...new Set(PANELS.map((p) => p.module))];
 
-const LAYERS = [
+export const LAYERS = [
   { id: "jack", label: "Jacks", kinds: ["in", "out", "link"] },
   { id: "knob", label: "Knobs", kinds: ["knob", "octave"] },
   { id: "pot", label: "Small pots", kinds: ["trimmer"] },
@@ -224,7 +225,7 @@ function picture(part: Part): Child {
   }
 }
 
-export function Hardware({ panel }: { panel: Panel }) {
+export function Hardware({ panel }: { panel: Pick<Panel, "w" | "h" | "screws" | "parts"> }) {
   return (
     <svg class="pv-hardware" viewBox={`0 0 ${panel.w} ${panel.h}`} aria-hidden="true">
       <g data-layer="screw">
@@ -239,7 +240,7 @@ export function Hardware({ panel }: { panel: Panel }) {
           {panel.parts
             .filter((part) => layer.kinds.includes(part.kind))
             .map((part) => (
-              <g data-part={part.ref} transform={`translate(${part.x} ${part.y})`}>
+              <g data-part={part.ref} transform={`translate(${part.x} ${part.y})` + (part.rotation ? ` rotate(${part.rotation})` : "")}>
                 <title>{[part.name, KIND_LABEL[part.kind], part.ref].filter(Boolean).join(" · ")}</title>
                 {picture(part)}
               </g>

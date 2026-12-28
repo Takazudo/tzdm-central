@@ -1,3 +1,4 @@
+import PrototypePanels from "./components/prototype/panels";
 import PrototypeViewer from "./components/prototype/index";
 // ADR-016 seam: registers the package's MDX components (EvidenceAnchor,
 // EvidenceDetails, EvidenceFact, EvidenceTable, ComponentReferences,
@@ -18,6 +19,16 @@ function PanelViewerIsland() {
     <>
       <Island when="load">
         <PanelViewer />
+      </Island>
+    </>
+  );
+}
+
+function PrototypePanelsIsland() {
+  return (
+    <>
+      <Island when="load">
+        <PrototypePanels />
       </Island>
     </>
   );
@@ -54,5 +65,5 @@ function ModuleIndexIsland() {
 }
 
 export const chromeBindings = defineChromeBindings({
-  mdxExtras: { ...circuitDocMdxExtras, PanelViewer: PanelViewerIsland, PrototypeViewer: PrototypeViewerIsland, Playground: PlaygroundIsland, ModuleIndex: ModuleIndexIsland },
+  mdxExtras: { ...circuitDocMdxExtras, PanelViewer: PanelViewerIsland, PrototypeViewer: PrototypeViewerIsland, PrototypePanels: PrototypePanelsIsland, Playground: PlaygroundIsland, ModuleIndex: ModuleIndexIsland },
 });

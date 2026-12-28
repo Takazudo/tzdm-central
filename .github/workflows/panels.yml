@@ -2,7 +2,7 @@ name: Panel generator
 on:
   pull_request:
     branches: [main]
-    paths: ['panels/**', 'doc/src/content/docs/architecture/panels.mdx', '.github/workflows/panels.yml']
+    paths: ['panels/**', 'prototype/index/**', 'prototype/panel-tools/**', 'doc/src/content/docs/architecture/panels.mdx', '.github/workflows/panels.yml']
 permissions:
   contents: read
 jobs:
@@ -15,3 +15,4 @@ jobs:
           persist-credentials: false
       - run: python3 -m pip install --break-system-packages numpy==2.5.3 contourpy==1.4.0 shapely==2.2.0 fonttools==4.69.1 trimesh==5.2.6
       - run: python3 panels/test.py
+      - run: python3 -B -m prototype.index.fronts
