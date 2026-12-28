@@ -6,7 +6,7 @@
 
 ## Try this phrase
 
-Feed a 4 V peak saw. Move BREATH toward air, tune the three bands, then move SIZE through its click with SCALE patched and F3 untouched.
+Feed a 4 V peak saw. Add air with BREATH and space the three peaks. With SCALE patched, narrow WIDTH while turning SIZE through zero. Compare the three bands in VOICE with F3 alone on HIGH. Then hold SIZE and SCALE at zero. With F3 down, raise F2 from bottom to top and listen for the pitch on HIGH to stay put.
 
 Use BREATH to add air to the saw. Space F1, F2 and F3 by ear. Stop touching the peaks. Pull WIDTH down while turning SIZE across zero.
 

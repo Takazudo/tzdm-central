@@ -27,8 +27,8 @@ SCORES = {
         "MATCH below ROOT lets the left hand arm AUTO while the right trims DRIVE under H3.",
         "Read FREE above AUTO on the right. Toggle with the same hand that sets DRIVE, leaving two fingers on H2 and H3."),
     "P036-B": Score(
-        "Leave X empty, ROOT down and H2 up. Reduce the driven 200 Hz voice to 2 V peak before connecting X. Keep D-CV at zero. Only then patch a 310 Hz cosine at 4 V peak into X. Trade H2 for H3 and ease DRIVE down.",
-        "At those levels expect 110 and 510 Hz on EVEN at 0.8 V peak each. The ideal ODD magnitude stays within 5.35 V. Keep the driven voice at or below 2 V peak while grounding X to hear the remaining linear term on ODD. Unplug X at the same reduced level to restore the local product.",
+        "For the H2 to H3 move, lower the driven first voice to 2 V peak before connecting X. Keep D-CV at zero. Send 4 V peak into X and use your free hand to ease DRIVE down. Playing both voices at 5 V and 4 V peak could demand 19.375 V internally on ODD, even with its jack empty.",
+        "At 2 V and 4 V peak expect 110 and 510 Hz on EVEN at 0.8 V peak each before reducing DRIVE. The ideal ODD magnitude stays within 5.35 V. Keep the driven voice at or below 2 V peak while grounding X to hear the remaining linear term on ODD. Unplug X at the same reduced level to restore the local product.",
         "Keep both taps wired. Reject if changing X tugs H2 during the H3 and DRIVE move or if the cross term saturates ODD.",
         "Keep for two-player intervals. Core has no way to replace just one factor. Check DC and headroom before comparing levels.",
         "The extra factor ends the input row. Trace EVEN just right of H2 and ODD directly below H3.",
@@ -62,7 +62,7 @@ SCORES = {
         "WIDTH starts 9 mm lower than F3. Reach down to SIZE on the same side, avoiding the third pitch.",
         "SIZE sits above the delayed WIDTH stroke. Set all three pitches on the left and pivot the other hand between size and damping."),
     "P038-A": Score(
-        "Set BREATH toward air. Fix SIZE at its click and raise NASAL while sweeping F2 through 1.59 kHz. Then hold F3 and steer WIDTH and SIZE together.",
+        "Set BREATH toward air. Keep SCALE and F3 steady with SIZE at its click. Raise NASAL while sweeping F2 through 1.59 kHz. Then steer WIDTH and SIZE together.",
         "The middle feed should dip near the fixed notch while HIGH, the F3 band, stays unchanged with SIZE fixed. Translate the vowel away from that frequency to hear the dip lose its effect.",
         "With SCALE patched, trade NASAL against F2. Fail if WIDTH moves too, a bridge mismatch makes a boost or HIGH changes from NASAL alone.",
         "Hold for current and notch matching. Keep the experiment for a stationary hollow spot that Core’s three moving peaks cannot provide.",
@@ -168,18 +168,4 @@ LAMP_CHANGES = {
     "P038-A": "NASAL follows positive excursions of the blended excitation, so it can dim at the notch.",
     "P040-A": "In LINK the BOTTOM light follows the makeup setting.",
     "P040-B": "ADD responds to positive return excursions and DC. An empty RETURN should leave it dark.",
-}
-
-# Keep these scoped warnings until the matching circuit patch and digest are reviewed again.
-PATCH_NOTES = {
-    "P036-B": (
-        "**Shared patch on hold.** Follow the reduced-level sequence below. For the separate "
-        "EVEN-only calibration, leave X empty and check for 400 Hz with the 200 Hz voice at 5 V peak. "
-        "The 5 V × 4 V cross-product example is a calculation for EVEN only. Do not play that "
-        "combination. ODD can demand 19.375 V even when its jack is empty."
-    ),
-    "P038-A": (
-        "Feed a 4 V peak saw, mix in air with BREATH and patch SCALE. Compare VOICE with HIGH "
-        "while F3 stays fixed. HIGH follows the third band even if another peak is higher."
-    ),
 }

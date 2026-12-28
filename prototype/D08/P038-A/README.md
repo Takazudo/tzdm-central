@@ -6,9 +6,9 @@
 
 ## Try this phrase
 
-Feed a 4 V peak saw, mix in air with BREATH and patch SCALE. Compare VOICE with HIGH while F3 stays fixed. HIGH follows the third band even if another peak is higher.
+Feed a 4 V peak saw. Move BREATH toward air, tune the three bands, then move SIZE through its click with SCALE patched and F3 untouched. Hold SIZE, SCALE and F3 steady. Raise NASAL as F2 crosses 1.59 kHz. Listen for the F3 band on HIGH to stay unchanged even when F2 is higher.
 
-Set BREATH toward air. Fix SIZE at its click and raise NASAL while sweeping F2 through 1.59 kHz. Then hold F3 and steer WIDTH and SIZE together.
+Set BREATH toward air. Keep SCALE and F3 steady with SIZE at its click. Raise NASAL while sweeping F2 through 1.59 kHz. Then steer WIDTH and SIZE together.
 
 The middle feed should dip near the fixed notch while HIGH, the F3 band, stays unchanged with SIZE fixed. Translate the vowel away from that frequency to hear the dip lose its effect.
 

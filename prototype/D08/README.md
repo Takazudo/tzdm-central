@@ -8,7 +8,7 @@
 - **Voltage Terraces** removes fine level changes and supplies the missing voltage separately. A changes the order of the levels. B waits for a clock.
 - **Unequal Clipping** trims one side of a wave and exposes the lost crest. A ties the limits together. B can replace the crest with a processed copy.
 
-**Shared patch hold.** Use the [reduced-level P036-B sequence](P036-B/README.md) for the panel study. The circuit patch and its coverage export still need the same correction. Keep the driven first voice at or below 2 V peak before and during the X patch. HIGH on all three vocal versions follows F3 regardless of pitch order.
+**Two listening checks.** On [P036-B](P036-B/README.md) calibrate with X empty. Reduce the driven first voice to 2 V peak before connecting X and keep it at or below that level until X is unplugged. On [P038-A](P038-A/README.md) hold SIZE, SCALE and F3 steady while raising F2 above F3. HIGH follows F3 on all three vocal versions regardless of pitch order.
 
 ## Width and grip ledger
 
@@ -42,7 +42,9 @@ Black nuts receive and red nuts send. The overlay adds Ø10 plugs, straight Ø4 
 
 The [physical register](../C08/interfaces.json) and fitted instances agree across both arrangements. All 149 control assignments retain their source IDs and labels. PTL30-10R0-103B2 uses 2 as wiper, B positive, E negative and L isolated. A turned position track takes 1 high and 3 low. Audio tracks with fixed terminals keep 1 low and 3 high. The individual study files give both witnesses. The continuous PTV09A-4025F-B104 and signed PTV09A-4225F-B103 keep their full grips. Verify the 2MS1T1B1M2QES-5 throw and HYCW-PJ301CM-146B shoulder and thread on samples. Exact codes and unresolved qualifications remain with [C08](../C08/engineering.md).
 
-All three P038 versions exceed both hot current screens. P037-B, P039-Core, P039-A, P040-A and P040-B also exceed the 96 mA screen. Keep the power, stack, supplier and electrical holds independent of the panel results.
+The [current estimates](../C08/engineering.md) are provisional. All three P038 versions exceed both 96 and 120 mA at the hot screen. P037-B, P039-Core, P039-A, P040-A and P040-B also exceed 96 mA. The assumed 10 mA noise source draw remains unknown. P038-B reserves 24.52 mA of a separate 25 mA regulator input budget, leaving just 0.48 mA. Check inrush, simultaneous loads and rail drop even for versions below the screens.
+
+Across the 15 alternatives, 920 of 2,597 proposed fitted items still have unresolved assembly routes. Count each circuit once across its two fronts. Keep the power, stack, supplier and electrical holds independent of the panel results.
 
 ## A rule for the next bank
 

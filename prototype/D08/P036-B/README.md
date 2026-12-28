@@ -6,11 +6,11 @@
 
 ## Try this phrase
 
-**Shared patch on hold.** Follow the reduced-level sequence below. For the separate EVEN-only calibration, leave X empty and check for 400 Hz with the 200 Hz voice at 5 V peak. The 5 V × 4 V cross-product example is a calculation for EVEN only. Do not play that combination. ODD can demand 19.375 V even when its jack is empty.
+Leave X empty. With D-CV at zero and DRIVE at unity, feed a 200 Hz cosine at 5 V peak. Check 400 Hz on EVEN and 600 Hz on ODD. Keep both taps wired, ROOT and H3 down and H2 up. Reduce the driven 200 Hz voice to 2 V peak before connecting X. Patch a 310 Hz cosine at 4 V peak to X. Listen for 110 and 510 Hz on EVEN, then swap H2 for H3 and turn DRIVE down. Unplug X before restoring the first voice to 5 V peak.
 
-Leave X empty, ROOT down and H2 up. Reduce the driven 200 Hz voice to 2 V peak before connecting X. Keep D-CV at zero. Only then patch a 310 Hz cosine at 4 V peak into X. Trade H2 for H3 and ease DRIVE down.
+For the H2 to H3 move, lower the driven first voice to 2 V peak before connecting X. Keep D-CV at zero. Send 4 V peak into X and use your free hand to ease DRIVE down. Playing both voices at 5 V and 4 V peak could demand 19.375 V internally on ODD, even with its jack empty.
 
-At those levels expect 110 and 510 Hz on EVEN at 0.8 V peak each. The ideal ODD magnitude stays within 5.35 V. Keep the driven voice at or below 2 V peak while grounding X to hear the remaining linear term on ODD. Unplug X at the same reduced level to restore the local product.
+At 2 V and 4 V peak expect 110 and 510 Hz on EVEN at 0.8 V peak each before reducing DRIVE. The ideal ODD magnitude stays within 5.35 V. Keep the driven voice at or below 2 V peak while grounding X to hear the remaining linear term on ODD. Unplug X at the same reduced level to restore the local product.
 
 **Watch the lamps.** ROOT, H2 and H3 follow positive wiper excursions including DC. A glowing H2 can reflect a constant offset. Keep DC away from speakers.
 

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from prototype.shared.contract import digest, require
 from .fronts import adapter, evidence, renderer, surface, widths
-from .notes import SCORES, INSTRUMENTS, LAMP_CHANGES, PATCH_NOTES
+from .notes import SCORES, INSTRUMENTS, LAMP_CHANGES
 
 ROOT = Path(__file__).resolve().parent
 CIRCUITS = ROOT.parent / "C08"
@@ -115,7 +115,7 @@ def compare(circuit, interface):
     text = [f"# {instrument.name} · {key}", "", "**Physical hold · hardware and hand tests NOT RUN.**",
             "", f"[Compare the family](../README.md) · [Circuit and signal diagram](../../C08/{key}.md) · "
             f"[Parts](../../C08/{key}-bom.md) · [Paths and track ends](study.json) · [Drawing review](../review.md)",
-            "", "## Try this phrase", "", PATCH_NOTES.get(key, circuit["patch"]), "", score.gesture, "", score.listen,
+            "", "## Try this phrase", "", circuit["patch"], "", score.gesture, "", score.listen,
             "", "**Watch the lamps.** " + (instrument.lamps + " " + LAMP_CHANGES.get(key, "")).strip(), "", "**Try to disprove it.** " + score.reject,
             "", "**Curation.** " + score.verdict, ""]
     if key in HOT:

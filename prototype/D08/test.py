@@ -5,7 +5,6 @@ from copy import deepcopy
 from prototype.shared.contract import digest, require
 from prototype.shared.designs import check_design
 from .build import ROOT, CIRCUITS, SCORES, cable_path, reconcile
-from .notes import PATCH_NOTES
 from .fronts import adapter, evidence, surface
 
 
@@ -35,9 +34,9 @@ def check_routes(key, layout, article):
 
 def check_phrase(key, circuit, row, article):
     require(all(t in article for t in SCORES[key]), key + " stale score")
-    require(PATCH_NOTES.get(key, circuit["patch"]) in article, key + " missing phrase")
-    if key in PATCH_NOTES:
-        require(circuit["patch"] not in article, key + " superseded circuit text")
+    patch = circuit["patch"]
+    require(article.split("## Try this phrase\n\n", 1)[1].split("\n\n", 1)[0] == patch,
+            key + " opening phrase differs from circuit")
     if key == "P036-B":
         phrase = row["gesture"]
         require(phrase.index("2 V peak before connecting X") < phrase.index("4 V peak into X"), key)
@@ -47,7 +46,12 @@ def check_phrase(key, circuit, row, article):
         require(odd(5, -4) == 19.375 and odd(2, -4) == 5.35, key + " ideal ODD peak")
         for value in (odd(2, -4), 2*4/10):
             require(f"{value} V" in phrase, key + " playback levels")
-        require("19.375 V" in article and "Shared patch on hold" in article, key + " circuit hold")
+        require("19.375 V" in article, key + " overload warning")
+        require(patch.index("Leave X empty") < patch.index("2 V peak before connecting X")
+                < patch.index("4 V peak to X") < patch.index("Unplug X before restoring"), key + " X sequence")
+    if key == "P038-A":
+        require("Hold SIZE, SCALE and F3 steady" in patch and "F3 band on HIGH" in patch
+                and "top solo" not in article, key + " isolated band")
     if key == "P038-Core":
         require("HIGH always isolates the F3 band" in row["gesture"] and "highest alone" not in article, key)
 

@@ -1,6 +1,6 @@
 # How the timbre fronts read with cables fitted
 
-Author review by Codex of the drawings in `5c2c686a40ee697b20aa5713bec84ba26e05e071`. The circuit, generator and reference revision is `8e2cb19476ab0408c8f0bf0e9e1590ab369ffd63`. Independent review remains open. Physical development is on hold.
+Author review by Codex of the drawings in `5c2c686a40ee697b20aa5713bec84ba26e05e071`. The original circuit, generator and reference revision was `8e2cb19476ab0408c8f0bf0e9e1590ab369ffd63`. For the follow-up, use the circuit records and panel generator from `c6941d80d253035ca7aa54248265aced64b1f5fd` with this D08 directory. All 15 articles take their opening patch directly from the circuit record. Independent re-review remains open. Physical development is on hold.
 
 For each row I compared Compact and Play at equal height in the [local comparison](../panel-tools/README.md#local-review). I checked the bare legends against the front register, compared the hole pattern with print removed, followed the Ø4 hanging leads on the plugged pair and checked the scale sheet against the bare drawing. The counts and roles agree with the [circuit handoff](../C08/interfaces.json) and fitted instances. The 120 drawings reproduced byte for byte. Straight leads missed all control legends. Cords can still cover the model name at the foot. Read the labels before testing curved leads.
 
@@ -39,7 +39,7 @@ The comparison now traces straight Ø4 mm leads down from the jack centres of ea
 
 ### Electrical limits on the audition
 
-The two P036-B cosines at 200 and 310 Hz can reach opposite peaks at 50 ms. With x = 5 V and y = −4 V, the ideal ODD expression 1.875x − 0.1x²y demands 19.375 V. Listening only to EVEN cannot prevent the internal overload. Keep the 5 V calibration separate, with X empty. For playback reduce the driven first voice to 2 V peak before connecting X. With the 4 V peak second voice the bound becomes 3.75 + 1.6 = 5.35 V. Each EVEN sideband has ideal amplitude 2 × 4 / 10 = 0.8 V peak. Actual gain errors, headroom and recovery remain unverified. The shared C08 patch requires reconciliation before acceptance.
+The two P036-B cosines at 200 and 310 Hz can reach opposite peaks at 50 ms. With x = 5 V and y = −4 V, the ideal ODD expression 1.875x − 0.1x²y demands 19.375 V. Listening only to EVEN cannot prevent the internal overload. Keep the 5 V calibration separate, with X empty. For playback reduce the driven first voice to 2 V peak before connecting X. With the 4 V peak second voice the bound becomes 3.75 + 1.6 = 5.35 V. Each EVEN sideband has ideal amplitude 2 × 4 / 10 = 0.8 V peak. Actual gain errors, headroom and recovery remain unverified. The shared patch keeps X empty for calibration and removes X before restoring the higher input level.
 
 On P038, HIGH follows B3. For a counterexample, set SIZE and SCALE to zero, F2 fully up and F3 fully down. The proposed centre frequencies are about 2.79 kHz for F2 and 981 Hz for F3. HIGH still selects F3. Keep the two peak settings fixed when testing the common shift.
 
