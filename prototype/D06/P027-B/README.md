@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Listen for a click on restart. Compare the inverted BURST onset against BASE after startup, allowing for the clear interval.
 
-**Curation**
+**Curation.** Retain as a pulse accent. Allow the switch to settle before startup and reject a missing first odd launch.
 
-Retain as a pulse accent. Allow the switch to settle before startup and reject a missing first odd launch.
-
-## Try both arrangements
+## Compare both arrangements
 
 With V-CV and L-CV present, hold LENGTH, flip ODD, then sweep ATTACK and LENGTH together. Check that BASE and the fine pointer stay put.
 

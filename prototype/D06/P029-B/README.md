@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Loss of edges can drive ERROR positive and stall tracking. A zero crossing on ERROR alone cannot prove a lock.
 
-**Curation**
+**Curation.** Keep if both knees are visible after settling. A clipped square or a level change alone fails the test.
 
-Keep if both knees are visible after settling. A clipped square or a level change alone fails the test.
-
-## Try both arrangements
+## Compare both arrangements
 
 Patch AUDIO and G-CV. Flip X3 while lowering GLIDE. Move FOLD against BLEND without nudging RANGE or losing sight of ERROR.
 

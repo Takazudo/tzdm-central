@@ -6,6 +6,7 @@ from prototype.shared.contract import decode, require, unique
 from prototype.shared.groups import artifacts
 from .build import CIRCUITS, ROOT
 from .fronts import adapter, panel
+from .notes import SCORES
 
 verify = import_module("prototype.panel-tools.evidence").verify
 
@@ -38,6 +39,10 @@ def check(circuit, design, controls):
     artifacts(ROOT, design)
     study = decode((ROOT/design["width_history"]).read_text())
     guide = (ROOT/design["comparison"]).read_text()
+    # The viewer reads only the introduction and takes the labelled recommendation.
+    intro, boundary, _ = guide.partition("\n## Compare ")
+    require(boundary and "](" not in intro and
+            ("**Curation.** " + SCORES[key][3]) in intro.strip().split("\n\n"), f"{key} public guide")
     for field in ("gesture", "reject_test", "selection_reason"):
         require(design[field] in guide, f"{key} {field}")
     for layout in design["layouts"]:

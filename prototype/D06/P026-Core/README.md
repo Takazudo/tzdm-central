@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Check for missing restarts at pitch extremes. Compare A and B separately because opposed triangles can cancel in PAIR.
 
-**Curation**
+**Curation.** Lead with the dry duet. Check for an 18.18 ms reset interval per voice in ALT before interpreting the undertone.
 
-Lead with the dry duet. Check for an 18.18 ms reset interval per voice in ALT before interpreting the undertone.
-
-## Try both arrangements
+## Compare both arrangements
 
 Patch A-CV and B-CV. Cross the ratio hands to opposite stops, ease RATIOB back as BLEND rises and reject any accidental change of BOTH.
 

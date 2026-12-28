@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Repeat high in the range to expose extra plateaux. After RESET goes low then high, ignore the incomplete interval and judge the next full scan.
 
-**Curation**
+**Curation.** Lead with this version. Check that six equal settings settle toward silence after DC removal.
 
-Lead with this version. Check that six equal settings settle toward silence after DC removal.
-
-## Try both arrangements
+## Compare both arrangements
 
 Cable DRAW and RAMP. Skim all six caps, pinch H4 between stationary H3 and H5 and ride EDGE. Reject a split into two apparent banks or a displaced neighbour.
 

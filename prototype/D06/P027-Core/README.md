@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Listen for a click on restart. Compare the inverted BURST onset against BASE after startup, allowing for the clear interval.
 
-**Curation**
+**Curation.** Use as the first articulation study. If a long attack swallows a short chirp, extend LENGTH before judging silence.
 
-Use as the first articulation study. If a long attack swallows a short chirp, extend LENGTH before judging silence.
-
-## Try both arrangements
+## Compare both arrangements
 
 Patch V-CV and L-CV. Sweep LENGTH against ATTACK, then ride VOWEL with LENGTH held. Reject any movement of TUNE or change of BASE pitch.
 

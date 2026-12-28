@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Check for missing restarts at pitch extremes. Compare A and B separately because opposed triangles can cancel in PAIR.
 
-**Curation**
+**Curation.** Keep for deliberate gaps. Reject the rhythm if a held high repeats the omission. A short gate between samples can vanish.
 
-Keep for deliberate gaps. Reject the rhythm if a held high repeats the omission. A short gate between samples can vanish.
-
-## Try both arrangements
+## Compare both arrangements
 
 Cable both ratio CVs and SKIP. Spread the ratios under a held gate, ride BLEND against B and return to the SKIP lead without brushing BOTH.
 

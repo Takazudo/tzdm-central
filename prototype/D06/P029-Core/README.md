@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Loss of edges can drive ERROR positive and stall tracking. A zero crossing on ERROR alone cannot prove a lock.
 
-**Curation**
+**Curation.** Keep for monophonic lines. Time capture, overshoot and loss of lock against the expected 220 and 330 Hz plateaux.
 
-Keep for monophonic lines. Time capture, overshoot and loss of lock against the expected 220 and 330 Hz plateaux.
-
-## Try both arrangements
+## Compare both arrangements
 
 Connect AUDIO and G-CV. Lower GLIDE as you flip X3, then raise BLEND while holding GLIDE. Reject a moved RANGE mark or an unreadable throw.
 

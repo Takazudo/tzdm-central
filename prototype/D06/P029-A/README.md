@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Loss of edges can drive ERROR positive and stall tracking. A zero crossing on ERROR alone cannot prove a lock.
 
-**Curation**
+**Curation.** Keep for rests only if drift and the reacquisition jump are acceptable. Startup reset takes precedence over HOLD.
 
-Keep for rests only if drift and the reacquisition jump are acceptable. Startup reset takes precedence over HOLD.
-
-## Try both arrangements
+## Compare both arrangements
 
 Patch HOLD, AUDIO and G-CV. Flip X3 against a falling GLIDE before the rest. Release HOLD as BLEND rises, with RANGE still at its mark.
 

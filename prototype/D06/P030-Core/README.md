@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 A stationary trace can mean a stalled ramp. Require two reversal slopes on each output and recover the separate rates when PULL returns to the foot with TUG at zero.
 
-**Curation**
+**Curation.** Lead with the closed loop. Look for a repeatable locking region and the return of beating on release.
 
-Lead with the closed loop. Look for a repeatable locking region and the return of beating on release.
-
-## Try both arrangements
+## Compare both arrangements
 
 Patch ONE, TWO, THREE and SUM. Ride B and PULL in opposition, then hold C at its mark while moving PULL. Reject any mistaken fourth pitch or shifted C.
 

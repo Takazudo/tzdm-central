@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Repeat high in the range to expose extra plateaux. After RESET goes low then high, ignore the incomplete interval and judge the next full scan.
 
-**Curation**
+**Curation.** Keep for symmetrical motion. Ignore the changeover cycle, which can skip a height. Reject a changed RAMP period.
 
-Keep for symmetrical motion. Ignore the changeover cycle, which can skip a height. Reject a changed RAMP period.
-
-## Try both arrangements
+## Compare both arrangements
 
 Plug both monitors. Sweep the six caps and isolate H4. Change MIRROR above the bank, then soften EDGE while holding H4. Check H3 and H5 for movement.
 

@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Listen for a click on restart. Compare the inverted BURST onset against BASE after startup, allowing for the clear interval.
 
-**Curation**
+**Curation.** Keep for external textures. Check the changeover click at low monitor level before treating this as a live switch.
 
-Keep for external textures. Check the changeover click at low monitor level before treating this as a live switch.
-
-## Try both arrangements
+## Compare both arrangements
 
 Leave both CVs and INSERT connected. Move LENGTH and ATTACK together while checking BASE. Remove INSERT and sweep VOWEL with LENGTH fixed. Reject a shifted TUNE pointer.
 

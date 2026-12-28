@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 A stationary trace can mean a stalled ramp. Require two reversal slopes on each output and recover the separate rates when PULL returns to the foot with TUG at zero.
 
-**Curation**
+**Curation.** Defer physical use. At ±5 V BREAK the degraded-supply estimate leaves 8.1% restoring reserve against a 20% target. Keep the stress case and verify both slopes over temperature.
 
-Defer physical use. At ±5 V BREAK the degraded-supply estimate leaves 8.1% restoring reserve against a 20% target. Keep the stress case and verify both slopes over temperature.
-
-## Try both arrangements
+## Compare both arrangements
 
 Fill all four monitors and BREAK. Ride B against PULL, keep C fixed and switch RING. Reject a caught cord or a false fourth pitch.
 

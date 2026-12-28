@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Check for missing restarts at pitch extremes. Compare A and B separately because opposed triangles can cancel in PAIR.
 
-**Curation**
+**Curation.** Keep as the abrasive option if both slopes recover at low CROSS. Check the negative FM peak before judging extremes.
 
-Keep as the abrasive option if both slopes recover at low CROSS. Check the negative FM peak before judging extremes.
-
-## Try both arrangements
+## Compare both arrangements
 
 Patch both CVs. Take the ratios to opposite ends with BOTH fixed. Pin CROSS low, sweep BLEND, then reverse those two fingers. Reject if a neighbouring cap moves.
 

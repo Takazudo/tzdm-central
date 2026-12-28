@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 Repeat high in the range to expose extra plateaux. After RESET goes low then high, ignore the incomplete interval and judge the next full scan.
 
-**Curation**
+**Curation.** Keep for modulation with a scope. MARK has no detents or printed sectors. Approach sector four from both directions and verify its centre on DRAW before relying on recall.
 
-Keep for modulation with a scope. MARK has no detents or printed sectors. Approach sector four from both directions and verify its centre on DRAW before relying on recall.
-
-## Try both arrangements
+## Compare both arrangements
 
 Patch the two monitors and WRITE. Skim H1–H6, then isolate H4 while moving MARK from three to four. Hold H4 and roll EDGE. Reject a moved neighbour or ambiguous slot.
 

@@ -12,11 +12,9 @@ The red fader lamps follow handle travel. They go dark at the foot and exclude e
 
 A stationary trace can mean a stalled ramp. Require two reversal slopes on each output and recover the separate rates when PULL returns to the foot with TUG at zero.
 
-**Curation**
+**Curation.** Keep for phase experiments. Allow a switching transient and check for a stable offset before calling it antiphase.
 
-Keep for phase experiments. Allow a switching transient and check for a stable offset before calling it antiphase.
-
-## Try both arrangements
+## Compare both arrangements
 
 Load all four monitor plugs. Hold B and lift PULL. Release B to switch SPLIT without moving RING. Repeat with C pinned and reject any mistaken lever or fourth pitch.
 

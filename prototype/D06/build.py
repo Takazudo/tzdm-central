@@ -73,7 +73,7 @@ def describe(circuit, design):
             "", patch, "", benefit, "", cue, "",
             "The red fader lamps follow handle travel. They go dark at the foot and exclude external modulation. "
             "Check visibility at low settings. Brightness remains open.", "",
-            risk, "", "**Curation**", "", advice, "", "## Try both arrangements", "", reject, "", choice, "",
+            risk, "", "**Curation.** "+advice, "", "## Compare both arrangements", "", reject, "", choice, "",
             f"{len(controls)} front controls and sockets · {switches}. Both drawings use the same names, states and roles.",
             "", f"[Diagram and interface](../../C06/{key}.md) · [Parts](../../C06/{key}-bom.md) · "
             "[Paths, polarity and simultaneous grips](study.json) · [Scale review](../review.md)", ""]
