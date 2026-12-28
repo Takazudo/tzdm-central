@@ -5,6 +5,9 @@ from collections import Counter
 from xml.etree import ElementTree
 from pathlib import Path
 
+from shapely.geometry import box
+from shapely.ops import unary_union
+
 from prototype.shared.contract import require
 from .fronts import adapter, panel
 
@@ -67,6 +70,12 @@ def main():
             require(t["faders"] == adapter.tracks(points), (key, name, "lamp or track end"))
             art, _ = adapter.build(c, hp, points, t)
             labels = adapter.art.labels(art)
+            cords = unary_union([box(j.x-2, j.y, j.x+2, art.h) for j in art.parts
+                                 if j.kind in adapter.art.JACKS])
+            gap, nearest = min((adapter.art.text(x, y, text, size).distance(cords), text)
+                               for _, x, y, text, size in labels)
+            print(f"{key} {name} · nearest ink to vertical cable · {nearest} {gap:.4f} mm")
+            require(gap > 0, (key, name, nearest))
             for p in controls:
                 marks = [(q, y, s) for q, _, y, s, _ in labels if q.ref == p["id"]]
                 require([s for _, _, s in marks] == [p["label"]] + p["states"], p["id"])
@@ -80,7 +89,7 @@ def main():
             report = adapter.diagnose(c, hp, points, t)
             require(not report.warnings and not report.failures(), (key, name))
     require(not manifest, "unmapped interface")
-    print("PASS 15 versions, 205 front instances, 30 paths and label sets, no straight-lead warnings")
+    print("PASS 15 versions, 205 front instances, 30 complete path and label sets, no straight-lead warnings")
 
 
 if __name__ == "__main__":
