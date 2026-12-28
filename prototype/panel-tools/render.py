@@ -53,16 +53,18 @@ def overlay(panel, numbered=False):
     return "".join(items)
 
 
-def views(panel, warnings, sector_ink=None):
+def views(panel, warnings, sector_ink=None, *, counts=False):
     front = art.svg(panel)
     cut = front.split('<path id="print"')[0] + '</svg>\n'
     if sector_ink is not None:
+        description = ("Proposed count sectors. Verify after calibration." if counts else
+                       "Provisional LIMIT numbers. Travel and pointer alignment unverified.")
         front = (front.split('<path id="print"')[0] +
-                 '<desc>Provisional LIMIT numbers. Travel and pointer alignment unverified.</desc>\n'
+                 f'<desc>{description}</desc>\n'
                  f'<path id="print" fill="{art.WHITE}" fill-rule="evenodd" d="{art._path(sector_ink)}"/>\n</svg>\n')
     message = escape(", ".join(warnings))
     desc = f'<desc id="cable-warning">{message}</desc>'
-    plugged = front.replace("</svg>", desc+overlay(panel, sector_ink is not None)+"</svg>")
+    plugged = front.replace("</svg>", desc+overlay(panel, sector_ink is not None and not counts)+"</svg>")
     w = max(60., panel.w+10)
     paths = front.split(">", 1)[1].rsplit("</svg>", 1)[0]
     paper = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="150mm" viewBox="0 0 {w} 150">'
@@ -82,14 +84,15 @@ def render(circuit, hp, placements, study):
     panel_art = generator_panel(panel)
     try:
         report = screen(panel, rotations, study["pairs"])
-        marks = sectors.numerals(panel, report) if "sectors" in study else None
+        spec = study.get("sectors")
+        marks = sectors.numerals(panel, report, spec) if spec else None
         require(not report.failures(), str(report.failures()))
         errors = art.check(panel_art)
         require(not errors, f"generator errors {errors}")
         ink, metal = art.draw(panel_art), art.cut(panel_art)
         require(ink.is_valid and metal.is_valid, "invalid polygons")
         if marks is not None:
-            ink = sectors.apply(panel_art, ink, metal, marks)
+            ink = sectors.apply(panel_art, ink, metal, marks, spec)
         for ref, mark in centre_marks(panel):
             # Allow only the master's 0.001 mm polygon quantisation at the edge.
             require(ink.covers(mark.buffer(-.001)), f"{ref}: missing exposed centre tick")
@@ -97,7 +100,8 @@ def render(circuit, hp, placements, study):
         report.add("print", "white / edge", min(l, t, panel.w-r, panel.h-b), .6, "draw bounds")
         report.add("feature", "white / thin", art.THINNEST, .15, "certified lower threshold of generator thin test")
         require(not report.failures(), str(report.failures()))
-        return report.margins(), views(panel_art, report.warnings, ink if marks is not None else None)
+        return report.margins(), views(panel_art, report.warnings, ink if spec else None,
+                                       counts=bool(spec and "bank" in spec))
     except KeyError as exc:
         raise ValueError(f"unsupported glyph or control {exc}") from exc
     finally:
