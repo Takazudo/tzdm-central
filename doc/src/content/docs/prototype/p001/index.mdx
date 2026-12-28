@@ -1,0 +1,298 @@
+---
+title: "P001 · Dwell Steps"
+description: "Walk a filter through four heights. Move the last duration while the filter stays put."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P129 · Remainder](/docs/prototype/p129/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P001-Core
+
+Walk a filter through four heights. Move the last duration while the filter stays put.
+
+Pin LV2 with one hand and turn LEN2 with the other. Watch the adjacent red caps for movement. They indicate level, so count the beats to locate the active step.
+
+Lead with Core for repeated accents at one cutoff. A is worth the extra gesture only if the filter should move without another attack.
+
+[Compact · 10 HP](/prototype-data/P001-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P001-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P001-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P001-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P001-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P001-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P001-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P001-Core-Play-print.svg)
+
+Preferred front · Compact. 172 proposed fitted parts. [Expanded CSV](/prototype-data/P001-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P001-Core.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Precision reference on front
+- **Read LV1, LV2, LV3, LV4, LEN1, LEN2, LEN3, LEN4, CLK, RESET** · Ground empty tips, buffer wipers and resolve gate levels
+- **Latch sector values and sequence entries** · Allow 100 Hz, ≥1 ms high and low. Outputs pulse for 2 ms. Break all selects for 5 µs before making the next.
+- **Count the current dwell before changing the live selector** · First clock enters 1. On entry freeze max(1,min(8,1+floor(8u))) for normalized LEN u, with ±0.01 sector hysteresis. Decrement on later clocks. At zero advance immediately and re-read only the new length. LV remains live. Every transition emits ENTER, even for identical voltages.
+- **Drive CV, ENTER, WRAP** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P001-Core with the other versions](/docs/prototype/p001/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Identical pitches still speak separately, making duration audible.
+
+**Risk** · An ADC sector border changes a running dwell.
+
+**Cable path** · Both keep timing at bottom left and the two accents at bottom right. Take the leads down below the row so a returning finger can reach LEN2 from above.
+
+**Next rehearsal** · Leave ENTER and WRAP patched. Set LEN2 to four. Sweep LV2 end to end and return to the dial five times. Reject any LV3 motion or change in the current dwell.
+
+#### P001-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEN1, LEN2, LEN3, LEN4<small>buffered dial</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LV1, LV2, LV3, LV4<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>ENTER, WRAP<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SEL1…4 one-hot<small>3V2</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | gate 5 V |
+| hands.RESET | time.RESET | RESET | gate 5 V |
+| hands.LEN1 | time.LEN1 | LEN1 | buffered dial |
+| hands.LEN2 | time.LEN2 | LEN2 | buffered dial |
+| hands.LEN3 | time.LEN3 | LEN3 | buffered dial |
+| hands.LEN4 | time.LEN4 | LEN4 | buffered dial |
+| hands.LV1 | path.LV1 | LV1 | control or CV |
+| hands.LV2 | path.LV2 | LV2 | control or CV |
+| hands.LV3 | path.LV3 | LV3 | control or CV |
+| hands.LV4 | path.LV4 | LV4 | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.ENTER | send.ENTER | ENTER | logic |
+| time.WRAP | send.WRAP | WRAP | logic |
+| time.SEL1…4 one-hot | path.SEL1…4 one-hot | SEL1…4 one-hot | 3V2 |
+
+#### P001-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First return** · 1 + 1 + 2 + 1 + 4 = 9 clock. First rising edge starts LV1
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 4 × 0.625 + 4 × 0.063 + 0.1 + 0 + 1 = 3.852 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 2 × 1.13 + 0.0 + 2 = 11.26 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 18.05 + 9.24 + 3.852 + 1.2 + 11.26 + 18 + 0 + 1 + 6 = 68.602 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 18.05 + 0 + 8 = 26.05 mA. Amplifiers and switches, OTA and return allowance
+
+### P001-A
+
+Join LV2 to LV3 for one breath, then tie the end back to the opening.
+
+Set all four lengths to one. Put TIE2 and TIE4 in TIE and leave the others in HIT. Follow the red caps for filter height and count attacks to track the row. Pin LV2 and reach its own tie with the other hand.
+
+Choose A for a slur across different filter heights or across the end of the row. Core always strikes the next entry.
+
+[Compact · 11 HP](/prototype-data/P001-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P001-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P001-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P001-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P001-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P001-A-Play-plugged.svg) · [Cutouts](/prototype-data/P001-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P001-A-Play-print.svg)
+
+Preferred front · Compact. 188 proposed fitted parts. [Expanded CSV](/prototype-data/P001-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P001-A.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Precision reference on front
+- **Read LV1, LV2, LV3, LV4, LEN1, LEN2, LEN3, LEN4, CLK, RESET, TIE1, TIE2, TIE3, TIE4** · Ground empty tips, buffer wipers and resolve gate levels
+- **Latch sector values and sequence entries** · Allow 100 Hz, ≥1 ms high and low. Outputs pulse for 2 ms. Break all selects for 5 µs before making the next.
+- **Count the current dwell before changing the live selector** · First clock enters 1. On entry freeze max(1,min(8,1+floor(8u))) for normalized LEN u, with ±0.01 sector hysteresis. Decrement on later clocks. At zero advance immediately and re-read only the new length. LV remains live. Use the debounced outgoing TIE at expiry only. A closed tie removes ENTER even at wrap. Never cancel WRAP or a first entry.
+- **Drive CV, ENTER, WRAP** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P001-A with the other versions](/docs/prototype/p001/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Ties give phrasing but hide the beat used to check each edit.
+
+**Risk** · The receiving dial is read correctly but the wrong tie is applied at wrap.
+
+**Cable path** · Drop the five cords below the bank, with CLK and RESET on the left. Approach the switches from above the leads on Play. In Compact reach TIE1 and TIE3 from below their faders.
+
+**Next rehearsal** · Patch ENTER and WRAP. Set LEN2 to four and ride LV2 to both stops. Flip TIE2 while holding LV2, then repeat in reverse. Reject movement of LV3, an obscured HIT or TIE legend, or a missing WRAP.
+
+#### P001-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, 3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>local distribution</small></span><span><strong>rack</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TIE1, TIE2, TIE3, TIE4<small>switch</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEN1, LEN2, LEN3, LEN4<small>buffered dial</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LV1, LV2, LV3, LV4<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>ENTER, WRAP<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SEL1…4 one-hot<small>3V2</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.3V2 | hands.3V2 | 3V2 | supply |
+| time.3V2 | rack.3V2 | 3V2 | local distribution |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | gate 5 V |
+| hands.RESET | time.RESET | RESET | gate 5 V |
+| hands.TIE1 | time.TIE1 | TIE1 | switch |
+| hands.TIE2 | time.TIE2 | TIE2 | switch |
+| hands.TIE3 | time.TIE3 | TIE3 | switch |
+| hands.TIE4 | time.TIE4 | TIE4 | switch |
+| hands.LEN1 | time.LEN1 | LEN1 | buffered dial |
+| hands.LEN2 | time.LEN2 | LEN2 | buffered dial |
+| hands.LEN3 | time.LEN3 | LEN3 | buffered dial |
+| hands.LEN4 | time.LEN4 | LEN4 | buffered dial |
+| hands.LV1 | path.LV1 | LV1 | control or CV |
+| hands.LV2 | path.LV2 | LV2 | control or CV |
+| hands.LV3 | path.LV3 | LV3 | control or CV |
+| hands.LV4 | path.LV4 | LV4 | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.ENTER | send.ENTER | ENTER | logic |
+| time.WRAP | send.WRAP | WRAP | logic |
+| time.SEL1…4 one-hot | path.SEL1…4 one-hot | SEL1…4 one-hot | 3V2 |
+
+#### P001-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audible entries** · 5 − 2 = 3 pulses. Source ties stable for 8 ms
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 4 × 0.625 + 4 × 0.063 + 0.1 + 0 + 1 = 3.852 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 2 × 1.13 + 0.0 + 2 = 11.26 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 18.05 + 9.24 + 3.852 + 1.2 + 11.26 + 18 + 0 + 1 + 6 = 68.602 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 18.05 + 0 + 8 = 26.05 mA. Amplifiers and switches, OTA and return allowance
+
+### P001-B
+
+Arm a four-position filter cue, let the last value ring and launch it again.
+
+Move ONCE from LOOP to ONCE before the cue. Set lengths to 1, 2, 1 and 4 clocks. Hold LV4 while finding the switch. Its position is sampled on launch. The red cap follows the level even when stopped.
+
+Use B to pass the last beat to another player while keeping the final voltage live. Core would return to the first height.
+
+[Compact · 10 HP](/prototype-data/P001-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P001-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P001-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P001-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P001-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P001-B-Play-plugged.svg) · [Cutouts](/prototype-data/P001-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P001-B-Play-print.svg)
+
+Preferred front · Compact. 196 proposed fitted parts. [Expanded CSV](/prototype-data/P001-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P001-B.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Precision reference on front
+- **Read LV1, LV2, LV3, LV4, LEN1, LEN2, LEN3, LEN4, CLK, RESET, START, ONCE** · Ground empty tips, buffer wipers and resolve gate levels
+- **Latch sector values and sequence entries** · Allow 100 Hz, ≥1 ms high and low. Outputs pulse for 2 ms. Break all selects for 5 µs before making the next.
+- **Count the current dwell before changing the live selector** · First clock enters 1. On entry freeze max(1,min(8,1+floor(8u))) for normalized LEN u, with ±0.01 sector hysteresis. Decrement on later clocks. At zero advance immediately and re-read only the new length. LV remains live. Sample ONCE on START or the first loop entry. ONCE waits for START at boot. START aborts any dwell and arms the row. A coincident CLK begins immediately. At fourth expiry ONCE locks selection four and sends DONE instead of WRAP and ENTER. In loop mode DONE stays low. A stopped row requires START.
+- **Drive CV, ENTER, WRAP, DONE** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P001-B with the other versions](/docs/prototype/p001/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A final held cue earns its sockets only if restarting feels immediate.
+
+**Risk** · The final clock both stops and re-enters the row.
+
+**Cable path** · On Compact patch the bottom row first and drop START and DONE between lower names. On Play let the seven cords fall in a single row. Keep launch leads to the left of the four level sweeps.
+
+**Next rehearsal** · With all seven leads in place, lengthen step two to four, sweep LV2 past LV3 and reach ONCE from LV4. Reject a moved adjacent cap, an unreadable RESET or ENTER, or an extra attack on DONE.
+
+#### P001-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, 3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>local distribution</small></span><span><strong>rack</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET, START<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ONCE<small>switch</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEN1, LEN2, LEN3, LEN4<small>buffered dial</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LV1, LV2, LV3, LV4<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>ENTER, WRAP, DONE<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SEL1…4 one-hot<small>3V2</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.3V2 | hands.3V2 | 3V2 | supply |
+| time.3V2 | rack.3V2 | 3V2 | local distribution |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | gate 5 V |
+| hands.RESET | time.RESET | RESET | gate 5 V |
+| hands.START | time.START | START | gate 5 V |
+| hands.ONCE | time.ONCE | ONCE | switch |
+| hands.LEN1 | time.LEN1 | LEN1 | buffered dial |
+| hands.LEN2 | time.LEN2 | LEN2 | buffered dial |
+| hands.LEN3 | time.LEN3 | LEN3 | buffered dial |
+| hands.LEN4 | time.LEN4 | LEN4 | buffered dial |
+| hands.LV1 | path.LV1 | LV1 | control or CV |
+| hands.LV2 | path.LV2 | LV2 | control or CV |
+| hands.LV3 | path.LV3 | LV3 | control or CV |
+| hands.LV4 | path.LV4 | LV4 | control or CV |
+| path.CV | send.CV | CV | analog CV |
+| time.ENTER | send.ENTER | ENTER | logic |
+| time.WRAP | send.WRAP | WRAP | logic |
+| time.DONE | send.DONE | DONE | logic |
+| time.SEL1…4 one-hot | path.SEL1…4 one-hot | SEL1…4 one-hot | 3V2 |
+
+#### P001-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **End time** · 8 × 125 = 1000 ms. 8 Hz and first clock at t=0
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 4 × 0.625 + 4 × 0.063 + 0.1 + 0 + 1 = 3.852 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 3 × 1.13 + 0.0 + 2 = 12.39 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 24.05 + 9.24 + 3.852 + 1.2 + 12.39 + 18 + 0 + 2 + 6 = 76.732 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 24.05 + 0 + 8 = 32.05 mA. Amplifiers and switches, OTA and return allowance

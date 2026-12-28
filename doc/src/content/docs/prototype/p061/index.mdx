@@ -1,0 +1,313 @@
+---
+title: "P061 · Fader Velocity"
+description: "Send POS to a filter and the directional envelopes to two percussion voices. Repeat the same rise faster."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P062 · Two-finger Spread](/docs/prototype/p062/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P061-Core
+
+Send POS to a filter and the directional envelopes to two percussion voices. Repeat the same rise faster.
+
+Send POS to cutoff, UP to a short bass accent and DOWN to a noise VCA. Click BIAS, raise SENSE fully and start with short DECAY. From the bottom, sweep up in one second. Rest for two seconds, return to the bottom to hear the noise and rest for two more seconds. Now sweep up in a quarter second. Listen for the same final cutoff and a stronger quick attack.
+
+Shortlist for filter players if the idle wiper stays quiet at full sensitivity.
+
+[Compact · 8 HP](/prototype-data/P061-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P061-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P061-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P061-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P061-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P061-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P061-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P061-Core-Play-print.svg)
+
+Preferred front · Compact. 131 proposed fitted parts. [Expanded CSV](/prototype-data/P061-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P061-Core.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF** · Reverse isolation and separate current protection
+- **Condition PLAY, DECAY, SENSE, BIAS** · Follow local wipers and read grounded input normals
+- **Separate motion from position** · A 0.2 s differentiator with 10 and 20 ms poles drives SENSE. Speed = −SENSE − 0.051 BIAS. UPFast and DOWNFast take positive parts of ±speed less 5/11 V. Each charges its own tail through one junction. POS ignores both. At maximum DECAY the destination is zero. Lowering it shortens the audible part of either exponential.
+- **Drive POS, UP, DOWN** · Sense the actual tip at low frequency
+
+[Compare P061-Core with the other versions](/docs/prototype/p061/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · One flick accents a second voice without sacrificing continuous position.
+
+**Risk** · Wiper noise can masquerade as a fast hit.
+
+**Cable path** · POS starts the bottom row. Drop all leads below the stops and follow UP then DOWN to its right.
+
+**Next rehearsal** · Flank both seams with knobs and cable every output. Flick PLAY to both stops ten times while nudging DECAY. Reject a grazed cap, missed end or false opposite hit after rest.
+
+#### P061-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PLAY, DECAY, GND, SENSE, BIAS, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>slope, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>POS, GND<small>CV to POS</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>UP, GND<small>CV to UP</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>DOWN, GND<small>CV to DOWN</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply and reference |
+| hands.PLAY | path.PLAY | PLAY | control voltage |
+| hands.DECAY | path.DECAY | DECAY | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.SENSE | path.SENSE | SENSE | control voltage |
+| hands.BIAS | path.BIAS | BIAS | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| path.slope | hands.slope | slope | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| path.POS | send.POS | POS | CV to POS |
+| path.GND | send.GND | GND | CV to POS |
+| path.UP | send.UP | UP | CV to UP |
+| path.GND | send.GND | GND | CV to UP |
+| path.DOWN | send.DOWN | DOWN | CV to DOWN |
+| path.GND | send.GND | GND | CV to DOWN |
+
+#### P061-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Fast attack before catch diode** · 0.2 × 5 / 0.25 − 5/11 = 3.54545 V. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 2 × 2.31 = 4.62 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 3.784 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 54.0 mA. Standing current allowance including parked sections
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 71.604 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 68.88 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve
+
+### P061-A
+
+Strike hard, then play a softer stroke while LAST sustains the previous accent.
+
+Feed POS to a low pass and LAST to the brightness of a second voice. Monitor UP and DOWN on separate meters. Centre BIAS and lower SENSE. Raise PLAY through its full travel in a quarter second. Rest two seconds at the top, descend in one second and rest two seconds at the bottom. LAST should hold the first peak during the return, then step down when the motion detector releases. Allow 100 ms after each stop for release before the short copy and erase cycle.
+
+Keep for call and response if repeated notes survive the short transfer interval.
+
+[Compact · 8 HP](/prototype-data/P061-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P061-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P061-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P061-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P061-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P061-A-Play-plugged.svg) · [Cutouts](/prototype-data/P061-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P061-A-Play-print.svg)
+
+Preferred front · Compact. 213 proposed fitted parts. [Expanded CSV](/prototype-data/P061-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P061-A.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF, 5V, CREF** · Reverse isolation and separate current protection
+- **Condition PLAY, DECAY, SENSE, BIAS, CLEAR** · Follow local wipers and read grounded input normals
+- **Separate motion from position** · A 0.2 s differentiator with 10 and 20 ms poles drives SENSE. Speed = −SENSE − 0.051 BIAS. UPFast and DOWNFast take positive parts of ±speed less 5/11 V. Each charges its own tail through one junction. POS ignores both. Measure absolute slope before SENSE, BIAS and decay. Track only increases in the scratch peak. On the falling motion decision copy to LAST for 2.62 ms, then erase scratch for another 2.62 ms. CLEAR cancels both while high and resets timing. A continuing stroke may begin a fresh capture after release.
+- **Drive POS, UP, DOWN, LAST** · Sense the actual tip at low frequency
+- **Qualify reset and copy before erase** · Measure absolute slope before SENSE, BIAS and decay. Track only increases in the scratch peak. On the falling motion decision copy to LAST for 2.62 ms, then erase scratch for another 2.62 ms. CLEAR cancels both while high and resets timing. A continuing stroke may begin a fresh capture after release.
+
+[Compare P061-A with the other versions](/docs/prototype/p061/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Peak memory needs a clear distinction between a new stroke and contact noise.
+
+**Risk** · A missed slow stroke or incomplete erase can preserve the preceding loud hit.
+
+**Cable path** · POS starts the bottom row. Drop all leads below the stops and follow UP then DOWN to its right.
+
+**Next rehearsal** · Patch all five sockets with knobs on both sides. Flick PLAY ten times for clearance, then separate measured strokes by two seconds. In a separate reset trial, pulse CLEAR during the copy and raise SENSE with the other hand. Reject a snag, stale peak after reset or change to POS.
+
+#### P061-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply and reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PLAY, DECAY, GND, SENSE, BIAS, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>slope, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>POS, GND<small>CV to POS</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>UP, GND<small>CV to UP</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DOWN, GND<small>CV to DOWN</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LAST, GND<small>CV to LAST</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLEAR, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>active<small>collector 0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>higher<small>peak comparison 0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>track while active AND higher outside copy and erase, copy AND RUN, erase OR STOP, STOP<small>SPST logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V, CREF | path.VCC, VEE, GND, +REF, -REF, 5V, CREF | VCC, VEE, GND, +REF, -REF, 5V, CREF | supply and reference |
+| rack.5V, GND | time.5V, GND | 5V, GND | logic supply |
+| hands.PLAY | path.PLAY | PLAY | control voltage |
+| hands.DECAY | path.DECAY | DECAY | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.SENSE | path.SENSE | SENSE | control voltage |
+| hands.BIAS | path.BIAS | BIAS | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| path.slope | hands.slope | slope | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| path.POS | send.POS | POS | CV to POS |
+| path.GND | send.GND | GND | CV to POS |
+| path.UP | send.UP | UP | CV to UP |
+| path.GND | send.GND | GND | CV to UP |
+| path.DOWN | send.DOWN | DOWN | CV to DOWN |
+| path.GND | send.GND | GND | CV to DOWN |
+| path.LAST | send.LAST | LAST | CV to LAST |
+| path.GND | send.GND | GND | CV to LAST |
+| hands.CLEAR | time.CLEAR | CLEAR | gate |
+| hands.GND | time.GND | GND | gate |
+| path.active | time.active | active | collector 0/5 V |
+| path.higher | time.higher | higher | peak comparison 0/5 V |
+| time.track while active AND higher outside copy and erase, copy AND RUN, erase OR STOP, STOP | path.track while active AND higher outside copy and erase, copy AND RUN, erase OR STOP, STOP | track while active AND higher outside copy and erase, copy AND RUN, erase OR STOP, STOP | SPST logic |
+
+#### P061-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Nominal copy window** · 0.7 × 37.4 kΩ × 100 nF = 2.618 ms. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Motion onset** · (2.01 × 5/22) / 0.2 = 2.2841 V/s. Raw speed, collector low, independent of SENSE and BIAS
+- **Motion release** · (2.01 × 5/22 − 0.05) / 0.2 = 2.0341 V/s. Collector high at 5 V
+- **Slow throw margin** · 0.2 × 5 − 2.01 × 5/22 = 0.5432 V. Nominal plateau after quiet, either sign
+- **Fast throw margin** · 0.2 × 20 − 2.01 × 5/22 = 3.5432 V. Nominal plateau before end of 250 ms travel
+- **Lamp allowance** · 2 × 2.31 = 4.62 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 3.784 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 60.1 mA. Standing current allowance including parked sections
+- **Regulator feed** · 7 + 3 + 1.2 per comparator IC = 12.4 mA. Includes logic, divider and collector loads. Measure switching spikes
+- **Regulator heat** · 6.3 × (feed − 7) + 11.3 × 7 = 113.12 mW. Ignore feed drop for dissipation
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 92.104 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 74.98 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve
+
+### P061-B
+
+Let a drone enter only when the hand pauses, keeping UP and DOWN connected to attacks.
+
+Use STILL to enable a held chord, POS for its tone and UP and DOWN for contrasting percussion. Set BIAS at zero and DWELL low. Move PLAY, pause and extend DWELL before the next pause. Expect the chord to wait longer and a fresh decisive stroke to silence it.
+
+Reserve for deliberate rests until partial ramp reset and tremor are checked.
+
+[Compact · 8 HP](/prototype-data/P061-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P061-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P061-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P061-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P061-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P061-B-Play-plugged.svg) · [Cutouts](/prototype-data/P061-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P061-B-Play-print.svg)
+
+Preferred front · Compact. 185 proposed fitted parts. [Expanded CSV](/prototype-data/P061-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P061-B.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF, 5V** · Reverse isolation and separate current protection
+- **Condition PLAY, DECAY, SENSE, BIAS, DWELL** · Follow local wipers and read grounded input normals
+- **Separate motion from position** · A 0.2 s differentiator with 10 and 20 ms poles drives SENSE. Speed = −SENSE − 0.051 BIAS. UPFast and DOWNFast take positive parts of ±speed less 5/11 V. Each charges its own tail through one junction. POS ignores both. Absolute slope before SENSE, BIAS and decay inhibits STILL and discharges the rest capacitor through its switch arm. After motion ceases compare a 1 s ramp with 1.25 + DWELL/2 volts. Release decision also requires RUN.
+- **Drive POS, UP, DOWN, STILL** · Sense the actual tip at low frequency
+- **Qualify reset and inhibit during motion** · Absolute slope before SENSE, BIAS and decay inhibits STILL and discharges the rest capacitor through its switch arm. After motion ceases compare a 1 s ramp with 1.25 + DWELL/2 volts. Release decision also requires RUN.
+
+[Compare P061-B with the other versions](/docs/prototype/p061/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Hesitation becomes a deliberate cue without widening the panel.
+
+**Risk** · A missed slow move leaves STILL high. A brief twitch may only partly discharge the ramp.
+
+**Cable path** · POS starts the bottom row. Drop all leads below the stops and follow UP then DOWN to its right.
+
+**Next rehearsal** · Fit the four leads between knobbed neighbours. Make ten full flicks while a second hand changes DWELL. Reject contact, or a chord that returns early after a clear restart stroke.
+
+#### P061-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply and reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PLAY, DECAY, GND, SENSE, BIAS, GND, DWELL, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>slope, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>POS, GND<small>CV to POS</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>UP, GND<small>CV to UP</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DOWN, GND<small>CV to DOWN</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>STILL, GND<small>CV to STILL</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>active, elapsed<small>collector 0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>reset ramp, qualified STILL<small>logic 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply and reference |
+| rack.5V, GND | time.5V, GND | 5V, GND | logic supply |
+| hands.PLAY | path.PLAY | PLAY | control voltage |
+| hands.DECAY | path.DECAY | DECAY | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.SENSE | path.SENSE | SENSE | control voltage |
+| hands.BIAS | path.BIAS | BIAS | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.DWELL | path.DWELL | DWELL | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| path.slope | hands.slope | slope | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| path.POS | send.POS | POS | CV to POS |
+| path.GND | send.GND | GND | CV to POS |
+| path.UP | send.UP | UP | CV to UP |
+| path.GND | send.GND | GND | CV to UP |
+| path.DOWN | send.DOWN | DOWN | CV to DOWN |
+| path.GND | send.GND | GND | CV to DOWN |
+| path.STILL | send.STILL | STILL | CV to STILL |
+| path.GND | send.GND | GND | CV to STILL |
+| path.active | time.active | active | collector 0/5 V |
+| path.elapsed | time.elapsed | elapsed | collector 0/5 V |
+| time.reset ramp, qualified STILL | path.reset ramp, qualified STILL | reset ramp, qualified STILL | logic 0/5 V |
+
+#### P061-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Long dwell from discharged ramp** · −1 × ln(1 − 1.01 × 3.75 / 5) = 1.41675 s. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Motion onset** · (2.01 × 5/22) / 0.2 = 2.2841 V/s. Raw speed, collector low, independent of SENSE and BIAS
+- **Motion release** · (2.01 × 5/22 − 0.05) / 0.2 = 2.0341 V/s. Collector high at 5 V
+- **Slow throw margin** · 0.2 × 5 − 2.01 × 5/22 = 0.5432 V. Nominal plateau after quiet, either sign
+- **Fast throw margin** · 0.2 × 20 − 2.01 × 5/22 = 3.5432 V. Nominal plateau before end of 250 ms travel
+- **Lamp allowance** · 2 × 2.31 = 4.62 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 3.848 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 60.1 mA. Standing current allowance including parked sections
+- **Regulator feed** · 7 + 3 + 1.2 per comparator IC = 11.2 mA. Includes logic, divider and collector loads. Measure switching spikes
+- **Regulator heat** · 6.3 × (feed − 7) + 11.3 × 7 = 105.56 mW. Ignore feed drop for dissipation
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 89.968 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 74.98 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve

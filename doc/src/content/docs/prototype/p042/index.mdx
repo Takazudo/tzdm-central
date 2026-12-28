@@ -1,0 +1,265 @@
+---
+title: "P042 · Sideband Pair"
+description: "Monitor UP and DOWN separately. Turn RATE toward a 100 Hz offset and bring BLEND to centre."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P032 · Rotating Sine Pair](/docs/prototype/p032/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P042-Core
+
+Monitor UP and DOWN separately. Turn RATE toward a 100 Hz offset and bring BLEND to centre.
+
+Allow a second for startup. Feed IN a 1 kHz sine. Set RANGE near its upper end with DEPTH down. Listen to UP and DOWN separately while sweeping RATE. Bring BLEND from the bottom through centre and monitor BOTH.
+
+Use Core for two independent destinations without an external carrier pair. Defer precise interval work if the oscillator falls short of 100 Hz or the opposite image leaks.
+
+[Compact · 6 HP](/prototype-data/P042-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P042-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P042-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P042-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P042-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P042-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P042-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P042-Core-Play-print.svg)
+
+Preferred front · Compact. 134 proposed fitted parts. [Expanded CSV](/prototype-data/P042-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P042-Core.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Resolve upward and downward shifts** · Delay the audio branches unequally. Multiply the leading branch by cosine and the lagging branch by sine. Subtract for UP and add for DOWN. Both internal phases stay live. Centring the two outputs leaves just the in-phase ring product.
+
+[Compare P042-Core with the other versions](/docs/prototype/p042/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Opposing shifts reward a slow sweep if image rejection holds.
+
+**Risk** · Quadrature and oscillator amplitude errors leak the rejected image.
+
+**Cable path** · Start with the bottom pair. Patch the left column upwards, then dress its leads left of the dial stack. Read down the column and across the foot. IN → R-CV → UP → DOWN → BOTH.
+
+**Next rehearsal** · With both outputs patched, turn RATE through its full arc while the other hand centres BLEND. Reject contact with RANGE. Then sweep IN from 350 to 2500 Hz and record the unwanted image at each output.
+
+#### P042-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>UP and DOWN pre-limit<small>audio</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BLEND<small>buffered audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DEPTH, RATE, RANGE, IN<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>UP, DOWN<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| send.UP and DOWN pre-limit | hands.UP and DOWN pre-limit | UP and DOWN pre-limit | audio |
+| hands.BLEND | send.BLEND | BLEND | buffered audio |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered input or wiper |
+| hands.RATE | path.RATE | RATE | buffered input or wiper |
+| hands.RANGE | path.RANGE | RANGE | buffered input or wiper |
+| hands.IN | path.IN | IN | buffered input or wiper |
+| path.UP | send.UP | UP | pre-driver |
+| path.DOWN | send.DOWN | DOWN | pre-driver |
+
+#### P042-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Quadrature separation** · Σ ±2 atan(2π f RC) = 85.83252 degrees. 1 kHz, two all-pass sections per branch
+- **Carrier setpoint** · 2π × 100 × 100 nF × 101 / 19.2 = 330.522 µA. Small-signal gm/Iabc = 19.2 per volt at room temperature
+- **Upper partial** · 1000 + 100 = 1100 Hz. Matched 3 V peak carriers, correct handedness
+- **Lower partial** · 1000 − 100 = 900 Hz. DOWN, same test
+- **Single shifted peak** · 3 × 3 / 10 = 0.9 V. Ideal cancellation, open loop
+- **Positive reference** · 2 × .625 + 2 × .063 + 0 × 1.25 + 1.1 = 2.476 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · No regulator = 0 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 60 + 4.62 + 2.476 + 1.2 + 0 + 0 + 6 = 74.296 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 60 + 8 = 68.0 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 21.704 mA. Continuous screen only. Recheck hot PTC resistance and combined faults
+
+### P042-A
+
+Tune two external phases together, patch I then Q and listen to the direction reverse when Q changes sign.
+
+Begin with the internal carrier and a 1 kHz sine at IN. Park RANGE high, lower DEPTH and find the two shifts with RATE. At reduced level replace I with a 100 Hz cosine and Q with its lagging sine partner at equal amplitude. Reverse Q externally.
+
+Choose A when another instrument owns the shift. Core cannot reverse handedness this way. A single replaced phase or a drifting pair may destroy rejection.
+
+[Compact · 7 HP](/prototype-data/P042-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P042-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P042-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P042-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P042-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P042-A-Play-plugged.svg) · [Cutouts](/prototype-data/P042-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P042-A-Play-print.svg)
+
+Preferred front · Compact. 149 proposed fitted parts. [Expanded CSV](/prototype-data/P042-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P042-A.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Resolve upward and downward shifts** · Delay the audio branches unequally. Multiply the leading branch by cosine and the lagging branch by sine. Subtract for UP and add for DOWN. Each jack independently replaces its normal. One plug leaves hybrid phases of unknown coherence. Both plugs bypass the internal carrier audibly.
+
+[Compare P042-A with the other versions](/docs/prototype/p042/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Unrelated carriers can erase the distinction between the two outputs.
+
+**Risk** · Swapped leads or phase drift exchange the image labels.
+
+**Cable path** · Patch down the left from the top. Dress the bundle left before playing. IN → R-CV → I → Q → UP → DOWN → BOTH.
+
+**Next rehearsal** · Keep UP and DOWN full. Turn RATE end to end against a stationary RANGE, centre BLEND and trace I and Q independently. Reject accidental coarse tuning, obscured phase labels or a pitch change from RATE with both external phases fitted.
+
+#### P042-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>UP and DOWN pre-limit<small>audio</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BLEND<small>buffered audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DEPTH, RATE, RANGE, IN, I, Q<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>internal cosine, internal sine<small>buffered returns</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>UP, DOWN<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| send.UP and DOWN pre-limit | hands.UP and DOWN pre-limit | UP and DOWN pre-limit | audio |
+| hands.BLEND | send.BLEND | BLEND | buffered audio |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered input or wiper |
+| hands.RATE | path.RATE | RATE | buffered input or wiper |
+| hands.RANGE | path.RANGE | RANGE | buffered input or wiper |
+| hands.IN | path.IN | IN | buffered input or wiper |
+| hands.I | path.I | I | buffered input or wiper |
+| hands.Q | path.Q | Q | buffered input or wiper |
+| path.internal cosine | hands.internal cosine | internal cosine | buffered returns |
+| path.internal sine | hands.internal sine | internal sine | buffered returns |
+| path.UP | send.UP | UP | pre-driver |
+| path.DOWN | send.DOWN | DOWN | pre-driver |
+
+#### P042-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Reversed external Q** · 1000 − 100 = 900 Hz at UP. Q polarity reversal interchanges product signs
+- **Quadrature separation** · Σ ±2 atan(2π f RC) = 85.83252 degrees. 1 kHz, two all-pass sections per branch
+- **Carrier setpoint** · 2π × 100 × 100 nF × 101 / 19.2 = 330.522 µA. Small-signal gm/Iabc = 19.2 per volt at room temperature
+- **Upper partial** · 1000 + 100 = 1100 Hz. Matched 3 V peak carriers, correct handedness
+- **Lower partial** · 1000 − 100 = 900 Hz. DOWN, same test
+- **Single shifted peak** · 3 × 3 / 10 = 0.9 V. Ideal cancellation, open loop
+- **Positive reference** · 2 × .625 + 2 × .063 + 0 × 1.25 + 1.1 = 2.476 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · No regulator = 0 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 66 + 4.62 + 2.476 + 1.2 + 0 + 0 + 6 = 80.296 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 66 + 8 = 74.0 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 15.704 mA. Continuous screen only. Recheck hot PTC resistance and combined faults
+
+### P042-B
+
+Raise LOOP on a 1 kHz note and listen above the first upward sideband.
+
+Start with LOOP down. Use a steady 1 kHz input, DEPTH low and a high RANGE. Tune RATE for about 100 Hz of shift. Raise LOOP slowly while bringing BLEND toward UP. Leave DOWN patched for comparison.
+
+Keep B for a faint climbing echo in frequency. Prefer Core for clean separation. The bounded return still needs a transient stability check.
+
+[Compact · 7 HP](/prototype-data/P042-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P042-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P042-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P042-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P042-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P042-B-Play-plugged.svg) · [Cutouts](/prototype-data/P042-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P042-B-Play-print.svg)
+
+Preferred front · Compact. 147 proposed fitted parts. [Expanded CSV](/prototype-data/P042-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P042-B.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Resolve upward and downward shifts** · Delay the audio branches unequally. Multiply the leading branch by cosine and the lagging branch by sine. Subtract for UP and add for DOWN. UP returns before the all-pass pair through a fader and a fixed 10/51 path. LOOP at zero opens the return.
+
+[Compare P042-B with the other versions](/docs/prototype/p042/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Repeated upward shifts compound unwanted images before one pass is clean.
+
+**Risk** · Carrier harmonics can masquerade as rising repeats or sustain a parasitic oscillation.
+
+**Cable path** · Start with the bottom pair. Patch the left column upwards, then dress its leads left of the dial stack. Read down the column and across the foot. IN → R-CV → UP → DOWN → BOTH.
+
+**Next rehearsal** · Monitor UP and DOWN. Sweep RATE with RANGE untouched, then hold BLEND halfway and pull LOOP to zero without nudging DEPTH. Reject a missed stop, a self-sustaining tone after input removal or a repeat indistinguishable from carrier leakage.
+
+#### P042-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>UP and DOWN pre-limit, UP pre-limit<small>audio</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BLEND<small>buffered audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DEPTH, RATE, RANGE, IN, LOOP<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>UP, DOWN<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| send.UP and DOWN pre-limit | hands.UP and DOWN pre-limit | UP and DOWN pre-limit | audio |
+| hands.BLEND | send.BLEND | BLEND | buffered audio |
+| send.UP pre-limit | hands.UP pre-limit | UP pre-limit | audio |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered input or wiper |
+| hands.RATE | path.RATE | RATE | buffered input or wiper |
+| hands.RANGE | path.RANGE | RANGE | buffered input or wiper |
+| hands.IN | path.IN | IN | buffered input or wiper |
+| hands.LOOP | path.LOOP | LOOP | buffered input or wiper |
+| path.UP | send.UP | UP | pre-driver |
+| path.DOWN | send.DOWN | DOWN | pre-driver |
+
+#### P042-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Quadrature separation** · Σ ±2 atan(2π f RC) = 85.83252 degrees. 1 kHz, two all-pass sections per branch
+- **Carrier setpoint** · 2π × 100 × 100 nF × 101 / 19.2 = 330.522 µA. Small-signal gm/Iabc = 19.2 per volt at room temperature
+- **Upper partial** · 1000 + 100 = 1100 Hz. Matched 3 V peak carriers, correct handedness
+- **Lower partial** · 1000 − 100 = 900 Hz. DOWN, same test
+- **Single shifted peak** · 3 × 3 / 10 = 0.9 V. Ideal cancellation, open loop
+- **Next partial** · 0.9 × 10/51 × 0.3 = 0.05294 V. Full LOOP, ideal 3 V carrier
+- **Positive reference** · 3 × .625 + 2 × .063 + 0 × 1.25 + 1.1 = 3.101 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 3 × 2.31 = 6.93 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · No regulator = 0 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 61 + 6.93 + 3.101 + 1.2 + 0 + 0 + 6 = 78.231 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 61 + 8 = 69.0 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 17.769 mA. Continuous screen only. Recheck hot PTC resistance and combined faults

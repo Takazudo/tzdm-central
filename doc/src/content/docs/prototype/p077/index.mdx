@@ -1,0 +1,368 @@
+---
+title: "P077 · Wire Drag"
+description: "Loop HIT, monitor SHELL separately, and ease WIRE upward until only the strongest crests open the snare."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P033 · Crackle Field](/docs/prototype/p033/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P077-Core
+
+Loop HIT, monitor SHELL separately, and ease WIRE upward until only the strongest crests open the snare.
+
+Choose TUNE and HIGH by ear. Hold SNAP steady beside WIRE and run the threshold end to end. Look at BEND before comparing the isolated shell length.
+
+Start with Core to hear a shell gate its own wires. A can disconnect that detector feed. Check for chatter on the last crest before choosing the threshold.
+
+[Compact · 7 HP](/prototype-data/P077-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P077-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P077-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P077-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P077-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P077-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P077-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P077-Core-Play-print.svg)
+
+Preferred front · Compact. 224 proposed fitted parts. [Expanded CSV](/prototype-data/P077-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P077-Core.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Qualify hits and threshold crossings** · kick, bend enable, wire pulse, STOP
+- **Separate shell motion from wire threshold** · Ring once, detect positive crests, reopen only the noise path.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P077-Core with the other versions](/docs/prototype/p077/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · The threshold lets the player count how long the shell rattles.
+
+**Risk** · Too much positive feedback latches the detector and suppresses later wire bursts.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → ACC → SHELL → SNARE.
+
+**Next rehearsal** · Populate both inputs and outputs. Fail if a WIRE pass catches BEND, if a higher threshold adds more bursts at fixed pitch or if SHELL decay changes by over 5%.
+
+#### P077-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>kick, bend enable, wire pulse, STOP<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>above<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIRE, RING, GND, SNAP, TUNE, GND, HIGH, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>dark, bright, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BEND sense, GND<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHELL, SNARE, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.kick, bend enable, wire pulse, STOP | path.kick, bend enable, wire pulse, STOP | kick, bend enable, wire pulse, STOP | 5 V controls |
+| path.above | time.above | above | 5 V comparator |
+| hands.WIRE | path.WIRE | WIRE | buffered track |
+| hands.RING | path.RING | RING | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.SNAP | path.SNAP | SNAP | buffered track |
+| hands.TUNE | path.TUNE | TUNE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.HIGH | path.HIGH | HIGH | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.dark | hands.dark | dark | driven track |
+| path.bright | hands.bright | bright | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.BEND sense | time.BEND sense | BEND sense | contact |
+| hands.GND | time.GND | GND | contact |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.ACC | path.ACC | ACC | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.SHELL | send.SHELL | SHELL | audio |
+| path.SNARE | send.SNARE | SNARE | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P077-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Settled frequency** · 338.63 × 10^(−(.46078 − .1175)/.66) = 102.233805 Hz. Half TUNE after bend dies
+- **Comparator low excursion** · (−2.5 + 5 × 200/51)/(1 + 200/51 + .05) = 3.441136 V. −5 V on SHELL, half amplitude in standby, collector low.
+- **Crest rising threshold** · T + .05 × (T + 5 × 200/51)/(1 + 200/51) = 1.645721 V. T = 1505/1051 V at half WIRE. Collector low, feedback isolated from shell
+- **Crest falling threshold** · rising − 5 × .05 = 1.395721 V. Ideal 5 V high, zero low
+- **Tail window** · τ ln(2/1.64572) = 12.609321 ms. SHELL starts at 2 V with RING full.
+- **Wire time constant** · 51 kΩ × 100 nF = 5.1 ms. Slow branch when fitted. Gain falls exponentially in control volts, not linearly in elapsed time
+- **Dual supply packages** · 6 × 3 + 7 + 8 × 2 + .1 × 2 + 5 × 0 = 41.2 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 2 + 1.2 = 3.201 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 16.080 + 9 = 25.08 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 25.080 × .0505 = 10.03346 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 25.080 = 84.6104 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 41.2 + 1.6 + 3.201 + 1.2 + 6.93 + 25.08 + 0.00000 + 6 = 85.211 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 41.2 + 8 = 49.2 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 85.21100 = 10.789 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve
+
+### P077-A
+
+Send a recorded drum into SKIN while the internal shell keeps its own beat. Let the outside accents shake only the wires.
+
+Set BEND to DROP and wait for it to settle. Raise WIRE until only the external accents pass. Support SNAP with the next finger. Mute before removing SKIN and compare the restored shell rhythm.
+
+Choose A for two independent rhythms in one snare. Core follows only the local shell. A poor normal contact could leave the detector silent after unplugging.
+
+[Compact · 7 HP](/prototype-data/P077-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P077-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P077-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P077-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P077-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P077-A-Play-plugged.svg) · [Cutouts](/prototype-data/P077-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P077-A-Play-print.svg)
+
+Preferred front · Compact. 231 proposed fitted parts. [Expanded CSV](/prototype-data/P077-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P077-A.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Qualify hits and threshold crossings** · kick, bend enable, wire pulse, STOP
+- **Separate shell motion from wire threshold** · Ring once, detect positive crests, reopen only the noise path.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P077-A with the other versions](/docs/prototype/p077/?variant=A&compare=variants&view=plugged)
+
+**Advance** · An outside drum makes wire response an immediately reusable effect.
+
+**Risk** · Normal bleed can make SKIN behave like an unintended mixer.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → SKIN → ACC → SHELL → SNARE.
+
+**Next rehearsal** · With HIT, SKIN, ACC and both voices patched, trace the SKIN lead past the SHELL label. Reject a hidden output name, a BEND change or any new wire burst driven by the shell through grounded SKIN.
+
+#### P077-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>kick, bend enable, wire pulse, STOP<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>above<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIRE, RING, GND, SNAP, TUNE, GND, HIGH, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>dark, bright, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BEND sense, GND<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, SKIN, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHELL, SNARE, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SKINTN, GND<small>isolated normal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.kick, bend enable, wire pulse, STOP | path.kick, bend enable, wire pulse, STOP | kick, bend enable, wire pulse, STOP | 5 V controls |
+| path.above | time.above | above | 5 V comparator |
+| hands.WIRE | path.WIRE | WIRE | buffered track |
+| hands.RING | path.RING | RING | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.SNAP | path.SNAP | SNAP | buffered track |
+| hands.TUNE | path.TUNE | TUNE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.HIGH | path.HIGH | HIGH | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.dark | hands.dark | dark | driven track |
+| path.bright | hands.bright | bright | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.BEND sense | time.BEND sense | BEND sense | contact |
+| hands.GND | time.GND | GND | contact |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.ACC | path.ACC | ACC | buffered input |
+| hands.SKIN | path.SKIN | SKIN | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.SHELL | send.SHELL | SHELL | audio |
+| path.SNARE | send.SNARE | SNARE | audio |
+| path.GND | send.GND | GND | audio |
+| path.SKINTN | hands.SKINTN | SKINTN | isolated normal |
+| path.GND | hands.GND | GND | isolated normal |
+
+#### P077-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Settled frequency** · 338.63 × 10^(−(.46078 − .1175)/.66) = 102.233805 Hz. Half TUNE after bend dies
+- **Comparator low excursion** · (−2.5 + 5 × 200/51)/(1 + 200/51 + .05) = 3.441136 V. −5 V on SHELL, half amplitude in standby, collector low. With SKIN patched, the −3 V input limit leaves more margin.
+- **Crest rising threshold** · T + .05 × (T + 5 × 200/51)/(1 + 200/51) = 1.645721 V. T = 1505/1051 V at half WIRE. Collector low, feedback isolated from shell
+- **Crest falling threshold** · rising − 5 × .05 = 1.395721 V. Ideal 5 V high, zero low
+- **Tail window** · τ ln(2/1.64572) = 12.609321 ms. SHELL starts at 2 V with RING full. For a patched SKIN test, supply the same decay externally.
+- **Wire time constant** · 51 kΩ × 100 nF = 5.1 ms. Slow branch when fitted. Gain falls exponentially in control volts, not linearly in elapsed time
+- **Dual supply packages** · 6 × 3 + 7 + 8 × 2 + .1 × 2 + 5 × 0 = 41.2 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 2 + 1.2 = 3.201 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 16.080 + 9 = 25.08 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 25.080 × .0505 = 10.03346 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 25.080 = 84.6104 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 41.2 + 1.6 + 3.201 + 1.2 + 6.93 + 25.08 + 0.00000 + 6 = 85.211 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 41.2 + 8 = 49.2 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 85.21100 = 10.789 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve
+
+### P077-B
+
+With the wires barely responding, raise RASP. A longer wash should survive the brief snap without extending the shell.
+
+Fix TUNE and HIGH, then compare SNAP against RASP. Hold the RASP setting while sweeping WIRE through silence. Check BEND by eye and wait for the old wash to die before counting new bursts.
+
+Keep B for a lingering wire sound without lengthening the shell. Core cannot mix that slow cell. RASP sets its return level, so a long wash can mask the threshold.
+
+[Compact · 8 HP](/prototype-data/P077-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P077-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P077-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P077-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P077-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P077-B-Play-plugged.svg) · [Cutouts](/prototype-data/P077-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P077-B-Play-print.svg)
+
+Preferred front · Compact. 247 proposed fitted parts. [Expanded CSV](/prototype-data/P077-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P077-B.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Qualify hits and threshold crossings** · kick, bend enable, wire pulse, STOP
+- **Separate shell motion from wire threshold** · Ring once, detect positive crests, reopen only the noise path.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P077-B with the other versions](/docs/prototype/p077/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A slower return should sound distinct from simply lengthening decay.
+
+**Risk** · The slow contour could bleed into the fast path at zero RASP.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → ACC → SHELL → SNARE.
+
+**Next rehearsal** · Occupy both outputs and inputs. Reject a WIRE stroke that clips the RASP grip or moves BEND. At zero RASP check for a surviving long branch against the full setting.
+
+#### P077-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>kick, bend enable, wire pulse, STOP<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>above<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIRE, RING, GND, SNAP, TUNE, GND, HIGH, RASP, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>dark, bright, GND, slowWire, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BEND sense, GND<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHELL, SNARE, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.kick, bend enable, wire pulse, STOP | path.kick, bend enable, wire pulse, STOP | kick, bend enable, wire pulse, STOP | 5 V controls |
+| path.above | time.above | above | 5 V comparator |
+| hands.WIRE | path.WIRE | WIRE | buffered track |
+| hands.RING | path.RING | RING | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.SNAP | path.SNAP | SNAP | buffered track |
+| hands.TUNE | path.TUNE | TUNE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.HIGH | path.HIGH | HIGH | buffered track |
+| hands.RASP | path.RASP | RASP | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.dark | hands.dark | dark | driven track |
+| path.bright | hands.bright | bright | driven track |
+| path.GND | hands.GND | GND | driven track |
+| path.slowWire | hands.slowWire | slowWire | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.BEND sense | time.BEND sense | BEND sense | contact |
+| hands.GND | time.GND | GND | contact |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.ACC | path.ACC | ACC | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.SHELL | send.SHELL | SHELL | audio |
+| path.SNARE | send.SNARE | SNARE | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P077-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Settled frequency** · 338.63 × 10^(−(.46078 − .1175)/.66) = 102.233805 Hz. Half TUNE after bend dies
+- **Comparator low excursion** · (−2.5 + 5 × 200/51)/(1 + 200/51 + .05) = 3.441136 V. −5 V on SHELL, half amplitude in standby, collector low.
+- **Crest rising threshold** · T + .05 × (T + 5 × 200/51)/(1 + 200/51) = 1.645721 V. T = 1505/1051 V at half WIRE. Collector low, feedback isolated from shell
+- **Crest falling threshold** · rising − 5 × .05 = 1.395721 V. Ideal 5 V high, zero low
+- **Tail window** · τ ln(2/1.64572) = 12.609321 ms. SHELL starts at 2 V with RING full.
+- **Wire time constant** · 1000 kΩ × 100 nF = 100 ms. Slow branch when fitted. Gain falls exponentially in control volts, not linearly in elapsed time
+- **Dual supply packages** · 6 × 3 + 8 + 8 × 2 + .1 × 3 + 5 × 0 = 42.3 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 3 + 1.2 = 3.264 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 16.080 + 9 = 25.08 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 25.080 × .0505 = 10.03346 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 25.080 = 84.6104 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 42.3 + 1.6 + 3.264 + 1.2 + 6.93 + 25.08 + 0.00000 + 6 = 86.374 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 42.3 + 8 = 50.3 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 86.37400 = 9.626 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve

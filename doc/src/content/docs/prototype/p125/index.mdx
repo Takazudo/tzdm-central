@@ -1,0 +1,330 @@
+---
+title: "P125 · Footnotes"
+description: "Route LINE to cutoff, NOTE to bass and BACK to a hat. Raise SET5 alone to hear a long held note."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P112 · Stencil](/docs/prototype/p112/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P125-Core
+
+Route LINE to cutoff, NOTE to bass and BACK to a hat. Raise SET5 alone to hear a long held note.
+
+Underline one bass note in six. Drop in a second with SET3 while the fast line keeps moving.
+
+Try Core for a sparse bass under a busy line. Shoreline B leaves gaps but cannot remember the pitch. Check drift over the longest rest.
+
+[Compact · 14 HP](/prototype-data/P125-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P125-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P125-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P125-Core-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P125-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P125-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P125-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P125-Core-Play-print.svg)
+
+Preferred front · Compact. 180 proposed fitted parts. [Expanded CSV](/prototype-data/P125-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P125-Core.json)
+
+- **Protect rack rails** · Supply logic independently of precision tracks
+- **Identify the arrival** · First qualified rise reads position 1. Subsequent rises advance modulo 6.
+- **Terminate incoming cables** · Compare external edges and isolate modulation
+- **Play the contour** · Insert one bass event without slowing the six-note melody.
+- **Write only on an underlined arrival** · Selected SET determines MARK versus BACK. Keep LINE independent of the write switch.
+- **Drive patched loads** · LINE, NOTE, MARK, BACK
+
+[Compare P125-Core with the other versions](/docs/prototype/p125/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Underlined notes give a fast tune its own sparse accompaniment.
+
+**Risk** · Leakage or late acquisition may store a departing pitch.
+
+**Cable path** · Start at the output end. Read left to right by jack axis, CLK → RST → LINE → NOTE → MARK → BACK. Drop leads below the bank so they cannot trail through a live stroke.
+
+**Next rehearsal** · Hold V3 at bottom. With LINE, NOTE and MARK patched, raise SET3 before its visit, leaving at least 5 ms after bounce. Reject a shifted V3, a lost hat on an unmarked beat or a stored value from step two.
+
+#### P125-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, 5V, GND<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>supply</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>buffered levels, +REF<small>analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>LINE, NOTE, MARK, BACK<small>voltage</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5, L6<small>one-hot 5 V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1…L6<small>bank enables</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>RUN<small>low clears latches and pulses</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>WAIT<small>sample on falling edge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>MASK<small>selected up contact</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| sense VCC, VEE, 5V, GND | hand VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | route VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | out VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| rack 5V | time 5V | 5V | supply |
+| rack GND | time GND | GND | return |
+| hand buffered levels, +REF | route buffered levels, +REF | buffered levels, +REF | analog |
+| route LINE, NOTE, MARK, BACK | out LINE, NOTE, MARK, BACK | LINE, NOTE, MARK, BACK | voltage |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| time L1 | hand L1 | L1 | one-hot 5 V |
+| time L2 | hand L2 | L2 | one-hot 5 V |
+| time L3 | hand L3 | L3 | one-hot 5 V |
+| time L4 | hand L4 | L4 | one-hot 5 V |
+| time L5 | hand L5 | L5 | one-hot 5 V |
+| time L6 | hand L6 | L6 | one-hot 5 V |
+| hand L1…L6 | route L1…L6 | L1…L6 | bank enables |
+| time RUN | route RUN | RUN | low clears latches and pulses |
+| time WAIT | route WAIT | WAIT | sample on falling edge |
+| hand MASK | route MASK | MASK | selected up contact |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P125-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Minimum 0.1% acquisition** · ln(1000) × (1010+210) × 21 nF = 176.98 µs. Provisional Ron, high C and R.
+- **Positive rail** · 30.1 + 1 + 20 + 5.325 + 4 + 0 = 60.425 mA. Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input
+- **Negative magnitude** · 30.1 + 4 = 34.1 mA. Dual supply devices and drive
+- **Hot margin** · 96 − positive − 12/1.485 = 27.494 mA. One saturated grounded short at 50 °C
+
+### P125-A
+
+Route LINE to cutoff, NOTE to bass and BACK to a hat. Hear the last two marked pitches on separate voices.
+
+Add a marked note between two others and listen for the last pitch to pass from NOTE to PREV.
+
+Keep A for two-part motion between successive marks. Core retains one value. Check that the two writes stay separate and both memories clear on reset.
+
+[Compact · 14 HP](/prototype-data/P125-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P125-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P125-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P125-A-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P125-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P125-A-Play-plugged.svg) · [Cutouts](/prototype-data/P125-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P125-A-Play-print.svg)
+
+Preferred front · Compact. 201 proposed fitted parts. [Expanded CSV](/prototype-data/P125-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P125-A.json)
+
+- **Protect rack rails** · Supply logic independently of precision tracks
+- **Identify the arrival** · First qualified rise reads position 1. Subsequent rises advance modulo 6.
+- **Terminate incoming cables** · Compare external edges and isolate modulation
+- **Play the contour** · Insert one bass event without slowing the six-note melody.
+- **Write only on an underlined arrival** · Selected SET determines MARK versus BACK. Keep LINE independent of the write switch.
+- **Drive patched loads** · LINE, NOTE, MARK, BACK, PREV
+
+[Compare P125-A with the other versions](/docs/prototype/p125/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Another memory needs a distinct first value when no prior mark exists.
+
+**Risk** · Overlap can make both memories identical. PREV also inherits the old droop.
+
+**Cable path** · Fit the lower plugs before the staggered upper row. Read left to right by jack axis, CLK → RST → LINE → NOTE → PREV → MARK → BACK. Drop leads below the bank so they cannot trail through a live stroke.
+
+**Next rehearsal** · Also patch LINE. Hold V3 down, add SET3 with 5 ms of quiet contact before arrival and keep V3 still for 3 ms after. Reject a bumped fader or PREV copying the new pitch instead of the old one.
+
+#### P125-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, 5V, GND<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>supply</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>buffered levels, +REF<small>analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>LINE, NOTE, MARK, BACK, PREV<small>voltage</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5, L6<small>one-hot 5 V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1…L6<small>bank enables</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>RUN<small>low clears latches and pulses</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>WAIT<small>sample on falling edge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>MASK<small>selected up contact</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| sense VCC, VEE, 5V, GND | hand VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | route VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | out VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| rack 5V | time 5V | 5V | supply |
+| rack GND | time GND | GND | return |
+| hand buffered levels, +REF | route buffered levels, +REF | buffered levels, +REF | analog |
+| route LINE, NOTE, MARK, BACK, PREV | out LINE, NOTE, MARK, BACK, PREV | LINE, NOTE, MARK, BACK, PREV | voltage |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| time L1 | hand L1 | L1 | one-hot 5 V |
+| time L2 | hand L2 | L2 | one-hot 5 V |
+| time L3 | hand L3 | L3 | one-hot 5 V |
+| time L4 | hand L4 | L4 | one-hot 5 V |
+| time L5 | hand L5 | L5 | one-hot 5 V |
+| time L6 | hand L6 | L6 | one-hot 5 V |
+| hand L1…L6 | route L1…L6 | L1…L6 | bank enables |
+| time RUN | route RUN | RUN | low clears latches and pulses |
+| time WAIT | route WAIT | WAIT | sample on falling edge |
+| hand MASK | route MASK | MASK | selected up contact |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P125-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **End of write** · 0.7 × (37.4 + 100 + 37.4 + 100) kΩ × 10 nF = 1.9236 ms. Nominal including blank and separation.
+- **Positive rail** · 30.15 + 1 + 20 + 5.325 + 4 + 0 = 60.475 mA. Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input
+- **Negative magnitude** · 30.15 + 4 = 34.15 mA. Dual supply devices and drive
+- **Hot margin** · 96 − positive − 12/1.485 = 27.444 mA. One saturated grounded short at 50 °C
+
+### P125-B
+
+Route LINE to cutoff, NOTE to bass and BACK to a hat. Promote a passing step with READ without moving its lever.
+
+Use READ to borrow a single beat for the bass without leaving a switch up.
+
+Choose B for temporary fills over a stored pattern. A remembers history but cannot admit an outside gate. Check late edges around the sampling window.
+
+[Compact · 14 HP](/prototype-data/P125-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P125-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P125-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P125-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P125-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P125-B-Play-plugged.svg) · [Cutouts](/prototype-data/P125-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P125-B-Play-print.svg)
+
+Preferred front · Compact. 188 proposed fitted parts. [Expanded CSV](/prototype-data/P125-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P125-B.json)
+
+- **Protect rack rails** · Supply logic independently of precision tracks
+- **Identify the arrival** · First qualified rise reads position 1. Subsequent rises advance modulo 6.
+- **Terminate incoming cables** · Compare external edges and isolate modulation
+- **Play the contour** · Insert one bass event without slowing the six-note melody.
+- **Write only on an underlined arrival** · Selected SET determines MARK versus BACK. Keep LINE independent of the write switch.
+- **Drive patched loads** · LINE, NOTE, MARK, BACK
+
+[Compare P125-B with the other versions](/docs/prototype/p125/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A temporary mark lets the performer interrupt a phrase without rewriting it.
+
+**Risk** · READ can arrive in the decision aperture. A late edge must never cause a second write.
+
+**Cable path** · Fit the lower plugs before the staggered upper row. Read left to right by jack axis, CLK → RST → READ → LINE → NOTE → MARK → BACK. Drop leads below the bank so they cannot trail through a live stroke.
+
+**Next rehearsal** · Fit READ and the output leads. Hold V3 low, try SET3 before its visit, then lower it and repeat by gate alone. Finish bounce 5 ms early and keep READ stable 0.5 ms either side. Reject a blocked switch, a second write or any pulse on release alone.
+
+#### P125-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, 5V, GND<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>5V<small>supply</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>buffered levels, +REF<small>analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>LINE, NOTE, MARK, BACK<small>voltage</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5, L6<small>one-hot 5 V</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>L1…L6<small>bank enables</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>RUN<small>low clears latches and pulses</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>WAIT<small>sample on falling edge</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>MASK<small>selected up contact</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>READ<small>level gate</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| sense VCC, VEE, 5V, GND | hand VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | route VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | out VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| rack 5V | time 5V | 5V | supply |
+| rack GND | time GND | GND | return |
+| hand buffered levels, +REF | route buffered levels, +REF | buffered levels, +REF | analog |
+| route LINE, NOTE, MARK, BACK | out LINE, NOTE, MARK, BACK | LINE, NOTE, MARK, BACK | voltage |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| time L1 | hand L1 | L1 | one-hot 5 V |
+| time L2 | hand L2 | L2 | one-hot 5 V |
+| time L3 | hand L3 | L3 | one-hot 5 V |
+| time L4 | hand L4 | L4 | one-hot 5 V |
+| time L5 | hand L5 | L5 | one-hot 5 V |
+| time L6 | hand L6 | L6 | one-hot 5 V |
+| hand L1…L6 | route L1…L6 | L1…L6 | bank enables |
+| time RUN | route RUN | RUN | low clears latches and pulses |
+| time WAIT | route WAIT | WAIT | sample on falling edge |
+| hand MASK | route MASK | MASK | selected up contact |
+| sense READ | route READ | READ | level gate |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P125-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Recovery interval** · 1000/10 − 0.262 = 99.738 ms. Time between nominal decision and next clock at 10 Hz.
+- **Positive rail** · 30.1 + 2 + 20 + 5.325 + 4 + 0 = 61.425 mA. Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input
+- **Negative magnitude** · 30.1 + 4 = 34.1 mA. Dual supply devices and drive
+- **Hot margin** · 96 − positive − 12/1.485 = 26.494 mA. One saturated grounded short at 50 °C

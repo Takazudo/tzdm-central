@@ -1,0 +1,352 @@
+---
+title: "P036 · Harmonic Extractor"
+description: "Patch EVEN and ODD into separate monitor channels. Send a 200 Hz cosine at 5 V peak, isolate H3 in OUT and move DRIVE below centre without disturbing H2."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P034 · Difference Tone](/docs/prototype/p034/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P036-Core
+
+Patch EVEN and ODD into separate monitor channels. Send a 200 Hz cosine at 5 V peak, isolate H3 in OUT and move DRIVE below centre without disturbing H2.
+
+Set DRIVE halfway without D-CV. Leave ROOT down. Trade H2 for H3, hold the third up and ease DRIVE back. With OUT alone in the mix, listen for the lower note returning. At the 5 V peak mark, look for 400 Hz on EVEN and 600 Hz on ODD. The drawbars change OUT alone.
+
+Keep for deliberate detuning of the cancellation. A would slowly correct the amplitude that makes this phrase work.
+
+[Compact · 8 HP](/prototype-data/P036-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P036-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P036-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P036-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P036-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P036-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P036-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P036-Core-Play-print.svg)
+
+Preferred front · Compact. 125 proposed fitted parts. [Expanded CSV](/prototype-data/P036-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P036-Core.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Set the polynomial scale** · Convert DRIVE and modulation to exponential gain
+- **Generate signed products** · S = x·y/10, C = x·S/10 − 3x/16
+- **Extract and sum partials** · E = 2.5 − 2S and O = −10C. OUT is one third of the three drawbars.
+
+[Compare P036-Core with the other versions](/docs/prototype/p036/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Harmonic drawbars reward a steady input but drive errors colour both.
+
+**Risk** · Two-percent full-scale product error can swamp a quiet partial.
+
+**Cable path** · Drop IN between OUT and EVEN. Drop D-CV between EVEN and ODD. Read the straight leads from left to right — OUT, IN, EVEN, D-CV, ODD.
+
+**Next rehearsal** · Cable both taps. Reject if H2 moves with the DRIVE turn, either number disappears or a quiet third is buried by multiplier error.
+
+#### P036-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>drive</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>multiply</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>IN, DRIVE, D-CV<small>analog</small></span><span><strong>drive</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>drive</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>drive</strong><small>engine · analog</small></span><span>x, negativex<small>analog</small></span><span><strong>multiply</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>drive</strong><small>engine · analog</small></span><span>x<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>multiply</strong><small>engine · analog</small></span><span>S, C<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>draw</strong><small>engine · analog</small></span><span>x, E, O, OUT<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>ROOT, H2, H3<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.VCC | drive.VCC | VCC | power |
+| rack.VEE | drive.VEE | VEE | power |
+| rack.GND | drive.GND | GND | power |
+| rack.VCC | multiply.VCC | VCC | power |
+| rack.VEE | multiply.VEE | VEE | power |
+| rack.GND | multiply.GND | GND | power |
+| rack.VCC | draw.VCC | VCC | power |
+| rack.VEE | draw.VEE | VEE | power |
+| rack.GND | draw.GND | GND | power |
+| face.IN | drive.IN | IN | analog |
+| face.DRIVE | drive.DRIVE | DRIVE | analog |
+| face.D-CV | drive.D-CV | D-CV | analog |
+| rack.-REF | drive.-REF | -REF | analog |
+| drive.x | multiply.x | x | analog |
+| drive.negativex | multiply.negativex | negativex | analog |
+| drive.x | draw.x | x | analog |
+| multiply.S | draw.S | S | analog |
+| multiply.C | draw.C | C | analog |
+| rack.-REF | draw.-REF | -REF | analog |
+| draw.x | face.x | x | analog |
+| face.ROOT | draw.ROOT | ROOT | analog |
+| draw.E | face.E | E | analog |
+| face.H2 | draw.H2 | H2 | analog |
+| draw.O | face.O | O | analog |
+| face.H3 | draw.H3 | H3 | analog |
+| draw.OUT | face.OUT | OUT | analog |
+
+#### P036-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Odd third** · −10 × 5³ / 400 = -3.125 V peak. ideal 5 V cosine
+- **Leakage at reduced drive** · 1.875×4 − 0.075×4³ = 2.7 V peak. 4 V after drive
+- **Cancellation sensitivity** · abs(1.875 − 0.225×25) × 0.05 = 0.1875 V peak. first order root leak for 1% amplitude error
+- **Multiplier offset exposure** · 10 × 0.02 × 10 = 2 V. single product error at rated ±15 V, not a lower rail guarantee
+- **Positive rail** · 68 + 1.2 + 0.663 + 12.6 + 10 + 0 = 92.46 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 68 + 0 + 12.6 + 10 + 0 = 90.6 mA. Proposed package and load envelope in the electrical study, no short
+
+### P036-A
+
+Patch EVEN and ODD into separate monitor channels. Send a 200 Hz cosine at 5 V peak, isolate H3 in OUT and move DRIVE below centre without disturbing H2. Start FREE, switch to AUTO and lower the sine to 4 V peak for a sustained note.
+
+Mark 5 V peak on IN and centre DRIVE by level. Start FREE. Hold H3 up, flip MATCH to AUTO and sustain a softer 4 V peak note. Compare the returning 200 Hz component on ODD after six seconds in each state. AUTO should reduce the change. Leave ROOT down to hear the correction in OUT.
+
+Reserve for sustained lines with uneven level. Prefer Core for a short attack where the two slow sensors retain the last note.
+
+[Compact · 8 HP](/prototype-data/P036-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P036-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P036-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P036-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P036-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P036-A-Play-plugged.svg) · [Cutouts](/prototype-data/P036-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P036-A-Play-print.svg)
+
+Preferred front · Compact. 142 proposed fitted parts. [Expanded CSV](/prototype-data/P036-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P036-A.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Set the polynomial scale** · Convert DRIVE and modulation to exponential gain
+- **Generate signed products** · S = x·y/10, C = x·S/10 − 3x/16
+- **Extract and sum partials** · E = 2.5 − 2S and O = −10C. OUT is one third of the three drawbars.
+- **Follow mean square** · Close a slow negative feedback loop around the input gain
+
+[Compare P036-A with the other versions](/docs/prototype/p036/?variant=A&compare=variants&view=plugged)
+
+**Hold** · A slow servo may erase the very dynamics that make drive expressive.
+
+**Risk** · The first loud note after silence overloads the polynomial.
+
+**Cable path** · Drop IN between OUT and EVEN. Drop D-CV between EVEN and ODD. Read the straight leads from left to right — OUT, IN, EVEN, D-CV, ODD.
+
+**Next rehearsal** · With EVEN and ODD filled, lower H2 and turn DRIVE while keeping H3 still. Fail if AUTO is hidden or the first note after a rest clips as the loop settles.
+
+#### P036-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>drive</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>multiply</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>IN, DRIVE, D-CV<small>analog</small></span><span><strong>drive</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>drive</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>match</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>match</strong><small>engine · analog</small></span><span>correction<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>MATCH<small>mode</small></span><span><strong>match</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>multiply</strong><small>engine · analog</small></span><span>S<small>analog</small></span><span><strong>match</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>match</strong><small>engine · analog</small></span><span>MATCH<small>analog</small></span><span><strong>drive</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>match</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>drive</strong><small>engine · analog</small></span><span>x, negativex<small>analog</small></span><span><strong>multiply</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>drive</strong><small>engine · analog</small></span><span>x<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>multiply</strong><small>engine · analog</small></span><span>S, C<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>draw</strong><small>engine · analog</small></span><span>x, E, O, OUT<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>ROOT, H2, H3<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.VCC | drive.VCC | VCC | power |
+| rack.VEE | drive.VEE | VEE | power |
+| rack.GND | drive.GND | GND | power |
+| rack.VCC | multiply.VCC | VCC | power |
+| rack.VEE | multiply.VEE | VEE | power |
+| rack.GND | multiply.GND | GND | power |
+| rack.VCC | draw.VCC | VCC | power |
+| rack.VEE | draw.VEE | VEE | power |
+| rack.GND | draw.GND | GND | power |
+| face.IN | drive.IN | IN | analog |
+| face.DRIVE | drive.DRIVE | DRIVE | analog |
+| face.D-CV | drive.D-CV | D-CV | analog |
+| rack.-REF | drive.-REF | -REF | analog |
+| rack.VCC | match.VCC | VCC | power |
+| rack.VEE | match.VEE | VEE | power |
+| rack.GND | match.GND | GND | power |
+| match.correction | face.correction | correction | analog |
+| face.MATCH | match.MATCH | MATCH | mode |
+| multiply.S | match.S | S | analog |
+| match.MATCH | drive.MATCH | MATCH | analog |
+| rack.-REF | match.-REF | -REF | analog |
+| drive.x | multiply.x | x | analog |
+| drive.negativex | multiply.negativex | negativex | analog |
+| drive.x | draw.x | x | analog |
+| multiply.S | draw.S | S | analog |
+| multiply.C | draw.C | C | analog |
+| rack.-REF | draw.-REF | -REF | analog |
+| draw.x | face.x | x | analog |
+| face.ROOT | draw.ROOT | ROOT | analog |
+| draw.E | face.E | E | analog |
+| face.H2 | draw.H2 | H2 | analog |
+| draw.O | face.O | O | analog |
+| face.H3 | draw.H3 | H3 | analog |
+| draw.OUT | face.OUT | OUT | analog |
+
+#### P036-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Odd third** · −10 × 5³ / 400 = -3.125 V peak. ideal 5 V cosine
+- **Leakage at reduced drive** · 1.875×4 − 0.075×4³ = 2.7 V peak. 4 V after drive
+- **Cancellation sensitivity** · abs(1.875 − 0.225×25) × 0.05 = 0.1875 V peak. first order root leak for 1% amplitude error
+- **Multiplier offset exposure** · 10 × 0.02 × 10 = 2 V. single product error at rated ±15 V, not a lower rail guarantee
+- **Local loop gain** · ln(10) × 0.2 × 2 × 1.25 / 0.66 = 1.74438 ratio. at target with ideal closed throw, two 1 s lags
+- **Residual amplitude variation** · 1/(1+1.74438) = 0.364381 fraction. small slow changes, DC only
+- **Positive rail** · 68 + 1.2 + 0.663 + 12.6 + 10 + 0 = 92.46 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 68 + 0 + 12.6 + 10 + 0 = 90.6 mA. Proposed package and load envelope in the electrical study, no short
+
+### P036-B
+
+Leave X empty. With D-CV at zero and DRIVE at unity, feed a 200 Hz cosine at 5 V peak. Check 400 Hz on EVEN and 600 Hz on ODD. Keep both taps wired, ROOT and H3 down and H2 up. Reduce the driven 200 Hz voice to 2 V peak before connecting X. Patch a 310 Hz cosine at 4 V peak to X. Listen for 110 and 510 Hz on EVEN, then swap H2 for H3 and turn DRIVE down. Unplug X before restoring the first voice to 5 V peak.
+
+For the H2 to H3 move, lower the driven first voice to 2 V peak before connecting X. Keep D-CV at zero. Send 4 V peak into X and use your free hand to ease DRIVE down. Playing both voices at 5 V and 4 V peak could demand 19.375 V internally on ODD, even with its jack empty. At 2 V and 4 V peak expect 110 and 510 Hz on EVEN at 0.8 V peak each before reducing DRIVE. The ideal ODD magnitude stays within 5.35 V. Keep the driven voice at or below 2 V peak while grounding X to hear the remaining linear term on ODD. Unplug X at the same reduced level to restore the local product.
+
+Keep for two-player intervals. Core has no way to replace just one factor. Check DC and headroom before comparing levels.
+
+[Compact · 8 HP](/prototype-data/P036-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P036-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P036-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P036-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P036-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P036-B-Play-plugged.svg) · [Cutouts](/prototype-data/P036-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P036-B-Play-print.svg)
+
+Preferred front · Compact. 132 proposed fitted parts. [Expanded CSV](/prototype-data/P036-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P036-B.json)
+
+- **Protection and bias** · Isolate polarity faults and establish quiet references
+- **Playing surface** · Sense patch and movement, drive lamps and isolate cables
+- **Set the polynomial scale** · Convert DRIVE and modulation to exponential gain
+- **Generate signed products** · S = x·y/10, C = x·S/10 − 3x/16
+- **Extract and sum partials** · E = 2.5 − 2S and O = −10C. OUT is one third of the three drawbars.
+
+[Compare P036-B with the other versions](/docs/prototype/p036/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A second voice earns its jack if the products remain individually audible.
+
+**Risk** · The cross term reinforces the linear correction and can saturate ODD.
+
+**Cable path** · Drop IN left of OUT. Drop D-CV between OUT and EVEN. Drop X between EVEN and ODD. Read the straight leads from left to right — IN, OUT, D-CV, EVEN, X, ODD.
+
+**Next rehearsal** · Keep both taps wired. Reject if changing X tugs H2 during the H3 and DRIVE move or if the cross term saturates ODD.
+
+#### P036-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>drive</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>multiply</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>IN, DRIVE, D-CV<small>analog</small></span><span><strong>drive</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>drive</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>drive</strong><small>engine · analog</small></span><span>x, negativex<small>analog</small></span><span><strong>multiply</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>drive</strong><small>engine · analog</small></span><span>x<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>X<small>analog</small></span><span><strong>multiply</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>drive</strong><small>engine · analog</small></span><span>xNormal<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>multiply</strong><small>engine · analog</small></span><span>S, C<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>-REF<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>draw</strong><small>engine · analog</small></span><span>x, E, O, OUT<small>analog</small></span><span><strong>face</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>face</strong><small>front · mixed</small></span><span>ROOT, H2, H3<small>analog</small></span><span><strong>draw</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | face.VCC | VCC | power |
+| rack.VEE | face.VEE | VEE | power |
+| rack.GND | face.GND | GND | power |
+| rack.+REF | face.+REF | +REF | power |
+| rack.-REF | face.-REF | -REF | power |
+| rack.VCC | drive.VCC | VCC | power |
+| rack.VEE | drive.VEE | VEE | power |
+| rack.GND | drive.GND | GND | power |
+| rack.VCC | multiply.VCC | VCC | power |
+| rack.VEE | multiply.VEE | VEE | power |
+| rack.GND | multiply.GND | GND | power |
+| rack.VCC | draw.VCC | VCC | power |
+| rack.VEE | draw.VEE | VEE | power |
+| rack.GND | draw.GND | GND | power |
+| face.IN | drive.IN | IN | analog |
+| face.DRIVE | drive.DRIVE | DRIVE | analog |
+| face.D-CV | drive.D-CV | D-CV | analog |
+| rack.-REF | drive.-REF | -REF | analog |
+| drive.x | multiply.x | x | analog |
+| drive.negativex | multiply.negativex | negativex | analog |
+| drive.x | draw.x | x | analog |
+| face.X | multiply.X | X | analog |
+| drive.xNormal | face.xNormal | xNormal | analog |
+| multiply.S | draw.S | S | analog |
+| multiply.C | draw.C | C | analog |
+| rack.-REF | draw.-REF | -REF | analog |
+| draw.x | face.x | x | analog |
+| face.ROOT | draw.ROOT | ROOT | analog |
+| draw.E | face.E | E | analog |
+| face.H2 | draw.H2 | H2 | analog |
+| draw.O | face.O | O | analog |
+| face.H3 | draw.H3 | H3 | analog |
+| draw.OUT | face.OUT | OUT | analog |
+
+#### P036-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Odd third** · −10 × 5³ / 400 = -3.125 V peak. ideal 5 V cosine
+- **Leakage at reduced drive** · 1.875×4 − 0.075×4³ = 2.7 V peak. 4 V after drive
+- **Cancellation sensitivity** · abs(1.875 − 0.225×25) × 0.05 = 0.1875 V peak. first order root leak for 1% amplitude error
+- **Multiplier offset exposure** · 10 × 0.02 × 10 = 2 V. single product error at rated ±15 V, not a lower rail guarantee
+- **EVEN-only calibration** · 2 × 5 × 4 / (2 × 10) = 2 V peak. each 110 and 510 Hz line, ideal bench calculation only
+- **Overload demand** · 1.875 × 5 + 0.1 × 5² × 4 = 19.375 V. ideal O at 50 ms in the EVEN-only case, beyond either rail
+- **Cross sideband** · 2 × 2 × 4 / (2 × 10) = 0.8 V peak. each 110 and 510 Hz line on E at playing levels
+- **Cross ODD bound** · 1.875 × 2 + 0.1 × 2² × 4 = 5.35 V peak. ideal worst case over all phases at playing levels
+- **X grounded** · 1.875 × 2 = 3.75 V peak. linear feedthrough at O at playing level
+- **Positive rail** · 68 + 1.2 + 0.663 + 12.6 + 10 + 0 = 92.46 mA. Proposed package and load envelope in the electrical study, no short
+- **Negative magnitude** · 68 + 0 + 12.6 + 10 + 0 = 90.6 mA. Proposed package and load envelope in the electrical study, no short

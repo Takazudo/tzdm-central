@@ -1,0 +1,300 @@
+---
+title: "P045 · Slope Distortion"
+description: "Slow UP, keep DOWN fast and add back only a little RASP on a square wave."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P040 · Unequal Clipping](/docs/prototype/p040/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P045-Core
+
+Slow UP, keep DOWN fast and add back only a little RASP on a square wave.
+
+Bring GAIN up from zero on a ±2 V square at IN. Leave RASP just open. Start UP low and DOWN high, then exchange their positions in one gesture. Monitor ROUND and EDGES before listening to MIX.
+
+Start with Core for independent slopes and a continuous residual. Unlike LOCK it never windows the rasp. Check centring and ringing near the target.
+
+[Compact · 7 HP](/prototype-data/P045-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P045-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P045-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P045-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P045-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P045-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P045-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P045-Core-Play-print.svg)
+
+Preferred front · Compact. 136 proposed fitted parts. [Expanded CSV](/prototype-data/P045-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P045-Core.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference plus 5 V logic
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Resolve rising polarity and mode** · Use the positive current setting for rising errors
+- **Extract edges the tracking capacitor cannot follow** · Select bias from the sign of target minus tracking result. Compare target to MOVE ahead of the stability resistor and steer one current-limited OTA. The direct residual stays accessible even when its mix fader is closed.
+
+[Compare P045-Core with the other versions](/docs/prototype/p045/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · One-sided slew gives a rasp distinct from a fixed clipping ceiling.
+
+**Risk** · Loop ringing can make a frequency-dependent slope appear constant on a single trace.
+
+**Cable path** · Read rows from the top, left to right. Seat the bottom sends first. Keep the CVs parallel and drop their leads over IN and MIX, clear of the lower names. U-CV → D-CV → IN → MIX → ROUND → EDGES.
+
+**Next rehearsal** · Fit U-CV and D-CV with two stationary zero sources. Reverse the steep side with two fingers while watching RASP. Reject a moved return or crossed leads that make the direction uncertain. Add positive CV to one side at a time.
+
+#### P045-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>UP, DOWN, RASP, GAIN, U-CV, D-CV<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>raspFeed<small>buffered returns</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ROUND, EDGES, MIX<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>POS<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notPOS<small>5 V switches</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | logic supply |
+| rack.GND | hands.GND | GND | logic supply |
+| hands.UP | path.UP | UP | buffered input or wiper |
+| hands.DOWN | path.DOWN | DOWN | buffered input or wiper |
+| hands.RASP | path.RASP | RASP | buffered input or wiper |
+| hands.GAIN | path.GAIN | GAIN | buffered input or wiper |
+| hands.U-CV | path.U-CV | U-CV | buffered input or wiper |
+| hands.D-CV | path.D-CV | D-CV | buffered input or wiper |
+| path.raspFeed | hands.raspFeed | raspFeed | buffered returns |
+| path.ROUND | send.ROUND | ROUND | pre-driver |
+| path.EDGES | send.EDGES | EDGES | pre-driver |
+| path.MIX | send.MIX | MIX | pre-driver |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.POS | time.POS | POS | collector logic |
+| time.notPOS | path.notPOS | notPOS | 5 V switches |
+
+#### P045-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Iabc maximum panel** · (−5 + 5 + 10) / 52 kΩ = 192.308 µA. Assume Iabc input at −10 V, ignore switch drop
+- **Positive ceiling** · 192.308 µA × tanh(110/52) / 100 nF = 1.868 V/ms. 11.1 V steer, 26 mV thermal voltage
+- **Tracking tail** · I × 2.2 kΩ = 0.411 V. MOVE reaches target before the storage capacitor
+- **Five volt step** · 5 / 1.868 = 2.677 ms. Linear extrapolation before exponential tail
+- **Positive reference** · 3 × .625 + 1 × .063 + 0 × 1.25 + 1.1 = 3.038 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 3 × 2.31 + 0.46 = 7.39 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · 9 + 1 × .53 + gate allowance = 9.53 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 43.05 + 7.39 + 3.038 + 1.2 + 9.53 + 1 + 6 = 71.208 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 43.05 + 8 = 51.05 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 24.792 mA. Continuous screen only. Recheck hot PTC resistance and combined faults
+
+### P045-A
+
+Lock the two ramps to UP. Use DOWN to cut the rasp tail without changing the main rise.
+
+Use a slow square, bring GAIN up gently and leave RASP halfway. Exchange the two slopes in FREE. Reduce level and switch to LOCK. Hold UP fixed and advance DOWN while comparing MIX and EDGES.
+
+Choose A over Core for a gated texture on a symmetric ramp. Avoid slow threshold rides until chatter and release clicks are checked.
+
+[Compact · 7 HP](/prototype-data/P045-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P045-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P045-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P045-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P045-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P045-A-Play-plugged.svg) · [Cutouts](/prototype-data/P045-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P045-A-Play-print.svg)
+
+Preferred front · Compact. 170 proposed fitted parts. [Expanded CSV](/prototype-data/P045-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P045-A.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference plus 5 V logic
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Resolve rising polarity and mode** · Use the positive current setting for rising errors
+- **Extract edges the tracking capacitor cannot follow** · Select bias from the sign of target minus tracking result. Compare target to MOVE ahead of the stability resistor and steer one current-limited OTA. FREE keeps both rates. LOCK sends UP to both and passes EDGES to RASP only outside the DOWN window. EDGES itself remains uncut.
+
+[Compare P045-A with the other versions](/docs/prototype/p045/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Linking slopes hides the new rasp threshold behind a familiar control.
+
+**Risk** · Near the threshold the window can chatter and add clicks.
+
+**Cable path** · Read rows from the top, left to right. Seat the bottom sends first. Keep the CVs parallel and drop their leads over IN and MIX, clear of the lower names. U-CV → D-CV → IN → MIX → ROUND → EDGES.
+
+**Next rehearsal** · Fill both CV jacks. Reverse the steep side in FREE with RASP still. In LOCK repeat the reach and trace D-CV to the threshold. Reject a touched lever, unreadable state or alteration of the raw EDGES tail.
+
+#### P045-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>UP, DOWN, RASP, GAIN, U-CV, D-CV<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LOCK<small>5 V state</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>raspFeed<small>buffered returns</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ROUND, EDGES, MIX<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>POS LOCK HOT COLD<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notPOS upSelect downSelect pass<small>5 V switches</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | logic supply |
+| rack.GND | hands.GND | GND | logic supply |
+| hands.UP | path.UP | UP | buffered input or wiper |
+| hands.DOWN | path.DOWN | DOWN | buffered input or wiper |
+| hands.RASP | path.RASP | RASP | buffered input or wiper |
+| hands.GAIN | path.GAIN | GAIN | buffered input or wiper |
+| hands.U-CV | path.U-CV | U-CV | buffered input or wiper |
+| hands.D-CV | path.D-CV | D-CV | buffered input or wiper |
+| hands.LOCK | path.LOCK | LOCK | 5 V state |
+| path.raspFeed | hands.raspFeed | raspFeed | buffered returns |
+| path.ROUND | send.ROUND | ROUND | pre-driver |
+| path.EDGES | send.EDGES | EDGES | pre-driver |
+| path.MIX | send.MIX | MIX | pre-driver |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.POS LOCK HOT COLD | time.POS LOCK HOT COLD | POS LOCK HOT COLD | collector logic |
+| time.notPOS upSelect downSelect pass | path.notPOS upSelect downSelect pass | notPOS upSelect downSelect pass | 5 V switches |
+
+#### P045-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Release window** · 5 × 2.2/102.2 × 122/22 = 0.597 V. Absolute error at maximum DOWN, zero D-CV
+- **Iabc maximum panel** · (−5 + 5 + 10) / 52 kΩ = 192.308 µA. Assume Iabc input at −10 V, ignore switch drop
+- **Positive ceiling** · 192.308 µA × tanh(110/52) / 100 nF = 1.868 V/ms. 11.1 V steer, 26 mV thermal voltage
+- **Tracking tail** · I × 2.2 kΩ = 0.411 V. MOVE reaches target before the storage capacitor
+- **Five volt step** · 5 / 1.868 = 2.677 ms. Linear extrapolation before exponential tail
+- **Positive reference** · 3 × .625 + 1 × .063 + 0 × 1.25 + 1.1 = 3.038 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 3 × 2.31 + 0.46 = 7.39 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · 9 + 3 × .53 + gate allowance = 10.59 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 49.05 + 7.39 + 3.038 + 1.2 + 10.59 + 2 + 6 = 79.268 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 49.05 + 8 = 57.05 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 16.732 mA. Continuous screen only. Recheck hot PTC resistance and combined faults
+
+### P045-B
+
+Clock a second voice from SIGN while listening to the blunted rise.
+
+Bring GAIN up on a 40 Hz square, set UP slow and DOWN fast, and keep RASP low. Send SIGN to a gate monitor alongside ROUND. Exchange the slopes, then substitute a gentle triangle.
+
+Keep B when the attack should cue another voice. Core offers no event. The threshold senses steering voltage and may miss real limiting or fire on idle offset.
+
+[Compact · 7 HP](/prototype-data/P045-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P045-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P045-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P045-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P045-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P045-B-Play-plugged.svg) · [Cutouts](/prototype-data/P045-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P045-B-Play-print.svg)
+
+Preferred front · Compact. 151 proposed fitted parts. [Expanded CSV](/prototype-data/P045-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P045-B.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference plus 5 V logic
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Resolve rising polarity and mode** · Use the positive current setting for rising errors
+- **Extract edges the tracking capacitor cannot follow** · Select bias from the sign of target minus tracking result. Compare target to MOVE ahead of the stability resistor and steer one current-limited OTA. SIGN senses near-maximum positive drive. A downward step and a settled plateau both leave it low.
+
+[Compare P045-B with the other versions](/docs/prototype/p045/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A pulse at the rising limit lets another voice answer only sharp edges.
+
+**Risk** · Offsets can produce a false gate near tracking equilibrium.
+
+**Cable path** · Read rows from the top, left to right. Seat the bottom sends first. Keep the CVs parallel and drop their leads over IN and MIX, clear of the lower names. SIGN → U-CV → D-CV → IN → MIX → ROUND → EDGES.
+
+**Next rehearsal** · Fit U-CV, D-CV and SIGN. Exchange UP and DOWN with two fingers, hold RASP by eye and follow SIGN back from the monitor. Reject a lead that masks either CV or a gate stuck high after muting IN.
+
+#### P045-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>UP, DOWN, RASP, GAIN, U-CV, D-CV<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>raspFeed<small>buffered returns</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ROUND, EDGES, MIX, SIGN<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>POS<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notPOS<small>5 V switches</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | logic supply |
+| rack.GND | hands.GND | GND | logic supply |
+| hands.UP | path.UP | UP | buffered input or wiper |
+| hands.DOWN | path.DOWN | DOWN | buffered input or wiper |
+| hands.RASP | path.RASP | RASP | buffered input or wiper |
+| hands.GAIN | path.GAIN | GAIN | buffered input or wiper |
+| hands.U-CV | path.U-CV | U-CV | buffered input or wiper |
+| hands.D-CV | path.D-CV | D-CV | buffered input or wiper |
+| path.raspFeed | hands.raspFeed | raspFeed | buffered returns |
+| path.ROUND | send.ROUND | ROUND | pre-driver |
+| path.EDGES | send.EDGES | EDGES | pre-driver |
+| path.MIX | send.MIX | MIX | pre-driver |
+| path.SIGN | send.SIGN | SIGN | pre-driver |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.POS | time.POS | POS | collector logic |
+| time.notPOS | path.notPOS | notPOS | 5 V switches |
+
+#### P045-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Iabc maximum panel** · (−5 + 5 + 10) / 52 kΩ = 192.308 µA. Assume Iabc input at −10 V, ignore switch drop
+- **Positive ceiling** · 192.308 µA × tanh(110/52) / 100 nF = 1.868 V/ms. 11.1 V steer, 26 mV thermal voltage
+- **Tracking tail** · I × 2.2 kΩ = 0.411 V. MOVE reaches target before the storage capacitor
+- **Five volt step** · 5 / 1.868 = 2.677 ms. Linear extrapolation before exponential tail
+- **SIGN trip** · 5 + (11.3 − 5) × 1.5/11.5 × 122/22 = 9.557 V steer. Threshold before current calibration
+- **Positive reference** · 3 × .625 + 1 × .063 + 0 × 1.25 + 1.1 = 3.038 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 3 × 2.31 + 0.46 = 7.39 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · 9 + 2 × .53 + gate allowance = 10.06 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 55.05 + 7.39 + 3.038 + 1.2 + 10.06 + 1 + 6 = 83.738 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 55.05 + 8 = 63.05 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 12.262 mA. Continuous screen only. Recheck hot PTC resistance and combined faults

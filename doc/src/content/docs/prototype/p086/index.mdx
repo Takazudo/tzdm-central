@@ -1,0 +1,313 @@
+---
+title: "P086 · Ghost Window"
+description: "Patch a sustained tone to IN. Strike KEY repeatedly and pinch FLOOR and ROOF around the weaker strikes with SOFT fixed."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P037 · Moving Pass Window](/docs/prototype/p037/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P086-Core
+
+Patch a sustained tone to IN. Strike KEY repeatedly and pinch FLOOR and ROOF around the weaker strikes with SOFT fixed.
+
+Put a held reed tone into IN and a pattern of brush strokes into KEY. Set HOLD short. Listen at PASS while bringing FLOOR up past the noise and ROOF down past the hard strokes. Only the middle strokes should let the reed through.
+
+Start here for a blind reach trial. A narrow band can chatter or vanish as the thresholds approach each other.
+
+[Compact · 8 HP](/prototype-data/P086-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P086-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P086-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P086-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P086-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P086-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P086-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P086-Core-Play-print.svg)
+
+Preferred front · Compact. 166 proposed fitted parts. [Expanded CSV](/prototype-data/P086-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P086-Core.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Qualify changes before sending gates** · RUN follows delayed supply, STOP wins over events
+- **Admit a range of playing strengths** · Average the absolute key and require both threshold tests plus positive width. Slew gain after the decision. Only the interval is admitted, with a deliberate minimum width.
+
+[Compare P086-Core with the other versions](/docs/prototype/p086/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Selecting middle dynamics brings ghost notes forward in a single passage.
+
+**Risk** · Offsets or hysteresis might keep a backwards interval alive.
+
+**Cable path** · Read left to right below the moving bank. IN → KEY → MASK → PASS. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Fit KEY and MASK. Place one finger on each boundary, draw them inward and keep SOFT fixed. Reverse the limits. Reject a third cap moving or a sustained PASS after the tail settles.
+
+#### P086-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, KEY, level, FLOOR, ROOF, SOFT<small>audio and buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>magnitude<small>rectified</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>PASS<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MASK<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ABOVE BELOW VALID<small>5 V collector</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MASK, notMASK<small>gate</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>targetDrive<small>gain target</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.IN | path.IN | IN | audio and buffered control |
+| hands.KEY | path.KEY | KEY | audio and buffered control |
+| hands.level | path.level | level | audio and buffered control |
+| hands.FLOOR | path.FLOOR | FLOOR | audio and buffered control |
+| hands.ROOF | path.ROOF | ROOF | audio and buffered control |
+| hands.SOFT | path.SOFT | SOFT | audio and buffered control |
+| path.magnitude | hands.magnitude | magnitude | rectified |
+| path.PASS | send.PASS | PASS | audio |
+| time.MASK | send.MASK | MASK | gate |
+| path.ABOVE BELOW VALID | time.ABOVE BELOW VALID | ABOVE BELOW VALID | 5 V collector |
+| time.MASK | path.MASK | MASK | gate |
+| time.notMASK | path.notMASK | notMASK | gate |
+| path.targetDrive | hands.targetDrive | targetDrive | gain target |
+
+#### P086-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Admitted plateau** · 2 V × 10^(−0/20) × 100/101.5 = 1.97044 V peak. Settled detector 1.5 V between 0.8 and 2.2 V, FOLLOW absent
+- **Closed attenuation** · 5 / (2 × 0.033) = 75.75758 dB nominal. Settled zero command, ignore feedthrough. About 0.49 mV for 3 V in
+- **Width guard** · 2 × (5 × 2.2/102.2 + 0.01175) = 0.23876 V. Nominal reopen. Close near 0.192 V before the ordering can reverse
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 7 × 6 + 2 × 1 + 1 × 8 + 1 × 0.05 = 52.05 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 3 × 0.625 + 1 × .063 + 0 × 1.25 + 1.1 = 3.038 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 3 × 2.45 = 7.35 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 3 × .54 + 0 × 1.35 = 10.62 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 52.05 + 7.35 + 3.038 + 1.2 + 10.62 + 2 + 13 = 89.258 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 52.05 + 13 + 1.25 × 0 + 7.35 = 72.4 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 6.742 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling
+
+### P086-A
+
+Route the quietest and strongest key strokes to one effect. Flip OUTER between phrases to compare what remains in the middle.
+
+Send sustained noise to IN and three alternating quiet, medium and loud bass notes to KEY. Set the limits on BAND, mute the return between phrases and switch OUTER to OUT. The holes in the middle should replace the middle notes at PASS.
+
+Keep for negative-space rhythms. Check the quiet-key opening before putting a continuous sound on stage.
+
+[Compact · 8 HP](/prototype-data/P086-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P086-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P086-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P086-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P086-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P086-A-Play-plugged.svg) · [Cutouts](/prototype-data/P086-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P086-A-Play-print.svg)
+
+Preferred front · Compact. 174 proposed fitted parts. [Expanded CSV](/prototype-data/P086-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P086-A.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Qualify changes before sending gates** · RUN follows delayed supply, STOP wins over events
+- **Admit a range of playing strengths** · Average the absolute key and require both threshold tests plus positive width. Slew gain after the decision. BAND keeps the interval. OUT complements the interval before the width guard. A quiet key including zero can open the carrier.
+
+[Compare P086-A with the other versions](/docs/prototype/p086/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Flipping the window makes an instant complementary rhythm.
+
+**Risk** · An inverted veto could admit everything when the window collapses.
+
+**Cable path** · Read left to right below the moving bank. IN → KEY → MASK → PASS. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · With KEY and MASK fitted, read BAND above and OUT below, then pinch both high caps with SOFT parked. Reject if the lever catches a finger or either state admits a crossed window after settling.
+
+#### P086-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, KEY, level, FLOOR, ROOF, SOFT<small>audio and buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>magnitude<small>rectified</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>PASS<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MASK<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ABOVE BELOW VALID<small>5 V collector</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MASK, notMASK<small>gate</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>INSIDE, OUTSIDE<small>mode alternatives</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>choice<small>buffered choice</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>targetDrive<small>gain target</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.IN | path.IN | IN | audio and buffered control |
+| hands.KEY | path.KEY | KEY | audio and buffered control |
+| hands.level | path.level | level | audio and buffered control |
+| hands.FLOOR | path.FLOOR | FLOOR | audio and buffered control |
+| hands.ROOF | path.ROOF | ROOF | audio and buffered control |
+| hands.SOFT | path.SOFT | SOFT | audio and buffered control |
+| path.magnitude | hands.magnitude | magnitude | rectified |
+| path.PASS | send.PASS | PASS | audio |
+| time.MASK | send.MASK | MASK | gate |
+| path.ABOVE BELOW VALID | time.ABOVE BELOW VALID | ABOVE BELOW VALID | 5 V collector |
+| time.MASK | path.MASK | MASK | gate |
+| time.INSIDE | hands.INSIDE | INSIDE | mode alternatives |
+| time.OUTSIDE | hands.OUTSIDE | OUTSIDE | mode alternatives |
+| hands.choice | time.choice | choice | buffered choice |
+| time.notMASK | path.notMASK | notMASK | gate |
+| path.targetDrive | hands.targetDrive | targetDrive | gain target |
+
+#### P086-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Outside high** · 4.5 × 1000 / 1001.5 = 4.49326 V. Conservative 4.5 V drive, no valid state during bounce
+- **Admitted plateau** · 2 V × 10^(−0/20) × 100/101.5 = 1.97044 V peak. Inside 0.8…2.2 V at 1.5 V detector, complement rejects this point
+- **Closed attenuation** · 5 / (2 × 0.033) = 75.75758 dB nominal. Settled zero command, ignore feedthrough. About 0.49 mV for 3 V in
+- **Width guard** · 2 × (5 × 2.2/102.2 + 0.01175) = 0.23876 V. Nominal reopen. Close near 0.192 V before the ordering can reverse
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 7 × 6 + 2 × 1 + 1 × 8 + 1 × 0.05 = 52.05 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 3 × 0.625 + 1 × .063 + 0 × 1.25 + 1.1 = 3.038 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 3 × 2.45 = 7.35 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 3 × .54 + 0 × 1.35 = 10.62 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 52.05 + 7.35 + 3.038 + 1.2 + 10.62 + 2 + 13 = 89.258 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 52.05 + 13 + 1.25 × 0 + 7.35 = 72.4 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 6.742 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling
+
+### P086-B
+
+Patch a slow control to FOLLOW while a repeating accent drives KEY. Translate the target without moving either cap.
+
+Use a repeating clave at KEY and a pad at IN. Set HOLD, bracket a single accent with both caps, then feed a slow triangle within ±3 V to FOLLOW. Listen to PASS migrate from weaker to stronger hits as the voltage rises.
+
+Keep for slow modulation. Verify both trip directions and distinguish an out-of-range window from a closed one.
+
+[Compact · 10 HP](/prototype-data/P086-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P086-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P086-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P086-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P086-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P086-B-Play-plugged.svg) · [Cutouts](/prototype-data/P086-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P086-B-Play-print.svg)
+
+Preferred front · Compact. 178 proposed fitted parts. [Expanded CSV](/prototype-data/P086-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P086-B.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Qualify changes before sending gates** · RUN follows delayed supply, STOP wins over events
+- **Admit a range of playing strengths** · Average the absolute key and require both threshold tests plus positive width. Slew gain after the decision. Subtract FOLLOW/6 from the detector before both tests. Preserve the manual gap even when the interval leaves the useful key range.
+
+[Compare P086-B with the other versions](/docs/prototype/p086/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Parallel movement must preserve window width near either limit.
+
+**Risk** · Endpoint limiting or unequal summing could shrink the band.
+
+**Cable path** · Read left to right below the moving bank. IN → KEY → FOLLOW → MASK → PASS. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Cable KEY, FOLLOW and MASK. Stop the triangle at zero, pinch the boundaries, then release both and resume the sweep. Reject a hidden FOLLOW label, movement of SOFT or a change in the measured band width beyond the circuit allowance.
+
+#### P086-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, KEY, level, FLOOR, ROOF, SOFT, FOLLOW<small>audio and buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>magnitude<small>rectified</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>PASS<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MASK<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ABOVE BELOW VALID<small>5 V collector</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MASK, notMASK<small>gate</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>targetDrive<small>gain target</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.IN | path.IN | IN | audio and buffered control |
+| hands.KEY | path.KEY | KEY | audio and buffered control |
+| hands.level | path.level | level | audio and buffered control |
+| hands.FLOOR | path.FLOOR | FLOOR | audio and buffered control |
+| hands.ROOF | path.ROOF | ROOF | audio and buffered control |
+| hands.SOFT | path.SOFT | SOFT | audio and buffered control |
+| hands.FOLLOW | path.FOLLOW | FOLLOW | audio and buffered control |
+| path.magnitude | hands.magnitude | magnitude | rectified |
+| path.PASS | send.PASS | PASS | audio |
+| time.MASK | send.MASK | MASK | gate |
+| path.ABOVE BELOW VALID | time.ABOVE BELOW VALID | ABOVE BELOW VALID | 5 V collector |
+| time.MASK | path.MASK | MASK | gate |
+| time.notMASK | path.notMASK | notMASK | gate |
+| path.targetDrive | hands.targetDrive | targetDrive | gain target |
+
+#### P086-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Parallel motion** · 3 × 20 / 120 = 0.5 V. 3 V FOLLOW. Example &#91;0.8,2.2&#93; becomes &#91;1.3,2.7&#93;, no endpoint clamp
+- **Admitted plateau** · 2 V × 10^(−0/20) × 100/101.5 = 1.97044 V peak. Settled detector 1.5 V between 0.8 and 2.2 V, FOLLOW absent
+- **Closed attenuation** · 5 / (2 × 0.033) = 75.75758 dB nominal. Settled zero command, ignore feedthrough. About 0.49 mV for 3 V in
+- **Width guard** · 2 × (5 × 2.2/102.2 + 0.01175) = 0.23876 V. Nominal reopen. Close near 0.192 V before the ordering can reverse
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 7 × 6 + 2 × 1 + 1 × 8 + 1 × 0.05 = 52.05 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 3 × 0.625 + 1 × .063 + 0 × 1.25 + 1.1 = 3.038 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 3 × 2.45 = 7.35 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 3 × .54 + 0 × 1.35 = 10.62 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 52.05 + 7.35 + 3.038 + 1.2 + 10.62 + 2 + 13 = 89.258 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 52.05 + 13 + 1.25 × 0 + 7.35 = 72.4 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 6.742 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling

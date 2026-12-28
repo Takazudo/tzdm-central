@@ -1,0 +1,337 @@
+---
+title: "P117 · Needlework"
+description: "Play the hat from HIT with ACC controlling level. Mute groups two and four and let END play a different drum."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P013 · Trigger Fan](/docs/prototype/p013/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P117-Core
+
+Play the hat from HIT with ACC controlling level. Mute groups two and four and let END play a different drum.
+
+Drive a hat from HIT, its level from ACC and a rim from END. Set REP to one through five and turn ON2 and ON4 off. After a settling lap listen for nine hats and three rims. Restore four for thirteen hats.
+
+Lead with the mute test. It exposes a count that shifts under a quick finger.
+
+[Compact · 12 HP](/prototype-data/P117-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P117-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P117-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P117-Core-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P117-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P117-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P117-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P117-Core-Play-print.svg)
+
+Preferred front · Compact. 200 proposed fitted parts. [Expanded CSV](/prototype-data/P117-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P117-Core.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read REP1, REP2, REP3, REP4, REP5, ON1, ON2, ON3, ON4, ON5, CLK, RST** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · 20 ms…4 s measured periods, high and low ≥1 ms. Request ACC at each deadline. Finish any active frame, commit the replacement within 24 µs and allow 150 µs to settle. HIT and final END target +200 µs (0…10 µs late, never early), width 500 µs unless cancelled.
+- **Read counts and set accent before HIT** · Latch sector levels and prepare one amplitude per event
+- **Drive HIT, ACC, END** · Isolate cables and feed back slow levels
+
+[Compare P117-Core with the other versions](/docs/prototype/p117/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · An end accent turns a burst count into a second rhythm.
+
+**Risk** · An obsolete hit escapes cancellation
+
+**Cable path** · Run the clock pair down separately from the three voice leads. On Play pull the left bundle aside before flipping ON1. Leave all five sector scales clear.
+
+**Next rehearsal** · Park REP4 just inside four and operate ON4 twice between visits. Reject a different restored count or an obscured number. Shorten a five-hit beat halfway and check that no old strike follows the new attack.
+
+#### P117-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ON1, ON2, ON3, ON4, ON5<small>contact sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>REP1, REP2, REP3, REP4, REP5<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ACC<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, END<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2, GND<small>local supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>five samples<small>0…2.5 V ADC</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SCLK, SYNC, SDIN<small>3V2 SPI</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| time.3V2 | hands.3V2 | 3V2 | logic supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.ON1 | time.ON1 | ON1 | contact sense |
+| hands.ON2 | time.ON2 | ON2 | contact sense |
+| hands.ON3 | time.ON3 | ON3 | contact sense |
+| hands.ON4 | time.ON4 | ON4 | contact sense |
+| hands.ON5 | time.ON5 | ON5 | contact sense |
+| hands.REP1 | path.REP1 | REP1 | buffered control |
+| hands.REP2 | path.REP2 | REP2 | buffered control |
+| hands.REP3 | path.REP3 | REP3 | buffered control |
+| hands.REP4 | path.REP4 | REP4 | buffered control |
+| hands.REP5 | path.REP5 | REP5 | buffered control |
+| path.ACC | send.ACC | ACC | analog level |
+| time.HIT | send.HIT | HIT | gate or pulse |
+| time.END | send.END | END | gate or pulse |
+| time.3V2, GND | path.3V2, GND | 3V2, GND | local supply |
+| path.five samples | time.five samples | five samples | 0…2.5 V ADC |
+| time.SCLK, SYNC, SDIN | path.SCLK, SYNC, SDIN | SCLK, SYNC, SDIN | 3V2 SPI |
+
+#### P117-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Played count** · 1+0+3+0+5 = 9 hits/lap. Measured tempo, second and fourth muted
+- **Spacing floor** · 20/5 = 4 ms. Shortest supported beat, five events
+- **Latest commit** · 10 + 6 + 2 + 6 = 24 µs. Service, full outstanding frame, SYNC high, replacement frame. No other SPI users
+- **Lead remaining** · 200 − 24 − 150 = 26 µs. Worst commit plus conditional loaded settling limit
+- **Loaded ACC** · 4.5 × 100/101.5 = 4.433498 V. Nominal tip at strongest strike, 2.25 V DAC A into gain two
+- **Accent code** · round(V × 65536/5) = 58982 codes. First of five, ordinary order, ideal gain two
+- **C87360 static subtotal** · 5/(20+10) + 2 × 5/(4.7+10+20) = 0.454851 mA. Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 5 × 0.627 + 0 × 0.063 + 1.1 = 4.235 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 0 × 0.54 + 3 = 12.26 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 36 + 1 + 12.26 + 4.235 + 11.55 + 20 + 1.2 + 6 = 92.245 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 36 + 8 = 44.0 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude
+
+### P117-A
+
+Set five hits on the first group. Sweep LEAN around the centre mark and compare the inner strokes against a steady kick.
+
+Set REP4 to five, patch HIT to a shaker and END to a rim. With a steady 100 ms beat, turn LEAN clockwise through even spacing. The middle deadline should move from 28 to 52 ms while the last stays at 80 ms, before common latency.
+
+Keep for dense rolls. Compare five strokes against two before attributing silence to a fault.
+
+[Compact · 12 HP](/prototype-data/P117-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P117-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P117-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P117-A-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P117-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P117-A-Play-plugged.svg) · [Cutouts](/prototype-data/P117-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P117-A-Play-print.svg)
+
+Preferred front · Compact. 205 proposed fitted parts. [Expanded CSV](/prototype-data/P117-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P117-A.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read REP1, REP2, REP3, REP4, REP5, ON1, ON2, ON3, ON4, ON5, CLK, RST, LEAN** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · 20 ms…4 s measured periods, high and low ≥1 ms. Request ACC at each deadline. Finish any active frame, commit the replacement within 24 µs and allow 150 µs to settle. HIT and final END target +200 µs (0…10 µs late, never early), width 500 µs unless cancelled.
+- **Read counts and set accent before HIT** · Latch sector levels and prepare one amplitude per event
+- **Drive HIT, ACC, END** · Isolate cables and feed back slow levels
+
+[Compare P117-A with the other versions](/docs/prototype/p117/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Pushing inner hits must leave the last one distinct at high counts.
+
+**Risk** · Warp bunches hits
+
+**Cable path** · Run the clock pair down separately from the three voice leads. On Play pull the left bundle aside before flipping ON1. Leave all five sector scales clear.
+
+**Next rehearsal** · Hold ON4 off while turning LEAN. Put REP4 near the four to five line, restore ON4 and check the count. Reject a brushed track, lost centre mark or last strike that moves with LEAN.
+
+#### P117-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ON1, ON2, ON3, ON4, ON5<small>contact sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>REP1, REP2, REP3, REP4, REP5, LEAN<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ACC<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, END<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2, GND<small>local supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>five samples and LEAN<small>0…2.5 V ADC</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SCLK, SYNC, SDIN<small>3V2 SPI</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| time.3V2 | hands.3V2 | 3V2 | logic supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.ON1 | time.ON1 | ON1 | contact sense |
+| hands.ON2 | time.ON2 | ON2 | contact sense |
+| hands.ON3 | time.ON3 | ON3 | contact sense |
+| hands.ON4 | time.ON4 | ON4 | contact sense |
+| hands.ON5 | time.ON5 | ON5 | contact sense |
+| hands.REP1 | path.REP1 | REP1 | buffered control |
+| hands.REP2 | path.REP2 | REP2 | buffered control |
+| hands.REP3 | path.REP3 | REP3 | buffered control |
+| hands.REP4 | path.REP4 | REP4 | buffered control |
+| hands.REP5 | path.REP5 | REP5 | buffered control |
+| hands.LEAN | path.LEAN | LEAN | buffered control |
+| path.ACC | send.ACC | ACC | analog level |
+| time.HIT | send.HIT | HIT | gate or pulse |
+| time.END | send.END | END | gate or pulse |
+| time.3V2, GND | path.3V2, GND | 3V2, GND | local supply |
+| path.five samples and LEAN | time.five samples and LEAN | five samples and LEAN | 0…2.5 V ADC |
+| time.SCLK, SYNC, SDIN | path.SCLK, SYNC, SDIN | SCLK, SYNC, SDIN | 3V2 SPI |
+
+#### P117-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Played count** · 1+0+3+0+5 = 9 hits/lap. Measured tempo, second and fourth muted
+- **Spacing floor** · 0.4 × 20/5 = 1.6 ms. Shortest supported beat, five events
+- **Latest commit** · 10 + 6 + 2 + 6 = 24 µs. Service, full outstanding frame, SYNC high, replacement frame. No other SPI users
+- **Lead remaining** · 200 − 24 − 150 = 26 µs. Worst commit plus conditional loaded settling limit
+- **Loaded ACC** · 4.5 × 100/101.5 = 4.433498 V. Nominal tip at strongest strike, 2.25 V DAC A into gain two
+- **Accent code** · round(V × 65536/5) = 58982 codes. First of five, ordinary order, ideal gain two
+- **Middle deadline** · 100 × 4/5 × (0.5+0.6×0.25) = 52 ms. Five hits, LEAN fully late, before fixed lead
+- **C87360 static subtotal** · 5/(20+10) + 2 × 5/(4.7+10+20) = 0.454851 mA. Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 5 × 0.627 + 1 × 0.063 + 1.1 = 4.298 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 0 × 0.54 + 3 = 12.26 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 36 + 1 + 12.26 + 4.298 + 11.55 + 20 + 1.2 + 6 = 92.308 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 36 + 8 = 44.0 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude
+
+### P117-B
+
+Reverse the fifth group with FLIP5. Keep a falling accent on four to hear the two groups turn around at the join.
+
+Set four hits on three and four, patch ACC to a VCA over a HIT-driven hat and listen to END on a bell. Leave FLIP3 down and lift FLIP4. The fourth group should climb from soft to loud into the bell.
+
+Keep if the opposing lever rows can be distinguished during a fast mute.
+
+[Compact · 12 HP](/prototype-data/P117-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P117-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P117-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P117-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P117-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P117-B-Play-plugged.svg) · [Cutouts](/prototype-data/P117-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P117-B-Play-print.svg)
+
+Preferred front · Compact. 219 proposed fitted parts. [Expanded CSV](/prototype-data/P117-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P117-B.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read REP1, REP2, REP3, REP4, REP5, ON1, ON2, ON3, ON4, ON5, CLK, RST, FLIP1, FLIP2, FLIP3, FLIP4, FLIP5** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · 20 ms…4 s measured periods, high and low ≥1 ms. Request ACC at each deadline. Finish any active frame, commit the replacement within 24 µs and allow 150 µs to settle. HIT and final END target +200 µs (0…10 µs late, never early), width 500 µs unless cancelled.
+- **Read counts and set accent before HIT** · Latch sector levels and prepare one amplitude per event
+- **Drive HIT, ACC, END** · Isolate cables and feed back slow levels
+
+[Compare P117-B with the other versions](/docs/prototype/p117/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A rising rattle makes a pickup without changing the beat grid.
+
+**Risk** · Accent reversal also changes timing
+
+**Cable path** · Run the clock pair down separately from the three voice leads. On Play pull the left bundle aside before flipping ON1. Leave all five sector scales clear.
+
+**Next rehearsal** · Rest REP4 near a boundary. Toggle ON4 off and back while touching FLIP4. Reject a count change, a shifted END or a mistaken change to FLIP3. Compare RISE and FALL with one hit too.
+
+#### P117-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ON1, ON2, ON3, ON4, ON5, FLIP1, FLIP2, FLIP3, FLIP4, FLIP5<small>contact sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>REP1, REP2, REP3, REP4, REP5<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ACC<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, END<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2, GND<small>local supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>five samples<small>0…2.5 V ADC</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>SCLK, SYNC, SDIN<small>3V2 SPI</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| time.3V2 | hands.3V2 | 3V2 | logic supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.ON1 | time.ON1 | ON1 | contact sense |
+| hands.ON2 | time.ON2 | ON2 | contact sense |
+| hands.ON3 | time.ON3 | ON3 | contact sense |
+| hands.ON4 | time.ON4 | ON4 | contact sense |
+| hands.ON5 | time.ON5 | ON5 | contact sense |
+| hands.FLIP1 | time.FLIP1 | FLIP1 | contact sense |
+| hands.FLIP2 | time.FLIP2 | FLIP2 | contact sense |
+| hands.FLIP3 | time.FLIP3 | FLIP3 | contact sense |
+| hands.FLIP4 | time.FLIP4 | FLIP4 | contact sense |
+| hands.FLIP5 | time.FLIP5 | FLIP5 | contact sense |
+| hands.REP1 | path.REP1 | REP1 | buffered control |
+| hands.REP2 | path.REP2 | REP2 | buffered control |
+| hands.REP3 | path.REP3 | REP3 | buffered control |
+| hands.REP4 | path.REP4 | REP4 | buffered control |
+| hands.REP5 | path.REP5 | REP5 | buffered control |
+| path.ACC | send.ACC | ACC | analog level |
+| time.HIT | send.HIT | HIT | gate or pulse |
+| time.END | send.END | END | gate or pulse |
+| time.3V2, GND | path.3V2, GND | 3V2, GND | local supply |
+| path.five samples | time.five samples | five samples | 0…2.5 V ADC |
+| time.SCLK, SYNC, SDIN | path.SCLK, SYNC, SDIN | SCLK, SYNC, SDIN | 3V2 SPI |
+
+#### P117-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Played count** · 1+0+3+0+5 = 9 hits/lap. Measured tempo, second and fourth muted
+- **Spacing floor** · 20/5 = 4 ms. Shortest supported beat, five events
+- **Latest commit** · 10 + 6 + 2 + 6 = 24 µs. Service, full outstanding frame, SYNC high, replacement frame. No other SPI users
+- **Lead remaining** · 200 − 24 − 150 = 26 µs. Worst commit plus conditional loaded settling limit
+- **Loaded ACC** · 4.5 × 100/101.5 = 4.433498 V. Nominal tip at strongest strike, 2.25 V DAC A into gain two
+- **Accent code** · round(V × 65536/5) = 19661 codes. First of five, FLIP up, ideal gain two
+- **C87360 static subtotal** · 5/(20+10) + 2 × 5/(4.7+10+20) = 0.454851 mA. Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider and released GPIO divider paths. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 5 × 0.627 + 0 × 0.063 + 1.1 = 4.235 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 0 × 0.54 + 3 = 12.26 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 36 + 1 + 12.26 + 4.235 + 11.55 + 20 + 1.2 + 6 = 92.245 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 36 + 8 = 44.0 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude

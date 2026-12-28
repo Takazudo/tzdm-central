@@ -1,0 +1,350 @@
+---
+title: "P080 · Clap Room"
+description: "Set ONE and THREE high and mute the others. Listen to BURST before bringing up the room decay in CLAP."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P013 · Trigger Fan](/docs/prototype/p013/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P080-Core
+
+Set ONE and THREE high and mute the others. Listen to BURST before bringing up the room decay in CLAP.
+
+Set GAP wide, trim AIR and TAIL, then rake all four caps high. Drop only TWO. Watch the second lamp fall and compare the gap left by the missing attack. Retrigger during a burst.
+
+Keep Core for carving holes in a mono clap. A also moves intervals under voltage. Silent taps still take time, so listen for the delayed room before blaming a missed trigger.
+
+[Compact · 9 HP](/prototype-data/P080-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P080-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P080-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P080-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P080-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P080-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P080-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P080-Core-Play-print.svg)
+
+Preferred front · Compact. 266 proposed fitted parts. [Expanded CSV](/prototype-data/P080-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P080-Core.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Decode the four taps and cancel in flight** · start, clear, dump, tap strobes, tail strobe
+- **Colour one source and sum independent contours** · Compare the charging clock against the spacing command. Sample each fader on its own tap.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P080-Core with the other versions](/docs/prototype/p080/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · The hand shapes crowd emphasis across a single row.
+
+**Risk** · Retriggering a decoded count could lose tap one or replay the tail.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → CUT → CLAP → BURST.
+
+**Next rehearsal** · Fit HIT, CUT and both monitors. Fail on a snag, a displaced THREE, an old tap surviving restart or sound on releasing CUT with HIT low. Allow at least 10 ms between starts.
+
+#### P080-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>start, clear, dump, tap strobes, tail strobe<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>cross<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GAP, TAIL, GND, AIR, ONE, GND, TWO, THREE, GND, FOUR, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>room, white, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, CUT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CLAP, BURST, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.start, clear, dump, tap strobes, tail strobe | path.start, clear, dump, tap strobes, tail strobe | start, clear, dump, tap strobes, tail strobe | 5 V controls |
+| path.cross | time.cross | cross | 5 V comparator |
+| hands.GAP | path.GAP | GAP | buffered track |
+| hands.TAIL | path.TAIL | TAIL | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.AIR | path.AIR | AIR | buffered track |
+| hands.ONE | path.ONE | ONE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.TWO | path.TWO | TWO | buffered track |
+| hands.THREE | path.THREE | THREE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.FOUR | path.FOUR | FOUR | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.room | hands.room | room | driven track |
+| path.white | hands.white | white | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.CUT | time.CUT | CUT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| path.CLAP | send.CLAP | CLAP | audio |
+| path.BURST | send.BURST | BURST | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P080-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Tap spacing** · 1.54 − 50 ln(1 − 1.7008/5) = 22.328193 ms. Mid GAP with both timing feeds at 5 V. The first interval omits the 1.54 ms recycle time.
+- **Muted tap gain** · −2.55/.033 = -77.272727 dB. Ideal gain at zero sampled peak. Verify switching feedthrough separately
+- **Room decay constant** · 100/(1 − 37.4/51) = 375.0 ms. Maximum TAIL, before exponential VC conversion
+- **Tap residual** · 10^(−.51 × 5 × (1 − exp(−10/10))/.66) = 0.003612 ratio. 10 ms after a full sample ends, other contours excluded
+- **Dual supply packages** · 6 × 2 + 8 + 8 × 2 + .1 × 3 + 5 × 0 = 36.3 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 4 + .063 × 3 + 1.2 = 3.889 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 4 × 2.31 = 9.24 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 16.680 + 9 = 25.68 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 25.680 × .0505 = 10.00316 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 25.680 = 85.4384 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 36.3 + 1.6 + 3.889 + 1.2 + 9.24 + 25.68 + 0.00000 + 6 = 83.909 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 36.3 + 8 = 44.3 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 83.90900 = 12.091 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve
+
+### P080-A
+
+Feed FLAM from a slow envelope. Hold GAP halfway and let the four strokes bunch together.
+
+Keep AIR and TAIL fixed. Rake the four caps up, lower only TWO and compare two held FLAM levels. Mute FOUR as well and listen for two attacks on a mid-burst restart.
+
+Choose A for a clap that closes under an envelope while the hand shapes accents. Core requires a GAP turn. Check recovery at the shortest spacing before trusting the last tap.
+
+[Compact · 9 HP](/prototype-data/P080-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P080-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P080-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P080-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P080-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P080-A-Play-plugged.svg) · [Cutouts](/prototype-data/P080-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P080-A-Play-print.svg)
+
+Preferred front · Compact. 282 proposed fitted parts. [Expanded CSV](/prototype-data/P080-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P080-A.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Decode the four taps and cancel in flight** · start, clear, dump, tap strobes, tail strobe
+- **Colour one source and sum independent contours** · Compare the charging clock against the spacing command. Sample each fader on its own tap.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P080-A with the other versions](/docs/prototype/p080/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Compressing intervals can merge taps before their levels are audible.
+
+**Risk** · The first interval omits the discharge dwell and may collapse near the lower limit.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → FLAM → CUT → CLAP → BURST.
+
+**Next rehearsal** · Populate all five jacks. Reject a FLAM lead across the rake, a change in THREE while isolating TWO or overlapping strobes at full compression. Check that CUT still silences the tail.
+
+#### P080-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>start, clear, dump, tap strobes, tail strobe<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>cross<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GAP, TAIL, GND, AIR, ONE, GND, TWO, THREE, GND, FOUR, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>room, white, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, CUT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CLAP, BURST, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FLAM, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.start, clear, dump, tap strobes, tail strobe | path.start, clear, dump, tap strobes, tail strobe | start, clear, dump, tap strobes, tail strobe | 5 V controls |
+| path.cross | time.cross | cross | 5 V comparator |
+| hands.GAP | path.GAP | GAP | buffered track |
+| hands.TAIL | path.TAIL | TAIL | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.AIR | path.AIR | AIR | buffered track |
+| hands.ONE | path.ONE | ONE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.TWO | path.TWO | TWO | buffered track |
+| hands.THREE | path.THREE | THREE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.FOUR | path.FOUR | FOUR | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.room | hands.room | room | driven track |
+| path.white | hands.white | white | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.CUT | time.CUT | CUT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| path.CLAP | send.CLAP | CLAP | audio |
+| path.BURST | send.BURST | BURST | audio |
+| path.GND | send.GND | GND | audio |
+| hands.FLAM | path.FLAM | FLAM | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+
+#### P080-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Tap spacing** · 1.54 − 50 ln(1 − 1.7008/7.5) = 14.399322 ms. Mid GAP with FLAM at 5 V. The first interval omits the 1.54 ms recycle time.
+- **Muted tap gain** · −2.55/.033 = -77.272727 dB. Ideal gain at zero sampled peak. Verify switching feedthrough separately
+- **Room decay constant** · 100/(1 − 37.4/51) = 375.0 ms. Maximum TAIL, before exponential VC conversion
+- **Tap residual** · 10^(−.51 × 5 × (1 − exp(−10/10))/.66) = 0.003612 ratio. 10 ms after a full sample ends, other contours excluded
+- **Dual supply packages** · 6 × 2 + 9 + 8 × 2 + .1 × 3 + 5 × 0 = 37.3 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 4 + .063 × 3 + 1.2 = 3.889 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 4 × 2.31 = 9.24 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 16.680 + 9 = 25.68 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 25.680 × .0505 = 10.00316 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 25.680 = 85.4384 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 37.3 + 1.6 + 3.889 + 1.2 + 9.24 + 25.68 + 0.00000 + 6 = 84.909 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 37.3 + 8 = 45.3 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 84.90900 = 11.091 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve
+
+### P080-B
+
+Listen in stereo. Set equal tap heights and raise PAN until the elbows of the rhythm alternate across the speakers.
+
+Set GAP wide and AIR modest. Rake ONE through FOUR up, drop only TWO, then raise PAN. Watch the lamp at TWO and listen for a missing right attack. Mute FOUR as well and retrigger.
+
+Choose B for alternating reflections around a shared centre tail. Core has a single CLAP output. Check that opposite-side bleed falls as PAN rises without pulling the room sideways.
+
+[Compact · 9 HP](/prototype-data/P080-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P080-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P080-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P080-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P080-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P080-B-Play-plugged.svg) · [Cutouts](/prototype-data/P080-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P080-B-Play-print.svg)
+
+Preferred front · Compact. 285 proposed fitted parts. [Expanded CSV](/prototype-data/P080-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P080-B.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Decode the four taps and cancel in flight** · start, clear, dump, tap strobes, tail strobe
+- **Colour one source and sum independent contours** · Compare the charging clock against the spacing command. Sample each fader on its own tap.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P080-B with the other versions](/docs/prototype/p080/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Alternating sides makes individual taps countable at Core width.
+
+**Risk** · Shared noise and the centred tail may conceal an incorrect side assignment.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → CUT → L → R → BURST.
+
+**Next rehearsal** · Fit all five leads. Reject any brush with PAN during the rake, any change in THREE or a shift in the mono BURST level over 1 dB across PAN. Check CUT with both returns up.
+
+#### P080-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>start, clear, dump, tap strobes, tail strobe<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>cross<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GAP, TAIL, GND, AIR, ONE, GND, TWO, THREE, GND, FOUR, PAN, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>room, white, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, CUT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BURST, L, GND, R, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.start, clear, dump, tap strobes, tail strobe | path.start, clear, dump, tap strobes, tail strobe | start, clear, dump, tap strobes, tail strobe | 5 V controls |
+| path.cross | time.cross | cross | 5 V comparator |
+| hands.GAP | path.GAP | GAP | buffered track |
+| hands.TAIL | path.TAIL | TAIL | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.AIR | path.AIR | AIR | buffered track |
+| hands.ONE | path.ONE | ONE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.TWO | path.TWO | TWO | buffered track |
+| hands.THREE | path.THREE | THREE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.FOUR | path.FOUR | FOUR | buffered track |
+| hands.PAN | path.PAN | PAN | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.room | hands.room | room | driven track |
+| path.white | hands.white | white | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.CUT | time.CUT | CUT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| path.BURST | send.BURST | BURST | audio |
+| path.L | send.L | L | audio |
+| path.GND | send.GND | GND | audio |
+| path.R | send.R | R | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P080-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Tap spacing** · 1.54 − 50 ln(1 − 1.7008/5) = 22.328193 ms. Mid GAP with both timing feeds at 5 V. The first interval omits the 1.54 ms recycle time.
+- **Muted tap gain** · −2.55/.033 = -77.272727 dB. Ideal gain at zero sampled peak. Verify switching feedthrough separately
+- **Room decay constant** · 100/(1 − 37.4/51) = 375.0 ms. Maximum TAIL, before exponential VC conversion
+- **Tap residual** · 10^(−.51 × 5 × (1 − exp(−10/10))/.66) = 0.003612 ratio. 10 ms after a full sample ends, other contours excluded
+- **Opposite side** · −5 × 51/151/.033 = -51.173992 dB. Full PAN, single tap, tail excluded
+- **Dual supply packages** · 6 × 2 + 9 + 8 × 2 + .1 × 3 + 5 × 0 = 37.3 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 4 + .063 × 4 + 1.2 = 3.952 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 4 × 2.31 = 9.24 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 16.680 + 9 = 25.68 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 25.680 × .0505 = 10.00316 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 25.680 = 85.4384 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 37.3 + 1.6 + 3.952 + 1.2 + 9.24 + 25.68 + 0.00000 + 6 = 84.972 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 37.3 + 8 = 45.3 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 84.97200 = 11.028 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve

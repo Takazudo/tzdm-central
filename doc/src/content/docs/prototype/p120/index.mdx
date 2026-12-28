@@ -1,0 +1,308 @@
+---
+title: "P120 · Heelprint"
+description: "Play CLK by hand. Patch bass to A and DOWN, ping to B and UP. Retune the third answer during its press."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P076 · Heel &amp; Toe](/docs/prototype/p076/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P120-Core
+
+Play CLK by hand. Patch bass to A and DOWN, ping to B and UP. Retune the third answer during its press.
+
+Take A and DOWN to a bass voice and B and UP to a high ping. Play CLK by hand. Hold the third press, tune REL3, then let go. The bass should keep its original note as the answer changes.
+
+Keep first for a player controlling phrasing with gate length. Listen for drift on the slowest answer.
+
+[Compact · 11 HP](/prototype-data/P120-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P120-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P120-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P120-Core-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P120-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P120-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P120-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P120-Core-Play-print.svg)
+
+Preferred front · Compact. 195 proposed fitted parts. [Expanded CSV](/prototype-data/P120-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P120-Core.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read V1, V2, V3, V4, REL1, REL2, REL3, REL4, CLK, RST** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · High and low ≥6 ms each. Pick for 1.40 ms after the guard, capture the answer for 1.40 ms from fall. Each 262 µs nominal trigger starts at store closure.
+- **Store press and release independently** · Read the same address twice with separate acquisition phases
+- **Drive DOWN, UP, A, B** · Isolate cables and feed back slow levels
+
+[Compare P120-Core with the other versions](/docs/prototype/p120/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · A held clock becomes a playable pair of independent pitches.
+
+**Risk** · An orphan release follows reset
+
+**Cable path** · Drop both pairs of voice leads below the tuning hand on Compact. Take the timing pair down the left of Play. Keep the V3 to REL3 axis clear.
+
+**Next rehearsal** · With both pairs fitted, hold three and touch V3 while turning REL3. Reject any moved press setting. Repeat with RST during the hold. Expect no orphan UP and then a complete first pair.
+
+#### P120-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>V1, V2, V3, V4, REL1, REL2, REL3, REL4<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>A, B<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>DOWN, UP<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, pick, fall<small>5 V track controls</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>four paired selects<small>one hot after address guard</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.V1 | path.V1 | V1 | buffered control |
+| hands.V2 | path.V2 | V2 | buffered control |
+| hands.V3 | path.V3 | V3 | buffered control |
+| hands.V4 | path.V4 | V4 | buffered control |
+| hands.REL1 | path.REL1 | REL1 | buffered control |
+| hands.REL2 | path.REL2 | REL2 | buffered control |
+| hands.REL3 | path.REL3 | REL3 | buffered control |
+| hands.REL4 | path.REL4 | REL4 | buffered control |
+| path.A | send.A | A | analog level |
+| path.B | send.B | B | analog level |
+| time.DOWN | send.DOWN | DOWN | gate or pulse |
+| time.UP | send.UP | UP | gate or pulse |
+| time.STOP, pick, fall | path.STOP, pick, fall | STOP, pick, fall | 5 V track controls |
+| time.four paired selects | path.four paired selects | four paired selects | one hot after address guard |
+
+#### P120-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Acquisition to 0.1%** · ln(1000) × 1.401 kΩ × 105 nF = 1016.16534 µs. RON ≤400 Ω, 1 kΩ ±0.1%, 100 nF ±5%
+- **Drift example** · 2 nA × 0.5 s / 95 nF = 10.526316 mV. Per holding interval, room leakage assumption only
+- **Delivered answer** · 2 = 2 V. REL set to 2 V before fall, ideal
+- **C87360 static subtotal** · 5/(20+10) = 0.166667 mA. Hold CLK, RST high together after startup. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 4 × 0.627 + 4 × 0.063 + 1.1 = 3.86 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 0 × 0.54 + 3 = 12.26 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 36.15 + 1 + 12.26 + 3.86 + 9.24 + 0 + 1.2 + 6 = 69.71 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 36.15 + 8 = 44.15 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude
+
+### P120-A
+
+Omit the answer on three. Retune REL3 while holding the gate and listen for the still independent third bass note.
+
+Sound an answer on two and lift MUTE3. Play the third press, retune REL3 and let go with the switch stable for at least 50 ms. Listen for the bass alone and check that B keeps the previous note.
+
+Keep for deliberate rests only after testing the tight six-plug row and both lever positions.
+
+[Compact · 12 HP](/prototype-data/P120-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P120-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P120-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P120-A-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P120-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P120-A-Play-plugged.svg) · [Cutouts](/prototype-data/P120-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P120-A-Play-print.svg)
+
+Preferred front · Compact. 225 proposed fitted parts. [Expanded CSV](/prototype-data/P120-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P120-A.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read V1, V2, V3, V4, REL1, REL2, REL3, REL4, CLK, RST, MUTE1, MUTE2, MUTE3, MUTE4** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · High and low ≥6 ms each. Pick for 1.40 ms after the guard, capture the answer for 1.40 ms from fall. Each 262 µs nominal trigger starts at store closure.
+- **Store press and release independently** · Read the same address twice with separate acquisition phases
+- **Drive DOWN, UP, A, B** · Isolate cables and feed back slow levels
+
+[Compare P120-A with the other versions](/docs/prototype/p120/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Muted releases need an obvious link to the unchanged second voltage.
+
+**Risk** · Mute alters the bass or clears B
+
+**Cable path** · Drop both pairs of voice leads below the tuning hand on Compact. Take the timing pair down the left of Play. Keep the V3 to REL3 axis clear.
+
+**Next rehearsal** · Patch both pairs, hold three and touch MUTE3 while turning REL3. Reject a moved V3 or a mistaken fourth lever. Check both an omitted UP and the normal fourth answer.
+
+#### P120-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MUTE1, MUTE2, MUTE3, MUTE4<small>Schmitt 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>V1, V2, V3, V4, REL1, REL2, REL3, REL4<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>A, B<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>DOWN, UP<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, pick, fall<small>5 V track controls</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>four paired selects<small>one hot after address guard</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.MUTE1 | time.MUTE1 | MUTE1 | Schmitt 5 V |
+| hands.MUTE2 | time.MUTE2 | MUTE2 | Schmitt 5 V |
+| hands.MUTE3 | time.MUTE3 | MUTE3 | Schmitt 5 V |
+| hands.MUTE4 | time.MUTE4 | MUTE4 | Schmitt 5 V |
+| hands.V1 | path.V1 | V1 | buffered control |
+| hands.V2 | path.V2 | V2 | buffered control |
+| hands.V3 | path.V3 | V3 | buffered control |
+| hands.V4 | path.V4 | V4 | buffered control |
+| hands.REL1 | path.REL1 | REL1 | buffered control |
+| hands.REL2 | path.REL2 | REL2 | buffered control |
+| hands.REL3 | path.REL3 | REL3 | buffered control |
+| hands.REL4 | path.REL4 | REL4 | buffered control |
+| path.A | send.A | A | analog level |
+| path.B | send.B | B | analog level |
+| time.DOWN | send.DOWN | DOWN | gate or pulse |
+| time.UP | send.UP | UP | gate or pulse |
+| time.STOP, pick, fall | path.STOP, pick, fall | STOP, pick, fall | 5 V track controls |
+| time.four paired selects | path.four paired selects | four paired selects | one hot after address guard |
+
+#### P120-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Acquisition to 0.1%** · ln(1000) × 1.401 kΩ × 105 nF = 1016.16534 µs. RON ≤400 Ω, 1 kΩ ±0.1%, 100 nF ±5%
+- **Drift example** · 2 nA × 0.5 s / 95 nF = 10.526316 mV. Per holding interval, room leakage assumption only
+- **Delivered answer** · 1 = 1 V. B held at 1 V through muted 2 V release
+- **C87360 static subtotal** · 5/(20+10) = 0.166667 mA. Hold CLK, RST high together after startup. Leave the +5 V switch contacts open. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 4 × 0.627 + 4 × 0.063 + 1.1 = 3.86 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 4 × 0.54 + 3 = 14.42 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 36.15 + 1 + 14.42 + 3.86 + 9.24 + 0 + 1.2 + 6 = 71.87 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 36.15 + 8 = 44.15 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude
+
+### P120-B
+
+Play two releases into a patched low DEFER. Send one delayed pulse and listen for the second answer alone.
+
+Patch DEFER low before reset. Play two complete gates with answers near 2 and 3 V. Set the second on REL3 while holding three after a lead-in press. Pulse DEFER twice well after the last fall. Expect just the newer answer on the first pulse.
+
+Hold for the queue experiment. Check presence sensing with a real patched zero before relying on it.
+
+[Compact · 11 HP](/prototype-data/P120-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P120-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P120-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P120-B-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P120-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P120-B-Play-plugged.svg) · [Cutouts](/prototype-data/P120-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P120-B-Play-print.svg)
+
+Preferred front · Compact. 270 proposed fitted parts. [Expanded CSV](/prototype-data/P120-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P120-B.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read V1, V2, V3, V4, REL1, REL2, REL3, REL4, CLK, RST, DEFER** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · High and low ≥6 ms each. Pick for 1.40 ms after the guard, capture the answer for 1.40 ms from fall. Each 262 µs nominal trigger starts at store closure. B copy adds 1.4 ms nominal plus selection delay. Hold DEFER high and low ≥1 ms.
+- **Store press and release independently** · Read the same address twice with separate acquisition phases
+- **Drive DOWN, UP, A, B** · Isolate cables and feed back slow levels
+
+[Compare P120-B with the other versions](/docs/prototype/p120/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A deferred release can silently replace an earlier unplayed reply.
+
+**Risk** · A replacement leaks before delivery
+
+**Cable path** · Drop both pairs of voice leads below the tuning hand on Compact. Take the timing pair down the left of Play. Keep the V3 to REL3 axis clear.
+
+**Next rehearsal** · Monitor A and B with DOWN and UP. Touch V3 while retuning REL3. Reject a bumped press setting. With waits under half a second, check for premature UP, a stale 2 V answer or another UP on the empty pulse.
+
+#### P120-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>V1, V2, V3, V4, REL1, REL2, REL3, REL4, DEFER<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>precision reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>A, B<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>DOWN, UP<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>present, deferHigh<small>5 V comparator flags</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, pick, fall, L/R write selects, bank and copy<small>5 V track controls</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>four paired selects<small>one hot after address guard</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.V1 | path.V1 | V1 | buffered control |
+| hands.V2 | path.V2 | V2 | buffered control |
+| hands.V3 | path.V3 | V3 | buffered control |
+| hands.V4 | path.V4 | V4 | buffered control |
+| hands.REL1 | path.REL1 | REL1 | buffered control |
+| hands.REL2 | path.REL2 | REL2 | buffered control |
+| hands.REL3 | path.REL3 | REL3 | buffered control |
+| hands.REL4 | path.REL4 | REL4 | buffered control |
+| hands.DEFER | path.DEFER | DEFER | buffered control |
+| hands.+REF | path.+REF | +REF | precision reference |
+| path.A | send.A | A | analog level |
+| path.B | send.B | B | analog level |
+| time.DOWN | send.DOWN | DOWN | gate or pulse |
+| time.UP | send.UP | UP | gate or pulse |
+| path.present, deferHigh | time.present, deferHigh | present, deferHigh | 5 V comparator flags |
+| time.STOP, pick, fall, L/R write selects, bank and copy | path.STOP, pick, fall, L/R write selects, bank and copy | STOP, pick, fall, L/R write selects, bank and copy | 5 V track controls |
+| time.four paired selects | path.four paired selects | four paired selects | one hot after address guard |
+
+#### P120-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Collector rise before Schmitt** · ln(9) × R × 1.01 × 100 pF = 2.219197 µs. 10–90% RC estimate with 10 kΩ pull-up. Limit each buffered clock node to 50 pF and 100 ns transition. Verify under load
+- **Acquisition to 0.1%** · ln(1000) × 1.401 kΩ × 105 nF = 1016.16534 µs. RON ≤400 Ω, 1 kΩ ±0.1%, 100 nF ±5%
+- **Drift example** · 2 nA × 0.5 s / 95 nF = 10.526316 mV. Per holding interval, room leakage assumption only
+- **Delivered answer** · 3 = 3 V. 2 then 3 V queued before DEFER
+- **C87360 static subtotal** · 5/(20+10) = 0.166667 mA. Hold CLK, RST high together after startup. Use the fixed DEFER cable with tip high so both flags release. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 4 × 0.627 + 4 × 0.063 + 1.1 = 3.86 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 2 × 0.54 + 3.1 = 13.44 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 42.25 + 2 + 13.44 + 3.86 + 9.24 + 0 + 1.2 + 6 = 77.99 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 42.25 + 8 = 50.25 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude

@@ -1,0 +1,272 @@
+---
+title: "P064 · Signed Interaction"
+description: "Hold X positive and move Y slowly across zero to mute and reverse a gesture."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P036 · Harmonic Extractor](/docs/prototype/p036/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P064-Core
+
+Hold X positive and move Y slowly across zero to mute and reverse a gesture.
+
+Send a slow bipolar wave to X, a rising envelope to Y, PROD to filter modulation and MASK to a meter. Start ROUND low, AMOUNT up and XA centred. Bias YB slightly negative. Listen for a fading movement that returns reversed as Y crosses the offset.
+
+Shortlist as a sign lesson once feedthrough is low enough to hear the erasure.
+
+[Compact · 8 HP](/prototype-data/P064-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P064-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P064-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P064-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P064-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P064-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P064-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P064-Core-Play-print.svg)
+
+Preferred front · Compact. 105 proposed fitted parts. [Expanded CSV](/prototype-data/P064-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P064-Core.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF** · Reverse isolation and separate current protection
+- **Condition AMOUNT, ROUND, XA, YB, X, Y** · Follow local wipers and read grounded input normals
+- **Multiply two signed gestures** · a = X + 0.51 XA, b = Y + 0.51 YB. Start at W = ab/10 V. ROUND blends W with its diode-compressed image. AMOUNT scales that blend to p. MASK = abs(p). PROD carries p. A positive MASK should survive either sign and reach its minimum at the same null.
+- **Drive PROD, MASK** · Sense the actual tip at low frequency
+
+[Compare P064-Core with the other versions](/docs/prototype/p064/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Reversing a gesture through a null depends on precise bias grip.
+
+**Risk** · Multiplier offset leaves a false floor on MASK.
+
+**Cable path** · Patch X and Y on the left of the low bank. Drop PROD and MASK on the right to keep both biases free.
+
+**Next rehearsal** · Patch all four leads. Hold YB just off centre and bring XA to its click. Reject a dragged pointer. With both offsets zero compare all four ±2 V input combinations for a positive MASK and negative PROD only with opposite signs.
+
+#### P064-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>AMOUNT, XA, GND, YB, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>dry, soft, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>X, Y, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>PROD, GND<small>CV to PROD</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MASK, GND<small>CV to MASK</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply and reference |
+| hands.AMOUNT | path.AMOUNT | AMOUNT | control voltage |
+| hands.XA | path.XA | XA | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.YB | path.YB | YB | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| path.dry | hands.dry | dry | buffered track or switch source |
+| path.soft | hands.soft | soft | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| hands.X | path.X | X | buffered CV |
+| hands.Y | path.Y | Y | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.PROD | send.PROD | PROD | CV to PROD |
+| path.GND | send.GND | GND | CV to PROD |
+| path.MASK | send.MASK | MASK | CV to MASK |
+| path.GND | send.GND | GND | CV to MASK |
+
+#### P064-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Opposite polarity** · 3 × (−3) / 10 = -0.9 V. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 1 × 2.31 = 2.31 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 4.414 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 48.0 mA. Standing current allowance including parked sections
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 63.924 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 61.83 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve
+
+### P064-A
+
+Turn bipolar pressure into a positive curve while keeping a moving signal in Y.
+
+Take bipolar pressure to X, a slow triangle to Y and listen to PROD through a VCA control. Watch MASK. Click XA and YB, lower ROUND and lift AMOUNT. Compare XY with XX between phrases. In XX either pressure direction should open the voice. Doubling a small input should give roughly four times the response.
+
+Keep for pressure shaping if the quiet region survives real controller offset.
+
+[Compact · 8 HP](/prototype-data/P064-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P064-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P064-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P064-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P064-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P064-A-Play-plugged.svg) · [Cutouts](/prototype-data/P064-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P064-A-Play-print.svg)
+
+Preferred front · Compact. 113 proposed fitted parts. [Expanded CSV](/prototype-data/P064-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P064-A.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF** · Reverse isolation and separate current protection
+- **Condition AMOUNT, ROUND, XA, YB, X, Y, SQUARE** · Follow local wipers and read grounded input normals
+- **Multiply two signed gestures** · a = X + 0.51 XA, b = Y + 0.51 YB. Start at W = ab/10 V. ROUND blends W with its diode-compressed image. AMOUNT scales that blend to p. MASK = abs(p). XY follows both inputs. XX drives both multiplier ports from a. Y and YB stay conditioned but drop out of the product.
+- **Drive PROD, MASK** · Sense the actual tip at low frequency
+
+[Compare P064-A with the other versions](/docs/prototype/p064/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare the squared response with the harmonic study before duplicating it.
+
+**Risk** · Switch loading and Y feedthrough can spoil symmetry.
+
+**Cable path** · Patch X and Y on the left of the low bank. Drop PROD and MASK on the right to keep both biases free.
+
+**Next rehearsal** · Patch X, Y and both results. Hold YB offset and null XA in XY. Select XX, wait 40 ms and move YB. Reject a hidden lever state, a shifted XA or persistent Y dependence.
+
+#### P064-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>AMOUNT, XA, GND, YB, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>dry, soft, GND, Ydrive, Xdrive, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>X, Y, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>PROD, GND<small>CV to PROD</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MASK, GND<small>CV to MASK</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>operand, GND<small>second operand</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply and reference |
+| hands.AMOUNT | path.AMOUNT | AMOUNT | control voltage |
+| hands.XA | path.XA | XA | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.YB | path.YB | YB | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| path.dry | hands.dry | dry | buffered track or switch source |
+| path.soft | hands.soft | soft | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| path.Ydrive | hands.Ydrive | Ydrive | buffered track or switch source |
+| path.Xdrive | hands.Xdrive | Xdrive | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| hands.X | path.X | X | buffered CV |
+| hands.Y | path.Y | Y | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.PROD | send.PROD | PROD | CV to PROD |
+| path.GND | send.GND | GND | CV to PROD |
+| path.MASK | send.MASK | MASK | CV to MASK |
+| path.GND | send.GND | GND | CV to MASK |
+| hands.operand | path.operand | operand | second operand |
+| hands.GND | path.GND | GND | second operand |
+
+#### P064-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loaded square** · 3² × 1000 / (10 × 1001.5) = 0.89865 V. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 1 × 2.31 = 2.31 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 4.414 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 48.0 mA. Standing current allowance including parked sections
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 63.924 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 61.83 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve
+
+### P064-B
+
+Keep the gesture audible through a wet null by lifting BASE halfway.
+
+Send a ±1 V triangle to X and a slow 0 to 2 V envelope to Y. Take PROD to pitch modulation and MASK to a meter. Centre XA, raise AMOUNT fully and start with ROUND low and BASE down. Set YB near −2 V so the envelope crosses the wet null near 1.02 V. Listen for the vibrato to disappear and return inverted. Lift BASE halfway and repeat. The triangle should continue through the wet null while MASK still falls.
+
+Prefer for continuous vibrato after confirming clean separation of the dry and wet paths.
+
+[Compact · 8 HP](/prototype-data/P064-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P064-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P064-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P064-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P064-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P064-B-Play-plugged.svg) · [Cutouts](/prototype-data/P064-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P064-B-Play-print.svg)
+
+Preferred front · Compact. 118 proposed fitted parts. [Expanded CSV](/prototype-data/P064-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P064-B.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF** · Reverse isolation and separate current protection
+- **Condition AMOUNT, ROUND, XA, YB, X, Y, BASE** · Follow local wipers and read grounded input normals
+- **Multiply two signed gestures** · a = X + 0.51 XA, b = Y + 0.51 YB. Start at W = ab/10 V. ROUND blends W with its diode-compressed image. AMOUNT scales that blend to p. MASK = abs(p). PROD = p + BASE fraction × X. MASK ignores BASE. Zero AMOUNT leaves only dry X.
+- **Drive PROD, MASK** · Sense the actual tip at low frequency
+
+[Compare P064-B with the other versions](/docs/prototype/p064/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A direct floor keeps the original movement audible through reversal.
+
+**Risk** · A dry feed into the rectifier could keep MASK open.
+
+**Cable path** · Patch X and Y on the left of the low bank. Drop PROD and MASK on the right to keep both biases free.
+
+**Next rehearsal** · Fill all sockets. Return XA to its click while holding YB just off zero, then ride AMOUNT against BASE. Reject a dragged bias, crossed caps or MASK following BASE at fixed wet level.
+
+#### P064-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>AMOUNT, XA, GND, YB, BASE, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>dry, soft, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>X, Y, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>PROD, GND<small>CV to PROD</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MASK, GND<small>CV to MASK</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply and reference |
+| hands.AMOUNT | path.AMOUNT | AMOUNT | control voltage |
+| hands.XA | path.XA | XA | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.YB | path.YB | YB | control voltage |
+| hands.BASE | path.BASE | BASE | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| path.dry | hands.dry | dry | buffered track or switch source |
+| path.soft | hands.soft | soft | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+| hands.X | path.X | X | buffered CV |
+| hands.Y | path.Y | Y | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.PROD | send.PROD | PROD | CV to PROD |
+| path.GND | send.GND | GND | CV to PROD |
+| path.MASK | send.MASK | MASK | CV to MASK |
+| path.GND | send.GND | GND | CV to MASK |
+
+#### P064-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Maximum combined magnitude** · 3 + 5.55²/10 = 6.08025 V. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 2 × 2.31 = 4.62 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 5.044 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 54.0 mA. Standing current allowance including parked sections
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 72.864 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 70.14 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve

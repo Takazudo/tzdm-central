@@ -55,6 +55,7 @@ const site = zudoDoc({
         { label: "Module index", path: "/docs/project", categoryMatch: "project" },
         { label: "Playground", path: "/docs/playground", categoryMatch: "playground" },
         { label: "Panel viewer", path: "/docs/panels", categoryMatch: "panels" },
+        { label: "Prototype", path: "/docs/prototype", categoryMatch: "prototype" },
       ],
     },
     { label: "Architecture", path: "/docs/architecture", categoryMatch: "architecture" },
@@ -79,6 +80,8 @@ const site = zudoDoc({
     copyright: "Built with zudo-circuit-doc on zudo-doc.",
   },
 });
+
+site.plugins = [...(site.plugins ?? []), { name: "./src/content/docs/prototype/site.mjs" }];
 
 // zfb's source-level `linkValidation` (which zudoDoc() switches on) only sees
 // anchor ids written as a literal `id` on an intrinsic element, never the id a

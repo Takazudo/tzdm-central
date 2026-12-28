@@ -1,0 +1,303 @@
+---
+title: "P030 · Mutual Pull Drone"
+description: "Tune ONE, TWO and THREE slightly apart. Engage LOOP, advance PULL until the beating narrows and nudge B while holding C still. Drop PULL."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P026 · Alternating Sync Duet](/docs/prototype/p026/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P030-Core
+
+Tune ONE, TWO and THREE slightly apart. Engage LOOP, advance PULL until the beating narrows and nudge B while holding C still. Drop PULL.
+
+Listen to SUM with three slightly different pitches. Select LOOP, raise PULL until the beats narrow and disturb B. Keep C parked. Compare recovery in LINE and drop PULL.
+
+Lead with the closed loop. Look for a repeatable locking region and the return of beating on release.
+
+[Compact · 10 HP](/prototype-data/P030-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P030-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P030-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P030-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P030-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P030-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P030-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P030-Core-Play-print.svg)
+
+Preferred front · Compact. 206 proposed fitted parts. [Expanded CSV](/prototype-data/P030-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P030-Core.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read COLOR, SKEW, RING, A, B, C, PULL, A-CV, TUG** · Buffer jacks and tracks. Meter physical travel separately.
+- **Change loop direction** · Filter the lever before connecting the return
+- **Couple three ramps** · Each comparator reverses its own OTA current. Add a bounded neighbour contribution at each integrating input.
+- **Drive ONE, TWO, THREE, SUM** · Drive one cable per jack
+
+[Compare P030-Core with the other versions](/docs/prototype/p030/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Tuning by interference exposes coupling if the pull control reads separately.
+
+**Risk** · An injection current larger than the restoring current can stall a ramp.
+
+**Cable path** · Trace top to bottom, left to right within a row (A-CV / TUG / SUM → ONE / TWO / THREE). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Patch ONE, TWO, THREE and SUM. Ride B and PULL in opposition, then hold C at its mark while moving PULL. Reject any mistaken fourth pitch or shifted C.
+
+#### P030-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RINGFilter<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SKEW, A, B, C, PULL, A-CV, TUG<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SUM<small>smoothed audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RawCOLOR<small>buffered internal source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ONE, TWO, THREE<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RING and inverse<small>return select</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.RINGFilter | time.RINGFilter | RINGFilter | logic or RC sense |
+| hands.SKEW | path.SKEW | SKEW | buffered CV and audio |
+| hands.A | path.A | A | buffered CV and audio |
+| hands.B | path.B | B | buffered CV and audio |
+| hands.C | path.C | C | buffered CV and audio |
+| hands.PULL | path.PULL | PULL | buffered CV and audio |
+| hands.A-CV | path.A-CV | A-CV | buffered CV and audio |
+| hands.TUG | path.TUG | TUG | buffered CV and audio |
+| hands.SUM | send.SUM | SUM | smoothed audio |
+| path.RawCOLOR | hands.RawCOLOR | RawCOLOR | buffered internal source |
+| path.ONE | send.ONE | ONE | audio and monitor |
+| path.TWO | send.TWO | TWO | audio and monitor |
+| path.THREE | send.THREE | THREE | audio and monitor |
+| time.RING and inverse | path.RING and inverse | RING and inverse | return select |
+
+#### P030-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loaded centre frequency** · 62 µA / (2 × 2.245618 V × 100 nF) = 138.04666 Hz. Nominal steering with loaded collector high 4.691 V and low 0.2 V
+- **Loaded threshold span** · (4.691235 − 0.2)/2 = 2.245618 V. 5 V collector pull through 10 kΩ, 200 kΩ parallel 110 kΩ to Mid
+- **Shared analog per rail** · 36 + 8 + 10 + 0.05 = 54.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 4 × 0.625 + 1 × 1.25 + 1 × 0.063 + 0 × 0.67 + 1 = 4.813 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 4 × 1.08 = 4.32 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 0 × 1.13 + 4 × 0.54 + 2 = 11.16 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 54.05 + 1.60 + 0 × 6.5 + 11.16 + 4.813 + 1.2 + 4.32 + 6 = 83.143 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 54.05 + 0 + 8 = 62.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (83.143 + 62.050) = 1742.316 mW. All input power as heat. Excludes shorts, inrush and external faults
+
+### P030-A
+
+Patch a near-unison outside triangle into BREAK. Alternate LINE and LOOP. In LOOP pull A towards the outside signal and listen for B and C to follow.
+
+Proposed comparison only. With PULL down, patch a near-unison external triangle to BREAK and watch ONE. Compare LINE with LOOP as PULL rises. Listen for B and C following A.
+
+Defer physical use. At ±5 V BREAK the degraded-supply estimate leaves 8.1% restoring reserve against a 20% target. Keep the stress case and verify both slopes over temperature.
+
+[Compact · 10 HP](/prototype-data/P030-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P030-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P030-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P030-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P030-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P030-A-Play-plugged.svg) · [Cutouts](/prototype-data/P030-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P030-A-Play-print.svg)
+
+Preferred front · Compact. 214 proposed fitted parts. [Expanded CSV](/prototype-data/P030-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P030-A.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read COLOR, SKEW, RING, A, B, C, PULL, A-CV, TUG, BREAK** · Buffer jacks and tracks. Meter physical travel separately.
+- **Change loop direction** · Filter the lever before connecting the return
+- **Couple three ramps** · Each comparator reverses its own OTA current. Add a bounded neighbour contribution at each integrating input. BREAK breaks the last normal even at zero volts. LOOP selects the replacement. LINE wins over an inserted source.
+- **Drive ONE, TWO, THREE, SUM** · Drive one cable per jack
+
+[Compare P030-A with the other versions](/docs/prototype/p030/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · An external reference can reveal recovery but needs matched drive.
+
+**Risk** · An overlarge external signal can dominate the weakest A bias.
+
+**Cable path** · Trace top to bottom, left to right within a row (ONE / TWO / THREE / SUM → A-CV / TUG / BREAK). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Fill all four monitors and BREAK. Ride B against PULL, keep C fixed and switch RING. Reject a caught cord or a false fourth pitch.
+
+#### P030-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RINGFilter<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SKEW, A, B, C, PULL, A-CV, TUG, BREAK<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SUM<small>smoothed audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ReturnTN, RawCOLOR<small>buffered internal source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ONE, TWO, THREE<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RING and inverse<small>return select</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.RINGFilter | time.RINGFilter | RINGFilter | logic or RC sense |
+| hands.SKEW | path.SKEW | SKEW | buffered CV and audio |
+| hands.A | path.A | A | buffered CV and audio |
+| hands.B | path.B | B | buffered CV and audio |
+| hands.C | path.C | C | buffered CV and audio |
+| hands.PULL | path.PULL | PULL | buffered CV and audio |
+| hands.A-CV | path.A-CV | A-CV | buffered CV and audio |
+| hands.TUG | path.TUG | TUG | buffered CV and audio |
+| hands.BREAK | path.BREAK | BREAK | buffered CV and audio |
+| hands.SUM | send.SUM | SUM | smoothed audio |
+| path.ReturnTN | hands.ReturnTN | ReturnTN | buffered internal source |
+| path.RawCOLOR | hands.RawCOLOR | RawCOLOR | buffered internal source |
+| path.ONE | send.ONE | ONE | audio and monitor |
+| path.TWO | send.TWO | TWO | audio and monitor |
+| path.THREE | send.THREE | THREE | audio and monitor |
+| time.RING and inverse | path.RING and inverse | RING and inverse | return select |
+
+#### P030-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Degraded rail reserve** · 100 × &#91;1 − (5 × 1.43 × 1.04 / 209.88) / (0.95 × 8.195 / 202)&#93; = 8.072144 percent. Illustrative ±10 V stress fails 20% target, unqualified. kΩ, minimum isolation and input
+- **Loaded threshold span** · (4.691235 − 0.2)/2 = 2.245618 V. 5 V collector pull through 10 kΩ, 200 kΩ parallel 110 kΩ to Mid
+- **Shared analog per rail** · 42 + 8 + 10 + 0.05 = 60.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 4 × 0.625 + 1 × 1.25 + 1 × 0.063 + 0 × 0.67 + 1 = 4.813 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 4 × 1.08 = 4.32 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 0 × 1.13 + 4 × 0.54 + 2 = 11.16 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 60.05 + 1.60 + 0 × 6.5 + 11.16 + 4.813 + 1.2 + 4.32 + 6 = 89.143 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 60.05 + 0 + 8 = 68.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (89.143 + 68.050) = 1886.316 mW. All input power as heat. Excludes shorts, inrush and external faults
+
+### P030-B
+
+Patch each individual voice. Switch the middle path to NEG with LOOP active and compare the B–C phase against POS. Keep C unchanged.
+
+In LOOP set moderate PULL and compare TWO and THREE. Switch SPLIT from POS to NEG, then disturb B. Check relative phase again in LINE without changing C.
+
+Keep for phase experiments. Allow a switching transient and check for a stable offset before calling it antiphase.
+
+[Compact · 11 HP](/prototype-data/P030-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P030-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P030-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P030-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P030-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P030-B-Play-plugged.svg) · [Cutouts](/prototype-data/P030-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P030-B-Play-print.svg)
+
+Preferred front · Compact. 216 proposed fitted parts. [Expanded CSV](/prototype-data/P030-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P030-B.json)
+
+- **Protect and derive rails** · Shroud and protect each polarity, regulate local logic
+- **Read COLOR, SKEW, RING, A, B, C, PULL, A-CV, TUG, SPLIT** · Buffer jacks and tracks. Meter physical travel separately.
+- **Change loop direction** · Filter the lever before connecting the return
+- **Couple three ramps** · Each comparator reverses its own OTA current. Add a bounded neighbour contribution at each integrating input. SPLIT acts in either chain state. Ground reference and the two other currents retain polarity. Allow a transient during reversal.
+- **Drive ONE, TWO, THREE, SUM** · Drive one cable per jack
+
+[Compare P030-B with the other versions](/docs/prototype/p030/?variant=B&compare=variants&view=plugged)
+
+**Hold** · An inverted middle path obscures the cause of unstable beating.
+
+**Risk** · Both switch channels can overlap or an unintended second polarity can change.
+
+**Cable path** · Trace top to bottom, left to right within a row (A-CV / TUG / SUM → ONE / TWO / THREE). Let cords fall straight. Repeat with bent leads in reverse insertion order.
+
+**Next rehearsal** · Load all four monitor plugs. Hold B and lift PULL. Release B to switch SPLIT without moving RING. Repeat with C pinned and reject any mistaken lever or fourth pitch.
+
+#### P030-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V and GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RINGFilter, SPLITFilter<small>logic or RC sense</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SKEW, A, B, C, PULL, A-CV, TUG<small>buffered CV and audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SUM<small>smoothed audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RawCOLOR<small>buffered internal source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ONE, TWO, THREE<small>audio and monitor</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RING and inverse<small>return select</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>SPLIT and inverse<small>middle polarity</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.5V and GND | time.5V and GND | 5V and GND | supply |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.RINGFilter | time.RINGFilter | RINGFilter | logic or RC sense |
+| hands.SPLITFilter | time.SPLITFilter | SPLITFilter | logic or RC sense |
+| hands.SKEW | path.SKEW | SKEW | buffered CV and audio |
+| hands.A | path.A | A | buffered CV and audio |
+| hands.B | path.B | B | buffered CV and audio |
+| hands.C | path.C | C | buffered CV and audio |
+| hands.PULL | path.PULL | PULL | buffered CV and audio |
+| hands.A-CV | path.A-CV | A-CV | buffered CV and audio |
+| hands.TUG | path.TUG | TUG | buffered CV and audio |
+| hands.SUM | send.SUM | SUM | smoothed audio |
+| path.RawCOLOR | hands.RawCOLOR | RawCOLOR | buffered internal source |
+| path.ONE | send.ONE | ONE | audio and monitor |
+| path.TWO | send.TWO | TWO | audio and monitor |
+| path.THREE | send.THREE | THREE | audio and monitor |
+| time.RING and inverse | path.RING and inverse | RING and inverse | return select |
+| time.SPLIT and inverse | path.SPLIT and inverse | SPLIT and inverse | middle polarity |
+
+#### P030-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Overlap current ceiling** · 2 × 1.5 V / (2 × 9.9 kΩ) = 0.151515 mA. Opposite sources, two minimum isolators, zero switch resistance
+- **Loaded threshold span** · (4.691235 − 0.2)/2 = 2.245618 V. 5 V collector pull through 10 kΩ, 200 kΩ parallel 110 kΩ to Mid
+- **Shared analog per rail** · 36 + 8 + 10 + 0.05 = 54.05 mA. Quad amplifiers, gain cells, OTAs and switch allowance, including unused channels
+- **Reference** · 4 × 0.625 + 1 × 1.25 + 1 × 0.063 + 0 × 0.67 + 1 = 4.813 mA. Minimum track resistances and 1 mA for networks. Count even rheostats as reference loads
+- **Lamps** · 4 × 1.08 = 4.32 mA. Every integral LED at full travel
+- **Logic feed** · 7 + 0 × 1.13 + 5 × 0.54 + 2 = 11.7 mA. Regulator, gate and local pull-ups, switching and threshold allowance
+- **Protected positive** · 54.05 + 1.60 + 0 × 6.5 + 11.70 + 4.813 + 1.2 + 4.32 + 6 = 83.683 mA. Analog, comparators, oscillators, logic, reference and IQ, lamps and other loads
+- **Protected negative** · 54.05 + 0 + 8 = 62.05 mA. Analog, oscillator regulator including bias, return reserve
+- **Rack dissipation envelope** · 12 × (83.683 + 62.050) = 1748.796 mW. All input power as heat. Excludes shorts, inrush and external faults

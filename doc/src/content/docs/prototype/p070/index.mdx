@@ -1,0 +1,310 @@
+---
+title: "P070 · Motion Budget"
+description: "Patch all three lanes and FREE. Increase BWT until both other voices retreat."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P081 · Common Ground](/docs/prototype/p081/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P070-Core
+
+Patch all three lanes and FREE. Increase BWT until both other voices retreat.
+
+Feed A, B and C with 1, 3 and 2 V. Route OA, OB and OC to three modulation depths and meter FREE. Set RELAX short and LIMIT to 4 V. Raise AWT and CWT fully, then push BWT up alone. FREE should fall from 1 V to zero and the three shares settle near 0.67, 2 and 1.33 V.
+
+Keep for linked swells. Test simultaneous attacks for servo overshoot.
+
+[Compact · 9 HP](/prototype-data/P070-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P070-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P070-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P070-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P070-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P070-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P070-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P070-Core-Play-print.svg)
+
+Preferred front · Compact. 203 proposed fitted parts. [Expanded CSV](/prototype-data/P070-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P070-Core.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Keep the sum within a common ceiling after settling** · With spare headroom each lane approaches unity. Above budget increase exponential attenuation until the sum meets the smoothed ceiling. FREE rectifies the residual. All controls share the same gain voltage. Demands 2, 2 and 1 V with 3 V budget predict 1.2, 1.2 and 0.6 V.
+
+[Compare P070-Core with the other versions](/docs/prototype/p070/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Shared headroom promises interplay but reductions in the middle lane may go unseen.
+
+**Risk** · Class AB cell mismatch can distort ratios at low current.
+
+**Cable path** · Follow each weight down to its input and red output nut. Plug the low row first, then fan the upper leads to the left of each nut. The rightmost track sets the ceiling. RELAX slows ceiling changes.
+
+**Next rehearsal** · Patch seven leads and brace LIMIT while raising BWT. Reject a snag on the centre lane or a change in OA to OC ratio after settling.
+
+#### P070-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ceiling<small>buffered before time control</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>limitSlow<small>buffered after time control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LIMIT, AWT, BWT, CWT, A, B, C<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>positiveA, positiveB, positiveC<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OA, OB, OC, FREE<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.ceiling | hands.ceiling | ceiling | buffered before time control |
+| hands.limitSlow | path.limitSlow | limitSlow | buffered after time control |
+| hands.LIMIT | path.LIMIT | LIMIT | buffered CV |
+| hands.AWT | path.AWT | AWT | buffered CV |
+| hands.BWT | path.BWT | BWT | buffered CV |
+| hands.CWT | path.CWT | CWT | buffered CV |
+| hands.A | path.A | A | buffered CV |
+| hands.B | path.B | B | buffered CV |
+| hands.C | path.C | C | buffered CV |
+| path.positiveA | hands.positiveA | positiveA | track drive |
+| path.positiveB | hands.positiveB | positiveB | track drive |
+| path.positiveC | hands.positiveC | positiveC | track drive |
+| path.OA | send.OA | OA | buffered output |
+| path.OB | send.OB | OB | buffered output |
+| path.OC | send.OC | OC | buffered output |
+| path.FREE | send.FREE | FREE | buffered output |
+
+#### P070-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Missing-rail clamp bias** · V(A2) − V(K1) = VEE − GND = -11.3 V. Normal protected rails, reverse biased. Positive VEE excursion forward biases the clamp
+- **Cell input** · 5 / 51 kΩ = 98.0392 µA. At unity. Verify distortion and tracking including residual offset
+- **Middle lane** · 2 × 3 / (2 + 2 + 1) = 1.2 V. Requests 2, 2, 1 V and settled limit 3 V. Priority enabled on A
+- **Full-demand headroom** · 0.51 × (3 × 5 − 0) = 7.65 V. Peak before rectifying FREE. Allow 3.65 V to the assumed positive rail
+- **Integrator rate** · 1 V / (51 kΩ × 100 nF) = 196.07843 V/s. Per volt excess before steering. Check saturation recovery and loop stability
+- **Dual supply packages** · Sum of package count × rail allowance = 34.0 mA. See engineering notes for unloaded allocations
+- **All lamps** · 4 × 2.31 = 9.24 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 4.063 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 9.54 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 34 + 9.24 + 4.063 + 1.2 + 9.54 + 0.000 + 1 + 8 = 67.043 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 34 + 10 = 44.0 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 28.957 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified
+
+### P070-A
+
+Keep a lead steady while accompaniment swells. Switch LOCK from ALL to A1ST to give lane A first claim on the budget.
+
+Patch 2 V to A and B and 1 V to C. Send OA to the lead filter, OB and OC to two backing voices and FREE to a meter. Start in ALL with LIMIT at 3 V and RELAX short. Set AWT halfway and CWT full. Raise BWT alone. FREE should reach zero near halfway. Finish with all three weights full.
+
+Choose A1ST when the lead must cut through. Lower LIMIT below the lead demand, then restore ALL and check for delayed recovery after the backing voices fall silent.
+
+[Compact · 9 HP](/prototype-data/P070-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P070-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P070-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P070-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P070-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P070-A-Play-plugged.svg) · [Cutouts](/prototype-data/P070-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P070-A-Play-print.svg)
+
+Preferred front · Compact. 229 proposed fitted parts. [Expanded CSV](/prototype-data/P070-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P070-A.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Resolve switching order** · 5 V logic with grounded spare inputs
+- **Keep the sum within a common ceiling after settling** · With spare headroom each lane approaches unity. Above budget increase exponential attenuation until the sum meets the smoothed ceiling. FREE rectifies the residual. ALL attenuates all three lanes together. In A1ST, a separate servo limits lane A. The common loop then reduces B and C against the remaining budget.
+
+[Compare P070-A with the other versions](/docs/prototype/p070/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Reserving a lead makes the shrinking accompaniment easy to follow.
+
+**Risk** · Near full reservation a small A error can consume the entire residual.
+
+**Cable path** · Follow each weight down to its input and red output nut. Plug the low row first, then fan the upper leads to the left of each nut. The rightmost track sets the ceiling. RELAX slows ceiling changes.
+
+**Next rehearsal** · Fit all seven leads. Hold LIMIT as BWT crosses halfway, then switch LOCK both ways with the weights full. Reject a brushed AWT, a hidden A1ST or backing voices that fail to recover in their two-to-one ratio.
+
+#### P070-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ceiling<small>buffered before time control</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>limitSlow<small>buffered after time control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LIMIT, AWT, BWT, CWT, A, B, C<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ALOCK<small>discrete state</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>positiveA, positiveB, positiveC<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OA, OB, OC, FREE<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ALOCK<small>logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>priority complement<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.ceiling | hands.ceiling | ceiling | buffered before time control |
+| hands.limitSlow | path.limitSlow | limitSlow | buffered after time control |
+| hands.LIMIT | path.LIMIT | LIMIT | buffered CV |
+| hands.AWT | path.AWT | AWT | buffered CV |
+| hands.BWT | path.BWT | BWT | buffered CV |
+| hands.CWT | path.CWT | CWT | buffered CV |
+| hands.A | path.A | A | buffered CV |
+| hands.B | path.B | B | buffered CV |
+| hands.C | path.C | C | buffered CV |
+| hands.ALOCK | path.ALOCK | ALOCK | discrete state |
+| path.positiveA | hands.positiveA | positiveA | track drive |
+| path.positiveB | hands.positiveB | positiveB | track drive |
+| path.positiveC | hands.positiveC | positiveC | track drive |
+| path.OA | send.OA | OA | buffered output |
+| path.OB | send.OB | OB | buffered output |
+| path.OC | send.OC | OC | buffered output |
+| path.FREE | send.FREE | FREE | buffered output |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.ALOCK | time.ALOCK | ALOCK | logic |
+| time.priority complement | path.priority complement | priority complement | logic |
+
+#### P070-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Missing-rail clamp bias** · V(A2) − V(K1) = VEE − GND = -11.3 V. Normal protected rails, reverse biased. Positive VEE excursion forward biases the clamp
+- **Cell input** · 5 / 51 kΩ = 98.0392 µA. At unity. Verify distortion and tracking including residual offset
+- **Middle lane** · 2 × (3 − 2) / (2 + 1) = 0.66667 V. Requests 2, 2, 1 V and settled limit 3 V. Priority enabled on A
+- **Full-demand headroom** · 0.51 × (3 × 5 − 0) = 7.65 V. Peak before rectifying FREE. Allow 3.65 V to the assumed positive rail
+- **Integrator rate** · 1 V / (51 kΩ × 100 nF) = 196.07843 V/s. Per volt excess before steering. Check saturation recovery and loop stability
+- **Dual supply packages** · Sum of package count × rail allowance = 35.05 mA. See engineering notes for unloaded allocations
+- **All lamps** · 4 × 2.31 = 9.24 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 4.063 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 10.08 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 35.05 + 9.24 + 4.063 + 1.2 + 10.08 + 0.000 + 1 + 8 = 68.633 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 35.05 + 10 = 45.05 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 27.367 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified
+
+### P070-B
+
+Patch an envelope to CAP and reverse its influence at the DEPTH click.
+
+Patch three 2 V demands. Send OA, OB and OC to a mixer’s controls, scope FREE and raise the weights fully. Set RELAX short and LIMIT near 3 V. Apply a 0–1 V envelope to CAP. Sweep DEPTH through its click. The settled sum at the peak should move from about 2 V through 3 V to 4 V.
+
+Offer for shared breathing effects. Verify tracking near both clamp limits and return from silence.
+
+[Compact · 9 HP](/prototype-data/P070-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P070-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P070-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P070-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P070-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P070-B-Play-plugged.svg) · [Cutouts](/prototype-data/P070-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P070-B-Play-print.svg)
+
+Preferred front · Compact. 244 proposed fitted parts. [Expanded CSV](/prototype-data/P070-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P070-B.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Keep the sum within a common ceiling after settling** · With spare headroom each lane approaches unity. Above budget increase exponential attenuation until the sum meets the smoothed ceiling. FREE rectifies the residual. Add signed modulation to LIMIT, clamp to 0…5 V and smooth before the common servo. The unpatched normal contributes zero.
+
+[Compare P070-B with the other versions](/docs/prototype/p070/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · An animated ceiling needs a legible zero under a full patch.
+
+**Risk** · Multiplier offset and headroom may break the zero click or end clamps.
+
+**Cable path** · Follow each weight down to its input and red output nut. Plug the low row first, then fan the upper leads to the left of each nut. The rightmost track sets the ceiling. RELAX slows ceiling changes.
+
+**Next rehearsal** · Fit all eight leads. Brace LIMIT while raising BWT, then reverse DEPTH. Reject cable contact with BWT, movement at RELAX or envelope feedthrough at the click.
+
+#### P070-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ceiling<small>buffered before time control</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>limitSlow<small>buffered after time control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LIMIT, AWT, BWT, CWT, A, B, C, CAP, DEPTH<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>positiveA, positiveB, positiveC<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OA, OB, OC, FREE<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.ceiling | hands.ceiling | ceiling | buffered before time control |
+| hands.limitSlow | path.limitSlow | limitSlow | buffered after time control |
+| hands.LIMIT | path.LIMIT | LIMIT | buffered CV |
+| hands.AWT | path.AWT | AWT | buffered CV |
+| hands.BWT | path.BWT | BWT | buffered CV |
+| hands.CWT | path.CWT | CWT | buffered CV |
+| hands.A | path.A | A | buffered CV |
+| hands.B | path.B | B | buffered CV |
+| hands.C | path.C | C | buffered CV |
+| hands.CAP | path.CAP | CAP | buffered CV |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered CV |
+| path.positiveA | hands.positiveA | positiveA | track drive |
+| path.positiveB | hands.positiveB | positiveB | track drive |
+| path.positiveC | hands.positiveC | positiveC | track drive |
+| path.OA | send.OA | OA | buffered output |
+| path.OB | send.OB | OB | buffered output |
+| path.OC | send.OC | OC | buffered output |
+| path.FREE | send.FREE | FREE | buffered output |
+
+#### P070-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Missing-rail clamp bias** · V(A2) − V(K1) = VEE − GND = -11.3 V. Normal protected rails, reverse biased. Positive VEE excursion forward biases the clamp
+- **Cap at negative half** · 4 − 0.5 × 2 = 3 V. LIMIT 4 V, CAP 2 V, DEPTH −0.5. Verify multiplier error at ±11.3 V
+- **Cell input** · 5 / 51 kΩ = 98.0392 µA. At unity. Verify distortion and tracking including residual offset
+- **Middle lane** · 2 × 3 / (2 + 2 + 1) = 1.2 V. Requests 2, 2, 1 V and settled limit 3 V. Priority enabled on A
+- **Full-demand headroom** · 0.51 × (3 × 5 − 0) = 7.65 V. Peak before rectifying FREE. Allow 3.65 V to the assumed positive rail
+- **Integrator rate** · 1 V / (51 kΩ × 100 nF) = 196.07843 V/s. Per volt excess before steering. Check saturation recovery and loop stability
+- **Dual supply packages** · Sum of package count × rail allowance = 48.0 mA. See engineering notes for unloaded allocations
+- **All lamps** · 4 × 2.31 = 9.24 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 5.313 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 9.54 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 48 + 9.24 + 5.313 + 1.2 + 9.54 + 0.000 + 1 + 8 = 82.293 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 48 + 10 = 58.0 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 13.707 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified

@@ -1,0 +1,298 @@
+---
+title: "P099 · Patch Beacon"
+description: "Add a burst under a through signal. Walk PROBE down the patch while listening on MON."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P098 · Leak Finder](/docs/prototype/p098/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P099-Core
+
+Add a burst under a through signal. Walk PROBE down the patch while listening on MON.
+
+Pass a quiet phrase through THRU. Add a low triangle at LEVEL, choose gaps and stretch SPACE. Take SEND through a filter, move PROBE from its input to its output and raise LISTEN. Compare the returning bursts on MON.
+
+Start here for tracing. Check the open-probe baseline at maximum injection before trusting an activity indication.
+
+[Compact · 8 HP](/prototype-data/P099-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P099-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P099-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P099-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P099-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P099-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P099-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P099-Core-Play-print.svg)
+
+Preferred front · Compact. 165 proposed fitted parts. [Expanded CSV](/prototype-data/P099-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P099-Core.json)
+
+- **Protect the rack and derive VCC, VEE, GND, +REF, -REF, 5V** · Series rectifiers and resettable fuses before reservoirs
+- **Read LEVEL, SPACE, LISTEN, FREQ, GATE, BURST, THRU, PROBE** · Local wiper isolation and switched inputs
+- **Listen to a probe independently of excitation** · A 1.25 V peak triangle injected at full level over 2 V peak THRU can reach 3.25 V before the tip. A separate 2 V sine near band centre produces about 1 V peak in the detector and should assert the gate.
+- **Drive SEND, MON, SEEN** · No output normals, isolated tips
+- **Separate the listening interval from injection** · Both oscillators free-run. BURST gates injection on clock triangle below GATE. Switching mid-cycle can truncate an interval.
+
+[Compare P099-Core with the other versions](/docs/prototype/p099/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Regular gaps make lingering sound easier to locate by ear.
+
+**Risk** · Source leakage can report activity with no return cable.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Leave slack for moving PROBE. Send MON to a rack mixer. Preserve headroom for THRU plus injection. BURST up gives continuous sound and down gives gaps. SPACE lengthens the cycle and GATE increases the on fraction.
+
+**Next rehearsal** · Fit THRU and SEND. Mark LEVEL and reconnect PROBE twice while working LISTEN. Reject a moved mark or blocked grip. With THRU quiet, check for low SEEN at open PROBE, then loop back near 796 Hz.
+
+#### P099-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>protected supplies</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEVEL, LISTEN, GND, THRU, PROBE, GND<small>audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>enable, GND<small>active window</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notenable<small>active-high attenuation</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SEND, MON, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SEEN, GND<small>activity gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.LEVEL | path.LEVEL | LEVEL | audio |
+| hands.LISTEN | path.LISTEN | LISTEN | audio |
+| hands.GND | path.GND | GND | audio |
+| hands.THRU | path.THRU | THRU | audio |
+| hands.PROBE | path.PROBE | PROBE | audio |
+| hands.GND | path.GND | GND | audio |
+| hands.enable | time.enable | enable | active window |
+| hands.GND | time.GND | GND | active window |
+| time.notenable | path.notenable | notenable | active-high attenuation |
+| path.SEND | send.SEND | SEND | audio |
+| path.MON | send.MON | MON | audio |
+| path.GND | send.GND | GND | audio |
+| path.SEEN | send.SEEN | SEEN | activity gate |
+| path.GND | send.GND | GND | activity gate |
+
+#### P099-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Witness frequency** · 1/(2π × 20k × 10n) = 795.7747154594767 Hz. Two nominal equal integrators
+- **Tone low** · 1 / (2 × 101.5k × 100n) = 49.2611 Hz. Ideal ramp at full resistance
+- **Tone high** · 1 / (2 × 1.5k × 100n) = 3333.3333 Hz. Ideal ramp at minimum resistance
+- **FREQ at detector centre** · 100 × (1 − (1/(2 × f × 100n) − 1.5k)/100k) = 95.2168 %. Linear nominal travel from low for 795.77 Hz. Confirm with a sweep
+- **Lamp allowance** · 3 × 5.3/2.178 = 7.3003 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Reference load limit** · 2 = 2 mA. Allocation for divider tracks, inverter and bias arms. Verify against 10 mA capability
+- **Analog packages** · 10 × 6 + 1 × 8 = 68.0 mA. Allowance per rail, in order of OPA4197IPWR, SSI2164S-TU
+- **Logic input** · 7 + 3 + 1.2 per comparator pair = 13.6 mA. Overhead, logic, threshold and pull-ups. Check edges separately
+- **Linear heat** · 11.3 × 7 + 6.3 × (logic input − 7) = 120.68 mW. Filter drop omitted for heat
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 105.92 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 87.32 mA. Includes dark return paths. No positive-only regulator loads
+
+### P099-A
+
+Patch noise at EXT, leave the clock running and listen for what survives during each gap.
+
+Insert a quiet noise source into EXT, send short bursts through a resonant patch and follow the return with PROBE. Lengthen SPACE until each tail clears. Unplug EXT to hear the local triangle again.
+
+Choose for comparing filter tails. Confirm substitution with silence before interpreting a noise response.
+
+[Compact · 8 HP](/prototype-data/P099-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P099-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P099-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P099-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P099-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P099-A-Play-plugged.svg) · [Cutouts](/prototype-data/P099-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P099-A-Play-print.svg)
+
+Preferred front · Compact. 170 proposed fitted parts. [Expanded CSV](/prototype-data/P099-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P099-A.json)
+
+- **Protect the rack and derive VCC, VEE, GND, +REF, -REF, 5V** · Series rectifiers and resettable fuses before reservoirs
+- **Read LEVEL, SPACE, LISTEN, FREQ, GATE, BURST, THRU, PROBE, EXT** · Local wiper isolation and switched inputs
+- **Listen to a probe independently of excitation** · A 1.25 V peak triangle injected at full level over 2 V peak THRU can reach 3.25 V before the tip. A separate 2 V sine near band centre produces about 1 V peak in the detector and should assert the gate. Inserting EXT breaks the oscillator feed at the LEVEL source. The oscillator keeps running. Expect a discontinuity on insertion.
+- **Drive SEND, MON, SEEN** · No output normals, isolated tips
+- **Separate the listening interval from injection** · Both oscillators free-run. BURST gates injection on clock triangle below GATE. Switching mid-cycle can truncate an interval.
+
+[Compare P099-A with the other versions](/docs/prototype/p099/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Pair the external reference with a difference check on the same path.
+
+**Risk** · A grounded substitution might leave the local triangle audible through the normal.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Leave slack for moving PROBE. Send MON to a rack mixer. Preserve headroom for THRU plus injection. BURST up gives continuous sound and down gives gaps. SPACE lengthens the cycle and GATE increases the on fraction.
+
+**Next rehearsal** · Keep THRU and SEND fitted. Reseat PROBE twice while adjusting LISTEN, then plug a silent source into EXT. Reject a bumped LEVEL, a caught probe or remaining local tone.
+
+#### P099-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>protected supplies</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEVEL, LISTEN, GND, THRU, PROBE, GND<small>audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>enable, GND<small>active window</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notenable<small>active-high attenuation</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SEND, MON, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SEEN, GND<small>activity gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.LEVEL | path.LEVEL | LEVEL | audio |
+| hands.LISTEN | path.LISTEN | LISTEN | audio |
+| hands.GND | path.GND | GND | audio |
+| hands.THRU | path.THRU | THRU | audio |
+| hands.PROBE | path.PROBE | PROBE | audio |
+| hands.GND | path.GND | GND | audio |
+| hands.enable | time.enable | enable | active window |
+| hands.GND | time.GND | GND | active window |
+| time.notenable | path.notenable | notenable | active-high attenuation |
+| path.SEND | send.SEND | SEND | audio |
+| path.MON | send.MON | MON | audio |
+| path.GND | send.GND | GND | audio |
+| path.SEEN | send.SEEN | SEEN | activity gate |
+| path.GND | send.GND | GND | activity gate |
+
+#### P099-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **External tone at SEND** · 1 × 100/101.5 = 0.9852216748768473 V. Zero-source impedance, unity injection, 100 kΩ load
+- **Tone low** · 1 / (2 × 101.5k × 100n) = 49.2611 Hz. Ideal ramp at full resistance
+- **Tone high** · 1 / (2 × 1.5k × 100n) = 3333.3333 Hz. Ideal ramp at minimum resistance
+- **FREQ at detector centre** · 100 × (1 − (1/(2 × f × 100n) − 1.5k)/100k) = 95.2168 %. Linear nominal travel from low for 795.77 Hz. Confirm with a sweep
+- **Lamp allowance** · 3 × 5.3/2.178 = 7.3003 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Reference load limit** · 2 = 2 mA. Allocation for divider tracks, inverter and bias arms. Verify against 10 mA capability
+- **Analog packages** · 10 × 6 + 1 × 8 = 68.0 mA. Allowance per rail, in order of OPA4197IPWR, SSI2164S-TU
+- **Logic input** · 7 + 3 + 1.2 per comparator pair = 13.6 mA. Overhead, logic, threshold and pull-ups. Check edges separately
+- **Linear heat** · 11.3 × 7 + 6.3 × (logic input − 7) = 120.68 mW. Filter drop omitted for heat
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 105.92 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 87.32 mA. Includes dark return paths. No positive-only regulator loads
+
+### P099-B
+
+Listen to reverb only between bursts. Switch SILENT to gaps while keeping the probe detector active.
+
+Send bursts through a reverb. Return to PROBE, set SILENT to ALL and find a useful LISTEN level. Move to GAP and stretch SPACE. Hear the decay between injections while watching SEEN on a gate monitor.
+
+Keep for isolating decay. Check switching noise and detector independence before judging a quiet room.
+
+[Compact · 9 HP](/prototype-data/P099-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P099-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P099-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P099-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P099-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P099-B-Play-plugged.svg) · [Cutouts](/prototype-data/P099-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P099-B-Play-print.svg)
+
+Preferred front · Compact. 171 proposed fitted parts. [Expanded CSV](/prototype-data/P099-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P099-B.json)
+
+- **Protect the rack and derive VCC, VEE, GND, +REF, -REF, 5V** · Series rectifiers and resettable fuses before reservoirs
+- **Read LEVEL, SPACE, LISTEN, FREQ, GATE, BURST, THRU, PROBE, SILENT** · Local wiper isolation and switched inputs
+- **Listen to a probe independently of excitation** · A 1.25 V peak triangle injected at full level over 2 V peak THRU can reach 3.25 V before the tip. A separate 2 V sine near band centre produces about 1 V peak in the detector and should assert the gate. GAP closes MON while injection is enabled. Continuous mode therefore keeps MON closed even at zero LEVEL. The probe detector remains active.
+- **Drive SEND, MON, SEEN** · No output normals, isolated tips
+- **Separate the listening interval from injection** · Both oscillators free-run. BURST gates injection on clock triangle below GATE. Switching mid-cycle can truncate an interval.
+
+[Compare P099-B with the other versions](/docs/prototype/p099/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Gap listening needs a quiet switch or it creates its own evidence.
+
+**Risk** · Control feedthrough could be heard as ring-down.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Leave slack for moving PROBE. Send MON to a rack mixer. Preserve headroom for THRU plus injection. BURST up gives continuous sound and down gives gaps. SPACE lengthens the cycle and GATE increases the on fraction.
+
+**Next rehearsal** · Fit THRU and SEND. Reconnect PROBE twice while riding LISTEN. Reject a changed LEVEL or confusion between the two GAP positions. Try BURST up with SILENT down and verify the closed monitor.
+
+#### P099-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>protected supplies</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEVEL, LISTEN, GND, THRU, PROBE, GND<small>audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>enable, GND<small>active window</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>gap mode, GND<small>monitor command</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notenable, nothear<small>active-high attenuation</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SEND, MON, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SEEN, GND<small>activity gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.LEVEL | path.LEVEL | LEVEL | audio |
+| hands.LISTEN | path.LISTEN | LISTEN | audio |
+| hands.GND | path.GND | GND | audio |
+| hands.THRU | path.THRU | THRU | audio |
+| hands.PROBE | path.PROBE | PROBE | audio |
+| hands.GND | path.GND | GND | audio |
+| hands.enable | time.enable | enable | active window |
+| hands.GND | time.GND | GND | active window |
+| hands.gap mode | time.gap mode | gap mode | monitor command |
+| hands.GND | time.GND | GND | monitor command |
+| time.notenable, nothear | path.notenable, nothear | notenable, nothear | active-high attenuation |
+| path.SEND | send.SEND | SEND | audio |
+| path.MON | send.MON | MON | audio |
+| path.GND | send.GND | GND | audio |
+| path.SEEN | send.SEEN | SEEN | activity gate |
+| path.GND | send.GND | GND | activity gate |
+
+#### P099-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Muted cell level** · −2500/33 = -75.75757575757575 dB. Nominal high command divided by two, room-temperature gain law before bleed
+- **Tone low** · 1 / (2 × 101.5k × 100n) = 49.2611 Hz. Ideal ramp at full resistance
+- **Tone high** · 1 / (2 × 1.5k × 100n) = 3333.3333 Hz. Ideal ramp at minimum resistance
+- **FREQ at detector centre** · 100 × (1 − (1/(2 × f × 100n) − 1.5k)/100k) = 95.2168 %. Linear nominal travel from low for 795.77 Hz. Confirm with a sweep
+- **Lamp allowance** · 3 × 5.3/2.178 = 7.3003 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Reference load limit** · 2 = 2 mA. Allocation for divider tracks, inverter and bias arms. Verify against 10 mA capability
+- **Analog packages** · 10 × 6 + 1 × 8 = 68.0 mA. Allowance per rail, in order of OPA4197IPWR, SSI2164S-TU
+- **Logic input** · 7 + 3 + 1.2 per comparator pair = 13.6 mA. Overhead, logic, threshold and pull-ups. Check edges separately
+- **Linear heat** · 11.3 × 7 + 6.3 × (logic input − 7) = 120.68 mW. Filter drop omitted for heat
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 105.92 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 87.32 mA. Includes dark return paths. No positive-only regulator loads

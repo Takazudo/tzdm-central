@@ -1,0 +1,311 @@
+---
+title: "P059 · Landing Vibrato"
+description: "Hold a pitch with FAST above SLOW. Bring in a broader, slower vibrato after the attack."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P053 · Held-time Release](/docs/prototype/p053/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P059-Core
+
+Hold a pitch with FAST above SLOW. Bring in a broader, slower vibrato after the attack.
+
+Feed a long note gate to GATE, a fixed voltage to TIME and attenuated VIB to pitch. Start FAST high and SLOW low. Centre SKEW, open DEPTH and raise WAIT and OPEN together. Listen for a quick shimmer to grow broader and slower.
+
+Start with this shared gesture for held notes. Keep TIME steady during comparison because moving its threshold can restart progress.
+
+[Compact · 9 HP](/prototype-data/P059-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P059-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P059-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P059-Core-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P059-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P059-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P059-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P059-Core-Play-print.svg)
+
+Preferred front · Compact. 269 proposed fitted parts. [Expanded CSV](/prototype-data/P059-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P059-Core.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition FAST, SLOW, OPEN, WAIT, DEPTH, SKEW, GATE, TIME** · Switched zero normals and isolated sensing
+- **Interpolate vibrato speed and control the pitch span** · A falling control current lengthens each transition. The speed weight moves from FAST to SLOW. Depth progress reduces the VCA attenuation, then the output gate selects sound or silence. The gate starts WAIT and its fall resets both progress paths. OPEN sets their common duration.
+- **Qualify wave direction, note and progress enables** · Stable gate levels ≥20 ms allow ramp discharge. A waiting comparator launches progress after the adjustable delay. Oscillator phase runs continuously.
+- **Drive VIB, RAMP** · No output normals
+
+[Compare P059-Core with the other versions](/docs/prototype/p059/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A widening slow bend invites long notes but speed and depth must read separately.
+
+**Risk** · VCA feedthrough or instantaneous gating can shift pitch.
+
+**Cable path** · Read each row left to right. Inputs GATE → TIME sit above outputs VIB → RAMP. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+
+**Next rehearsal** · Keep TIME patched. Move WAIT and OPEN together, then find the SKEW click without touching the speeds. Compare the first and final three cycles of a five-second gate. Reject a pitch step, no growth in period or span, or motion after release settles.
+
+#### P059-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>wave endpoints, wait and progress comparators<small>0/5 V thresholds</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>wave direction, note and progress enables<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FAST, SLOW, GND, OPEN, WAIT, GND, DEPTH, SKEW, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TIME, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>VIB, RAMP, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.wave endpoints, wait and progress comparators | time.wave endpoints, wait and progress comparators | wave endpoints, wait and progress comparators | 0/5 V thresholds |
+| time.wave direction, note and progress enables | path.wave direction, note and progress enables | wave direction, note and progress enables | logic enable |
+| hands.FAST | path.FAST | FAST | buffered setting |
+| hands.SLOW | path.SLOW | SLOW | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.OPEN | path.OPEN | OPEN | buffered setting |
+| hands.WAIT | path.WAIT | WAIT | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered setting |
+| hands.SKEW | path.SKEW | SKEW | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.GATE | time.GATE | GATE | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| hands.TIME | path.TIME | TIME | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| path.VIB | send.VIB | VIB | slow CV |
+| path.RAMP | send.RAMP | RAMP | slow CV |
+| path.GND | send.GND | GND | slow CV |
+
+#### P059-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Common transition time** · 0.2 × 4.9 / (5 − 2.5 × 5/6) = 0.336 s. OPEN at 2.5 V after WAIT
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 4.044 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 2 × 6 + 10 × 1 + 1 × 8 + 1 × 5 + 2 × 6 + 3 × 0.05 = 47.15 mA. Per package, in order. OPA4197IPWR, OPA4196ID, SSI2164S-TU, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 1 + 0.54 × 4 = 13.29 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 118.727 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 87.924 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 59.15 mA. Signal reserve and inverted reference. Fault currents separate
+
+### P059-A
+
+Set OFF to the release position. Lift the note and ride the decaying bend with TAIL.
+
+Use a voice with a long amplitude release. Send its gate to GATE, VIB to pitch and RAMP to a scope. Set the OFF lever down with notes stopped. Wait 50 ms, play a fresh note and lift it. Start with short WAIT and OPEN, then lengthen TAIL.
+
+Save for release phrasing. A voice muted at key-up hides the whole effect.
+
+[Compact · 12 HP](/prototype-data/P059-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P059-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P059-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P059-A-Compact-print.svg)
+
+[Play · 19 HP](/prototype-data/P059-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P059-A-Play-plugged.svg) · [Cutouts](/prototype-data/P059-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P059-A-Play-print.svg)
+
+Preferred front · Compact. 331 proposed fitted parts. [Expanded CSV](/prototype-data/P059-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P059-A.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition FAST, SLOW, OPEN, WAIT, DEPTH, SKEW, GATE, TIME, OFF, TAIL** · Switched zero normals and isolated sensing
+- **Interpolate vibrato speed and control the pitch span** · A falling control current lengthens each transition. The speed weight moves from FAST to SLOW. Depth progress reduces the VCA attenuation, then the output gate selects sound or silence. ON follows GATE and clears release eligibility. Only a rise in OFF arms the fall that opens VIB and starts WAIT and fade. Expiry latches mute and clears all timing stores until a fresh note. Retrigger clears progress.
+- **Qualify wave direction, note and progress enables, release qualification and expiry** · Stable gate levels ≥20 ms allow ramp discharge. A waiting comparator launches progress after the adjustable delay. Oscillator phase runs continuously.
+- **Drive VIB, RAMP** · No output normals
+
+[Compare P059-A with the other versions](/docs/prototype/p059/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Try a shared release study before trading three HP for a tail.
+
+**Risk** · The fade can finish before the delayed transition becomes audible.
+
+**Cable path** · Read each row left to right. Inputs GATE → TIME sit above outputs VIB → RAMP. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+
+**Next rehearsal** · With TIME patched, pair WAIT with OPEN, then OPEN with TAIL. Re-centre SKEW without shifting either speed. Reject confused lever states, motion on a mode change alone or a tail that survives retrigger. Try long OPEN against short TAIL to expose an early fade.
+
+#### P059-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>wave endpoints, wait and progress comparators, fade completion<small>0/5 V thresholds</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>wave direction, note and progress enables, release qualification and expiry, fade enable<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FAST, SLOW, GND, OPEN, WAIT, GND, DEPTH, SKEW, GND, TAIL, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TIME, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>VIB, RAMP, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>OFF, GND<small>5 V mode</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.wave endpoints, wait and progress comparators, fade completion | time.wave endpoints, wait and progress comparators, fade completion | wave endpoints, wait and progress comparators, fade completion | 0/5 V thresholds |
+| time.wave direction, note and progress enables, release qualification and expiry, fade enable | path.wave direction, note and progress enables, release qualification and expiry, fade enable | wave direction, note and progress enables, release qualification and expiry, fade enable | logic enable |
+| hands.FAST | path.FAST | FAST | buffered setting |
+| hands.SLOW | path.SLOW | SLOW | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.OPEN | path.OPEN | OPEN | buffered setting |
+| hands.WAIT | path.WAIT | WAIT | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered setting |
+| hands.SKEW | path.SKEW | SKEW | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.TAIL | path.TAIL | TAIL | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.GATE | time.GATE | GATE | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| hands.TIME | path.TIME | TIME | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| path.VIB | send.VIB | VIB | slow CV |
+| path.RAMP | send.RAMP | RAMP | slow CV |
+| path.GND | send.GND | GND | slow CV |
+| hands.OFF | time.OFF | OFF | 5 V mode |
+| hands.GND | time.GND | GND | 5 V mode |
+
+#### P059-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Maximum fade** · 0.4 × 4.9 / (5 − 5 × 5/6) = 2.352 s. TAIL at full, ideal current
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 4.674 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 2 × 6 + 11 × 1 + 1 × 8 + 1 × 5 + 2 × 6 + 4 × 0.05 = 48.2 mA. Per package, in order. OPA4197IPWR, OPA4196ID, SSI2164S-TU, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 1 + 0.54 × 6 = 14.37 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 125.531 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 93.994 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 60.2 mA. Signal reserve and inverted reference. Fault currents separate
+
+### P059-B
+
+Set a short RATE ramp and long SPAN. Let the wobble slow before it grows.
+
+Patch GATE and a steady TIME, listen to VIB on pitch and watch RAMP. Set FAST above SLOW and DEPTH high. After a short WAIT, try RATE down and SPAN up. The wobble should slow before it swells. Swap the two durations.
+
+Keep for independent phrasing after both orders are clear at speed. A shared rise would erase the reason for this version.
+
+[Compact · 12 HP](/prototype-data/P059-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P059-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P059-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P059-B-Compact-print.svg)
+
+[Play · 19 HP](/prototype-data/P059-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P059-B-Play-plugged.svg) · [Cutouts](/prototype-data/P059-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P059-B-Play-print.svg)
+
+Preferred front · Compact. 307 proposed fitted parts. [Expanded CSV](/prototype-data/P059-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P059-B.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition FAST, SLOW, WAIT, DEPTH, SKEW, GATE, TIME, RATE, SPAN** · Switched zero normals and isolated sensing
+- **Interpolate vibrato speed and control the pitch span** · A falling control current lengthens each transition. The speed weight moves from FAST to SLOW. Depth progress reduces the VCA attenuation, then the output gate selects sound or silence. Remove OPEN. Separate capacitors and current feeds share only the start decision. The SPAN ramp drives RAMP.
+- **Qualify wave direction, note and progress enables** · Stable gate levels ≥20 ms allow ramp discharge. A waiting comparator launches progress after the adjustable delay. Oscillator phase runs continuously.
+- **Drive VIB, RAMP** · No output normals
+
+[Compare P059-B with the other versions](/docs/prototype/p059/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Separating time scales needs a clear advantage over the coupled opening.
+
+**Risk** · The two controls can be accidentally tied to the same memory.
+
+**Cable path** · Read each row left to right. Inputs GATE → TIME sit above outputs VIB → RAMP. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+
+**Next rehearsal** · Mark the two speed stops, then move WAIT and SPAN together. Cross RATE and SPAN and return SKEW to centre. Reject a shifted speed, indistinguishable timing banks or a RAMP trace that follows RATE instead of SPAN.
+
+#### P059-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>wave endpoints, wait and progress comparators<small>0/5 V thresholds</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>wave direction, note and progress enables<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FAST, SLOW, GND, WAIT, DEPTH, GND, SKEW, RATE, GND, SPAN, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TIME, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>VIB, RAMP, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.wave endpoints, wait and progress comparators | time.wave endpoints, wait and progress comparators | wave endpoints, wait and progress comparators | 0/5 V thresholds |
+| time.wave direction, note and progress enables | path.wave direction, note and progress enables | wave direction, note and progress enables | logic enable |
+| hands.FAST | path.FAST | FAST | buffered setting |
+| hands.SLOW | path.SLOW | SLOW | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.WAIT | path.WAIT | WAIT | buffered setting |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.SKEW | path.SKEW | SKEW | buffered setting |
+| hands.RATE | path.RATE | RATE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.SPAN | path.SPAN | SPAN | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.GATE | time.GATE | GATE | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| hands.TIME | path.TIME | TIME | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| path.VIB | send.VIB | VIB | slow CV |
+| path.RAMP | send.RAMP | RAMP | slow CV |
+| path.GND | send.GND | GND | slow CV |
+
+#### P059-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Duration ratio** · 5 / (5 − 5 × 5/6) = 6 ratio. RATE minimum and SPAN maximum
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 4.674 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 2 × 6 + 11 × 1 + 1 × 8 + 1 × 5 + 2 × 6 + 4 × 0.05 = 48.2 mA. Per package, in order. OPA4197IPWR, OPA4196ID, SSI2164S-TU, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 1 + 0.54 × 5 = 13.83 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 122.129 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 93.454 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 60.2 mA. Signal reserve and inverted reference. Fault currents separate

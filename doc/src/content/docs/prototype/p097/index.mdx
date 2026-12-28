@@ -1,0 +1,266 @@
+---
+title: "P097 · Pedal Compass"
+description: "Loop PED to RET, set HPF low, match SEND and BACK, then exchange the two buses with THROW."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P083 · Parallel Returns](/docs/prototype/p083/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P097-Core
+
+Loop PED to RET, set HPF low, match SEND and BACK, then exchange the two buses with THROW.
+
+Loop PED to RET with IN playing a short phrase. Match SEND and BACK at low HPF, then insert a mono effect. Monitor MAIN and CUE together. Throw up to bring the return to MAIN and dry to CUE, then pull down to exchange them.
+
+Choose for live bus swaps with a known mono pedal. Verify loopback gain first.
+
+[Compact · 8 HP](/prototype-data/P097-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P097-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P097-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P097-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P097-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P097-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P097-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P097-Core-Play-print.svg)
+
+Preferred front · Compact. 151 proposed fitted parts. [Expanded CSV](/prototype-data/P097-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P097-Core.json)
+
+- **Protect the rack and derive VCC, VEE, GND, +REF, -REF** · Series rectifiers and resettable fuses before reservoirs
+- **Read IN, RET, MOVE, SEND, BACK, THROW, HPF, PHASE** · Local wiper isolation and switched inputs
+- **Exchange dry and wet without disturbing pedal calibration** · A 5 V peak voice at full SEND produces 0.455 V unloaded. At 1 kHz, low HPF and unity pedal, full BACK nearly restores 5 V. At centre the two isolated contributions are each about 0.49 of input.
+- **Drive PED, MAIN, CUE** · No output normals, isolated tips
+
+[Compare P097-Core with the other versions](/docs/prototype/p097/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Exchanging wet and dry requires the level trims to remain untouched.
+
+**Risk** · A return hotter than expected can saturate before either bus fades it down.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Mark the two pedal levels after matching. Keep the pedal pair together and the two buses separately identifiable. Start BACK low, especially on a hot return. Set HPF before the sweep. PHASE up (NOR) keeps the return polarity. Down (INV) reverses it.
+
+**Next rehearsal** · Patch both pedal leads and both buses. Mark SEND and BACK, sweep THROW quickly three times and check both marks. Reject drift or a trapped little finger. Repeat with MOVE at zero and expect reduced travel.
+
+#### P097-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>protected supplies</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>feed<small>pedal level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>IN, W, GND<small>rack audio</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>THROW, MOVE, GND<small>control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MAIN, CUE, GND<small>exchange buses</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.feed | send.feed | feed | pedal level |
+| hands.IN | path.IN | IN | rack audio |
+| hands.W | path.W | W | rack audio |
+| hands.GND | path.GND | GND | rack audio |
+| hands.THROW | path.THROW | THROW | control |
+| hands.MOVE | path.MOVE | MOVE | control |
+| hands.GND | path.GND | GND | control |
+| path.MAIN | send.MAIN | MAIN | exchange buses |
+| path.CUE | send.CUE | CUE | exchange buses |
+| path.GND | send.GND | GND | exchange buses |
+
+#### P097-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loop peak** · 5 / 11 × 100/101.5 × 11 × 100/101.5 = 4.853308743235702 V. Two 100 kΩ terminations, direct polarity, ignore small coupling loss
+- **Lamp allowance** · 3 × 5.3/2.178 = 7.3003 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Reference load limit** · 2 = 2 mA. Allocation for divider tracks, inverter and bias arms. Verify against 10 mA capability
+- **Analog packages** · 10 × 6 + 1 × 8 = 68.0 mA. Allowance per rail, in order of OPA4197IPWR, SSI2164S-TU
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 89.32 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 87.32 mA. Includes dark return paths. No positive-only regulator loads
+
+### P097-A
+
+Let a repeated note ring in a delay pedal. Throw to dry and cut TAIL without silencing the repeats on MAIN.
+
+Feed a delay pedal, park THROW at dry, then flick TAIL to CUT just after a chord. Keep playing. The old repeats should reach MAIN with no new notes sent. Return to RUN and sweep back.
+
+Pick for delay endings. Listen specifically for a switch transient at the tail boundary.
+
+[Compact · 8 HP](/prototype-data/P097-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P097-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P097-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P097-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P097-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P097-A-Play-plugged.svg) · [Cutouts](/prototype-data/P097-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P097-A-Play-print.svg)
+
+Preferred front · Compact. 174 proposed fitted parts. [Expanded CSV](/prototype-data/P097-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P097-A.json)
+
+- **Protect the rack and derive VCC, VEE, GND, +REF, -REF, 5V** · Series rectifiers and resettable fuses before reservoirs
+- **Read IN, RET, MOVE, SEND, BACK, THROW, HPF, PHASE, TAIL** · Local wiper isolation and switched inputs
+- **Exchange dry and wet without disturbing pedal calibration** · A 5 V peak voice at full SEND produces 0.455 V unloaded. At 1 kHz, low HPF and unity pedal, full BACK nearly restores 5 V. At centre the two isolated contributions are each about 0.49 of input. CUT overrides the position with +REF, opens the pedal feed and routes return to MAIN. CUE is then dry. Restore RUN at low SEND.
+- **Drive PED, MAIN, CUE** · No output normals, isolated tips
+- **Decode the maintained TAIL switch** · Coupling poles settle before calibration. Move THROW continuously. Wait 40 ms after a lever change and allow clicks at transitions.
+
+[Compare P097-A with the other versions](/docs/prototype/p097/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Muting only the send lets a tail finish under the next phrase.
+
+**Risk** · Changing both send and crossfade during contact bounce can create a second excitation.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Mark the two pedal levels after matching. Keep the pedal pair together and the two buses separately identifiable. Start BACK low, especially on a hot return. Set HPF before the sweep. PHASE up (NOR) keeps the return polarity. Down (INV) reverses it.
+
+**Next rehearsal** · With both leads and buses patched, sweep THROW three times in RUN. Keep a finger at the bottom stop and engage CUT. Reject moved level marks, fresh repeats or a return that follows MOVE in CUT.
+
+#### P097-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>protected supplies</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>tail request, GND<small>contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>play, tail<small>5 V switch commands</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>play, GND<small>send enable</small></span><span><strong>hands</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>muted<small>pedal level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>IN, W, GND<small>rack audio</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>THROW, MOVE, GND<small>control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MAIN, CUE, GND<small>exchange buses</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.tail request | time.tail request | tail request | contact |
+| hands.GND | time.GND | GND | contact |
+| time.play, tail | path.play, tail | play, tail | 5 V switch commands |
+| time.play | hands.play | play | send enable |
+| time.GND | hands.GND | GND | send enable |
+| hands.muted | send.muted | muted | pedal level |
+| hands.IN | path.IN | IN | rack audio |
+| hands.W | path.W | W | rack audio |
+| hands.GND | path.GND | GND | rack audio |
+| hands.THROW | path.THROW | THROW | control |
+| hands.MOVE | path.MOVE | MOVE | control |
+| hands.GND | path.GND | GND | control |
+| path.MAIN | send.MAIN | MAIN | exchange buses |
+| path.CUE | send.CUE | CUE | exchange buses |
+| path.GND | send.GND | GND | exchange buses |
+
+#### P097-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Forced return fraction** · 10^(−0.082·(5−5/1.00171)/0.66) = 0.9975611808912672 V/V. 1.5 kΩ plus 210 Ω switch into 1 MΩ, other gains ideal
+- **Lamp allowance** · 3 × 5.3/2.178 = 7.3003 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Reference load limit** · 2 = 2 mA. Allocation for divider tracks, inverter and bias arms. Verify against 10 mA capability
+- **Analog packages** · 10 × 6 + 1 × 8 + 2 × 0.05 = 68.1 mA. Allowance per rail, in order of OPA4197IPWR, SSI2164S-TU, TMUX6112PWR
+- **Logic input** · 7 + 3 + 1.2 per comparator pair = 10.0 mA. Overhead, logic, threshold and pull-ups. Check edges separately
+- **Linear heat** · 11.3 × 7 + 6.3 × (logic input − 7) = 98.0 mW. Filter drop omitted for heat
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 99.42 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 87.42 mA. Includes dark return paths. No positive-only regulator loads
+
+### P097-B
+
+Patch a second phrase at CLEAN. Move to wet and compare that return on MAIN with the alternate take on CUE.
+
+Play a bass line at IN and a counterline at CLEAN. Raise THROW until MAIN carries the pedal and CUE carries the counterline. Unplug CLEAN to compare against the original bass without changing MAIN.
+
+Keep for alternate takes or a cue mix. Check the normal with a silent plug as well as an open jack.
+
+[Compact · 9 HP](/prototype-data/P097-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P097-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P097-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P097-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P097-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P097-B-Play-plugged.svg) · [Cutouts](/prototype-data/P097-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P097-B-Play-print.svg)
+
+Preferred front · Compact. 158 proposed fitted parts. [Expanded CSV](/prototype-data/P097-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P097-B.json)
+
+- **Protect the rack and derive VCC, VEE, GND, +REF, -REF** · Series rectifiers and resettable fuses before reservoirs
+- **Read IN, RET, MOVE, SEND, BACK, THROW, HPF, PHASE, CLEAN** · Local wiper isolation and switched inputs
+- **Exchange dry and wet without disturbing pedal calibration** · A 5 V peak voice at full SEND produces 0.455 V unloaded. At 1 kHz, low HPF and unity pedal, full BACK nearly restores 5 V. At centre the two isolated contributions are each about 0.49 of input. CLEAN replaces only CUE’s comparison source. Grounded CLEAN gives silence at the wet end of MAIN’s throw on that comparison bus.
+- **Drive PED, MAIN, CUE** · No output normals, isolated tips
+
+[Compare P097-B with the other versions](/docs/prototype/p097/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Compare independent cueing with dry reference mixing before adding a jack.
+
+**Risk** · A replacement normal could leak the comparison signal into the pedal or MAIN.
+
+**Cable path** · Fit the lower row first. Drop upper leads between the lower names. Mark the two pedal levels after matching. Keep the pedal pair together and the two buses separately identifiable. Start BACK low, especially on a hot return. Set HPF before the sweep. PHASE up (NOR) keeps the return polarity. Down (INV) reverses it.
+
+**Next rehearsal** · Fit the pedal and bus plugs and insert CLEAN between passes. Sweep THROW quickly three times. Reject any change to SEND or BACK marks or a counterline heard on MAIN or PED.
+
+#### P097-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>protected supplies</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>feed<small>pedal level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>IN, W, GND, CLEAN, GND<small>rack audio</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · analog</small></span><span>THROW, MOVE, GND<small>control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MAIN, CUE, GND<small>exchange buses</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | protected supplies |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.feed | send.feed | feed | pedal level |
+| hands.IN | path.IN | IN | rack audio |
+| hands.W | path.W | W | rack audio |
+| hands.GND | path.GND | GND | rack audio |
+| hands.CLEAN | path.CLEAN | CLEAN | rack audio |
+| hands.GND | path.GND | GND | rack audio |
+| hands.THROW | path.THROW | THROW | control |
+| hands.MOVE | path.MOVE | MOVE | control |
+| hands.GND | path.GND | GND | control |
+| path.MAIN | send.MAIN | MAIN | exchange buses |
+| path.CUE | send.CUE | CUE | exchange buses |
+| path.GND | send.GND | GND | exchange buses |
+
+#### P097-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Comparison normal** · 5 × 1000/1001.5 × 100/101.5 = 4.918730278965788 V. Open CLEAN, 1 MΩ shunt, full comparison, 100 kΩ load
+- **Lamp allowance** · 3 × 5.3/2.178 = 7.3003 mA. Peak per positive wiper or clock high. Reserve 2.44 mA per lamp
+- **Reference load limit** · 2 = 2 mA. Allocation for divider tracks, inverter and bias arms. Verify against 10 mA capability
+- **Analog packages** · 10 × 6 + 1 × 8 = 68.0 mA. Allowance per rail, in order of OPA4197IPWR, SSI2164S-TU
+- **Opposed fault** · 24²/1485 = 0.3879 W. Single tip, 1% minimum limit, check duration and temperature
+- **Positive rail** · analog + logic + reference load + lamp reserve + comparator pairs + processor + 12 = 89.32 mA. 12 mA for reference IC, signal currents, cables and control networks. Check the sum at full signal
+- **Negative rail** · analog + lamp reserve + 12 = 87.32 mA. Includes dark return paths. No positive-only regulator loads

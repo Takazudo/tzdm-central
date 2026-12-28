@@ -1,0 +1,425 @@
+---
+title: "P122 · Bookends"
+description: "Listen to HEAD and TAIL as two pitches. Drop HIT3 and let MEET articulate the centre. Shorten the next phrase to remove that strike."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P002 · Split Sentence](/docs/prototype/p002/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P122-Core
+
+Listen to HEAD and TAIL as two pitches. Drop HIT3 and let MEET articulate the centre. Shorten the next phrase to remove that strike.
+
+Drop HIT3 and shorten the next phrase with SPAN. Listen for the centre accent to disappear.
+
+Start here for a canon with a separate centre accent. Unlike A, the return pitch needs no second trigger voice. Test the five-to-four transition before adding more controls.
+
+[Compact · 12 HP](/prototype-data/P122-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P122-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P122-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P122-Core-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P122-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P122-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P122-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P122-Core-Play-print.svg)
+
+Preferred front · Compact. 222 proposed fitted parts. [Expanded CSV](/prototype-data/P122-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P122-Core.json)
+
+- **Protect rack rails** · Supply logic independently of precision tracks
+- **Identify the arrival** · At start or wrap commit the stable SPAN sector. Step both addresses on CLK, with independent enables.
+- **Terminate incoming cables** · Compare external edges and isolate modulation
+- **Play the contour** · Change SPAN through four while playing HIT3 and keep RATE still.
+- **Read the same row from two ends** · HEAD = h + 1, TAIL = 1 + ((N−1−h−offset) mod N). Compare addresses, never voltages.
+- **Drive patched loads** · HEAD, TAIL
+
+[Compare P122-Core with the other versions](/docs/prototype/p122/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Meeting notes offer a third rhythm but even spans can prevent encounters.
+
+**Risk** · A span transition applied before wrap could index an inactive fader.
+
+**Cable path** · Start at the output end. Read left to right by jack axis, CLK → RST → HEAD → TAIL → GO → MEET. Drop leads below the bank so they cannot trail through a live stroke.
+
+**Next rehearsal** · With all four destinations connected, change five to four while flicking HIT3. Keep RATE fixed. Reject a hidden centre lever, a moved tempo knob, an early change of length or a second bell.
+
+#### P122-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, 5V, GND<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>supply</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>buffered levels, +REF<small>analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>HEAD, TAIL<small>voltage</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>switch and knob rail</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>local square<small>GPIO3 to normal only</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>RATE, SPAN<small>0–3.2 V control voltage</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>HIT1, HIT2, HIT3, HIT4, HIT5<small>active low contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>H1, H2, H3, H4, H5<small>one-hot GPIO</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>T1, T2, T3, T4, T5<small>one-hot GPIO</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>H1…H5<small>forward gates</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>GO, MEET<small>2 ms GPIO</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| sense VCC, VEE, 5V, GND | hand VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | route VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | out VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| rack VCC | time VCC | VCC | supply |
+| rack GND | time GND | GND | return |
+| hand buffered levels, +REF | route buffered levels, +REF | buffered levels, +REF | analog |
+| route HEAD, TAIL | out HEAD, TAIL | HEAD, TAIL | voltage |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| time 3V2 | sense 3V2 | 3V2 | clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | switch and knob rail |
+| time local square | sense local square | local square | GPIO3 to normal only |
+| hand RATE | time RATE | RATE | 0–3.2 V control voltage |
+| hand SPAN | time SPAN | SPAN | 0–3.2 V control voltage |
+| hand HIT1 | time HIT1 | HIT1 | active low contact |
+| time H1 | hand H1 | H1 | one-hot GPIO |
+| time T1 | route T1 | T1 | one-hot GPIO |
+| hand HIT2 | time HIT2 | HIT2 | active low contact |
+| time H2 | hand H2 | H2 | one-hot GPIO |
+| time T2 | route T2 | T2 | one-hot GPIO |
+| hand HIT3 | time HIT3 | HIT3 | active low contact |
+| time H3 | hand H3 | H3 | one-hot GPIO |
+| time T3 | route T3 | T3 | one-hot GPIO |
+| hand HIT4 | time HIT4 | HIT4 | active low contact |
+| time H4 | hand H4 | H4 | one-hot GPIO |
+| time T4 | route T4 | T4 | one-hot GPIO |
+| hand HIT5 | time HIT5 | HIT5 | active low contact |
+| time H5 | hand H5 | H5 | one-hot GPIO |
+| time T5 | route T5 | T5 | one-hot GPIO |
+| hand H1…H5 | route H1…H5 | H1…H5 | forward gates |
+| time GO | out GO | GO | 2 ms GPIO |
+| time MEET | out MEET | MEET | 2 ms GPIO |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P122-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Meet count** · solutions of 2h=N−1 for N=5,4,4 = 1 event. No offset across 13 clocks.
+- **Positive rail** · 30.2 + 1 + 12.7 + 4.688 + 4 + 33 = 85.588 mA. Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input
+- **Negative magnitude** · 30.2 + 4 = 34.2 mA. Dual supply devices and drive
+- **Hot margin** · 96 − positive − 12/1.485 = 2.331 mA. One saturated grounded short at 50 °C
+- **Output load floor** · 4.75/(4.7×1.02) + 4.75/(30×1.02) − 0.005 = 1.141 mA. Fixed load plus CREF, ±2% screen, 5 µA injection allowance. No credit for gate pulls or regulator bias.
+- **Output load ceiling** · 5.25 × (3/(4.7×0.98) + 1/(30×0.98)) = 3.598 mA. All collectors sinking, including the additional load resistor in the arm count. Add 9 mA bias on input only.
+- **Minimum regulator input** · 10.8 − 102 × 12.7/1000 = 9.5046 V. Protected bus minimum less worst 100 Ω feed drop.
+- **Regulator rise ceiling** · 115 × 12 × 12.7/1000 = 17.526 °C. SOIC D screen charging all input power to the regulator. Verify at 50 °C ambient.
+
+### P122-A
+
+Listen to HEAD and TAIL as two pitches. Drop HIT3 and let MEET articulate the centre. Send BACK to a hat and compare the reversed holes.
+
+Use one HIT row twice. Pick an off-centre step, then listen for the same switch from the far end.
+
+Choose A for a mirrored rhythm from one pattern. Core cannot articulate the return independently. Keep the two trigger paths separate to hear a coincident hit.
+
+[Compact · 12 HP](/prototype-data/P122-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P122-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P122-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P122-A-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P122-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P122-A-Play-plugged.svg) · [Cutouts](/prototype-data/P122-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P122-A-Play-print.svg)
+
+Preferred front · Compact. 225 proposed fitted parts. [Expanded CSV](/prototype-data/P122-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P122-A.json)
+
+- **Protect rack rails** · Supply logic independently of precision tracks
+- **Identify the arrival** · At start or wrap commit the stable SPAN sector. Step both addresses on CLK, with independent enables.
+- **Terminate incoming cables** · Compare external edges and isolate modulation
+- **Play the contour** · Change SPAN through four while playing HIT3 and keep RATE still.
+- **Read the same row from two ends** · HEAD = h + 1, TAIL = 1 + ((N−1−h−offset) mod N). Compare addresses, never voltages.
+- **Drive patched loads** · HEAD, TAIL
+
+[Compare P122-A with the other versions](/docs/prototype/p122/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Reading the same accents backwards makes both hands audible at once.
+
+**Risk** · A span transition applied before wrap could index an inactive fader.
+
+**Cable path** · Fit the lower plugs before the staggered upper row. Read left to right by jack axis, CLK → RST → HEAD → TAIL → GO → BACK → MEET. Drop leads below the bank so they cannot trail through a live stroke.
+
+**Next rehearsal** · Patch all five outputs including MEET. Move SPAN and add HIT3 without brushing RATE. Allow eight stable 1 ms switch samples. Reject a blocked lever or a missing second trigger when both readers meet on an enabled step.
+
+#### P122-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, 5V, GND<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>supply</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>buffered levels, +REF<small>analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>HEAD, TAIL<small>voltage</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>switch and knob rail</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>local square<small>GPIO3 to normal only</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>RATE, SPAN<small>0–3.2 V control voltage</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>HIT1, HIT2, HIT3, HIT4, HIT5<small>active low contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>H1, H2, H3, H4, H5<small>one-hot GPIO</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>T1, T2, T3, T4, T5<small>one-hot GPIO</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>H1…H5<small>forward gates</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>GO, MEET, BACK<small>2 ms GPIO</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| sense VCC, VEE, 5V, GND | hand VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | route VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | out VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| rack VCC | time VCC | VCC | supply |
+| rack GND | time GND | GND | return |
+| hand buffered levels, +REF | route buffered levels, +REF | buffered levels, +REF | analog |
+| route HEAD, TAIL | out HEAD, TAIL | HEAD, TAIL | voltage |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| time 3V2 | sense 3V2 | 3V2 | clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | switch and knob rail |
+| time local square | sense local square | local square | GPIO3 to normal only |
+| hand RATE | time RATE | RATE | 0–3.2 V control voltage |
+| hand SPAN | time SPAN | SPAN | 0–3.2 V control voltage |
+| hand HIT1 | time HIT1 | HIT1 | active low contact |
+| time H1 | hand H1 | H1 | one-hot GPIO |
+| time T1 | route T1 | T1 | one-hot GPIO |
+| hand HIT2 | time HIT2 | HIT2 | active low contact |
+| time H2 | hand H2 | H2 | one-hot GPIO |
+| time T2 | route T2 | T2 | one-hot GPIO |
+| hand HIT3 | time HIT3 | HIT3 | active low contact |
+| time H3 | hand H3 | H3 | one-hot GPIO |
+| time T3 | route T3 | T3 | one-hot GPIO |
+| hand HIT4 | time HIT4 | HIT4 | active low contact |
+| time H4 | hand H4 | H4 | one-hot GPIO |
+| time T4 | route T4 | T4 | one-hot GPIO |
+| hand HIT5 | time HIT5 | HIT5 | active low contact |
+| time H5 | hand H5 | H5 | one-hot GPIO |
+| time T5 | route T5 | T5 | one-hot GPIO |
+| hand H1…H5 | route H1…H5 | H1…H5 | forward gates |
+| time GO | out GO | GO | 2 ms GPIO |
+| time MEET | out MEET | MEET | 2 ms GPIO |
+| time BACK | out BACK | BACK | 2 ms GPIO |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P122-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Independent reverse events** · one enabled contact × 3 laps = 3 pulses. Every reverse address participates.
+- **Positive rail** · 30.2 + 1 + 12.7 + 4.688 + 4 + 33 = 85.588 mA. Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input
+- **Negative magnitude** · 30.2 + 4 = 34.2 mA. Dual supply devices and drive
+- **Hot margin** · 96 − positive − 12/1.485 = 2.331 mA. One saturated grounded short at 50 °C
+- **Output load floor** · 4.75/(4.7×1.02) + 4.75/(30×1.02) − 0.005 = 1.141 mA. Fixed load plus CREF, ±2% screen, 5 µA injection allowance. No credit for gate pulls or regulator bias.
+- **Output load ceiling** · 5.25 × (3/(4.7×0.98) + 1/(30×0.98)) = 3.598 mA. All collectors sinking, including the additional load resistor in the arm count. Add 9 mA bias on input only.
+- **Minimum regulator input** · 10.8 − 102 × 12.7/1000 = 9.5046 V. Protected bus minimum less worst 100 Ω feed drop.
+- **Regulator rise ceiling** · 115 × 12 × 12.7/1000 = 17.526 °C. SOIC D screen charging all input power to the regulator. Verify at 50 °C ambient.
+
+### P122-B
+
+Listen to HEAD and TAIL as two pitches. Drop HIT3 and let MEET articulate the centre. Send a lone SHIFT between clocks, then reset the duet.
+
+Push TAIL one more step back between clocks with SHIFT, then bring the duet home with RST.
+
+Save B for moving phase against an unbroken forward line. A adds a reverse rhythm but cannot displace TAIL. Verify offset reduction at wrap and reset priority.
+
+[Compact · 12 HP](/prototype-data/P122-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P122-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P122-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P122-B-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P122-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P122-B-Play-plugged.svg) · [Cutouts](/prototype-data/P122-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P122-B-Play-print.svg)
+
+Preferred front · Compact. 234 proposed fitted parts. [Expanded CSV](/prototype-data/P122-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P122-B.json)
+
+- **Protect rack rails** · Supply logic independently of precision tracks
+- **Identify the arrival** · At start or wrap commit the stable SPAN sector. Step both addresses on CLK, with independent enables.
+- **Terminate incoming cables** · Compare external edges and isolate modulation
+- **Play the contour** · Change SPAN through four while playing HIT3 and keep RATE still.
+- **Read the same row from two ends** · HEAD = h + 1, TAIL = 1 + ((N−1−h−offset) mod N). Compare addresses, never voltages.
+- **Drive patched loads** · HEAD, TAIL
+
+[Compare P122-B with the other versions](/docs/prototype/p122/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Moving one reader needs a clear indication of the new separation.
+
+**Risk** · Two simultaneous updates could pulse a transient meeting or defeat reset.
+
+**Cable path** · Fit the lower plugs before the staggered upper row. Read left to right by jack axis, CLK → RST → SHIFT → HEAD → TAIL → GO → MEET. Drop leads below the bank so they cannot trail through a live stroke.
+
+**Next rehearsal** · Keep requests at least 5 ms apart. With SHIFT connected, move SPAN from five to four while changing HIT3. Reject lost access, a moved RATE knob, a HEAD jump on SHIFT alone or a spurious GO or MEET.
+
+#### P122-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, 5V, GND<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>VCC, VEE, 5V, GND<small>distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>supply</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>buffered levels, +REF<small>analog</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · mixed</small></span><span>HEAD, TAIL<small>voltage</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST, SHIFT<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>switch and knob rail</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>local square<small>GPIO3 to normal only</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>RATE, SPAN<small>0–3.2 V control voltage</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>HIT1, HIT2, HIT3, HIT4, HIT5<small>active low contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>H1, H2, H3, H4, H5<small>one-hot GPIO</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>T1, T2, T3, T4, T5<small>one-hot GPIO</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>H1…H5<small>forward gates</small></span><span><strong>route</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>GO, MEET<small>2 ms GPIO</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| sense VCC, VEE, 5V, GND | hand VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | route VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| sense VCC, VEE, 5V, GND | out VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | distribution |
+| rack VCC | time VCC | VCC | supply |
+| rack GND | time GND | GND | return |
+| hand buffered levels, +REF | route buffered levels, +REF | buffered levels, +REF | analog |
+| route HEAD, TAIL | out HEAD, TAIL | HEAD, TAIL | voltage |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| time 3V2 | sense 3V2 | 3V2 | clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | switch and knob rail |
+| time local square | sense local square | local square | GPIO3 to normal only |
+| hand RATE | time RATE | RATE | 0–3.2 V control voltage |
+| hand SPAN | time SPAN | SPAN | 0–3.2 V control voltage |
+| hand HIT1 | time HIT1 | HIT1 | active low contact |
+| time H1 | hand H1 | H1 | one-hot GPIO |
+| time T1 | route T1 | T1 | one-hot GPIO |
+| hand HIT2 | time HIT2 | HIT2 | active low contact |
+| time H2 | hand H2 | H2 | one-hot GPIO |
+| time T2 | route T2 | T2 | one-hot GPIO |
+| hand HIT3 | time HIT3 | HIT3 | active low contact |
+| time H3 | hand H3 | H3 | one-hot GPIO |
+| time T3 | route T3 | T3 | one-hot GPIO |
+| hand HIT4 | time HIT4 | HIT4 | active low contact |
+| time H4 | hand H4 | H4 | one-hot GPIO |
+| time T4 | route T4 | T4 | one-hot GPIO |
+| hand HIT5 | time HIT5 | HIT5 | active low contact |
+| time H5 | hand H5 | H5 | one-hot GPIO |
+| time T5 | route T5 | T5 | one-hot GPIO |
+| hand H1…H5 | route H1…H5 | H1…H5 | forward gates |
+| sense SHIFT | time SHIFT | SHIFT | conditioned logic |
+| time GO | out GO | GO | 2 ms GPIO |
+| time MEET | out MEET | MEET | 2 ms GPIO |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P122-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Extra reverse index** · 1 + ((5−1−1−1) mod 5) = 3 position. Second clock after an intervening SHIFT.
+- **Positive rail** · 30.2 + 2 + 13.8 + 4.688 + 4 + 33 = 87.688 mA. Dual supply devices, comparators, 5 V including overhead, reference, drive and processor input
+- **Negative magnitude** · 30.2 + 4 = 34.2 mA. Dual supply devices and drive
+- **Hot margin** · 96 − positive − 12/1.485 = 0.231 mA. One saturated grounded short at 50 °C
+- **Output load floor** · 4.75/(4.7×1.02) + 4.75/(30×1.02) − 0.005 = 1.141 mA. Fixed load plus CREF, ±2% screen, 5 µA injection allowance. No credit for gate pulls or regulator bias.
+- **Output load ceiling** · 5.25 × (4/(4.7×0.98) + 1/(30×0.98)) = 4.7378 mA. All collectors sinking, including the additional load resistor in the arm count. Add 9 mA bias on input only.
+- **Minimum regulator input** · 10.8 − 102 × 13.8/1000 = 9.3924 V. Protected bus minimum less worst 100 Ω feed drop.
+- **Regulator rise ceiling** · 115 × 12 × 13.8/1000 = 19.044 °C. SOIC D screen charging all input power to the regulator. Verify at 50 °C ambient.

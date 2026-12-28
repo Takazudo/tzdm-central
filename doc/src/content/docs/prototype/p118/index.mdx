@@ -1,0 +1,304 @@
+---
+title: "P118 · Bowline"
+description: "Patch NEAR to a bell. Raise GL3 until a distant third note becomes a passing bend between two equal notes and a fourth."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P060 · Reversible Contour](/docs/prototype/p060/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P118-Core
+
+Patch NEAR to a bell. Raise GL3 until a distant third note becomes a passing bend between two equal notes and a fourth.
+
+Send BOW to oscillator pitch, RAW to a scope and NEAR to a bell. Set an equal low pair at one and four and a high two. Turn GL2 up while speeding the clock until two bends past without a bell.
+
+Keep as the reference glide. Check chatter at the edge of the arrival band.
+
+[Compact · 11 HP](/prototype-data/P118-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P118-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P118-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P118-Core-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P118-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P118-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P118-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P118-Core-Play-print.svg)
+
+Preferred front · Compact. 195 proposed fitted parts. [Expanded CSV](/prototype-data/P118-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P118-Core.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read GL1, GL2, GL3, GL4, V1, V2, V3, V4, CLK, RST** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · Period ≥5 ms, both levels ≥1 ms. Select after decode settles. Enable band test about 10 µs after the 262 µs guard. NEAR nominally 700 µs. A new guard truncates an unfinished pulse to rearm the timer.
+- **Follow selected destination and detect arrival** · Select target and speed together. BOW keeps following RAW. A separate latch lets NEAR pulse only on the first in-band result per visit
+- **Drive RAW, BOW, NEAR** · Isolate cables and feed back slow levels
+
+[Compare P118-Core with the other versions](/docs/prototype/p118/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A moving arrival can play percussion if near misses stay silent.
+
+**Risk** · Equality fails to rearm
+
+**Cable path** · Dress inputs straight down and take RAW, BOW and NEAR away below the last grip on Compact. Keep the left bundle against the seam on Play.
+
+**Next rehearsal** · With all outputs patched, maximise V2 and pinch GL2 across the missing-bell threshold. Reject any movement of V2 or GL1. Slow down and listen for exactly one bell on each equal visit.
+
+#### P118-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GL1, GL2, GL3, GL4, V1, V2, V3, V4<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>precision reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>RAW, BOW<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>NEAR<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>above, below<small>open collectors pulled to 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, operate, four paired selects<small>5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.GL1 | path.GL1 | GL1 | buffered control |
+| hands.GL2 | path.GL2 | GL2 | buffered control |
+| hands.GL3 | path.GL3 | GL3 | buffered control |
+| hands.GL4 | path.GL4 | GL4 | buffered control |
+| hands.V1 | path.V1 | V1 | buffered control |
+| hands.V2 | path.V2 | V2 | buffered control |
+| hands.V3 | path.V3 | V3 | buffered control |
+| hands.V4 | path.V4 | V4 | buffered control |
+| hands.+REF | path.+REF | +REF | precision reference |
+| path.RAW | send.RAW | RAW | analog level |
+| path.BOW | send.BOW | BOW | analog level |
+| time.NEAR | send.NEAR | NEAR | gate or pulse |
+| path.above, below | time.above, below | above, below | open collectors pulled to 5 V |
+| time.STOP, operate, four paired selects | path.STOP, operate, four paired selects | STOP, operate, four paired selects | 5 V logic |
+
+#### P118-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Slow current** · (9.9−1.51×5)/37.4k = 62.834225 µA. Nominal full GL, neglect switch loss
+- **Minimum slow crossing time** · 200 nF × 5 V / 62.83 µA = 15.915964 ms. Ideal current ceiling, far step, before tail
+- **Arrival radius** · 5/101 = 0.049505 V. Nominal, widest control if present
+- **C87360 static subtotal** · 5/(20+10) = 0.166667 mA. Hold CLK, RST high together after startup. Reset makes RAW and BOW equal, releasing both window collectors. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 4 × 0.627 + 4 × 0.063 + 1.1 = 3.86 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 2 × 0.54 + 3 = 13.34 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 41.15 + 2 + 13.34 + 3.86 + 9.24 + 0 + 1.2 + 6 = 76.79 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 41.15 + 8 = 49.15 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude
+
+### P118-A
+
+Interrupt a slow third glide with SNAP. Strike the bell there, then send another SNAP within the same visit.
+
+Patch RAW and BOW to a two-channel scope and NEAR to a short pluck. Make a long glide into two. Pulse SNAP during the bend, with at least 4 ms high and low. Leave the clock clear of the 2.8 ms fast track. Expect a jump and a pluck.
+
+Keep for synchronising a late slide to a drum. Check acquisition and the once-only flag together.
+
+[Compact · 11 HP](/prototype-data/P118-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P118-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P118-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P118-A-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P118-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P118-A-Play-plugged.svg) · [Cutouts](/prototype-data/P118-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P118-A-Play-print.svg)
+
+Preferred front · Compact. 217 proposed fitted parts. [Expanded CSV](/prototype-data/P118-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P118-A.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read GL1, GL2, GL3, GL4, V1, V2, V3, V4, CLK, RST, SNAP** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · Period ≥5 ms, both levels ≥1 ms. Select after decode settles. Enable band test about 10 µs after the 262 µs guard. NEAR nominally 700 µs. A new guard truncates an unfinished pulse to rearm the timer.
+- **Follow selected destination and detect arrival** · Select target and speed together. BOW keeps following RAW. A separate latch lets NEAR pulse only on the first in-band result per visit
+- **Drive RAW, BOW, NEAR** · Isolate cables and feed back slow levels
+
+[Compare P118-A with the other versions](/docs/prototype/p118/?variant=A&compare=variants&view=plugged)
+
+**Advance** · An instant catch makes the destination a cue under direct control.
+
+**Risk** · A forced arrival retriggers
+
+**Cable path** · Dress inputs straight down and take RAW, BOW and NEAR away below the last grip on Compact. Keep the left bundle against the seam on Play.
+
+**Next rehearsal** · Maximise V2, turn GL2 and follow the SNAP lead with the other hand. Reject a snag or bumped V2. Pulse once before arrival and once after it and listen for a duplicate NEAR.
+
+#### P118-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST, SNAP<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GL1, GL2, GL3, GL4, V1, V2, V3, V4<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>precision reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>RAW, BOW<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>NEAR<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>above, below<small>open collectors pulled to 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, operate, four paired selects, fast transfer<small>5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.SNAP | time.SNAP | SNAP | collector at 5 V |
+| hands.GL1 | path.GL1 | GL1 | buffered control |
+| hands.GL2 | path.GL2 | GL2 | buffered control |
+| hands.GL3 | path.GL3 | GL3 | buffered control |
+| hands.GL4 | path.GL4 | GL4 | buffered control |
+| hands.V1 | path.V1 | V1 | buffered control |
+| hands.V2 | path.V2 | V2 | buffered control |
+| hands.V3 | path.V3 | V3 | buffered control |
+| hands.V4 | path.V4 | V4 | buffered control |
+| hands.+REF | path.+REF | +REF | precision reference |
+| path.RAW | send.RAW | RAW | analog level |
+| path.BOW | send.BOW | BOW | analog level |
+| time.NEAR | send.NEAR | NEAR | gate or pulse |
+| path.above, below | time.above, below | above, below | open collectors pulled to 5 V |
+| time.STOP, operate, four paired selects, fast transfer | path.STOP, operate, four paired selects, fast transfer | STOP, operate, four paired selects, fast transfer | 5 V logic |
+
+#### P118-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Slow current** · (9.9−1.51×5)/37.4k = 62.834225 µA. Nominal full GL, neglect switch loss
+- **Minimum slow crossing time** · 200 nF × 5 V / 62.83 µA = 15.915964 ms. Ideal current ceiling, far step, before tail
+- **Arrival radius** · 5/101 = 0.049505 V. Nominal, widest control if present
+- **Collector rise before Schmitt** · ln(9) × R × 1.01 × 100 pF = 1.043023 µs. 10–90% RC estimate with 4.7 kΩ pull-up. Limit each buffered clock node to 50 pF and 100 ns transition. Verify under load
+- **Forced residual** · 5000 exp(−2000/(1.401×210)) = 5.580775 mV. Require 2 ms settled fast connection after blanking
+- **C87360 static subtotal** · 5/(20+10) = 0.166667 mA. Hold CLK, RST, SNAP high together after startup. Reset makes RAW and BOW equal, releasing both window collectors. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 4 × 0.627 + 4 × 0.063 + 1.1 = 3.86 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 3 × 1.13 + 2 × 0.54 + 3.1 = 14.57 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 41.15 + 3 + 14.57 + 3.86 + 9.24 + 0 + 1.2 + 6 = 79.02 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 41.15 + 8 = 49.15 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude
+
+### P118-B
+
+Shorten the beat until the bell drops out. Open BAND until it returns while monitoring the moving pitch separately.
+
+Patch BOW to pitch and NEAR to a woodblock. Compare RAW and BOW on a scope. At a missed target hold GL2 and open BAND clockwise until the woodblock speaks. The pitch curve should stay the same.
+
+Retain as a second attack pattern if the band can be ridden without steering pitch.
+
+[Compact · 11 HP](/prototype-data/P118-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P118-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P118-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P118-B-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P118-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P118-B-Play-plugged.svg) · [Cutouts](/prototype-data/P118-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P118-B-Play-print.svg)
+
+Preferred front · Compact. 200 proposed fitted parts. [Expanded CSV](/prototype-data/P118-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P118-B.json)
+
+- **Protect rack and set threshold** · Filter both rails, derive +5 V and CREF
+- **Read GL1, GL2, GL3, GL4, V1, V2, V3, V4, CLK, RST, BAND** · Isolate the tracks and condition incoming edges
+- **Qualify events and prioritize reset** · Period ≥5 ms, both levels ≥1 ms. Select after decode settles. Enable band test about 10 µs after the 262 µs guard. NEAR nominally 700 µs. A new guard truncates an unfinished pulse to rearm the timer.
+- **Follow selected destination and detect arrival** · Select target and speed together. BOW keeps following RAW. A separate latch lets NEAR pulse only on the first in-band result per visit
+- **Drive RAW, BOW, NEAR** · Isolate cables and feed back slow levels
+
+[Compare P118-B with the other versions](/docs/prototype/p118/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Widening the band changes the beat without disturbing the pitch gesture.
+
+**Risk** · Band adjustment changes the glide
+
+**Cable path** · Dress inputs straight down and take RAW, BOW and NEAR away below the last grip on Compact. Keep the left bundle against the seam on Play.
+
+**Next rehearsal** · Cable all outputs. Raise V2 fully, trim GL2 through a miss and widen BAND with the other hand. Reject a shifted target or changed BOW trace for the same GL2 setting.
+
+#### P118-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND<small>power</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RST<small>collector at 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GL1, GL2, GL3, GL4, V1, V2, V3, V4, BAND<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>precision reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>RAW, BOW<small>analog level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>NEAR<small>gate or pulse</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>above, below<small>open collectors pulled to 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, operate, four paired selects<small>5 V logic</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+| rack.VCC, VEE, 5V, GND | path.VCC, VEE, 5V, GND | VCC, VEE, 5V, GND | power |
+| rack.VCC | hands.VCC | VCC | protected supply |
+| rack.VEE | hands.VEE | VEE | protected supply |
+| rack.GND | hands.GND | GND | protected supply |
+| rack.5V | hands.5V | 5V | protected supply |
+| rack.CREF | hands.CREF | CREF | protected supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | collector at 5 V |
+| hands.RST | time.RST | RST | collector at 5 V |
+| hands.GL1 | path.GL1 | GL1 | buffered control |
+| hands.GL2 | path.GL2 | GL2 | buffered control |
+| hands.GL3 | path.GL3 | GL3 | buffered control |
+| hands.GL4 | path.GL4 | GL4 | buffered control |
+| hands.V1 | path.V1 | V1 | buffered control |
+| hands.V2 | path.V2 | V2 | buffered control |
+| hands.V3 | path.V3 | V3 | buffered control |
+| hands.V4 | path.V4 | V4 | buffered control |
+| hands.BAND | path.BAND | BAND | buffered control |
+| hands.+REF | path.+REF | +REF | precision reference |
+| path.RAW | send.RAW | RAW | analog level |
+| path.BOW | send.BOW | BOW | analog level |
+| time.NEAR | send.NEAR | NEAR | gate or pulse |
+| path.above, below | time.above, below | above, below | open collectors pulled to 5 V |
+| time.STOP, operate, four paired selects | path.STOP, operate, four paired selects | STOP, operate, four paired selects | 5 V logic |
+
+#### P118-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Slow current** · (9.9−1.51×5)/37.4k = 62.834225 µA. Nominal full GL, neglect switch loss
+- **Minimum slow crossing time** · 200 nF × 5 V / 62.83 µA = 15.915964 ms. Ideal current ceiling, far step, before tail
+- **Arrival radius** · 55/111 = 0.495495 V. Nominal, widest control if present
+- **C87360 static subtotal** · 5/(20+10) = 0.166667 mA. Hold CLK, RST high together after startup. Reset makes RAW and BOW equal, releasing both window collectors. Nominal 5 V, kΩ. Count only the CREF divider. Other DC contributions lack a demonstrated floor. Minimum load HOLD.
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. All red meters, 5.01 V / 2178 Ω rounded up
+- **Reference load** · 4 × 0.627 + 5 × 0.063 + 1.1 = 3.923 mA. −20% track tolerance, inverter and other loads. DEC driven by ENV
+- **Logic feed** · 7 + 2 × 1.13 + 2 × 0.54 + 3 = 13.34 mA. Input budget with IQ, sinking pull-ups, threshold and switching reserve. Cannot establish minimum output current
+- **Positive rail** · 47.15 + 2 + 13.34 + 3.923 + 9.24 + 0 + 1.2 + 6 = 82.853 mA. Op amps, mux and OTA, comparators, logic, reference load, lamps, processor chain, REF IQ and other loads
+- **Negative rail** · 47.15 + 8 = 55.15 mA. Amplifiers and switch allowance plus sinking reserve. Magnitude

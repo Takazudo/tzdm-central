@@ -1,0 +1,316 @@
+---
+title: "P009 · Gate Fingerprint"
+description: "Dial 1101 from NOW toward AGE3. Feed four gates and ride AGE2 to hear which stored beat actually owns that slider."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P024 · Ordered Key](/docs/prototype/p024/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P009-Core
+
+Dial 1101 from NOW toward AGE3. Feed four gates and ride AGE2 to hear which stored beat actually owns that slider.
+
+Set the word first. As the pattern shifts, slide AGE2 in the same column as BIT2. The lamp follows its weight even when the bit is zero. Changing BIT2 alone cannot shift history.
+
+Start with Core for an exact rhythmic signature. Keep B for the separate task of measuring resemblance.
+
+[Compact · 9 HP](/prototype-data/P009-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P009-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P009-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P009-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P009-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P009-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P009-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P009-Core-Play-print.svg)
+
+Preferred front · Compact. 179 proposed fitted parts. [Expanded CSV](/prototype-data/P009-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P009-Core.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read NOW, AGE1, AGE2, AGE3, BIT0, BIT1, BIT2, BIT3, DATA, CLK, CLEAR** · Ground empty tips, sense movements and drive integral lamps
+- **Shift and compare** · Minimum interval 25 ms (40 Hz), logic pulse target 7 ms, qualify 3…10 ms. Request inhibition ends after WINDOW. Shift on the conditioned rising CLK. JUDGE clocks agreement after propagation through four comparisons. REPORT starts SETTLE. Only its natural expiry clocks ready and opens WINDOW for MATCH. Qualify each shot at 3…10 ms and keep the weights steady through the leading edge.
+- **Add selected weights** · After CLEAR the shifts for 1,0,1,1 produce 1000,0100,1010,1101. Compare every shifted word, including leading zeros. Changing a target between clocks cannot itself issue MATCH.
+- **Drive CV, MATCH** · Individually isolate the tips from the internal decision paths
+
+[Compare P009-Core with the other versions](/docs/prototype/p009/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Weighted history doubles as a tune if switch order reads as age.
+
+**Risk** · A ripple through the comparison tree can invent a match.
+
+**Cable path** · Separate the CV and MATCH leads. Bring DATA, CLK and CLEAR forward of both plugs and gather them to the left. Compact’s closest lower plugs are CV and MATCH. At 23.7 mm pitch, Ø10 mm bodies leave 13.7 mm in projection. That spacing alone cannot establish a cable route. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Patch DATA and MATCH and flip BIT2 at both AGE2 stops. Reject if BIT1 moves or the switch itself fires MATCH. Hold levers stable for 50 ms before the next clock to separate contact bounce from a shifted word.
+
+#### P009-Core signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Q0…3<small>weight enables</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DATA, CLK, CLEAR<small>logic 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BIT0 contact, BIT1 contact, BIT2 contact, BIT3 contact<small>contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOW, AGE1, AGE2, AGE3<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MATCH<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.Q0…3 | path.Q0…3 | Q0…3 | weight enables |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.DATA | time.DATA | DATA | logic 5 V |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.CLEAR | time.CLEAR | CLEAR | logic 5 V |
+| hands.BIT0 contact | time.BIT0 contact | BIT0 contact | contact |
+| hands.BIT1 contact | time.BIT1 contact | BIT1 contact | contact |
+| hands.BIT2 contact | time.BIT2 contact | BIT2 contact | contact |
+| hands.BIT3 contact | time.BIT3 contact | BIT3 contact | contact |
+| hands.NOW | path.NOW | NOW | buffered volts |
+| hands.AGE1 | path.AGE1 | AGE1 | buffered volts |
+| hands.AGE2 | path.AGE2 | AGE2 | buffered volts |
+| hands.AGE3 | path.AGE3 | AGE3 | buffered volts |
+| path.CV | send.CV | CV | analog volts |
+| time.MATCH | send.MATCH | MATCH | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P009-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Weighted history** · (5 + 5 + 0 + 5)/4 = 3.75 V. Ideal patch at the stated settings before errors unless noted
+- **Window nominal** · 0.7 × 100 kΩ × 100 nF = 7 ms. 4.5 V approximation transferred to 5 V, verify under bias
+- **Closed level error** · 5 × 1865 / (990000 + 1865) = 9.40148 mV. High series resistance, low bleed, conditional Ron
+- **Premature report error** · 2500 × exp(−150 / 100) = 557.8254 mV. 1010 to 0101, two full weights turning off at 1 MΩ and 100 pF
+- **Discharge to 40 mV** · 100 × ln(2500 / 40) = 413.51666 µs. Nominal two-weight lower bound before output settling
+- **Earliest MATCH** · 5 × 30 + 3000 = 3150 µs. Qualified minimum phases and independent SETTLE shot
+- **CV timing reserve** · 3150 − 50 − 126.25 × ln(5.01 / 0.005) − 2000 = 227.64365 µs. All-off bound at 1.01 MΩ and ≤125 pF, 50 µs switching, 5 mV tail then 2 ms tip settling
+- **Longest busy time** · 5 × 0.2 + 10 + 10 = 21 ms. Request fall must reach REPORT low in under 2 ms inside WINDOW. Verify rearm before 25 ms.
+- **Single high bit** · 5 × 1.001 / (1.001 + 3 × 0.999) = 1.25188 V. Maximum weight from 0.1% resistor ratios alone
+- **Track and reference network** · 4 × 0.627 + 0 × 0.063 + 0 × 1.26 + 0.1 = 2.608 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 3 × 1.13 + 4 × 0.54 + 16 × 0.16 = 17.11 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 36.05 + 2.608 + 9.24 + 17.11 + 8.20 = 73.208 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 36.05 + 8 = 44.05 mA. Quads and switches plus sink allowance including signed loads
+
+### P009-A
+
+Turn on inversion as a fill approaches. A matching four-bit phrase changes just the following recorded gate.
+
+Use the fourth age to locate BIT3, then reach for INVERT. Ride AGE2 and compare its red weight lamp with the actual gated CV. The oldest bit participates in the match even as it is about to leave.
+
+Keep A for a fill that rewrites just the next incoming gate. Core repeats the word whenever the player repeats the data.
+
+[Compact · 9 HP](/prototype-data/P009-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P009-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P009-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P009-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P009-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P009-A-Play-plugged.svg) · [Cutouts](/prototype-data/P009-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P009-A-Play-print.svg)
+
+Preferred front · Compact. 187 proposed fitted parts. [Expanded CSV](/prototype-data/P009-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P009-A.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read NOW, AGE1, AGE2, AGE3, BIT0, BIT1, BIT2, BIT3, DATA, CLK, CLEAR, INVERT** · Ground empty tips, sense movements and drive integral lamps
+- **Shift and compare** · Minimum interval 25 ms (40 Hz), logic pulse target 7 ms, qualify 3…10 ms. Request inhibition ends after WINDOW. Shift on the conditioned rising CLK. JUDGE clocks agreement after propagation through four comparisons. REPORT starts SETTLE. Only its natural expiry clocks ready and opens WINDOW for MATCH. Qualify each shot at 3…10 ms and keep the weights steady through the leading edge.
+- **Add selected weights** · Latch INVERT AND agreement at JUDGE, including the oldest bit before eviction. Insert DATA XOR flip on the following clock. Replace flip on every judgment. A target edit after JUDGE cannot revoke an armed flip. Both polarities of the oldest bit must work.
+- **Drive CV, MATCH** · Individually isolate the tips from the internal decision paths
+
+[Compare P009-A with the other versions](/docs/prototype/p009/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Match feedback obscures why a fill started before bit order is clear.
+
+**Risk** · Using a live comparison as feedback lets a late switch edit change the next bit.
+
+**Cable path** · Take MATCH straight down so INVERT remains free above it. Bring the input cords forward of CV and MATCH, then left. Compact’s closest lower plugs are CV and MATCH. At 23.7 mm pitch, Ø10 mm bodies leave 13.7 mm in projection. That spacing alone cannot establish a cable route. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Flip BIT2 at both ends of AGE2 with DATA and MATCH patched. Reject a neighbouring throw. After a match has armed the change, edit the target and allow it to settle. Verify that the pending change still occurs exactly once.
+
+#### P009-A signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Q0…3<small>weight enables</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DATA, CLK, CLEAR<small>logic 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BIT0 contact, BIT1 contact, BIT2 contact, BIT3 contact, INVERT contact<small>contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOW, AGE1, AGE2, AGE3<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MATCH<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.Q0…3 | path.Q0…3 | Q0…3 | weight enables |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.DATA | time.DATA | DATA | logic 5 V |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.CLEAR | time.CLEAR | CLEAR | logic 5 V |
+| hands.BIT0 contact | time.BIT0 contact | BIT0 contact | contact |
+| hands.BIT1 contact | time.BIT1 contact | BIT1 contact | contact |
+| hands.BIT2 contact | time.BIT2 contact | BIT2 contact | contact |
+| hands.BIT3 contact | time.BIT3 contact | BIT3 contact | contact |
+| hands.INVERT contact | time.INVERT contact | INVERT contact | contact |
+| hands.NOW | path.NOW | NOW | buffered volts |
+| hands.AGE1 | path.AGE1 | AGE1 | buffered volts |
+| hands.AGE2 | path.AGE2 | AGE2 | buffered volts |
+| hands.AGE3 | path.AGE3 | AGE3 | buffered volts |
+| path.CV | send.CV | CV | analog volts |
+| time.MATCH | send.MATCH | MATCH | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P009-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First post-match word as unsigned integer** · 0×8 + 1×4 + 1×2 + 0 = 6 decimal. Ideal patch at the stated settings before errors unless noted
+- **Window nominal** · 0.7 × 100 kΩ × 100 nF = 7 ms. 4.5 V approximation transferred to 5 V, verify under bias
+- **Closed level error** · 5 × 1865 / (990000 + 1865) = 9.40148 mV. High series resistance, low bleed, conditional Ron
+- **Premature report error** · 2500 × exp(−150 / 100) = 557.8254 mV. 1010 to 0101, two full weights turning off at 1 MΩ and 100 pF
+- **Discharge to 40 mV** · 100 × ln(2500 / 40) = 413.51666 µs. Nominal two-weight lower bound before output settling
+- **Earliest MATCH** · 5 × 30 + 3000 = 3150 µs. Qualified minimum phases and independent SETTLE shot
+- **CV timing reserve** · 3150 − 50 − 126.25 × ln(5.01 / 0.005) − 2000 = 227.64365 µs. All-off bound at 1.01 MΩ and ≤125 pF, 50 µs switching, 5 mV tail then 2 ms tip settling
+- **Longest busy time** · 5 × 0.2 + 10 + 10 = 21 ms. Request fall must reach REPORT low in under 2 ms inside WINDOW. Verify rearm before 25 ms.
+- **Single high bit** · 5 × 1.001 / (1.001 + 3 × 0.999) = 1.25188 V. Maximum weight from 0.1% resistor ratios alone
+- **Track and reference network** · 4 × 0.627 + 0 × 0.063 + 0 × 1.26 + 0.1 = 2.608 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 3 × 1.13 + 5 × 0.54 + 18 × 0.16 = 17.97 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 36.05 + 2.608 + 9.24 + 17.97 + 8.20 = 74.068 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 36.05 + 8 = 44.05 mA. Quads and switches plus sink allowance including signed loads
+
+### P009-B
+
+Ask for three of four agreements. Listen to NEAR open before a perfect match and patch SCORE as a moving accent.
+
+Set the threshold once, then work BIT2 and AGE2. The lamp follows weight while SCORE reacts to target switches immediately. Glance at a gate monitor for NEAR, which updates at the next judgement.
+
+Choose B when a near miss deserves a softer second voice. The exact MATCH remains available for the main accent.
+
+[Compact · 10 HP](/prototype-data/P009-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P009-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P009-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P009-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P009-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P009-B-Play-plugged.svg) · [Cutouts](/prototype-data/P009-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P009-B-Play-print.svg)
+
+Preferred front · Compact. 199 proposed fitted parts. [Expanded CSV](/prototype-data/P009-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P009-B.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read NOW, AGE1, AGE2, AGE3, BIT0, BIT1, BIT2, BIT3, DATA, CLK, CLEAR, MIN** · Ground empty tips, sense movements and drive integral lamps
+- **Shift and compare** · Minimum interval 25 ms (40 Hz), logic pulse target 7 ms, qualify 3…10 ms. Request inhibition ends after WINDOW. Shift on the conditioned rising CLK. JUDGE clocks agreement after propagation through four comparisons. REPORT starts SETTLE. Only its natural expiry clocks ready and opens WINDOW for MATCH. Qualify each shot at 3…10 ms and keep the weights steady through the leading edge.
+- **Add selected weights** · Average four complemented mismatch outputs continuously. JUDGE registers SCORE &gt; MIN until the next judgment. Target edits update SCORE immediately. Use MIN between levels, e.g. 3.125 V between two and three. MATCH still requires all four.
+- **Drive CV, MATCH, SCORE, NEAR** · Individually isolate the tips from the internal decision paths
+
+[Compare P009-B with the other versions](/docs/prototype/p009/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Near misses become their own rhythmic voice for one extra HP.
+
+**Risk** · Logic rail tolerance and switch bounce can move a marginal agreement across MIN.
+
+**Cable path** · Start with NEAR and MATCH. Bring DATA, CLK and CLEAR forward of the lower plugs, keeping the bundle to the left of MIN. Compact’s closest lower plugs are CV and NEAR. At 10.6 mm pitch, Ø10 mm bodies leave 0.6 mm in projection. A Ø4 mm cord would need another 3.4 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Patch DATA, MATCH and NEAR. Flip BIT2 at either AGE2 stop and reach for MIN. Reject a bumped BIT1 or an immediate NEAR change between clocks. Measure the actual logic rail before setting a close threshold.
+
+#### P009-B signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Q0…3<small>weight enables</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>notmiss0, notmiss1, notmiss2, notmiss3<small>agreement levels</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>enough<small>open collector 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>bias reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DATA, CLK, CLEAR<small>logic 5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BIT0 contact, BIT1 contact, BIT2 contact, BIT3 contact<small>contact</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOW, AGE1, AGE2, AGE3, MIN<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV, SCORE<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>MATCH, NEAR<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.Q0…3 | path.Q0…3 | Q0…3 | weight enables |
+| time.notmiss0, notmiss1, notmiss2, notmiss3 | path.notmiss0, notmiss1, notmiss2, notmiss3 | notmiss0, notmiss1, notmiss2, notmiss3 | agreement levels |
+| path.enough | time.enough | enough | open collector 5 V |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| hands.+REF | path.+REF | +REF | bias reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.DATA | time.DATA | DATA | logic 5 V |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.CLEAR | time.CLEAR | CLEAR | logic 5 V |
+| hands.BIT0 contact | time.BIT0 contact | BIT0 contact | contact |
+| hands.BIT1 contact | time.BIT1 contact | BIT1 contact | contact |
+| hands.BIT2 contact | time.BIT2 contact | BIT2 contact | contact |
+| hands.BIT3 contact | time.BIT3 contact | BIT3 contact | contact |
+| hands.NOW | path.NOW | NOW | buffered volts |
+| hands.AGE1 | path.AGE1 | AGE1 | buffered volts |
+| hands.AGE2 | path.AGE2 | AGE2 | buffered volts |
+| hands.AGE3 | path.AGE3 | AGE3 | buffered volts |
+| hands.MIN | path.MIN | MIN | buffered volts |
+| path.CV | send.CV | CV | analog volts |
+| path.SCORE | send.SCORE | SCORE | analog volts |
+| time.MATCH | send.MATCH | MATCH | logic level |
+| time.NEAR | send.NEAR | NEAR | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P009-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Three agreements at nominal supply** · 3 × 5/4 = 3.75 V. Ideal patch at the stated settings before errors unless noted
+- **Window nominal** · 0.7 × 100 kΩ × 100 nF = 7 ms. 4.5 V approximation transferred to 5 V, verify under bias
+- **Closed level error** · 5 × 1865 / (990000 + 1865) = 9.40148 mV. High series resistance, low bleed, conditional Ron
+- **Premature report error** · 2500 × exp(−150 / 100) = 557.8254 mV. 1010 to 0101, two full weights turning off at 1 MΩ and 100 pF
+- **Discharge to 40 mV** · 100 × ln(2500 / 40) = 413.51666 µs. Nominal two-weight lower bound before output settling
+- **Earliest MATCH** · 5 × 30 + 3000 = 3150 µs. Qualified minimum phases and independent SETTLE shot
+- **CV timing reserve** · 3150 − 50 − 126.25 × ln(5.01 / 0.005) − 2000 = 227.64365 µs. All-off bound at 1.01 MΩ and ≤125 pF, 50 µs switching, 5 mV tail then 2 ms tip settling
+- **Longest busy time** · 5 × 0.2 + 10 + 10 = 21 ms. Request fall must reach REPORT low in under 2 ms inside WINDOW. Verify rearm before 25 ms.
+- **Single high bit** · 5 × 1.001 / (1.001 + 3 × 0.999) = 1.25188 V. Maximum weight from 0.1% resistor ratios alone
+- **Track and reference network** · 4 × 0.627 + 1 × 0.063 + 0 × 1.26 + 0.1 = 2.671 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 3 × 1.13 + 5 × 0.54 + 17 × 0.16 = 17.81 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 36.05 + 2.671 + 9.24 + 17.81 + 9.20 = 74.971 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 36.05 + 8 = 44.05 mA. Quads and switches plus sink allowance including signed loads

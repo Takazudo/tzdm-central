@@ -1,0 +1,301 @@
+---
+title: "P067 · Elastic Unison"
+description: "Hold LEAD at 1 V and bend MATE away and back. Set CATCH to 40% and EXTRA to 20%."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P065 · Pitch Mirror](/docs/prototype/p065/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P067-Core
+
+Hold LEAD at 1 V and bend MATE away and back. Set CATCH to 40% and EXTRA to 20%.
+
+Hold LEAD at 1 V. Sweep MATE from 1.35 V toward unison and out again. Listen to VOICE and display HELD. Turn SLIDE down and match CATCH and EXTRA at one fifth travel. Expect capture inside 100 mV and release beyond 200 mV. Raise EXTRA alone to prolong the lock.
+
+Lead with this version to teach hysteresis by ear. Keep EXTRA off zero until threshold chatter is checked.
+
+[Compact · 7 HP](/prototype-data/P067-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P067-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P067-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P067-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P067-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P067-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P067-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P067-Core-Play-print.svg)
+
+Preferred front · Compact. 134 proposed fitted parts. [Expanded CSV](/prototype-data/P067-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P067-Core.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Resolve switching order** · 5 V logic with grounded spare inputs
+- **Separate capture from escape** · Enter below CATCH, release above CATCH + EXTRA. In between, remember the previous choice. If both comparator requests assert, release wins. Release and capture give two answers at 250 mV distance. SLIDE changes only the audible transition.
+
+[Compare P067-Core with the other versions](/docs/prototype/p067/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Capture and escape create tension if both distances can be read at once.
+
+**Risk** · Rectifier crossover or offset can collapse the memory band.
+
+**Cable path** · Trace the two inputs then the two results down the left edge. Dress the upper cords left before inserting the lower pair. Match the right tracks above SLIDE.
+
+**Next rehearsal** · Cable both pitches and both outputs. Hold CATCH steady while raising EXTRA. Reject a hidden HELD connection, movement of SLIDE or a release point that follows the entry point.
+
+#### P067-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>selected<small>buffered before time control</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>glide<small>buffered after time control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAD, MATE, CATCH, EXTRA<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>VOICE, HELD<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>capture and escape<small>logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>capture decision<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.selected | hands.selected | selected | buffered before time control |
+| hands.glide | path.glide | glide | buffered after time control |
+| hands.LEAD | path.LEAD | LEAD | buffered CV |
+| hands.MATE | path.MATE | MATE | buffered CV |
+| hands.CATCH | path.CATCH | CATCH | buffered CV |
+| hands.EXTRA | path.EXTRA | EXTRA | buffered CV |
+| path.VOICE | send.VOICE | VOICE | buffered output |
+| path.HELD | send.HELD | HELD | buffered output |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.capture and escape | time.capture and escape | capture and escape | logic |
+| time.capture decision | path.capture decision | capture decision | logic |
+
+#### P067-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Capture** · 2.0 V × 10 / 100 = 0.2 V. CATCH at 40%
+- **Escape** · (2.0 + 1.0) V × 10 / 100 = 0.3 V. EXTRA at 20%. A 250 mV bend retains the previous decision
+- **Slew pole** · (100 + 1.5) kΩ × 1 µF = 101.5 ms. Maximum nominal. At zero the direct feed bypasses the pole
+- **Captured pitch** · 1 + 0 = 1 V. LEAD 1 V, MATE 150 mV above anchor. Settle before pausing
+- **Dual supply packages** · Sum of package count × rail allowance = 37.05 mA. See engineering notes for unloaded allocations
+- **All lamps** · 2 × 2.31 = 4.62 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 2.813 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 10.08 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 37.05 + 4.62 + 2.813 + 1.2 + 10.08 + 0.000 + 1 + 8 = 64.763 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 37.05 + 10 = 47.05 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 31.237 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified
+
+### P067-A
+
+Sustain LEAD at 1 V. Bring MATE close to a fifth and flip between UNI and 5TH.
+
+Patch LEAD at 1 V and bend MATE around 1.58 V. Monitor VOICE against LEAD and watch HELD. Start with SLIDE at zero and each radius near 0.10 V. Flip FIFTH from UNI to 5TH and wait 50 ms. VOICE should settle near 1.583 V. Increase EXTRA and bend farther.
+
+Keep for answering lines if the interval error is tolerable at both ends of LEAD travel.
+
+[Compact · 7 HP](/prototype-data/P067-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P067-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P067-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P067-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P067-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P067-A-Play-plugged.svg) · [Cutouts](/prototype-data/P067-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P067-A-Play-print.svg)
+
+Preferred front · Compact. 164 proposed fitted parts. [Expanded CSV](/prototype-data/P067-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P067-A.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Resolve switching order** · 5 V logic with grounded spare inputs
+- **Separate capture from escape** · Enter below CATCH, release above CATCH + EXTRA. In between, remember the previous choice. If both comparator requests assert, release wins. UNI selects zero offset. 5TH adds 7/12 V before distance and source selection. Both use the same two radii.
+
+[Compare P067-A with the other versions](/docs/prototype/p067/?variant=A&compare=variants&view=plugged)
+
+**Hold** · A fixed fifth adds tuning uncertainty before unison has been qualified.
+
+**Risk** · Anchor error can shift both edges and detune the locked voice.
+
+**Cable path** · Trace the two inputs then the two results down the left edge. Dress the upper cords left before inserting the lower pair. Match the right tracks above SLIDE.
+
+**Next rehearsal** · With the pitch pair fitted, switch anchors and match the tracks again. Hold CATCH while raising EXTRA. Reject a touched lever, a shifted SLIDE or a centre that still attracts unison in 5TH.
+
+#### P067-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>selected<small>buffered before time control</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>glide<small>buffered after time control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAD, MATE, CATCH, EXTRA<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FIFTH<small>discrete state</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>VOICE, HELD<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>capture and escape<small>logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>capture decision<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.selected | hands.selected | selected | buffered before time control |
+| hands.glide | path.glide | glide | buffered after time control |
+| hands.LEAD | path.LEAD | LEAD | buffered CV |
+| hands.MATE | path.MATE | MATE | buffered CV |
+| hands.CATCH | path.CATCH | CATCH | buffered CV |
+| hands.EXTRA | path.EXTRA | EXTRA | buffered CV |
+| hands.FIFTH | path.FIFTH | FIFTH | discrete state |
+| path.VOICE | send.VOICE | VOICE | buffered output |
+| path.HELD | send.HELD | HELD | buffered output |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.capture and escape | time.capture and escape | capture and escape | logic |
+| time.capture decision | path.capture decision | capture decision | logic |
+
+#### P067-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Fifth** · 5 × 7 / (51 + 9) = 583.33333 mV. Seven 1 kΩ legs below tap, two and 51 kΩ above
+- **Capture** · 2.0 V × 10 / 100 = 0.2 V. CATCH at 40%
+- **Escape** · (2.0 + 1.0) V × 10 / 100 = 0.3 V. EXTRA at 20%. A 250 mV bend retains the previous decision
+- **Slew pole** · (100 + 1.5) kΩ × 1 µF = 101.5 ms. Maximum nominal. At zero the direct feed bypasses the pole
+- **Captured pitch** · 1 + 7/12 = 1.58333 V. LEAD 1 V, MATE 150 mV above anchor. Settle before pausing
+- **Dual supply packages** · Sum of package count × rail allowance = 43.05 mA. See engineering notes for unloaded allocations
+- **All lamps** · 2 × 2.31 = 4.62 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 2.813 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 10.62 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 43.05 + 4.62 + 2.813 + 1.2 + 10.62 + 0.000 + 1 + 8 = 71.303 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 43.05 + 10 = 53.05 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 24.697 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified
+
+### P067-B
+
+Pause halfway through a glide and move the pair far apart before releasing.
+
+Patch LEAD at 1 V and slide MATE from 1.4 V toward it. Send VOICE to a second oscillator and HELD to a gate display. Match the radii near 100 mV, lengthen SLIDE and gate PAUSE high mid-glide. Pull MATE away. The voice should stand still as HELD falls, then rejoin on low.
+
+Use for short suspensions. Check charge steps and drift over 100 ms before asking for long holds.
+
+[Compact · 7 HP](/prototype-data/P067-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P067-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P067-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P067-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P067-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P067-B-Play-plugged.svg) · [Cutouts](/prototype-data/P067-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P067-B-Play-print.svg)
+
+Preferred front · Compact. 150 proposed fitted parts. [Expanded CSV](/prototype-data/P067-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P067-B.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Resolve switching order** · 5 V logic with grounded spare inputs
+- **Separate capture from escape** · Enter below CATCH, release above CATCH + EXTRA. In between, remember the previous choice. If both comparator requests assert, release wins. PAUSE high opens the track switch after SLIDE. Low tracks. A high at startup keeps the cleared cell until low. HELD responds throughout.
+
+[Compare P067-B with the other versions](/docs/prototype/p067/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Compare a paused line with a sampled mirror axis on sustained notes.
+
+**Risk** · Leakage or gate breakthrough moves the stored pitch.
+
+**Cable path** · Trace the two inputs then the two results down the left edge. Dress the upper cords left before inserting the lower pair. Match the right tracks above SLIDE.
+
+**Next rehearsal** · Insert PAUSE low before starting. While it is high, pin CATCH and raise EXTRA. Reject a hidden MATE label, a snag on SLIDE or HELD freezing with VOICE.
+
+#### P067-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>selected<small>buffered before time control</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>glide<small>buffered after time control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAD, MATE, CATCH, EXTRA<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PAUSE<small>discrete state</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>VOICE, HELD<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>capture and escape<small>logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>capture decision<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| path.selected | hands.selected | selected | buffered before time control |
+| hands.glide | path.glide | glide | buffered after time control |
+| hands.LEAD | path.LEAD | LEAD | buffered CV |
+| hands.MATE | path.MATE | MATE | buffered CV |
+| hands.CATCH | path.CATCH | CATCH | buffered CV |
+| hands.EXTRA | path.EXTRA | EXTRA | buffered CV |
+| hands.PAUSE | path.PAUSE | PAUSE | discrete state |
+| path.VOICE | send.VOICE | VOICE | buffered output |
+| path.HELD | send.HELD | HELD | buffered output |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.capture and escape | time.capture and escape | capture and escape | logic |
+| time.capture decision | path.capture decision | capture decision | logic |
+
+#### P067-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Warm storage screen** · 1 nA × 0.10 s / 95 nF = 1.05263 mV. Total leakage assumption, includes capacitor and board. Charge step separate
+- **Reacquisition** · 10 × (1001 + 300) Ω × 105 nF = 1.36605 ms. Assume switch ≤300 Ω and stationary source after the slew
+- **Capture** · 2.0 V × 10 / 100 = 0.2 V. CATCH at 40%
+- **Escape** · (2.0 + 1.0) V × 10 / 100 = 0.3 V. EXTRA at 20%. A 250 mV bend retains the previous decision
+- **Slew pole** · (100 + 1.5) kΩ × 1 µF = 101.5 ms. Maximum nominal. At zero the direct feed bypasses the pole
+- **Captured pitch** · 1 + 0 = 1 V. LEAD 1 V, MATE 150 mV above anchor. Settle before pausing
+- **Dual supply packages** · Sum of package count × rail allowance = 37.05 mA. See engineering notes for unloaded allocations
+- **All lamps** · 2 × 2.31 = 4.62 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 2.813 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 11.21 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 37.05 + 4.62 + 2.813 + 1.2 + 11.21 + 0.000 + 2 + 8 = 66.893 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 37.05 + 10 = 47.05 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 29.107 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified

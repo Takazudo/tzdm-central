@@ -1,0 +1,290 @@
+---
+title: "P050 · Overblown Pipe"
+description: "Set AIR at 40% and VENT low. Ramp BREATH up and back while listening to PIPE and WIND."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P049 · Bowed Mode](/docs/prototype/p049/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P050-Core
+
+Set AIR at 40% and VENT low. Ramp BREATH up and back while listening to PIPE and WIND.
+
+Set FREQ and TUNE once, then use modest HISS. With BREATH and V-CV cabled at zero, raise AIR past the register break and relax it. Compare PIPE against WIND. Repeat using a slow BREATH ramp with AIR and VENT both at 40%.
+
+Set FREQ and TUNE once, then use modest HISS. With BREATH and V-CV cabled at zero, raise AIR past the register break and relax it. Compare PIPE against WIND. Repeat using a slow BREATH ramp with AIR and VENT both at 40%.
+
+[Compact · 7 HP](/prototype-data/P050-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P050-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P050-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P050-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P050-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P050-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P050-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P050-Core-Play-print.svg)
+
+Preferred front · Compact. 230 proposed fitted parts. [Expanded CSV](/prototype-data/P050-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P050-Core.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Air and register memory** · Vent movement moves both thresholds. AIR and BREATH average even when one input is grounded.
+- **Cross-control the two registers** · The high comparator remembers the register inside its dead band. The selected mode receives the jet, while the opposite mode gains damping.
+
+[Compare P050-Core with the other versions](/docs/prototype/p050/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · One pressure stroke makes the register break and its return easy to learn.
+
+**Risk** · The thresholds collapse or the two registers continue together.
+
+**Cable path** · Fit the lower row (PIPE, WIND) first, then the upper (BREATH, V-CV). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves +0.986 mm in projection. Check clearance again with angled leads.
+
+**Next rehearsal** · Leave VENT on a mark. Ride AIR over the break and back to its lower stop without catching a plug, then return both pressure sources to zero. Reject identical switch points or a sustained pipe at rest.
+
+#### P050-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>AIR, HISS, VENT, BREATH, V-CV<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREQ, TUNE<small>buffered DC</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · mixed</small></span><span>PIPE, WIND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>WIND, high, low<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.-REF | hands.-REF | -REF | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V CREF | excite.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| rack.VCC VEE GND ±REF 5V CREF | body.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| hands.AIR | excite.AIR | AIR | buffered DC |
+| hands.HISS | excite.HISS | HISS | buffered DC |
+| hands.VENT | excite.VENT | VENT | buffered DC |
+| hands.BREATH | excite.BREATH | BREATH | buffered DC |
+| hands.V-CV | excite.V-CV | V-CV | buffered DC |
+| hands.FREQ | body.FREQ | FREQ | buffered DC |
+| hands.TUNE | body.TUNE | TUNE | buffered DC |
+| body.PIPE | send.PIPE | PIPE | audio |
+| body.WIND | send.WIND | WIND | audio |
+| excite.WIND, high, low | body.WIND, high, low | WIND, high, low | audio and gain commands |
+
+#### P050-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First mode** · G(50/81 − 0.25)/(2π R × 10 nF) = 44.190539 Hz. 100 kΩ, mid FREQ, signed control centred
+- **Leak-only 60 dB decay** · ln(1000) × 10 MΩ × 10 nF = 0.690776 s. Ideal undriven system with additional damping set to zero
+- **Rising breath** · 2 × 1.1 × (2/3) × 355/151 − 2 = 1.448124 V. AIR 2 V, VENT 2 V, V-CV 0 V
+- **Fall relative to rise** · −2 × 5 × 100k/1M = -1 V. Ideal collector swing
+- **LED bank** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 3 × 0.625 + signed and plain tracks + 1.1 = 4.288 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator input** · 6.5 + 3 × 1.13 + timed and socket loads = 14.89 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 20.5482 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 22.3929 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 4 + 3 × 9 + 8 × 3 + 0.05 × 2 = 75.1 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 112.408 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 85.1 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = -16.408 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 2.3701 W. Rail input including protection. Excludes shorts and inrush
+
+### P050-A
+
+Overblow into the high register and move BORE between 2 and 3. Repeat in the low register.
+
+Set AIR low, patch BREATH and V-CV, and hold VENT steady. Sweep AIR into the upper register with BORE up at 2. Repeat with BORE down at 3. Compare the high PIPE pitch against the same low note and check WIND for an unchanged source.
+
+Set AIR low, patch BREATH and V-CV, and hold VENT steady. Sweep AIR into the upper register with BORE up at 2. Repeat with BORE down at 3. Compare the high PIPE pitch against the same low note and check WIND for an unchanged source.
+
+[Compact · 8 HP](/prototype-data/P050-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P050-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P050-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P050-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P050-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P050-A-Play-plugged.svg) · [Cutouts](/prototype-data/P050-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P050-A-Play-print.svg)
+
+Preferred front · Compact. 238 proposed fitted parts. [Expanded CSV](/prototype-data/P050-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P050-A.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Air and register memory** · BORE acts on residual upper energy even during a low note. Changing it at the break may cause a transient.
+- **Cross-control the two registers** · Position 2 uses two equal parallel feed legs on each upper cell. Position 3 closes a third on both, with finite switch resistance.
+
+[Compare P050-A with the other versions](/docs/prototype/p050/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · The third partial must stay distinct from accidental jumping.
+
+**Risk** · Only one upper integrator changes rate and the interval lands near √6.
+
+**Cable path** · Fit the lower row (PIPE, WIND) first, then the upper (BREATH, V-CV). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves +2.766 mm in projection. Check clearance again with angled leads.
+
+**Next rehearsal** · Reach both AIR stops with VENT marked. Read both BORE numbers and switch without brushing either knob. Reject an indistinct number, a pressure obstruction or an interval between the two targets.
+
+#### P050-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>AIR, HISS, VENT, BREATH, V-CV<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREQ, TUNE<small>buffered DC</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · mixed</small></span><span>PIPE, WIND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BORE<small>switch level</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>WIND, high, low<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.-REF | hands.-REF | -REF | power |
+| rack.5V | hands.5V | 5V | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V CREF | excite.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| rack.VCC VEE GND ±REF 5V CREF | body.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| hands.AIR | excite.AIR | AIR | buffered DC |
+| hands.HISS | excite.HISS | HISS | buffered DC |
+| hands.VENT | excite.VENT | VENT | buffered DC |
+| hands.BREATH | excite.BREATH | BREATH | buffered DC |
+| hands.V-CV | excite.V-CV | V-CV | buffered DC |
+| hands.FREQ | body.FREQ | FREQ | buffered DC |
+| hands.TUNE | body.TUNE | TUNE | buffered DC |
+| body.PIPE | send.PIPE | PIPE | audio |
+| body.WIND | send.WIND | WIND | audio |
+| hands.BORE | body.BORE | BORE | switch level |
+| excite.WIND, high, low | body.WIND, high, low | WIND, high, low | audio and gain commands |
+
+#### P050-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First mode** · G(50/81 − 0.25)/(2π R × 10 nF) = 44.190539 Hz. 100 kΩ, mid FREQ, signed control centred
+- **Leak-only 60 dB decay** · ln(1000) × 10 MΩ × 10 nF = 0.690776 s. Ideal undriven system with additional damping set to zero
+- **Rising breath** · 2 × 1.1 × (2/3) × 355/151 − 2 = 1.448124 V. AIR 2 V, VENT 2 V, V-CV 0 V
+- **Fall relative to rise** · −2 × 5 × 100k/1M = -1 V. Ideal collector swing
+- **Third partial** · f × (2 + 100000/100350) = 132.417489 Hz. 350 Ω assumed switch
+- **LED bank** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 3 × 0.625 + signed and plain tracks + 1.1 = 4.288 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator input** · 6.5 + 3 × 1.13 + timed and socket loads = 15.39 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 21.2382 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 23.9221 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 4 + 3 × 9 + 8 × 3 + 0.05 × 2 = 75.1 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 112.908 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 85.1 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = -16.908 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 2.3761 W. Rail input including protection. Excludes shorts and inrush
+
+### P050-B
+
+Hold the upper register, close TONGUE mid-breath and change VENT during the gap. Release into the new register.
+
+Patch a steady BREATH, V-CV and a gate to TONGUE. Bring AIR into the high register. Hold TONGUE high, listen for WIND to stop and follow PIPE through the gap. Raise VENT during the gap, lower AIR and release the gate.
+
+Patch a steady BREATH, V-CV and a gate to TONGUE. Bring AIR into the high register. Hold TONGUE high, listen for WIND to stop and follow PIPE through the gap. Raise VENT during the gap, lower AIR and release the gate.
+
+[Compact · 7 HP](/prototype-data/P050-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P050-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P050-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P050-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P050-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P050-B-Play-plugged.svg) · [Cutouts](/prototype-data/P050-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P050-B-Play-print.svg)
+
+Preferred front · Compact. 243 proposed fitted parts. [Expanded CSV](/prototype-data/P050-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P050-B.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Air and register memory** · TONGUE dominates the jet only. With air at zero, lowering TONGUE cannot create an attack.
+- **Cross-control the two registers** · High TONGUE opens the jet switch ahead of WIND. Both integrators and the pressure comparator continue.
+
+[Compare P050-B with the other versions](/docs/prototype/p050/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Tonguing is useful if the interruption leaves resonance undisturbed.
+
+**Risk** · The interruption discharges the pipe or freezes the threshold state.
+
+**Cable path** · Fit the lower row (PIPE, WIND) first, then the upper (BREATH, TONGUE, V-CV). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves -1.010 mm in projection. Bring the cord forward over the boot and check the bend with real leads.
+
+**Next rehearsal** · Keep all three inputs patched. Hold VENT on its mark for a complete AIR sweep. On Compact, trace TONGUE between BREATH and V-CV, 2.5 mm above their centres. On Play, trace TONGUE below V-CV at the bottom of the left input stack. Reject a fouled lower stop, a frozen register or a new attack when released at zero AIR and BREATH.
+
+#### P050-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>AIR, HISS, VENT, BREATH, V-CV<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREQ, TUNE<small>buffered DC</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · mixed</small></span><span>PIPE, WIND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TONGUE<small>5 V logic</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>WIND, high, low<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.-REF | hands.-REF | -REF | power |
+| rack.5V | hands.5V | 5V | power |
+| rack.CREF | hands.CREF | CREF | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V CREF | excite.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| rack.VCC VEE GND ±REF 5V CREF | body.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| hands.AIR | excite.AIR | AIR | buffered DC |
+| hands.HISS | excite.HISS | HISS | buffered DC |
+| hands.VENT | excite.VENT | VENT | buffered DC |
+| hands.BREATH | excite.BREATH | BREATH | buffered DC |
+| hands.V-CV | excite.V-CV | V-CV | buffered DC |
+| hands.FREQ | body.FREQ | FREQ | buffered DC |
+| hands.TUNE | body.TUNE | TUNE | buffered DC |
+| body.PIPE | send.PIPE | PIPE | audio |
+| body.WIND | send.WIND | WIND | audio |
+| hands.TONGUE | excite.TONGUE | TONGUE | 5 V logic |
+| excite.WIND, high, low | body.WIND, high, low | WIND, high, low | audio and gain commands |
+
+#### P050-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **First mode** · G(50/81 − 0.25)/(2π R × 10 nF) = 44.190539 Hz. 100 kΩ, mid FREQ, signed control centred
+- **Leak-only 60 dB decay** · ln(1000) × 10 MΩ × 10 nF = 0.690776 s. Ideal undriven system with additional damping set to zero
+- **Rising breath** · 2 × 1.1 × (2/3) × 355/151 − 2 = 1.448124 V. AIR 2 V, VENT 2 V, V-CV 0 V
+- **Fall relative to rise** · −2 × 5 × 100k/1M = -1 V. Ideal collector swing
+- **Jet gate insertion** · 20000/(20000+700) = 0.966184 ratio. Both contacts assumed 350 Ω before closure
+- **LED bank** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 3 × 0.625 + signed and plain tracks + 1.1 = 4.288 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator input** · 6.5 + 5 × 1.13 + timed and socket loads = 17.15 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 23.667 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 29.7064 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 4 + 3 × 9 + 8 × 3 + 0.05 × 2 = 75.1 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 115.668 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 85.1 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = -19.668 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 2.4092 W. Rail input including protection. Excludes shorts and inrush
