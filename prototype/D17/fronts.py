@@ -137,14 +137,14 @@ def arrange(key, play):
             if b:
                 put("bands", "tCROSS", 45, 105)
         else:
-            hp = 11 if a else 10 if b else 9
+            hp = 10 if a else 9
             bank(["BASS","AIR"], [6,18], 34)
             put("bands", "kSPLIT", 34, 20)
-            put("monitor", "tMONO", 34, 43)
+            put("monitor", "tMONO", 28.82 if b else 34, 43)
             put("spread", "kTRIM", 11, 68)
             put("monitor", "bLEAN", 32, 68)
             if b:
-                put("bands", "tCROSS", 45, 43)
+                put("bands", "tCROSS", 39.82, 43)
             ports(["iL","iR","iWIDTH","iSIDEIN" if a else None], [6,19,32,45], 90, "input")
             ports(["oLEFT","oRIGHT","oSIDE"], [12.5,25.5,38.5], 110, "decode")
     if n == 83:

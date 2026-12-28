@@ -2,7 +2,7 @@
 
 **Proposed front · Physical hold · Hardware and hand tests NOT RUN**
 
-Use a slow opposed sweep at 1 V peak with the crossover near 1 kHz. Open both bands, switch CROSS from NORM to REV and compare SIDE below 100 Hz and above 10 kHz. Expect little low change and nearly reversed treble phase. A mono audition should remove both.
+Use a slow opposed sweep at 1 V peak with the crossover near 1 kHz. Open both bands, switch CROSS from NORM to REV and compare SIDE below 100 Hz and above 10 kHz. Expect little low change and nearly reversed treble phase. MONO leaves only mid at LEFT and RIGHT, so this opposed sweep should cancel there. SIDE stays live through the audition and still carries the CROSS change.
 
 Set LEAN at zero. Move AIR against BASS and set SPLIT under the held upper stroke. Leave CROSS in REV and toggle MONO twice with a finger guarding LEAN.
 
@@ -16,15 +16,15 @@ Try to disprove it. Wire both stereo pairs. Check both state names after each th
 
 ## Compare at equal scale
 
-Prefer Compact at 10 HP. It saves 8 HP against the first sketch and 7 HP against Play. CROSS sits to the right of MONO. Read the two upper states before the A/B listen. CROSS belongs under the band hand on the left. MONO is across the panel beside LEAN, isolating the listening check. The 9 HP trial fails reach (sAIR / sBASS · -0.2309 / 0.1 mm actual / required).
+Prefer Compact at 9 HP. It saves 9 HP against the first sketch and 8 HP against Play. CROSS sits to the right of MONO. Read the two upper states before the A/B listen. CROSS belongs under the band hand on the left. MONO is across the panel beside LEAN, isolating the listening check. The 8 HP trial fails reach (sAIR / tMONO · -0.3785 / 0.1 mm actual / required).
 
 [Circuit and signal flow](../../C17/P082-B.md) · [Population](../../C17/P082-B.csv) · [Paths and track directions](study.json) · [Review method](../README.md)
 
 Use both print sheets at 100%. Check each 50 mm reference before touching the mock-up. Values below are calculated actual / required in mm. Negative values indicate overlap.
 
-### Compact · 10 HP · 50.5 mm
+### Compact · 9 HP · 45.32 mm
 
-architecture/dimensions.mdx · project panel table
+Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 CROSS sits to the right of MONO. Read the two upper states before the A/B listen.
 
@@ -48,10 +48,10 @@ Try these pairs through both stops. BASS + AIR · MONO + LEAN · AIR + SPLIT. Wi
 | pitch | sAIR / sBASS · 12 / 9.7 | no zero-room MIX4 exception |
 | plug | iL / iR · 3 / 0.1 | swept envelopes incl Ø10 plugs and Ø12 knobs |
 | print | white / edge · 0.6 / 0.6 | draw bounds |
-| reach | sAIR / sBASS · 1 / 0.1 | simultaneous grip across both strokes |
-| screw | kSPLIT / M3-1 · 6.31514 / 0.05 | full Ø6 head sweep vs hand or hardware |
+| reach | sAIR / tMONO · 0.82 / 0.1 | simultaneous grip across both strokes |
+| screw | kSPLIT / M3-1 · 5.07844 / 0.05 | full Ø6 head sweep vs hand or hardware |
 | span | sAIR / kSPLIT · 71.6599 / 0 | remaining two-finger span at opposite stops |
-| strip | M3 / rail · 2.525 / 0 | 5.08 threaded strip play |
+| strip | M3 / rail · 2.475 / 0 | 5.08 threaded strip play |
 | support | jack shoulders · 38.1608 / 12 | minimum proposed support span at 10 mm |
 | web | M3-1 / edge · 0.905 / 0.8 | metal from opening to edge |
 
@@ -116,6 +116,5 @@ The starting sketch was 18 HP. Even gapless body rectangles require at least 5 H
 | --- | --- | --- |
 | 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iL / iR fails column. | iL / iR · 0 / 13.68 |
 | 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iL / iR fails column. | iL / iR · 0 / 13.68 |
-| 7 | same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iL / iR fails column. | iL / iR · 0 / 13.68 |
-| 8 | same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). kSPLIT / sAIR fails reach. | kSPLIT / sAIR · -1.7317 / 0.1 |
-| 9 | same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sAIR / sBASS fails reach. | sAIR / sBASS · -0.2309 / 0.1 |
+| 7 | same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). kSPLIT / sAIR fails reach. | kSPLIT / sAIR · -2.0869 / 0.1 |
+| 8 | same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). sAIR / tMONO fails reach. | sAIR / tMONO · -0.3785 / 0.1 |

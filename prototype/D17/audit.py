@@ -3,10 +3,24 @@ from panels import panel_art as art
 from shapely.geometry import box
 
 from .build import inputs
-from .fronts import adapter, arrange
+from .fronts import adapter, arrange, widths
 from importlib import import_module
 
 geometry = import_module("prototype.panel-tools.geometry")
+
+
+def check_crop(panel, hp):
+    """Could the same grips fit one HP down by translating the entire bank?"""
+    def edge(part, sign):
+        return part.x + sign * geometry.PROFILES[part.kind].finger, part.ref
+
+    left, first = min(edge(p, -1) for p in panel.parts)
+    right, last = max(edge(p, 1) for p in panel.parts)
+    span = round(right - left + 2 * geometry.TOL, 6)
+    available = widths.WIDTHS[hp-1]
+    print(f"  Fixed pitch {first} to {last} incl. seams · {span:g} mm vs {available:g} mm at {hp-1} HP")
+    if span <= available:
+        raise ValueError("Investigate a narrower panel without compressing the bank")
 
 
 def main():
@@ -20,6 +34,8 @@ def main():
             failures = report.failures()
             count += bool(failures or report.warnings)
             print(key, "Play" if play else "Compact", hp, "HP", failures, report.warnings)
+            if not play:
+                check_crop(panel, hp)
             for p, x, y, text, size in art.labels(panel):
                 if p.kind == "toggle" and text in p.ends:
                     glyph = box(*art.text(x, y, text, size).bounds)

@@ -5,7 +5,7 @@
 | Operation | Core | A | B | Play HP |
 | --- | --- | --- | --- | --- |
 | Remove a shared voice | [Mean · 10 HP](P081-Core/README.md) | [Reference bus · 11 HP](P081-A/README.md) | [Leave C out · 10 HP](P081-B/README.md) | 20 |
-| Split stereo width | [Native side · 9 HP](P082-Core/README.md) | [Side insert · 11 HP](P082-A/README.md) | [Reverse highs · 10 HP](P082-B/README.md) | 17 |
+| Split stereo width | [Native side · 9 HP](P082-Core/README.md) | [Side insert · 10 HP](P082-A/README.md) | [Reverse highs · 9 HP](P082-B/README.md) | 17 |
 | Reverse a return | [Two loops · 11 HP](P083-Core/README.md) | [Series option · 11 HP](P083-A/README.md) | [Duck the tails · 11 HP](P083-B/README.md) | 20 |
 | Move through four corners | [Single voice · 8 HP](P084-Core/README.md) | [Opposite source · 9 HP](P084-A/README.md) | [Stereo audition · 10 HP](P084-B/README.md) | 14 |
 | Choose a foreground | [Live requests · 10 HP](P085-Core/README.md) | [Freeze the decision · 11 HP](P085-A/README.md) | [Recover the background · 11 HP](P085-B/README.md) | 20 |
@@ -42,7 +42,7 @@ The [C17 manifest](../C17/interfaces.json) gives manufacturer part numbers and s
 
 ## Reproduction
 
-Run from the project root with the [pinned tools](../panel-tools/README.md). The complete build stops at the first failed screen. Use the audit to list all failures before regenerating. Only a complete group can pass the last check.
+Run from the project root with the [pinned tools](../panel-tools/README.md). The complete build stops at the first failed screen. The audit also checks whether the next smaller width can hold the same grip spacing with the whole bank shifted sideways. If it can, try that arrangement before reducing pitch. Only a complete group can pass the last check.
 
 ```sh
 python3 -m prototype.D17.audit

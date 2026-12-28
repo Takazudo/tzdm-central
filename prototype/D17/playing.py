@@ -48,7 +48,7 @@ NOTES = {
     "SIDEIN extends the input row past WIDTH. The extra jack stays below the monitor hand.",
     "The insert terminates the left rail, below the width CV. SPLIT separates the original low band from the replacement level."),
 "P082-B": Study(
-    "Use a slow opposed sweep at 1 V peak with the crossover near 1 kHz. Open both bands, switch CROSS from NORM to REV and compare SIDE below 100 Hz and above 10 kHz. Expect little low change and nearly reversed treble phase. A mono audition should remove both.",
+    "Use a slow opposed sweep at 1 V peak with the crossover near 1 kHz. Open both bands, switch CROSS from NORM to REV and compare SIDE below 100 Hz and above 10 kHz. Expect little low change and nearly reversed treble phase. MONO leaves only mid at LEFT and RIGHT, so this opposed sweep should cancel there. SIDE stays live through the audition and still carries the CROSS change.",
     "Set LEAN at zero. Move AIR against BASS and set SPLIT under the held upper stroke. Leave CROSS in REV and toggle MONO twice with a finger guarding LEAN.",
     "Wire both stereo pairs. Check both state names after each throw. Fail if the wrong switch moves, the lower band reverses too or MONO changes SIDE.",
     "Keep B for swapping upper placement without an external source. Equal widths in REV change phase through the crossover, so use Core for an unchanged stereo reference.",

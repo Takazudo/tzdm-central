@@ -2112,10 +2112,10 @@
     "layouts": [
       {
         "id": "Compact",
-        "hp": 11,
-        "width_mm": 55.48,
+        "hp": 10,
+        "width_mm": 50.5,
         "height_mm": 128.5,
-        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "width_source": "architecture/dimensions.mdx · project panel table",
         "grouping": "SIDEIN extends the input row past WIDTH. The extra jack stays below the monitor hand.",
         "cable_path": "Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow LEFT → RIGHT → SIDE → L → R → WIDTH → SIDEIN.",
         "reach": "Try these pairs through both stops. BASS + AIR · MONO + LEAN · AIR + SPLIT. With both stereo pairs patched, pull SIDEIN and restore it while watching AIR. Fail if the cap moves, LEAN slips or the low drone disappears with the plug.",
@@ -2215,15 +2215,15 @@
         "margins": [
           {
             "check": "adjacent",
-            "pair": "sBASS / neighbour",
+            "pair": "iSIDEIN / neighbour",
             "actual_mm": 0.5,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
           {
             "check": "body",
-            "pair": "iL / support",
-            "actual_mm": 1.15,
+            "pair": "iSIDEIN / support",
+            "actual_mm": 0.65,
             "required_mm": 0.05,
             "basis": "109.8 high support inset 0.1 per side"
           },
@@ -2306,8 +2306,8 @@
           },
           {
             "check": "screw",
-            "pair": "oLEFT / M3-2",
-            "actual_mm": 7.753546,
+            "pair": "kSPLIT / M3-1",
+            "actual_mm": 6.315136,
             "required_mm": 0.05,
             "basis": "full Ø6 head sweep vs hand or hardware"
           },
@@ -2321,7 +2321,7 @@
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.475,
+            "actual_mm": 2.525,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
@@ -2586,7 +2586,7 @@
       }
     ],
     "selected": "Compact",
-    "selection_reason": "Prefer Compact at 11 HP. It saves 3 HP against the first sketch and 6 HP against Play. SIDEIN extends the input row past WIDTH. The extra jack stays below the monitor hand. The insert terminates the left rail, below the width CV. SPLIT separates the original low band from the replacement level. The 10 HP trial fails reach (sAIR / sBASS · -0.0771 / 0.1 mm actual / required).",
+    "selection_reason": "Prefer Compact at 10 HP. It saves 4 HP against the first sketch and 7 HP against Play. SIDEIN extends the input row past WIDTH. The extra jack stays below the monitor hand. The insert terminates the left rail, below the width CV. SPLIT separates the original low band from the replacement level. The 9 HP trial fails reach (sAIR / sBASS · -0.2309 / 0.1 mm actual / required).",
     "rejections": [
       {
         "hp": 5,
@@ -2623,33 +2623,22 @@
       },
       {
         "hp": 8,
-        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). iL / iR fails column.",
-        "limit": {
-          "check": "column",
-          "pair": "iL / iR",
-          "actual_mm": 0.0,
-          "required_mm": 13.68,
-          "basis": "jack column pitch"
-        }
-      },
-      {
-        "hp": 9,
-        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). kSPLIT / sAIR fails reach.",
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). kSPLIT / sAIR fails reach.",
         "limit": {
           "check": "reach",
           "pair": "kSPLIT / sAIR",
-          "actual_mm": -1.4301,
+          "actual_mm": -1.7317,
           "required_mm": 0.1,
           "basis": "simultaneous grip across both strokes"
         }
       },
       {
-        "hp": 10,
-        "why": "same bank at reduced pitch, 50.5 mm (architecture/dimensions.mdx · project panel table). sAIR / sBASS fails reach.",
+        "hp": 9,
+        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sAIR / sBASS fails reach.",
         "limit": {
           "check": "reach",
           "pair": "sAIR / sBASS",
-          "actual_mm": -0.0771,
+          "actual_mm": -0.2309,
           "required_mm": 0.1,
           "basis": "simultaneous grip across both strokes"
         }
@@ -2671,10 +2660,10 @@
     "layouts": [
       {
         "id": "Compact",
-        "hp": 10,
-        "width_mm": 50.5,
+        "hp": 9,
+        "width_mm": 45.32,
         "height_mm": 128.5,
-        "width_source": "architecture/dimensions.mdx · project panel table",
+        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
         "grouping": "CROSS sits to the right of MONO. Read the two upper states before the A/B listen.",
         "cable_path": "Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow LEFT → RIGHT → SIDE → L → R → WIDTH.",
         "reach": "Try these pairs through both stops. BASS + AIR · MONO + LEAN · AIR + SPLIT. Wire both stereo pairs. Check both state names after each throw. Fail if the wrong switch moves, the lower band reverses too or MONO changes SIDE.",
@@ -2702,7 +2691,7 @@
           },
           {
             "control": "tMONO",
-            "x": 34,
+            "x": 28.82,
             "y": 43,
             "group": "monitor",
             "rotation": 0
@@ -2723,7 +2712,7 @@
           },
           {
             "control": "tCROSS",
-            "x": 45,
+            "x": 39.82,
             "y": 43,
             "group": "bands",
             "rotation": 0
@@ -2858,15 +2847,15 @@
           },
           {
             "check": "reach",
-            "pair": "sAIR / sBASS",
-            "actual_mm": 1.0,
+            "pair": "sAIR / tMONO",
+            "actual_mm": 0.82,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
           {
             "check": "screw",
             "pair": "kSPLIT / M3-1",
-            "actual_mm": 6.315136,
+            "actual_mm": 5.078443,
             "required_mm": 0.05,
             "basis": "full Ø6 head sweep vs hand or hardware"
           },
@@ -2880,7 +2869,7 @@
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.525,
+            "actual_mm": 2.475,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
@@ -3145,7 +3134,7 @@
       }
     ],
     "selected": "Compact",
-    "selection_reason": "Prefer Compact at 10 HP. It saves 8 HP against the first sketch and 7 HP against Play. CROSS sits to the right of MONO. Read the two upper states before the A/B listen. CROSS belongs under the band hand on the left. MONO is across the panel beside LEAN, isolating the listening check. The 9 HP trial fails reach (sAIR / sBASS · -0.2309 / 0.1 mm actual / required).",
+    "selection_reason": "Prefer Compact at 9 HP. It saves 9 HP against the first sketch and 8 HP against Play. CROSS sits to the right of MONO. Read the two upper states before the A/B listen. CROSS belongs under the band hand on the left. MONO is across the panel beside LEAN, isolating the listening check. The 8 HP trial fails reach (sAIR / tMONO · -0.3785 / 0.1 mm actual / required).",
     "rejections": [
       {
         "hp": 5,
@@ -3171,33 +3160,22 @@
       },
       {
         "hp": 7,
-        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iL / iR fails column.",
-        "limit": {
-          "check": "column",
-          "pair": "iL / iR",
-          "actual_mm": 0.0,
-          "required_mm": 13.68,
-          "basis": "jack column pitch"
-        }
-      },
-      {
-        "hp": 8,
-        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). kSPLIT / sAIR fails reach.",
+        "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). kSPLIT / sAIR fails reach.",
         "limit": {
           "check": "reach",
           "pair": "kSPLIT / sAIR",
-          "actual_mm": -1.7317,
+          "actual_mm": -2.0869,
           "required_mm": 0.1,
           "basis": "simultaneous grip across both strokes"
         }
       },
       {
-        "hp": 9,
-        "why": "same bank at reduced pitch, 45.32 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). sAIR / sBASS fails reach.",
+        "hp": 8,
+        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). sAIR / tMONO fails reach.",
         "limit": {
           "check": "reach",
-          "pair": "sAIR / sBASS",
-          "actual_mm": -0.2309,
+          "pair": "sAIR / tMONO",
+          "actual_mm": -0.3785,
           "required_mm": 0.1,
           "basis": "simultaneous grip across both strokes"
         }
