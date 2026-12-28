@@ -1,69 +1,64 @@
-"""Read a generated export back without rebuilding it. Run check.py first."""
-import csv
+"""Rebuild the register from checked repository evidence and verify standalone exports."""
 import sys
-from collections import Counter, defaultdict
 from pathlib import Path
+from runpy import run_path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from prototype.parts.identity import HERE, read, references, route_id, token
-from prototype.parts.register import count_lines, selected_set, verify_matrix
-from prototype.shared.contract import catalog, digest, require, unique
+from prototype.parts.identity import HERE, read, route_id
+from prototype.parts.register import build, compact
+from prototype.shared.contract import digest, require
+
+
+def checked_index(index):
+    # Only the requested studies and layouts are user input. Recompute everything
+    # else, including the original circuit digests, from validated C01–C26 data.
+    choices = []
+    if "selection" in index:
+        choices = [c["key"] + ":" + c["layout"] for c in index["selection"]["choices"]]
+        require(choices, "empty selection")
+    expected = build(choices=choices)
+    compare_index(index, expected)
+    return expected
+
+
+def compare_index(index, expected):
+    require(index.keys() == expected.keys(), "index sections differ")
+    for section, value in expected.items():
+        # Canonical JSON also distinguishes true from 1 and a missing key from
+        # an explicit zero in the counters returned by the repository builder.
+        require(compact(index[section]) == compact(value), f"export {section} differs from repository")
+
+
+def verify_pair(path, key, info, access, expanded_csv):
+    row = read(path / (key + ".json"))
+    require(row.pop("owner") == info["owner"] and row["key"] == key, key + " identity")
+    require(row.pop("provider_access") == {s["url"]: access[s["url"]] for s in row["sources"]
+                                           if s["url"] in access}, key + " access")
+    require(row.pop("line_routes") == {a["id"]: route_id(a) for a in row["population"]["lines"]},
+            key + " line routes")
+    require(digest(row) == info["digest"], key + " standalone JSON differs from repository")
+    csv_bytes = (path / (key + ".csv")).read_bytes()
+    # Re-expand the JSON with the circuit contract. This checks all columns,
+    # including specifications, channel allocations, resolved evidence and gaps.
+    require(csv_bytes == expanded_csv(row).encode("utf-8"), key + " CSV differs from JSON")
+    require(csv_bytes == (HERE.parent / info["owner"] / info["csv"]).read_bytes(),
+            key + " source CSV differs")
 
 
 def verify(path):
-    index = read(path / "index.json")
-    verify_matrix(index)
-    require(index["hold"] is True and index["tests"] == "NOT RUN", "hold")
-    require(set(index["options"]) == catalog()[1].keys(), "incomplete set")
-    selected = index.get("selection")
-    layouts = {}
-    if selected is not None:
-        unique((c["key"][:4] for c in selected["choices"]), "selected study")
-        layouts = {c["key"]: c["layout"] for c in selected["choices"]}
-    rows = []
-    seen = defaultdict(lambda: defaultdict(list))
-    routes = {t: token(r) for t, r in index["candidates"].items()}
-    totals = Counter()
-    check_sources = {}
-    for key, info in index["options"].items():
-        r = read(path / (key + ".json"))
-        if key in layouts:
-            rows.append(r)
-        ids = r.pop("line_routes")
-        access = r.pop("provider_access")
-        require(access == {s["url"]: index["access"][s["url"]] for s in r["sources"]
-                           if s["url"] in index["access"]}, key + " access")
-        require(r.pop("owner") == info["owner"] and r["key"] == key, key + " identity")
-        require(digest(r) == info["digest"], key + " standalone JSON differs")
-        check_sources.update({digest(s): s for s in r["sources"]})
-        pop = r["population"]
-        require(ids == {a["id"]: route_id(a) for a in pop["lines"]}, key + " line routes")
-        require(count_lines(r) == (info["routes"], info["assembly"]), key + " rollup")
-        for line in pop["lines"]:
-            t = ids[line["id"]]
-            require(routes[t] == token(line), key + " route identity")
-            for gap in line["gaps"]:
-                seen[digest([t, gap])][key].append(line["id"])
-        csv_path = path / (key + ".csv")
-        require(csv_path.read_bytes() == (HERE.parent / info["owner"] / info["csv"]).read_bytes(),
-                key + " source CSV differs")
-        with csv_path.open(newline="", encoding="utf-8") as f:
-            counts = Counter((x["instance"], x["line"]) for x in csv.DictReader(f))
-        require(counts == Counter((i, a["id"]) for a in pop["lines"] for i in a["instances"]),
-                key + " standalone CSV differs")
-        totals.update(info["routes"])
-    require(check_sources == index["sources"], "export source register")
-    require(seen == {k: g["occurrences"] for k, g in index["gaps"].items()}, "gap coverage")
-    if selected is not None:
-        # Recover register order for a direct comparison with the selector.
-        order = list(catalog()[1])
-        require(selected_set(sorted(rows, key=lambda x: order.index(x["key"])),
-                             layouts, routes, references()) == selected, "selection totals")
-    print(f"PASS {len(index['options'])} JSON/CSV pairs, {sum(totals.values())} instance mappings,"
-          f" {len(seen)} gap records. Coverage only. Physical hold.")
+    expected = checked_index(read(path / "index.json"))
+    expanded_csv = run_path(str(HERE.parent / "circuit-tools/validate.py"))["expanded_csv"]
+    options = expected["options"]
+    for key, info in options.items():
+        verify_pair(path, key, info, expected["access"], expanded_csv)
+    print(f"PASS {len(options)} JSON/CSV pairs, {sum(o['proposed'] for o in options.values())}"
+          f" instance mappings, {len(expected['gaps'])} gap records. Coverage only. Physical hold.")
 
 
 if __name__ == "__main__":
-    verify(Path(sys.argv[1]))
+    try:
+        verify(Path(sys.argv[1]))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        sys.exit(f"FAIL {exc}")

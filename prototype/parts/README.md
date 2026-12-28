@@ -8,13 +8,14 @@ Run from the repository root with Python 3.10 or newer. The checks use only the 
 
 ```sh
 python3 prototype/parts/test.py
+python3 prototype/parts/test_export.py
 python3 prototype/parts/check.py
 python3 prototype/parts/check.py --select P001 P038-B:Play P130-A
 python3 prototype/parts/check.py --export prototype/parts/out
 python3 prototype/parts/verify_export.py prototype/parts/out
 ```
 
-A bare study means Core. Omitting the layout chooses Compact for accounting convenience. This implies no judgement about reach, width or the eventual panel selection. Play and Compact share exactly one population. A repeated study, even with a different layout or branch, fails. Compare competing options in separate calls. There is no default order across the collection.
+A bare study means Core. Omitting the layout chooses Compact for accounting convenience. This implies no judgement about reach, width or the eventual panel selection. Play and Compact share exactly one population. Repeated `--select` flags contribute to one set. A repeated study, even across flags or with a different layout or branch, fails. Compare competing options in separate calls. There is no default order across the collection.
 
 The example selects P001-Core Compact (172), P038-B Play (246) and P130-A Compact (227). The **645 proposed packages** cover 61 distinct full MPNs. Only AD633ARZ is absent from both central lists. Of the 645, the design proposals assign 162 standard, four Global Sourcing, zero consigned, one hand and 478 unresolved. **484** have at least one open field, including some with a proposed service. Forty finish items, 45 mechanical items and five leads are separate. All counts refer to these three choices only.
 
@@ -42,4 +43,4 @@ Use a **new directory** for each export. It contains 390 standalone JSON and exp
 * Candidate evidence points to full source-record digests in `sources`. Local source IDs are scoped to a version. Resolve `gaps[id].occurrences[key]` against that version's line IDs. Preserve the field, consequence and proposed resolution even when another role has no gap.
 * The checker validates the locked instrument register and all 26 proposal groups, including independent recipe reconstruction, source checks and exact CSV regeneration. A missing or changed population fails with its C owner. Correct that source before refreshing these tables. No D-group files, generated site content, inventory writes or release imports are required.
 
-The independent read-back checks every standalone pair, its circuit digest, physical instances, source records, reciprocal quantities, exception links and selected totals. The fast tests exercise duplicate choices, false quantities, missing obligations, identity collisions, control mismatches, broken IC and connector accounting, missing evidence and a one-way usage link.
+The verifier rebuilds the index from the checked repository evidence. It uses only the requested study, version and layout choices from the export to recalculate the selection. It compares every index section, checks each JSON digest against its source circuit and expands the JSON into every CSV column for comparison with both copies of the table. The corruption tests change one field at a time, including a line specification with a recomputed export digest. The fast tests exercise duplicate choices, false quantities, missing obligations, identity collisions, control mismatches, broken IC and connector accounting, missing evidence and a one-way usage link.

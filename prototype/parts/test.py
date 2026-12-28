@@ -7,6 +7,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from prototype.parts.check import parse_args
 from prototype.parts.identity import HERE, check_identities, read, route_id, token
 from prototype.parts.register import count_lines, selected_set, selection, verify_matrix
 from prototype.shared.contract import catalog
@@ -26,6 +27,15 @@ class Parts(unittest.TestCase):
                      ["P012:"], ["P003:Wide"], ["P001-D"], ["P001-B:Play:Compact"]):
             with self.assertRaises(ValueError):
                 selection(args, self.ids)
+
+    def test_repeated_select_flags(self):
+        args = parse_args(["--select", "P001", "P038-B:Play", "--select", "P130-A"])
+        self.assertEqual(selection(args.select, self.ids),
+                         {"P001-Core": "Compact", "P038-B": "Play", "P130-A": "Compact"})
+        for other in ("P001", "P001-Core:Play", "P001-A"):
+            with self.subTest(other=other), self.assertRaisesRegex(ValueError, "only once"):
+                repeated = parse_args(["--select", "P001", "--select", other])
+                selection(repeated.select, self.ids)
 
     def test_assembly(self):
         r = self.row

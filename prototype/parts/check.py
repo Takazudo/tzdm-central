@@ -10,13 +10,17 @@ from prototype.parts.register import HERE, build, compact, summary
 from prototype.shared.contract import require
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--refresh", action="store_true", help="regenerate the five reviewed tables")
     parser.add_argument("--export", type=Path, help="new directory for 390 BOM pairs and full index")
-    parser.add_argument("--select", nargs="+", default=(), metavar="P001[-A][:Play]",
+    parser.add_argument("--select", action="extend", nargs="+", default=[], metavar="P001[-A][:Play]",
                         help="one choice per study, defaults to Core and Compact")
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def main():
+    args = parse_args()
     target = args.export
     if target:
         target.mkdir()
