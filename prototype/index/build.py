@@ -5,7 +5,8 @@ import hashlib
 import json
 import re
 import shutil
-from collections import defaultdict
+from collections import Counter, defaultdict
+from html import unescape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -114,6 +115,37 @@ def render(target):
     return content, check_downloads(target, versions)
 
 
+def check_pages(dist, keys):
+    """Verify the diagram bundles and the actual destination of every example."""
+    register = unescape((dist / "docs/research/prototype-parts/index.html").read_text())
+    examples = defaultdict(list)
+    for row in table("candidates.csv"):
+        examples[row["example_version"]].append(row)
+    bundles = Counter()
+    edges = calculations = 0
+    for key in keys:
+        version = json.loads((dist / "prototype-data" / (key + ".json")).read_text())["circuit"]
+        paths = version["diagram"]["edges"]
+        bundles[key[:4]] += len({(e["source"], e["destination"], e["kind"]) for e in paths})
+        edges += len(paths)
+        calculations += len(version["calculations"])
+        lines = {line["id"]: line for line in version["population"]["lines"]}
+        for row in examples.pop(key, []):
+            line = lines[row["example_line"]]
+            fields = ("manufacturer", "mpn", "suffix", "package", "supplier", "order_code")
+            link = pages.address(key, "&part=" + line["id"])
+            require(link in register and all(row[k] == (line[k] or "") for k in fields),
+                    f"{key}: incorrect candidate link for {row['route']}")
+    require(not examples, "unlinked candidates")
+    for study, expected in bundles.items():
+        page = (dist / "docs/prototype" / study.lower() / "index.html").read_text()
+        require(len(re.findall(r'<div class="?prototype-signal"?>', page)) == expected and
+                page.count(" signal flow<a") == page.count(" calculations<a") == 3,
+                f"{study}: missing signal diagram or calculations")
+    print(f"{edges} directed connections in {sum(bundles.values())} bundles, "
+          f"{calculations} calculations, 150 candidate examples")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
@@ -126,6 +158,7 @@ def main():
         keys = list(catalog()[1])
         require(check_downloads(args.check / "prototype-data", keys) == RECEIPT.read_text(), "built file drift")
         check_outputs(args.check, keys)
+        check_pages(args.check, keys)
         return
 
     with TemporaryDirectory() as folder:
