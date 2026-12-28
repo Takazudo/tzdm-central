@@ -143,7 +143,8 @@ async function examples(page) {
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || process.env.CHROME });
 try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   page.setDefaultTimeout(10000);
