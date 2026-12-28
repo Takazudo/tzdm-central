@@ -16,12 +16,13 @@ from prototype.shared.contract import catalog, decode, require
 from prototype.shared.designs import index_entry
 from prototype.shared.groups import owned
 from prototype.site.compiler import SOURCE, VIEWS, project, write_json
-from . import pages
+from . import pages, fronts
 from .procedures import PROCEDURES
 
 DOCS = SOURCE.parent / "doc/src/content/docs"
 REGISTER = ("candidates.csv", "reuse.csv", "where-used.csv", "gaps.csv")
 RECEIPT = SOURCE / "index/downloads.sha256"
+FRONTS = SOURCE / "index/fronts.sha256"
 SETS = {"first": (892, 77, 796), "limited": (341, 42, 341), "reuse": (602, 55, 515)}
 
 
@@ -35,7 +36,7 @@ def check_downloads(target, keys):
     for key in keys:
         allowed.update((key + ".json", key + ".csv"))
         allowed.update(f"{key}-{layout}-{view}.svg" for layout in ("Compact", "Play") for view in VIEWS)
-    require({p.name for p in target.iterdir()} == allowed, "unexpected or missing downloads")
+    require({p.name for p in target.iterdir()} == allowed | {"fronts.json"}, "unexpected or missing downloads")
     hashes = []
     total = largest = 0
     for name in sorted(allowed):
@@ -45,10 +46,14 @@ def check_downloads(target, keys):
             largest = max(largest, len(data))
         require(len(data) < 5_000_000, name + " exceeds file budget")
         hashes.append(hashlib.sha256(data).hexdigest() + "  " + name)
+    data = owned(target, "fronts.json").read_bytes()
+    total += len(data)
+    require(len(data) < 600_000, "review front projection size")
+    projection = hashlib.sha256(data).hexdigest() + "  fronts.json\n"
     search = (target / "index.json").stat().st_size
-    print(f"{len(allowed)} downloads, {total} bytes, index {search}, largest option JSON {largest}", flush=True)
+    print(f"{len(allowed)} downloads + fronts.json ({len(data)} bytes), {total} bytes, index {search}, largest option JSON {largest}", flush=True)
     require(search < 1_500_000 and largest < 1_200_000 and total < 850_000_000, "review publication size")
-    return "\n".join(hashes) + "\n"
+    return ("\n".join(hashes) + "\n", projection)
 
 
 def render(target):
@@ -61,6 +66,8 @@ def render(target):
     for name in REGISTER:
         shutil.copyfile(owned(SOURCE / "parts", name), target / name)
     decisions, versions, terms, mpns = {}, {}, {}, {}
+    table_data = decode(fronts.TABLE.read_text())
+    panels = []
     studies = defaultdict(list)
     trials = lines = fitted = controls = 0
     for choice, circuit, design in collect():
@@ -77,6 +84,7 @@ def render(target):
         lines += len(pop["lines"])
         controls += len(circuit["controls"])
         mpns[key] = {line["mpn"] for line in pop["lines"]}
+        panels.append(fronts.project_fronts(table_data, info, circuit, design))
         row = project(info, circuit, design, target)
         # Local guide navigation has no meaning as plain text in the viewer.
         file = target / f"{key}.json"
@@ -117,6 +125,7 @@ def render(target):
     for study, group in studies.items():
         # static_version consumes the diagram blocks before serializing the small search index.
         content["prototype/" + study.lower()] = pages.detail(group, names)
+    write_json(target / "fronts.json", panels)
     write_json(target / "index.json", dict(versions=list(versions.values()), terms=list(terms)))
     return content, check_downloads(target, versions)
 
@@ -169,7 +178,7 @@ def main():
     if args.check:
         from prototype.site.check import check_outputs
         keys = list(catalog()[1])
-        require(check_downloads(args.check / "prototype-data", keys) == RECEIPT.read_text(), "built file drift")
+        require(check_downloads(args.check / "prototype-data", keys) == (RECEIPT.read_text(), FRONTS.read_text()), "built file drift")
         check_outputs(args.check, keys)
         check_pages(args.check, keys)
         return
@@ -185,9 +194,10 @@ def main():
             else:
                 require(file.read_text(encoding="utf-8") == value, "stale page " + name)
         if args.write:
-            RECEIPT.write_text(hashes)
+            RECEIPT.write_text(hashes[0])
+            FRONTS.write_text(hashes[1])
         else:
-            require(hashes == RECEIPT.read_text(), "review changed downloads before publication")
+            require(hashes == (RECEIPT.read_text(), FRONTS.read_text()), "review changed downloads before publication")
             shutil.copytree(target, args.output / "prototype-data", dirs_exist_ok=True)
 
 

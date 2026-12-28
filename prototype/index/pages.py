@@ -9,7 +9,7 @@ from .procedures import PROCEDURES
 
 PARTS = "/docs/research/prototype-parts/"
 GUIDE = BASE + "first-picks/"
-NAV = f"[Choose a first patch]({GUIDE}) · [Browse families]({BASE}#families) · [Research parts]({PARTS})"
+NAV = f"[Choose a first patch]({GUIDE}) · [Prototype panel viewer]({BASE}panels/) · [Browse families]({BASE}#families) · [Research parts]({PARTS})"
 STATUS = "**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front."
 
 

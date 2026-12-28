@@ -56,6 +56,7 @@ const site = zudoDoc({
         { label: "Playground", path: "/docs/playground", categoryMatch: "playground" },
         { label: "Panel viewer", path: "/docs/panels", categoryMatch: "panels" },
         { label: "Prototype", path: "/docs/prototype", categoryMatch: "prototype" },
+        { label: "Prototype panel viewer", path: "/docs/prototype/panels" },
       ],
     },
     { label: "Architecture", path: "/docs/architecture", categoryMatch: "architecture" },

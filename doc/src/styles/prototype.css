@@ -84,3 +84,35 @@
   .pt-tools label:has(input) { grid-column: 1 / -1; }
   .pt-option button { font-size: 0.875rem; }
 }
+
+.pv-fronts .pv-tools {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pv-fronts .pv-field {
+  max-width: 100%;
+}
+.pv-fronts select,
+.pv-fronts input[type="search"] {
+  min-width: 0;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--pv-control);
+  border-radius: 0.25rem;
+  color: var(--zd-fg);
+  background: var(--zd-bg);
+}
+.pv-fronts .pv-choice input:disabled + span,
+.pv-fronts .pv-action:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.pv-fronts .pv-panel figcaption {
+  width: max(8rem, min(18rem, var(--pv-w) * var(--pv-mm)));
+  overflow-wrap: anywhere;
+}
+.pv-fronts .pv-stage {
+  scroll-margin-top: 5rem;
+}
+.pv-fronts > .pv-group {
+  padding: 0.5rem 1rem;
+  justify-content: center;
+}
