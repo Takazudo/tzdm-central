@@ -171,7 +171,9 @@ export function createSession({ audio, storage, initial, now = Date.now, onError
       else if (state.gesture) publish()
       return active
     }
-    if (cablesLocked && !opening) check(same(active.sound.cables, next.rack.sound.cables), 'LOCKED')
+    // Addresses identify jacks only within a document. An import, conversion
+    // or history step across that boundary can reuse every cable and port ID.
+    if (cablesLocked) check(!boundary && same(active.sound.cables, next.rack.sound.cables), 'LOCKED')
     const sound = boundary || !same(active.sound, next.rack.sound)
     const release = boundary || (sound && notes.size && !keepsNotes(active, next.rack))
     pending = true

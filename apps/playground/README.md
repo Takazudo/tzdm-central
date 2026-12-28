@@ -1,32 +1,68 @@
-# Private Playground build
+# Private Playground
 
-Use the root frozen install, Node 24 and pnpm 11.5.2. Set `ZIG` to the absolute
-path of the verified Zig 0.14.1 binary from the site workflow. For tests,
-install Playwright Chromium or set `CHROME` to a local Chromium executable.
+Use the frozen root install with Node 24 and pnpm 11.5.2. Set `ZIG` to the
+absolute path of the SHA-verified Zig 0.14.1 executable from the site workflow.
+Install Playwright Chromium or set `CHROME` to a local Chromium executable.
 
 | From the repository root | Result |
 | --- | --- |
-| `pnpm build:docs` or `pnpm build` | Existing Worker root in `doc/dist`, including the live docs island and audio pair |
-| `pnpm --filter @tzdm/playground build` or `pnpm build:playground` | Private static root in `apps/playground/dist` and SHA-256 inventory on stdout |
-| `python3 -m http.server 3000 --bind 127.0.0.1 --directory apps/playground/dist` | Local build receipt at `/playground/` |
-| `pnpm test:packages` (also in `pnpm test:web`) | Import boundaries, repeat build, asset and Chromium checks |
+| `pnpm build:docs` or `pnpm build` | Existing Worker root in `doc/dist`, with the live docs island |
+| `pnpm build:playground` | Independent app root in `apps/playground/dist` and SHA-256 inventory |
+| `python3 -m http.server 3000 --bind 127.0.0.1 --directory apps/playground/dist` | Local rack at `/playground/` |
+| `pnpm --filter @tzdm/playground test` or `pnpm test:packages` | Build boundary, repeat build, synthetic inputs and browser matrix |
+| `pnpm test:web` | Editor, host, processor and package tests |
 
-The receipt compiles the 20 HP and 40 HP lessons at build time. It ships
-only HTML, six original SVGs under `playground/panels/` checked against
-contract pins, and a fresh `playground-audio/{engine.wasm,worklet.js}`.
-It makes no audio requests. The SVG inputs come from `doc/public/panels`.
-No docs build or UI is needed. An unexpected file or symlink blocks
-replacement of an existing output tree. Inspect it before moving it aside.
+Set `W_CAPTURES` to a private directory outside the checkout to keep the
+synthetic browser screenshots. The test driver observes the production
+AudioWorklet port and checks raw volts and monitor samples before pointer up
+against a fresh Wasm render from the recorded frames. A second render omits
+the current gesture to check that the audible signal actually changed.
+Both lessons exercise paced drags and a 14 CSS px touch drag over one
+second. The second lesson keeps Note 60 held through both edits.
+Browser emulation gives no physical multitouch, listening or device proof.
+
+## Entry and controls
+
+A clean browser opens Folding a triangle. Choose the patch name for the
+40 HP voice. Start with the volume low. Lesson 01 loops. In lesson 02 hold
+60 or 72, or use the separate Press and Release actions. Panic mutes and
+requires Resume. Escape, page exit or lost window focus stops playback.
+
+- Drag an outlined knob vertically. Tap or press Enter for numeric entry.
+  Press a slider track to set its absolute position or drag its cap relative
+  to the starting point. Fine and Shift reduce travel tenfold. Delete or
+  double-click a dial to reset. Choose Controls & jacks for large targets.
+- Pan on the background or with the middle button. Pinch with two fingers,
+  or focus the stage and use arrows, +, − and F. Brackets move between
+  modules. Select a part by right-click, Shift+F10 or a stationary hold.
+- The menu includes files, print, history, Help and the patch book link.
+  Save locally writes the v3 key. Opening a lesson or JSON never autostarts
+  or writes that key. An accepted edit can save. The v1 key stays untouched.
+  Opening a patch restores its rack view even when the panels match.
+  Older patches with one output feeding multiple inputs play read-only.
+  Download JSON preserves the original file. Undo returns to the patch
+  you were using before the import.
+- Inspect an active socket for software volts and sample age. Readings expire
+  after 250 ms of wall time or scope lag (12,000 frames at 48 kHz). A lost
+  packet can exhaust probe credit until restart. No hard real-time guarantee.
 
 ## Handoff
 
-- The app uses contracts, engine and web-audio through explicit exports.
-  Web-audio uses engine and contracts. Engine uses contracts. Existing
-  relative imports inside software stay compatible with the R02 island.
-- B owns the future panels exports. E owns editor exports and its contracts
-  and panels dependencies. Both private manifests reserve their package
-  names and expose nothing yet. Coordinate new dependencies and lockfile
-  edits through one writer.
-- W owns the private shell. T owns eventual route composition, matching the
-  audio pair as a unit and checking the composed publication allowlist.
-  Until then the only public entry remains `/docs/playground/`.
+The shell owns a single editor session with the Web audio port. The checked
+panel manifest is filtered to the six approved faces at build time. The
+output includes HTML, CSS, one bundled browser module, original pinned SVGs
+and one matching worklet/Wasm pair. Only Start requests audio. The build
+rejects unexpected output files and symlinks. Use an empty directory for
+the first new build if a previous static receipt is still present.
+
+Rack placement uses integer HP at 5.08 mm pitch. The panel art keeps its
+original width and height. Each camera stores pan in world mm from the
+centre and zoom relative to 4.5 CSS px/mm. Fit centres the occupied extent.
+Older lessons without a rack camera start in Fit. Fit follows resizing while
+the document is open, including after Undo or Redo. Actual size sets exactly
+100% and keeps the current pan. Save and Download JSON store the measured
+pan and zoom. Opening a v3 file restores those numbers, including a centred
+100% view. Choose Fit again to adapt the rack to a different window.
+The wire layer draws the current endpoints and never intercepts controls.
+J owns interactive plugs, R owns placement and V owns Diagram. T owns route
+composition and the docs links. The public entry remains `/docs/playground/`.

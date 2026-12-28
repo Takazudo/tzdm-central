@@ -2,6 +2,12 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { buildSync } from 'esbuild'
+import { manifest } from '@tzdm/panels/manifest'
+import { variants } from '@tzdm/contracts/variants'
+import { registry } from '@tzdm/contracts/registry-v2'
+import { descriptor } from '@tzdm/contracts/rack-v3'
 import { lesson } from '@tzdm/contracts/lesson'
 import { voiceLesson } from '@tzdm/contracts/voice-lesson'
 import { descriptorFor, migrateStudy } from '@tzdm/contracts/rack-v2'
@@ -10,7 +16,7 @@ import { buildAudio } from '@tzdm/web-audio/build'
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 const panels = new Map()
-const lessons = [lesson, voiceLesson].map(({ title, patch }, index) => {
+for (const [index, { patch }] of [lesson, voiceLesson].entries()) {
   const rack = index === 0 ? migrateStudy(patch) : patch
   assert.equal(compileRack(rack, 1).byteLength, 3088)
   const faces = rack.sound.modules.map(({ model, revision }) => descriptorFor(model, revision).variant)
@@ -19,29 +25,35 @@ const lessons = [lesson, voiceLesson].map(({ title, patch }, index) => {
     assert.equal(panel.asset, '/panels/' + id + '.svg')
     panels.set('playground' + panel.asset, panel.sha256)
   }
-  const hp = faces.reduce((sum, face) => sum + face.hp, 0)
-  assert.match(title, /^[a-zA-Z ,]+$/)
-  return `<li>${title} · ${hp} HP · ${rack.sound.cables.length} cables</li>`
-})
+}
 
-// A static build receipt until W owns the interactive shell. No automatic asset loads.
-const html = `<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
-<title>tzdm Playground · Private build</title>
-<main>
-<h1>tzdm Playground</h1>
-<p>Private build check. Audio and editing are unavailable here.</p>
-<ol>${lessons.join('\n')}</ol>
-</main>
-</html>
-`
+const checked = manifest({ variants, registry, descriptor })
+const faces = Object.fromEntries(Object.entries(checked.faces).filter(([, face]) =>
+  panels.get('playground' + face.asset.path) === face.asset.sha256))
+assert.equal(Object.keys(faces).length, panels.size)
+
+// Resolve only the app and the browser-safe subset of the private packages.
+// The compiler and its checked data inputs stay on the build machine.
+const root = fileURLToPath(new URL('.', import.meta.url))
+const bundle = buildSync({
+  absWorkingDir: root, entryPoints: ['src/shell.mjs'], format: 'esm', platform: 'browser',
+  bundle: true, write: false, metafile: true, minify: true, target: 'es2022',
+  define: { PANEL_INDEX: JSON.stringify({ version: checked.version, faces }) },
+})
+export const inputs = bundle.metafile.inputs
+for (const name of Object.keys(inputs)) {
+  if (name === '<define:PANEL_INDEX>') continue
+  assert.match(name, /^(?:src|\.\.\/\.\.\/software\/(?:contracts(?:\/v3)?|editor|web|engine))\/[a-z0-9-]+\.mjs$/)
+}
+assert.equal(bundle.outputFiles.length, 1)
+const assets = new Map([
+  ['playground/index.html', readFileSync(join(root, 'src/index.html'))],
+  ['playground/style.css', readFileSync(join(root, 'src/style.css'))],
+  ['playground/app.js', Buffer.from(bundle.outputFiles[0].contents)],
+])
 const engine = 'playground-audio/engine.wasm'
 const worklet = 'playground-audio/worklet.js'
-const entry = 'playground/index.html'
-const allowed = [entry, engine, worklet, ...panels.keys()].sort()
+const allowed = [...assets.keys(), engine, worklet, ...panels.keys()].sort()
 
 function inspect(dir) {
   const files = []
@@ -68,7 +80,7 @@ export function inventory(dir) {
     hashes[name] = digest(bytes)
     if (name === engine) assert(WebAssembly.validate(bytes))
     if (name === worklet) assert.deepEqual(bytes, readFileSync(new URL(import.meta.resolve('@tzdm/web-audio/worklet'))))
-    if (name === entry) assert.equal(bytes.toString(), html)
+    if (assets.has(name)) assert.deepEqual(bytes, assets.get(name))
     if (panels.has(name)) assert.equal(hashes[name], panels.get(name))
   }
   return hashes
@@ -100,7 +112,7 @@ function emit(dir) {
     writeFileSync(join(dir, name), bytes)
   }
   buildAudio(join(dir, 'playground-audio'))
-  writeFileSync(join(dir, entry), html)
+  for (const [name, bytes] of assets) writeFileSync(join(dir, name), bytes)
 }
 
 if (import.meta.main) console.log(build('dist'))

@@ -2,6 +2,12 @@
 
 Private source and build study. [Rack's plugin.cpp](../rack/plugin.cpp) builds again from source with the [shared processor](../../dsp/processors.hpp). Each call processes channel zero once. The host owns the cables. The site only runs `node software/adapters/metamodule/art.mjs` to check manifests, mappings, drawing inputs and placements. The optional build has no site output or install step.
 
+## Supported mapping
+
+[The reviewed panel manifest](../../panels/README.md) enables code 3 for MetaModule. The exact tuple is `tzdm-fold` revision 1, DSP revision 1, `tzdm-fold-3u` revision 1. The separate panel revision is 2. The offline gate joins eight editable parts by ref with [Rack's bindings](../rack/art.mjs) and checks the widget declarations, zero-volt input normals, jack directions, control defaults and vacant trailing slots. Run `node software/adapters/metamodule/art.mjs --layout` for the resulting front-view mm positions with the 6 HP margin included. Eleven synthetic mutations exercise refusal of drift.
+
+The host schedules audio, routes cables, places controls and stores patches. The standalone delay, Diagram and rack editor are unavailable here. No conversion between tzdm JSON, .vcv and Hub .yml is provided. Stacked outputs, implicit sums, copies from inputs, polyphony, unknown modules and unassigned slots need explicit resolution before any transfer to or from a single-plug rack. FOLD reads channel zero only. No physical calibration is implied.
+
 ## Versions and scope
 
 | Part | Tested selection |
@@ -17,10 +23,12 @@ The development SDK at `71d0140ceeea8f676628dd220ad71561f4a0d3db` shared the sam
 
 ## Rebuild outside Git
 
-From the repository root with the tools above installed, use a private scratch directory. The digest below is from Arm's .sha256asc file.
+From the repository root with the tools above installed, use a private scratch directory. Install the repository's Playwright Chromium for the CSS projection. The digest below is from Arm's .sha256asc file.
 
 ```sh
 set -eu
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
 work=$(mktemp -d)
 mm=$PWD/software/adapters/metamodule
 git clone --branch api-v2.4.1 --recursive https://github.com/4ms/metamodule-plugin-sdk "$work/sdk"
@@ -44,6 +52,10 @@ Read pair-240.png and pair-180.png left to right. Columns show the revision 2 ex
 
 The projection follows SDK units.hh and firmware module_widget_adaptor.hh, draw_img.hh and redraw.hh. Rounding of eight separate target boxes shifted centres by at most 0.453 px per axis at full scale and 0.465 px reduced. No box overlaps or crosses the face boundary. Pillow resampling, synthetic cables and these bounds cannot confirm LVGL blending, hardware hit testing or actual focus navigation.
 
+[proof.py](proof.py) also measures the actual projected caps, dial centres, jacks and synthetic plug tips at defaults and both endpoints, with and without cables. Each grid has 60 comparisons against the manifest with a one-pixel limit per axis. The largest errors were 0.776 px at 57 × 240 and 0.582 px at 43 × 180, rounded up. The reduced legends still need device review.
+
+The same command runs [project.mjs](project.mjs) with the verified PNG layers. Chromium projects them separately before pixel rounding at 75%, 100%, fit (360 px high) and 200%. Each scale checks the initial layout, a fractional pan, then edge scrolling after a viewport resize and colour preference change. The maximum deviation in Chromium 160 at DPR 1 was below 0.063 CSS px. This is a browser test of the layer geometry. The module uses a single fixed theme. The host dials sweep ±135° versus ±140° in the manifest. The 15 px DEPTH graphic represents an 8 mm Rack dial over a 7 mm manifest hit width.
+
 ## Optional 4ms headless test
 
 Use a separate [firmware checkout](https://github.com/4ms/metamodule) at `695a2118dcb9305364753b77e836f75a2289d694` with GNU C++ 14.2. The simulator links the wrapper natively. GNU unique symbols are disabled on this target so the simulator can localize them during prelink.
@@ -59,11 +71,12 @@ git clone https://github.com/4ms/metamodule "$work/fw"
   cmake --preset headless-min -DTZDM_RESET_TEST=ON -DLOG_LEVEL=NONE -DEXT_BUILTIN_BRAND_PATHS="$mm" -DEXT_BUILTIN_BRAND_LIBNAMES=fold -DEXT_BUILTIN_BRAND_SLUGS=tzdm
   cmake --build build-headless -j4
 )
-"$work/fw/simulator/build-headless/simulator" --tzdm-reset-test
 python3 "$mm/simulate.py" "$work/fw/simulator/build-headless/simulator"
 ```
 
-The native layout checker verifies registration. The element dump reports eight positions and zero image sizes in headless mode. Three 48 kHz traces compare 16,384 float samples each with the direct kernel used by the Rack probe. The simulator has two audio inputs. Test IN alone, then IN with each CV separately. The reference includes the load balancer's 512 measured and 32 initial silent calls before frame zero. No samples are dropped. This does not execute the ARM binary.
+[simulate.py](simulate.py) runs the reset and knob probe, checks registration and compares the eight native element types, labels, slots, mm positions and normalized defaults to the offline layout. The headless dump adds “In” to both CV names and reports zero image sizes. In a separate synthetic patch the native patch player maps Hub knobs A–D to slots 0–3 in ResumeOnMotion mode. Each endpoint and one intermediate value per knob must leave the other three values unchanged.
+
+Three 48 kHz traces in 32-frame blocks compare 16,384 float samples each with the direct kernel used by the Rack probe. The second, unmapped output must remain silent. The simulator has two audio inputs. Test IN alone, then IN with each CV separately. The reference includes the load balancer's 512 measured and 32 initial silent calls before frame zero. No samples are dropped. This does not execute the ARM binary.
 
 ### Empty state reset
 
