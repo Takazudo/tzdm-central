@@ -6,6 +6,7 @@ from html import escape
 from panels import panel_art as art
 from prototype.shared.contract import require
 from .adapter import build
+from . import sectors
 from .geometry import CABLE_RADIUS, PROFILES, body, centre_marks, screen, travel
 
 
@@ -15,7 +16,7 @@ def generator_panel(panel):
                    signal=[[refs[k] for k in path] for path in panel.signal])
 
 
-def overlay(panel):
+def overlay(panel, numbered=False):
     nuts = art.nut_colours(panel)
     items = []
     for axis in art.screw_heads(panel):
@@ -46,18 +47,22 @@ def overlay(panel):
             else:
                 color = "#ff514a" if p.red else "#222"
                 items.append(f'<circle cx="{x}" cy="{y}" r="{f.radius}" fill="{color}" stroke="#ddd" stroke-width=".3"/>')
-                if p.kind in ("knob", "trimmer", "octave"):
+                if p.kind in ("knob", "trimmer", "octave") and not (numbered and p.ref == "kLIMIT"):
                     items.append(f'<path d="M{x} {y}v{-f.radius}" stroke="white" stroke-width=".6"/>')
         items.append("</g>")
     return "".join(items)
 
 
-def views(panel, warnings):
+def views(panel, warnings, sector_ink=None):
     front = art.svg(panel)
     cut = front.split('<path id="print"')[0] + '</svg>\n'
+    if sector_ink is not None:
+        front = (front.split('<path id="print"')[0] +
+                 '<desc>Provisional LIMIT numbers. Travel and pointer alignment unverified.</desc>\n'
+                 f'<path id="print" fill="{art.WHITE}" fill-rule="evenodd" d="{art._path(sector_ink)}"/>\n</svg>\n')
     message = escape(", ".join(warnings))
     desc = f'<desc id="cable-warning">{message}</desc>'
-    plugged = front.replace("</svg>", desc+overlay(panel)+"</svg>")
+    plugged = front.replace("</svg>", desc+overlay(panel, sector_ink is not None)+"</svg>")
     w = max(60., panel.w+10)
     paths = front.split(">", 1)[1].rsplit("</svg>", 1)[0]
     paper = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="150mm" viewBox="0 0 {w} 150">'
@@ -77,11 +82,14 @@ def render(circuit, hp, placements, study):
     panel_art = generator_panel(panel)
     try:
         report = screen(panel, rotations, study["pairs"])
+        marks = sectors.numerals(panel, report) if "sectors" in study else None
         require(not report.failures(), str(report.failures()))
         errors = art.check(panel_art)
         require(not errors, f"generator errors {errors}")
         ink, metal = art.draw(panel_art), art.cut(panel_art)
         require(ink.is_valid and metal.is_valid, "invalid polygons")
+        if marks is not None:
+            ink = sectors.apply(panel_art, ink, metal, marks)
         for ref, mark in centre_marks(panel):
             # Allow only the master's 0.001 mm polygon quantisation at the edge.
             require(ink.covers(mark.buffer(-.001)), f"{ref}: missing exposed centre tick")
@@ -89,7 +97,7 @@ def render(circuit, hp, placements, study):
         report.add("print", "white / edge", min(l, t, panel.w-r, panel.h-b), .6, "draw bounds")
         report.add("feature", "white / thin", art.THINNEST, .15, "certified lower threshold of generator thin test")
         require(not report.failures(), str(report.failures()))
-        return report.margins(), views(panel_art, report.warnings)
+        return report.margins(), views(panel_art, report.warnings, ink if marks is not None else None)
     except KeyError as exc:
         raise ValueError(f"unsupported glyph or control {exc}") from exc
     finally:

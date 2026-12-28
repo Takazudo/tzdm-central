@@ -64,6 +64,18 @@ Create the JSON file named by `design["width_history"]`. Its top-level fields ar
 * Run `ladder` on the selected arrangement. Store the first result in `lower_hp` and the second in `design["rejections"]`. Start with `trials: []` in the history. To test a different narrower arrangement pass the same list of overrides to `ladder` as its fourth argument. Each override contains `hp` and the complete `parts` list. A passing physical screen interrupts the rejection sequence. Investigate it before selecting a wider proposal.
 * See [pair and joined](test.py) for a full disposable pair, including the real plugin loader. The shared checker calls [validate_group](validate.py) after the structural joins. It reads only the supplied group, checks measurements and compares every reviewed SVG byte. Use `python3 prototype/shared/check.py --design D01` with the appropriate group ID once its matching data and circuit validator are present.
 
+### Provisional Relay B numbers
+
+For P101-B only, put the same optional entry in both Compact and Play intents before calling `diagnose`, `render` and `ladder`. Save it in the width history along with the usual fields.
+
+```python
+intent["sectors"] = {"control": "kLIMIT", "count": 8, "provisional": True}
+```
+
+The [Relay proofs](https://github.com/Takazudo/tzdm-central/blob/0c15dcfc51e1a02bf23f651b6f09fdcb59586a2c/prototype/D21/limit.md) place 1 through 8 clockwise on an 8.75 mm radius, starting at −122.5° from the top with 35° between centres. These are proposed print positions. The continuous PTV09A-4025F-B104 has no detent. Electrical travel and pointer alignment still need verification. The plugged view omits the LIMIT pointer. Read after releasing the knob because a pinching hand can hide the numbers.
+
+The bare, plugged and scale-print views share the numbered ink. The cut stays unchanged. Omitting the entry preserves the original drawings. [Sector checks](sectors.py) cover the individual 2.4 mm Jost Bold outlines, neighbouring legends, title, moving hardware, leads, screw heads and edges. The cleared field must preserve names and logo, with at least 0.2 mm to cuts and the usual edge and feature limits. Regenerate both sets of SVGs and margins and verify the pair before using it in the comparison.
+
 ## Width and motion assumptions
 
 [Project dimensions](../../doc/src/content/docs/architecture/dimensions.mdx) and the [panel guide](../../doc/src/content/docs/architecture/panels.mdx) take precedence. Use 128.5 mm high, grounded black anodised aluminium, 1.5 mm thick, with single white print. Keep all other nets isolated. Control support is assumed 10 mm back, 109.8 mm high and inset 0.1 mm at each side. At least two jack shoulders spanning 12 mm support this trial. The 1.4 mm toggle spacer, support stiffness, ground contact and jack thread engagement need physical review.
