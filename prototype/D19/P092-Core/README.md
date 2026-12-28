@@ -2,7 +2,7 @@
 
 **Proposal on physical hold. Hand, print and signal tests remain open.**
 
-In ADD, play a chord into IN and tick FIRE once. Raise HIT gently, keep WASH steady and pull BRAKE down on beat two. MIX should keep the dry chord. Reopen before the spring settles to catch the residue at WET.
+After a successful dummy-load check, use a qualified isolated tank. Keep HIT down and FIRE low through reset and allow 500 ms to settle. Monitor MIX and WET separately. Set THRU to ADD, open BRAKE and set WASH low but audible. Raise HIT cautiously. Sustain a chord at IN and pulse FIRE once. On beat two, pull BRAKE down with WASH steady. Listen for the dry chord at MIX. Reopen BRAKE while the spring still rings to catch the remaining tail at WET.
 
 This separates the strike length from the heard wash. Shorten OPEN on a second chord and compare drive energy with the same dry attack.
 

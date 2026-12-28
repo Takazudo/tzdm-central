@@ -5,9 +5,20 @@ from xml.etree import ElementTree
 from prototype.shared.contract import digest
 from .build import CIRCUIT, ROOT, verify_front
 from .fronts import adapter, plan
+from .music import GUIDES
 
 DELTAS = (("iPAUSE", "tFLIP"), ("iKICK", "oROOM"), ("iREV", "oEND"),
           ("sRETURN", "iANCHOR"), ("iFREEZE", "oTAPS"))
+
+
+def spring_ready(key, gesture):
+    """FIRE admits only 7–77 ms. The intended strike must start with drive and monitoring ready."""
+    monitor = "monitor MIX and WET" if key == "P092-Core" else "connect ROOM and WET"
+    steps = ("successful dummy-load check", "qualified isolated tank", "HIT down", "FIRE low",
+             "500 ms to settle", monitor, "open BRAKE", "set WASH", "raise HIT",
+             "chord at IN", "pulse FIRE")
+    positions = [gesture.casefold().find(step.casefold()) for step in steps]
+    return min(positions) >= 0 and positions == sorted(positions)
 
 
 def check():
@@ -29,6 +40,14 @@ def check():
         guide = (ROOT / d["comparison"]).read_text()
         assert all(d[field] in guide for field in ("gesture", "reject_test", "selection_reason"))
         assert guide.count("**Curation.**") == 1
+        if key in ("P092-Core", "P092-B"):
+            gesture = d["gesture"]
+            assert gesture == GUIDES[key][0] and spring_ready(key, gesture), key
+            late_hit = gesture.replace("Raise HIT cautiously. ", "") + " Raise HIT cautiously."
+            assert not spring_ready(key, late_hit), key
+            if key == "P092-B":
+                buses = "Connect ROOM and WET to separate monitor buses."
+                assert not spring_ready(key, gesture.replace(buses, "") + buses), key
         history = json.loads((ROOT / d["width_history"]).read_text())
         assert [r["hp"] for r in d["rejections"]] == list(range(history["lower_hp"], d["layouts"][0]["hp"]))
         for layout in d["layouts"]:
@@ -54,6 +73,7 @@ def check():
                     assert svg.find(".//*[@id='reference']").get("d") == "M5 138v4m0 -2h50m0 -2v4"
                 else:
                     assert float(svg.get("height").removesuffix("mm")) == 128.5
+    print("PASS Spring Brake Core/B setup, rejected two late HIT cases and late B monitoring")
     print("PASS 15 circuit joins, 30 label sets and cable screens, 120 views")
     print(sum(len(c["controls"]) for c in circuits.values()), "front roles,",
           sum(len(d["rejections"]) for d in rows), "narrower rejections. Physical tests NOT RUN.")

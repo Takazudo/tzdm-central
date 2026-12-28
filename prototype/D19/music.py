@@ -39,6 +39,11 @@ MODELS = {
         "A left plug beside three live fingers needs 43.4 mm including edge and registration reserves. Three 18 mm dial grips cannot share a row here. MIX steps below the room and detector pair."),
 }
 
+SPRING_START = (
+    "After a successful dummy-load check, use a qualified isolated tank. "
+    "Keep HIT down and FIRE low through reset and allow 500 ms to settle. "
+)
+
 # Gesture, audible distinction, hand rejection, curation, and reason for selection.
 GUIDES = {
     "P091-Core": (
@@ -60,7 +65,11 @@ GUIDES = {
         "Reserve for players layering the two sends. Check polarity on a scope before attributing a change in tone to cancellation.",
         "KILL sits below FLIP in the outside column. Play gives the two switches separate, wider targets."),
     "P092-Core": (
-        "In ADD, play a chord into IN and tick FIRE once. Raise HIT gently, keep WASH steady and pull BRAKE down on beat two. MIX should keep the dry chord. Reopen before the spring settles to catch the residue at WET.",
+        SPRING_START
+        + "Monitor MIX and WET separately. Set THRU to ADD, open BRAKE and set WASH low but audible. "
+        "Raise HIT cautiously. Sustain a chord at IN and pulse FIRE once. "
+        "On beat two, pull BRAKE down with WASH steady. Listen for the dry chord at MIX. "
+        "Reopen BRAKE while the spring still rings to catch the remaining tail at WET.",
         "This separates the strike length from the heard wash. Shorten OPEN on a second chord and compare drive energy with the same dry attack.",
         "Fit dummy DRIVE and PICK leads plus WET and MIX. Pull BRAKE to its stop in one beat without shifting WASH. Reject a lead that pushes the wrist sideways or a brake that retriggers the strike.",
         "Prioritize the mute-and-reveal gesture only after tank matching. Driver heat and hum can disqualify it.",
@@ -72,7 +81,11 @@ GUIDES = {
         "Keep for percussion without a sound source. Prove combined drive limits before trying coincident events.",
         "KICK follows FIRE in the left stack. Play trades a wider row for a separate approach to each trigger."),
     "P092-B": (
-        "Fire a clipped chord into the tank. Send ROOM to one bus and WET to another. Lower WASH, restore it, then close BRAKE. Compare the continuing ROOM tail against the two changes at WET.",
+        SPRING_START
+        + "Connect ROOM and WET to separate monitor buses. Open BRAKE and set WASH low but audible. "
+        "Raise HIT cautiously. Sustain a chord at IN and pulse FIRE once. "
+        "Lower WASH, restore it, then close BRAKE. Compare the continuing ROOM tail "
+        "against the two changes at WET.",
         "ROOM leaves before both gain controls. It can carry an uninterrupted decay while the main return plays stops.",
         "Patch DRIVE, PICK, ROOM, WET and MIX. Pull BRAKE fully down in one beat, leaving WASH fixed. Reject a ROOM lead over the stop or a load on ROOM that changes WET.",
         "Pick for parallel returns. Check hum and recovery loading with both buses connected.",

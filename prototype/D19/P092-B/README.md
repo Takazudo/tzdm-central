@@ -2,7 +2,7 @@
 
 **Proposal on physical hold. Hand, print and signal tests remain open.**
 
-Fire a clipped chord into the tank. Send ROOM to one bus and WET to another. Lower WASH, restore it, then close BRAKE. Compare the continuing ROOM tail against the two changes at WET.
+After a successful dummy-load check, use a qualified isolated tank. Keep HIT down and FIRE low through reset and allow 500 ms to settle. Connect ROOM and WET to separate monitor buses. Open BRAKE and set WASH low but audible. Raise HIT cautiously. Sustain a chord at IN and pulse FIRE once. Lower WASH, restore it, then close BRAKE. Compare the continuing ROOM tail against the two changes at WET.
 
 ROOM leaves before both gain controls. It can carry an uninterrupted decay while the main return plays stops.
 
