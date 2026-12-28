@@ -58,8 +58,9 @@ def choice(code):
             rev,date='Rev. 12, 21 March 2024',DATE
             loc='Indices 1, 3–7 printed 2, 4–8 PW package, pin map, truth table, supplies and peak ON resistance at 4.5 V'
         sources.append(dict(id='owner-'+code,authority='project',url=row['owner'],
-            revision=row['owner'].split('/blob/')[1].split('/')[0],date=DATE,
-            locator=row['record'],conditions='Pinned design comparison only',verdict='NEEDS BENCH'))
+            revision=row['owner'].split('/blob/')[1].split('/')[0],date=row['project_date'],
+            locator='LINES · '+mpn+' · '+code+' · '+row['project_source'],
+            conditions='Pinned design comparison only',verdict='NEEDS BENCH'))
     else:
         maker,mpn,pkg,url,rev,loc,vendor,order,order_url=FRESH[code]
         date=order_date=DATE
