@@ -99,6 +99,20 @@ def rejects(reason, test, *args):
     raise ValueError("expected rejection "+reason)
 
 
+def polarity_legends(row, front):
+    # NOR keeps the signal on throw 3. INV selects the opposite copy on throw 1.
+    switch, function, terminals = {
+        "P097": ("tPHASE", "Keep or invert return", "2 wet selected, 3 wet, 1 reverse"),
+        "P098": ("tFLIP", "Keep or invert scaled B", "2 signed tap, 3 positive, 1 inverted"),
+    }[row["key"][:4]]
+    control = next(c for c in row["controls"] if c["id"] == switch)
+    interface = next(c for c in front if c["id"] == switch)
+    need = next(n for n in row["population"]["needs"] if n["id"] == control["instance"])
+    require(control["states"] == interface["states"] == ["NOR", "INV"], "polarity legends")
+    require(control["function"] == function and control["normal"] == "As set, throw 3 then 1"
+            and need["terminals"] == terminals, "polarity throw order")
+
+
 def receiver_identity(line, citation):
     repo = ROOT.parents[1]
     owner = repo / ".claude/skills/component-ti-opa2197idr"
@@ -146,6 +160,11 @@ def main():
             ff=next(x for x in bad["local"] if x["id"]=="timeff1")
             ff["rails"]={"VCC":"timeff1VCC","VEE":"timeff1VEE"}
             rejects("terminal/bypass rails",supply_check,bad)
+        if k.startswith(("P097-", "P098-")):
+            polarity_legends(row, interfaces[k])
+            reversed_front = deepcopy(interfaces[k])
+            next(c for c in reversed_front if c["id"] in ("tPHASE", "tFLIP"))["states"].reverse()
+            rejects("polarity legends", polarity_legends, row, reversed_front)
         if k.startswith("P098-"):
             citation=next(x for x in row["sources"] if x["id"]=="measure-dual-supplier")
             receiver=by_ref["pathdual1"]

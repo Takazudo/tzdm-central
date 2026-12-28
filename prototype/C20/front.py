@@ -71,7 +71,7 @@ CONTROLS = {
         "CV":("Smoothed last delay, updated on a valid return","0…4.8 V for 0…100 ms"),
         "CLEAR":("High aborts and inhibits the timer, no MISS","0/5 V")},
 }
-STATES = {"PAD":["DIR","PAD"],"PHASE":["+","−"],"TAIL":["RUN","CUT"],"FLIP":["+","−"],
+STATES = {"PAD":["DIR","PAD"],"PHASE":["NOR","INV"],"TAIL":["RUN","CUT"],"FLIP":["NOR","INV"],
           "BURST":["ON","GAP"],"SILENT":["ALL","GAP"],"HOLD":["RUN","FIX"]}
 NORMAL = {"MOVE":"THROW via 1 kΩ","CLEAN":"IN via 1.5 kΩ","EXT":"voice via 1.5 kΩ"}
 DC = {"GUARD","THROW","GATE","THR"}
