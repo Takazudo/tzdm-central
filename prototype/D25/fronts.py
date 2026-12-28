@@ -161,4 +161,7 @@ def panel(key, play=False, hp=None):
             x = 5.05+(w-10.1)*j/(len(jacks)-1)
             socket(ref, x, 97 if stagger and j%2 else 111)
     signal, pairs = paths(n, v)
-    return hp, pts, dict(faders=adapter.tracks(pts), signal=signal, pairs=pairs, offsets=offsets)
+    intent = dict(faders=adapter.tracks(pts), signal=signal, pairs=pairs, offsets=offsets)
+    if n == 122:
+        intent["sectors"] = {"control": "kSPAN", "count": 3, "provisional": True}
+    return hp, pts, intent

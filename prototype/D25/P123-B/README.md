@@ -6,7 +6,7 @@ Patch FIT to a voice and GAP to its unipolar VCA. Set IN at 3 V. Draw 1 and 4 V,
 
 Both red tips light in the active column. HI and LO name physical rows. FLOOR and CEIL tell which voltage is lower and higher.
 
-Curation. Choose B for phrasing by interval width. EDGE on Core only says whether limiting is active. Verify residual gain with the pair closed.
+**Curation.** Choose B for phrasing by interval width. EDGE on Core only says whether limiting is active. Verify residual gain with the pair closed.
 
 ## Compare both fronts at 4 px/mm
 

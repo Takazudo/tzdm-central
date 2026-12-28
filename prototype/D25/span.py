@@ -1,4 +1,4 @@
-"""Supplementary Bookends print proofs while the shared viewer has no SPAN sectors."""
+"""Independently reconstruct the original Bookends proofs from an unnumbered front."""
 from shapely.geometry import box
 from shapely.ops import unary_union
 from panels import panel_art as art
@@ -6,7 +6,7 @@ from prototype.shared.contract import require
 from .fronts import adapter, render
 
 
-def proof(circuit, hp, points, study, views):
+def proof(circuit, hp, points, study):
     panel = render.generator_panel(adapter.build(circuit, hp, points, study)[0])
     dial = panel["kSPAN"]
     # Provisional centres of the three equal bands over a nominal 280° mechanical arc.
@@ -22,6 +22,7 @@ def proof(circuit, hp, points, study, views):
     for p, x, y, text, size in art.labels(panel):
         require(marks.distance(art.text(x, y, text, size)) >= .2, p.name)
     try:
+        views = render.views(panel, [])
         field = marks.buffer(.7)
         ink = art.draw(panel).difference(field)
         band = field.buffer(.6)

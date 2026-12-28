@@ -6,7 +6,7 @@ Route HIGH and LOW to different drums and their mix to a panner. Scale bipolar D
 
 The lit red fader marks the current pitch. It does not identify the drum.
 
-Curation. Prefer A when distance should move a sound between beats. Core gives the destination only. Check the panner range before exposing it to the proposed ±7.5 V extremes.
+**Curation.** Prefer A when distance should move a sound between beats. Core gives the destination only. Check the panner range before exposing it to the proposed ±7.5 V extremes.
 
 ## Compare both fronts at 4 px/mm
 

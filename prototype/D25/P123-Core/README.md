@@ -6,7 +6,7 @@ Send a slow triangle to IN and FIT to cutoff. Monitor EDGE and listen to FLOOR a
 
 Both red tips light in the active column. HI and LO name physical rows. FLOOR and CEIL tell which voltage is lower and higher.
 
-Curation. Try Core first to carve a contour out of an incoming phrase. Cross Stitch trades two sources but never limits an outside melody. Check EDGE chatter near equality.
+**Curation.** Try Core first to carve a contour out of an incoming phrase. Cross Stitch trades two sources but never limits an outside melody. Check EDGE chatter near equality.
 
 ## Compare both fronts at 4 px/mm
 

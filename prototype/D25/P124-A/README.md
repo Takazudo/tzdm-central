@@ -6,7 +6,7 @@ Take LEFT, RIGHT and SUM to three pitch inputs through equal attenuation. With A
 
 Both red tips identify the source column. JOIN compares their voltages before the trade, within a nominal 100 mV window.
 
-Curation. Keep A as a three-voice study. SUM is the mean, so Core would need external averaging. Check scaling before treating it as a pitch reference.
+**Curation.** Keep A as a three-voice study. SUM is the mean, so Core would need external averaging. Check scaling before treating it as a pitch reference.
 
 ## Compare both fronts at 4 px/mm
 

@@ -6,7 +6,7 @@ Leave only SET5 up. Send LINE to a filter, NOTE to pitch and MARK and BACK to co
 
 The lit red fader follows LINE. Read the ON levers for marks and listen to NOTE for the last write.
 
-Curation. Choose B for temporary fills over a stored pattern. A remembers history but cannot admit an outside gate. Check late edges around the sampling window.
+**Curation.** Choose B for temporary fills over a stored pattern. A remembers history but cannot admit an outside gate. Check late edges around the sampling window.
 
 ## Compare both fronts at 4 px/mm
 

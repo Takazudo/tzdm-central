@@ -6,7 +6,7 @@ Run on RATE with CLK empty. Send CV through an attenuator to pitch, LOW to a kic
 
 The lit red fader marks the current pitch. It does not identify the drum.
 
-Curation. Try this first for a two-drum kit. A single boundary rewrites the rhythm without touching five switches as on B. Check the actual crossover before relying on ties.
+**Curation.** Try this first for a two-drum kit. A single boundary rewrites the rhythm without touching five switches as on B. Check the actual crossover before relying on ties.
 
 ## Compare both fronts at 4 px/mm
 

@@ -28,7 +28,7 @@ Use the [panel rules](../../doc/src/content/docs/architecture/panels.mdx), [dime
 
 ### Length marks on Bookends
 
-The shared SPAN view identifies the continuous dial. Each guide adds bare, plugged and paper proofs with 3, 4 and 5 at the provisional centres of equal thirds, radius 8.3, angles −93⅓°, 0° and +93⅓° from upright. This assumes 280° mechanical travel. [The proof generator](span.py) uses the original cuts and checks the 2.4 outlines against ink, names, motion, leads and screws. Lift the hand to read. Check pointer alignment, electrical endpoints, hysteresis and wrap before marking a real panel. The canonical viewer needs separate support for these sectors. Keep all six SPAN drawings on that hold.
+The standard bare, plugged and paper views show 3, 4 and 5 around the continuous SPAN dial. Their provisional centres sit at equal thirds of the sweep, radius 8.3, angles −93⅓°, 0° and +93⅓° from upright. This assumes 280° mechanical travel. [The proof generator](span.py) uses the original cuts and checks the 2.4 outlines against ink, names, motion, leads and screws. Lift the hand to read. Check pointer alignment, electrical endpoints, hysteresis and wrap before marking a real panel. The [comparison test](test.py) rebuilds the independent proofs from plain artwork and checks the standard views against those original files. All six layouts remain on physical hold.
 
 ## Width decisions and a rule for shared use
 

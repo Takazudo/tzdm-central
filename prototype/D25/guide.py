@@ -54,15 +54,15 @@ def compare(d):
     d.update(gesture=gesture, reject_test=test, selection_reason=reason)
     parts = len(c["controls"])
     lines = [f"# {key} · {NAMES[n]}", "**Proposed patch · Physical hold · Hardware tests NOT RUN**",
-             patch, LAMPS[n], "Curation. "+recommendation,
+             patch, LAMPS[n], "**Curation.** "+recommendation,
              f"## Compare both fronts at 4 px/mm", gesture, reason+" "+saved,
              f"Both use the same {parts} controls in the [signal diagram and interface table](../../C25/{key}.md). "
              "Names match the legends in both views. The [drawing inputs](study.json) list each directed branch, grip pair and lamp orientation. "
              "Compare by column after inserting the last lead and again after lifting the fingers.",
              "Risk. "+c["behavior"]["failure"], "Proposed rejection test. "+test]
     if n == 122:
-        lines.append("Use the numbered proofs below for length selection. The shared views still show the SPAN name alone. "
-                     "Check the pointer against the three calibrated regions before relying on these digits.")
+        lines.append("The bare, plugged and paper views show 3, 4 and 5 around SPAN. Compare the original proofs below. "
+                     "Lift your hand to read the dial. Verify pointer alignment and calibration before relying on these positions.")
     for i, layout in enumerate(d["layouts"]):
         m = {item["check"]:item for item in layout["margins"]}
         mode = layout["id"]
@@ -73,7 +73,7 @@ def compare(d):
         lines += [f"### {mode} · {layout['hp']} HP · {layout['width_mm']} mm", layout["grouping"],
                   layout["cable_path"], links]
         if n == 122:
-            lines.append(" · ".join(f"[SPAN {label}]({mode}-span-{view}.svg)"
+            lines.append(" · ".join(f"[Original SPAN proof · {label}]({mode}-span-{view}.svg)"
                                    for label, view in (("bare","visual_evidence"),("plugged","plugged"),("print","print"))))
         lines.append("| Test | Limiting pair · actual / required (mm) | Basis |\n|---|---|---|\n" +
                      "\n".join(f"| {k} | {closest(value)} | {value['basis']} |" for k,value in m.items()))

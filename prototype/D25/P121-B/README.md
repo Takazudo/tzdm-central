@@ -6,7 +6,7 @@ Take CV to a filter, HIGH to a clap and LOW to a kick. Run on RATE. Raise REST3 
 
 The lit red fader marks the current pitch. It does not identify the drum.
 
-Curation. Keep B for breaks where the pitch must continue. Moving the Core boundary cannot remove both drums. Defer live punching until the lever and decision timing are checked.
+**Curation.** Keep B for breaks where the pitch must continue. Moving the Core boundary cannot remove both drums. Defer live punching until the lever and decision timing are checked.
 
 ## Compare both fronts at 4 px/mm
 

@@ -3,7 +3,6 @@ import json
 
 from prototype.shared.contract import digest, require
 from .fronts import CIRCUITS, ROOT, adapter, evidence, panel, render, widths
-from .span import proof
 
 
 def save(path, data):
@@ -28,9 +27,6 @@ def draw(circuit):
             file = folder/f"{mode}-{kind}.svg"
             file.write_bytes(svg.encode())
             layout[kind] = file.relative_to(ROOT).as_posix()
-        if key.startswith("P122"):
-            for kind, svg in proof(circuit, hp, points, intent, views):
-                (folder/f"{mode}-span-{kind}.svg").write_bytes(svg.encode())
         history[mode] = intent
         layouts.append(layout)
     history["lower_hp"], failures = evidence.ladder(circuit, layouts[0], history["Compact"])

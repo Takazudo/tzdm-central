@@ -6,7 +6,7 @@ Set one pair to 1 and 4 V and raise STAY at X of 2.5 V. Move X to 5 V. LEFT and 
 
 Both red tips identify the source column. JOIN compares their voltages before the trade, within a nominal 100 mV window.
 
-Curation. Reserve B for a held balance across changing steps. A keeps only the mean steady. Check for slow drift during the longest intended gate.
+**Curation.** Reserve B for a held balance across changing steps. A keeps only the mean steady. Check for slow drift during the longest intended gate.
 
 ## Compare both fronts at 4 px/mm
 

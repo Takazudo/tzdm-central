@@ -6,7 +6,7 @@ Feed IN to the limiter, FIT to pitch and a held gate to FLIP. Set bounds at 1 an
 
 Both red tips light in the active column. HI and LO name physical rows. FLOOR and CEIL tell which voltage is lower and higher.
 
-Curation. Keep A when inversion needs to follow a moving interval. Core can only stop at its wall. Check the reflected endpoints with a stationary clock.
+**Curation.** Keep A when inversion needs to follow a moving interval. Core can only stop at its wall. Check the reflected endpoints with a stationary clock.
 
 ## Compare both fronts at 4 px/mm
 

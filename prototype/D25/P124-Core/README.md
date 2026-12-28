@@ -6,7 +6,7 @@ Patch X to a slow 0–5 V triangle source and LEFT and RIGHT to two filter cutof
 
 Both red tips identify the source column. JOIN compares their voltages before the trade, within a nominal 100 mV window.
 
-Curation. Audition Core for two moving voices with a constant pair sum at each step. Margins sorts values instead. Check each endpoint as well as the sum because errors can cancel.
+**Curation.** Audition Core for two moving voices with a constant pair sum at each step. Margins sorts values instead. Check each endpoint as well as the sum because errors can cancel.
 
 ## Compare both fronts at 4 px/mm
 

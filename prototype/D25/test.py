@@ -4,7 +4,9 @@ import json
 from copy import deepcopy
 
 from prototype.shared.contract import digest
+from prototype.site.check import advice
 from .fronts import CIRCUITS, ROOT, SOURCE, panel
+from .notes import NOTES
 from .guide import compare
 from .span import proof
 
@@ -42,6 +44,7 @@ def check(d, rows):
     assert d["circuit_sha256"] == digest(circuit)
     controls = interfaces(circuit, rows)
     history = json.loads((ROOT/d["width_history"]).read_text())
+    assert advice(ROOT/d["comparison"], d["selection_reason"]) == NOTES[key][3]
     fresh = deepcopy(d)
     assert compare(fresh) == (ROOT/d["comparison"]).read_text() and fresh == d
     assert d["selected"] == "Compact" and d["layouts"][0]["hp"] < d["layouts"][1]["hp"]
@@ -66,9 +69,12 @@ def check(d, rows):
             assert (track["high"], track["low"]) == ((1, 3) if p["rotation"] == 180 else (3, 1))
             assert (track["positive"], track["negative"], track["dummy"]) == ("B", "E", "L")
         if "kSPAN" in controls:
-            views = {kind: (ROOT/layout[kind]).read_text() for kind in ("visual_evidence", "plugged", "print")}
-            for kind, svg in proof(circuit, hp, points, intent, views):
-                assert svg == (ROOT/key/f"{mode}-span-{kind}.svg").read_text()
+            assert intent["sectors"] == {"control": "kSPAN", "count": 3, "provisional": True}
+            for kind, svg in proof(circuit, hp, points, intent):
+                original = (ROOT/key/f"{mode}-span-{kind}.svg").read_bytes()
+                assert svg.encode() == original == (ROOT/layout[kind]).read_bytes(), (key, mode, kind)
+                assert svg.count("<desc>Provisional SPAN centres") == 1
+            assert "Provisional SPAN" not in (ROOT/layout["cut"]).read_text()
     print(key, len(rows), "interfaces · two drawings and guide agree")
 
 

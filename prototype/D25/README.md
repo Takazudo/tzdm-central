@@ -30,7 +30,7 @@ Open a version for the patch, lamp reading, hand test, two sets of drawings, lim
 | [P125-A](P125-A/README.md) | 19 | 14 | 17 | sV1 / sV2 · 0.68 | iCLK / iRST · 2.643 | 13 · sV1 / sV2 · -0.352 |
 | [P125-B](P125-B/README.md) | 19 | 14 | 17 | sV1 / sV2 · 0.68 | iCLK / iRST · 2.643 | 13 · sV1 / sV2 · -0.352 |
 
-All 248 front instances have a corresponding role, legend, diagram endpoint, population line and order code in [the interface table](../C25/interfaces.csv). Each step lamp is integral to its fader. Counts exclude loose hardware and the other circuit parts. The diagrams show functional dependencies and fan-out. The artwork uses those paths as a visual guide. For Bookends, use the numbered SPAN proofs linked in each guide alongside the shared drawings.
+All 248 front instances have a corresponding role, legend, diagram endpoint, population line and order code in [the interface table](../C25/interfaces.csv). Each step lamp is integral to its fader. Counts exclude loose hardware and the other circuit parts. The diagrams show functional dependencies and fan-out. The artwork uses those paths as a visual guide. On Bookends, read 3, 4 and 5 around SPAN in the standard bare, plugged and paper views. The original proofs remain linked for comparison. Dial calibration is provisional.
 
 See [review conditions and observations](review.md) for scale, cable assumptions, remaining risks and the reusable jack rule. No arrangement is a proven minimum.
 

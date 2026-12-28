@@ -6,7 +6,7 @@ Patch NOTE and PREV to separate voices and MARK to an envelope. Enable SET1 and 
 
 The lit red fader follows LINE. Read the ON levers for marks and listen to NOTE for the last write.
 
-Curation. Keep A for two-part motion between successive marks. Core retains one value. Check that the two writes stay separate and both memories clear on reset.
+**Curation.** Keep A for two-part motion between successive marks. Core retains one value. Check that the two writes stay separate and both memories clear on reset.
 
 ## Compare both fronts at 4 px/mm
 

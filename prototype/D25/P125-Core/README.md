@@ -6,7 +6,7 @@ Feed LINE to cutoff, NOTE to bass pitch, MARK to its envelope and BACK to a hat.
 
 The lit red fader follows LINE. Read the ON levers for marks and listen to NOTE for the last write.
 
-Curation. Try Core for a sparse bass under a busy line. Shoreline B leaves gaps but cannot remember the pitch. Check drift over the longest rest.
+**Curation.** Try Core for a sparse bass under a busy line. Shoreline B leaves gaps but cannot remember the pitch. Check drift over the longest rest.
 
 ## Compare both fronts at 4 px/mm
 

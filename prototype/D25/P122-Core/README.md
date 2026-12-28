@@ -6,7 +6,7 @@ Patch HEAD and TAIL to two pitches, GO to an envelope and MEET to a bell. Set fi
 
 The red lamp follows HEAD only. Count backwards for TAIL. The continuous SPAN dial requests three, four or five clockwise. Let two readings settle outside the ±0.02 hysteresis at each third before wrap.
 
-Curation. Start here for a canon with a separate centre accent. Unlike A, the return pitch needs no second trigger voice. Test the five-to-four transition before adding more controls.
+**Curation.** Start here for a canon with a separate centre accent. Unlike A, the return pitch needs no second trigger voice. Test the five-to-four transition before adding more controls.
 
 ## Compare both fronts at 4 px/mm
 
@@ -20,7 +20,7 @@ Risk. A span transition applied before wrap could index an inactive fader.
 
 Proposed rejection test. With all four destinations connected, change five to four while flicking HIT3. Keep RATE fixed. Reject a hidden centre lever, a moved tempo knob, an early change of length or a second bell.
 
-Use the numbered proofs below for length selection. The shared views still show the SPAN name alone. Check the pointer against the three calibrated regions before relying on these digits.
+The bare, plugged and paper views show 3, 4 and 5 around SPAN. Compare the original proofs below. Lift your hand to read the dial. Verify pointer alignment and calibration before relying on these positions.
 
 ### Compact · 12 HP · 60.6 mm
 
@@ -30,7 +30,7 @@ Start at the output end. Read left to right by jack axis, CLK → RST → HEAD �
 
 [Bare](Compact-visual_evidence.svg) · [Cut](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1∶1](Compact-print.svg)
 
-[SPAN bare](Compact-span-visual_evidence.svg) · [SPAN plugged](Compact-span-plugged.svg) · [SPAN print](Compact-span-print.svg)
+[Original SPAN proof · bare](Compact-span-visual_evidence.svg) · [Original SPAN proof · plugged](Compact-span-plugged.svg) · [Original SPAN proof · print](Compact-span-print.svg)
 
 | Test | Limiting pair · actual / required (mm) | Basis |
 |---|---|---|
@@ -46,6 +46,13 @@ Start at the output end. Read left to right by jack axis, CLK → RST → HEAD �
 | print | white / edge · 0.6 / 0.6 | draw bounds |
 | reach | iCLK / iRST · 0.1 / 0.1 | simultaneous grip across both strokes |
 | screw | iCLK / M3-2 · 6.5 / 0.05 | full Ø6 head sweep vs hand or hardware |
+| sector-edge | numbers / edge · 2.03604 / 0.6 | print margin |
+| sector-label | numbers / tHIT5 OFF · 3.76785 / 0.2 | existing name or state |
+| sector-lead | numbers / oMEET · 25.2416 / 0.15 | vertical Ø4 cable |
+| sector-screw | numbers / M3-2 · 49.1472 / 0.1 | swept Ø6 head |
+| sector-spacing | 3 / 4 · 10.2688 / 0.2 | Jost Bold numeral outlines |
+| sector-sweep | numbers / kSPAN · 1.46017 / 0.15 | hardware including the Ø12 knob and full slider movement |
+| sector-title | numbers / title · 39.314 / 0.2 | logo and name fields |
 | span | kSPAN / tHIT3 · 76.6984 / 0 | remaining two-finger span at opposite stops |
 | strip | M3 / rail · 2.495 / 0 | 5.08 threaded strip play |
 | support | jack shoulders · 50.5 / 12 | minimum proposed support span at 10 mm |
@@ -59,7 +66,7 @@ Start at the output end. Read left to right by jack axis, CLK → RST → HEAD �
 
 [Bare](Play-visual_evidence.svg) · [Cut](Play-cut.svg) · [Plugged](Play-plugged.svg) · [1∶1](Play-print.svg)
 
-[SPAN bare](Play-span-visual_evidence.svg) · [SPAN plugged](Play-span-plugged.svg) · [SPAN print](Play-span-print.svg)
+[Original SPAN proof · bare](Play-span-visual_evidence.svg) · [Original SPAN proof · plugged](Play-span-plugged.svg) · [Original SPAN proof · print](Play-span-print.svg)
 
 | Test | Limiting pair · actual / required (mm) | Basis |
 |---|---|---|
@@ -75,6 +82,13 @@ Start at the output end. Read left to right by jack axis, CLK → RST → HEAD �
 | print | white / edge · 0.6 / 0.6 | draw bounds |
 | reach | sV1 / sV2 · 0.15 / 0.1 | simultaneous grip across both strokes |
 | screw | iCLK / M3-2 · 6.5 / 0.05 | full Ø6 head sweep vs hand or hardware |
+| sector-edge | numbers / edge · 2.03604 / 0.6 | print margin |
+| sector-label | numbers / tHIT5 HIT5 · 2.7227 / 0.2 | existing name or state |
+| sector-lead | numbers / oGO · 40.6858 / 0.15 | vertical Ø4 cable |
+| sector-screw | numbers / M3-1 · 51.8665 / 0.1 | swept Ø6 head |
+| sector-spacing | 3 / 4 · 10.2688 / 0.2 | Jost Bold numeral outlines |
+| sector-sweep | numbers / kSPAN · 1.46017 / 0.15 | hardware including the Ø12 knob and full slider movement |
+| sector-title | numbers / title · 54.814 / 0.2 | logo and name fields |
 | span | kSPAN / tHIT3 · 67.5743 / 0 | remaining two-finger span at opposite stops |
 | strip | M3 / rail · 2.605 / 0 | 5.08 threaded strip play |
 | support | jack shoulders · 81.2 / 12 | minimum proposed support span at 10 mm |
