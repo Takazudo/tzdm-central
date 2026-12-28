@@ -14,7 +14,7 @@ The red WAIT and WIDTH lamps show settings. Watch QUIET on the receiving device 
 
 **Try to break it.** Patch the four cues and EDIT. Reject a hidden centre, a RATE move that catches WIDTH or an extra shaker onset after QUIET falls. Try a return near reload.
 
-Offer for fills once the first interval and the last pulse both survive return timing tests.
+**Curation.** Offer for fills once the first interval and the last pulse both survive return timing tests.
 
 ## Compare at the same height
 

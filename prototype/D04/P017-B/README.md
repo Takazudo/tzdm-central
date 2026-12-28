@@ -14,7 +14,7 @@ The four red fader lamps follow the settings. A bright lane requests a long rest
 
 **Try to break it.** Fill all six destinations. Reject a swapped CHOKE and SPILL, a mute that silences the replacement, or a V1 start surviving RESET at 201 ms.
 
-Keep conditional on mute release with the intended kit. A shared choke can also cut an unrelated cymbal.
+**Curation.** Keep conditional on mute release with the intended kit. A shared choke can also cut an unrelated cymbal.
 
 ## Compare at the same height
 

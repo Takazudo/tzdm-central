@@ -14,7 +14,7 @@ The four red fader lamps follow the settings. A bright lane requests a long rest
 
 **Try to break it.** With all five destinations patched, check that the hand finds OLDEST without catching a jack. Reject if AGE uses launch order or suppresses a full-bank spill.
 
-Keep for mixes with very different tails. Label the listening exercise by recovery time so the rim choice makes sense.
+**Curation.** Keep for mixes with very different tails. Label the listening exercise by recovery time so the rim choice makes sense.
 
 ## Compare at the same height
 

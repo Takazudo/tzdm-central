@@ -14,7 +14,7 @@ Read TRIM and WIDTH from their red settings. Monitor FULL separately. It flags a
 
 **Try to break it.** Patch BAR, SYNC and REPLY. Reject confusing the direction and freeze switches, a mid-bar reversal or FIRST firing on a fully trimmed reply.
 
-Keep for effect timing. Check that the 1 ms SYNC reaches the receiving device even on muted repeats.
+**Curation.** Keep for effect timing. Check that the 1 ms SYNC reaches the receiving device even on muted repeats.
 
 ## Compare at the same height
 

@@ -14,7 +14,7 @@ The red WAIT and WIDTH lamps show settings. Watch QUIET on the receiving device 
 
 **Try to break it.** Fill all cue sockets. Reject an obscured zero, a LONG adjustment that turns DEPTH, or a STOP that arrives in a new phrase after an early return.
 
-Keep if two distinct rest lengths are useful to the arrangement. Test just either side of the second timeout before using it as a final cut.
+**Curation.** Keep if two distinct rest lengths are useful to the arrangement. Test just either side of the second timeout before using it as a final cut.
 
 ## Compare at the same height
 

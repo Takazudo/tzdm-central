@@ -56,7 +56,7 @@ def document(circuit, layouts, failures, study):
                comparison=f"{key}/README.md", width_history=f"{key}/study.json")
     lines = [f"# {title} · {version}", "", "**Proposed · physical hold · hand and hardware tests NOT RUN**",
              "", patch, "", distinction, "", "## Play it", "", reach, "", LAMP_NOTES.get(key, lights), "",
-             f"**Try to break it.** {check}", "", advice, "", "## Compare at the same height", "", choice, ""]
+             f"**Try to break it.** {check}", "", f"**Curation.** {advice}", "", "## Compare at the same height", "", choice, ""]
     margins = []
     for layout, grouping in zip(layouts, (compact, play), strict=True):
         name = layout["id"]

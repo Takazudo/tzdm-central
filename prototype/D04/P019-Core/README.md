@@ -14,7 +14,7 @@ The red WAIT and WIDTH lamps show settings. Watch QUIET on the receiving device 
 
 **Try to break it.** Connect all three returns. Reject a hidden tick, a shift of WAIT under the turning hand or a double BACK on a hit close to timeout.
 
-Keep as the reference rest detector. The first accent near the crossing needs a timing check.
+**Curation.** Keep as the reference rest detector. The first accent near the crossing needs a timing check.
 
 ## Compare at the same height
 

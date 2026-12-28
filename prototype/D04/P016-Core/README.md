@@ -14,7 +14,7 @@ Read GAP and RATIO by the red wiper lights. LOSS reads the accent retained for t
 
 **Try to break it.** With TICK and LAST occupied, move GAP down, then raise FLOOR. Reject if LOSS moves, if 20 ms produces a fourth gap at the original settings, or if a restart inherits the old accent.
 
-Keep this as the first listening example. Compare the bell with the last block after a STOP and fresh HIT.
+**Curation.** Keep this as the first listening example. Compare the bell with the last block after a STOP and fresh HIT.
 
 ## Compare at the same height
 

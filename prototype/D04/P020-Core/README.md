@@ -14,7 +14,7 @@ Read TRIM and WIDTH from their red settings. Monitor FULL separately. It flags a
 
 **Try to break it.** Patch BAR and REPLY. Reject a sweep that moves WIDTH or flips FREEZE. Try freezing before a valid list and check for silence. Watch FULL on hit 65 in REC.
 
-Lead with the uneven three-note example. Very close replies can merge, so try shorter WIDTH before judging a missing note.
+**Curation.** Lead with the uneven three-note example. Very close replies can merge, so try shorter WIDTH before judging a missing note.
 
 ## Compare at the same height
 

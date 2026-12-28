@@ -14,7 +14,7 @@ Read TRIM and WIDTH from their red settings. Monitor FULL separately. It flags a
 
 **Try to break it.** Patch STRCH, BAR and REPLY. Reject a lead crossing the SIZE grip, an accidental WIDTH change or a late attack crossing the next BAR. Step STRCH midway to check sampling.
 
-Keep for call and response across unequal lengths. Explain early cancellation before offering very long replies.
+**Curation.** Keep for call and response across unequal lengths. Explain early cancellation before offering very long replies.
 
 ## Compare at the same height
 

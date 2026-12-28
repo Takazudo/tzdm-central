@@ -14,7 +14,7 @@ AMTA and AMTB light with their settings. LEAK lights with drain demand, so the l
 
 **Try to break it.** Patch both clocks. Reject if the switch catches the LINE grip, if a subtracting pulse leaves more than 60 mV after the zero clamp, or if a simultaneous A survives an active floor guard.
 
-Keep for rhythmic cancellation once the guard stays quiet near zero. Avoid promising independent lanes at the floor.
+**Curation.** Keep for rhythmic cancellation once the guard stays quiet near zero. Avoid promising independent lanes at the floor.
 
 ## Compare at the same height
 

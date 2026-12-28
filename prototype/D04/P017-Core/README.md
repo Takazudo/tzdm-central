@@ -14,7 +14,7 @@ The four red fader lamps follow the settings. A bright lane requests a long rest
 
 **Try to break it.** Cable all five destinations. Reject if SPILL reads as V5 or a live REST4 move changes a booking already made. Check the low gap between successive bursts.
 
-Lead with this version for drum kits. Hold if maximum pulse width hides a new hit.
+**Curation.** Lead with this version for drum kits. Hold if maximum pulse width hides a new hit.
 
 ## Compare at the same height
 

@@ -14,7 +14,7 @@ AMTA and AMTB light with their settings. LEAK lights with drain demand, so the l
 
 **Try to break it.** Patch both clocks and hold B high for one second. Reject an obscured LINE pointer, a repeated FIRE or LEVEL above 50 mV after the discharge interval.
 
-Keep as the simplest way to hear accumulation. Check for drift over widely spaced hits before judging small weights.
+**Curation.** Keep as the simplest way to hear accumulation. Check for drift over widely spaced hits before judging small weights.
 
 ## Compare at the same height
 

@@ -14,7 +14,7 @@ Read GAP and RATIO by the red wiper lights. LOSS reads the accent retained for t
 
 **Try to break it.** Populate both voice leads and LAST. Reject if adjusting FLOOR catches LOSS, if both voices sound together or if switching to ALL resets the count.
 
-Offer as the spatial variation after parity and the single end cue survive switching on a rebound.
+**Curation.** Offer as the spatial variation after parity and the single end cue survive switching on a rebound.
 
 ## Compare at the same height
 

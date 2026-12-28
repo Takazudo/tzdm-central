@@ -14,7 +14,7 @@ AMTA and AMTB light with their settings. LEAK lights with drain demand, so the l
 
 **Try to break it.** Patch both outputs alongside A and B. Reject if LINE is hidden or WARN moves LEAK. Overlap full packets and check the NEAR edge still precedes FIRE.
 
-Keep as a cue source, conditional on the receiving voice accepting a 700 µs pulse. Closely spaced cues may sound like one strike.
+**Curation.** Keep as a cue source, conditional on the receiving voice accepting a 700 µs pulse. Closely spaced cues may sound like one strike.
 
 ## Compare at the same height
 

@@ -14,7 +14,7 @@ GAP and RATIO light with their settings. The LOSS lamp follows the ACC-driven wi
 
 **Try to break it.** Patch both markers and BOOST. Reach past FEED for FLOOR without moving LOSS. Reject a shifted second stroke in ADD or a retained boost in NEW.
 
-Keep for players layering quiet rolls under harder hits. Hold for injection timing near an accent transfer.
+**Curation.** Keep for players layering quiet rolls under harder hits. Hold for injection timing near an accent transfer.
 
 ## Compare at the same height
 
