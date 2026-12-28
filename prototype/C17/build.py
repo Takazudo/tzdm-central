@@ -174,6 +174,11 @@ def report(row,title):
     for (a,z,k),signals in view.items():
         diagram.append(f'  {a} -->|"{", ".join(dict.fromkeys(signals))} · {k}"| {z}')
     diagram.append("```")
+    interface="Original legend retained. Toggle states follow physical order, open first."
+    if key.startswith("P083-"):
+        interface=("On INVA and INVB, NOR (+) keeps the corresponding return polarity. "
+                   "INV (−) reverses it. The proposed order is open first (throw 3), then grounded "
+                   "(throw 1). Verify lever direction before accepting either panel.")
     text=[f"# {key} · {title}",row["patch"],
           f"**Physical hold · tests NOT RUN.** One instrument with either panel. [Electrical assumptions](engineering.md#{key[:4].lower()}) · [Proposed parts]({key}-bom.md) · [Expanded CSV]({key}.csv)",
           "## Signal flow","\n".join(diagram),
@@ -182,7 +187,7 @@ def report(row,title):
           table(["Link","Mates","Contacts"],[[l["id"],l["first"]+" ↔ "+l["second"],", ".join(l["signals"]+["NC"]*(3-len(l["signals"])))] for l in pop["links"]]),
           "## Playing states",path["behavior"],
           table(["Condition","Response"],[[k.replace("_"," ").capitalize(),v] for k,v in row["behavior"].items() if v]),
-          "## Panel interface","Original legend retained. Toggle states follow physical order, open first.",
+          "## Panel interface",interface,
           table(["ID","Legend","Role","Priority","Action","Range","Normal","Load","States or lamp","Instance"],
              [[c[k] for k in ("id","label","role","priority","function","range","normal","load")]+[
                  " → ".join(c["states"]) or c["lamp"] or "—",c["instance"]] for c in row["controls"]]),

@@ -171,6 +171,34 @@ witness("P082-Core",abs(1-1/(1+100j/cut)))
 witness("P082-A",abs(1/(1+100j/cut)))
 witness("P082-B",degrees(phase(2/(1+1j)-1)))
 
+def polarity(control, interface, needs, lane):
+    name="INV"+lane
+    assert control["id"]==interface["id"]=="t"+name
+    assert control["label"]==interface["label"]==name
+    assert control["states"]==interface["states"]==["NOR","INV"], "return legends"
+    assert control["normal"]==interface["normal"]=="Maintained, open then grounded"
+    assert needs[control["instance"]]["terminals"]==f"2 {name} sense, 1 ground, 3 open"
+    # After the guard delay the low command passes the return and high selects its inverter.
+    for arm,source in (("Lo","RET"+lane),("Hi",lane+"negative")):
+        tap=lane+"selected"+arm
+        assert needs[tap]["role"]==source+" to protected "+tap
+
+for variant in ("Core","A","B"):
+    key="P083-"+variant
+    needs={n["id"]:n for n in rows[key]["population"]["needs"]}
+    for lane in "AB":
+        control,=(c for c in rows[key]["controls"] if c["id"]=="tINV"+lane)
+        interface,=(c for c in manifest[key] if c["id"]==control["id"])
+        polarity(control,interface,needs,lane)
+        for wrong in (["INV","NOR"],["+","−"]):
+            try:
+                polarity(control,dict(interface,states=wrong),needs,lane)
+            except AssertionError as error:
+                assert str(error)=="return legends"
+            else:
+                raise AssertionError((key,lane,wrong))
+print("PASS six return legend pairs and twelve rejected reversals or obsolete signs")
+
 witness("P083-Core",2*2*20/51)
 witness("P083-A",1*.5)
 witness("P083-B",-(5-.65)*100/104.7/6/.033,.01)

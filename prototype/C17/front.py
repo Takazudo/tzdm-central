@@ -29,7 +29,7 @@ ACTIONS = {
          LOCK="Keep current arbitration including silence",**{"IN"+n:"Track "+n for n in "ABC"},
          **{"KEY"+n:"Request priority for "+n for n in "ABC"})
 }
-SWITCH = dict(OMIT=["ALL","AB"],MONO=["ST","MONO"],CROSS=["NORM","REV"],INVA=["+","−"],INVB=["+","−"],
+SWITCH = dict(OMIT=["ALL","AB"],MONO=["ST","MONO"],CROSS=["NORM","REV"],INVA=["NOR","INV"],INVB=["NOR","INV"],
               ORDER=["PAR","SER"],FOLD=["OFF","ON"])
 NORMAL = dict(REF="AVG",SIDEIN="high",REAR="IN")
 # Wipers with a signal instead of a reference require a local follower.
