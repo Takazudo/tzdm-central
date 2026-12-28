@@ -66,10 +66,21 @@ async function selection(page) {
   console.log("Three plain links, history, clear, reload and explicit shared sets passed");
 }
 
-async function procedures(page) {
+async function settledReport(page) {
+  // The heading is already in the HTML before either the index or report arrives.
+  await page.locator(".pt-report summary").first().waitFor();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
+async function procedures(page, desktop = false) {
+  let checked = 0;
   for (const study of ["p021", "p023", "p024", "p111", "p112", "p114"]) {
     const anchor = study.startsWith("p0") ? "#command-deadline" : "#conversion-and-recovery";
     for (const version of variants) {
+      if (desktop && !["p021-Core", "p111-A"].includes(study + "-" + version)) continue;
       const url = base + study + "/?variant=" + version + "&layout=Play";
       await page.goto(url);
       await page.locator(".pt-report").getByText("Architecture and behavior", { exact: true }).click();
@@ -85,9 +96,48 @@ async function procedures(page) {
       assert.match(await heading.innerText(), /Command deadline|Conversion and recovery/);
       const text = await heading.evaluate(h => h.parentElement.innerText.split(h.innerText).at(-1));
       assert.match(text, anchor === "#command-deadline" ? /140 µs.*10 µs/ : /watchdog[\s\S]*SWD readback/);
+      await page.reload();
+      await settledReport(page);
+      assert.equal(page.url(), url + anchor);
+      const position = await heading.evaluate(h => {
+        const rect = h.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + 10, rect.top + rect.height / 2);
+        return { top: rect.top, visible: rect.top >= 0 && rect.bottom <= innerHeight && h.contains(hit),
+          focused: document.activeElement === h };
+      });
+      assert(position.visible && !position.focused, url + " after reload " + JSON.stringify(position));
+      checked++;
     }
   }
-  console.log("18 report procedure links and visible destinations passed");
+  assert.equal(checked, desktop ? 2 : 18);
+  console.log(page.viewportSize().width, checked, "procedure links and settled reloads passed");
+}
+
+async function fragmentHistory(page) {
+  const url = base + "p021/?variant=Core&layout=Play";
+  await page.goto(url);
+  await page.locator(".pt-report").getByText("Architecture and behavior", { exact: true }).click();
+  await page.locator(".pt-report dl a").click();
+  await page.reload();
+  await settledReport(page);
+  await page.goBack();
+  assert.equal(page.url(), url);
+  await page.goForward();
+  assert.equal(page.url(), url + "#command-deadline");
+  // A later redraw with the same fragment must leave the player at the control.
+  const front = page.locator(".pt-tools select").nth(1);
+  await front.focus();
+  await front.selectOption("Compact");
+  await settledReport(page);
+  assert(await front.evaluate(e => e === document.activeElement && e.getBoundingClientRect().top >= 0));
+  assert.equal(new URL(page.url()).hash, "#command-deadline");
+  for (const fragment of ["#plain-guide-and-downloads", "#conversion-and-recovery", "#missing"]) {
+    await page.goto(url + fragment);
+    await settledReport(page);
+    assert.equal(page.url(), url + fragment);
+    assert(await page.locator("#command-deadline").evaluate(h => h.getBoundingClientRect().top > innerHeight));
+  }
+  console.log("Procedure history, control focus and unrelated or absent fragments passed");
 }
 
 async function examples(page) {
@@ -158,6 +208,10 @@ try {
   });
   await selection(page);
   await procedures(page);
+  await fragmentHistory(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await procedures(page, true);
+  await page.setViewportSize({ width: 390, height: 844 });
   await examples(page);
   assert.deepEqual(errors, []);
 } finally {
