@@ -99,6 +99,31 @@ def rejects(reason, test, *args):
     raise ValueError("expected rejection "+reason)
 
 
+def receiver_identity(line, citation):
+    repo = ROOT.parents[1]
+    owner = repo / ".claude/skills/component-ti-opa2197idr"
+    selection = json.loads((repo / "circuit/publication/selection.json").read_text())
+    source_id = "src-opa2197idr-jlcpcb"
+    source = next(x for x in json.loads((owner/"sources.json").read_text())["sources"]
+                  if x["source_id"] == source_id)
+    fact = next(x for x in json.loads((owner/"facts.json").read_text())["facts"]
+                if x["fact_id"] == "fact-opa2197idr-lcsc-identity")
+    require(source_id in selection["sourceIds"] and source_id in selection["linkableSourceIds"]
+            and fact["source_id"] == source_id and fact["record_id"] == source["record_id"],
+            "receiver source selection")
+    require(citation["id"] in line["evidence"] and citation["authority"] == "supplier"
+            and citation["url"] == source["authoritative_url"]
+            and citation["date"] == source["retrieval_date"]
+            and citation["revision"] == source["revision"]
+            and citation["locator"] == fact["locator"] and citation["verdict"] == fact["verdict"],
+            "receiver public citation")
+    value = fact["value"]
+    require(line["mpn"] == value["mpn"] and line["manufacturer"] == value["manufacturer"]
+            and line["supplier"] == "JLCPCB" and line["order_code"] == value["lcsc"] == source["document_number"]
+            and all(k+"="+line[k] in citation["conditions"] for k in ("supplier","order_code","mpn")),
+            "receiver supplier identity")
+
+
 def main():
     rows,plans,interfaces=read("records"),read("recipes"),read("interfaces")
     ids=catalog()[1]
@@ -121,6 +146,16 @@ def main():
             ff=next(x for x in bad["local"] if x["id"]=="timeff1")
             ff["rails"]={"VCC":"timeff1VCC","VEE":"timeff1VEE"}
             rejects("terminal/bypass rails",supply_check,bad)
+        if k.startswith("P098-"):
+            citation=next(x for x in row["sources"] if x["id"]=="measure-dual-supplier")
+            receiver=by_ref["pathdual1"]
+            receiver_identity(receiver,citation)
+            rejects("receiver public citation",receiver_identity,receiver,dict(citation,url="https://example.invalid/"))
+            rejects("receiver supplier identity",receiver_identity,dict(receiver,supplier="other"),citation)
+        if k=="P098-B" or k.startswith("P099-"):
+            ref,role=("memory","PEAK") if k=="P098-B" else ("toneint","FREQ")
+            gap=next(g for g in by_ref[ref]["gaps"] if g["field"]=="warm insulation")
+            require(role in gap["consequence"] and "one-second" not in gap["consequence"],"timing application")
         if k=="P098-B":
             transient_checks(by_ref)
         if k.startswith("P099-"):

@@ -21,7 +21,7 @@ NEW = {
             "±2.25…18 V", "LCSC", "C30025", LCSC+"C30025.html", DS+"opa1652.pdf",
             "SBOS477B", "D pin functions, pp 3–7 including common mode and bias, package option addendum"),
     "dual": (TI, "OPA2197IDR", "SOIC-8 (D)", "Dual precision amplifier", "IC parameter limits",
-             "±2.25…18 V", "LCSC", "C139363", LCSC+"C139363.html", DS+"opa197.pdf",
+             "±2.25…18 V", "JLCPCB", "C139363", "https://jlcpcb.com/partdetail/C139363", DS+"opa197.pdf",
              "SBOS737C", "Dual D pin functions, recommended operating conditions, package option addendum"),
     "ratio": ("Analog Devices", "LT5400ACMS8E-1#PBF", "8-MSOP-EP", "4 × 10 kΩ isolated",
               "±7.5% absolute, ±0.01% matching", "80 V differential, 0.8 W per element absolute, 0…70 °C grade",
@@ -32,10 +32,15 @@ NEW = {
 }
 
 
-def candidate(code):
+def candidate(code, key):
     if code == "laneStore":
         fields, sources = choose(code)
         fields["rationale"] = "Use a ±5% C0G timing capacitor for the ramp or peak memory. Verify hot leakage and actual time constant."
+        insulation = next(g for g in fields["gaps"] if g["field"] == "warm insulation")
+        insulation["consequence"] = {
+            "memory": "Leakage may lower the PEAK reading after 100 ms of release",
+            "toneint": "Leakage may shift the FREQ ramp and sweep endpoints",
+        }[key]
         return fields, sources
     if code not in NEW:
         return choose(code)
@@ -52,6 +57,11 @@ def candidate(code):
             date="2026-12-17" if code=="R499" and authority=="manufacturer" else "2026-12-23"
             if authority=="supplier":
                 revision="Owner listing checked "+date
+        if code == "dual" and authority == "supplier":
+            # Identity only, from the selected JLCPCB record and its identity fact.
+            date = "2026-12-23"
+            revision = "live listing read 2026-12-23"
+            locator = "Section: own record of C139363 in the part detail page"
         return dict(id="measure-"+code+"-"+authority, authority=authority, date=date,
                     url=address, revision=revision, locator=locator, verdict=verdict,
                     conditions=" · ".join(k+"="+fields[k] for k in keys.split())+" · Identification and listed limits only")
@@ -81,7 +91,7 @@ class Study(Voice):
         self.part(key,block,"laneStore","passive","100 nF timing",terminals,limits={"V":50},stress=volts)
 
     def part(self, key, block, code, kind, role, terminals, **params):
-        selection, sources = candidate(code)
+        selection, sources = candidate(code, key)
         self.plan["local"].append(dict(id=key, reason=role+" requires "+terminals,
             test="Verify "+key+" stress, transfer and recovery at both extremes of "+block,
             selection=selection, sources=sources,
