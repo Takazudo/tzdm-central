@@ -31,6 +31,33 @@ def guard(c, sources):
     return len(hidden)
 
 
+def check_operands(routes):
+    """Xdrive is fixed. XY selects Ydrive, XX selects Xdrive as the second operand."""
+    for output in ("oPROD", "oMASK"):
+        branches = Counter(tuple(route[:-5]) for route in routes
+                           if route[-5:] == ["path", "kROUND", "sAMOUNT", "path", output])
+        expected = Counter([("iX",), ("bXA",), ("iX", "path", "tSQUARE"),
+                            ("bXA", "path", "tSQUARE"), ("iY", "path", "tSQUARE"),
+                            ("bYB", "path", "tSQUARE")])
+        require(branches == expected and sum(route[-1] == output for route in routes) == 6,
+                "P064-A incorrect fixed or selected operand at "+output)
+
+
+def exercise_selector(routes):
+    check_operands(routes)
+    for output in ("oPROD", "oMASK"):
+        for source in ("iY", "bYB", "iX", "bXA"):
+            # A direct Y bypass or a missing XX branch can still satisfy block adjacency.
+            bad = [r for r in routes if not (r[0] == source and "tSQUARE" in r and r[-1] == output)]
+            if source in ("iY", "bYB"):
+                bad.append([source, "path", "kROUND", "sAMOUNT", "path", output])
+            try:
+                check_operands(bad)
+            except ValueError:
+                continue
+            raise AssertionError(f"accepted invalid {source} branch to {output}")
+
+
 def run(dist=None):
     circuits = json.loads((HERE.parent/"C13/records.json").read_text())
     designs = json.loads((HERE/"records.json").read_text())
@@ -57,6 +84,13 @@ def run(dist=None):
         for layout in d["layouts"]:
             name = layout["id"]
             hp, pts, intent = panel(key, name == "Play")
+            if key == "P064-A":
+                exercise_selector(study[name]["signal"])
+            if key in ("P061-A", "P064-B") and name == "Compact":
+                require(layout["hp"] == 8, key+" recheck narrower alternative")
+            if key in ("P063-Core", "P063-A") and name == "Compact":
+                require(not any(item["control"] in ("oA", "oB", "oC", "oD")
+                                for item in study[name]["offsets"]), "centre all four output names")
             require((hp, pts, intent) == (layout["hp"], layout["parts"], study[name]), key+" redraw")
             require(ids.keys() <= {v for route in intent["signal"] for v in route}, key+" path omissions")
             report = adapter.diagnose(c, hp, pts, intent)
@@ -87,7 +121,7 @@ def run(dist=None):
             continue
         raise AssertionError(key+" missed source disclosure")
     require((len(designs), total, suppressed) == (15, 130, 49), "review population or policy change")
-    print("PASS 15 pairs, 130 front roles, 49 withheld URLs, 15 rejected disclosures",
+    print("PASS 15 pairs, 130 front roles, 16 rejected selector mutations, 49 withheld URLs, 15 rejected disclosures",
           "including built viewer checks" if dist else "in the viewer projection")
 
 

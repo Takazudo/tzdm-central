@@ -45,16 +45,16 @@ FRONTS = {
 
 # Additional landmarks in Compact and Play.
 LANDMARK = {
-    "P061-A": ("CLEAR sits apart on the left and LAST ends the output row.", "CLEAR heads the stack and LAST closes it."),
+    "P061-A": ("Find CLEAR alone below the two throws. Take its cord between UP and DOWN. LAST ends the row.", "CLEAR heads the stack and LAST closes it."),
     "P061-B": ("DWELL sits below the throws and STILL ends the row.", "Find DWELL above PLAY and STILL below DOWN."),
     "P062-A": ("Reach left of WIDTH for SIGN.", "SIGN sits to the right of WIDTH, below RIGHT."),
     "P062-B": ("RCV enters above SHIFT. Return AMT above RIGHT to the click.", "Trace RCV below SHIFT and AMT below RIGHT."),
-    "P063-Core": ("Sweep SCAN to the right of OVER.", "The gap between OVER and SCAN increases to 22 mm."),
-    "P063-A": ("WRAP sits above TRAVEL, away from SCAN at right.", "Change WRAP outside the right edge of the SCAN lane."),
+    "P063-Core": ("Sweep SCAN to the right of OVER. Drop TRAVEL between A and B.", "The gap between OVER and SCAN increases to 22 mm."),
+    "P063-A": ("WRAP sits above TRAVEL, away from SCAN at right. Drop TRAVEL between A and B.", "Change WRAP outside the right edge of the SCAN lane."),
     "P063-B": ("Start with SCAN on the far left, then OVER, then LA through LD above their outputs.",
                "Reach past SCAN to the separate four-lane bank on the right, aligned with its jacks."),
     "P064-A": ("Reach under ROUND for SQUARE.", "SQUARE splits the offset pair from ROUND."),
-    "P064-B": ("BASE is the outer lane beside AMOUNT.", "The dry and product throws sit on 15 mm centres."),
+    "P064-B": ("BASE is the outer lane beside AMOUNT. Reach down and left for ROUND below the throws.", "The dry and product throws sit on 15 mm centres."),
     "P065-A": ("Find SET between ROOT and UP.", "Insert SET in the middle of the bottom row."),
     "P065-B": ("Check PAIR between RANGE and the upper stop.", "Use PAIR below FINE, across from the AXIS lane."),
 }
@@ -62,15 +62,15 @@ LANDMARK = {
 # Patch and hands, musical distinction, rejection task, recommendation.
 NOTES = {
     "P061-Core": (
-        "Send POS to cutoff, UP to a short bass accent and DOWN to a noise VCA. Click BIAS, raise SENSE fully and start with short DECAY. Sweep up in one second, wait two seconds, then repeat in a quarter second. Listen for the same final cutoff and a stronger quick attack. Reverse to hear the noise.",
-        "Choose this over LAST when the two directions need different tails at the destinations and no remembered level. Slow motion may never clear the detector and diode thresholds.",
+        "Send POS to cutoff, UP to a short bass accent and DOWN to a noise VCA. Click BIAS, raise SENSE fully and start with short DECAY. From the bottom, sweep up in one second. Rest for two seconds, return to the bottom to hear the noise and rest for two more seconds. Now sweep up in a quarter second. Listen for the same final cutoff and a stronger quick attack.",
+        "Choose this over LAST for separate rising and falling accents with a shared decay time. Rest between trials to let the tails die away. Core has no reset jack. Slow motion may never clear the detector and diode thresholds.",
         "Flank both seams with knobs and cable every output. Flick PLAY to both stops ten times while nudging DECAY. Reject a grazed cap, missed end or false opposite hit after rest.",
         "Shortlist for filter players if the idle wiper stays quiet at full sensitivity."
     ),
     "P061-A": (
-        "Feed POS to a low pass and LAST to the brightness of a second voice. Monitor UP and DOWN on separate meters. Centre BIAS and lower SENSE. Make a fast ascent, stop, then descend more slowly. The first peak should hold during the return and update on release. Send a 20 ms high to CLEAR.",
-        "LAST stores either direction before the sensitivity control. Core loses that accent as the tail dies. A stroke begun during the copy and erase interval can blur the handoff.",
-        "Patch all five sockets with knobs on both sides. Flick PLAY ten times, then repeat with rests. Pulse CLEAR during a release and raise SENSE with the other hand. Reject a snag, stale peak after reset or change to POS.",
+        "Feed POS to a low pass and LAST to the brightness of a second voice. Monitor UP and DOWN on separate meters. Centre BIAS and lower SENSE. Raise PLAY through its full travel in a quarter second. Rest two seconds at the top, descend in one second and rest two seconds at the bottom. LAST should hold the first peak during the return, then step down when the motion detector releases. Allow 100 ms after each stop for release before the short copy and erase cycle.",
+        "LAST remembers either direction even at minimum SENSE. A pause ends the stroke and preserves LAST. To erase both memories, keep PLAY still, pulse CLEAR to 5 V for 20 ms and return it to 0 V for at least 20 ms. A continuing stroke can start a new capture after CLEAR goes low.",
+        "Patch all five sockets with knobs on both sides. Flick PLAY ten times for clearance, then separate measured strokes by two seconds. In a separate reset trial, pulse CLEAR during the copy and raise SENSE with the other hand. Reject a snag, stale peak after reset or change to POS.",
         "Keep for call and response if repeated notes survive the short transfer interval."
     ),
     "P061-B": (
@@ -128,8 +128,8 @@ NOTES = {
         "Keep for pressure shaping if the quiet region survives real controller offset."
     ),
     "P064-B": (
-        "Patch a triangle to X and a slow envelope to Y. Take PROD to pitch modulation and MASK to a meter. Start with ROUND low and BASE down. Bias YB for a wet null, then lift BASE halfway. The triangle should remain audible through the null while MASK still falls.",
-        "BASE adds buffered X before its offset to PROD alone. Unlike Core, cancellation at the product output can occur away from the wet null. Watch headroom when the terms add.",
+        "Send a ±1 V triangle to X and a slow 0 to 2 V envelope to Y. Take PROD to pitch modulation and MASK to a meter. Centre XA, raise AMOUNT fully and start with ROUND low and BASE down. Set YB near −2 V so the envelope crosses the wet null near 1.02 V. Listen for the vibrato to disappear and return inverted. Lift BASE halfway and repeat. The triangle should continue through the wet null while MASK still falls.",
+        "BASE adds a fraction of buffered X to PROD alone, taken before XA. Its red lamp reads the positive dry wiper voltage. It can stay dark while negative X passes through. Unlike Core, PROD can cancel away from the wet null. Check headroom when both terms add.",
         "Fill all sockets. Return XA to its click while holding YB just off zero, then ride AMOUNT against BASE. Reject a dragged bias, crossed caps or MASK following BASE at fixed wet level.",
         "Prefer for continuous vibrato after confirming clean separation of the dry and wet paths."
     ),
@@ -140,7 +140,7 @@ NOTES = {
         "Shortlist for contrary motion if loaded tuning holds over the full interval."
     ),
     "P065-A": (
-        "Route both outputs to tuned voices. Lower AXIS, click FINE and hold ROOT at zero. Hold NOTE at 1 V while sending a 20 ms high to SET. Keep the note steady across the nominal 7 ms aperture. Play above and below that pitch, then add a small manual correction.",
+        "Route both outputs to tuned voices. Lower AXIS, click FINE and hold ROOT at zero. Settle NOTE at 1 V before raising SET to 5 V. Keep NOTE steady for at least 15 ms after the rising edge. Capture occurs at the close of the nominal 7 ms window. Give SET at least 20 ms high and 20 ms low, with rising edges at least 40 ms apart. Play above and below that pitch, then add a small manual correction.",
         "The stored note adds to the manual pivot. Core has no held reference. The AXIS lamp excludes the sample. Keep the total pivot between −0.05 and 2.05 V to avoid spoiling the reflection.",
         "Fit five cords. Before sampling, sweep AXIS and reset FINE without disturbing RANGE. Lower AXIS before SET. Reject a snag or continuing tracking while SET stays high. Log loaded sum error in cents during the hold.",
         "Defer long sustained intervals until droop and capture timing are measured."

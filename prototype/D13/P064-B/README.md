@@ -2,9 +2,9 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Patch a triangle to X and a slow envelope to Y. Take PROD to pitch modulation and MASK to a meter. Start with ROUND low and BASE down. Bias YB for a wet null, then lift BASE halfway. The triangle should remain audible through the null while MASK still falls.
+Send a ±1 V triangle to X and a slow 0 to 2 V envelope to Y. Take PROD to pitch modulation and MASK to a meter. Centre XA, raise AMOUNT fully and start with ROUND low and BASE down. Set YB near −2 V so the envelope crosses the wet null near 1.02 V. Listen for the vibrato to disappear and return inverted. Lift BASE halfway and repeat. The triangle should continue through the wet null while MASK still falls.
 
-BASE adds buffered X before its offset to PROD alone. Unlike Core, cancellation at the product output can occur away from the wet null. Watch headroom when the terms add.
+BASE adds a fraction of buffered X to PROD alone, taken before XA. Its red lamp reads the positive dry wiper voltage. It can stay dark while negative X passes through. Unlike Core, PROD can cancel away from the wet null. Check headroom when both terms add.
 
 AMOUNT glows red for positive scaled product only. A dark cap can mean negative motion. Check MASK as well.
 
@@ -12,17 +12,17 @@ AMOUNT glows red for positive scaled product only. A dark cap can mean negative 
 
 ## Compare at equal height
 
-Compact preserves the full gesture at 9 HP in the screen. It saves 3 HP against the 12 HP sketch and saves 5 HP against Play. Pinch the two offsets side by side above ROUND and AMOUNT. Centre each against the top bar. Play offers another reach. Walk down the XA and YB column with two fingers. Take AMOUNT separately on the right.
+Compact preserves the full gesture at 8 HP in the screen. It saves 4 HP against the 12 HP sketch and saves 6 HP against Play. Pinch the two offsets side by side above ROUND and AMOUNT. Centre each against the top bar. Play offers another reach. Walk down the XA and YB column with two fingers. Take AMOUNT separately on the right.
 
 **Try both.** Fill all sockets. Return XA to its click while holding YB just off zero, then ride AMOUNT against BASE. Reject a dragged bias, crossed caps or MASK following BASE at fixed wet level.
 
-### Compact · 9 HP
+### Compact · 8 HP
 
-Pinch the two offsets side by side above ROUND and AMOUNT. Centre each against the top bar. BASE is the outer lane beside AMOUNT.
+Pinch the two offsets side by side above ROUND and AMOUNT. Centre each against the top bar. BASE is the outer lane beside AMOUNT. Reach down and left for ROUND below the throws.
 
 Patch X and Y on the left of the low bank. Drop PROD and MASK on the right to keep both biases free.
 
-45.32 × 128.5 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
+40.3 × 128.5 mm · architecture/dimensions.mdx · project panel table
 
 [Bare](Compact-visual_evidence.svg) · [Cut](Compact-cut.svg) · [Plugged](Compact-plugged.svg) · [1:1 sheet](Compact-print.svg)
 
@@ -60,23 +60,23 @@ Actual / required in mm. Span shows room remaining within 105 mm. Feature is a c
 
 | Screen | Compact | Play |
 | --- | --- | --- |
-| adjacent | sBASE / neighbour · 0.82 / 0.05 | sBASE / neighbour · 1.3 / 0.05 |
-| body | iX / support · 1.15 / 0.05 | sBASE / support · 1.95 / 0.05 |
+| adjacent | iX / neighbour · 0.3 / 0.05 | sBASE / neighbour · 1.3 / 0.05 |
+| body | iX / iY · 0.4 / 0.1 | sBASE / support · 1.95 / 0.05 |
 | centre | bXA / label mask · 4.4 / 0.05 | bYB / label mask · 6 / 0.05 |
 | column | — | iX / iY · 29.3333 / 13.68 |
-| drape | oMASK / sBASE · 29.25 / 0.1 | bXA / iX · 9 / 0.1 |
+| drape | iY / kROUND · 12.5805 / 0.1 | bXA / iX · 9 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | bXA + / bXA XA · 2.8284 / 0.05 | bXA + / bXA XA · 2.8284 / 0.05 |
-| legend | oMASK MASK / oMASK · 0.6572 / 0.05 | iX X / iX · 0.71 / 0.05 |
-| motion | sAMOUNT / sBASE · 6.3 / 0.1 | sAMOUNT / sBASE · 8.3 / 0.1 |
-| pitch | sAMOUNT / sBASE · 13 / 9.7 | sAMOUNT / sBASE · 15 / 9.7 |
-| plug | iX / iY · 1 / 0.1 | kROUND / oPROD · 9.00278 / 0.1 |
+| label | oPROD PROD / oMASK MASK · 2.4144 / 0.05 | bXA + / bXA XA · 2.8284 / 0.05 |
+| legend | sAMOUNT AMOUNT / kROUND · 0.446225 / 0.05 | iX X / iX · 0.71 / 0.05 |
+| motion | sAMOUNT / sBASE · 5.3 / 0.1 | sAMOUNT / sBASE · 8.3 / 0.1 |
+| pitch | sAMOUNT / sBASE · 12 / 9.7 | sAMOUNT / sBASE · 15 / 9.7 |
+| plug | iX / iY · 0.344564 / 0.1 | kROUND / oPROD · 9.00278 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | iX / iY · 1 / 0.1 | sAMOUNT / sBASE · 4 / 0.1 |
-| screw | bYB / M3-1 · 5.07844 / 0.05 | oMASK / M3-2 · 9.5 / 0.05 |
-| span | sAMOUNT / sBASE · 71.8451 / 0 | sAMOUNT / sBASE · 71.011 / 0 |
-| strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.515 / 0 |
-| support | jack shoulders · 33 / 12 | jack shoulders · 88 / 12 |
+| reach | iX / iY · 0.344564 / 0.1 | sAMOUNT / sBASE · 4 / 0.1 |
+| screw | bYB / M3-1 · 5.01112 / 0.05 | oMASK / M3-2 · 9.5 / 0.05 |
+| span | sAMOUNT / sBASE · 72.2242 / 0 | sAMOUNT / sBASE · 71.011 / 0 |
+| strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.515 / 0 |
+| support | jack shoulders · 29.8511 / 12 | jack shoulders · 88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
 
 ## Narrower trials
@@ -85,8 +85,7 @@ At 4 HP the sum of the rear rectangles first fits by area on a support inset 0.1
 
 | HP | Trial | Actual / required mm |
 | --- | --- | --- |
-| 4 | same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iX / iY fails column. | 0 / 13.68 |
-| 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iX / iY fails column. | 0 / 13.68 |
-| 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iX / iY fails column. | 0 / 13.68 |
-| 7 | same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iX / iY fails column. | 0 / 13.68 |
-| 8 | same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). kROUND / sAMOUNT fails reach. | -0.2723 / 0.1 |
+| 4 | same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). iX / iY fails column. | 3 / 13.68 |
+| 5 | same bank at reduced pitch, 25.0 mm (architecture/dimensions.mdx · project panel table). iX / iY fails column. | 3 / 13.68 |
+| 6 | same bank at reduced pitch, 30.0 mm (architecture/dimensions.mdx · project panel table). iX / iY fails column. | 3 / 13.68 |
+| 7 | same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). iX / iY fails column. | 3 / 13.68 |

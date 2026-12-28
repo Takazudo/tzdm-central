@@ -7,7 +7,7 @@
     "circuit_sha256": "06dd40477c192c41d482ee8fccbcfda651a52f50c3e2b16875a6073ab0ed113d",
     "hold": true,
     "tests": "NOT RUN",
-    "gesture": "Send POS to cutoff, UP to a short bass accent and DOWN to a noise VCA. Click BIAS, raise SENSE fully and start with short DECAY. Sweep up in one second, wait two seconds, then repeat in a quarter second. Listen for the same final cutoff and a stronger quick attack. Reverse to hear the noise.",
+    "gesture": "Send POS to cutoff, UP to a short bass accent and DOWN to a noise VCA. Click BIAS, raise SENSE fully and start with short DECAY. From the bottom, sweep up in one second. Rest for two seconds, return to the bottom to hear the noise and rest for two more seconds. Now sweep up in a quarter second. Listen for the same final cutoff and a stronger quick attack.",
     "reject_test": "Flank both seams with knobs and cable every output. Flick PLAY to both stops ten times while nudging DECAY. Reject a grazed cap, missed end or false opposite hit after rest.",
     "selection_reason": "Compact preserves the full gesture at 8 HP in the screen. It saves 2 HP against the 10 HP sketch and saves 4 HP against Play. Flick the right lane. Reach across to DECAY or up to the response dials between strokes. Play offers another reach. Keep the right hand on PLAY while the left works down from SENSE through BIAS to DECAY.",
     "selected": "Compact",
@@ -464,77 +464,77 @@
     "circuit_sha256": "49174f6d36b9e4bc9c90d1888ba5c558629c7f77a25695c834a5a08d5eafff8c",
     "hold": true,
     "tests": "NOT RUN",
-    "gesture": "Feed POS to a low pass and LAST to the brightness of a second voice. Monitor UP and DOWN on separate meters. Centre BIAS and lower SENSE. Make a fast ascent, stop, then descend more slowly. The first peak should hold during the return and update on release. Send a 20 ms high to CLEAR.",
-    "reject_test": "Patch all five sockets with knobs on both sides. Flick PLAY ten times, then repeat with rests. Pulse CLEAR during a release and raise SENSE with the other hand. Reject a snag, stale peak after reset or change to POS.",
-    "selection_reason": "Compact preserves the full gesture at 9 HP in the screen. It saves 5 HP against the 14 HP sketch and saves 3 HP against Play. Flick the right lane. Reach across to DECAY or up to the response dials between strokes. Play offers another reach. Keep the right hand on PLAY while the left works down from SENSE through BIAS to DECAY.",
+    "gesture": "Feed POS to a low pass and LAST to the brightness of a second voice. Monitor UP and DOWN on separate meters. Centre BIAS and lower SENSE. Raise PLAY through its full travel in a quarter second. Rest two seconds at the top, descend in one second and rest two seconds at the bottom. LAST should hold the first peak during the return, then step down when the motion detector releases. Allow 100 ms after each stop for release before the short copy and erase cycle.",
+    "reject_test": "Patch all five sockets with knobs on both sides. Flick PLAY ten times for clearance, then separate measured strokes by two seconds. In a separate reset trial, pulse CLEAR during the copy and raise SENSE with the other hand. Reject a snag, stale peak after reset or change to POS.",
+    "selection_reason": "Compact preserves the full gesture at 8 HP in the screen. It saves 6 HP against the 14 HP sketch and saves 4 HP against Play. Flick the right lane. Reach across to DECAY or up to the response dials between strokes. Play offers another reach. Keep the right hand on PLAY while the left works down from SENSE through BIAS to DECAY.",
     "selected": "Compact",
     "layouts": [
       {
         "id": "Compact",
-        "hp": 9,
-        "width_mm": 45.32,
+        "hp": 8,
+        "width_mm": 40.3,
         "height_mm": 128.5,
-        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "width_source": "architecture/dimensions.mdx · project panel table",
         "parts": [
           {
             "control": "kSENSE",
-            "x": 17.8,
+            "x": 10,
             "y": 20,
             "group": "Response",
             "rotation": 0
           },
           {
             "control": "bBIAS",
-            "x": 36,
+            "x": 30,
             "y": 20,
             "group": "Response",
             "rotation": 0
           },
           {
             "control": "sDECAY",
-            "x": 17.8,
+            "x": 10,
             "y": 52,
             "group": "Response",
             "rotation": 0
           },
           {
             "control": "sPLAY",
-            "x": 36,
+            "x": 30,
             "y": 52,
             "group": "Stroke",
             "rotation": 0
           },
           {
             "control": "iCLEAR",
-            "x": 6,
-            "y": 54,
+            "x": 19.25,
+            "y": 82,
             "group": "Reset",
             "rotation": 0
           },
           {
             "control": "oPOS",
-            "x": 10.25,
+            "x": 5.3,
             "y": 108,
             "group": "Patch",
             "rotation": 0
           },
           {
             "control": "oUP",
-            "x": 20.15,
+            "x": 15.2,
             "y": 105,
             "group": "Patch",
             "rotation": 0
           },
           {
             "control": "oDOWN",
-            "x": 30.05,
+            "x": 25.1,
             "y": 108,
             "group": "Patch",
             "rotation": 0
           },
           {
             "control": "oLAST",
-            "x": 39.95,
+            "x": 35.0,
             "y": 105,
             "group": "Patch",
             "rotation": 0
@@ -543,8 +543,8 @@
         "margins": [
           {
             "check": "adjacent",
-            "pair": "bBIAS / neighbour",
-            "actual_mm": 0.32,
+            "pair": "oLAST / neighbour",
+            "actual_mm": 0.3,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
@@ -564,15 +564,15 @@
           },
           {
             "check": "column",
-            "pair": "iCLEAR / oPOS",
-            "actual_mm": 54.0,
+            "pair": "iCLEAR / oUP",
+            "actual_mm": 23.0,
             "required_mm": 13.68,
             "basis": "jack column pitch"
           },
           {
             "check": "drape",
             "pair": "iCLEAR / sDECAY",
-            "actual_mm": 4.3,
+            "actual_mm": 9.910485,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -585,29 +585,29 @@
           },
           {
             "check": "label",
-            "pair": "bBIAS + / bBIAS BIAS",
-            "actual_mm": 1.5768,
+            "pair": "sDECAY DECAY / iCLEAR CLEAR",
+            "actual_mm": 0.626,
             "required_mm": 0.05,
             "basis": "separate label boxes"
           },
           {
             "check": "legend",
-            "pair": "oDOWN DOWN / oDOWN",
-            "actual_mm": 0.6116,
+            "pair": "oDOWN DOWN / oLAST",
+            "actual_mm": 0.308798,
             "required_mm": 0.05,
             "basis": "legend vs swept silhouette"
           },
           {
             "check": "motion",
-            "pair": "bBIAS / kSENSE",
-            "actual_mm": 6.2,
+            "pair": "bBIAS / sPLAY",
+            "actual_mm": 7.4,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
           {
             "check": "pitch",
             "pair": "sDECAY / sPLAY",
-            "actual_mm": 18.2,
+            "actual_mm": 20.0,
             "required_mm": 9.7,
             "basis": "no zero-room MIX4 exception"
           },
@@ -627,36 +627,36 @@
           },
           {
             "check": "reach",
-            "pair": "bBIAS / kSENSE",
-            "actual_mm": 0.2,
+            "pair": "oDOWN / oLAST",
+            "actual_mm": 0.344564,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
           {
             "check": "screw",
             "pair": "bBIAS / M3-1",
-            "actual_mm": 5.0,
+            "actual_mm": 5.011121,
             "required_mm": 0.05,
             "basis": "full Ø6 head sweep vs hand or hardware"
           },
           {
             "check": "span",
             "pair": "sPLAY / kSENSE",
-            "actual_mm": 54.365995,
+            "actual_mm": 53.691497,
             "required_mm": 0,
             "basis": "remaining two-finger span at opposite stops"
           },
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.475,
+            "actual_mm": 2.505,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 61.266651,
+            "actual_mm": 29.851131,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -668,8 +668,8 @@
             "basis": "metal from opening to edge"
           }
         ],
-        "grouping": "Flick the right lane. Reach across to DECAY or up to the response dials between strokes. CLEAR sits apart on the left and LAST ends the output row.",
-        "reach": "Flick the right lane. Reach across to DECAY or up to the response dials between strokes. CLEAR sits apart on the left and LAST ends the output row. Patch all five sockets with knobs on both sides. Flick PLAY ten times, then repeat with rests. Pulse CLEAR during a release and raise SENSE with the other hand. Reject a snag, stale peak after reset or change to POS.",
+        "grouping": "Flick the right lane. Reach across to DECAY or up to the response dials between strokes. Find CLEAR alone below the two throws. Take its cord between UP and DOWN. LAST ends the row.",
+        "reach": "Flick the right lane. Reach across to DECAY or up to the response dials between strokes. Find CLEAR alone below the two throws. Take its cord between UP and DOWN. LAST ends the row. Patch all five sockets with knobs on both sides. Flick PLAY ten times for clearance, then separate measured strokes by two seconds. In a separate reset trial, pulse CLEAR during the copy and raise SENSE with the other hand. Reject a snag, stale peak after reset or change to POS.",
         "cable_path": "POS starts the bottom row. Drop all leads below the stops and follow UP then DOWN to its right.",
         "generator_errors": [],
         "pass": true,
@@ -878,7 +878,7 @@
           }
         ],
         "grouping": "Keep the right hand on PLAY while the left works down from SENSE through BIAS to DECAY. CLEAR heads the stack and LAST closes it.",
-        "reach": "Keep the right hand on PLAY while the left works down from SENSE through BIAS to DECAY. CLEAR heads the stack and LAST closes it. Patch all five sockets with knobs on both sides. Flick PLAY ten times, then repeat with rests. Pulse CLEAR during a release and raise SENSE with the other hand. Reject a snag, stale peak after reset or change to POS.",
+        "reach": "Keep the right hand on PLAY while the left works down from SENSE through BIAS to DECAY. CLEAR heads the stack and LAST closes it. Patch all five sockets with knobs on both sides. Flick PLAY ten times for clearance, then separate measured strokes by two seconds. In a separate reset trial, pulse CLEAR during the copy and raise SENSE with the other hand. Reject a snag, stale peak after reset or change to POS.",
         "cable_path": "Dress the left column straight down. Read the offset legends to the right of the cords.",
         "generator_errors": [],
         "pass": true,
@@ -891,11 +891,11 @@
     "rejections": [
       {
         "hp": 4,
-        "why": "same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). oDOWN / oPOS fails column.",
+        "why": "same bank at reduced pitch, 20.0 mm (architecture/dimensions.mdx · project panel table). oDOWN / oLAST fails column.",
         "limit": {
           "check": "column",
-          "pair": "oDOWN / oPOS",
-          "actual_mm": 0.0,
+          "pair": "oDOWN / oLAST",
+          "actual_mm": 3.0,
           "required_mm": 13.68,
           "basis": "jack column pitch"
         }
@@ -925,17 +925,6 @@
       {
         "hp": 7,
         "why": "same bank at reduced pitch, 35.16 mm (Proposed 5.08 × HP less 0.40 mm total relief · verify on strip). oDOWN / oLAST fails column.",
-        "limit": {
-          "check": "column",
-          "pair": "oDOWN / oLAST",
-          "actual_mm": 3.0,
-          "required_mm": 13.68,
-          "basis": "jack column pitch"
-        }
-      },
-      {
-        "hp": 8,
-        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). oDOWN / oLAST fails column.",
         "limit": {
           "check": "column",
           "pair": "oDOWN / oLAST",
@@ -2831,8 +2820,8 @@
           },
           {
             "control": "iTRAVEL",
-            "x": 6,
-            "y": 80,
+            "x": 10.25,
+            "y": 86,
             "group": "Remote",
             "rotation": 0
           },
@@ -2904,14 +2893,14 @@
           {
             "check": "column",
             "pair": "iTRAVEL / oB",
-            "actual_mm": 25.0,
+            "actual_mm": 19.0,
             "required_mm": 13.68,
             "basis": "jack column pitch"
           },
           {
             "check": "drape",
             "pair": "iTRAVEL / sOVER",
-            "actual_mm": 7.351347,
+            "actual_mm": 9.162083,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -2924,15 +2913,15 @@
           },
           {
             "check": "label",
-            "pair": "bDEPTH + / bDEPTH DEPTH",
-            "actual_mm": 0.706,
+            "pair": "sOVER OVER / iTRAVEL TRAVEL",
+            "actual_mm": 0.5588,
             "required_mm": 0.05,
             "basis": "separate label boxes"
           },
           {
             "check": "legend",
-            "pair": "oA A / oB",
-            "actual_mm": 0.266379,
+            "pair": "iTRAVEL TRAVEL / iTRAVEL",
+            "actual_mm": 0.6044,
             "required_mm": 0.05,
             "basis": "legend vs swept silhouette"
           },
@@ -2995,7 +2984,7 @@
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 38.288379,
+            "actual_mm": 31.201963,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -3007,8 +2996,8 @@
             "basis": "metal from opening to edge"
           }
         ],
-        "grouping": "Use the upper pair to set signed travel and peak shape before reaching for the two throws. Sweep SCAN to the right of OVER.",
-        "reach": "Use the upper pair to set signed travel and peak shape before reaching for the two throws. Sweep SCAN to the right of OVER. Leave five cords hanging. Sweep SCAN fully while riding OVER. Reject a touched plug, unreadable A, missing voice or peak arriving out of order.",
+        "grouping": "Use the upper pair to set signed travel and peak shape before reaching for the two throws. Sweep SCAN to the right of OVER. Drop TRAVEL between A and B.",
+        "reach": "Use the upper pair to set signed travel and peak shape before reaching for the two throws. Sweep SCAN to the right of OVER. Drop TRAVEL between A and B. Leave five cords hanging. Sweep SCAN fully while riding OVER. Reject a touched plug, unreadable A, missing voice or peak arriving out of order.",
         "cable_path": "Lead TRAVEL down the left edge. Trace A through D along the bottom in voice order.",
         "generator_errors": [],
         "pass": true,
@@ -3312,8 +3301,8 @@
           },
           {
             "control": "iTRAVEL",
-            "x": 6,
-            "y": 80,
+            "x": 10.25,
+            "y": 86,
             "group": "Remote",
             "rotation": 0
           },
@@ -3392,14 +3381,14 @@
           {
             "check": "column",
             "pair": "iTRAVEL / oB",
-            "actual_mm": 25.0,
+            "actual_mm": 19.0,
             "required_mm": 13.68,
             "basis": "jack column pitch"
           },
           {
             "check": "drape",
             "pair": "iTRAVEL / sOVER",
-            "actual_mm": 7.351347,
+            "actual_mm": 9.162083,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -3412,8 +3401,8 @@
           },
           {
             "check": "label",
-            "pair": "tWRAP OFF / tWRAP WRAP",
-            "actual_mm": 0.6641,
+            "pair": "sOVER OVER / iTRAVEL TRAVEL",
+            "actual_mm": 0.5588,
             "required_mm": 0.05,
             "basis": "separate label boxes"
           },
@@ -3483,7 +3472,7 @@
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 38.288379,
+            "actual_mm": 31.201963,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -3495,8 +3484,8 @@
             "basis": "metal from opening to edge"
           }
         ],
-        "grouping": "Use the upper pair to set signed travel and peak shape before reaching for the two throws. WRAP sits above TRAVEL, away from SCAN at right.",
-        "reach": "Use the upper pair to set signed travel and peak shape before reaching for the two throws. WRAP sits above TRAVEL, away from SCAN at right. Fit TRAVEL and four output leads. Ride OVER through two full scans. Change WRAP between passes, allow 40 ms and reject any cord over a state, interrupted throw or disappearing D.",
+        "grouping": "Use the upper pair to set signed travel and peak shape before reaching for the two throws. WRAP sits above TRAVEL, away from SCAN at right. Drop TRAVEL between A and B.",
+        "reach": "Use the upper pair to set signed travel and peak shape before reaching for the two throws. WRAP sits above TRAVEL, away from SCAN at right. Drop TRAVEL between A and B. Fit TRAVEL and four output leads. Ride OVER through two full scans. Change WRAP between passes, allow 40 ms and reject any cord over a state, interrupted throw or disappearing D.",
         "cable_path": "Lead TRAVEL down the left edge. Trace A through D along the bottom in voice order.",
         "generator_errors": [],
         "pass": true,
@@ -5263,17 +5252,17 @@
     "circuit_sha256": "aa023828f81e5b671e6851bbcbce8dd98bdc67192336da0c349dd45dcc1712c6",
     "hold": true,
     "tests": "NOT RUN",
-    "gesture": "Patch a triangle to X and a slow envelope to Y. Take PROD to pitch modulation and MASK to a meter. Start with ROUND low and BASE down. Bias YB for a wet null, then lift BASE halfway. The triangle should remain audible through the null while MASK still falls.",
+    "gesture": "Send a ±1 V triangle to X and a slow 0 to 2 V envelope to Y. Take PROD to pitch modulation and MASK to a meter. Centre XA, raise AMOUNT fully and start with ROUND low and BASE down. Set YB near −2 V so the envelope crosses the wet null near 1.02 V. Listen for the vibrato to disappear and return inverted. Lift BASE halfway and repeat. The triangle should continue through the wet null while MASK still falls.",
     "reject_test": "Fill all sockets. Return XA to its click while holding YB just off zero, then ride AMOUNT against BASE. Reject a dragged bias, crossed caps or MASK following BASE at fixed wet level.",
-    "selection_reason": "Compact preserves the full gesture at 9 HP in the screen. It saves 3 HP against the 12 HP sketch and saves 5 HP against Play. Pinch the two offsets side by side above ROUND and AMOUNT. Centre each against the top bar. Play offers another reach. Walk down the XA and YB column with two fingers. Take AMOUNT separately on the right.",
+    "selection_reason": "Compact preserves the full gesture at 8 HP in the screen. It saves 4 HP against the 12 HP sketch and saves 6 HP against Play. Pinch the two offsets side by side above ROUND and AMOUNT. Centre each against the top bar. Play offers another reach. Walk down the XA and YB column with two fingers. Take AMOUNT separately on the right.",
     "selected": "Compact",
     "layouts": [
       {
         "id": "Compact",
-        "hp": 9,
-        "width_mm": 45.32,
+        "hp": 8,
+        "width_mm": 40.3,
         "height_mm": 128.5,
-        "width_source": "Proposed 5.08 × HP less 0.40 mm total relief · verify on strip",
+        "width_source": "architecture/dimensions.mdx · project panel table",
         "parts": [
           {
             "control": "bXA",
@@ -5284,7 +5273,7 @@
           },
           {
             "control": "bYB",
-            "x": 34,
+            "x": 30,
             "y": 20,
             "group": "Second factor",
             "rotation": 0
@@ -5292,49 +5281,49 @@
           {
             "control": "kROUND",
             "x": 10,
-            "y": 58,
+            "y": 82,
             "group": "Shape",
             "rotation": 0
           },
           {
             "control": "sAMOUNT",
-            "x": 26,
+            "x": 21,
             "y": 56,
             "group": "Product",
             "rotation": 0
           },
           {
             "control": "sBASE",
-            "x": 39,
+            "x": 33,
             "y": 56,
             "group": "Dry",
             "rotation": 180
           },
           {
             "control": "iX",
-            "x": 6,
+            "x": 5.3,
             "y": 108,
             "group": "Patch",
             "rotation": 0
           },
           {
             "control": "iY",
-            "x": 17,
-            "y": 108,
+            "x": 15.2,
+            "y": 105,
             "group": "Patch",
             "rotation": 0
           },
           {
             "control": "oPROD",
-            "x": 28,
+            "x": 25.1,
             "y": 108,
             "group": "Patch",
             "rotation": 0
           },
           {
             "control": "oMASK",
-            "x": 39,
-            "y": 108,
+            "x": 35.0,
+            "y": 105,
             "group": "Patch",
             "rotation": 0
           }
@@ -5342,17 +5331,17 @@
         "margins": [
           {
             "check": "adjacent",
-            "pair": "sBASE / neighbour",
-            "actual_mm": 0.82,
+            "pair": "iX / neighbour",
+            "actual_mm": 0.3,
             "required_mm": 0.05,
             "basis": "continuous obstacle flush to either module seam"
           },
           {
             "check": "body",
-            "pair": "iX / support",
-            "actual_mm": 1.15,
-            "required_mm": 0.05,
-            "basis": "109.8 high support inset 0.1 per side"
+            "pair": "iX / iY",
+            "actual_mm": 0.4,
+            "required_mm": 0.1,
+            "basis": "asymmetric rear envelopes"
           },
           {
             "check": "centre",
@@ -5363,8 +5352,8 @@
           },
           {
             "check": "drape",
-            "pair": "oMASK / sBASE",
-            "actual_mm": 29.25,
+            "pair": "iY / kROUND",
+            "actual_mm": 12.5805,
             "required_mm": 0.1,
             "basis": "hanging Ø4 cable vs hand, lever or indicator"
           },
@@ -5377,36 +5366,36 @@
           },
           {
             "check": "label",
-            "pair": "bXA + / bXA XA",
-            "actual_mm": 2.8284,
+            "pair": "oPROD PROD / oMASK MASK",
+            "actual_mm": 2.4144,
             "required_mm": 0.05,
             "basis": "separate label boxes"
           },
           {
             "check": "legend",
-            "pair": "oMASK MASK / oMASK",
-            "actual_mm": 0.6572,
+            "pair": "sAMOUNT AMOUNT / kROUND",
+            "actual_mm": 0.446225,
             "required_mm": 0.05,
             "basis": "legend vs swept silhouette"
           },
           {
             "check": "motion",
             "pair": "sAMOUNT / sBASE",
-            "actual_mm": 6.3,
+            "actual_mm": 5.3,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
           {
             "check": "pitch",
             "pair": "sAMOUNT / sBASE",
-            "actual_mm": 13.0,
+            "actual_mm": 12.0,
             "required_mm": 9.7,
             "basis": "no zero-room MIX4 exception"
           },
           {
             "check": "plug",
             "pair": "iX / iY",
-            "actual_mm": 1.0,
+            "actual_mm": 0.344564,
             "required_mm": 0.1,
             "basis": "swept envelopes incl Ø10 plugs and Ø12 knobs"
           },
@@ -5420,35 +5409,35 @@
           {
             "check": "reach",
             "pair": "iX / iY",
-            "actual_mm": 1.0,
+            "actual_mm": 0.344564,
             "required_mm": 0.1,
             "basis": "simultaneous grip across both strokes"
           },
           {
             "check": "screw",
             "pair": "bYB / M3-1",
-            "actual_mm": 5.078443,
+            "actual_mm": 5.011121,
             "required_mm": 0.05,
             "basis": "full Ø6 head sweep vs hand or hardware"
           },
           {
             "check": "span",
             "pair": "sAMOUNT / sBASE",
-            "actual_mm": 71.845061,
+            "actual_mm": 72.224247,
             "required_mm": 0,
             "basis": "remaining two-finger span at opposite stops"
           },
           {
             "check": "strip",
             "pair": "M3 / rail",
-            "actual_mm": 2.475,
+            "actual_mm": 2.505,
             "required_mm": 0,
             "basis": "5.08 threaded strip play"
           },
           {
             "check": "support",
             "pair": "jack shoulders",
-            "actual_mm": 33.0,
+            "actual_mm": 29.851131,
             "required_mm": 12,
             "basis": "minimum proposed support span at 10 mm"
           },
@@ -5460,8 +5449,8 @@
             "basis": "metal from opening to edge"
           }
         ],
-        "grouping": "Pinch the two offsets side by side above ROUND and AMOUNT. Centre each against the top bar. BASE is the outer lane beside AMOUNT.",
-        "reach": "Pinch the two offsets side by side above ROUND and AMOUNT. Centre each against the top bar. BASE is the outer lane beside AMOUNT. Fill all sockets. Return XA to its click while holding YB just off zero, then ride AMOUNT against BASE. Reject a dragged bias, crossed caps or MASK following BASE at fixed wet level.",
+        "grouping": "Pinch the two offsets side by side above ROUND and AMOUNT. Centre each against the top bar. BASE is the outer lane beside AMOUNT. Reach down and left for ROUND below the throws.",
+        "reach": "Pinch the two offsets side by side above ROUND and AMOUNT. Centre each against the top bar. BASE is the outer lane beside AMOUNT. Reach down and left for ROUND below the throws. Fill all sockets. Return XA to its click while holding YB just off zero, then ride AMOUNT against BASE. Reject a dragged bias, crossed caps or MASK following BASE at fixed wet level.",
         "cable_path": "Patch X and Y on the left of the low bank. Drop PROD and MASK on the right to keep both biases free.",
         "generator_errors": [],
         "pass": true,
@@ -5687,7 +5676,7 @@
         "limit": {
           "check": "column",
           "pair": "iX / iY",
-          "actual_mm": 0.0,
+          "actual_mm": 3.0,
           "required_mm": 13.68,
           "basis": "jack column pitch"
         }
@@ -5698,7 +5687,7 @@
         "limit": {
           "check": "column",
           "pair": "iX / iY",
-          "actual_mm": 0.0,
+          "actual_mm": 3.0,
           "required_mm": 13.68,
           "basis": "jack column pitch"
         }
@@ -5709,7 +5698,7 @@
         "limit": {
           "check": "column",
           "pair": "iX / iY",
-          "actual_mm": 0.0,
+          "actual_mm": 3.0,
           "required_mm": 13.68,
           "basis": "jack column pitch"
         }
@@ -5720,20 +5709,9 @@
         "limit": {
           "check": "column",
           "pair": "iX / iY",
-          "actual_mm": 0.0,
+          "actual_mm": 3.0,
           "required_mm": 13.68,
           "basis": "jack column pitch"
-        }
-      },
-      {
-        "hp": 8,
-        "why": "same bank at reduced pitch, 40.3 mm (architecture/dimensions.mdx · project panel table). kROUND / sAMOUNT fails reach.",
-        "limit": {
-          "check": "reach",
-          "pair": "kROUND / sAMOUNT",
-          "actual_mm": -0.2723,
-          "required_mm": 0.1,
-          "basis": "simultaneous grip across both strokes"
         }
       }
     ],
@@ -6169,7 +6147,7 @@
     "circuit_sha256": "189243387083e84b48fef3889e45cdb6be0a92ad6bb8b34735109e5e090d0725",
     "hold": true,
     "tests": "NOT RUN",
-    "gesture": "Route both outputs to tuned voices. Lower AXIS, click FINE and hold ROOT at zero. Hold NOTE at 1 V while sending a 20 ms high to SET. Keep the note steady across the nominal 7 ms aperture. Play above and below that pitch, then add a small manual correction.",
+    "gesture": "Route both outputs to tuned voices. Lower AXIS, click FINE and hold ROOT at zero. Settle NOTE at 1 V before raising SET to 5 V. Keep NOTE steady for at least 15 ms after the rising edge. Capture occurs at the close of the nominal 7 ms window. Give SET at least 20 ms high and 20 ms low, with rising edges at least 40 ms apart. Play above and below that pitch, then add a small manual correction.",
     "reject_test": "Fit five cords. Before sampling, sweep AXIS and reset FINE without disturbing RANGE. Lower AXIS before SET. Reject a snag or continuing tracking while SET stays high. Log loaded sum error in cents during the hold.",
     "selection_reason": "Compact preserves the full gesture at 6 HP in the screen. It saves 2 HP against the 8 HP sketch and saves 4 HP against Play. Set RANGE high on the panel, sweep AXIS, then reach below its stop to FINE. Play offers another reach. Reach straight down the right side for AXIS. Keep FINE under the left hand and RANGE above it.",
     "selected": "Compact",

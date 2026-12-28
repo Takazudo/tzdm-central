@@ -18,7 +18,7 @@ Compact preserves the full gesture at 8 HP in the screen. It saves 2 HP against 
 
 ### Compact · 8 HP
 
-Use the upper pair to set signed travel and peak shape before reaching for the two throws. WRAP sits above TRAVEL, away from SCAN at right.
+Use the upper pair to set signed travel and peak shape before reaching for the two throws. WRAP sits above TRAVEL, away from SCAN at right. Drop TRAVEL between A and B.
 
 Lead TRAVEL down the left edge. Trace A through D along the bottom in voice order.
 
@@ -64,10 +64,10 @@ Actual / required in mm. Span shows room remaining within 105 mm. Feature is a c
 | adjacent | oA / neighbour · 0.3 / 0.05 | iTRAVEL / neighbour · 2 / 0.05 |
 | body | oA / oB · 0.4 / 0.1 | iTRAVEL / support · 2.15 / 0.05 |
 | centre | bDEPTH / label mask · 5.4 / 0.05 | bDEPTH / label mask · 11.2996 / 0.05 |
-| column | iTRAVEL / oB · 25 / 13.68 | iTRAVEL / oA · 85 / 13.68 |
-| drape | iTRAVEL / sOVER · 7.35135 / 0.1 | bDEPTH / iTRAVEL · 8 / 0.1 |
+| column | iTRAVEL / oB · 19 / 13.68 | iTRAVEL / oA · 85 / 13.68 |
+| drape | iTRAVEL / sOVER · 9.16208 / 0.1 | bDEPTH / iTRAVEL · 8 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | tWRAP OFF / tWRAP WRAP · 0.6641 / 0.05 | tWRAP OFF / tWRAP WRAP · 0.6641 / 0.05 |
+| label | sOVER OVER / iTRAVEL TRAVEL · 0.5588 / 0.05 | tWRAP OFF / tWRAP WRAP · 0.6641 / 0.05 |
 | legend | tWRAP OFF / tWRAP · 0.1362 / 0.05 | tWRAP OFF / tWRAP · 0.1362 / 0.05 |
 | motion | sOVER / tWRAP · 6.25 / 0.1 | sSCAN / tWRAP · 7.51795 / 0.1 |
 | pitch | sOVER / sSCAN · 15 / 9.7 | sOVER / sSCAN · 22 / 9.7 |
@@ -77,7 +77,7 @@ Actual / required in mm. Span shows room remaining within 105 mm. Feature is a c
 | screw | kSOFT / M3-1 · 6.0105 / 0.05 | kSOFT / M3-1 · 9.52399 / 0.05 |
 | span | sSCAN / sOVER · 71.011 / 0 | sSCAN / sOVER · 67.3935 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
-| support | jack shoulders · 38.2884 / 12 | jack shoulders · 99.1262 / 12 |
+| support | jack shoulders · 31.202 / 12 | jack shoulders · 99.1262 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
 
 ## Narrower trials

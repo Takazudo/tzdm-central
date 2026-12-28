@@ -2,9 +2,9 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Send POS to cutoff, UP to a short bass accent and DOWN to a noise VCA. Click BIAS, raise SENSE fully and start with short DECAY. Sweep up in one second, wait two seconds, then repeat in a quarter second. Listen for the same final cutoff and a stronger quick attack. Reverse to hear the noise.
+Send POS to cutoff, UP to a short bass accent and DOWN to a noise VCA. Click BIAS, raise SENSE fully and start with short DECAY. From the bottom, sweep up in one second. Rest for two seconds, return to the bottom to hear the noise and rest for two more seconds. Now sweep up in a quarter second. Listen for the same final cutoff and a stronger quick attack.
 
-Choose this over LAST when the two directions need different tails at the destinations and no remembered level. Slow motion may never clear the detector and diode thresholds.
+Choose this over LAST for separate rising and falling accents with a shared decay time. Rest between trials to let the tails die away. Core has no reset jack. Slow motion may never clear the detector and diode thresholds.
 
 The two red lamps show PLAY position and DECAY setting. Judge the actual attack on the patched voice.
 

@@ -2,7 +2,7 @@
 
 **Proposed · physical hold · hand and bench tests NOT RUN**
 
-Route both outputs to tuned voices. Lower AXIS, click FINE and hold ROOT at zero. Hold NOTE at 1 V while sending a 20 ms high to SET. Keep the note steady across the nominal 7 ms aperture. Play above and below that pitch, then add a small manual correction.
+Route both outputs to tuned voices. Lower AXIS, click FINE and hold ROOT at zero. Settle NOTE at 1 V before raising SET to 5 V. Keep NOTE steady for at least 15 ms after the rising edge. Capture occurs at the close of the nominal 7 ms window. Give SET at least 20 ms high and 20 ms low, with rising edges at least 40 ms apart. Play above and below that pitch, then add a small manual correction.
 
 The stored note adds to the manual pivot. Core has no held reference. The AXIS lamp excludes the sample. Keep the total pivot between −0.05 and 2.05 V to avoid spoiling the reflection.
 

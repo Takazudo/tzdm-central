@@ -26,7 +26,7 @@ def panel(key, play):
             put(ref, start+pitch*i, y-stagger*(i%2), "Patch")
 
     if model == "P061":
-        hp = (12 if not b else 14) if play else (9 if a else 8)
+        hp = (12 if not b else 14) if play else 8
         pairs = [["sPLAY", "sDECAY"], ["sPLAY", "kSENSE"]]
         ports = ["oPOS", "oUP", "oDOWN"]
         if a:
@@ -45,16 +45,16 @@ def panel(key, play):
             if b:
                 put("kDWELL", 51, 20, "Rest")
         else:
-            put("kSENSE", 17.8 if a else 10, 20, "Response")
-            put("bBIAS", 36 if a else 30, 20, "Response")
-            put("sDECAY", 17.8 if a else 10, 52, "Response")
-            put("sPLAY", 36 if a else 30, 52, "Stroke")
+            put("kSENSE", 10, 20, "Response")
+            put("bBIAS", 30, 20, "Response")
+            put("sDECAY", 10, 52, "Response")
+            put("sPLAY", 30, 52, "Stroke")
             if a:
-                put("iCLEAR", 6, 54, "Reset")
-                offsets.append(dict(control="oPOS", dx=1.6, dy=-6.55))
+                put("iCLEAR", 19.25, 82, "Reset")
+                offsets.append(dict(control="oDOWN", dx=1, dy=-6.55))
             if b:
                 put("kDWELL", 20, 82, "Rest")
-            row(ports, 10.25 if a else 5.3 if b else 7, 9.9 if a or b else 13, stagger=3 if a or b else 0)
+            row(ports, 5.3 if a or b else 7, 9.9 if a or b else 13, stagger=3 if a or b else 0)
         paths.append(["sPLAY", "path", "oPOS"])
         for out in ("oUP", "oDOWN"):
             paths += [["sPLAY", "path", "kSENSE", "path", out], ["bBIAS", "path", out],
@@ -119,11 +119,10 @@ def panel(key, play):
                 row(outs, 30, 11.5)
                 scan, over = 6, 18
             else:
-                put("iTRAVEL", 6, 80, "Remote")
+                put("iTRAVEL", 10.25, 86, "Remote")
                 if a:
                     put("tWRAP", 7, 46, "Return")
                 row(outs, 5.3, 9.9, stagger=3)
-                offsets.append(dict(control="oA", dx=4.5, dy=-6.55))
                 scan, over = 33, 18
             put("sSCAN", scan, 56, "Sweep")
             put("sOVER", over, 56, "Windows", inverted=b)
@@ -137,7 +136,7 @@ def panel(key, play):
                 paths.append(source+["path"]+tail)
 
     elif model == "P064":
-        hp = (14 if b else 12) if play else (9 if b else 8)
+        hp = (14 if b else 12) if play else 8
         pairs = [["bXA", "bYB"], ["sAMOUNT", "sBASE" if b else "kROUND"]]
         if play:
             column(["iX", "iY", "oPROD", "oMASK"])
@@ -151,20 +150,23 @@ def panel(key, play):
                 put("sBASE", 64, 61, "Dry")
         else:
             put("bXA", 10, 20, "First factor")
-            put("bYB", 34 if b else 30, 20, "Second factor")
-            put("kROUND", 10, 58, "Shape")
-            put("sAMOUNT", 26 if b else 30, 56, "Product")
+            put("bYB", 30, 20, "Second factor")
+            put("kROUND", 10, 82 if b else 58, "Shape")
+            put("sAMOUNT", 21 if b else 30, 56, "Product")
             if a:
                 put("tSQUARE", 10, 82, "Operand")
             if b:
-                put("sBASE", 39, 56, "Dry", inverted=True)
-            row(["iX", "iY", "oPROD", "oMASK"], 6 if b else 5.3, 11 if b else 9.9, stagger=0 if b else 3)
-        for source, bias in (("iX", "bXA"), ("iY", "bYB")):
-            for out in ("oPROD", "oMASK"):
-                paths.append([source, "path", "kROUND", "sAMOUNT", "path", out])
-                paths.append([bias, "path", "kROUND", "sAMOUNT", "path", out])
-            if a:
-                paths.append([source, "path", "tSQUARE", "path", "kROUND", "sAMOUNT", "path", "oPROD"])
+                put("sBASE", 33, 56, "Dry", inverted=True)
+            row(["iX", "iY", "oPROD", "oMASK"], 5.3, 9.9, stagger=3)
+        # X and XA sum into the fixed first factor. In A the second factor
+        # returns via SQUARE, fed by either biased pair, before both outputs.
+        for out in ("oPROD", "oMASK"):
+            tail = ["path", "kROUND", "sAMOUNT", "path", out]
+            for source in ("iX", "bXA", "iY", "bYB"):
+                if not a or source in ("iX", "bXA"):
+                    paths.append([source]+tail)
+                if a:
+                    paths.append([source, "path", "tSQUARE"]+tail)
         if b:
             paths.append(["iX", "sBASE", "path", "oPROD"])
 
