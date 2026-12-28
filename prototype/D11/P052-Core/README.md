@@ -4,7 +4,7 @@
 
 Patch ENV to filter cutoff and LIMIT to a gate display. Give TRIG six 20 ms taps at 2 Hz, clear, then repeat at 10 Hz. Set STEP once and ease LEAK down until the faster phrase sounds brighter.
 
-Core builds and clears one accent. Unlike B it tells you when you approach CAP without asking for a second register.
+Core gives you ENV and a LIMIT gate near CAP. B keeps both outputs and adds MARK and HIGH to isolate the upper part of the accent.
 
 Red STEP and CAP lamps track settings. LEAK shows the fraction of the stored level sent to the bleed and can go dark at silence. Turning KNEE up widens the soft approach.
 

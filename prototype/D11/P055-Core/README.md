@@ -2,13 +2,13 @@
 
 **Proposal on physical hold. Hand and hardware tests NOT RUN.**
 
-Patch WAVE to a tremolo VCA and FLAT to a scope. Mark UP and DOWN, set SPEED halfway and centre AMT. Raise TOP until the bright plateau gains a second. Compare the climb and fall durations.
+Patch WAVE to a tremolo VCA and FLAT to a scope. Mark UP, DOWN and FLOOR. Set SPEED to minimum, centre AMT and leave PACE unpatched. Sweep TOP from bottom to top. The model predicts about 0.916 s more at full brightness. Compare both FLAT widths and the climb and fall times. This is a prediction only.
 
 Core can move both rests from PACE with one signed depth. B gives them separate sources.
 
 All four lamps show manual positions in red. Watch FLAT to see either rest. SPEED shortens both rests clockwise. AMT at the click removes their CV movement.
 
-**Curation.** Shortlist the common pulse if long holds stay level and only the period changes with TOP.
+**Curation.** Shortlist the common pulse if long holds stay level and only the high rest and total period grow with TOP.
 
 ## Compare at equal scale
 

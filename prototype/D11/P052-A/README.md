@@ -10,6 +10,8 @@ Red STEP and CAP lamps track settings. LEAK shows the fraction of the stored lev
 
 **Curation.** Hold back. Opposite ±15% shot errors predict 98.175 mV of residue, above the proposed 80 mV limit. Recheck matching and floor undershoot before shortlisting.
 
+Compact cable clearance and insertion remain unverified. In front view the Ø4 mm leads from TRIG, SUB and CLEAR overlap the Ø10 mm plug outlines at ENV and LIMIT by 0.86 mm. Try the lower row first, then bow the upper leads outward from the face, clear of the boots. Reverse the insertion order and try removing each plug with the others connected. Reject the arrangement if a lead bears on a boot, hides a name or blocks a grip.
+
 ## Compare at equal scale
 
 Choose Compact at 7 HP. It saves 6 HP against Play and 7 HP against the earlier 14 HP sketch. One vertical reach links CAP to KNEE while STEP stays at the opposite edge. Play gives the ceiling hand more side room.
@@ -20,7 +22,7 @@ Choose Compact at 7 HP. It saves 6 HP against Play and 7 HP against the earlier 
 
 ### Compact · 7 HP
 
-Move from STEP across LEAK to CAP. Reach straight down the right edge for KNEE. SUB splits TRIG and CLEAR. Let TRIG / SUB / CLEAR drop between or outside the red nuts. Keep all leads below the dials.
+Move from STEP across LEAK to CAP. Reach straight down the right edge for KNEE. SUB splits TRIG and CLEAR. See the cable hold above.
 
 35.16 × 128.5 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 

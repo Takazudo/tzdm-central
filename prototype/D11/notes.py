@@ -49,7 +49,7 @@ NOTES = {
         "GAP sits immediately before TAIL.", "Reach through the longer HAND to GAP interval before returning to TAIL."),
     "P052-Core": (
         "Patch ENV to filter cutoff and LIMIT to a gate display. Give TRIG six 20 ms taps at 2 Hz, clear, then repeat at 10 Hz. Set STEP once and ease LEAK down until the faster phrase sounds brighter.",
-        "Core builds and clears one accent. Unlike B it tells you when you approach CAP without asking for a second register.",
+        "Core gives you ENV and a LIMIT gate near CAP. B keeps both outputs and adds MARK and HIGH to isolate the upper part of the accent.",
         "While taps repeat, lower CAP and roll KNEE wider. Reject any movement of STEP or a double count on one held input. Hold CLEAR at least 5 ms and release with TRIG low. Listen for a clean return.",
         "Try first for phrase dynamics if fast taps remain distinct and the ceiling holds.",
         "CLEAR is the right input.", "CLEAR is the second left socket."),
@@ -102,10 +102,10 @@ NOTES = {
         "Keep for cued phrases if held and late edges cannot bypass the pause.",
         "LIFT sits between GATE and BEND under WAIT.", "LIFT occupies the second side socket. BEND returns to the bottom beside ENV."),
     "P055-Core": (
-        "Patch WAVE to a tremolo VCA and FLAT to a scope. Mark UP and DOWN, set SPEED halfway and centre AMT. Raise TOP until the bright plateau gains a second. Compare the climb and fall durations.",
+        "Patch WAVE to a tremolo VCA and FLAT to a scope. Mark UP, DOWN and FLOOR. Set SPEED to minimum, centre AMT and leave PACE unpatched. Sweep TOP from bottom to top. The model predicts about 0.916 s more at full brightness. Compare both FLAT widths and the climb and fall times. This is a prediction only.",
         "Core can move both rests from PACE with one signed depth. B gives them separate sources.",
         "Raise TOP and FLOOR together with both outputs patched. Reject a moved ramp or a change in ramp time. FLAT should cover both rests. Try a small PACE input and return AMT to the click.",
-        "Shortlist the common pulse if long holds stay level and only the period changes with TOP.",
+        "Shortlist the common pulse if long holds stay level and only the high rest and total period grow with TOP.",
         "PACE feeds the right input.", "Trace PACE below RESET before crossing to AMT."),
     "P055-A": (
         "Send WAVE to a VCA and FLAT to a light. Set both rests long, centre AMT and tap NEXT during the high rest. Repeat at the floor. Each fresh cue should end just one rest.",

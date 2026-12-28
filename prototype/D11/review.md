@@ -25,6 +25,16 @@ The geometry tables give raw distances and thresholds. Subtract the second numbe
 * Use PTV09A-4025F-B104 (C5830005) for continuous controls and PTV09A-4225F-B103 (C5440403) for signed DEPTH and AMT. Only the latter have a centre mark and −/+. Allow Ø12 rotation and a 9 mm pinch radius. No small shafts are substituted. Keep the 28.7 mm minimum if a future version places a small pot below a track.
 * Use HOAUC HYCW-PJ301CM-146B (C56407603) and Dailywell 2MS1T1B1M2QES-5 (C908280) trial envelopes. Check washer seating and contact sense on real samples. A ±3.2 mm throw with 4.5 mm finger radius is an assumption. For P053-A/B and P054-A/B read the upper and lower states before moving the lever, then verify the intended electrical order against the C11 manifest. Never infer a contact from the drawn lever.
 
+## What a hanging lead can hide
+
+The drape and legend checks do not test cable depth against another plug. In front view a straight Ø4 mm lead needs 7 mm lateral separation from the centre of a Ø10 mm plug just to touch its outline. On Compact, P051-Core, P052-A and P052-B give 6.14 mm, leaving 0.86 mm of projected overlap. P051-A gives 5.94 mm and 1.06 mm of overlap. For example, the TAKE lead passes between HIT and BOW and intrudes into both outlines.
+
+The upper lead would have to pass in front of the lower boot. Its outward clearance, bend radius, insertion order and removal access are unresolved. The projected overlap does not specify how far out to bend the cable. Try both patch orders with the intended boots, all adjacent jacks occupied and no side load. Reopen the selection if either order blocks a plug or finger. Keep these four Compact choices conditional even when the grip and label screens pass.
+
+## Hearing the high rest
+
+For [P055-Core](../C11/P055-Core.md), the [nominal timer](../C11/engineering.md#p055) with SPEED at minimum and zero PACE contribution gives a high rest of −ln(1 − (3q + 10)/35) seconds, where q is the TOP voltage in volts. The 0 to 5 V sweep predicts 0.336 to 1.253 s, a difference of ln(25/10) ≈ 0.916 s before offsets and clock decisions. Keep FLOOR, UP and DOWN fixed and compare both FLAT intervals against WAVE. The longer interval should coincide with the high plateau. These figures are calculated. No timing has been measured.
+
 ## How to repeat the review
 
 From the root with the [pinned panel tools](../panel-tools/README.md), run the following.

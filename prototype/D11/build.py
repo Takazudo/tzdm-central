@@ -35,6 +35,29 @@ def alternate(key, points):
     return [dict(hp=7, parts=trial)]
 
 
+# The standard drape screen checks hands and labels. It cannot certify the
+# depth of the cable as it passes a lower plug. Keep these holds in the guide.
+CROSSINGS = {
+    "P051-Core": ("GATE and MOVE", "HIT, BOW and BOTH", "0.86"),
+    "P051-A": ("GATE, TAKE and MOVE", "HIT, BOW and BOTH", "1.06"),
+    "P052-A": ("TRIG, SUB and CLEAR", "ENV and LIMIT", "0.86"),
+    "P052-B": ("TRIG and CLEAR", "HIGH, ENV and LIMIT", "0.86"),
+}
+
+
+def cable_note(key, mode, leads):
+    if mode == "Play":
+        return f"Hang {' and '.join(leads[:2])} down the left. Take the foot row straight down."
+    if key in CROSSINGS:
+        upper, lower, overlap = CROSSINGS[key]
+        return (f"Compact cable clearance and insertion remain unverified. In front view the Ø4 mm leads "
+                f"from {upper} overlap the Ø10 mm plug outlines at {lower} by {overlap} mm. "
+                "Try the lower row first, then bow the upper leads outward from the face, clear of the boots. "
+                "Reverse the insertion order and try removing each plug with the others connected. "
+                "Reject the arrangement if a lead bears on a boot, hides a name or blocks a grip.")
+    return f"Let {' / '.join(leads)} drop between or outside the red nuts. Keep all leads below the dials."
+
+
 def study(circuit):
     key = circuit["key"]
     model, version = key.split("-")
@@ -52,9 +75,7 @@ def study(circuit):
             raise ValueError((key, mode, report.failures(), report.warnings))
         margins, files = render(circuit, hp, points, intent)
         leads = [p["control"][1:] for p in points if p["control"][0] == "i"]
-        cable = (f"Hang {' and '.join(leads[:2])} down the left. Take the foot row straight down."
-                 if mode == "Play" else
-                 f"Let {' / '.join(leads)} drop between or outside the red nuts. Keep all leads below the dials.")
+        cable = cable_note(key, mode, leads)
         layout = dict(id=mode, hp=hp, width_mm=widths.WIDTHS[hp], width_source=widths.source(hp),
                       height_mm=128.5, margins=margins, generator_errors=[], parts=points,
                       grouping=grouping+" "+location, reach=location+" "+test, cable_path=cable)
@@ -79,10 +100,12 @@ def study(circuit):
              patch, benefit, lamps, "**Curation.** "+advice, "## Compare at equal scale", reason,
              f"**Try both.** {test}", f"[Signal path and {len(circuit['controls'])} controls](../../C11/{key}.md) · "
              f"[Parts](../../C11/{key}-bom.md) · [Scale and inspection](../review.md)"]
+    if key in CROSSINGS:
+        lines.insert(lines.index("## Compare at equal scale"), layouts[0]["cable_path"])
     for layout in layouts:
         name = layout["id"]
         links = " · ".join(f"[{label}]({Path(layout[k]).name})" for k, label in VIEWS.items())
-        lines += [f"### {name} · {layout['hp']} HP", layout["grouping"]+" "+layout["cable_path"],
+        lines += [f"### {name} · {layout['hp']} HP", layout["grouping"]+" "+(layout["cable_path"] if key not in CROSSINGS or name=="Play" else "See the cable hold above."),
                   f"{layout['width_mm']} × 128.5 mm · {layout['width_source']}", links,
                   "Calculated limits in mm. Each entry gives the closest witness and actual / required.",
                   "| Screen | Limiting pair · mm |\n| --- | --- |\n"+"\n".join(

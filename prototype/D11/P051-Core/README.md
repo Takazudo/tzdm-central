@@ -10,6 +10,8 @@ RISE, HAND and TAIL glow red with their settings. Watch the two VCA control volt
 
 **Curation.** Shortlist the direct exchange if both voices fade to zero without a second attack.
 
+Compact cable clearance and insertion remain unverified. In front view the Ø4 mm leads from GATE and MOVE overlap the Ø10 mm plug outlines at HIT, BOW and BOTH by 0.86 mm. Try the lower row first, then bow the upper leads outward from the face, clear of the boots. Reverse the insertion order and try removing each plug with the others connected. Reject the arrangement if a lead bears on a boot, hides a name or blocks a grip.
+
 ## Compare at equal scale
 
 Choose Compact at 7 HP. It saves 6 HP against Play and 3 HP against the earlier 10 HP sketch. The short jump from HAND to DEPTH keeps one hand on the voice change. Choose Play for a tactile cue to the middle stroke.
@@ -20,7 +22,7 @@ Choose Compact at 7 HP. It saves 6 HP against Play and 3 HP against the earlier 
 
 ### Compact · 7 HP
 
-Read left to right from RISE through HAND to TAIL. Drop to SHAPE for the start point and DEPTH for movement. Use the offset lower DEPTH dial. Let GATE / MOVE drop between or outside the red nuts. Keep all leads below the dials.
+Read left to right from RISE through HAND to TAIL. Drop to SHAPE for the start point and DEPTH for movement. Use the offset lower DEPTH dial. See the cable hold above.
 
 35.16 × 128.5 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
