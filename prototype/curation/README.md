@@ -10,7 +10,7 @@ The widths are the reviewed Compact and Play alternatives. Use the first width f
 | --- | --- | --- | --- | --- |
 | [Drawn Cycle](../D06/P028-Core/README.md) | 14 / 20 | 53 / 1 | 173 | Trace one crest through heights 3–5. A false break in the row would turn a shape into two unrelated gestures. Check the SN74HC148DR candidate and trace the address at a binary carry. |
 | [Dwell Steps](../D01/P001-Core/README.md) | 10 / 16 | 51 / 0 | 97 | Give the first two levels the same height. Tap out 1, 2, 1, 4 clocks and move the last length after entry. A mid-step change would undermine the whole idea. |
-| [Moving Pass Window](../D08/P037-Core/README.md) | 8 / 9 | 28 / 0 | 29 | Bring the edges together with both modulation leads fitted. Mark the expected peak on the rejected path. One identity line still needs reconciliation, the SSI2164S-TU order route. |
+| [Moving Pass Window](../D08/P037-Core/README.md) | 8 / 9 | 28 / 0 | 29 | Cross LOW and HIGH with both modulation leads fitted. BAND fades and REST carries the dry signal minus BAND. At the shared corner frequency, the [proposed response](../C08/P037-Core.md) leaves 1/2 of the input amplitude at shallow SLOPE and 1/4 at steep SLOPE. One identity line still needs reconciliation, the SSI2164S-TU order route. |
 | [Fader Velocity](../D13/P061-Core/README.md) | 8 / 12 | 24 / 0 | 100 | Trace a slow rise and a fast fall, then mark the expected pulses. Start here because a single stroke tests position, speed and direction. Contact noise could imitate an attack. |
 | [Rank A](../D22/P106-A/README.md) | 14 / 20 | 46 / 0 | 121 | Reorder six cards behind a freeze cue, leaving twelve lane leads in place. Reveal the new order on a downbeat. A partial update or a lost trigger column would spoil the fill. |
 

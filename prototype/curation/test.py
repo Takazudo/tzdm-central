@@ -31,6 +31,28 @@ class Choices(unittest.TestCase):
             with self.assertRaises(ValueError):
                 editorial(self.names, rows)
 
+    def test_playing_advice(self):
+        reasons = {r["key"]: r["reason"] for r in self.data["decisions"]}
+        # Pin the gesture and signal distinctions at the public export boundary.
+        expected = {
+            "P018-Core": ("AMTA and AMTB", "fixed-duration trigger packets by hand"),
+            "P019-Core": ("WAIT fader", "EDIT unpatched", "DEPTH only scales EDIT"),
+            "P033-A": ("recording at SOURCE time the sparks", "GRAIN keeps the internal noise"),
+            "P037-Core": ("fade BAND", "dry signal minus BAND", "shared corner frequency",
+                          "half the input amplitude at shallow SLOPE", "a quarter at steep SLOPE"),
+            "P040-A": ("LINK changes the BOTTOM fader from negative threshold to makeup gain",
+                       "TOP takes over both limits"),
+        }
+        for key, details in expected.items():
+            with self.subTest(key=key):
+                for detail in details:
+                    self.assertIn(detail, reasons[key])
+        first = next(s for s in self.data["sets"] if s["id"] == "first")
+        advice = first["choices"]["P037-Core"]
+        self.assertIn("residual sound in BAND", advice)
+        self.assertIn("add REST at equal gain", advice)
+        self.assertNotIn("mute", (advice + reasons["P037-Core"]).lower())
+
     def test_sets(self):
         for change in (
             lambda s: s[0].update(hp=53),
