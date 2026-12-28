@@ -49,7 +49,110 @@ async function capture(name) {
       }));
   });
 }
+async function mobileDrawing() {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const session = await page.context().newCDPSession(page);
+  const send = (type, ...touchPoints) => session.send("Input.dispatchTouchEvent", { type, touchPoints });
+  const card = id => pv.locator(`[data-front="${id}"]`);
+  const wide = card("P002-Core-Play"), narrow = card("P004-Core-Compact");
+  const pan = wide.locator(".pv-drawing");
+  await page.goto(url + "?layouts=Both&size=8");
+  await wide.waitFor();
+  await ready();
+  await wide.evaluate(e => window.scrollBy(0, e.getBoundingClientRect().top - 65));
+  for (let i = 0; i < 3; i++) {
+    await send("touchStart", { x: 325, y: 340 });
+    for (const x of [260, 200, 130, 65]) await send("touchMove", { x, y: 340 });
+    await send("touchEnd");
+  }
+  await page.waitForFunction(() => {
+    const d = document.querySelector('[data-front="P002-Core-Play"] .pv-drawing');
+    return d.scrollLeft > 400 && d.scrollLeft + d.clientWidth >= d.scrollWidth - 1;
+  });
+  await capture("touch-wide");
+  const offset = await pan.evaluate(d => d.scrollLeft);
+  const top = await page.evaluate(() => scrollY);
+  await send("touchStart", { x: 190, y: 620 });
+  for (const y of [530, 450, 340, 210]) await send("touchMove", { x: 190, y });
+  await page.waitForFunction(start => scrollY > start + 150, top);
+  await send("touchCancel");
+  // Finish the long vertical trip without changing any horizontal position.
+  await narrow.evaluate(e => window.scrollBy(0, e.getBoundingClientRect().top - 65));
+  await capture("touch-narrow");
+  assert.equal(await pan.evaluate(d => d.scrollLeft), offset);
+  assert.equal(await pv.locator(".pv-stage").evaluate(s => s.scrollLeft), 0);
+  const box = await narrow.locator("img").boundingBox();
+  assert(box.x >= 0 && box.x < 60 && box.y < 844 && box.y + box.height > 0);
+  assert.equal(await narrow.locator(".pv-drawing").evaluate(d => d.scrollLeft), 0);
+  console.log("Wide pan", offset, "narrow image", box);
+  await session.detach();
+
+  for (const zoom of ["", "&zoom=2"]) {
+    await page.goto(url + "?q=P001&size=8" + zoom);
+    const button = figures.first().locator("button");
+    await button.waitFor();
+    await ready();
+    await button.evaluate(b => window.scrollBy(0, b.getBoundingClientRect().top - 65));
+    const list = await button.boundingBox();
+    assert.equal(list.width, 404);
+    const viewport = figures.first().locator(".pv-drawing");
+    await viewport.evaluate(d => { d.scrollLeft = 80; });
+    await capture("max-list");
+    await button.evaluate(b => b.focus({ preventScroll: true }));
+    await page.keyboard.press("Enter");
+    await byName("Return to results").first().waitFor();
+    await ready();
+    const focused = await button.boundingBox();
+    assert(focused.width > list.width && focused.height > list.height);
+    await capture("max-focus");
+    await byName("Return to results").first().tap();
+    await byName("Enlarge P001-Core-Compact").waitFor();
+    await page.waitForFunction(y => Math.abs(document.querySelector("[data-front] button").getBoundingClientRect().top - y) < 1, list.y);
+    assert.equal((await button.boundingBox()).width, list.width);
+    assert.equal(await viewport.evaluate(d => d.scrollLeft), 80);
+    console.log("List, focus, return", zoom || "default", list.width, focused.width, list.width);
+    assert.equal(await pv.locator('input[type="range"]').inputValue(), "8");
+  }
+}
+
+async function artworkRecovery() {
+  const failed = "P001-Core-Compact";
+  const image = "**/" + failed + "-visual_evidence.svg";
+  const first = figures.first();
+  for (const method of ["keyboard", "touch"]) {
+    const pending = Promise.withResolvers();
+    await page.route(image, async r => {
+      await pending.promise;
+      await r.fulfill({ status: 503, body: "" });
+    }, { times: 1 });
+    await page.goto(url + "?q=P001", { waitUntil: "domcontentloaded" });
+    await byName("Loading artwork for " + failed).waitFor();
+    assert.equal(await first.locator("svg:visible").count(), 0);
+    pending.resolve();
+    const retry = byName("Retry artwork for " + failed);
+    await retry.waitFor();
+    assert.equal(await first.locator("[data-part]:visible").count(), 0);
+    assert.equal(await first.locator("img:visible").count(), 0);
+    await pv.locator('input[name="jack"]').uncheck();
+    assert.equal(await first.locator("svg:visible").count(), 0);
+    await retry.scrollIntoViewIfNeeded();
+    if (captures) await page.screenshot({ path: captures + "/unavailable.png" });
+    if (method === "keyboard") await retry.press("Enter");
+    else await retry.tap();
+    await byName("Enlarge " + failed).waitFor();
+    await ready();
+    assert.equal(await first.locator("[data-layer=jack] [data-part]:visible").count(), 0);
+    assert(await first.locator("[data-layer=slider] [data-part]:visible").count() > 0);
+    await byName("Show all").click();
+    assert.equal(await first.locator("[data-part]:visible").count(), 13);
+    await first.evaluate(e => window.scrollBy(0, e.getBoundingClientRect().top - 65));
+    await capture("recovered");
+  }
+}
+
 try {
+  await mobileDrawing();
+  await artworkRecovery();
   for (const colorScheme of ["light", "dark"]) for (const width of [390, 800, 801, 1440]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
     await page.emulateMedia({ colorScheme });

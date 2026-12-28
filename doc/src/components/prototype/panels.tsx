@@ -1,6 +1,6 @@
 "use client";
 
-import { For, getScope, signal, type Signal } from "@takazudo/zfb/zudo-react";
+import { computed, For, getScope, signal, type Signal } from "@takazudo/zfb/zudo-react";
 import { Hardware, LAYERS } from "../panel-viewer";
 import { base, data, get, type Layout } from "./data";
 import { button, el } from "./dom";
@@ -32,12 +32,32 @@ function picture({ row, front, id, focused }: Card, toggle: () => void) {
   const version = row.key.slice(5);
   const file = id + "-visual_evidence.svg";
   const href = base + study.toLowerCase() + "/?variant=" + version + "&layout=" + front.layout;
+  const art = signal<"loading" | "ready" | "failed">("loading");
+  const label = computed(() => {
+    if (art.value === "failed") return "Retry artwork for " + id;
+    if (art.value === "loading") return "Loading artwork for " + id;
+    return focused ? "Return to results" : "Enlarge " + id;
+  });
+  function open(button: HTMLButtonElement) {
+    if (art.value === "ready") toggle();
+    else if (art.value === "failed") {
+      art.value = "loading";
+      button.querySelector("img")!.src = data + file;
+    }
+  }
   return (
     <figure class="pv-panel" data-front={id} style={`--pv-w: ${front.w}; --pv-h: ${front.h}`}>
-      <button type="button" aria-label={focused ? "Return to results" : "Enlarge " + id} on:click={toggle}>
-        <img src={data + file} alt={id + " bare panel"} />
-        <Hardware panel={{ ...front, parts }} />
-      </button>
+      <div class="pv-drawing">
+        <button type="button" data-art={art} aria-label={label}
+          aria-disabled={computed(() => art.value === "loading")}
+          on:click={event => open(event.currentTarget)}>
+          <img src={data + file} alt={id + " bare panel"}
+            on:load={() => { art.value = "ready"; }}
+            on:error={() => { art.value = "failed"; }} />
+          <Hardware panel={{ ...front, parts }} />
+          {computed(() => art.value === "failed" ? "Artwork unavailable. Retry" : "")}
+        </button>
+      </div>
       <figcaption>
         <strong>{study} · {row.name}</strong>
         {version} · {front.layout} · {front.hp} HP
@@ -107,6 +127,7 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
   let page = 1;
   let focus = "";
   let scroll: number | undefined;
+  const pans = new Map<string, number>();
   function change(values: Record<string, string>, replace = false, reset = false) {
     const url = new URL(location.href);
     if (reset) url.search = "";
@@ -122,15 +143,18 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
   }
   function move(delta: number) {
     change({ page: String(page + delta) });
-    stage.scrollLeft = 0;
     requestAnimationFrame(() => {
       stage.querySelector("button")?.focus({ preventScroll: true });
       stage.scrollIntoView({ block: "start" });
     });
   }
   function toggle(id: string) {
-    if (!focus) scroll = window.scrollY;
-    change({ front: focus ? "" : id });
+    if (focus) return change({ front: "" });
+    const listSize = Number(size.value);
+    const zoom = Number(new URLSearchParams(location.search).get("zoom") ?? 6);
+    // A previous manual zoom can be smaller than the current list.
+    const initial = zoom > listSize ? zoom : Math.max(6, listSize * 1.25);
+    change({ front: id, zoom: initial.toFixed(1) });
   }
   function draw() {
     const params = new URLSearchParams(location.search);
@@ -154,6 +178,13 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
     const list = matches.slice(start, start + limit);
     const selected = list.find(item => item.id === params.get("front"));
     const old = focus;
+    if (!old && selected) {
+      scroll = window.scrollY;
+      pans.clear();
+      for (const drawing of stage.querySelectorAll<HTMLElement>(".pv-drawing")) {
+        if (drawing.scrollLeft) pans.set(drawing.parentElement!.dataset.front!, drawing.scrollLeft);
+      }
+    }
     focus = selected?.id ?? "";
     bottom.hidden = previous.hidden = next.hidden = !!focus || pages === 1;
     prevPage.disabled = previous.disabled = page === 1;
@@ -173,6 +204,11 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
       visible.value = shown;
     }
     if (old !== focus && (focus || !filters.contains(document.activeElement))) requestAnimationFrame(() => {
+      if (!focus) {
+        for (const drawing of stage.querySelectorAll<HTMLElement>(".pv-drawing")) {
+          drawing.scrollLeft = pans.get(drawing.parentElement!.dataset.front!) ?? 0;
+        }
+      }
       const target = stage.querySelector<HTMLButtonElement>(`[data-front="${focus || old}"] button`);
       target?.focus({ preventScroll: true });
       if (focus) stage.scrollIntoView({ block: "start" });
