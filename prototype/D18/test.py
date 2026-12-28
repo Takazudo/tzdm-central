@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 
 from prototype.shared.designs import check_design
 from .build import ROOT, circuits
-from .fronts import adapter, ladder, panel
+from .fronts import adapter, ladder, panel, widths
 from .notes import NOTES
 
 
@@ -69,3 +69,16 @@ if __name__ == "__main__":
     total = sum(audit(c, d, interfaces[c["key"]]) for c, d in zip(circuits(), designs, strict=True))
     assert total == 144
     print("15 comparisons, 144 fitted front controls, 30 placement sets, 120 linked views. Hardware NOT RUN.")
+    # Cross-check the other topology through the preferred width and below it.
+    # A first physical screen is weaker than a generator and visual pass.
+    for c, d in zip(circuits(), designs, strict=True):
+        hp, p, t = panel(c["key"], True)
+        floor = json.loads((ROOT / d["width_history"]).read_text())["lower_hp"]
+        passing = []
+        for n in range(floor, hp):
+            reduced = [dict(x, x=round(x["x"] * widths.WIDTHS[n] / widths.WIDTHS[hp], 4)) for x in p]
+            report = adapter.diagnose(c, n, reduced, t)
+            if not report.failures() and not report.warnings:
+                passing.append(n)
+        assert all(n > d["layouts"][0]["hp"] for n in passing)
+        print(c["key"], "additional Play pitches clearing initial screen (HP)", passing)
