@@ -26,6 +26,11 @@ locks=[
 total=Counter()
 regulated=set()
 states=0
+orders={
+    "C137714": ("component-yageo-rc-l-resistors","src-rc0603fr-07499rl-jlcpcb"),
+    "C107054": ("component-yageo-cc0603-capacitors","src-cc0603jrnpo9bn561-jlcpcb"),
+}
+verified=0
 for (key,row),lock in zip(rows.items(),locks):
     p=row["population"]
     slots=p["channels"]
@@ -42,7 +47,8 @@ for (key,row),lock in zip(rows.items(),locks):
             if not target.startswith("https://"):assert (ROOT/target.split("#")[0]).is_file(),target
     lines={n:l for l in p["lines"] for n in l["instances"]}
     with (ROOT/(key+".csv")).open() as f:
-        assert Counter(r["instance"] for r in csv.DictReader(f))==Counter(lines.keys())==Counter(unique.keys())
+        expanded=list(csv.DictReader(f))
+        assert Counter(r["instance"] for r in expanded)==Counter(lines.keys())==Counter(unique.keys())
     assert {c["instance"] for c in manifest[key]}=={k for k,n in unique.items() if n["kind"]=="front"}
     assert {n["instance"] for n in slots}=={i for i,n in unique.items() if n["kind"]=="ic"}
     bypass=set()
@@ -91,12 +97,25 @@ for (key,row),lock in zip(rows.items(),locks):
         assert not preload and "Minimum regulator load" not in electrical
     # 2164 current inputs, one stability branch per live cell only.
     live=sum(len(c["used"]) for c in slots if lines[c["instance"]]["mpn"]=="SSI2164S-TU")
-    for code in ("C137714","C107054"):
-        assert sum(l["order_code"]==code for l in lines.values())==live
+    for code,(owner,source_id) in orders.items():
+        sources=json.loads((ROOT.parents[1]/".claude/skills"/owner/"sources.json").read_text())["sources"]
+        record,=(s for s in sources if s["source_id"]==source_id)
+        order,=(s for s in row["sources"] if s["authority"]=="supplier" and "order_code="+code in s["conditions"])
+        assert order["id"]==source_id and order["url"]==record["authoritative_url"]
+        assert order["locator"]==record["locator"] and order["revision"]==record["revision"]
+        assert order["date"]==record["retrieval_date"] and order["verdict"]=="CONFIRMED - distributor identity only"
+        assert order["url"] in (ROOT/"engineering.md").read_text()
+        fitted=[l for l in lines.values() if l["order_code"]==code]
+        assert len(fitted)==live and all(l["supplier"]=="JLCPCB" and source_id in l["evidence"] for l in fitted)
+        exported=[r for r in expanded if r["order_code"]==code]
+        assert len(exported)==live and all(r["supplier"]=="JLCPCB" and source_id in r["evidence"] for r in exported)
+        verified+=1
     assert live==[4,4,4,4,4,4,4,5,5,9,9,9,6,6,6][list(rows).index(key)]
     total.update(dict(instances=p["fitted"],packages=len(slots),used=counts[2],parked=counts[3],
                       pairs=counts[4],groups=len(p["lines"])))
 assert regulated=={"P081-B"}|{"P0"+str(n)+"-"+v for n in (82,83,85) for v in ("Core","A","B")}
+assert verified==30
+print("PASS",verified,"selected supplier references with matching BOM and CSV entries")
 assert total["instances"]==3346 and total["groups"]==2644
 assert 4.75-.010*51*1.02 > 4.2  # 10 µA total high-state sink including feedback
 assert 5.25/(51*.98)<.11
