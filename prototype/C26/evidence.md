@@ -36,6 +36,20 @@ Fit **one** rear YAGEO RC0603FR-074K7L, C99782, from logic.ic output pin 1 to gr
 
 [Candidate identities](components.json) supplement the [reviewed register](../circuit-tools/candidates.json). Source dates in each CSV belong to the individual claims. The central rules list is empty. The inventory is manual and records no placement proof. Compare the following read-only module revisions from [usage](../../catalog/usage.json). These are design precedents only.
 
+### Project identity citations
+
+[Catalog usage](../../catalog/usage.json) pins `tzdm-ar` at `dd86868c7ba8e03e56fef7b8ef21479731575e82`. Its [publication selection](https://github.com/Takazudo/tzdm-ar/blob/dd86868c7ba8e03e56fef7b8ef21479731575e82/circuit/publication/selection.json) selects all three records and permits links to their project sources. Those sources cite the same earlier [attack-release envelope specification](https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py), retrieved 2026-12-23. Its SHA-256 is `73ef7ae44ea9078b0143dc103bf2abd23511affa2838359847755e617b159ca0`.
+
+| Citation | Selected record | Linkable source | Texas Instruments entry in `LINES` |
+| --- | --- | --- | --- |
+| owner-C2673384 | rec-tmux6112pwr | src-tmux6112pwr-project | switch · TMUX6112PWR · TSSOP-16 (PW) |
+| owner-C132995 | rec-sn74hc132pwr | src-sn74hc132pwr-project | nand · SN74HC132PWR · TSSOP-14 (PW) |
+| owner-C6761 | rec-sn74hc74pwr | src-sn74hc74pwr-project | flipflop · SN74HC74PWR · TSSOP-14 (PW) |
+
+These citations establish project identity only. All three remain **NEEDS BENCH** in C26. Manufacturer limits, sourcing, assembly and physical qualification remain separate. Run `python3 prototype/C26/projection_test.py` on the integration tree to check public links and suppression before panel work.
+
+### Operating conditions
+
 | Source and condition | Reuse and boundary |
 | --- | --- |
 | [ar](https://github.com/Takazudo/tzdm-ar/blob/dd86868c7ba8e03e56fef7b8ef21479731575e82/hardware/shared/gen/spec.py) logic and channel tuples | Preserve HC132 NAND, HC74 /CLR,D,CLK,/PRE,Q,/Q and TMUX S/SEL/D pin orders. The seven-address asynchronous reload and delayed strobe need new corner tests. |
