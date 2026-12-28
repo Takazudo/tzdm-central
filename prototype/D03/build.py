@@ -100,7 +100,7 @@ def build(check):
         index.append(f"| [{key}]({record['comparison']}) | {count} | **{narrow}** | {wide} | {old-narrow} | "
                      f"{number(maps[0]['reach'])} | {number(maps[1]['reach'])} |")
         page = [f"# {NAMES[model]} · {change}", "", "**Proposal on physical hold. All hand and bench tests unrun.**",
-                "", gesture, "", LIGHT[model], "", advice, "", "## Compare the same patch", "",
+                "", gesture, "", LIGHT[model], "", "**Curation.** "+advice, "", "## Compare the same patch", "",
                 f"Prefer Compact at {narrow} HP. "+reason.split(". ")[0]+".", "",
                 "**Try on both fronts.** "+reject, ""]
         for layout in layouts:

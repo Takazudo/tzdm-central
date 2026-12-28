@@ -6,7 +6,7 @@ Patch SOFT to a quiet drum and HIT to a loud one. Reset and clock fifteen beats 
 
 The four lamps indicate weights, fading near zero. A bright track can be silent for several beats. Watch ACC to see which terms are contributing.
 
-Pick B when single divisions deserve a second voice. Core leaves these beats silent. Keep at least 150 mV between the two settings when testing the reversed window.
+**Curation.** Pick B when single divisions deserve a second voice. Core leaves these beats silent. Keep at least 150 mV between the two settings when testing the reversed window.
 
 ## Compare the same patch
 

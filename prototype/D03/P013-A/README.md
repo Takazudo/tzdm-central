@@ -6,7 +6,7 @@ Drive four drums and patch VALUE to filter cutoff. Set RANGE near 100 ms and del
 
 The four red lamps follow slider positions and dim near zero. Use the drum strikes to judge order. No lamp confirms that a voice has fired.
 
-Consider A for a melody shaped by strike order. Defer timing-critical use. FOUR should win an exact tie with THREE. At 50 ns spacing the circuit model still selects an earlier voice in 26 of 60 orders. Every distinct last event remains required.
+**Curation.** Consider A for a melody shaped by strike order. Defer timing-critical use. FOUR should win an exact tie with THREE. At 50 ns spacing the circuit model still selects an earlier voice in 26 of 60 orders. Every distinct last event remains required.
 
 ## Compare the same patch
 

@@ -6,7 +6,7 @@ Send COPY to a rim and CUT to a contrasting tick. Set CEIL high, raise SCALE ful
 
 FIRST lights with its setting. SCALE lights with the selected duration times wiper fraction. A short source can make a high setting look dim.
 
-Choose A to play the silence left by the preceding note. Core sustains the borrowed gate instead. Leave REST settled across loading to avoid an ambiguous mode.
+**Curation.** Choose A to play the silence left by the preceding note. Core sustains the borrowed gate instead. Leave REST settled across loading to avoid an ambiguous mode.
 
 ## Compare the same patch
 

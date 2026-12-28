@@ -6,7 +6,7 @@ Send COPY to a voice and CHANGE to a bipolar accent input. Set CEIL high. With G
 
 FIRST lights with its setting. SCALE lights with the selected duration times wiper fraction. A short source can make a high setting look dim.
 
-Choose B to accent a jump in length even when Core would play the same final width. The first reading subtracts zero. Ignore the brief transfer through zero at release.
+**Curation.** Choose B to accent a jump in length even when Core would play the same final width. The first reading subtracts zero. Ignore the brief transfer through zero at release.
 
 ## Compare the same patch
 

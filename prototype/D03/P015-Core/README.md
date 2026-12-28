@@ -6,7 +6,7 @@ Reset, clock CLK and number beats from one. Send BASE to a click, HIT to a drum 
 
 The four lamps indicate weights, fading near zero. A bright track can be silent for several beats. Watch ACC to see which terms are contributing.
 
-Pick Core to hear coincidences over a repeating 210-beat cycle. Keep the sum at least 75 mV from the trip point for a clear comparison. A move during settling can land on either decision.
+**Curation.** Pick Core to hear coincidences over a repeating 210-beat cycle. Keep the sum at least 75 mV from the trip point for a clear comparison. A move during settling can land on either decision.
 
 ## Compare the same patch
 

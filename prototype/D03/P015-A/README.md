@@ -6,7 +6,7 @@ Use equal full weights with THRESH at 1.875 V. Patch BASE to a click and HIT to 
 
 The four lamps indicate weights, fading near zero. A bright track can be silent for several beats. Watch ACC to see which terms are contributing.
 
-Choose A to roll the slow accents over an unchanged two and three. The skipped phase does not make an intermediate strike. Leave time to distinguish a queued request from the clock edge.
+**Curation.** Choose A to roll the slow accents over an unchanged two and three. The skipped phase does not make an intermediate strike. Leave time to distinguish a queued request from the clock edge.
 
 ## Compare the same patch
 

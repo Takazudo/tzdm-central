@@ -6,7 +6,7 @@ Set RATE near centre and hold RESET for a second. Send 4 Hz to REF, LOCAL to a h
 
 RATE glows with its setting. The INERT lamp means TRACK even at the foot and goes dark in HOLD. Check capture by comparing the clocks.
 
-Start with Core to hear the return to a single beat without A’s octave choice. Allow up to 15 seconds to settle. The tuning extremes may stall.
+**Curation.** Start with Core to hear the return to a single beat without A’s octave choice. Allow up to 15 seconds to settle. The tuning extremes may stall.
 
 ## Compare the same patch
 

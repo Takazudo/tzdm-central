@@ -6,7 +6,7 @@ With RATE central and RESET held for one second, set DOUBLE to TWO and let the s
 
 RATE glows with its setting. The INERT lamp means TRACK even at the foot and goes dark in HOLD. Check capture by comparing the clocks.
 
-Choose A for double-time with the original beat still available. A live ratio change risks a false edge. Verify the higher tuning range before depending on it.
+**Curation.** Choose A for double-time with the original beat still available. A live ratio change risks a false edge. Verify the higher tuning range before depending on it.
 
 ## Compare the same patch
 

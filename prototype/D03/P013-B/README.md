@@ -6,7 +6,7 @@ Set RANGE to 100 ms and DLY2 to one quarter. Drive MIRROR on alternate strikes, 
 
 The four red lamps follow slider positions and dim near zero. Use the drum strikes to judge order. No lamp confirms that a voice has fired.
 
-Choose B for a reversible fill while keeping Core’s four settings intact. The gate direction is captured but the faders remain live. Test both extremes for lost crossings.
+**Curation.** Choose B for a reversible fill while keeping Core’s four settings intact. The gate direction is captured but the faders remain live. Test both extremes for lost crossings.
 
 ## Compare the same patch
 

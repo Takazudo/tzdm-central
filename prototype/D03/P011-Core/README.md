@@ -6,7 +6,7 @@ Send DOWN to a kick and UP to a rim. Set RATE to two beats a second. Leave MOVE 
 
 Read the red faders as settings. They dim near the foot. Listen to the drums for the actual offset after modulation and limiting.
 
-Choose Core to rehearse a repeatable two-hit feel before introducing A’s alternation. A late edit can miss the sampling window. Listen through the next cycle before correcting.
+**Curation.** Choose Core to rehearse a repeatable two-hit feel before introducing A’s alternation. A late edit can miss the sampling window. Listen through the next cycle before correcting.
 
 ## Compare the same patch
 

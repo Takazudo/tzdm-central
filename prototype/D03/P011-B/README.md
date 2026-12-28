@@ -6,7 +6,7 @@ Clock SYNC at 400 ms, send DOWN and UP to separate drums and RAMP to a filter. S
 
 Read the red faders as settings. They dim near the foot. Listen to the drums for the actual offset after modulation and limiting.
 
-Choose B over the free pair to borrow a drummer’s preceding interval. A connected silent clock can leave the ramp at maximum. RATE only sets the unpatched speed.
+**Curation.** Choose B over the free pair to borrow a drummer’s preceding interval. A connected silent clock can leave the ramp at maximum. RATE only sets the unpatched speed.
 
 ## Compare the same patch
 

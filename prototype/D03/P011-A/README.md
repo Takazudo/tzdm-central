@@ -6,7 +6,7 @@ Patch DOWN to a low drum and UP to a snare. At 2 Hz put LATE and EVEN halfway, f
 
 Read the red faders as settings. They dim near the foot. Listen to the drums for the actual offset after modulation and limiting.
 
-Pick A when two consecutive bars need opposite answers to the same modulation. Core moves both alike. Check the handoff between sampling and the parity change.
+**Curation.** Pick A when two consecutive bars need opposite answers to the same modulation. Core moves both alike. Check the handoff between sampling and the parity change.
 
 ## Compare the same patch
 

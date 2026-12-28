@@ -6,7 +6,7 @@ Centre RATE and TOL, reset for a second, then send a 4 Hz pulse to REF. Clock a 
 
 RATE glows with its setting. The INERT lamp means TRACK even at the foot and goes dark in HOLD. Check capture by comparing the clocks.
 
-Pick B for a visible entrance cue instead of judging Core by ear. Zero tolerance is unreliable and loss of both clocks can leave history stale. Reset before counting again.
+**Curation.** Pick B for a visible entrance cue instead of judging Core by ear. Zero tolerance is unreliable and loss of both clocks can leave history stale. Reset before counting again.
 
 ## Compare the same patch
 

@@ -6,7 +6,7 @@ Patch GATE from a sequence of 40, 120 and 80 ms notes 300 ms apart. Set FIRST to
 
 FIRST lights with its setting. SCALE lights with the selected duration times wiper fraction. A short source can make a high setting look dim.
 
-Choose Core for articulation one note behind the fingers. Raising CEIL after recording has stopped cannot lengthen that note. Leave at least 5 ms high and 5 ms low for the handoff.
+**Curation.** Choose Core for articulation one note behind the fingers. Raising CEIL after recording has stopped cannot lengthen that note. Leave at least 5 ms high and 5 ms low for the handoff.
 
 ## Compare the same patch
 

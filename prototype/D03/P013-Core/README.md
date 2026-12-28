@@ -6,7 +6,7 @@ Cable ONE through FOUR to four distinct drums and END to a cue. With RANGE near 
 
 The four red lamps follow slider positions and dim near zero. Use the drum strikes to judge order. No lamp confirms that a voice has fired.
 
-Keep Core for a readable flam without A’s pitch settings. An interrupted stroke must retire its old completion flag before the next END.
+**Curation.** Keep Core for a readable flam without A’s pitch settings. An interrupted stroke must retire its old completion flag before the next END.
 
 ## Compare the same patch
 
