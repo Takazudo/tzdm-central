@@ -16,7 +16,7 @@ Repeat high in the range to expose extra plateaux. After RESET goes low then hig
 
 ## Compare both arrangements
 
-Patch the two monitors and WRITE. Skim H1–H6, then isolate H4 while moving MARK from three to four. Hold H4 and roll EDGE. Reject a moved neighbour or ambiguous slot.
+Patch DRAW, RAMP and WRITE. Skim H1–H6. Hold H4 at each stop while turning MARK from slot three to four and back. Hold H4 and roll EDGE. Reject a moved neighbour or ambiguous slot.
 
 Prefer Compact at 14 HP. It saves 6 HP against Play and 4 HP against the 18 HP sketch. The uniform six-cap run clears both grips at the middle seam.
 
@@ -26,7 +26,7 @@ Prefer Compact at 14 HP. It saves 6 HP against Play and 4 HP against the 18 HP s
 
 ### Compact · 14 HP
 
-Read the whole contour left to right above a single cable row. PITCH and RESET start that row, RAMP and DRAW finish it. The staggered dials place MARK above H4.
+Read the whole contour left to right above a single cable row. PITCH and RESET start that row, RAMP and DRAW finish it. The staggered dials place MARK above H4. H4 and MARK span 55.32 mm at opposite stops, leaving 49.68 mm within the proposed 105 mm reach.
 
 Trace top to bottom, left to right within a row (PITCH / RESET / WRITE / RAMP / DRAW). Let cords fall straight. Repeat with bent leads in reverse insertion order.
 
@@ -36,7 +36,7 @@ Trace top to bottom, left to right within a row (PITCH / RESET / WRITE / RAMP / 
 
 ### Play · 20 HP
 
-Run every cord down the left. Reach from below to the wider six-point bank and turn EDGE from above with the other hand. Find MARK between the fine dial and bandwidth.
+Run every cord down the left. Reach from below to the wider six-point bank and turn EDGE from above with the other hand. Find MARK between the fine dial and bandwidth. H4 and MARK span 68.66 mm at opposite stops, leaving 36.34 mm within the proposed 105 mm reach.
 
 Trace top to bottom, left to right within a row (PITCH → RESET → WRITE → RAMP → DRAW). Let cords fall straight. Repeat with bent leads in reverse insertion order.
 
@@ -64,7 +64,7 @@ Actual / required in mm. Span reports room left within the 105 mm reach. Feature
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | bTUNE / kFREQ · 0.405434 / 0.1 | kEDGE / kMARK · 1.8 / 0.1 |
 | screw | kEDGE / M3-1 · 12 / 0.05 | kEDGE / M3-1 · 6 / 0.05 |
-| span | sH4 / kEDGE · 51.7228 / 0 | sH4 / kEDGE · 31.4851 / 0 |
+| span | sH4 / kMARK · 49.6781 / 0 | sH4 / kEDGE · 31.4851 / 0 |
 | strip | M3 / rail · 2.515 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 54.8 / 12 | jack shoulders · 90 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

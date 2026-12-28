@@ -46,6 +46,23 @@ def measure(m):
     return f"{m['pair']} · {m['actual_mm']:g} / {m['required_mm']:g}"
 
 
+def paired_reach(circuit, layout):
+    # The summary reports only the most distant pair. Check the added hand
+    # movement separately even when another stroke sets the overall limit.
+    pair = {"P027-B": ["sLENGTH", "tODD"], "P028-B": ["sH4", "kMARK"]}.get(circuit["key"])
+    if circuit["key"].startswith("P029-"):
+        pair = ["tX3", "sGLIDE"]
+    if not pair:
+        return ""
+    hp, points, study = panel(circuit["key"], layout["id"] == "Play")
+    require(pair in study["pairs"], f"{circuit['key']} missing {pair}")
+    report = adapter.diagnose(circuit, hp, points, dict(study, pairs=[pair]))
+    room = report.limits["span"]["actual_mm"]
+    require(room >= 0, f"{circuit['key']} excessive span")
+    return (f"{pair[0][1:]} and {pair[1][1:]} span {105-room:.2f} mm at opposite stops, "
+            f"leaving {room:.2f} mm within the proposed 105 mm reach.")
+
+
 def describe(circuit, design):
     from .notes import FAMILIES, SCORES
     key = circuit["key"]
@@ -88,9 +105,11 @@ def describe(circuit, design):
         cable = (f"Trace top to bottom, left to right within a row ({chain}). "
                  "Let cords fall straight. Repeat with bent leads in reverse insertion order.")
         grouping = group+" "+extra
-        layout.update(grouping=grouping, cable_path=cable, reach=grouping+" "+reject)
+        span = paired_reach(circuit, layout)
+        layout.update(grouping=grouping, cable_path=cable, reach=(span or grouping)+" "+reject)
         links = " · ".join(f"[{label}]({Path(layout[v]).name})" for v, label in VIEWS.items())
-        body += [f"### {layout['id']} · {layout['hp']} HP", "", grouping, "", cable, "",
+        body += [f"### {layout['id']} · {layout['hp']} HP", "",
+                 (grouping+" "+span).strip(), "", cable, "",
                  f"{layout['width_mm']} × 128.5 mm · {layout['width_source']}", "", links, ""]
         tables.append({m["check"]: measure(m) for m in layout["margins"]})
     body += ["## Closest approaches", "",

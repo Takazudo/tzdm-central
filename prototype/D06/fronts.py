@@ -14,7 +14,7 @@ def panel(key, play=False):
     hp = {26: (10 if a else 9, 16 if b else 14),
           27: (9 if b else 8, 14 if b else 13),
           28: (14, 20),
-          29: (10, 14),
+          29: (8 if a else 7, 14),
           30: (11 if b else 10, 16)}[n][play]
     w = widths.WIDTHS[hp]
     parts, offsets, paths = [], [], []
@@ -99,6 +99,8 @@ def panel(key, play=False):
         if a:
             paths.append(["iINSERT", "path", "oBURST"])
         pairs = [["sLENGTH", "sATTACK"], ["sVOWEL", "sLENGTH"]]
+        if b:
+            pairs.append(["sLENGTH", "tODD"])
         paths += [["iV-CV", "sVOWEL", "path", "oBURST"],
                   ["iL-CV", "sLENGTH", "path", "time", "path", "oBURST"],
                   ["sATTACK", "path", "oBURST"]]
@@ -125,6 +127,8 @@ def panel(key, play=False):
             put("kMARK", w-29 if play else 44.1, 21, "Replace")
             paths.append(["iWRITE", "kMARK", "path", "kEDGE", "oDRAW"])
         pairs = [["sH3", "sH4"], ["sH4", "sH5"], ["sH4", "kEDGE"]]
+        if b:
+            pairs.append(["sH4", "kMARK"])
         paths += [[x, "path", "kEDGE", "oDRAW"] for x in bank]
         paths.append(["iRESET", "time", "path", "oRAMP"])
     elif n == 29:
@@ -137,10 +141,21 @@ def panel(key, play=False):
             put("tX3", 23, 56, "Division")
             row(bank, 36, w-7, 76, "Chase")
         else:
-            row(["kCENTER", "kRANGE"], 21, 41, 21, "Capture")
-            put("tX3", 5.5, 21, "Division")
-            row(bank, 8, w-8, 58, "Chase")
-            sockets(outs, inputs)
+            # Drop the lever below CENTER and leave room for the upper GLIDE stop.
+            put("kCENTER", 15.55 if a else 10.8, 16 if a else 15.6, "Capture")
+            put("kRANGE", 31 if a else 25.9, 26.6 if a else 26.7, "Capture")
+            put("tX3", 5 if a else 4.8, 28.9 if a else 33.3, "Division")
+            inset = 7.3 if a else 6.3
+            row(bank, inset, w-inset, 58 if a else 62, "Chase")
+            # The three monitor leads must miss AUDIO, G-CV and the extra HOLD name.
+            monitor_y = 92 if a else 94
+            put("oTRACK", 5.2, monitor_y, "Upper patch")
+            put("oERROR", 18.4, monitor_y, "Upper patch")
+            put("oMIX", 29.1 if a else 29.8, monitor_y, "Upper patch")
+            put("iAUDIO", 11.8, 110, "Lower patch")
+            put("iG-CV", 23.7 if a else 24.1, 110, "Lower patch")
+            if a:
+                put("iHOLD", 35.1, 110, "Lower patch")
         pairs = [["tX3", "sGLIDE"], ["sBLEND", "sFOLD" if b else "sGLIDE"]]
         paths += [["iAUDIO", "path", "time", "path", "oTRACK"],
                   ["iAUDIO", "sBLEND", "path", "oMIX"],

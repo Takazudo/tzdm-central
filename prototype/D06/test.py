@@ -1,6 +1,7 @@
 """Run individual drawing checks before the mandatory whole-group gate."""
 from collections import Counter
 from importlib import import_module
+from math import hypot
 
 from prototype.shared.contract import decode, require, unique
 from prototype.shared.groups import artifacts
@@ -34,6 +35,24 @@ def front(circuit, interfaces):
     return controls
 
 
+def check_gesture(key, layout, study):
+    if key.startswith("P029-"):
+        expected = (8 if key == "P029-A" else 7) if layout["id"] == "Compact" else 14
+        require(layout["hp"] == expected and ["tX3", "sGLIDE"] in study["pairs"],
+                f"{key} division during glide")
+    # Independently check the two extension gestures, including the Play
+    # layout where EDGE still sets the maximum H4 span.
+    if key not in ("P027-B", "P028-B"):
+        return
+    a, b, throw = ("sLENGTH", "tODD", 3.2) if key == "P027-B" else ("sH4", "kMARK", 0)
+    require([a, b] in study["pairs"], f"{key} missing hand test")
+    parts = {p["control"]: p for p in layout["parts"]}
+    x, y = parts[a], parts[b]
+    far = hypot(x["x"]-y["x"], abs(x["y"]-y["y"])+15.25+throw)
+    require(far <= 105 and f"{a[1:]} and {b[1:]} span {far:.2f} mm" in layout["reach"] and
+            f"leaving {105-far:.2f} mm" in layout["reach"], f"{key} paired span")
+
+
 def check(circuit, design, controls):
     key = design["key"]
     artifacts(ROOT, design)
@@ -47,6 +66,7 @@ def check(circuit, design, controls):
         require(design[field] in guide, f"{key} {field}")
     for layout in design["layouts"]:
         name = layout["id"]
+        check_gesture(key, layout, study[name])
         hp, points, intent = panel(key, name == "Play")
         require((hp, points, intent) == (layout["hp"], layout["parts"], study[name]), key)
         require(layout["grouping"] in guide and layout["cable_path"] in guide, key)

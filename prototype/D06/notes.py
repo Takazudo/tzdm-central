@@ -22,7 +22,7 @@ FAMILIES = {
         "Repeat high in the range to expose extra plateaux. After RESET goes low then high, ignore the incomplete interval and judge the next full scan."),
     "P029": (
         "Harmonic Lock", (14, 10, 14),
-        "Read the division switch at the left of CENTER and RANGE. GLIDE starts directly below the switch. Monitor leads exit above the source row.",
+        "Set CENTER at the top, then reach down and right for RANGE. Flip X3 from the left as the other hand lowers GLIDE. Monitor leads exit above the source row.",
         "Find X3 beside the moving GLIDE hand, well below the separate capture knobs. Follow the patch column down to MIX.",
         "Use a clean ±2 V sine. Mark CENTER and RANGE once. Flip X3 up for 2X or down for 3X. Watch ERROR while listening to MIX. GLIDE plus G-CV selects three response regions.",
         "Loss of edges can drive ERROR positive and stall tracking. A zero crossing on ERROR alone cannot prove a lock."),
@@ -69,7 +69,7 @@ SCORES = {
     "P027-B": (
         "Set a long bright BURST and hold BASE at 55 Hz. Compare ALL with ODD. Expect the first qualified packet and every other one after it, roughly 36 ms apart in ODD.",
         "This halves the launch rate while leaving carrier sync and age clearing active on every wrap. Changing FREQ would move both pitches.",
-        "With V-CV and L-CV present, hold LENGTH, flip ODD, then sweep ATTACK and LENGTH together. Check that BASE and the fine pointer stay put.",
+        "With V-CV and L-CV present, hold LENGTH at each stop while flipping ODD both ways. Sweep ATTACK and LENGTH together. Reject a shifted cap, BASE pitch or fine pointer.",
         "Retain as a pulse accent. Allow the switch to settle before startup and reject a missing first odd launch.",
         "Check the lever directly over ATTACK.", "Approach ODD high from the right, away from the lower strokes."),
     "P028-Core": (
@@ -87,7 +87,7 @@ SCORES = {
     "P028-B": (
         "Set six equal mid heights and monitor DRAW against RAMP. Leave WRITE empty to find a zero dip, then apply 0–5 V slowly. Turn MARK to about seven twelfths of travel and confirm movement in slot four.",
         "MARK continuously selects a replacement. An empty input still forces zero there. The selected lamp keeps reporting local travel.",
-        "Patch the two monitors and WRITE. Skim H1–H6, then isolate H4 while moving MARK from three to four. Hold H4 and roll EDGE. Reject a moved neighbour or ambiguous slot.",
+        "Patch DRAW, RAMP and WRITE. Skim H1–H6. Hold H4 at each stop while turning MARK from slot three to four and back. Hold H4 and roll EDGE. Reject a moved neighbour or ambiguous slot.",
         "Keep for modulation with a scope. MARK has no detents or printed sectors. Approach sector four from both directions and verify its centre on DRAW before relying on recall.",
         "The staggered dials place MARK above H4.", "Find MARK between the fine dial and bandwidth."),
     "P029-Core": (
@@ -101,7 +101,7 @@ SCORES = {
         "The store freezes tuning after the capture range control. A long glide would continue following the live filter.",
         "Patch HOLD, AUDIO and G-CV. Flip X3 against a falling GLIDE before the rest. Release HOLD as BLEND rises, with RANGE still at its mark.",
         "Keep for rests only if drift and the reacquisition jump are acceptable. Startup reset takes precedence over HOLD.",
-        "The gate ends the low row.", "Find HOLD immediately above TRACK."),
+        "The extra width carries HOLD at the right end of the low row.", "Find HOLD immediately above TRACK."),
     "P029-B": (
         "Select 2X and catch 220 Hz from a 110 Hz input. Let the square settle for one second. Raise BLEND fully wet and sweep FOLD. Compare the returning corners in MIX with the direct square on TRACK.",
         "The wet path integrates and bends the square. The independent monitor keeps the original timing available.",

@@ -16,7 +16,7 @@ Listen for a click on restart. Compare the inverted BURST onset against BASE aft
 
 ## Compare both arrangements
 
-With V-CV and L-CV present, hold LENGTH, flip ODD, then sweep ATTACK and LENGTH together. Check that BASE and the fine pointer stay put.
+With V-CV and L-CV present, hold LENGTH at each stop while flipping ODD both ways. Sweep ATTACK and LENGTH together. Reject a shifted cap, BASE pitch or fine pointer.
 
 Prefer Compact at 9 HP. It saves 5 HP against Play and 1 HP against the 10 HP sketch. Both tuning knobs clear the attack stroke with the articulation leads fitted.
 
@@ -26,7 +26,7 @@ Prefer Compact at 9 HP. It saves 5 HP against Play and 1 HP against the 10 HP sk
 
 ### Compact · 9 HP
 
-Reach from VOWEL through LENGTH to ATTACK above the two patch rows. The pitch knobs stay up at the head. Check the lever directly over ATTACK.
+Reach from VOWEL through LENGTH to ATTACK above the two patch rows. The pitch knobs stay up at the head. Check the lever directly over ATTACK. LENGTH and ODD span 50.70 mm at opposite stops, leaving 54.30 mm within the proposed 105 mm reach.
 
 Trace top to bottom, left to right within a row (PITCH / V-CV / L-CV → BASE / BURST). Let cords fall straight. Repeat with bent leads in reverse insertion order.
 
@@ -36,7 +36,7 @@ Trace top to bottom, left to right within a row (PITCH / V-CV / L-CV → BASE / 
 
 ### Play · 14 HP
 
-Keep one hand at the left column for source changes. The other can approach ATTACK from below with no plugs at its foot. Approach ODD high from the right, away from the lower strokes.
+Keep one hand at the left column for source changes. The other can approach ATTACK from below with no plugs at its foot. Approach ODD high from the right, away from the lower strokes. LENGTH and ODD span 65.83 mm at opposite stops, leaving 39.17 mm within the proposed 105 mm reach.
 
 Trace top to bottom, left to right within a row (PITCH → V-CV → L-CV → BASE → BURST). Let cords fall straight. Repeat with bent leads in reverse insertion order.
 
@@ -64,7 +64,7 @@ Actual / required in mm. Span reports room left within the 105 mm reach. Feature
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | bTUNE / kFREQ · 0.3 / 0.1 | bTUNE / kFREQ · 2 / 0.1 |
 | screw | bTUNE / M3-1 · 7.75293 / 0.05 | oBURST / M3-2 · 8.5 / 0.05 |
-| span | sLENGTH / sATTACK · 70.3419 / 0 | sLENGTH / sATTACK · 68.3065 / 0 |
+| span | sLENGTH / tODD · 54.3001 / 0 | sLENGTH / tODD · 39.174 / 0 |
 | strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.515 / 0 |
 | support | jack shoulders · 34.32 / 12 | jack shoulders · 90 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
