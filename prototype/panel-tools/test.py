@@ -20,6 +20,7 @@ from prototype.shared.contract import catalog, digest
 from prototype.shared.fixtures import fixture, reject
 from prototype.shared.groups import artifacts, plugin
 
+sectors = import_module("prototype.panel-tools.sectors")
 geometry = import_module("prototype.panel-tools.geometry")
 adapter = import_module("prototype.panel-tools.adapter")
 evidence = import_module("prototype.panel-tools.evidence")
@@ -172,6 +173,68 @@ def masked_pair(group, circuit, design, check):
     print("PASS rejected rebuilt pair with zero exposed bBIAS tick")
 
 
+def relay_sectors():
+    def outlines(path):
+        # Ignore winding and start vertex but require every digit and counter.
+        rings = set()
+        for ring in path.split("M")[1:]:
+            values = iter(ring.removesuffix("z").split())
+            rings.add(frozenset(zip(values, values)))
+        return rings
+
+    # Minimal synthetic surrounding controls, with the two proof shaft positions.
+    identity = dict(catalog()[1]["P101-B"], controls=["iCLK", "kLIMIT", "oHIT"])
+    c, _ = fixture(identity)
+    c["controls"][0]["label"] = "CLK"
+    line = next(n for n in c["population"]["lines"] if "kLIMIT" in n["controls"])
+    line["mpn"] = "PTV09A-4025F-B104"
+    config = dict(control="kLIMIT", count=8, provisional=True)
+    plain = dict(signal=[["iCLK", "kLIMIT", "oHIT"]], pairs=[], offsets=[], faders=[])
+    intent = dict(plain, sectors=config)
+    for hp, x in ((12, 30.3), (18, 78.3)):
+        pts = [dict(control=k, x=u, y=v, group="test", rotation=0)
+               for k, u, v in (("iCLK", 8, 55), ("kLIMIT", x, 19),
+                               ("oHIT", 8, 90), ("extra-status", 23, 90))]
+        panel, _ = adapter.build(c, hp, pts, intent)
+        knob = panel["kLIMIT"]
+        assert not knob.bipolar and knob.kind == "knob"
+        _, old = rendering.render(c, hp, pts, plain)
+        margins, files = rendering.render(c, hp, pts, intent)
+        assert all(m["actual_mm"] >= m["required_mm"] for m in margins)
+        assert {m["check"] for m in margins} >= {"sector-edge", "sector-sweep", "sector-label",
+                                               "sector-screw", "sector-spacing", "sector-title", "sector-lead"}
+        assert files["cut"] == old["cut"]
+        assert "Provisional LIMIT" not in old["visual_evidence"]
+        inks = [ElementTree.fromstring(files[v]).find(".//*[@id='print']").get("d")
+                for v in ("visual_evidence", "plugged", "print")]
+        assert len(set(inks)) == 1 and inks[0] not in old["visual_evidence"]
+        # Inspect the serialized outlines, independently of the scale builder.
+        rings = outlines(inks[0])
+        for i, angle in enumerate((-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5), 1):
+            glyph = art.text(*art.polar(knob, 8.75, angle), str(i), 2.4)
+            assert glyph.distance(art.Point(x, 19)) > 6.15
+            assert outlines(art._path(glyph)) <= rings
+        line["mpn"] = "PTV09A-4025F-B103"
+        reject("unsupported sector", lambda: adapter.build(c, hp, pts, intent))
+        line["mpn"] = "PTV09A-4025F-B104"
+        for change in (dict(count=7), dict(provisional=False), dict(control="iCLK"), dict(travel=280)):
+            reject("sectors", lambda: adapter.build(c, hp, pts, dict(plain, sectors=config | change)))
+        reject("unsupported sector", lambda: adapter.build(dict(c, key="P101-A"), hp, pts, intent))
+        bad = deepcopy(c)
+        bad["controls"][1]["centre_zero"] = True
+        reject("unsupported sector", lambda: adapter.build(bad, hp, pts, intent))
+        displaced = dict(intent, offsets=[dict(control="kLIMIT", dx=0, dy=-7.9)])
+        reject("standard LIMIT", lambda: adapter.diagnose(c, hp, pts, displaced))
+        obstructed = deepcopy(pts)
+        obstructed[-1].update(x=x-9, y=19)
+        assert "sector-sweep" in {m["check"] for m in adapter.diagnose(c, hp, obstructed, intent).failures()}
+        original = art.text
+        with patch.object(art, "text", side_effect=lambda x, y, t, s: art.Polygon() if t == "8"
+                          else original(x, y, t, s)):
+            reject("missing or unprintable", lambda: sectors.numerals(panel, geometry.Report()))
+    print("PASS provisional 1–8 scale, 12/18 HP, three views, unchanged cuts and negative cases")
+
+
 def pair(root):
     c, design, _, _, _ = example()
     design["circuit_sha256"] = digest(c)
@@ -212,6 +275,13 @@ def joined():
         check = lambda: plugin(root, "D13", [c], [design])
         check()
         assert digest([c, design]) == before and not art._draw.cache_info().currsize
+        path = group/design["width_history"]
+        original = path.read_bytes()
+        amended = json.loads(original)
+        amended["Compact"]["sectors"] = dict(control="kLIMIT", count=8, provisional=True)
+        path.write_text(json.dumps(amended))
+        reject("sector markings changed", check)
+        path.write_bytes(original)
         old = design["rejections"][0]["limit"]["actual_mm"]
         design["rejections"][0]["limit"]["actual_mm"] -= .5
         reject("stale width history", check)
@@ -228,5 +298,6 @@ if __name__ == "__main__":
     negatives()
     roles()
     pilot_checks()
+    relay_sectors()
     joined()
     import_module("prototype.panel-tools.width_test").run()
