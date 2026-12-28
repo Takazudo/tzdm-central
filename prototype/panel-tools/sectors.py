@@ -1,4 +1,4 @@
-"""Opt-in Relay LIMIT and Needlework REP proofs using the master lettering and metal."""
+"""Opt-in Relay LIMIT, Needlework REP, Bookends SPAN and Remainder STEP proofs."""
 from itertools import combinations
 from typing import Literal, TypedDict
 
@@ -23,16 +23,54 @@ class Counts(TypedDict):
     provisional: Literal[True]
 
 
+class Divisors(TypedDict):
+    bank: Literal["STEP"]
+    count: Literal[5]
+    provisional: Literal[True]
+
+
+class Span(TypedDict):
+    control: Literal["kSPAN"]
+    count: Literal[3]
+    provisional: Literal[True]
+
+
 def base_study(study):
     """Validate the opt-in separately so the existing closed Study stays closed."""
     if not isinstance(study, dict) or "sectors" not in study:
         return study
     spec = study["sectors"]
-    typed(spec, Counts if isinstance(spec, dict) and "bank" in spec else Sectors, "sectors")
+    schema = Sectors
+    if isinstance(spec, dict):
+        if "bank" in spec:
+            schema = Divisors if spec["bank"] == "STEP" else Counts
+        elif spec.get("control") == "kSPAN":
+            schema = Span
+    typed(spec, schema, "sectors")
     return {k: v for k, v in study.items() if k != "sectors"}
 
 
 def check_target(circuit, controls, mpns, spec=None):
+    if spec and spec.get("control") == "kSPAN":
+        c = controls.get("kSPAN")
+        require(circuit["key"] in ("P122-Core", "P122-A", "P122-B")
+                and c and c["label"] == "SPAN" and c["role"] == "continuous"
+                and not c["centre_zero"] and not c["states"]
+                and c["range"] == "3 / 4 / 5 sectors" and c["normal"] == "physical, no click"
+                and c["load"] == "100 kΩ linear" and c["function"] == "Clockwise extends next lap"
+                and mpns.get("kSPAN") == "PTV09A-4025F-B104", "unsupported SPAN dial")
+        return
+    if spec and spec.get("bank") == "STEP":
+        require(circuit["key"] in ("P129-Core", "P129-A", "P129-B"), "wrong STEP version")
+        for i in range(1, 6):
+            ref = f"kSTEP{i}"
+            c = controls.get(ref)
+            require(c and c["label"] == ref[1:] and c["role"] == "continuous"
+                    and not c["centre_zero"] and not c["states"]
+                    and c["range"] == "five sectors 1–5" and c["normal"] == "retained, no detent"
+                    and c["load"] == "100 kΩ linear, clockwise increases"
+                    and mpns.get(ref) == "PTV09A-4025F-B104", f"unsupported STEP dial {ref}")
+        return
     if spec and "bank" in spec:
         key = circuit["key"]
         require(key in ("P117-Core", "P117-A", "P117-B") and spec["lean"] == (key == "P117-A")
@@ -71,6 +109,16 @@ def count_marks(panel, lean):
     return pieces
 
 
+def divisor_marks(panel):
+    pieces = {}
+    for i in range(1, 6):
+        dial = panel[f"kSTEP{i}"]
+        for value in range(1, 6):
+            xy = art.polar(dial, 8.75, (value-3)*60)
+            pieces[f"{dial.name}.{value}"] = art.text(*xy, str(value), 2.4)
+    return pieces
+
+
 def limit_marks(panel):
     dial = panel["kLIMIT"]
     require(dial.kind == "knob" and not dial.bipolar and dial.dx == 0 and dial.dy in (None, 7.9),
@@ -80,7 +128,15 @@ def limit_marks(panel):
 
 
 def numerals(panel, report, spec=None):
-    digits = count_marks(panel, spec["lean"]) if spec and "bank" in spec else limit_marks(panel)
+    if spec and spec.get("control") == "kSPAN":
+        dial = panel["kSPAN"]
+        digits = {str(n): art.text(*art.polar(dial, 8.3, (n-4)*280/3), str(n), 2.4) for n in (3, 4, 5)}
+    elif spec and spec.get("bank") == "STEP":
+        digits = divisor_marks(panel)
+    elif spec and "bank" in spec:
+        digits = count_marks(panel, spec["lean"])
+    else:
+        digits = limit_marks(panel)
     require(all(d.is_valid and not d.is_empty and not art.thin(d) for d in digits.values()),
             "missing or unprintable sector numeral")
     marks = unary_union(list(digits.values()))
@@ -118,8 +174,17 @@ def limit_ink(panel, ink, marks):
 
 def apply(panel, ink, metal, marks, spec=None):
     """Clear local fields and round clipped line ends as in the respective proofs."""
-    if spec and "bank" in spec:
-        field = marks.buffer(.55)
+    if spec and spec.get("bank") == "STEP":
+        # The staggered STEP bank needs the proof's smaller contour field.
+        # Restore the original legends after rounding the clipped line ends.
+        field = marks.buffer(.45)
+        contours = ink.difference(field)
+        band = field.buffer(.35)
+        rounded = contours.intersection(field.buffer(1)).buffer(-.08).buffer(.08)
+        legends = [art.text(x, y, text, size) for _, x, y, text, size in art.labels(panel)]
+        result = unary_union([contours.difference(band), rounded.intersection(band), marks, *legends])
+    elif spec and ("bank" in spec or spec.get("control") == "kSPAN"):
+        field = marks.buffer(.7 if spec.get("control") == "kSPAN" else .55)
         contours = ink.difference(field)
         band = field.buffer(.6)
         rounded = contours.intersection(field.buffer(1)).buffer(-.08).buffer(.08)

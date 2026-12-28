@@ -53,12 +53,16 @@ def overlay(panel, numbered=False):
     return "".join(items)
 
 
-def views(panel, warnings, sector_ink=None, *, counts=False):
+def views(panel, warnings, sector_ink=None, *, counts=False, span=False):
     front = art.svg(panel)
     cut = front.split('<path id="print"')[0] + '</svg>\n'
     if sector_ink is not None:
-        description = ("Proposed count sectors. Verify after calibration." if counts else
-                       "Provisional LIMIT numbers. Travel and pointer alignment unverified.")
+        if span:
+            description = "Provisional SPAN centres at three, four and five."
+        elif counts:
+            description = "Proposed count sectors. Verify after calibration."
+        else:
+            description = "Provisional LIMIT numbers. Travel and pointer alignment unverified."
         front = (front.split('<path id="print"')[0] +
                  f'<desc>{description}</desc>\n'
                  f'<path id="print" fill="{art.WHITE}" fill-rule="evenodd" d="{art._path(sector_ink)}"/>\n</svg>\n')
@@ -101,7 +105,8 @@ def render(circuit, hp, placements, study):
         report.add("feature", "white / thin", art.THINNEST, .15, "certified lower threshold of generator thin test")
         require(not report.failures(), str(report.failures()))
         return report.margins(), views(panel_art, report.warnings, ink if spec else None,
-                                       counts=bool(spec and "bank" in spec))
+                                       counts=bool(spec and "bank" in spec),
+                                       span=bool(spec and spec.get("control") == "kSPAN"))
     except KeyError as exc:
         raise ValueError(f"unsupported glyph or control {exc}") from exc
     finally:

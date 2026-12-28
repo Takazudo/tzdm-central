@@ -306,6 +306,99 @@ def needlework():
     print("PASS Needlework 25 count labels, A-only continuous tick, both widths and invalid intents")
 
 
+def marked_views(c, hp, pts, plain, spec):
+    intent = dict(plain, sectors=spec)
+    panel, _ = adapter.build(c, hp, pts, intent)
+    assert adapter.build(c, hp, pts, plain)[0] == panel
+    margins, files = rendering.render(c, hp, pts, intent)
+    _, original = rendering.render(c, hp, pts, plain)
+    assert files["cut"] == original["cut"]
+    inks = [ElementTree.fromstring(files[v]).find(".//*[@id='print']").get("d")
+            for v in ("visual_evidence", "plugged", "print")]
+    assert len(set(inks)) == 1 and inks[0] not in original["visual_evidence"]
+    return panel, margins, outlines(inks[0])
+
+
+def bookends():
+    spec = dict(control="kSPAN", count=3, provisional=True)
+    # SPAN centres from Core Compact, the other Compacts and the common Play.
+    for key, hp, x, y in (("P122-Core", 12, 49.6, 82.5), ("P122-A", 12, 39.5, 82.5),
+                          ("P122-B", 18, 80.3, 67)):
+        c, _ = fixture(dict(catalog()[1][key], controls=["iCLK", "kSPAN", "oMEET"]))
+        c["controls"][0]["label"] = "CLK"
+        c["supplemental"][0]["label"] = "LED"
+        dial = c["controls"][1]
+        dial.update(range="3 / 4 / 5 sectors", normal="physical, no click",
+                    load="100 kΩ linear", function="Clockwise extends next lap")
+        line = next(l for l in c["population"]["lines"] if "kSPAN" in l["controls"])
+        line["mpn"] = "PTV09A-4025F-B104"
+        positions = [("iCLK", 8, 109), ("kSPAN", x, y), ("oMEET", 30, 109), ("extra-status", 10, 45)]
+        pts = [dict(control=k, x=u, y=v, rotation=0, group="test") for k, u, v in positions]
+        plain = dict(signal=[["iCLK", "kSPAN", "oMEET"]], pairs=[], offsets=[], faders=[])
+        intent = dict(plain, sectors=spec)
+        panel, _, rings = marked_views(c, hp, pts, plain, spec)
+        assert not panel["kSPAN"].bipolar
+        for value, angle in zip("345", (-280/3, 0, 280/3)):
+            glyph = art.text(*art.polar(panel["kSPAN"], 8.3, angle), value, 2.4)
+            assert outlines(art._path(glyph)) <= rings
+        for change in (dict(count=5), dict(bank="STEP"), dict(provisional=False)):
+            reject("sectors", lambda: adapter.build(c, hp, pts, dict(plain, sectors=spec | change)))
+        reject("unsupported SPAN", lambda: adapter.build(dict(c, key="P129-A"), hp, pts, intent))
+        hit = dict(intent, offsets=[dict(control="kSPAN", dx=0, dy=-8.3)])
+        reject("sector-label", lambda: rendering.render(c, hp, pts, hit))
+        dial["centre_zero"] = True
+        reject("unsupported SPAN", lambda: adapter.build(c, hp, pts, intent))
+        dial["centre_zero"] = False
+        line["mpn"] = "PTV09A-4025F-B103"
+        reject("unsupported SPAN", lambda: adapter.build(c, hp, pts, intent))
+    print("PASS Bookends SPAN 3/4/5 marks, 12/18 HP, three views, unchanged cuts and invalid intents")
+
+
+def remainder():
+    # The three distinct dial arrangements from the numbered proofs. Other
+    # controls are synthetic so this test does not depend on a D26 checkout.
+    dials = [f"kSTEP{i}" for i in range(1, 6)]
+    spec = dict(bank="STEP", count=5, provisional=True)
+    for key, hp, xs in (("P129-Core", 13, (10, 21.41, 32.82, 44.23, 55.64)),
+                        ("P129-A", 14, (10, 22.7, 35.4, 48.1, 60.8)),
+                        ("P129-B", 24, (29, 49.38, 69.76, 90.14, 110.52))):
+        c, _ = fixture(dict(catalog()[1][key], controls=["iCLK", "oHIT", *dials]))
+        c["controls"][0]["label"] = "CLK"
+        c["supplemental"][0]["label"] = "LED"
+        for dial in c["controls"][2:]:
+            dial.update(range="five sectors 1–5", normal="retained, no detent",
+                        load="100 kΩ linear, clockwise increases", priority="secondary")
+        for line in c["population"]["lines"]:
+            if set(dials).intersection(line["controls"]):
+                line["mpn"] = "PTV09A-4025F-B104"
+        ys = [27]*5 if hp == 24 else [21, 36, 21, 36, 21]
+        positions = [*zip(dials, xs, ys), ("iCLK", 10, 109), ("oHIT", 30, 109), ("extra-status", 50, 109)]
+        pts = [dict(control=k, x=x, y=y, rotation=0, group="test") for k, x, y in positions]
+        plain = dict(signal=[["iCLK", k, "oHIT"] for k in dials], pairs=[], offsets=[], faders=[])
+        intent = dict(plain, sectors=spec)
+        panel, margins, rings = marked_views(c, hp, pts, plain, spec)
+        for ref in dials:
+            assert not panel[ref].bipolar and panel[ref].kind == "knob"
+            for value, angle in enumerate((-120, -60, 0, 60, 120), 1):
+                glyph = art.text(*art.polar(panel[ref], 8.75, angle), str(value), 2.4)
+                assert outlines(art._path(glyph)) <= rings
+        if hp == 13:
+            assert next(m["actual_mm"] for m in margins if m["check"] == "sector-label") == .9922
+        for change in (dict(count=8), dict(lean=False), dict(provisional=False), dict(radius=9)):
+            reject("sectors", lambda: adapter.build(c, hp, pts, dict(plain, sectors=spec | change)))
+        reject("wrong STEP", lambda: adapter.build(dict(c, key="P117-A"), hp, pts, intent))
+        for change in (dict(centre_zero=True), dict(role="selector"), dict(range="0–5"),
+                       dict(load="counterclockwise increases"), dict(label="RATE")):
+            bad = deepcopy(c)
+            bad["controls"][4].update(change)
+            reject("unsupported STEP", lambda: adapter.build(bad, hp, pts, intent))
+        hit = dict(intent, offsets=[dict(control="kSTEP3", dx=0, dy=-8.75)])
+        reject("sector-label", lambda: rendering.render(c, hp, pts, hit))
+        next(l for l in c["population"]["lines"] if "kSTEP3" in l["controls"])["mpn"] = "PTV09A-4025F-B103"
+        reject("unsupported STEP", lambda: adapter.build(c, hp, pts, intent))
+    print("PASS Remainder 25 STEP marks, 13/14/24 HP, three views, unchanged cuts and invalid intents")
+
+
 def pair(root):
     c, design, _, _, _ = example()
     design["circuit_sha256"] = digest(c)
@@ -371,5 +464,7 @@ if __name__ == "__main__":
     pilot_checks()
     relay_sectors()
     needlework()
+    bookends()
+    remainder()
     joined()
     import_module("prototype.panel-tools.width_test").run()
