@@ -1,9 +1,10 @@
 """Build the public circuit records and their human-readable projections."""
 import json
+from hashlib import sha256
 from math import ceil
 import sys
 from collections import Counter
-from prototype.shared.contract import catalog
+from prototype.shared.contract import catalog, decode, require
 from prototype.shared.circuits import check_circuit
 from prototype.C01.build import table
 from .parts import API, ROOT, Voice, finish
@@ -29,6 +30,68 @@ TIME={
 33:("Accept one complete burst group","event, restLevel","mute"),
 35:("Qualify polarity and startup","directionOC","forward, SIGN, STOP, AC pair and track when fitted")
 }
+
+# Only C07's five supplier citations use these reviewed listing extracts.
+# Keep shared Voice users and the original proposal identities independent.
+RESISTORS = "component-yageo-rc-l-resistors"
+LISTINGS = {
+    "voice-R499korder": (RESISTORS, "RC0603FR-07499KL",
+                         "11df8b5658ab1e621edf98046913686875c7c946418bee53295afba171edc957"),
+    "voice-R499order": (RESISTORS, "RC0603FR-07499RL",
+                        "bbc17091ce67ac01719f257a36987ed5cb58724d07b864575270804918e9e670"),
+    "voice-R470order": (RESISTORS, "RC0603FR-07470RL",
+                        "3429265f1ce1bac24466d66cf17760ca4a6641802f02166796243f3092281892"),
+    "voice-C560order": ("component-yageo-cc0603-capacitors", "CC0603JRNPO9BN561",
+                        "2be7c8dc55feb53eeb1c3f03562024413518d4f34e77eabd9d6dc2d759ee3817"),
+    "voice-T10order": ("component-bourns-tc33x-trimmers", "TC33X-2-103E",
+                       "9804ad158fa138264a172a29839a8582c757db6b8f0de305ee43bc300fe6c22b"),
+}
+
+
+def supplier_citations(plan):
+    root = ROOT.parents[1]
+    policy = decode((root / "circuit/publication/selection.json").read_text())
+    for part in plan["local"]:
+        item = part["selection"]
+        matches = [s for s in part["sources"] if s["id"] in LISTINGS]
+        if not matches and item["mpn"] not in {v[1] for v in LISTINGS.values()}:
+            continue
+        citation, = matches
+        folder, mpn, pin = LISTINGS[citation["id"]]
+        owner = root / ".claude/skills" / folder
+        record = "rec-" + mpn.lower()
+        fid = "fact-" + mpn.lower() + "-lcsc-identity"
+        sid = "src-" + mpn.lower() + "-jlcpcb"
+        fact, = (f for f in decode((owner / "facts.json").read_text())["facts"]
+                 if f["fact_id"] == fid)
+        src, = (s for s in decode((owner / "sources.json").read_text())["sources"]
+                if s["source_id"] == sid)
+        require(record == fact["record_id"] == src["record_id"] and record in policy["recordIds"]
+                and sid == fact["source_id"] and sid in policy["sourceIds"]
+                and sid in policy["linkableSourceIds"] and src["availability"] == "AVAILABLE"
+                and src["authority_class"] == "DISTRIBUTOR_IDENTITY"
+                and citation["authority"] == "supplier"
+                and citation["verdict"] == fact["verdict"] == "CONFIRMED - distributor identity only",
+                mpn + " requires an approved distributor listing")
+        extract = src["evidence_extract"]
+        require(sha256(extract.encode()).hexdigest() == src["sha256"] == pin,
+                mpn + " listing extract changed")
+        fields = decode(extract)
+        identity = fact["value"]
+        code = item["order_code"]
+        packages = {"0603": "0603", "SMD-3 3.8×3.6 mm": "SMD-3P,3.8x3.6mm"}
+        require(item["supplier"] == "LCSC"
+                and code == identity["lcsc"] == src["document_number"] == fields["componentCode"]
+                and mpn == item["mpn"] == identity["mpn"] == fields["componentModelEn"]
+                and item["manufacturer"] == identity["manufacturer"]
+                and item["manufacturer"].upper() == fields["componentBrandEn"]
+                and packages[item["package"]] == fields["componentSpecificationEn"]
+                and src["authoritative_url"] == "https://jlcpcb.com/partdetail/" + code,
+                mpn + " distributor identity mismatch")
+        citation.update(url=src["authoritative_url"], revision=src["revision"],
+                        date=src["retrieval_date"], locator=f"{src['document_title']} · {fid} · {sid}")
+
+
 def create(identity):
     key=identity["key"]
     s=int(key[1:4])
@@ -70,6 +133,7 @@ def create(identity):
     ENGINES[s](b,v)
     b.pack()
     finish(b,ids)
+    supplier_citations(b.plan)
     out=API["expand"](b.plan,{x["id"]:x["board"] for x in b.blocks},key+".csv")
     pop=out["population"]
     for block in b.blocks:
