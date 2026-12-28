@@ -22,7 +22,7 @@ Choose Compact at 9 HP. It saves 4 HP against Play and 3 HP against the 12 HP sk
 
 **Try with both fronts fully patched**
 
-With all eight leads fitted, find BRIDGE between the half-raised tails. Trace LIFT beside B without removing either output. Reject a displaced plug or energy crossing in either direction during the gate.
+With all eight leads fitted, find BRIDGE between the half-raised tails. Leave A and B patched. On Compact, trace LIFT just to the right of B. On Play, trace LIFT below LINK at the bottom of the left input stack. Reject a displaced plug or energy crossing in either direction during the gate.
 
 ### Compact · 9 HP
 

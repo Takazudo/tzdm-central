@@ -60,7 +60,7 @@ MUSIC = {
     "P048-B": (
         "Tune close to unison. Raise BRIDGE and patch a steady LINK level. Pulse HIT and send LIFT high near the first crest on B. Keep listening to A and B while shortening TAILA. Repeat with a pulse into B-IN while lifted.",
         "LIFT should disconnect both force paths even with LINK high. Local excitation and decay continue. Core can only remove a manual bridge setting if the external drive also permits it.",
-        "With all eight leads fitted, find BRIDGE between the half-raised tails. Trace LIFT beside B without removing either output. Reject a displaced plug or energy crossing in either direction during the gate.",
+        "With all eight leads fitted, find BRIDGE between the half-raised tails. Leave A and B patched. On Compact, trace LIFT just to the right of B. On Play, trace LIFT below LINK at the bottom of the left input stack. Reject a displaced plug or energy crossing in either direction during the gate.",
         "Keep for splitting a coupled hit into two endings. Check each direction separately before trusting the isolation.",
         "A 3 mm stagger gives neighbouring plugs room. LIFT is the final black nut after the three red listening taps.",
         "Play moves LIFT below LINK on the left. Use that stack for frequent gate swaps while leaving the listening row intact."),
@@ -102,7 +102,7 @@ MUSIC = {
     "P050-B": (
         "Patch a steady BREATH, V-CV and a gate to TONGUE. Bring AIR into the high register. Hold TONGUE high, listen for WIND to stop and follow PIPE through the gap. Raise VENT during the gap, lower AIR and release the gate.",
         "Core requires taking the breath away. Here the jet can stop while the register detector keeps following pressure. The remaining pipe energy should fade across the gate edge.",
-        "Keep all three leads fitted. Hold VENT on its mark for a complete AIR sweep, then trace the middle gate socket. Reject a fouled lower stop, a frozen register or a new attack when released at zero AIR and BREATH.",
+        "Keep all three inputs patched. Hold VENT on its mark for a complete AIR sweep. On Compact, trace TONGUE between BREATH and V-CV, 2.5 mm above their centres. On Play, trace TONGUE below V-CV at the bottom of the left input stack. Reject a fouled lower stop, a frozen register or a new attack when released at zero AIR and BREATH.",
         "Keep for separated syllables if a short gate leaves a measurable tail. Compare a second release with pressure still present.",
         "TONGUE sits 2.5 mm higher between the two control inputs. The low staggered outputs let the gate lead fall between PIPE and WIND.",
         "Play puts TONGUE last in the input stack with PIPE farther to its right. Repitch during a pause without crossing the gate lead."),

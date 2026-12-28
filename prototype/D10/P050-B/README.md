@@ -22,7 +22,7 @@ Choose Compact at 7 HP. It saves 6 HP against Play and 7 HP against the 14 HP sk
 
 **Try with both fronts fully patched**
 
-Keep all three leads fitted. Hold VENT on its mark for a complete AIR sweep, then trace the middle gate socket. Reject a fouled lower stop, a frozen register or a new attack when released at zero AIR and BREATH.
+Keep all three inputs patched. Hold VENT on its mark for a complete AIR sweep. On Compact, trace TONGUE between BREATH and V-CV, 2.5 mm above their centres. On Play, trace TONGUE below V-CV at the bottom of the left input stack. Reject a fouled lower stop, a frozen register or a new attack when released at zero AIR and BREATH.
 
 ### Compact · 7 HP
 
