@@ -11,7 +11,7 @@ def study(key):
 
     if n==36:
         patch='Patch EVEN and ODD into separate monitor channels. Send a 200 Hz cosine at 5 V peak, isolate H3 in OUT and move DRIVE below centre without disturbing H2.'
-        note='At unity, S = 1.25(1 + cos 2ωt). Subtract its DC and double with opposite sign. Z on the second product cancels 3x/16 only for the calibrated amplitude. The root coefficient at O is 1.875A − 0.075A³, with third coefficient −0.025A³. Tap a single product and the 200 Hz term remains, hence the separate cancel divider. No input gives +2.5 V at E, a deliberate DC consequence. Keep DC out of a loudspeaker path.'
+        note=('With X empty at unity, ' if b else 'At unity, ')+'S = 1.25(1 + cos 2ωt). Subtract its DC and double with opposite sign. Z on the second product cancels 3x/16 only for the calibrated amplitude. The root coefficient at O is 1.875A − 0.075A³, with third coefficient −0.025A³. Tap a single product and the 200 Hz term remains, hence the separate cancel divider. No input gives +2.5 V at E, a deliberate DC consequence. Keep DC out of a loudspeaker path.'
         number('Odd third','−10 × 5³ / 400',-3.125,'V peak','ideal 5 V cosine')
         number('Leakage at reduced drive','1.875×4 − 0.075×4³',2.7,'V peak','4 V after drive')
         number('Cancellation sensitivity','abs(1.875 − 0.225×25) × 0.05',.1875,'V peak','first order root leak for 1% amplitude error')
@@ -32,13 +32,27 @@ def study(key):
             recovery+=' Discard the first 6 s of reacquisition.'
             exp=('The first loud note after silence overloads the polynomial.','Step 5→4 V, then silence for 8 s and reapply 5 V. Compare FREE with AUTO.','At 6 s AUTO cuts root leakage by at least 30% relative to FREE after the down step. No persistent rail sticking after the restart.')
         if b:
-            patch+=' Patch a 310 Hz cosine at 4 V peak to X. Remove it to restore multiplication by the local voice.'
-            note+=' Only the second factor changes. A 1.5 kΩ normal limits plug overlap and loads x by about 0.15% into 1 MΩ. With X plugged, E retains its +2.5 V bias and O retains the linear correction, so this is not a pure ring output.'
-            number('Cross sideband','2 × 5 × 4 / (2 × 10)',2,'V peak','each 110 and 510 Hz line on E')
-            number('X grounded','10 × 3 × 5 / 16',9.375,'V peak','linear feedthrough at O, near output budget')
-            simultaneous+=' Both voices may peak together. Cubic and cancellation terms can then oppose or reinforce.'
-            inactive+=' A plugged zero at X produces +2.5 V at E and 1.875x at O. Reduce x to 2 V peak for cross work at O.'
-            exp=('The cross product and linear correction add far past available swing.','Measure E at 200 and 310 Hz excitation, then reduce x to 2 V, ground and unplug X while monitoring O.','Both sidebands on E exceed the 400 Hz spur by 10 dB. Grounding X leaves a root on O, unplugging restores square operation.')
+            patch=('Leave X empty. With D-CV at zero and DRIVE at unity, feed a 200 Hz cosine at 5 V peak. Check 400 Hz on EVEN and 600 Hz on ODD. '
+                   'Keep both taps wired, ROOT and H3 down and H2 up. Reduce the driven 200 Hz voice to 2 V peak before connecting X. '
+                   'Patch a 310 Hz cosine at 4 V peak to X. Listen for 110 and 510 Hz on EVEN, then swap H2 for H3 and turn DRIVE down. '
+                   'Unplug X before restoring the first voice to 5 V peak.')
+            note+=(' A 1.5 kΩ normal limits plug overlap and loads x by about 0.15% into 1 MΩ. '
+                   'With X patched, x is the driven IN signal and y from X replaces one factor. E = 2.5 − 0.2xy and O = 1.875x − 0.1x²y in volts. '
+                   'Opposite peaks make the terms in O add. At 50 ms the two cosines reach their opposite peaks. '
+                   'The separate 5 V × 4 V calibration predicts 2 V per sideband on EVEN only. ODD can clip internally even with H3 down. '
+                   'Exclude ODD and OUT from that measurement and check EVEN for coupled distortion. Use the reduced level for playing.')
+            number('EVEN-only calibration','2 × 5 × 4 / (2 × 10)',2,'V peak','each 110 and 510 Hz line, ideal bench calculation only')
+            number('Overload demand','1.875 × 5 + 0.1 × 5² × 4',19.375,'V','ideal O at 50 ms in the EVEN-only case, beyond either rail')
+            number('Cross sideband','2 × 2 × 4 / (2 × 10)',.8,'V peak','each 110 and 510 Hz line on E at playing levels')
+            number('Cross ODD bound','1.875 × 2 + 0.1 × 2² × 4',5.35,'V peak','ideal worst case over all phases at playing levels')
+            number('X grounded','1.875 × 2',3.75,'V peak','linear feedthrough at O at playing level')
+            simultaneous+=' Keep D-CV at zero or compensate DRIVE to hold the driven first voice at or below 2 V peak with X patched.'
+            inactive+=' A grounded X gives +2.5 V at E and 1.875x at O. Removing the plug restores y = x.'
+            clipping='For play, limit x to 2 V peak and X to 4 V peak. E spans 0.9 to 4.1 V and O reaches ±5.35 V ideally. A 5 V first voice with X driven can saturate ODD.'
+            recovery='Mute, reduce x to 2 V peak, remove X and check recovery at both taps before recalibrating with X empty.'
+            exp=('The cross term reinforces the linear correction and can saturate ODD.',
+                 'At unity with X empty, reduce the 200 Hz voice to 2 V peak before connecting the 4 V peak 310 Hz voice to X. Record both taps, then ground X and unplug it at unchanged drive.',
+                 'Each 110 and 510 Hz line on EVEN exceeds the 400 Hz spur by 10 dB. ODD stays unclipped at playing levels. Grounding X leaves the 200 Hz root on ODD and unplugging restores 400 Hz on EVEN.')
     elif n==37:
         patch='Use a busy loop and patch both edge CVs. Raise LOW past HIGH with two fingers, then reopen while monitoring BAND. Mix REST back in at equal gain.'
         note='Let g = 10^(−EC/0.66), k = g/(20 kΩ × 1 nF), f = k/2π. Each pass W = s/(s+kL) × kH/(s+kH). SLOPE blends W and W² as complex voltages. The intermediate settings can cancel by phase. A shared shift multiplies both edges. Crossing the edges gives finite rejection, never a hard mute. REST uses the selected instantaneous voltage, avoiding the phase error of separately tuned reject filters.'
@@ -81,8 +95,18 @@ def study(key):
         clipping='Keep excitation near 4 V peak. Upper F3 at simultaneous positive limits reaches EC −0.1 V, about 11.3 kHz. Loop delay there can reduce damping.'
         recovery='Broaden WIDTH and lower SIZE. Fully power cycle after a noise-source brownout.'
         exp=('The narrow loop self-excites at the high end.','Measure each peak in noise, step SCALE by +0.5 V and remove both inputs using BREATH dry and grounded IN.','Peak ratios remain within 5% of their previous values and all tails fall 40 dB within 150 ms.')
+        if key=='P038-Core':
+            patch=('Feed a 4 V peak saw. Add air with BREATH and space the three peaks. With SCALE patched, narrow WIDTH while turning SIZE through zero. '
+                   'Compare the three bands in VOICE with F3 alone on HIGH. Then hold SIZE and SCALE at zero. '
+                   'With F3 down, raise F2 from bottom to top and listen for the pitch on HIGH to stay put.')
+            note+=' HIGH is wired to B3. Its frequency follows F3 even when another band is tuned above it.'
+            number('Crossed F2','7957.75 × 10^(−(0.8 − 0.1 × 5)/0.66)',7957.75*10**(-.3/.66),'Hz','F2 fully up, SIZE and SCALE zero')
+            number('Crossed F3 on HIGH','7957.75 × 10^(−0.6/0.66)',7957.75*10**(-.6/.66),'Hz','F3 fully down, SIZE and SCALE zero')
+            exp=(exp[0],
+                 'With SIZE and SCALE at zero and F1 and F3 down, sweep F2 fully up in noise. Compare HIGH and VOICE. '+exp[1],
+                 'HIGH stays near 981 Hz while F2 reaches about 2794 Hz in VOICE. '+exp[2])
         if a:
-            patch+=' Move NASAL up while F2 crosses 1.59 kHz. Listen to the unchanged top solo.'
+            patch+=' Hold SIZE, SCALE and F3 steady. Raise NASAL as F2 crosses 1.59 kHz. Listen for the F3 band on HIGH to stay unchanged even when F2 is higher.'
             note+=' The balanced twin T precedes B2 alone. Its active return coefficient 200/210 lifts Q from 0.25 to 5.25. Ratio errors can fill the notch or create a peak. Screen the two 10 kΩ arms against the parallel pair and the two 10 nF arms against the parallel pair for 0.5% ratio agreement, with yield open.'
             number('Nasal null','1/(2π × 10 kΩ × 10 nF)',1591.55,'Hz','ideal matched twin T')
             number('Notch bandwidth','1591.55 / 5.25',303.15,'Hz','unity buffer, matched bridge')

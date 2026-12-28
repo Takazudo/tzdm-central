@@ -69,6 +69,32 @@ def verify_partials(row):
     check(isclose(coefficient([polynomial(4*cos(t*20))[1] for t in wave],20),2.7),'drive leakage')
     return polynomial,wave
 
+def verify_cross_patch(row,polynomial,wave):
+    # One 100 ms period, including the opposite peaks at 50 ms.
+    results={c['subject']:c['result'] for c in row['calculations']}
+    for level,sideband,peak,even_label,odd_label in (
+            (5,2,19.375,'EVEN-only calibration','Overload demand'),
+            (2,.8,5.35,'Cross sideband','Cross ODD bound')):
+        even,odd=zip(*(polynomial(level*cos(20*t),4*cos(31*t)) for t in wave))
+        check(all(isclose(coefficient(even,h),-sideband) for h in (11,51))
+              and isclose(results[even_label],sideband),even_label)
+        check(isclose(odd[len(wave)//2],peak) and isclose(max(map(abs,odd)),peak)
+              and isclose(results[odd_label],peak),odd_label)
+    check(isclose(min(even),.9) and isclose(max(even),4.1),'EVEN playing range')
+    check(isclose(polynomial(2,0)[1],3.75) and results['X grounded']==3.75,'grounded X')
+    check(isclose(polynomial(2)[0],1.7),'restored square')
+
+def verify_crossed_peaks(row):
+    results={c['subject']:c['result'] for c in row['calculations']}
+    f2,f3=[10**(-(base-.1*slider)/.66)/(2*pi*20000*1e-9)
+           for base,slider in ((.8,5),(.6,0))]
+    check(f2>f3 and isclose(results['Crossed F2'],f2,rel_tol=1e-6)
+          and isclose(results['Crossed F3 on HIGH'],f3,rel_tol=1e-6),'reversed peak order')
+    high=next(c for c in row['controls'] if c['id']=='oHIGH')
+    check(high['function'].endswith('driver takes B3')
+          and any(e['signal']=='B3' and e['destination']=='face' and e['link']
+                  for e in row['diagram']['edges']),'fixed HIGH tap')
+
 def reject_reconciled_ratio():
     """Change the authored load and regenerate a structurally consistent 20 kΩ case."""
     key='P036-Core'
@@ -160,8 +186,7 @@ def exercise(key):
                 one,two=one+.001*(x*x/20-one),two+.001*(one-two)
             check(4.5<x<5 and 1.875*x-.075*x**3<.7*2.7,'mean square feedback polarity')
         if ver=='B':
-            mixed=[polynomial(5*cos(20*t),4*cos(31*t))[0] for t in wave]
-            check(all(isclose(coefficient(mixed,h),-2) for h in (11,51)),'X products')
+            verify_cross_patch(rows[key],polynomial,wave)
     if key.startswith('P037'):
         s=400j
         for lo,hi,mag in [(100,1600,16/17),(1600,100,1/17)]:
@@ -175,6 +200,7 @@ def exercise(key):
             check((100e-12*.1+1e-12)/19e-9*1200/.9933<5,'hold cents')
             check(15e-9*.1/19e-9*1200/.9933>5,'hot leakage failure expected')
     if key.startswith('P038'):
+        if ver=='Core':verify_crossed_peaks(rows[key])
         def peaks(v):
             return [7957.75*10**(-(base-.25-.2*v)/.66) for base in (1,.8,.6)]
         for low,high in zip(peaks(0),peaks(.5)):

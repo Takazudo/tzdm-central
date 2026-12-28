@@ -1,6 +1,6 @@
 # P038-Core · Moving Vocal Tract
 
-Feed a 4 V peak saw. Move BREATH toward air, tune the three bands, then move SIZE through its click with SCALE patched and F3 untouched.
+Feed a 4 V peak saw. Add air with BREATH and space the three peaks. With SCALE patched, narrow WIDTH while turning SIZE through zero. Compare the three bands in VOICE with F3 alone on HIGH. Then hold SIZE and SCALE at zero. With F3 down, raise F2 from bottom to top and listen for the pitch on HIGH to stay put.
 
 **Physical hold · hardware NOT RUN.** One instrument with either front. [Grouped parts](P038-Core-bom.md) · [Expanded obligations](P038-Core.csv) · [Electrical assumptions](engineering.md)
 
@@ -28,7 +28,7 @@ flowchart LR
   source["Excite the resonators · engine"]
   pitch["Maintain octave intervals · engine"]
   tract["Three parallel state-variable bands · engine"]
-  voice["Preserve a high solo · engine"]
+  voice["Isolate the F3 band on HIGH · engine"]
   rack -->|"VCC VEE GND · power bus1"| face
   rack -->|"+REF -REF · power bus2"| face
   rack -->|"VCC VEE GND 5V · power"| source
@@ -54,9 +54,9 @@ flowchart LR
 | source | mixed | Excite the resonators | Blend the external source with AC coupled white noise | Fixed programmed noise generator, filtered white output and passive blend. |
 | pitch | analog | Maintain octave intervals | Offset the common bus separately for each resonance | EC = base − 0.1 F − 0.02 SIZE − 0.2 SCALE. WIDTH sets damping independently. |
 | tract | analog | Three parallel state-variable bands | Integrate inverted high then inverted band, feed both back | H = −0.1 source − L − D, B = −kH/s, L = −kB/s, D = −dB. Keep each triplet in a separate quad. |
-| voice | analog | Preserve a high solo | Average the three B voltages for VOICE | One inverting average then polarity restoration. Independent high tap. |
+| voice | analog | Isolate the F3 band on HIGH | Average the three B voltages for VOICE | One inverting average then polarity restoration. Feed HIGH from B3 even when F2 is higher. |
 
-Each B/source = 0.1ks/(s² + dks + k²) with k = 10^(−EC/0.66)/(20 kΩ × 1 nF). EC bases 1, 0.8 and 0.6 V come from −5, −4 and −3 V. Damping d = 10^(−(0.5 − 0.05 WIDTH)/0.66). The three frequency pairs share their own silicon with their damping cell. The fourth section is grounded. A shared damping bus sets bandwidth, so WIDTH also changes peak level. Separate dry and noise positions remain continuous on the fixed generator.
+Each B/source = 0.1ks/(s² + dks + k²) with k = 10^(−EC/0.66)/(20 kΩ × 1 nF). EC bases 1, 0.8 and 0.6 V come from −5, −4 and −3 V. Damping d = 10^(−(0.5 − 0.05 WIDTH)/0.66). The three frequency pairs share their own silicon with their damping cell. The fourth section is grounded. A shared damping bus sets bandwidth, so WIDTH also changes peak level. Separate dry and noise positions remain continuous on the fixed generator. HIGH is wired to B3. Its frequency follows F3 even when another band is tuned above it.
 
 ## Operating states
 
@@ -82,6 +82,8 @@ Each B/source = 0.1ks/(s² + dks + k²) with k = 10^(−EC/0.66)/(20 kΩ × 1 nF
 | Peak ratio | 10^(0.2/0.66) | 2.009233 ratio | equal fader voltages |
 | Aligned peak ceiling | 4 × 0.1 × 10^(0.5/0.66) | 2.288947 V peak | three equal peaks averaged, sine only |
 | Decay to 1% | ln(100) × 5.723 / (π × 121) | 0.06934 s | slowest 121 Hz, narrowest band |
+| Crossed F2 | 7957.75 × 10^(−(0.8 − 0.1 × 5)/0.66) | 2794.118602 Hz | F2 fully up, SIZE and SCALE zero |
+| Crossed F3 on HIGH | 7957.75 × 10^(−0.6/0.66) | 981.068614 Hz | F3 fully down, SIZE and SCALE zero |
 | Guaranteed resistor load floor | 4750 / (4400 × 1.01) | 1.068857 mA | Within the regulated window. Even at 1 mA the load line is below 4.75 V. |
 | Preload ceiling | 5250 / (4400 × 0.99) | 1.205234 mA | Steady 5.25 V |
 | Logic output allowance | 1.21 + 0 × 1.13 + 0 × 0.18 + 0 × 2.76 + 1 × 10 + 3 | 14.21 mA | Bleed, collector pulls, divider, LINK overlap, noise and logic reserve. NOISE2 current unknown, 10 mA is a conditional allocation only. |
@@ -99,9 +101,9 @@ Each B/source = 0.1ks/(s² + dks + k²) with k = 10^(−EC/0.66)/(20 kΩ × 1 nF
 
 The narrow loop self-excites at the high end.
 
-Measure each peak in noise, step SCALE by +0.5 V and remove both inputs using BREATH dry and grounded IN.
+With SIZE and SCALE at zero and F1 and F3 down, sweep F2 fully up in noise. Compare HIGH and VOICE. Measure each peak in noise, step SCALE by +0.5 V and remove both inputs using BREATH dry and grounded IN.
 
-Proposed pass condition — Peak ratios remain within 5% of their previous values and all tails fall 40 dB within 150 ms.
+Proposed pass condition — HIGH stays near 981 Hz while F2 reaches about 2794 Hz in VOICE. Peak ratios remain within 5% of their previous values and all tails fall 40 dB within 150 ms.
 
 ## Physical accounting
 
