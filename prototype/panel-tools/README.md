@@ -76,6 +76,18 @@ The [Relay proofs](https://github.com/Takazudo/tzdm-central/blob/0c15dcfc51e1a02
 
 The bare, plugged and scale-print views share the numbered ink. The cut stays unchanged. Omitting the entry preserves the original drawings. [Sector checks](sectors.py) cover the individual 2.4 mm Jost Bold outlines, neighbouring legends, title, moving hardware, leads, screw heads and edges. The cleared field must preserve names and logo, with at least 0.2 mm to cuts and the usual edge and feature limits. Regenerate both sets of SVGs and margins and verify the pair before using it in the comparison.
 
+### Provisional Needlework counts
+
+For P117 only, use the following entry on both layouts before running the same checks and saving the width history. The REP bank and Relay LIMIT accept separate, mutually exclusive forms of `sectors`. Omit the field to retain the unmarked artwork.
+
+```python
+intent["sectors"] = {"bank": "REP", "count": 5, "lean": key == "P117-A", "provisional": True}
+```
+
+The [count proofs](https://github.com/Takazudo/tzdm-central/blob/e413bc626f46102e80b1b29da5691f2ccaf1840e/prototype/D24/scale.py) put 1 through 5 beside each of REP1 through REP5. The 2.4 mm Jost Bold numbers rise in 6 mm steps, 4.55 mm right of each track axis. On A only, a 0.7 × 1.4 mm tick above LEAN indicates even spacing. LEAN stays continuous with no detent, signed zero or polarity symbols. Read after lifting the finger. Calibration and hysteresis can shift the count boundaries.
+
+Recompute all margins and narrower trials with the marks present. In the 12 HP Compact proof the outermost number clears the edge by 1.0132 mm. Compressing those axes to 11 HP leaves 0.4809 mm against the 0.6 mm requirement. This rejects that arrangement only.
+
 ## Width and motion assumptions
 
 [Project dimensions](../../doc/src/content/docs/architecture/dimensions.mdx) and the [panel guide](../../doc/src/content/docs/architecture/panels.mdx) take precedence. Use 128.5 mm high, grounded black anodised aluminium, 1.5 mm thick, with single white print. Keep all other nets isolated. Control support is assumed 10 mm back, 109.8 mm high and inset 0.1 mm at each side. At least two jack shoulders spanning 12 mm support this trial. The 1.4 mm toggle spacer, support stiffness, ground contact and jack thread engagement need physical review.
