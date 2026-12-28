@@ -105,7 +105,7 @@ def build(circuit, hp, placements, study):
     lines = signal_paths(circuit, controls, study["signal"])
     mpns = {key: line["mpn"] or "" for line in circuit["population"]["lines"] for key in line["controls"]}
     if "sectors" in study:
-        sectors.check_target(circuit, controls, mpns)
+        sectors.check_target(circuit, controls, mpns, study["sectors"])
     parts = []
     for p in sorted(placements, key=lambda v: v["control"]):
         key = p["control"]
@@ -146,7 +146,7 @@ def diagnose(circuit, hp, placements, study):
     try:
         report = screen(panel, rotations, study["pairs"])
         if "sectors" in study:
-            sectors.numerals(panel, report)
+            sectors.numerals(panel, report, study["sectors"])
         return report
     except KeyError as exc:
         raise ValueError(f"unsupported Jost glyph {exc}") from exc

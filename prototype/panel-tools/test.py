@@ -173,15 +173,16 @@ def masked_pair(group, circuit, design, check):
     print("PASS rejected rebuilt pair with zero exposed bBIAS tick")
 
 
-def relay_sectors():
-    def outlines(path):
-        # Ignore winding and start vertex but require every digit and counter.
-        rings = set()
-        for ring in path.split("M")[1:]:
-            values = iter(ring.removesuffix("z").split())
-            rings.add(frozenset(zip(values, values)))
-        return rings
+def outlines(path):
+    # Ignore winding and start vertex but require every digit and counter.
+    rings = set()
+    for ring in path.split("M")[1:]:
+        values = iter(ring.removesuffix("z").split())
+        rings.add(frozenset(zip(values, values)))
+    return rings
 
+
+def relay_sectors():
     # Minimal synthetic surrounding controls, with the two proof shaft positions.
     identity = dict(catalog()[1]["P101-B"], controls=["iCLK", "kLIMIT", "oHIT"])
     c, _ = fixture(identity)
@@ -233,6 +234,76 @@ def relay_sectors():
                           else original(x, y, t, s)):
             reject("missing or unprintable", lambda: sectors.numerals(panel, geometry.Report()))
     print("PASS provisional 1–8 scale, 12/18 HP, three views, unchanged cuts and negative cases")
+
+
+def needlework():
+    tracks = [f"sREP{i}" for i in range(1, 6)]
+    for key in ("P117-Core", "P117-A", "P117-B"):
+        lean = key == "P117-A"
+        spec = dict(bank="REP", count=5, lean=lean, provisional=True)
+        # Exercise the proof scales without depending on a design group.
+        ids = ["iCLK", "oHIT", *tracks] + (["kLEAN"] if lean else [])
+        c, _ = fixture(dict(catalog()[1][key], controls=ids))
+        controls = {p["id"]: p for p in c["controls"]}
+        controls["iCLK"]["label"] = "CLK"
+        c["supplemental"][0]["label"] = "LED"
+        for ref in tracks:
+            controls[ref].update(range="1…5 in five marked sectors", normal="As set, up increases")
+        if lean:
+            controls["kLEAN"].update(range="0…5 V, centre mark, continuous",
+                                    normal="As set, clockwise increases, no detent")
+        for line in c["population"]["lines"]:
+            if line["controls"] and line["controls"][0] in tracks:
+                line["mpn"] = "PTL30-10R0-103B2"
+            if "kLEAN" in line["controls"]:
+                line["mpn"] = "PTV09A-4025F-B104"
+        for hp in (12, 17):
+            positions = [(ref, (6.3 if hp == 12 else 21) + 12*i, 50) for i, ref in enumerate(tracks)]
+            positions.extend([("iCLK", 8, 105), ("oHIT", 26, 105), ("extra-status", 45, 105)])
+            if lean:
+                positions.append(("kLEAN", 30.3, 18))
+            pts = [dict(control=k, x=x, y=y, group="test", rotation=180 if k in tracks[1::2] else 0)
+                   for k, x, y in positions]
+            plain = dict(signal=[["iCLK", ref, "oHIT"] for ref in tracks], pairs=[],
+                         offsets=[], faders=adapter.tracks(pts))
+            intent = dict(plain, sectors=spec)
+            args = c, hp, pts
+            panel, _ = adapter.build(*args, plain)
+            assert adapter.build(*args, intent)[0] == panel
+            margins, files = rendering.render(*args, intent)
+            assert next(m["actual_mm"] for m in margins if m["check"] == "sector-sweep") >= .15
+            assert files["cut"] == rendering.render(*args, plain)[1]["cut"]
+            inks = [ElementTree.fromstring(files[v]).find(".//*[@id='print']").get("d")
+                    for v in ("visual_evidence", "plugged", "print")]
+            assert len(set(inks)) == 1
+            rings = outlines(inks[0])
+            for ref in tracks:
+                for value, y in enumerate((62, 56, 50, 44, 38), 1):
+                    glyph = art.text(panel[ref].x+4.55, y, str(value), 2.4)
+                    assert outlines(art._path(glyph)) <= rings
+            tick = geometry.box(29.95, 10.1, 30.65, 11.5)
+            assert (outlines(art._path(tick)) <= rings) == lean
+            if lean:
+                assert not panel["kLEAN"].bipolar
+                controls["kLEAN"]["centre_zero"] = True
+                reject("unsupported LEAN", lambda: adapter.build(*args, intent))
+                controls["kLEAN"]["centre_zero"] = False
+            for change in (dict(bank="OTHER"), dict(count=4), dict(provisional=False),
+                           dict(lean=1), dict(control="kLIMIT")):
+                reject("sectors", lambda: adapter.build(*args, dict(plain, sectors=spec | change)))
+            reject("wrong REP", lambda: adapter.build(*args, dict(plain, sectors=dict(spec, lean=not lean))))
+            reject("wrong REP", lambda: adapter.build(dict(c, key="P116-A"), hp, pts, intent))
+            controls["sREP4"]["range"] = "0…5"
+            reject("unsupported REP", lambda: adapter.build(*args, intent))
+            controls["sREP4"]["range"] = "1…5 in five marked sectors"
+            hit = dict(intent, offsets=[dict(control="sREP1", dx=4.55, dy=0)])
+            assert "sector-label" in {m["check"] for m in adapter.diagnose(*args, hit).failures()}
+            reject("sector-label", lambda: rendering.render(*args, hit))
+            if hp == 12:
+                narrow = [dict(p, x=round(p["x"]*widths.WIDTHS[11]/panel.w, 4)) for p in pts]
+                failures = adapter.diagnose(c, 11, narrow, intent).failures()
+                assert next(m["actual_mm"] for m in failures if m["check"] == "sector-edge") == .4809
+    print("PASS Needlework 25 count labels, A-only continuous tick, both widths and invalid intents")
 
 
 def pair(root):
@@ -299,5 +370,6 @@ if __name__ == "__main__":
     roles()
     pilot_checks()
     relay_sectors()
+    needlework()
     joined()
     import_module("prototype.panel-tools.width_test").run()
