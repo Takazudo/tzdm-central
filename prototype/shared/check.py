@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if __package__ in (None, ""):
     sys.path.insert(0, str(ROOT.parent))
 
-from prototype.shared.contract import catalog, require
+from prototype.shared.contract import GROUPS, catalog, require
 from prototype.shared.groups import load_all, load_group
 
 
@@ -30,7 +30,7 @@ def main():
     modes.add_argument("--self-test", action="store_true", help="synthetic fixtures only")
     modes.add_argument("--circuit", metavar="C01")
     modes.add_argument("--design", metavar="D01")
-    modes.add_argument("--all", action="store_true", help="require all 26 real pairs")
+    modes.add_argument("--all", action="store_true", help=f"require all {len(GROUPS)} real pairs")
     parser.add_argument("--export", type=Path, help="new private JSON outside Git, implies --all")
     args = parser.parse_args()
     if not any(vars(args).values()):
