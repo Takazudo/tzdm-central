@@ -60,20 +60,29 @@ export type LegacyRack = Readonly<{
   view?: Camera & { readonly positions: readonly Position[] }
   bindings?: readonly (Legacy & Active)[]
 }>
-export type Opened = Readonly<{
-  original: string, source: Readonly<{ format: 'tzdm.patch' | 'tzdm.rack', version: 1 | 2 | 3 | 4 }>
+export type RackV3 = Readonly<{
+  format: 'tzdm.rack', version: 3
+  sound: Readonly<{ modules: readonly OldModule[], cables: readonly Cable[], monitor: string | null }>
+  layout: Rack['layout'], bindings: Rack['bindings']
+}>
+type Result<R extends RackV3 | Rack> = Readonly<{
+  original: string, source: Readonly<
+    | { format: 'tzdm.patch', version: 1 }
+    | { format: 'tzdm.rack', version: 1 | 2 | 3 | R['version'] }
+  >
 }> & Readonly<
-  | { mode: 'physical', rack: Rack }
+  | { mode: 'physical', rack: R }
   | { mode: 'legacy', rack: LegacyRack, conflicts: readonly Readonly<{
       from: string, destinations: readonly Omit<Cable, 'from'>[]
     }>[] }
 >
+export type Opened = Result<Rack>
 export type Choices = { remove: string[], split: string[], hp: number }
 type Budget = Readonly<{ before: number, after: number, limit: number }>
 type Preview<T> = Readonly<{ report: Readonly<T>, confirm(): Rack }>
 type GuestKey = 'tzdm.playground.v4' | 'tzdm.playground.v3' | 'tzdm.playground.v1'
 export type Guest = Readonly<Record<GuestKey, string | null>>
-export type Diagnostic = Readonly<{ code: string, path: string, details: Record<string, unknown> }>
+export type Diagnostic = Readonly<{ code: DiagnosticCode, path: string, details: Record<string, unknown> }>
 export type History = Readonly<{ past: readonly Rack[], present: Rack, future: readonly Rack[] }>
 export interface Codec {
   historyStep(state: History, change: Rack | "undo" | "redo"): History
@@ -101,3 +110,27 @@ export interface Codec {
   guestWrite(expected: Guest, observed: Guest, acknowledged: Rack, conversion?: Choices):
     Readonly<{ key: 'tzdm.playground.v4', value: string }> | null
 }
+
+export type DiagnosticCode =
+  | 'SIZE' | 'UTF8' | 'JSON' | 'DEPTH' | 'MEMBER' | 'VERSION' | 'LEGACY' | 'SHAPE'
+  | 'CAPACITY' | 'ID' | 'DUPLICATE' | 'TUPLE' | 'RANGE' | 'PORT' | 'DIRECTION'
+  | 'OCCUPIED_OUT' | 'OCCUPIED_IN' | 'PLACEMENT' | 'OVERLAP' | 'LOCKED' | 'BINDING'
+  | 'STALE' | 'CONVERSION' | 'LOSSY'
+export const diagnostics: Readonly<Record<DiagnosticCode, string>>
+export class PatchError extends TypeError implements Diagnostic {
+  constructor(code: DiagnosticCode, path?: string, details?: Record<string, unknown>)
+  readonly code: DiagnosticCode
+  readonly path: string
+  readonly details: Record<string, unknown>
+}
+export const limits: Readonly<{
+  bytes: 262144, legacyBytes: 32768, v3Bytes: 131072, jsonDepth: 32
+  modules: 32, cables: 64, bindings: 32, undo: 32, idLength: 48, coordinate: 16384
+  minZoom: 0.125, maxZoom: 8, rows: 32, hp: 512, macros: 8, groups: 32, midi: 32
+  boundaries: 64, label: 80
+}>
+export const guestKeys: readonly ['tzdm.playground.v4', 'tzdm.playground.v3', 'tzdm.playground.v1']
+export const descriptors: readonly (Descriptor & { readonly code: number })[]
+export function createCodec(entries?: readonly Descriptor[]): Codec
+/** Frozen compatibility reader. Use createCodec().dryRun for rack v4. */
+export function openPatch(input: Input): Result<RackV3>
