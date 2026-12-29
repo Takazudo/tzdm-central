@@ -578,6 +578,11 @@ try {
     const n = cards.filter(c => c.row.family === family).length;
     assert.equal(await status.textContent(), label(n));
   }
+  // Chromium can reuse decoded images from the family sweeps without
+  // requesting them again. Start the request audit in an empty document.
+  await page.goto(url + "?q=no-match");
+  await status.filter({ hasText: "No layouts" }).waitFor();
+  assert.equal(await figures.count(), 0);
   requests.length = 0;
   const start = performance.now();
   await byName(`All ${cards.length} layouts`).click();
@@ -648,6 +653,7 @@ try {
     if (collection === cards) {
       const art = new Set(requests.filter(path => path.endsWith(".svg")));
       console.log("All/Both unique artwork requests", art.size);
+      assert.equal(art.size, collection.length);
       for (const card of collection) assert(art.has("/prototype-data/" + card.id + "-visual_evidence.svg"), card.id);
       const last = figures.last();
       await last.locator("button").focus();
