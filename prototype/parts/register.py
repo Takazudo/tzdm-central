@@ -8,6 +8,7 @@ from shutil import copyfile
 from prototype.shared.contract import GROUPS, catalog, digest, require, unique
 from prototype.shared.groups import artifacts, plugin, records
 from prototype.shared.circuits import check_circuit
+from prototype.site.compiler import public_sources
 from .identity import (CHECKED, HERE, IDENTITY_GAPS, LATEST_RECEIPT, check_identities,
                        check_source, compare, owner_receipts, provider_checks, references, route_id, token)
 
@@ -119,6 +120,13 @@ def selected_set(rows, layouts, routes, refs):
                 routes={t: dict(**routes[t], qty=quantities[t], lines=roles[t]) for t in sorted(roles)})
 
 
+def checked_public_sources(sources, access):
+    # Validate the original claims before the site filter can mask a URL.
+    for source in sources:
+        check_source(source, access)
+    return list(public_sources(sources))
+
+
 def build(directory=None, choices=()):
     data = catalog()
     layouts = selection(choices, data[1])
@@ -148,15 +156,17 @@ def build(directory=None, choices=()):
                                 with_gaps=sum(x["qty"] for x in pop["lines"] if x["gaps"]))
             if key in layouts:
                 selected.append(row)
-            if directory:
-                export_bom(directory, group, row, access)
+            projected = checked_public_sources(row["sources"], access)
             evidence = {}
-            for s in row["sources"]:
-                url = check_source(s, access)
+            for s, public in zip(row["sources"], projected, strict=True):
+                require(public["url"] in (None, s["url"]) and public == dict(s, url=public["url"]),
+                        key + " changed public source claim")
                 evidence[s["id"]] = sid = digest(s)
                 sources[sid] = s
-                if url:
-                    seen.add(url)
+                if s["url"] in access:
+                    seen.add(s["url"])
+            if directory:
+                export_bom(directory, group, row, access)
             for line in pop["lines"]:
                 rid = route_id(line)
                 require(routes.setdefault(rid, token(line)) == token(line), "route collision")

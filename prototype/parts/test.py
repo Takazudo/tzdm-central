@@ -11,7 +11,8 @@ if __package__ in (None, ""):
 from prototype.parts.check import parse_args
 from prototype.parts.identity import (CHECKED, HERE, LATEST_RECEIPT, check_identities, check_source,
                                       owner_receipts, provider_checks, read, receipt_map, route_id, token)
-from prototype.parts.register import count_lines, selected_set, selection, verify_matrix
+from prototype.parts.register import (build, checked_public_sources, count_lines, selected_set,
+                                      selection, verify_matrix)
 from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
 
@@ -57,11 +58,11 @@ class Parts(unittest.TestCase):
                     self.assertIsNone(rows[url]["bytes"])
 
     def test_invalid_receipts(self):
-        row = next(iter(provider_checks().values()))
-        url = row["url"]
-        source = dict(url=url, date="2026-12-27")
+        source = next(s for s in self.row["sources"] if s["authority"] == "manufacturer")
+        url = source["url"]
+        row = provider_checks()[url]
         self.assertEqual(check_source(source, {url: row}), url)
-        for bad in ({}, {url: dict(row, checked_utc="2026-12-26")},
+        for bad in ({}, {url: dict(row, checked_utc="2026-12-16")},
                     {url: dict(row, url=url + "/other")}):
             with self.assertRaises(ValueError):
                 check_source(source, bad)
@@ -75,6 +76,38 @@ class Parts(unittest.TestCase):
             check_source(dict(source, date=LATEST_RECEIPT), {url: row})
         with self.assertRaises(ValueError):
             check_source(dict(source, url="https://github.com/unreviewed"), {})
+
+    def test_project_references(self):
+        access = provider_checks()
+        sources = self.row["sources"]
+        project = next(s for s in sources if s["id"] == "design-C7501626")
+        private = next(s for s in sources if "/.claude/" in s["url"])
+        primary = next(s for s in sources if s["authority"] == "manufacturer")
+        supplier = next(s for s in sources if s["authority"] == "supplier")
+        self.assertEqual(checked_public_sources([project, private], access),
+                         [project, dict(private, url=None)])
+        fake = project["url"].replace(project["revision"], "0" * 40)
+        for bad in (dict(primary, url=fake), dict(primary, url=project["url"]),
+                    dict(project, url=fake), dict(project, url=project["url"] + "#L9"),
+                    dict(project, authority="manufacturer"), dict(project, authority="supplier"),
+                    dict(project, verdict="UNSOURCED"), dict(private, verdict="NEEDS BENCH"),
+                    dict(project, locator="other part"), dict(primary, url=supplier["url"])):
+            with self.subTest(source=bad["id"], url=bad["url"]):
+                with self.assertRaisesRegex(ValueError, "unreviewed"):
+                    check_source(bad, access)
+                with self.assertRaisesRegex(ValueError, "unreviewed"):
+                    checked_public_sources([project, bad], access)
+
+    def test_register_rejects_forged_primary_before_export(self):
+        # Inject after recipe validation, at the register boundary.
+        row = deepcopy(self.row)
+        source = next(s for s in row["sources"] if s["authority"] == "manufacturer")
+        source["url"] = "https://github.com/Takazudo/tzdm-fake/blob/" + "a" * 40 + "/data.pdf"
+        with patch("prototype.parts.register.group_rows", return_value=[row]), \
+                patch("prototype.parts.register.export_bom") as export:
+            with self.assertRaisesRegex(ValueError, "unreviewed project reference"):
+                build(directory=HERE)
+            export.assert_not_called()
 
     def test_owner_collision(self):
         reports = owner_receipts()

@@ -1,11 +1,11 @@
 """Research groupings are deliberately weaker than permission to substitute."""
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 import csv
 import datetime
 import hashlib
 import io
-import re
 
 from prototype.shared.contract import decode, digest, require, unique
 from prototype.shared.circuits import PART_FIELDS
@@ -91,14 +91,34 @@ def owner_receipts():
     return reports
 
 
+@lru_cache(maxsize=1)
+def reviewed_claims():
+    """Exact C01–C26 source records, including URL, authority, verdict and locator.
+
+    C27 and C28 reuse a subset. Lock the set independently of generated tables
+    so editing a circuit or refreshing the register cannot admit a new claim.
+    """
+    claims = set()
+    for number in range(1, 27):
+        rows = read(owned(HERE.parent, f"C{number:02d}/records.json"))
+        claims.update(digest(s) for row in rows for s in row["sources"])
+    require(digest(sorted(claims)) == "3c4686c01141d74c65f75eb6c10fa0718bf300f257460d39d437b31dff145bd8",
+            "review changed historical source claims")
+    return frozenset(claims)
+
+
 def check_source(source, access):
     url = source["url"]
     date = source["date"]
     require(datetime.date.fromisoformat(date).isoformat() == date <= CHECKED, "source date")
-    if re.fullmatch(r"https://github.com/Takazudo/tzdm-[a-z0-9-]+/blob/[0-9a-f]{40}/.+", url):
+    if url.startswith("https://github.com/"):
+        require(source.get("authority") == "project"
+                and source.get("verdict") in {"NEEDS BENCH", "UNSOURCED"}
+                and digest(source) in reviewed_claims(), "unreviewed project reference " + url)
         return None
     require(url in access and access[url]["url"] == url, "no dated provider receipt for " + url)
     require(date <= access[url]["checked_utc"] <= CHECKED, "stale provider receipt for " + url)
+    require(digest(source) in reviewed_claims(), "unreviewed provider claim " + url)
     return url
 
 

@@ -45,4 +45,10 @@ The 30 new options reuse the original dated line sources. On 29 December UTC the
 
 The [receipt checks](identity.py) pin all three reviewed files and reject duplicate URLs within a file, inconsistent same-day statuses between owners and dates beyond the relevant sweep. Keep the HTTP 403 and 429 observations even when earlier evidence exists. Recheck a changed file against its owner before updating any pin. Only the historical sweep covers every external line source. Machine history stays in the circuit narratives.
 
+## Reviewed references
+
+The 477 distinct source records from C01–C26 include every C27 and C28 citation. The register checks a separate digest of the sorted unique [canonical source digests](../shared/contract.py). Review the full record, including ID, authority, URL, date, revision, locator, conditions and verdict, before changing that lock. Refreshing comparison tables never updates it.
+
+Only 116 exact project records at 34 GitHub URLs can omit a provider receipt. These carry NEEDS BENCH or UNSOURCED. A project path cannot substantiate a manufacturer claim. Every other source needs both the reviewed claim and its own dated provider observation. Earlier claims remain dated even where a later lookup was denied. The parts check validates the original records before passing them to the [public filter](../site/compiler.py) or writing a private BOM.
+
 Before reuse, start with the affected version's open fields. Recover primary pin and package documentation for unresolved models, verify the current supplier mapping and then qualify the actual operating role. For example, the Dailywell 2MS1T1B1M2QES-5 ON-ON low-current contact needs its own check. An ON-OFF-ON family drawing cannot establish either state. Retain the [existing holds](../../doc/src/content/docs/verification/holds.mdx) and [hand-work limits](../../doc/src/content/docs/project/hand-parts.mdx). No CAD or hardware qualification is part of this register.
