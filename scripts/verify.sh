@@ -25,6 +25,7 @@ python3 -B -m prototype.index.build --check doc/dist
 node prototype/index/navigation.mjs
 node prototype/index/viewer.mjs
 node scripts/publication.mjs
+node scripts/rack-checks.mjs
 git diff --exit-code
 pnpm exec wrangler deploy --dry-run
 pnpm exec wrangler dev --local --port 8831 > /tmp/tzdm-worker-$$.log 2>&1 &
