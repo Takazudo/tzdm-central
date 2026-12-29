@@ -440,10 +440,80 @@ async function enlargedLinkFocus() {
   }
 }
 
+async function resetAfterGrowth() {
+  // Capture a real intersection so we can replay an old notification after Reset.
+  await page.addInitScript(() => {
+    const Observer = window.IntersectionObserver;
+    if (!Observer) return;
+    window.IntersectionObserver = class extends Observer {
+      constructor(callback, options) {
+        super(options?.rootMargin !== "600px" ? callback : (entries, observer) => {
+          window.endObserved = true;
+          if (entries.some(entry => entry.isIntersecting)) {
+            window.lateEnd ??= () => callback(entries, observer);
+            if (window.delayEnd) return;
+          }
+          callback(entries, observer);
+        }, options);
+      }
+    };
+  });
+  for (const delayed of [false, true]) {
+    await page.goto(url + "?versions=All&layouts=Both");
+    await figures.first().waitFor();
+    await page.waitForFunction(() => window.endObserved);
+    await settle();
+    await page.evaluate(value => { window.delayEnd = value; }, delayed);
+    await page.keyboard.press("End");
+    await page.waitForFunction(() => !!window.lateEnd);
+    if (delayed) {
+      await settle();
+      assert.equal(await figures.count(), 20);
+      await page.evaluate(() => { window.delayEnd = false; window.lateEnd(); });
+    }
+    await figures.nth(39).waitFor();
+    assert.equal(await figures.nth(39).getAttribute("data-front"), cards[39].id);
+
+    // End can keep following a growing document long after card 40 mounts.
+    // Return to the tools before checking the actual Reset button's actionability.
+    const reset = byName("Reset");
+    await reset.evaluate(b => b.scrollIntoView({ block: "center", behavior: "instant" }));
+    await reset.click({ trial: true });
+    const extent = await figures.count();
+    assert(extent >= 40);
+    await settle();
+    assert.equal(await figures.count(), extent);
+    assert(await reset.evaluate(b => {
+      const r = b.getBoundingClientRect();
+      return b.isConnected && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === b;
+    }));
+    await reset.click();
+    await page.evaluate(() => window.lateEnd());
+    await settle();
+    assert.equal(await figures.count(), 20);
+    assert.deepEqual(await figures.evaluateAll(fs => fs.map(f => f.dataset.front)), defaults.slice(0, 20).map(c => c.id));
+    assert.equal(page.url(), url);
+    console.log("End, Reset and stale intersection", { delayed, extent });
+  }
+}
+
 async function edgeCases() {
+  function changedFirst(change) {
+    const row = structuredClone(rows[0]);
+    change(row);
+    return [row, ...rows.slice(1)];
+  }
   for (const bad of [rows.slice(1), [...rows.slice(1), rows[1]],
     [{ ...rows[0], layouts: [rows[0].layouts[0], rows[0].layouts[0]] }, ...rows.slice(1)],
-    [{ ...rows[0], controls: {} }, ...rows.slice(1)]]) {
+    [{ ...rows[0], controls: {} }, ...rows.slice(1)],
+    rows.toReversed(),
+    changedFirst(r => r.layouts.reverse()),
+    changedFirst(r => r.layouts[0].points[0][1] = -150),
+    changedFirst(r => r.layouts[0].points[0][2] = r.layouts[0].h),
+    changedFirst(r => r.controls[r.layouts[0].points[0][0]][0][1] = -5),
+    changedFirst(r => r.layouts[0].screws[0][0] = r.layouts[0].w),
+    changedFirst(r => r.layouts[0].points[0][3] = 45),
+    changedFirst(r => r.layouts[0].w *= 2)]) {
     await page.route("**/fronts.json", route => route.fulfill({ json: bad }), { times: 1 });
     await page.goto(url);
     await byName("Retry").waitFor();
@@ -520,6 +590,8 @@ async function edgeCases() {
   await ready();
   assert.equal(await figures.count(), 1);
   assert.equal(await pv.locator('[data-art="failed"]').count(), 0);
+
+  await resetAfterGrowth();
 
   // Last scenario uses a fresh document without IntersectionObserver.
   await page.addInitScript(() => { window.IntersectionObserver = undefined; });
