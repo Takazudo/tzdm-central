@@ -1,0 +1,263 @@
+---
+title: "P034 · Difference Tone"
+description: "Tune BASE high, pull GAP toward unison and sweep TRIM across zero. Raise LEAK only after finding the beat."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P042 · Sideband Pair](/docs/prototype/p042/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P034-Core
+
+Tune BASE high, pull GAP toward unison and sweep TRIM across zero. Raise LEAK only after finding the beat.
+
+Monitor RAW and DIFF. Leave LEAK down, set DRIVE high and tune the carriers toward 4 and 4.2 kHz. Lower GAP, cross unison with TRIM and add a little LEAK.
+
+Pick Core to play a low beat and deliberately reveal its parents. B is useful when the upper product needs a separate destination.
+
+[Compact · 8 HP](/prototype-data/P034-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P034-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P034-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P034-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P034-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P034-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P034-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P034-Core-Play-print.svg)
+
+Preferred front · Compact. 193 proposed fitted parts. [Expanded CSV](/prototype-data/P034-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P034-Core.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF** · Reverse diodes and separate PTCs before reservoirs
+- **Read G-CV, B-CV, LEAK, DRIVE, BASE, GAP, TRIM** · Switched normals and isolated wipers
+- **Separate the two frequency products** · Buffer each 51 kΩ carrier return before splitting to DRIVE or RAW and spill. Block and buffer the scaled product again before RAW. With measured 4 V peaks at the product path and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band.
+- **Drive DIFF, RAW** · One driver per tip, no cross-normal
+
+[Compare P034-Core with the other versions](/docs/prototype/p034/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Beating becomes a bass voice but both fine controls need independent grip.
+
+**Risk** · Two warm carriers can drift through the apparent null.
+
+**Cable path** · BASE and GAP sit across the top. Take TRIM from below, between LEAK and DRIVE, with RAW and DIFF leads falling away beneath the pitch CVs.
+
+**Next rehearsal** · Hold GAP at its index and sweep TRIM through the click twice with both outputs patched. Reject any shift in GAP or contact with LEAK and DRIVE.
+
+#### P034-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>G-CV, B-CV, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>DIFF, RAW, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAK, DRIVE, GND, BASE, GAP, GND, TRIM, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply |
+| hands.G-CV | path.G-CV | G-CV | buffered input |
+| hands.B-CV | path.B-CV | B-CV | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.DIFF | send.DIFF | DIFF | audio |
+| path.RAW | send.RAW | RAW | audio |
+| path.GND | send.GND | GND | audio |
+| hands.LEAK | path.LEAK | LEAK | buffered control |
+| hands.DRIVE | path.DRIVE | DRIVE | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.BASE | path.BASE | BASE | buffered control |
+| hands.GAP | path.GAP | GAP | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.TRIM | path.TRIM | TRIM | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+
+#### P034-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Upper rejection** · −30 log10((1+(8200/795.8)²)/(1+(200/795.8)²)) = -60.105 dB. Three isolated first-order poles, no feedthrough
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 2.68 = 6.306 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 11 × 6 + 2 × 5 + 3 × 6 = 94.0 mA. In order of fitted types only. OPA4197IPWR, LM13700MX/NOPB, AD633ARZ-R7
+- **Loaded carrier feed** · 40 nA × 51.051 kΩ + 0.25 mV + 55 µA × 10 Ω + 0.005 mV = 2.848 mV. Rounded-up conditional limit after 100 ms. Verify each feed ≤10 mV with loads attached
+- **OTA bias reserve** · 4 × 1.1 = 4.4 mA. Four bias arms, each below 1.1 mA at the proposed drive limit
+- **Positive rail** · dual + OTA bias reserve + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 118.526 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + OTA bias reserve + 7 per negative regulator + 5 per SSI2130 + 10 + 2.68 = 111.08 mA. Includes inverted reference loads and signal returns
+
+### P034-A
+
+Hold the left carrier at 4 kHz and insert a 3.7 kHz sine at ALT. Move GAP while checking that the substituted beat stays put.
+
+Find the internal beat first with RAW and DIFF patched. Fix BASE at a 4 kHz left carrier. Mute, insert a centred 3.7 kHz sine into ALT, wait at least 100 ms, then listen and turn GAP.
+
+Take A over Core for playing against a second oscillator. Avoid it when a common tuning sweep must move both carriers together.
+
+[Compact · 8 HP](/prototype-data/P034-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P034-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P034-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P034-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P034-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P034-A-Play-plugged.svg) · [Cutouts](/prototype-data/P034-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P034-A-Play-print.svg)
+
+Preferred front · Compact. 202 proposed fitted parts. [Expanded CSV](/prototype-data/P034-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P034-A.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF** · Reverse diodes and separate PTCs before reservoirs
+- **Read G-CV, B-CV, LEAK, DRIVE, BASE, GAP, TRIM, ALT** · Switched normals and isolated wipers
+- **Separate the two frequency products** · Buffer each 51 kΩ carrier return before splitting to DRIVE or RAW and spill. Block and buffer the scaled product again before RAW. With measured 4 V peaks at the product path and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band. ALT opens the right normal. The right core continues internally. GAP, TRIM and G-CV become inaudible until unplugged. The input follower feeds the right DC block for both drive and spill, including when normalled.
+- **Drive DIFF, RAW** · One driver per tip, no cross-normal
+
+[Compare P034-A with the other versions](/docs/prototype/p034/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Share a carrier rejection exercise with the shifter before adding substitution.
+
+**Risk** · A normal contact leak can leave two right carriers.
+
+**Cable path** · BASE and GAP sit across the top. Take TRIM from below, between LEAK and DRIVE, with RAW and DIFF leads falling away beneath the pitch CVs.
+
+**Next rehearsal** · With ALT occupied, turn TRIM through centre twice without moving GAP. Repeat after removing ALT. Reject catching DRIVE or any change of the fixed index.
+
+#### P034-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>G-CV, B-CV, GND, ALT, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>DIFF, RAW, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAK, DRIVE, GND, BASE, GAP, GND, TRIM, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>RIGHT, GND<small>normal feed</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply |
+| hands.G-CV | path.G-CV | G-CV | buffered input |
+| hands.B-CV | path.B-CV | B-CV | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| hands.ALT | path.ALT | ALT | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.DIFF | send.DIFF | DIFF | audio |
+| path.RAW | send.RAW | RAW | audio |
+| path.GND | send.GND | GND | audio |
+| hands.LEAK | path.LEAK | LEAK | buffered control |
+| hands.DRIVE | path.DRIVE | DRIVE | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.BASE | path.BASE | BASE | buffered control |
+| hands.GAP | path.GAP | GAP | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.TRIM | path.TRIM | TRIM | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| path.RIGHT | hands.RIGHT | RIGHT | normal feed |
+| path.GND | hands.GND | GND | normal feed |
+
+#### P034-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Substituted difference** · abs(4000 − 3700) = 300 Hz. External sine inside the specified band
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 2.68 = 6.306 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 11 × 6 + 2 × 5 + 3 × 6 = 94.0 mA. In order of fitted types only. OPA4197IPWR, LM13700MX/NOPB, AD633ARZ-R7
+- **Loaded carrier feed** · 40 nA × 51.051 kΩ + 0.25 mV + 55 µA × 10 Ω + 0.005 mV = 2.848 mV. Rounded-up conditional limit after 100 ms. Verify each feed ≤10 mV with loads attached
+- **OTA bias reserve** · 4 × 1.1 = 4.4 mA. Four bias arms, each below 1.1 mA at the proposed drive limit
+- **Positive rail** · dual + OTA bias reserve + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 118.526 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + OTA bias reserve + 7 per negative regulator + 5 per SSI2130 + 10 + 2.68 = 111.08 mA. Includes inverted reference loads and signal returns
+
+### P034-B
+
+Take the low beat at DIFF and the upper whistle at SUM. Move GAP and listen for them rising together.
+
+Fix BASE, raise DRIVE and shut LEAK. Take RAW to a scope, DIFF to one channel and SUM to another. Set 4 and 4.2 kHz, then open GAP slightly.
+
+Prefer B to Core for splitting the two bands. Keep the high output distinct from LEAK, which adds carriers to DIFF.
+
+[Compact · 8 HP](/prototype-data/P034-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P034-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P034-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P034-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P034-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P034-B-Play-plugged.svg) · [Cutouts](/prototype-data/P034-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P034-B-Play-print.svg)
+
+Preferred front · Compact. 201 proposed fitted parts. [Expanded CSV](/prototype-data/P034-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P034-B.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF** · Reverse diodes and separate PTCs before reservoirs
+- **Read G-CV, B-CV, LEAK, DRIVE, BASE, GAP, TRIM** · Switched normals and isolated wipers
+- **Separate the two frequency products** · Buffer each 51 kΩ carrier return before splitting to DRIVE or RAW and spill. Block and buffer the scaled product again before RAW. With measured 4 V peaks at the product path and DRIVE at 5 V the right input becomes 2 V. RAW = XY/10 V gives 0.4 V per product. At 200 Hz the three 20 kΩ × 10 nF sections pass 0.912, giving about 0.93 V peak after −51/20. Leakage adds −0.51 × LEAK/10 times the carrier average. At LEAK zero, feedthrough remains possible. A harmonic of ALT can also land in the pass band. Take SUM directly from RAW through two buffered 10 nF series, 4.7 kΩ shunt poles. LEAK does not reach this branch.
+- **Drive DIFF, RAW, SUM** · One driver per tip, no cross-normal
+
+[Compare P034-B with the other versions](/docs/prototype/p034/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · The upper product could answer the bass if leakage does not swamp it.
+
+**Risk** · Low-frequency bleed defeats separation.
+
+**Cable path** · BASE and GAP sit across the top. Take TRIM from below, between LEAK and DRIVE, with RAW and DIFF leads falling away beneath the pitch CVs.
+
+**Next rehearsal** · With all outputs filled, brace GAP while crossing the TRIM click twice. Ride LEAK against DRIVE. Reject moving GAP or tracing SUM to RAW.
+
+#### P034-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>G-CV, B-CV, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>DIFF, RAW, GND, SUM, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAK, DRIVE, GND, BASE, GAP, GND, TRIM, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply |
+| hands.G-CV | path.G-CV | G-CV | buffered input |
+| hands.B-CV | path.B-CV | B-CV | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.DIFF | send.DIFF | DIFF | audio |
+| path.RAW | send.RAW | RAW | audio |
+| path.GND | send.GND | GND | audio |
+| path.SUM | send.SUM | SUM | audio |
+| path.GND | send.GND | GND | audio |
+| hands.LEAK | path.LEAK | LEAK | buffered control |
+| hands.DRIVE | path.DRIVE | DRIVE | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.BASE | path.BASE | BASE | buffered control |
+| hands.GAP | path.GAP | GAP | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.TRIM | path.TRIM | TRIM | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+
+#### P034-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Upper retention** · 1/(1+(3386/8200)²) = 0.85433 V/V. Two buffered high-pass poles at 3.386 kHz
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 2.68 = 6.306 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 11 × 6 + 2 × 5 + 3 × 6 = 94.0 mA. In order of fitted types only. OPA4197IPWR, LM13700MX/NOPB, AD633ARZ-R7
+- **Loaded carrier feed** · 40 nA × 51.051 kΩ + 0.25 mV + 55 µA × 10 Ω + 0.005 mV = 2.848 mV. Rounded-up conditional limit after 100 ms. Verify each feed ≤10 mV with loads attached
+- **OTA bias reserve** · 4 × 1.1 = 4.4 mA. Four bias arms, each below 1.1 mA at the proposed drive limit
+- **Positive rail** · dual + OTA bias reserve + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 118.526 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + OTA bias reserve + 7 per negative regulator + 5 per SSI2130 + 10 + 2.68 = 111.08 mA. Includes inverted reference loads and signal returns

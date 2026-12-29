@@ -1,0 +1,294 @@
+---
+title: "P056 · Rotating Ellipse"
+description: "Patch X to cutoff and Y to fold. Pull WIDTH down without slowing the vertical sweep."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P032 · Rotating Sine Pair](/docs/prototype/p032/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P056-Core
+
+Patch X to cutoff and Y to fold. Pull WIDTH down without slowing the vertical sweep.
+
+Send X to filter cutoff and Y to wavefold depth. Set ROUND low, click LEAN to zero and match the radii. Hold RATE steady. Slide WIDTH down with a second finger resting on HEIGHT. The filter should settle while the fold keeps breathing.
+
+Start here for a two-hand timbre lesson. Verify the soft limiter keeps the orbit bounded before judging roundness.
+
+[Compact · 8 HP](/prototype-data/P056-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P056-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P056-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P056-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P056-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P056-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P056-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P056-Core-Play-print.svg)
+
+Preferred front · Compact. 184 proposed fitted parts. [Expanded CSV](/prototype-data/P056-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P056-Core.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition ROUND, LEAN, RATE, WIDTH, HEIGHT, SPEED, SYNC** · Switched zero normals and isolated sensing
+- **Rotate two states, then shear and scale their readouts** · Each virtual earth integrates an orthogonal drive. Slow positive feedback sustains motion. The scaled diode returns dissipate excess energy. ROUND softens before LEAN and the two radius products. SYNC release resumes forward rotation.
+- **Qualify RUN and STOP** · Continuous motion. Hold SYNC high for ≥10 ms. Allow one second of settling at each speed before judging amplitude.
+- **Drive X, Y** · No output normals
+
+[Compare P056-Core with the other versions](/docs/prototype/p056/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Changing one diameter turns a circular patch into a line by ear.
+
+**Risk** · At low bias the amplitude correction can dominate rotation.
+
+**Cable path** · Read each row left to right. Inputs SPEED → SYNC sit above outputs X → Y. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+
+**Next rehearsal** · Patch SPEED and SYNC as well as X and Y. Release SYNC. At three speeds halve WIDTH, then close it. Reject a bumped RATE, a shrinking Y trace or an orbit that dies out.
+
+#### P056-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN and STOP<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROUND, LEAN, GND, RATE, WIDTH, GND, HEIGHT, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPEED, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SYNC, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>X, Y, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.RUN and STOP | path.RUN and STOP | RUN and STOP | logic enable |
+| hands.ROUND | path.ROUND | ROUND | buffered setting |
+| hands.LEAN | path.LEAN | LEAN | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.RATE | path.RATE | RATE | buffered setting |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.HEIGHT | path.HEIGHT | HEIGHT | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.SPEED | path.SPEED | SPEED | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| hands.SYNC | time.SYNC | SYNC | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| path.X | send.X | X | slow CV |
+| path.Y | send.Y | Y | slow CV |
+| path.GND | send.GND | GND | slow CV |
+
+#### P056-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Horizontal sample** · 4 × 2.5 / 10 = 1 V. u = 4 V, WIDTH half, rounding off
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 3.414 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 5 × 1 + 1 × 5 + 5 × 6 + 3 × 0.05 = 58.15 mA. Per package, in order. OPA4197IPWR, OPA4196ID, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 1 + 0.54 × 0 = 11.13 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 105.119 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 91.824 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 70.15 mA. Signal reserve and inverted reference. Fault currents separate
+
+### P056-A
+
+Cue REV while the horizontal voltage is still climbing. Listen for a change of direction without a restart.
+
+Drive stereo pan from X and brightness from Y. Match WIDTH and HEIGHT, keep LEAN centred and feed a held cue to REV while Y is rising. The sound should turn back through the same space. Release the cue to go forward.
+
+Keep for live cues if the switch transient stays small. Check both axes together for skew.
+
+[Compact · 8 HP](/prototype-data/P056-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P056-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P056-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P056-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P056-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P056-A-Play-plugged.svg) · [Cutouts](/prototype-data/P056-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P056-A-Play-print.svg)
+
+Preferred front · Compact. 199 proposed fitted parts. [Expanded CSV](/prototype-data/P056-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P056-A.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition ROUND, LEAN, RATE, WIDTH, HEIGHT, SPEED, SYNC, REV** · Switched zero normals and isolated sensing
+- **Rotate two states, then shear and scale their readouts** · Each virtual earth integrates an orthogonal drive. Slow positive feedback sustains motion. The scaled diode returns dissipate excess energy. ROUND softens before LEAN and the two radius products. REV exchanges both signed OTA drives. Retain the two capacitor voltages and the restorative sign of the servo.
+- **Qualify RUN and STOP** · Continuous motion. Hold SYNC high for ≥10 ms. Allow one second of settling at each speed before judging amplitude.
+- **Drive X, Y** · No output normals
+
+[Compare P056-A with the other versions](/docs/prototype/p056/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Reversing in place makes a cue sound continuous without resetting phase.
+
+**Risk** · Unequal switch times can kick one axis or allow radial growth during reversal.
+
+**Cable path** · Read each row left to right. Inputs SPEED → SYNC → REV sit above outputs X → Y. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+
+**Next rehearsal** · With REV high and both sends plugged, close WIDTH beside a fixed HEIGHT. Reopen, cue in each quadrant and finally hold SYNC. Reject an accidental speed change, a jump on REV or failure to return to the start on SYNC.
+
+#### P056-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN and STOP, REV<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROUND, LEAN, GND, RATE, WIDTH, GND, HEIGHT, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPEED, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SYNC, REV, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>X, Y, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.RUN and STOP, REV | path.RUN and STOP, REV | RUN and STOP, REV | logic enable |
+| hands.ROUND | path.ROUND | ROUND | buffered setting |
+| hands.LEAN | path.LEAN | LEAN | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.RATE | path.RATE | RATE | buffered setting |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.HEIGHT | path.HEIGHT | HEIGHT | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.SPEED | path.SPEED | SPEED | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| hands.SYNC | time.SYNC | SYNC | 0/5 V |
+| hands.REV | time.REV | REV | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| path.X | send.X | X | slow CV |
+| path.Y | send.Y | Y | slow CV |
+| path.GND | send.GND | GND | slow CV |
+
+#### P056-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Worst crossed drive for 10 µs skew** · 2 × 29 × 4 × 10⁻⁵ × 1000 = 2.32 mV. Assumed 29 rad/s and 4 V peak, before products
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 3.414 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 5 × 1 + 1 × 5 + 5 × 6 + 4 × 0.05 = 58.2 mA. Per package, in order. OPA4197IPWR, OPA4196ID, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 2 + 0.54 × 0 = 12.26 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 112.238 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 93.004 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 70.2 mA. Signal reserve and inverted reference. Fault currents separate
+
+### P056-B
+
+Patch DIAG to a third destination, then narrow X to hear its contribution disappear.
+
+Feed X to a filter, Y to a folder and DIAG to an attenuated echo send. With LEAN centred and equal radii, listen for the echo to crest between the other two. Pull WIDTH to zero without changing HEIGHT.
+
+Choose this for three related modulations. Avoid promising a fixed phase away from equal amplitudes and quadrature.
+
+[Compact · 8 HP](/prototype-data/P056-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P056-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P056-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P056-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P056-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P056-B-Play-plugged.svg) · [Cutouts](/prototype-data/P056-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P056-B-Play-print.svg)
+
+Preferred front · Compact. 192 proposed fitted parts. [Expanded CSV](/prototype-data/P056-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P056-B.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition ROUND, LEAN, RATE, WIDTH, HEIGHT, SPEED, SYNC** · Switched zero normals and isolated sensing
+- **Rotate two states, then shear and scale their readouts** · Each virtual earth integrates an orthogonal drive. Slow positive feedback sustains motion. The scaled diode returns dissipate excess energy. ROUND softens before LEAN and the two radius products. Two equal resistors and an unloaded follower average the finished X and Y. The weights stay fixed even when geometric phase moves.
+- **Qualify RUN and STOP** · Continuous motion. Hold SYNC high for ≥10 ms. Allow one second of settling at each speed before judging amplitude.
+- **Drive X, Y, DIAG** · No output normals
+
+[Compare P056-B with the other versions](/docs/prototype/p056/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A diagonal feed earns its cable only with a clear scale for summed extremes.
+
+**Risk** · The diagonal can read as a fixed phase shift even after unequal scaling.
+
+**Cable path** · Read each row left to right. Inputs SPEED → SYNC sit above outputs X → Y → DIAG. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+
+**Next rehearsal** · Trace all three output leads back from their destinations. Move WIDTH and HEIGHT together, then only WIDTH. Reject a mistaken DIAG plug, a shifted RATE or an echo that vanishes with X while Y is moving.
+
+#### P056-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN and STOP<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROUND, LEAN, GND, RATE, WIDTH, GND, HEIGHT, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPEED, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SYNC, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>X, Y, GND, DIAG, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.RUN and STOP | path.RUN and STOP | RUN and STOP | logic enable |
+| hands.ROUND | path.ROUND | ROUND | buffered setting |
+| hands.LEAN | path.LEAN | LEAN | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.RATE | path.RATE | RATE | buffered setting |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.HEIGHT | path.HEIGHT | HEIGHT | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.SPEED | path.SPEED | SPEED | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| hands.SYNC | time.SYNC | SYNC | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| path.X | send.X | X | slow CV |
+| path.Y | send.Y | Y | slow CV |
+| path.GND | send.GND | GND | slow CV |
+| path.DIAG | send.DIAG | DIAG | slow CV |
+| path.GND | send.GND | GND | slow CV |
+
+#### P056-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Diagonal peak** · √(2²+2²) / 2 = 1.414214 V. Equal 2 V peaks, quadrature
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 3.414 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 5 × 1 + 1 × 5 + 5 × 6 + 3 × 0.05 = 58.15 mA. Per package, in order. OPA4197IPWR, OPA4196ID, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 1 + 0.54 × 0 = 11.13 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 105.119 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 91.824 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 70.15 mA. Signal reserve and inverted reference. Fault currents separate

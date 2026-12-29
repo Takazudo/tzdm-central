@@ -1,0 +1,327 @@
+---
+title: "P007 · Peak Loop"
+description: "Feed a different accent to every beat. At the following downbeat freeze the loop and lower only the last beat."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P111 · Carbon](/docs/prototype/p111/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P007-Core
+
+Feed a different accent to every beat. At the following downbeat freeze the loop and lower only the last beat.
+
+Rest a finger at the upper GAIN4 stop and reach for HOLD. Follow the BEAT pulses and watch the last red lamp dim as you trim the stored voltage. Leave the first three untouched.
+
+Lead with Core for drum accents that can be edited after recording. Unlike A, it preserves peak height regardless of how long the stroke lasts.
+
+[Compact · 9 HP](/prototype-data/P007-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P007-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P007-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P007-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P007-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P007-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P007-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P007-Core-Play-print.svg)
+
+Preferred front · Compact. 214 proposed fitted parts. [Expanded CSV](/prototype-data/P007-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P007-Core.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read ENV, CLK, RESET, GAIN1, GAIN2, GAIN3, GAIN4, HOLD** · Ground empty tips, sense movements and drive integral lamps
+- **Separate writes from playback** · 50…250 ms per beat. Hand off detectors at CLK, mute the old read then select the next gain after 20 µs. Settle the outgoing write source for 0.7 ms, save for 2 ms, isolate for 10 µs then discharge the retired detector for ≥3 ms. Pulse BEAT and any BAR at +2.1 ms for 2 ms.
+- **Record the closing interval** · The outgoing beat owns the write. Close beat four with the old REC flag before accepting FRZ for beat one. A first lap of 1,4,2,3 V peaks plays on lap two. Moving GAIN4 to half makes the last accent 1.5 V immediately.
+- **Drive ACC, BEAT, BAR** · Individually isolate the tips from the internal decision paths
+
+[Compare P007-Core with the other versions](/docs/prototype/p007/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Trimming yesterday’s loudest beat preserves a drummer’s accent shape.
+
+**Risk** · A detector reset just before the handoff loses the strongest part of the beat.
+
+**Cable path** · Patch ACC, BEAT and BAR first. Take ENV left and carry CLK and RESET forward of the output plugs. Reach over GAIN4 from above. Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Try a fast throw at BAR with ENV still connected. Reject any cap movement. An unsettled throw should keep the old state, so repeat with a settled throw. Plot the fourth accent for ten laps to expose droop.
+
+#### P007-Core signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, save1, play1, save2, play2, save3, play3, save4, play4<small>3.2 V control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>switch supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>logic 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOLD<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ENV, GAIN1, GAIN2, GAIN3, GAIN4<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MEM1, MEM2, MEM3, MEM4<small>stored levels</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ACC<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>BEAT, BAR<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, save1, play1, save2, play2, save3, play3, save4, play4 | path.STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, save1, play1, save2, play2, save3, play3, save4, play4 | STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, save1, play1, save2, play2, save3, play3, save4, play4 | 3.2 V control |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| time.3V2 | hands.3V2 | 3V2 | switch supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.HOLD | time.HOLD | HOLD | contact |
+| hands.ENV | path.ENV | ENV | buffered volts |
+| hands.GAIN1 | path.GAIN1 | GAIN1 | buffered volts |
+| hands.GAIN2 | path.GAIN2 | GAIN2 | buffered volts |
+| hands.GAIN3 | path.GAIN3 | GAIN3 | buffered volts |
+| hands.GAIN4 | path.GAIN4 | GAIN4 | buffered volts |
+| path.MEM1 | hands.MEM1 | MEM1 | stored levels |
+| path.MEM2 | hands.MEM2 | MEM2 | stored levels |
+| path.MEM3 | hands.MEM3 | MEM3 | stored levels |
+| path.MEM4 | hands.MEM4 | MEM4 | stored levels |
+| path.ACC | send.ACC | ACC | analog volts |
+| time.BEAT | send.BEAT | BEAT | logic level |
+| time.BAR | send.BAR | BAR | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P007-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Trimmed last beat** · 3 × 0.5 = 1.5 V. Ideal patch at the stated settings before errors unless noted
+- **Store settling** · ln(1000) × 1865 Ω × 105 nF = 1352.71118 µs. To 0.1%, conditioned on 350 Ω per closed switch
+- **Room memory error** · 1.18 nA × 4 s / 95 nF = 49.68421 mV. Conditional leakage screen, hot insulation unverified
+- **Warm memory error** · 16.4 nA × 4 s / 95 nF = 690.52632 mV. Conditional leakage screen, hot insulation unverified
+- **Detector droop** · (5 + 1.18) nA × 0.25 s / 95 nF = 16.26316 mV. Illustrative rectifier leakage plus room budget
+- **Track and reference network** · 0 × 0.627 + 0 × 0.063 + 0 × 1.26 + 0.0 = 0.0 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 2 × 1.13 + 0 × 0.54 + 0 × 0.16 = 11.26 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 42.3 + 0.000 + 9.24 + 11.26 + 24.00 = 86.8 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 42.3 + 8 = 50.3 mA. Quads and switches plus sink allowance including signed loads
+
+### P007-A
+
+Keep two drum hits equally tall but vary their length. Use DUR to make the longer stroke play louder on the next lap.
+
+Turn THRESH while reaching for WIDTH, then let both settle. Move HOLD to FRZ before BAR and lower only GAIN4. Read the lamps as trimmed stored voltages. WIDTH applies to a newly opened interval and THRESH remains live in DUR.
+
+Keep A for a drummer who varies articulation at constant force. Core would give these two strokes the same accent.
+
+[Compact · 9 HP](/prototype-data/P007-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P007-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P007-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P007-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P007-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P007-A-Play-plugged.svg) · [Cutouts](/prototype-data/P007-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P007-A-Play-print.svg)
+
+Preferred front · Compact. 237 proposed fitted parts. [Expanded CSV](/prototype-data/P007-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P007-A.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read ENV, CLK, RESET, GAIN1, GAIN2, GAIN3, GAIN4, HOLD, WIDTH, THRESH** · Ground empty tips, sense movements and drive integral lamps
+- **Separate writes from playback** · 50…250 ms per beat. Hand off detectors at CLK, mute the old read then select the next gain after 20 µs. Settle the outgoing write source for 0.7 ms, save for 2 ms, isolate for 10 µs then discharge the retired detector for ≥3 ms. Pulse BEAT and any BAR at +2.1 ms for 2 ms.
+- **Record the closing interval** · At interval start remember PK or DUR. THRESH stays live in DUR. Count the high samples of ABOVE throughout that interval. At its close convert the fraction to a filtered duty voltage, write only that slot and leave the other three intact. PK ignores THRESH.
+- **Drive ACC, BEAT, BAR** · Individually isolate the tips from the internal decision paths
+
+[Compare P007-A with the other versions](/docs/prototype/p007/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Width opens an articulation study if threshold chatter stays visible.
+
+**Risk** · An unsettled duty conversion could write the previous duration instead of this one.
+
+**Cable path** · Keep the top settings clear. Bring the input bundle forward of the three output plugs and check that BEAT and BAR stay readable from above. Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Patch ENV and BAR. Throw HOLD over the raised fourth trim. Reject an unintended WIDTH change or GAIN4 movement. Sweep THRESH near a noisy plateau and count false crossings before trusting the duration.
+
+#### P007-A signal flow
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ABOVE to GP30<small>3.2 V collector</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, durationRead, PWM, save1, play1, save2, play2, save3, play3, save4, play4<small>3.2 V control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>switch supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF<small>bias reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>logic 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOLD, WIDTH<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ENV, GAIN1, GAIN2, GAIN3, GAIN4, THRESH<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MEM1, MEM2, MEM3, MEM4<small>stored levels</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>ACC<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>BEAT, BAR<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| path.ABOVE to GP30 | time.ABOVE to GP30 | ABOVE to GP30 | 3.2 V collector |
+| time.STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, durationRead, PWM, save1, play1, save2, play2, save3, play3, save4, play4 | path.STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, durationRead, PWM, save1, play1, save2, play2, save3, play3, save4, play4 | STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, durationRead, PWM, save1, play1, save2, play2, save3, play3, save4, play4 | 3.2 V control |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| time.3V2 | hands.3V2 | 3V2 | switch supply |
+| hands.+REF | path.+REF | +REF | bias reference |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.HOLD | time.HOLD | HOLD | contact |
+| hands.WIDTH | time.WIDTH | WIDTH | contact |
+| hands.ENV | path.ENV | ENV | buffered volts |
+| hands.GAIN1 | path.GAIN1 | GAIN1 | buffered volts |
+| hands.GAIN2 | path.GAIN2 | GAIN2 | buffered volts |
+| hands.GAIN3 | path.GAIN3 | GAIN3 | buffered volts |
+| hands.GAIN4 | path.GAIN4 | GAIN4 | buffered volts |
+| hands.THRESH | path.THRESH | THRESH | buffered volts |
+| path.MEM1 | hands.MEM1 | MEM1 | stored levels |
+| path.MEM2 | hands.MEM2 | MEM2 | stored levels |
+| path.MEM3 | hands.MEM3 | MEM3 | stored levels |
+| path.MEM4 | hands.MEM4 | MEM4 | stored levels |
+| path.ACC | send.ACC | ACC | analog volts |
+| time.BEAT | send.BEAT | BEAT | logic level |
+| time.BAR | send.BAR | BAR | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P007-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Long articulation** · 3.2 × (1 + 10/20) × 7500/10000 = 3.6 V. Ideal patch at the stated settings before errors unless noted
+- **Store settling** · ln(1000) × 1865 Ω × 105 nF = 1352.71118 µs. To 0.1%, conditioned on 350 Ω per closed switch
+- **Room memory error** · 1.18 nA × 4 s / 95 nF = 49.68421 mV. Conditional leakage screen, hot insulation unverified
+- **Warm memory error** · 16.4 nA × 4 s / 95 nF = 690.52632 mV. Conditional leakage screen, hot insulation unverified
+- **Detector droop** · (5 + 1.18) nA × 0.25 s / 95 nF = 16.26316 mV. Illustrative rectifier leakage plus room budget
+- **Duration quantum** · 3.2 × 1.5 / 256 = 18.75 mV. 256 PWM counts, regulate and calibrate endpoints
+- **Track and reference network** · 0 × 0.627 + 1 × 0.063 + 0 × 1.26 + 0.1 = 0.163 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 2 × 1.13 + 0 × 0.54 + 0 × 0.16 = 11.26 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 42.3 + 0.163 + 9.24 + 11.26 + 26.20 = 89.163 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 42.3 + 8 = 50.3 mA. Quads and switches plus sink allowance including signed loads
+
+### P007-B
+
+Freeze a soft phrase, then push LIVE toward a new hard stroke. Patch RAW to a second destination for the untrimmed envelope.
+
+Set HOLD before BAR, brace GAIN4 and ride LIVE with the next finger. The four trim lamps follow stored contributions. The fifth follows the actual blend and can dim even on an upward stroke.
+
+Choose B for a duet between a held groove and a live envelope. RAW can keep the unedited performance on a second voice.
+
+[Compact · 12 HP](/prototype-data/P007-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P007-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P007-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P007-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P007-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P007-B-Play-plugged.svg) · [Cutouts](/prototype-data/P007-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P007-B-Play-print.svg)
+
+Preferred front · Compact. 224 proposed fitted parts. [Expanded CSV](/prototype-data/P007-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P007-B.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read ENV, CLK, RESET, GAIN1, GAIN2, GAIN3, GAIN4, HOLD, LIVE** · Ground empty tips, sense movements and drive integral lamps
+- **Separate writes from playback** · 50…250 ms per beat. Hand off detectors at CLK, mute the old read then select the next gain after 20 µs. Settle the outgoing write source for 0.7 ms, save for 2 ms, isolate for 10 µs then discharge the retired detector for ≥3 ms. Pulse BEAT and any BAR at +2.1 ms for 2 ms.
+- **Record the closing interval** · One end of LIVE takes buffered REPLAY, the other the input follower. ACC reads its wiper. RAW has its own output loop. With HOLD set only the replay contribution freezes. Gain changes remain live even when hidden at the upper stop.
+- **Drive ACC, BEAT, BAR, RAW** · Individually isolate the tips from the internal decision paths
+
+[Compare P007-B with the other versions](/docs/prototype/p007/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Pair the live blend with Carbon to isolate peak capture from gain changes.
+
+**Risk** · A fault at RAW must not enter the recording path or disturb the mix.
+
+**Cable path** · Lead RAW down outside BAR. Patch the lower trio before bringing ENV, CLK and RESET forward of those plugs. Compact’s closest lower plugs are ACC and BEAT. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · With RAW and BAR connected, throw HOLD above a full GAIN4 and sweep LIVE the opposite way. Reject coupled caps or a RAW dip. Check for replay drift when fading back after ten laps.
+
+#### P007-B signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, save1, play1, save2, play2, save3, play3, save4, play4<small>3.2 V control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>switch supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>logic 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOLD<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ENV, GAIN1, GAIN2, GAIN3, GAIN4<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>MEM1, MEM2, MEM3, MEM4<small>stored levels</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>REPLAY<small>accent</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LIVE<small>accent mix</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ENV<small>raw envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>BEAT, BAR<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, save1, play1, save2, play2, save3, play3, save4, play4 | path.STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, save1, play1, save2, play2, save3, play3, save4, play4 | STOP, oddTrack, oddDump, oddRead, oddPark, evenTrack, evenDump, evenRead, evenPark, save1, play1, save2, play2, save3, play3, save4, play4 | 3.2 V control |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| time.3V2 | hands.3V2 | 3V2 | switch supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.HOLD | time.HOLD | HOLD | contact |
+| hands.ENV | path.ENV | ENV | buffered volts |
+| hands.GAIN1 | path.GAIN1 | GAIN1 | buffered volts |
+| hands.GAIN2 | path.GAIN2 | GAIN2 | buffered volts |
+| hands.GAIN3 | path.GAIN3 | GAIN3 | buffered volts |
+| hands.GAIN4 | path.GAIN4 | GAIN4 | buffered volts |
+| path.MEM1 | hands.MEM1 | MEM1 | stored levels |
+| path.MEM2 | hands.MEM2 | MEM2 | stored levels |
+| path.MEM3 | hands.MEM3 | MEM3 | stored levels |
+| path.MEM4 | hands.MEM4 | MEM4 | stored levels |
+| path.REPLAY | hands.REPLAY | REPLAY | accent |
+| hands.LIVE | send.LIVE | LIVE | accent mix |
+| hands.ENV | send.ENV | ENV | raw envelope |
+| time.BEAT | send.BEAT | BEAT | logic level |
+| time.BAR | send.BAR | BAR | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P007-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Middle blend** · (1−0.5) × 2 + 0.5 × 4 = 3 V. Ideal patch at the stated settings before errors unless noted
+- **Store settling** · ln(1000) × 1865 Ω × 105 nF = 1352.71118 µs. To 0.1%, conditioned on 350 Ω per closed switch
+- **Room memory error** · 1.18 nA × 4 s / 95 nF = 49.68421 mV. Conditional leakage screen, hot insulation unverified
+- **Warm memory error** · 16.4 nA × 4 s / 95 nF = 690.52632 mV. Conditional leakage screen, hot insulation unverified
+- **Detector droop** · (5 + 1.18) nA × 0.25 s / 95 nF = 16.26316 mV. Illustrative rectifier leakage plus room budget
+- **Track and reference network** · 0 × 0.627 + 0 × 0.063 + 0 × 1.26 + 0.0 = 0.0 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 5 × 2.31 = 11.55 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 2 × 1.13 + 0 × 0.54 + 0 × 0.16 = 11.26 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 48.3 + 0.000 + 11.55 + 11.26 + 24.00 = 95.11 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 48.3 + 8 = 56.3 mA. Quads and switches plus sink allowance including signed loads

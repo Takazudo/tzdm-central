@@ -1,0 +1,310 @@
+---
+title: "P074 · Three-state Orbit"
+description: "Patch X to pitch and Y to position. Raise FLARE while listening for increasingly distinct Z accents."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P056 · Rotating Ellipse](/docs/prototype/p056/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P074-Core
+
+Patch X to pitch and Y to position. Raise FLARE while listening for increasingly distinct Z accents.
+
+Route X through attenuation to pitch, Y to pan and Z to accent depth. Set LIMIT high and PUSH to its click. Reseed with RESET. Hold SPEED steady and raise FLARE, then add a small NUDGE.
+
+Keep as a continuous modulation study. Bounded irregularity alone cannot demonstrate chaos.
+
+[Compact · 7 HP](/prototype-data/P074-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P074-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P074-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P074-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P074-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P074-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P074-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P074-Core-Play-print.svg)
+
+Preferred front · Compact. 276 proposed fitted parts. [Expanded CSV](/prototype-data/P074-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P074-Core.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read LIMIT, PUSH, SPEED, FLARE, NUDGE, RESET** · Break switched normals on insertion. Keep wipers local
+- **Follow a bounded three-coordinate trajectory** · Reseed wins over motion. PUSH and NUDGE sum before attenuation. Changes to LIMIT can deliberately restart the orbit.
+- **Arbitrate Reset and integration permission** · Continuous. Use RESET high ≥20 ms and allow 250 ms recovery. Coordinate limit automatically stretches clear. Allow 10 ms between clean peak crossings.
+- **Drive X, Y, Z** · Isolate each cable separately
+
+[Compare P074-Core with the other versions](/docs/prototype/p074/?variant=Core&compare=variants&view=plugged)
+
+**Hold** · Irregular accents are tempting but bounded motion needs evidence across settings.
+
+**Risk** · Multiplier offset can overwhelm the seed term.
+
+**Cable path** · Read down the left edge (NUDGE → RESET → X → Y → Z). Patch from the bottom up, dressing each upper cord left of the next plug.
+
+**Next rehearsal** · With all axes plugged, sweep FLARE while centring PUSH. Reject a moved LIMIT or SPEED. Trace XY and mark Z peaks at two speeds. Repeated reseeds can masquerade as irregular motion.
+
+#### P074-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Reset and integration permission<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>six limit decisions and any height crossing<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LIMIT, PUSH, GND, SPEED, FLARE, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NUDGE, GND<small>input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>X, Y, GND, Z, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF, CREF | path.VCC, VEE, GND, 5V, +REF, -REF, CREF | VCC, VEE, GND, 5V, +REF, -REF, CREF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.Reset and integration permission | path.Reset and integration permission | Reset and integration permission | logic |
+| path.six limit decisions and any height crossing | time.six limit decisions and any height crossing | six limit decisions and any height crossing | collector logic |
+| hands.LIMIT | path.LIMIT | LIMIT | control |
+| hands.PUSH | path.PUSH | PUSH | control |
+| hands.GND | path.GND | GND | control |
+| hands.SPEED | path.SPEED | SPEED | control |
+| hands.FLARE | path.FLARE | FLARE | control |
+| hands.GND | path.GND | GND | control |
+| hands.NUDGE | path.NUDGE | NUDGE | input |
+| hands.GND | path.GND | GND | input |
+| hands.RESET | time.RESET | RESET | gate |
+| hands.GND | time.GND | GND | gate |
+| path.X | send.X | X | CV |
+| path.Y | send.Y | Y | CV |
+| path.GND | send.GND | GND | CV |
+| path.Z | send.Z | Z | CV |
+| path.GND | send.GND | GND | CV |
+
+#### P074-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Z command at launch** · −0.1 × 5 × 10/1010 = -0.0049505 V. Zero Z, trimmed product offset, no forcing
+- **Z command error from product offset** · 2 × 50 = 100 mV. Untrimmed ±15 V data. Much larger than launch command, screen at actual supply
+- **Red meters** · 2 × 2.31 = 4.62 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 2 × 0.63 + 1 × 0.064 + 1 × 1.26 + 4 × 0.68 + 1.3 = 6.604 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 5 × 6 + 5 × 0.64 + 2 × 5.4 + 1 × 6 + 3 × 0.05 + 4 × 1 = 54.15 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 0 × 5 + 1 × 1.14 + 6 × 0.54 = 13.38 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 128.66 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 86.954 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 67.754 mA. Mirror full reference load to cover inverter and bipolar returns
+
+### P074-A
+
+Pick out the highest excursions with HEIGHT and send PEAK to an accent envelope.
+
+Send X and Y to tone and pan, Z to a meter and PEAK to a drum envelope. Start with LIMIT high, PUSH centred and HEIGHT at 2 V. Raise FLARE at a steady SPEED until accents break through.
+
+Keep for extracting a beat when an independent crossing level matters.
+
+[Compact · 7 HP](/prototype-data/P074-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P074-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P074-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P074-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P074-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P074-A-Play-plugged.svg) · [Cutouts](/prototype-data/P074-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P074-A-Play-print.svg)
+
+Preferred front · Compact. 305 proposed fitted parts. [Expanded CSV](/prototype-data/P074-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P074-A.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read LIMIT, PUSH, SPEED, FLARE, NUDGE, RESET, HEIGHT** · Break switched normals on insertion. Keep wipers local
+- **Follow a bounded three-coordinate trajectory** · Reseed wins over motion. PUSH and NUDGE sum before attenuation. Changes to LIMIT can deliberately restart the orbit. First upward crossing starts PEAK. Ignore retriggers during its high interval and suppress output during reseed.
+- **Arbitrate Reset and integration permission** · Continuous. Use RESET high ≥20 ms and allow 250 ms recovery. Coordinate limit automatically stretches clear. Allow 10 ms between clean peak crossings.
+- **Drive X, Y, Z, PEAK** · Isolate each cable separately
+
+[Compare P074-A with the other versions](/docs/prototype/p074/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A crossing pulse gives the study a countable event for a paper trace.
+
+**Risk** · Z ripple may produce extra triggers around a shallow maximum.
+
+**Cable path** · Read down the left edge (NUDGE → RESET → X → Y → Z → PEAK). Patch from the bottom up, dressing each upper cord left of the next plug.
+
+**Next rehearsal** · Return PUSH to centre during a FLARE sweep. Then steady FLARE while turning HEIGHT. Reject a brushed LIMIT or two hits on a single clean rise. Ripple can recross a shallow peak.
+
+#### P074-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Reset and integration permission<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>six limit decisions and any height crossing<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LIMIT, PUSH, GND, SPEED, FLARE, GND, HEIGHT, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NUDGE, GND<small>input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>X, Y, GND, Z, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>PEAK, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF, CREF | path.VCC, VEE, GND, 5V, +REF, -REF, CREF | VCC, VEE, GND, 5V, +REF, -REF, CREF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.Reset and integration permission | path.Reset and integration permission | Reset and integration permission | logic |
+| path.six limit decisions and any height crossing | time.six limit decisions and any height crossing | six limit decisions and any height crossing | collector logic |
+| hands.LIMIT | path.LIMIT | LIMIT | control |
+| hands.PUSH | path.PUSH | PUSH | control |
+| hands.GND | path.GND | GND | control |
+| hands.SPEED | path.SPEED | SPEED | control |
+| hands.FLARE | path.FLARE | FLARE | control |
+| hands.GND | path.GND | GND | control |
+| hands.HEIGHT | path.HEIGHT | HEIGHT | control |
+| hands.GND | path.GND | GND | control |
+| hands.NUDGE | path.NUDGE | NUDGE | input |
+| hands.GND | path.GND | GND | input |
+| hands.RESET | time.RESET | RESET | gate |
+| hands.GND | time.GND | GND | gate |
+| path.X | send.X | X | CV |
+| path.Y | send.Y | Y | CV |
+| path.GND | send.GND | GND | CV |
+| path.Z | send.Z | Z | CV |
+| path.GND | send.GND | GND | CV |
+| time.PEAK | send.PEAK | PEAK | logic |
+| time.GND | send.GND | GND | logic |
+
+#### P074-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Crossing pulse** · 0.7 × 37400 × 100e−9 × 1000 = 2.618 ms. Single rising crossing, nominal 4.5 V timer law
+- **Z command error from product offset** · 2 × 50 = 100 mV. Untrimmed ±15 V data. Much larger than launch command, screen at actual supply
+- **Red meters** · 2 × 2.31 = 4.62 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 2 × 0.63 + 2 × 0.064 + 1 × 1.26 + 4 × 0.68 + 1.3 = 6.668 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 6 × 6 + 5 × 0.64 + 2 × 5.4 + 1 × 6 + 3 × 0.05 + 5 × 1 = 61.15 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 0 × 5 + 1 × 1.14 + 7 × 0.54 = 13.92 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 132.44 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 94.558 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 74.818 mA. Mirror full reference load to cover inverter and bipolar returns
+
+### P074-B
+
+Freeze a flare with STOP and change PUSH while stopped. Release once, then test RESET while still stopped.
+
+Use X for pitch, Y for width and Z for brightness. Set LIMIT high and SPEED slow. Gate STOP during a flare, change PUSH and release after two seconds. Then press the RESET gate during STOP.
+
+Choose for holding a texture across a rest, conditional on the drift check.
+
+[Compact · 7 HP](/prototype-data/P074-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P074-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P074-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P074-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P074-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P074-B-Play-plugged.svg) · [Cutouts](/prototype-data/P074-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P074-B-Play-print.svg)
+
+Preferred front · Compact. 284 proposed fitted parts. [Expanded CSV](/prototype-data/P074-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P074-B.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read LIMIT, PUSH, SPEED, FLARE, NUDGE, RESET, STOP** · Break switched normals on insertion. Keep wipers local
+- **Follow a bounded three-coordinate trajectory** · Reseed wins over motion. PUSH and NUDGE sum before attenuation. Changes to LIMIT can deliberately restart the orbit. HALT is the internal name for iSTOP. Dump all currents during a freeze. A reduced LIMIT still initiates reset.
+- **Arbitrate Reset and integration permission** · Continuous. Use RESET high ≥20 ms and allow 250 ms recovery. Coordinate limit automatically stretches clear. Allow 10 ms between clean peak crossings.
+- **Drive X, Y, Z** · Isolate each cable separately
+
+[Compare P074-B with the other versions](/docs/prototype/p074/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Three held states can drift into a different orbit before restart.
+
+**Risk** · Switch leakage and charge injection can bend the restart.
+
+**Cable path** · Read down the left edge (NUDGE → RESET → STOP → X → Y → Z). Patch from the bottom up, dressing each upper cord left of the next plug.
+
+**Next rehearsal** · Trace STOP apart from RESET with X, Y and Z fitted. Sweep FLARE while recentering PUSH and check LIMIT. Reject a wrong lead or a release jump above 20 mV. Leakage can move a held axis.
+
+#### P074-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>Reset and integration permission<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>six limit decisions and any height crossing<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LIMIT, PUSH, GND, SPEED, FLARE, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NUDGE, GND<small>input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RESET, HALT, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>X, Y, GND, Z, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF, CREF | path.VCC, VEE, GND, 5V, +REF, -REF, CREF | VCC, VEE, GND, 5V, +REF, -REF, CREF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.Reset and integration permission | path.Reset and integration permission | Reset and integration permission | logic |
+| path.six limit decisions and any height crossing | time.six limit decisions and any height crossing | six limit decisions and any height crossing | collector logic |
+| hands.LIMIT | path.LIMIT | LIMIT | control |
+| hands.PUSH | path.PUSH | PUSH | control |
+| hands.GND | path.GND | GND | control |
+| hands.SPEED | path.SPEED | SPEED | control |
+| hands.FLARE | path.FLARE | FLARE | control |
+| hands.GND | path.GND | GND | control |
+| hands.NUDGE | path.NUDGE | NUDGE | input |
+| hands.GND | path.GND | GND | input |
+| hands.RESET | time.RESET | RESET | gate |
+| hands.HALT | time.HALT | HALT | gate |
+| hands.GND | time.GND | GND | gate |
+| path.X | send.X | X | CV |
+| path.Y | send.Y | Y | CV |
+| path.GND | send.GND | GND | CV |
+| path.Z | send.Z | Z | CV |
+| path.GND | send.GND | GND | CV |
+
+#### P074-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Held drift** · 2 nA × 2 s / 1 µF = 4.0 mV. Conditional combined leakage per state, no dielectric rebound
+- **Z command error from product offset** · 2 × 50 = 100 mV. Untrimmed ±15 V data. Much larger than launch command, screen at actual supply
+- **Red meters** · 2 × 2.31 = 4.62 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 2 × 0.63 + 1 × 0.064 + 1 × 1.26 + 4 × 0.68 + 1.3 = 6.604 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 5 × 6 + 5 × 0.64 + 2 × 5.4 + 1 × 6 + 3 × 0.05 + 4 × 1 = 54.15 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 0 × 5 + 2 × 1.14 + 6 × 0.54 = 14.52 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 136.64 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 88.094 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 67.754 mA. Mirror full reference load to cover inverter and bipolar returns

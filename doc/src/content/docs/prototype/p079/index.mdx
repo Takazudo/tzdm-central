@@ -1,0 +1,355 @@
+---
+title: "P079 · Rim Distance"
+description: "Set GAP almost closed. Move PLACE toward the centre and monitor LATE beside PAIR as the second hit grows lower."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P021 · Near Unison](/docs/prototype/p021/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P079-Core
+
+Set GAP almost closed. Move PLACE toward the centre and monitor LATE beside PAIR as the second hit grows lower.
+
+Set TAIL once. Balance WOOD against TUNE, mark the pointer, then trim GAP and sweep PLACE. Stop moving before comparing each pair of onsets.
+
+Choose Core for a fixed rim lead and continuous control of the follow-up. A adds order reversal. Close spacing risks partial cancellation.
+
+[Compact · 7 HP](/prototype-data/P079-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P079-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P079-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P079-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P079-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P079-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P079-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P079-Core-Play-print.svg)
+
+Preferred front · Compact. 244 proposed fitted parts. [Expanded CSV](/prototype-data/P079-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P079-Core.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Choose the first voice and latch the outstanding strike** · first, second, reset, early and late enables
+- **Excite edge and body modes** · Measure the delay then route two independent strikes.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P079-Core with the other versions](/docs/prototype/p079/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · A single position stroke links timing and colour like a stick gesture.
+
+**Risk** · Closely spaced opposite phases may leave a hole in the attack.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → VEL → PAIR → LATE.
+
+**Next rehearsal** · With LATE and PAIR patched, fail if GAP drags TUNE or if the combined peak within 5 ms drops below half the isolated edge. The delay should remain positive.
+
+#### P079-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>first, second, reset, early and late enables<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>due<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VEL, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>PAIR, LATE, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PLACE, TAIL, GND, WOOD, TUNE, GND, GAP, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>bodyB, bodyK, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.first, second, reset, early and late enables | path.first, second, reset, early and late enables | first, second, reset, early and late enables | 5 V controls |
+| path.due | time.due | due | 5 V comparator |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.VEL | path.VEL | VEL | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.PAIR | send.PAIR | PAIR | audio |
+| path.LATE | send.LATE | LATE | audio |
+| path.GND | send.GND | GND | audio |
+| hands.PLACE | path.PLACE | PLACE | buffered track |
+| hands.TAIL | path.TAIL | TAIL | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.WOOD | path.WOOD | WOOD | buffered track |
+| hands.TUNE | path.TUNE | TUNE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.GAP | path.GAP | GAP | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.bodyB | hands.bodyB | bodyB | driven track |
+| path.bodyK | hands.bodyK | bodyK | driven track |
+| path.GND | hands.GND | GND | driven track |
+
+#### P079-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Inter-strike interval** · .7 + 10 × 0.09901 = 1.690099 ms. PLACE 4.9 V and GAP 0 V. 10 µA into 100 nF after blanking. Allow reset residue and switch delay
+- **Edge mode** · 1/(2π × 20 kΩ × 10 nF) = 795.774715 Hz. Matched twin tee. Corresponding high body setting is 159 Hz
+- **Most regenerative return** · 100/104.7 − (10/51) × 10^(−5/6/.66) = 0.944399 ratio. TAIL high. Require measured loop stability with both cable loads and all TUNE settings
+- **Delayed weight** · 10^(−0.2 × (5 − PLACE)/.66) = 0.932603 relative. Internal low voice before 51/20 gain.
+- **Dual supply packages** · 6 × 3 + 9 + 8 × 1 + .1 × 2 + 5 × 1 = 40.2 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 2 + 1.2 = 3.201 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 5.550 + 9 = 14.55 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 14.550 × .0505 = 10.565225 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 14.550 = 70.079 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 40.2 + 1.6 + 3.201 + 1.2 + 6.93 + 14.55 + 0.00000 + 6 = 73.681 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 40.2 + 8 = 48.2 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 73.68100 = 22.319 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve
+
+### P079-A
+
+Set PLACE inward and separate the strokes. Select DEEP and listen for body first and edge alone on LATE.
+
+Mark TUNE and fix VEL. Throw SWAP during one pair, wait for the next HIT, then bring GAP close and sweep PLACE. Read the lever before attributing the second sound to WOOD.
+
+Select A when the accent must change feet without repatching LATE. Core always leads with the rim. Check the order at wide spacing first because a tight pair can hide a missed change.
+
+[Compact · 7 HP](/prototype-data/P079-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P079-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P079-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P079-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P079-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P079-A-Play-plugged.svg) · [Cutouts](/prototype-data/P079-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P079-A-Play-print.svg)
+
+Preferred front · Compact. 259 proposed fitted parts. [Expanded CSV](/prototype-data/P079-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P079-A.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Choose the first voice and latch the outstanding strike** · first, second, reset, early and late enables
+- **Excite edge and body modes** · Measure the delay then route two independent strikes.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P079-A with the other versions](/docs/prototype/p079/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Reordering the impacts may weaken the impression of one moving stick.
+
+**Risk** · Switching the excitation alone would leave the early voice on the late jack.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → VEL → PAIR → LATE.
+
+**Next rehearsal** · Fit all four plugs and work SWAP beside GAP. Fail if TUNE moves, if order changes halfway through a pair or if LATE follows a fixed timbre instead of the second excitation.
+
+#### P079-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>first, second, reset, early and late enables<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>due<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VEL, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>PAIR, LATE, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PLACE, TAIL, GND, WOOD, TUNE, GND, GAP, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>bodyB, bodyK, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWAP sense, GND<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.first, second, reset, early and late enables | path.first, second, reset, early and late enables | first, second, reset, early and late enables | 5 V controls |
+| path.due | time.due | due | 5 V comparator |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.VEL | path.VEL | VEL | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.PAIR | send.PAIR | PAIR | audio |
+| path.LATE | send.LATE | LATE | audio |
+| path.GND | send.GND | GND | audio |
+| hands.PLACE | path.PLACE | PLACE | buffered track |
+| hands.TAIL | path.TAIL | TAIL | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.WOOD | path.WOOD | WOOD | buffered track |
+| hands.TUNE | path.TUNE | TUNE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.GAP | path.GAP | GAP | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.bodyB | hands.bodyB | bodyB | driven track |
+| path.bodyK | hands.bodyK | bodyK | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.SWAP sense | time.SWAP sense | SWAP sense | contact |
+| hands.GND | time.GND | GND | contact |
+
+#### P079-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Inter-strike interval** · .7 + 10 × 1.03960 = 11.09604 ms. PLACE 4 V and GAP 1 V. 10 µA into 100 nF after blanking. Allow reset residue and switch delay
+- **Edge mode** · 1/(2π × 20 kΩ × 10 nF) = 795.774715 Hz. Matched twin tee. Corresponding high body setting is 159 Hz
+- **Most regenerative return** · 100/104.7 − (10/51) × 10^(−5/6/.66) = 0.944399 ratio. TAIL high. Require measured loop stability with both cable loads and all TUNE settings
+- **Delayed weight** · 10^(−0.2 × (5 − PLACE)/.66) = 0.497702 relative. Internal low voice before 51/20 gain.
+- **Dual supply packages** · 6 × 3 + 9 + 8 × 1 + .1 × 2 + 5 × 1 = 40.2 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 2 + 1.2 = 3.201 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 6.080 + 9 = 15.08 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 15.080 × .0505 = 10.53846 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 15.080 = 70.8104 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 40.2 + 1.6 + 3.201 + 1.2 + 6.93 + 15.08 + 0.00000 + 6 = 74.211 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 40.2 + 8 = 48.2 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 74.21100 = 21.789 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve
+
+### P079-B
+
+Patch a sustained tone to RETURN. Move PLACE inward until a short slice of that tone just follows the edge.
+
+Mark TUNE and WOOD while the internal body is audible. Trim GAP and sweep PLACE with the tone inserted. Mute, unplug, then compare the restored body against the marks.
+
+Choose B to put an outside voice on the delayed stroke. Core retains its resonator. WOOD and TUNE lose influence while patched, so test contact switching and listen for a closing click.
+
+[Compact · 7 HP](/prototype-data/P079-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P079-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P079-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P079-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P079-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P079-B-Play-plugged.svg) · [Cutouts](/prototype-data/P079-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P079-B-Play-print.svg)
+
+Preferred front · Compact. 286 proposed fitted parts. [Expanded CSV](/prototype-data/P079-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P079-B.json)
+
+- **Protect both rails and establish local references** · Provide ±11.3 V assumed, ±5 V references and regulated logic
+- **Read the playing surface** · Preserve the listed normals on unpatched tips
+- **Choose the first voice and latch the outstanding strike** · first, second, reset, early and late enables, plugged, notwindow
+- **Excite edge and body modes** · Measure the delay then route two independent strikes.
+- **Drive each cable independently** · Unused output normals open
+
+[Compare P079-B with the other versions](/docs/prototype/p079/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · An outside knock must keep its timing identity under gating.
+
+**Risk** · External DC or a switching click may mask the intended slice.
+
+**Cable path** · Exit below the strokes to keep hanging leads out of the bank. Plug the low row first. Trace HIT → RETURN → VEL → PAIR → LATE.
+
+**Next rehearsal** · Patch RETURN with both monitors occupied. Fail if the plug hides a timing mark, if GAP shifts TUNE, if a grounded plug leaves a knock or if the empty jack truncates the natural decay.
+
+#### P079-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF, -REF, GND<small>reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>first, second, reset, early and late enables, plugged, notwindow<small>5 V controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>due<small>5 V comparator</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT, GND<small>5 V gate</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VEL, RETURN, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>PAIR, LATE, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PLACE, TAIL, GND, WOOD, TUNE, GND, GAP, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>bodyB, bodyK, GND<small>driven track</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>plugSense, GND<small>5 V contact sense</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.+REF | path.+REF | +REF | reference |
+| hands.-REF | path.-REF | -REF | reference |
+| hands.GND | path.GND | GND | reference |
+| rack.VCC VEE GND 5V CREF | path.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| rack.VCC VEE GND 5V CREF | time.VCC VEE GND 5V CREF | VCC VEE GND 5V CREF | supply |
+| time.first, second, reset, early and late enables, plugged, notwindow | path.first, second, reset, early and late enables, plugged, notwindow | first, second, reset, early and late enables, plugged, notwindow | 5 V controls |
+| path.due | time.due | due | 5 V comparator |
+| hands.HIT | time.HIT | HIT | 5 V gate |
+| hands.GND | time.GND | GND | 5 V gate |
+| hands.VEL | path.VEL | VEL | buffered input |
+| hands.RETURN | path.RETURN | RETURN | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.PAIR | send.PAIR | PAIR | audio |
+| path.LATE | send.LATE | LATE | audio |
+| path.GND | send.GND | GND | audio |
+| hands.PLACE | path.PLACE | PLACE | buffered track |
+| hands.TAIL | path.TAIL | TAIL | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.WOOD | path.WOOD | WOOD | buffered track |
+| hands.TUNE | path.TUNE | TUNE | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.GAP | path.GAP | GAP | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| path.bodyB | hands.bodyB | bodyB | driven track |
+| path.bodyK | hands.bodyK | bodyK | driven track |
+| path.GND | hands.GND | GND | driven track |
+| hands.plugSense | time.plugSense | plugSense | 5 V contact sense |
+| hands.GND | time.GND | GND | 5 V contact sense |
+
+#### P079-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Empty RETURN sense** · 5 × 2/2.2 = 4.545455 V. TN closed to the 1 MΩ tip load. With a plug the sense rises to +REF independently of audio
+- **Detection threshold** · 5 × 100/104.7 = 4.775549 V. Allow 100 ms for insertion and contact settling before HIT
+- **Internal return gain** · 1000/(1000 + 1.5 + .35) = 0.998153 ratio. Held through the complete decay. At 7 ms the 8.99 ms envelope still has 46% left
+- **External attenuation after close** · −2.5 × (1 − exp(−1))/.033 = -47.887921 dB. One millisecond after window ends, ideal 5 V control with 1 ms filter
+- **Inter-strike interval** · .7 + 10 × 0.04950 = 1.19505 ms. PLACE 5 V and GAP 0 V. 10 µA into 100 nF after blanking. Allow reset residue and switch delay
+- **Edge mode** · 1/(2π × 20 kΩ × 10 nF) = 795.774715 Hz. Matched twin tee. Corresponding high body setting is 159 Hz
+- **Most regenerative return** · 100/104.7 − (10/51) × 10^(−5/6/.66) = 0.944399 ratio. TAIL high. Require measured loop stability with both cable loads and all TUNE settings
+- **Delayed weight** · 10^(−0.2 × (5 − PLACE)/.66) = 1.0 relative. Internal low voice before 51/20 gain. A plug in RETURN bypasses this weight.
+- **Dual supply packages** · 6 × 3 + 10 + 8 × 2 + .1 × 2 + 5 × 1 = 49.2 mA. Per rail, wideband quads, low-current quads, VCA, switches and OTA respectively
+- **Reference load** · .625 × 3 + .063 × 2 + 1.2 = 3.201 mA. Include 20% track tolerance and reserve for bias and inverter
+- **Red lamps** · 3 × 2.31 = 6.93 mA. 5.01 V over 2.178 kΩ per fully raised lamp
+- **Logic feed** · 6.080 + 9 = 15.08 mA. 5 V loads plus regulator allowance, see engineering notes
+- **Regulator minimum input** · 11.3 − 15.080 × .0505 = 10.53846 V. Parallel 100 Ω arms at +1%
+- **Regulator junction screen** · 50 + 115 × .012 × 15.080 = 70.8104 °C. Assume full 12 V input dissipated locally. Verify assembly thermal impedance
+- **Positive rail** · 49.2 + 2.4 + 3.201 + 1.2 + 6.93 + 15.08 + 0.00000 + 6 = 84.011 mA. Packages, comparators, reference load and IQ, lamps, logic, processor and signal drive. Excludes inrush and faults
+- **Negative rail** · 49.2 + 8 = 57.2 mA. Dual packages and sink reserve
+- **Hot margin** · 96 − 84.01100 = 11.989 mA. Against provisional hot hold screen. Stop if measured current consumes this reserve

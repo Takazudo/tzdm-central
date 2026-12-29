@@ -1,0 +1,298 @@
+---
+title: "P073 · Shared Weather"
+description: "Pan two voices with A and B. Cross the LINK click from shared motion to opposition while leaving SPAN high."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P056 · Rotating Ellipse](/docs/prototype/p056/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P073-Core
+
+Pan two voices with A and B. Cross the LINK click from shared motion to opposition while leaving SPAN high.
+
+Patch A and B to two pan inputs. To hear the free-running pair, leave TRIG open, set PACE low, raise SPAN fully and set SMOOTH fast. Sweep LINK slowly from right through its click to left.
+
+Start here for stereo motion. At half LINK the motion can sound smaller as the independent contributions mix.
+
+[Compact · 7 HP](/prototype-data/P073-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P073-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P073-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P073-Core-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P073-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P073-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P073-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P073-Core-Play-print.svg)
+
+Preferred front · Compact. 220 proposed fitted parts. [Expanded CSV](/prototype-data/P073-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P073-Core.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read TRIG, PACE, SPAN, SMOOTH, LINK** · Break switched normals on insertion. Keep wipers local
+- **Pair a shared draw with a later independent draw** · A plugged TRIG opens the oscillator feed. The shared aperture closes before the private sample starts.
+- **Arbitrate First and second apertures, reset, optional save and release** · First and second apertures each last about 2.618 ms. External ceiling 10 Hz or 4 Hz with delayed transfer. Drop busy edges, including B discharge guard until time and voltage qualify.
+- **Drive A, B** · Isolate each cable separately
+
+[Compare P073-Core with the other versions](/docs/prototype/p073/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Moving through independence to opposition creates a duet with one turn.
+
+**Risk** · Aperture overlap can leave correlation at the click.
+
+**Cable path** · Read across the foot (TRIG → A → B). Hang leads below the row so the full bank above stays open.
+
+**Next rehearsal** · Rest one finger on SPAN at the top while turning LINK through centre. Reject a bumped cap. At the click, check for persistent correlation only after both outputs settle.
+
+#### P073-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>First and second apertures, reset, optional save and release<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LOCAL, GND<small>switched normal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>A, B, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PACE, SPAN, GND, SMOOTH, LINK, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF, CREF | path.VCC, VEE, GND, 5V, +REF, -REF, CREF | VCC, VEE, GND, 5V, +REF, -REF, CREF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.First and second apertures, reset, optional save and release | path.First and second apertures, reset, optional save and release | First and second apertures, reset, optional save and release | logic |
+| path.LOCAL | hands.LOCAL | LOCAL | switched normal |
+| path.GND | hands.GND | GND | switched normal |
+| hands.TRIG | time.TRIG | TRIG | gate |
+| hands.GND | time.GND | GND | gate |
+| path.A | send.A | A | CV |
+| path.B | send.B | B | CV |
+| path.GND | send.GND | GND | CV |
+| hands.PACE | path.PACE | PACE | control |
+| hands.SPAN | path.SPAN | SPAN | control |
+| hands.GND | path.GND | GND | control |
+| hands.SMOOTH | path.SMOOTH | SMOOTH | control |
+| hands.LINK | path.LINK | LINK | control |
+| hands.GND | path.GND | GND | control |
+
+#### P073-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Half-link B target** · 0.5 × 2 + 0.5 × (−1) = 0.5 V. Stored pair +2 and −1 V, full SPAN, ideal weights
+- **Half-link RMS loss** · 20 log10(sqrt(0.5)) = -3.0103 dB. Equal independent inputs and ideal weighting, no loudness correction
+- **Red meters** · 2 × 2.31 = 4.62 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 2 × 0.63 + 1 × 0.064 + 1 × 1.26 + 0 × 0.68 + 1.3 = 3.884 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 3 × 6 + 7 × 0.64 + 1 × 5.4 + 4 × 6 + 2 × 0.05 + 2 × 1 = 53.98 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 1 × 5 + 1 × 1.14 + 2 × 0.54 = 16.22 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 148.54 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 86.904 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 64.864 mA. Mirror full reference load to cover inverter and bipolar returns
+
+### P073-A
+
+Patch a slow alternating gesture to WIND, then move LINK left. Use TRIG to sample each plateau.
+
+Feed a slow ±3 V square gesture into WIND. Trigger on the plateaus. Send A and B to two filter cutoffs, set SPAN near four fifths and SMOOTH fast. Move LINK hard left, then click it.
+
+Keep for imposing a conductor’s rhythm on just one side of a pair.
+
+[Compact · 7 HP](/prototype-data/P073-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P073-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P073-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P073-A-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P073-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P073-A-Play-plugged.svg) · [Cutouts](/prototype-data/P073-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P073-A-Play-print.svg)
+
+Preferred front · Compact. 227 proposed fitted parts. [Expanded CSV](/prototype-data/P073-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P073-A.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read TRIG, PACE, SPAN, SMOOTH, LINK, WIND** · Break switched normals on insertion. Keep wipers local
+- **Pair a shared draw with a later independent draw** · A plugged TRIG opens the oscillator feed. The shared aperture closes before the private sample starts. WIND takes over only the first aperture. The private draw still uses internal white.
+- **Arbitrate First and second apertures, reset, optional save and release** · First and second apertures each last about 2.618 ms. External ceiling 10 Hz or 4 Hz with delayed transfer. Drop busy edges, including B discharge guard until time and voltage qualify.
+- **Drive A, B** · Isolate each cable separately
+
+[Compare P073-A with the other versions](/docs/prototype/p073/?variant=A&compare=variants&view=plugged)
+
+**Advance** · An external gesture makes the shared portion easy to recognise.
+
+**Risk** · The replacement may also disturb the private source.
+
+**Cable path** · Read down the left edge (WIND → TRIG → A → B). Patch from the bottom up, dressing each upper cord left of the next plug.
+
+**Next rehearsal** · With PACE low and both inputs seated, take SPAN to the top and cross the click. Reject a snag. Replace WIND with a grounded plug. A should settle near zero while B stays active at centre. Loss of both would expose a shared fault.
+
+#### P073-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>First and second apertures, reset, optional save and release<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LOCAL, GUST, GND<small>switched normal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>A, B, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PACE, SPAN, GND, SMOOTH, LINK, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIND, GND<small>input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF, CREF | path.VCC, VEE, GND, 5V, +REF, -REF, CREF | VCC, VEE, GND, 5V, +REF, -REF, CREF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.First and second apertures, reset, optional save and release | path.First and second apertures, reset, optional save and release | First and second apertures, reset, optional save and release | logic |
+| path.LOCAL | hands.LOCAL | LOCAL | switched normal |
+| path.GUST | hands.GUST | GUST | switched normal |
+| path.GND | hands.GND | GND | switched normal |
+| hands.TRIG | time.TRIG | TRIG | gate |
+| hands.GND | time.GND | GND | gate |
+| path.A | send.A | A | CV |
+| path.B | send.B | B | CV |
+| path.GND | send.GND | GND | CV |
+| hands.PACE | path.PACE | PACE | control |
+| hands.SPAN | path.SPAN | SPAN | control |
+| hands.GND | path.GND | GND | control |
+| hands.SMOOTH | path.SMOOTH | SMOOTH | control |
+| hands.LINK | path.LINK | LINK | control |
+| hands.GND | path.GND | GND | control |
+| hands.WIND | path.WIND | WIND | input |
+| hands.GND | path.GND | GND | input |
+
+#### P073-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Inverted gesture** · 3 × (−1) × 4/5 = -2.4 V. WIND +3 V, SPAN 4 V, LINK fully negative
+- **Half-link RMS loss** · 20 log10(sqrt(0.5)) = -3.0103 dB. Equal independent inputs and ideal weighting, no loudness correction
+- **Red meters** · 2 × 2.31 = 4.62 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 2 × 0.63 + 1 × 0.064 + 1 × 1.26 + 0 × 0.68 + 1.3 = 3.884 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 3 × 6 + 7 × 0.64 + 1 × 5.4 + 4 × 6 + 2 × 0.05 + 2 × 1 = 53.98 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 1 × 5 + 1 × 1.14 + 2 × 0.54 = 16.22 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 148.54 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 86.904 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 64.864 mA. Mirror full reference load to cover inverter and bipolar returns
+
+### P073-B
+
+Set LINK positive, drive both voices from the same draw and spread their entrances with LAG.
+
+Listen to A and B as filter sweeps. Set LINK fully positive and SMOOTH fast. Trigger at 2 Hz and lift LAG until the second opening becomes an echo of the first.
+
+Keep for call and answer if the delayed transfer survives a busy clock.
+
+[Compact · 7 HP](/prototype-data/P073-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P073-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P073-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P073-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P073-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P073-B-Play-plugged.svg) · [Cutouts](/prototype-data/P073-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P073-B-Play-print.svg)
+
+Preferred front · Compact. 280 proposed fitted parts. [Expanded CSV](/prototype-data/P073-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P073-B.json)
+
+- **Supply the two boards** · Shrouded input and independent protected rails
+- **Read TRIG, PACE, SPAN, SMOOTH, LINK, LAG** · Break switched normals on insertion. Keep wipers local
+- **Pair a shared draw with a later independent draw** · A plugged TRIG opens the oscillator feed. The shared aperture closes before the private sample starts. Freeze B target after the second aperture. Later SPAN and LINK moves wait for the next saved value. A remains live. Rearm only after the lag guard and discharge check.
+- **Arbitrate First and second apertures, reset, optional save and release** · First and second apertures each last about 2.618 ms. External ceiling 10 Hz or 4 Hz with delayed transfer. Drop busy edges, including B discharge guard until time and voltage qualify.
+- **Drive A, B** · Isolate each cable separately
+
+[Compare P073-B with the other versions](/docs/prototype/p073/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Delayed motion could sound unrelated if the lag outlasts a phrase.
+
+**Risk** · The next pair could replace a waiting sample.
+
+**Cable path** · Read across the foot (TRIG → A → B). Hang leads below the row so the full bank above stays open.
+
+**Next rehearsal** · Leave PACE low and SPAN high. Sweep LINK past the click while touching LAG. Reject cap movement or a changed delayed value when another edge arrives 30 ms into a full delay. The waiting sample could be overwritten.
+
+#### P073-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, -REF, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>First and second apertures, reset, optional save and release<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>optional lag completion<small>collector logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LOCAL, GND<small>switched normal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>A, B, GND<small>CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PACE, SPAN, GND, SMOOTH, LINK, GND, LAG, GND<small>control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, 5V, +REF, -REF, CREF | path.VCC, VEE, GND, 5V, +REF, -REF, CREF | VCC, VEE, GND, 5V, +REF, -REF, CREF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.First and second apertures, reset, optional save and release | path.First and second apertures, reset, optional save and release | First and second apertures, reset, optional save and release | logic |
+| path.optional lag completion | time.optional lag completion | optional lag completion | collector logic |
+| path.LOCAL | hands.LOCAL | LOCAL | switched normal |
+| path.GND | hands.GND | GND | switched normal |
+| hands.TRIG | time.TRIG | TRIG | gate |
+| hands.GND | time.GND | GND | gate |
+| path.A | send.A | A | CV |
+| path.B | send.B | B | CV |
+| path.GND | send.GND | GND | CV |
+| hands.PACE | path.PACE | PACE | control |
+| hands.SPAN | path.SPAN | SPAN | control |
+| hands.GND | path.GND | GND | control |
+| hands.SMOOTH | path.SMOOTH | SMOOTH | control |
+| hands.LINK | path.LINK | LINK | control |
+| hands.GND | path.GND | GND | control |
+| hands.LAG | path.LAG | LAG | control |
+| hands.GND | path.GND | GND | control |
+
+#### P073-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Delay after save** · −100 × ln(1 − 2/3) = 109.861 ms. LAG at full and discharged timing capacitor
+- **Half-link RMS loss** · 20 log10(sqrt(0.5)) = -3.0103 dB. Equal independent inputs and ideal weighting, no loudness correction
+- **Red meters** · 3 × 2.31 = 6.93 mA. 5.01 V and 2.178 kΩ, rounded upward
+- **Positive reference** · 3 × 0.63 + 1 × 0.064 + 1 × 1.26 + 0 × 0.68 + 1.3 = 4.514 mA. Track minimums, bipolar trims and divider allowance
+- **Package reserve** · 3 × 6 + 8 × 0.64 + 1 × 5.4 + 4 × 6 + 4 × 0.05 + 3 × 1 = 55.72 mA. Each rail, conservative mirrored comparator allowance. OPA4197IPWR, OPA4990IPWR, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR, LM393BIPWR
+- **Regulator input** · 7 + 2 + 1 × 5 + 1 × 1.14 + 4 × 0.54 = 17.3 mA. Quiescence, logic and threshold allowance, provisional source, gate and collector or toggle pulls
+- **5 V heat** · 7 × 12 + (input − 7) × 7 = 156.1 mW. 12 V upper rail ignoring feed loss
+- **Positive rail** · Packages + regulator + meters + reference + 1.2 + 7 = 92.664 mA. Active estimate. Verify 7 mA network and tip allocation plus reference quiescence
+- **Negative rail** · Packages + reference + 7 = 67.234 mA. Mirror full reference load to cover inverter and bipolar returns

@@ -1,0 +1,504 @@
+---
+title: "P110 · Hem"
+description: "Alternate bright and dark sources. Raise FADE6 alone to smooth the lap boundary."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P109 · Return Trip](/docs/prototype/p109/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P110-Core
+
+Alternate bright and dark sources. Raise FADE6 alone to smooth the lap boundary.
+
+Alternate bright and dark sources at IN1–6. Monitor OUT. Start with cuts, touch the IN6 shell and raise only FADE6 halfway before the next six. Listen for a soft return to one.
+
+Retain conditionally for phrasing. A tempo jump may shorten the handoff.
+
+20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service. The owner conditionally accepted the Hem concept and deferred the final physical NEXT timing specification. Require one rise at each handoff onset. Unrestricted single-wire NEXT remains unresolved. No coalescing, lost counts, restricted travel or timing shift is approved.
+
+[Compact · 14 HP](/prototype-data/P110-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P110-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P110-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P110-Core-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P110-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P110-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P110-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P110-Core-Play-print.svg)
+
+Preferred front · Compact. 290 proposed fitted parts. [Expanded CSV](/prototype-data/P110-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P110-Core.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Capture outgoing time on entry
+- **Transfer the active signal** · Alternate owners at edges, fade ahead of them
+- **Isolate cables** · OUT
+
+[Compare P110-Core with the other versions](/docs/prototype/p110/?variant=Core&compare=variants&view=plugged)
+
+**Hold** · A seamless handoff is appealing but coincident starts cannot be counted separately on NEXT.
+
+**Risk** · An early clock can double-trigger NEXT or skip a source.
+
+**Cable path** · Drop all six source leads vertically under their faders. Keep the final lead inside the rack edge. In Play take NEXT down the left with the clock, away from the lowered sixth source.
+
+**Next rehearsal** · Fit all six sources. Identify FADE6 from IN6 without touching FADE1. Alternate 500 and 250 ms clocks and log every ownership change and NEXT request. Reject an extra advance, lost onset or softened one-to-two join.
+
+#### P110-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN1…6<small>buffered analog</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>OUT<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>track supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>SCAN<small>0–3.2 V via 1 kΩ</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ADDR0, ADDR1, ADDR2<small>logic</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5, L6<small>step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>3V2 open-drain I2C</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>SDA<small>ACK and register readback on same contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ARM<small>GPIO28 permission, low on reset</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VALID<small>GPIO30 actual switch enable</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VREFIOCheck, DACheck, DBCheck<small>ADC monitor, 0–2.5 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>DAC supply</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>X1, X2, X3, X4, X5, X6, Y1, Y2, Y3, Y4, Y5, Y6<small>one-hot enable</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>NEXT<small>2 ms pulse</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN1…6 | route IN1…6 | IN1…6 | buffered analog |
+| route OUT | out OUT | OUT | analog or event |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | track supply |
+| hand SCAN | time SCAN | SCAN | 0–3.2 V via 1 kΩ |
+| time ADDR0 | hand ADDR0 | ADDR0 | logic |
+| time ADDR1 | hand ADDR1 | ADDR1 | logic |
+| time ADDR2 | hand ADDR2 | ADDR2 | logic |
+| time L1 | hand L1 | L1 | step LED drive |
+| time L2 | hand L2 | L2 | step LED drive |
+| time L3 | hand L3 | L3 | step LED drive |
+| time L4 | hand L4 | L4 | step LED drive |
+| time L5 | hand L5 | L5 | step LED drive |
+| time L6 | hand L6 | L6 | step LED drive |
+| time SDA | route SDA | SDA | 3V2 open-drain I2C |
+| time SCL | route SCL | SCL | 3V2 open-drain I2C |
+| route SDA | time SDA | SDA | ACK and register readback on same contact |
+| time ARM | route ARM | ARM | GPIO28 permission, low on reset |
+| route VALID | time VALID | VALID | GPIO30 actual switch enable |
+| route VREFIOCheck | time VREFIOCheck | VREFIOCheck | ADC monitor, 0–2.5 V |
+| route DACheck | time DACheck | DACheck | ADC monitor, 0–2.5 V |
+| route DBCheck | time DBCheck | DBCheck | ADC monitor, 0–2.5 V |
+| sense 3V2 | route 3V2 | 3V2 | DAC supply |
+| time X1 | route X1 | X1 | one-hot enable |
+| time X2 | route X2 | X2 | one-hot enable |
+| time X3 | route X3 | X3 | one-hot enable |
+| time X4 | route X4 | X4 | one-hot enable |
+| time X5 | route X5 | X5 | one-hot enable |
+| time X6 | route X6 | X6 | one-hot enable |
+| time Y1 | route Y1 | Y1 | one-hot enable |
+| time Y2 | route Y2 | Y2 | one-hot enable |
+| time Y3 | route Y3 | Y3 | one-hot enable |
+| time Y4 | route Y4 | Y4 | one-hot enable |
+| time Y5 | route Y5 | Y5 | one-hot enable |
+| time Y6 | route Y6 | Y6 | one-hot enable |
+| time NEXT | out NEXT | NEXT | 2 ms pulse |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P110-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Half overlap on a long prediction** · 500 × 0.5 = 250 ms. last completed interval 500 ms, new edge at the deadline
+- **Positive rail screen** · 4 × 6 + 1 × 8 + 4 × 0.025 + 4 + 14 + 30 + 0 + 2 = 82.1 mA. Design allocations, one loaded cable per output, no faults
+- **Negative rail magnitude** · 4 × 6 + 1 × 8 + 4 × 0.025 + 4 = 36.1 mA. Same loads, negative swing
+- **Grounded output current** · 12 / 1.485 = 8.081 mA. rail saturation and minimum output resistor
+- **Hot positive margin** · 96 − positive allocation = 13.9 mA. 80% of provisional 50 °C PTC hold, steady state only
+- **Hot positive margin with one short** · 96 − 82.100 − 12/1.485 = 5.819 mA. 50 °C provisional PTC limit, one saturated output
+- **Hot negative margin with one short** · 96 − 36.100 − 12/1.485 = 51.819 mA. 50 °C provisional PTC limit, one saturated output
+
+### P110-A
+
+Raise LOCK halfway through the sixth fade, keep playing clocks, then release for a fresh sixth beat.
+
+Start with LOCK low and FADE6 halfway. Hold the sixth input shell while setting the cap. Raise LOCK during the sixth fade. Listen for six alone. Keep clocking, then release ahead of an edge to restart six hard.
+
+Retain conditionally for a held texture. A late lock may jump back to the previous sound. An issued pulse may finish.
+
+20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service. The owner conditionally accepted the Hem concept and deferred the final physical NEXT timing specification. Require one rise at each handoff onset. Unrestricted single-wire NEXT remains unresolved. No coalescing, lost counts, restricted travel or timing shift is approved.
+
+[Compact · 14 HP](/prototype-data/P110-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P110-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P110-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P110-A-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P110-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P110-A-Play-plugged.svg) · [Cutouts](/prototype-data/P110-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P110-A-Play-print.svg)
+
+Preferred front · Compact. 302 proposed fitted parts. [Expanded CSV](/prototype-data/P110-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P110-A.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Capture outgoing time on entry
+- **Transfer the active signal** · Alternate owners at edges, fade ahead of them
+- **Isolate cables** · OUT
+
+[Compare P110-A with the other versions](/docs/prototype/p110/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Cancelling a fade under lock still leaves simultaneous restart cues unresolved.
+
+**Risk** · A cancelled crossing could leave the next source selected after release.
+
+**Cable path** · Drop all six source leads vertically under their faders. Keep the final lead inside the rack edge. In Play take NEXT down the left with the clock, away from the lowered sixth source.
+
+**Next rehearsal** · With six sources connected trace IN6 to FADE6 and point to LOCK. Reject an advance while held, a new onset during lock or a restart on one. Repeat from reset with LOCK high and expect silence until release and a fresh clock.
+
+#### P110-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST, LOCK<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN1…6<small>buffered analog</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>OUT<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>track supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>SCAN<small>0–3.2 V via 1 kΩ</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ADDR0, ADDR1, ADDR2<small>logic</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5, L6<small>step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>3V2 open-drain I2C</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>SDA<small>ACK and register readback on same contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ARM<small>GPIO28 permission, low on reset</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VALID<small>GPIO30 actual switch enable</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VREFIOCheck, DACheck, DBCheck<small>ADC monitor, 0–2.5 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>DAC supply</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>X1, X2, X3, X4, X5, X6, Y1, Y2, Y3, Y4, Y5, Y6<small>one-hot enable</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>NEXT<small>2 ms pulse</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN1…6 | route IN1…6 | IN1…6 | buffered analog |
+| route OUT | out OUT | OUT | analog or event |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | track supply |
+| hand SCAN | time SCAN | SCAN | 0–3.2 V via 1 kΩ |
+| time ADDR0 | hand ADDR0 | ADDR0 | logic |
+| time ADDR1 | hand ADDR1 | ADDR1 | logic |
+| time ADDR2 | hand ADDR2 | ADDR2 | logic |
+| time L1 | hand L1 | L1 | step LED drive |
+| time L2 | hand L2 | L2 | step LED drive |
+| time L3 | hand L3 | L3 | step LED drive |
+| time L4 | hand L4 | L4 | step LED drive |
+| time L5 | hand L5 | L5 | step LED drive |
+| time L6 | hand L6 | L6 | step LED drive |
+| time SDA | route SDA | SDA | 3V2 open-drain I2C |
+| time SCL | route SCL | SCL | 3V2 open-drain I2C |
+| route SDA | time SDA | SDA | ACK and register readback on same contact |
+| time ARM | route ARM | ARM | GPIO28 permission, low on reset |
+| route VALID | time VALID | VALID | GPIO30 actual switch enable |
+| route VREFIOCheck | time VREFIOCheck | VREFIOCheck | ADC monitor, 0–2.5 V |
+| route DACheck | time DACheck | DACheck | ADC monitor, 0–2.5 V |
+| route DBCheck | time DBCheck | DBCheck | ADC monitor, 0–2.5 V |
+| sense 3V2 | route 3V2 | 3V2 | DAC supply |
+| sense LOCK | time LOCK | LOCK | conditioned logic |
+| time X1 | route X1 | X1 | one-hot enable |
+| time X2 | route X2 | X2 | one-hot enable |
+| time X3 | route X3 | X3 | one-hot enable |
+| time X4 | route X4 | X4 | one-hot enable |
+| time X5 | route X5 | X5 | one-hot enable |
+| time X6 | route X6 | X6 | one-hot enable |
+| time Y1 | route Y1 | Y1 | one-hot enable |
+| time Y2 | route Y2 | Y2 | one-hot enable |
+| time Y3 | route Y3 | Y3 | one-hot enable |
+| time Y4 | route Y4 | Y4 | one-hot enable |
+| time Y5 | route Y5 | Y5 | one-hot enable |
+| time Y6 | route Y6 | Y6 | one-hot enable |
+| time NEXT | out NEXT | NEXT | 2 ms pulse |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P110-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Held duration across three ticks** · 3 × 250 = 750 ms. uniform 250 ms period during lock
+- **Positive rail screen** · 4 × 6 + 1 × 8 + 4 × 0.025 + 4 + 14 + 30 + 0 + 3 = 83.1 mA. Design allocations, one loaded cable per output, no faults
+- **Negative rail magnitude** · 4 × 6 + 1 × 8 + 4 × 0.025 + 4 = 36.1 mA. Same loads, negative swing
+- **Grounded output current** · 12 / 1.485 = 8.081 mA. rail saturation and minimum output resistor
+- **Hot positive margin** · 96 − positive allocation = 12.9 mA. 80% of provisional 50 °C PTC hold, steady state only
+- **Hot positive margin with one short** · 96 − 83.100 − 12/1.485 = 4.819 mA. 50 °C provisional PTC limit, one saturated output
+- **Hot negative margin with one short** · 96 − 36.100 − 12/1.485 = 51.819 mA. 50 °C provisional PTC limit, one saturated output
+
+### P110-B
+
+Patch PAIR through a bright filter. Set FADE6 to full so that only the incoming first sound reaches the filter.
+
+Send PAIR through a bright filter and keep OUT dry at the mixer. Follow IN6 to FADE6 and raise only that cap to full before six. Listen for the incoming first sound alone through the filter.
+
+Retain conditionally for parallel colour. Check for a click as PAIR disconnects on takeover.
+
+20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service. The owner conditionally accepted the Hem concept and deferred the final physical NEXT timing specification. Require one rise at each handoff onset. Unrestricted single-wire NEXT remains unresolved. No coalescing, lost counts, restricted travel or timing shift is approved.
+
+[Compact · 14 HP](/prototype-data/P110-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P110-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P110-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P110-B-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P110-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P110-B-Play-plugged.svg) · [Cutouts](/prototype-data/P110-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P110-B-Play-print.svg)
+
+Preferred front · Compact. 300 proposed fitted parts. [Expanded CSV](/prototype-data/P110-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P110-B.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · 20–2000 ms between rises, high and low ≥1 ms, 250 µs gain frames, 50 µs event service
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Capture outgoing time on entry
+- **Transfer the active signal** · Alternate owners at edges, fade ahead of them
+- **Isolate cables** · OUT and PAIR
+
+[Compare P110-B with the other versions](/docs/prototype/p110/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Isolating the incoming side does not settle the missing second edge.
+
+**Risk** · Side parity may be reversed or PAIR may remain open after handoff.
+
+**Cable path** · Drop all six source leads vertically under their faders. Keep the final lead inside the rack edge. In Play take NEXT down the left with the clock, away from the lowered sixth source.
+
+**Next rehearsal** · Fit all six leads and both audio outputs. Touch IN6 and sweep FADE6 without moving FADE1. Try an early edge and a late edge. Reject the outgoing sixth sound at PAIR or a dropped incoming signal while waiting after a completed fade.
+
+#### P110-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>power</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK, RST<small>conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>IN1…6<small>buffered analog</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>OUT and PAIR<small>analog or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>track supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>SCAN<small>0–3.2 V via 1 kΩ</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ADDR0, ADDR1, ADDR2<small>logic</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1, L2, L3, L4, L5, L6<small>step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>3V2 open-drain I2C</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>SDA<small>ACK and register readback on same contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ARM<small>GPIO28 permission, low on reset</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VALID<small>GPIO30 actual switch enable</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VREFIOCheck, DACheck, DBCheck<small>ADC monitor, 0–2.5 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>DAC supply</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>X1, X2, X3, X4, X5, X6, Y1, Y2, Y3, Y4, Y5, Y6<small>one-hot enable</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>NEXT<small>2 ms pulse</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>takeX, takeY<small>incoming gate</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | power |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| sense CLK | time CLK | CLK | conditioned logic |
+| sense RST | time RST | RST | conditioned logic |
+| sense IN1…6 | route IN1…6 | IN1…6 | buffered analog |
+| route OUT and PAIR | out OUT and PAIR | OUT and PAIR | analog or event |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | track supply |
+| hand SCAN | time SCAN | SCAN | 0–3.2 V via 1 kΩ |
+| time ADDR0 | hand ADDR0 | ADDR0 | logic |
+| time ADDR1 | hand ADDR1 | ADDR1 | logic |
+| time ADDR2 | hand ADDR2 | ADDR2 | logic |
+| time L1 | hand L1 | L1 | step LED drive |
+| time L2 | hand L2 | L2 | step LED drive |
+| time L3 | hand L3 | L3 | step LED drive |
+| time L4 | hand L4 | L4 | step LED drive |
+| time L5 | hand L5 | L5 | step LED drive |
+| time L6 | hand L6 | L6 | step LED drive |
+| time SDA | route SDA | SDA | 3V2 open-drain I2C |
+| time SCL | route SCL | SCL | 3V2 open-drain I2C |
+| route SDA | time SDA | SDA | ACK and register readback on same contact |
+| time ARM | route ARM | ARM | GPIO28 permission, low on reset |
+| route VALID | time VALID | VALID | GPIO30 actual switch enable |
+| route VREFIOCheck | time VREFIOCheck | VREFIOCheck | ADC monitor, 0–2.5 V |
+| route DACheck | time DACheck | DACheck | ADC monitor, 0–2.5 V |
+| route DBCheck | time DBCheck | DBCheck | ADC monitor, 0–2.5 V |
+| sense 3V2 | route 3V2 | 3V2 | DAC supply |
+| time X1 | route X1 | X1 | one-hot enable |
+| time X2 | route X2 | X2 | one-hot enable |
+| time X3 | route X3 | X3 | one-hot enable |
+| time X4 | route X4 | X4 | one-hot enable |
+| time X5 | route X5 | X5 | one-hot enable |
+| time X6 | route X6 | X6 | one-hot enable |
+| time Y1 | route Y1 | Y1 | one-hot enable |
+| time Y2 | route Y2 | Y2 | one-hot enable |
+| time Y3 | route Y3 | Y3 | one-hot enable |
+| time Y4 | route Y4 | Y4 | one-hot enable |
+| time Y5 | route Y5 | Y5 | one-hot enable |
+| time Y6 | route Y6 | Y6 | one-hot enable |
+| time NEXT | out NEXT | NEXT | 2 ms pulse |
+| time takeX | route takeX | takeX | incoming gate |
+| time takeY | route takeY | takeY | incoming gate |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P110-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Incoming only** · 4 × 0.5 = 2 V. equal gains, distinct 2 V outgoing source
+- **Positive rail screen** · 4 × 6 + 1 × 8 + 4 × 0.025 + 4 + 14 + 30 + 0 + 2 = 82.1 mA. Design allocations, one loaded cable per output, no faults
+- **Negative rail magnitude** · 4 × 6 + 1 × 8 + 4 × 0.025 + 4 = 36.1 mA. Same loads, negative swing
+- **Grounded output current** · 12 / 1.485 = 8.081 mA. rail saturation and minimum output resistor
+- **Hot positive margin** · 96 − positive allocation = 13.9 mA. 80% of provisional 50 °C PTC hold, steady state only
+- **Hot positive margin with one short** · 96 − 82.100 − 12/1.485 = 5.819 mA. 50 °C provisional PTC limit, one saturated output
+- **Hot negative margin with one short** · 96 − 36.100 − 12/1.485 = 51.819 mA. 50 °C provisional PTC limit, one saturated output

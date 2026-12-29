@@ -1,0 +1,295 @@
+---
+title: "P041 · Wave Splice"
+description: "Patch a sustained tone to A and a quieter second voice to B. Move WIDTH with SOFT low, then round the join."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P102 · Splice](/docs/prototype/p102/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P041-Core
+
+Patch a sustained tone to A and a quieter second voice to B. Move WIDTH with SOFT low, then round the join.
+
+Feed A a 100 Hz sine. Put a quiet positive DC level on B and watch JOIN against EDGE. Set LEVEL halfway and click SHIFT to centre. Pull SOFT down, open WIDTH to a quarter, then raise SOFT.
+
+Start here for pitch-following edits. A supplies its own clock, saving a timing patch over the independent trigger version. Keep the quarter mark approximate until ramp residue and multiplier offset are measured.
+
+[Compact · 6 HP](/prototype-data/P041-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P041-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P041-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P041-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P041-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P041-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P041-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P041-Core-Play-print.svg)
+
+Preferred front · Compact. 207 proposed fitted parts. [Expanded CSV](/prototype-data/P041-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P041-Core.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference plus 5 V logic
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Capture before clearing** · READ then ZERO. Qualify the next arrival after clear.
+- **Choose which source occupies each part of a cycle** · Lift the crossing detector above ground. Store the old ramp, compare the next ramp to its scaled copy and slew a complementary gain command. An independent ramp deadline switches JOIN to buffered A on loss. A supplies timing and the surviving dry interval. A new rising crossing replaces the old timing estimate.
+
+[Compare P041-Core with the other versions](/docs/prototype/p041/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Cycle cuts offer precise texture if the seam stays quiet.
+
+**Risk** · Several zero crossings in one period fracture the edit.
+
+**Cable path** · Start with the bottom pair. Patch the left column upwards, then dress its leads left of the dial stack. Read down the column and across the foot. A → B → W-CV → EDGE → JOIN.
+
+**Next rehearsal** · Fit A, B and a stationary zero on W-CV. Hold SOFT at halfway and drive WIDTH between stops. Reject a snag on the left lead or a displaced SOFT. Repeat after a pitch jump and check the next several periods for double cuts.
+
+#### P041-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH, SOFT, LEVEL, SHIFT, A, W-CV<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>JOIN, EDGE<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RISE INSIDE WIDE FRESH<small>5 V collector</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE<small>5 V switches</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | logic supply |
+| rack.GND | hands.GND | GND | logic supply |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered input or wiper |
+| hands.SOFT | path.SOFT | SOFT | buffered input or wiper |
+| hands.LEVEL | path.LEVEL | LEVEL | buffered input or wiper |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered input or wiper |
+| hands.A | path.A | A | buffered input or wiper |
+| hands.W-CV | path.W-CV | W-CV | buffered input or wiper |
+| path.JOIN | send.JOIN | JOIN | pre-driver |
+| path.EDGE | send.EDGE | EDGE | pre-driver |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.RISE INSIDE WIDE FRESH | time.RISE INSIDE WIDE FRESH | RISE INSIDE WIDE FRESH | 5 V collector |
+| time.READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE | path.READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE | READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE | 5 V switches |
+
+#### P041-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Independent expiry** · 2 × 5 × 37.4 / 47.4 = 7.8903 V ramp. FRESH falls at half-ramp = deadline. Even full WIDTH + 5 V cannot veto this event
+- **Latest nominal bypass** · 0.096 + 2 × 5 × 37.4 / 47.4 / 0.5 = 15.87659 ms. Zero reset pedestal, from last READ. Test 19 ms limit including logic and switch delays
+- **Arrival period** · 5 V × 10 ms / (1 MΩ × 10 nF) = 5 V. Ideal full cycle before timing overhead
+- **Quarter insert** · 0.25 × (10 − 0.096) + 0.070 = 2.546 ms. After settling, nominal READ 26 µs and ZERO 70 µs
+- **Double pitch** · 0.25 × (5 − 0.096) + 0.070 = 1.296 ms. One earlier cycle after each pitch step
+- **Sample acquisition** · 6.91 × 1.85 kΩ × 1.05 nF = 13.424 µs. 0.1% settling, assumed 350 Ω switch, below nominal READ
+- **Slow seam** · 10 × 2.2 kΩ × 10 nF / (5/23) = 1012 µs. Nominal 1/e error time, ignores product offset
+- **Positive reference** · 2 × .625 + 1 × .063 + 1 × 1.25 + 1.1 = 3.663 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · 9 + 4 × .53 + gate allowance = 11.12 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 49.1 + 4.62 + 3.663 + 1.2 + 11.12 + 2 + 6 = 77.703 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 49.1 + 8 = 57.1 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 18.297 mA. Continuous screen only. Recheck hot PTC resistance and combined faults
+
+### P041-A
+
+Let a third pulse train on TRIG cut a held A tone into a DC-marked B insert.
+
+Keep a 200 Hz triangle on A and a quiet drone on B. Centre SHIFT, set LEVEL once and bring WIDTH to half. Insert a clean 100 Hz sine at TRIG. Raise SOFT with the other finger still on WIDTH.
+
+Choose A over Core when accents must stay put through a pitch bend. Avoid noisy timing sources until extra crossings and recovery have been checked.
+
+[Compact · 7 HP](/prototype-data/P041-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P041-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P041-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P041-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P041-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P041-A-Play-plugged.svg) · [Cutouts](/prototype-data/P041-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P041-A-Play-print.svg)
+
+Preferred front · Compact. 217 proposed fitted parts. [Expanded CSV](/prototype-data/P041-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P041-A.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference plus 5 V logic
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Capture before clearing** · READ then ZERO. Qualify the next arrival after clear.
+- **Choose which source occupies each part of a cycle** · Lift the crossing detector above ground. Store the old ramp, compare the next ramp to its scaled copy and slew a complementary gain command. An independent ramp deadline switches JOIN to buffered A on loss. An empty TRIG follows A. A plug carrying zero prevents arrivals even while A sounds.
+
+[Compare P041-A with the other versions](/docs/prototype/p041/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Independent triggering adds freedom at the cost of losing zero alignment.
+
+**Risk** · Contact interruption can make an extra crossing or leave a stale long period.
+
+**Cable path** · Patch down the left from the top. Dress the bundle left before playing. A → B → W-CV → TRIG → EDGE → JOIN.
+
+**Next rehearsal** · Patch A, B, W-CV and TRIG. Pin SOFT halfway and sweep WIDTH rapidly both ways. Trace the timing lead by name without disturbing W-CV. Reject a lost label or an edit still audible after the 19 ms timeout ceiling.
+
+#### P041-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH, SOFT, LEVEL, SHIFT, A, W-CV, TRIG<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>JOIN, EDGE<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RISE INSIDE WIDE FRESH<small>5 V collector</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE<small>5 V switches</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | logic supply |
+| rack.GND | hands.GND | GND | logic supply |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered input or wiper |
+| hands.SOFT | path.SOFT | SOFT | buffered input or wiper |
+| hands.LEVEL | path.LEVEL | LEVEL | buffered input or wiper |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered input or wiper |
+| hands.A | path.A | A | buffered input or wiper |
+| hands.W-CV | path.W-CV | W-CV | buffered input or wiper |
+| hands.TRIG | path.TRIG | TRIG | buffered input or wiper |
+| path.JOIN | send.JOIN | JOIN | pre-driver |
+| path.EDGE | send.EDGE | EDGE | pre-driver |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.RISE INSIDE WIDE FRESH | time.RISE INSIDE WIDE FRESH | RISE INSIDE WIDE FRESH | 5 V collector |
+| time.READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE | path.READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE | READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE | 5 V switches |
+
+#### P041-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Timing override** · 200 Hz A / 100 Hz TRIG = 2 A cycles per arrival. Both inputs running, TN open
+- **Independent expiry** · 2 × 5 × 37.4 / 47.4 = 7.8903 V ramp. FRESH falls at half-ramp = deadline. Even full WIDTH + 5 V cannot veto this event
+- **Latest nominal bypass** · 0.096 + 2 × 5 × 37.4 / 47.4 / 0.5 = 15.87659 ms. Zero reset pedestal, from last READ. Test 19 ms limit including logic and switch delays
+- **Arrival period** · 5 V × 10 ms / (1 MΩ × 10 nF) = 5 V. Ideal full cycle before timing overhead
+- **Quarter insert** · 0.25 × (10 − 0.096) + 0.070 = 2.546 ms. After settling, nominal READ 26 µs and ZERO 70 µs
+- **Double pitch** · 0.25 × (5 − 0.096) + 0.070 = 1.296 ms. One earlier cycle after each pitch step
+- **Sample acquisition** · 6.91 × 1.85 kΩ × 1.05 nF = 13.424 µs. 0.1% settling, assumed 350 Ω switch, below nominal READ
+- **Slow seam** · 10 × 2.2 kΩ × 10 nF / (5/23) = 1012 µs. Nominal 1/e error time, ignores product offset
+- **Positive reference** · 2 × .625 + 1 × .063 + 1 × 1.25 + 1.1 = 3.663 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · 9 + 4 × .53 + gate allowance = 11.12 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 55.1 + 4.62 + 3.663 + 1.2 + 11.12 + 2 + 6 = 83.703 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 55.1 + 8 = 63.1 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 12.297 mA. Continuous screen only. Recheck hot PTC resistance and combined faults
+
+### P041-B
+
+Pan JOIN and SWAP apart and move the seam across a pair of sustained sounds.
+
+Pan JOIN and SWAP apart downstream. Put a 120 Hz sine on A and a contrasting reed tone on B. Set SHIFT to centre, match the insert with LEVEL, then open WIDTH while easing up SOFT.
+
+Keep B for parallel processing of the discarded fragment. Core offers only the edit and its timing pulse. Gain and phase errors can defeat recovery.
+
+[Compact · 7 HP](/prototype-data/P041-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P041-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P041-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P041-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P041-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P041-B-Play-plugged.svg) · [Cutouts](/prototype-data/P041-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P041-B-Play-print.svg)
+
+Preferred front · Compact. 226 proposed fitted parts. [Expanded CSV](/prototype-data/P041-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P041-B.json)
+
+- **Limit rail faults and supply both boards** · Protected ±12 V and filtered ±5 V reference plus 5 V logic
+- **Read the patch and playing surface** · Keep wipers and tip clamps local. See the control table for switched contacts.
+- **Isolate patch cables** · Use a separate driver for every tip
+- **Capture before clearing** · READ then ZERO. Qualify the next arrival after clear.
+- **Choose which source occupies each part of a cycle** · Lift the crossing detector above ground. Store the old ramp, compare the next ramp to its scaled copy and slew a complementary gain command. An independent ramp deadline switches JOIN to buffered A on loss. SWAP restores A plus the level-scaled B less the selected JOIN, including bypass. No independent second window can drift.
+
+[Compare P041-B with the other versions](/docs/prototype/p041/?variant=B&compare=variants&view=plugged)
+
+**Advance** · The complementary output makes every missing fragment useful in stereo.
+
+**Risk** · Unequal output phase spoils the reconstruction around a soft edge.
+
+**Cable path** · Patch down the left from the top. Dress the bundle left before playing. A → B → W-CV → EDGE → JOIN → SWAP.
+
+**Next rehearsal** · Fit A, B, W-CV and both audio returns. Hold SOFT at mid travel, flick WIDTH to each end and identify SWAP without grabbing EDGE. Reject if the extra cord catches either finger or swapping the monitored output loses the complementary slice.
+
+#### P041-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH, SOFT, LEVEL, SHIFT, A, W-CV<small>buffered input or wiper</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>JOIN, EDGE, SWAP<small>pre-driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RISE INSIDE WIDE FRESH<small>5 V collector</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE<small>5 V switches</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | logic supply |
+| rack.GND | hands.GND | GND | logic supply |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered input or wiper |
+| hands.SOFT | path.SOFT | SOFT | buffered input or wiper |
+| hands.LEVEL | path.LEVEL | LEVEL | buffered input or wiper |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered input or wiper |
+| hands.A | path.A | A | buffered input or wiper |
+| hands.W-CV | path.W-CV | W-CV | buffered input or wiper |
+| path.JOIN | send.JOIN | JOIN | pre-driver |
+| path.EDGE | send.EDGE | EDGE | pre-driver |
+| path.SWAP | send.SWAP | SWAP | pre-driver |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.RISE INSIDE WIDE FRESH | time.RISE INSIDE WIDE FRESH | RISE INSIDE WIDE FRESH | 5 V collector |
+| time.READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE | path.READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE | READ ZERO VALID notVALID STOP SAMPLE WINDOW EDGE | 5 V switches |
+
+#### P041-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Recovered source** · 1 + 2 − (0.75 × 1 + 0.25 × 2) = 1.75 V. Quarter wet instantaneous mix, A = 1 V and scaled B = 2 V
+- **Independent expiry** · 2 × 5 × 37.4 / 47.4 = 7.8903 V ramp. FRESH falls at half-ramp = deadline. Even full WIDTH + 5 V cannot veto this event
+- **Latest nominal bypass** · 0.096 + 2 × 5 × 37.4 / 47.4 / 0.5 = 15.87659 ms. Zero reset pedestal, from last READ. Test 19 ms limit including logic and switch delays
+- **Arrival period** · 5 V × 10 ms / (1 MΩ × 10 nF) = 5 V. Ideal full cycle before timing overhead
+- **Quarter insert** · 0.25 × (10 − 0.096) + 0.070 = 2.546 ms. After settling, nominal READ 26 µs and ZERO 70 µs
+- **Double pitch** · 0.25 × (5 − 0.096) + 0.070 = 1.296 ms. One earlier cycle after each pitch step
+- **Sample acquisition** · 6.91 × 1.85 kΩ × 1.05 nF = 13.424 µs. 0.1% settling, assumed 350 Ω switch, below nominal READ
+- **Slow seam** · 10 × 2.2 kΩ × 10 nF / (5/23) = 1012 µs. Nominal 1/e error time, ignores product offset
+- **Positive reference** · 2 × .625 + 1 × .063 + 1 × 1.25 + 1.1 = 3.663 mA. Pessimistic full track loads including signal pots, inverter and 1 mA local allocation
+- **Integral lamps** · 2 × 2.31 = 4.62 mA. 5.01 V on 2.178 kΩ, allow 6 V on RASP
+- **5 V feed** · 9 + 4 × .53 + gate allowance = 11.12 mA. 7 mA regulator, 2 mA switching and control reserve, collector loads and optional HOLD gate
+- **Positive rail** · 56.1 + 4.62 + 3.663 + 1.2 + 11.12 + 2 + 6 = 84.703 mA. Dual supply packages, lamps, tracks, reference IQ, logic, comparator packages and drive reserve
+- **Negative rail** · 56.1 + 8 = 64.1 mA. Dual supply packages and sink reserve
+- **Hot rail margin** · 96 − max(positive, negative) = 11.297 mA. Continuous screen only. Recheck hot PTC resistance and combined faults

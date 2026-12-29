@@ -1,0 +1,337 @@
+---
+title: "P092 · Spring Brake"
+description: "Fire a short chord into the tank, let it bloom and pull BRAKE down on the next beat."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P091 · Echo Relay](/docs/prototype/p091/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P092-Core
+
+Fire a short chord into the tank, let it bloom and pull BRAKE down on the next beat.
+
+After a successful dummy-load check, use a qualified isolated tank. Keep HIT down and FIRE low through reset and allow 500 ms to settle. Monitor MIX and WET separately. Set THRU to ADD, open BRAKE and set WASH low but audible. Raise HIT cautiously. Sustain a chord at IN and pulse FIRE once. On beat two, pull BRAKE down with WASH steady. Listen for the dry chord at MIX. Reopen BRAKE while the spring still rings to catch the remaining tail at WET.
+
+Prioritize the mute-and-reveal gesture only after tank matching. Driver heat and hum can disqualify it.
+
+[Compact · 9 HP](/prototype-data/P092-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P092-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P092-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P092-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P092-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P092-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P092-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P092-Core-Play-print.svg)
+
+Preferred front · Compact. 192 proposed fitted parts. [Expanded CSV](/prototype-data/P092-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P092-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Suppress power-on events** · Qualify contact and gate transitions
+- **Turn a strike into a separately gated wash** · FIRE admits a slice. Recovery continues independently of the drive window. ADD retains half dry. Shortening OPEN reduces drive energy without chopping the dry attack.
+
+[Compare P092-Core with the other versions](/docs/prototype/p092/?variant=Core&compare=variants&view=plugged)
+
+**Hold** · Hand-cut spring wash depends on a qualified tank and recovery path.
+
+**Risk** · Coil mismatch could heat the driver or induce a sustained oscillation.
+
+**Cable path** · Patch left, top to bottom in this order. DRIVE → PICK → IN → FIRE → WET → MIX. Drop leads straight down.
+
+**Next rehearsal** · Fit dummy DRIVE and PICK leads plus WET and MIX. Pull BRAKE to its stop in one beat without shifting WASH. Reject a lead that pushes the wrist sideways or a brake that retriggers the strike.
+
+#### P092-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN and qualified commands<small>5 V logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic bias</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>CREF, GND<small>threshold</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HPF, OPEN, HIT, WASH, BRAKE, IN, RECOVER<small>signal or control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>THRU, FIRE<small>5 V events</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DRIVE, WET, MIX<small>analog drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OPEN<small>timing resistance</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF -REF<small>clamp references</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.RUN and qualified commands | path.RUN and qualified commands | RUN and qualified commands | 5 V logic |
+| rack.5V | hands.5V | 5V | logic bias |
+| rack.GND | hands.GND | GND | logic bias |
+| rack.CREF | hands.CREF | CREF | threshold |
+| rack.GND | hands.GND | GND | threshold |
+| hands.HPF | path.HPF | HPF | signal or control |
+| hands.OPEN | path.OPEN | OPEN | signal or control |
+| hands.HIT | path.HIT | HIT | signal or control |
+| hands.WASH | path.WASH | WASH | signal or control |
+| hands.BRAKE | path.BRAKE | BRAKE | signal or control |
+| hands.IN | path.IN | IN | signal or control |
+| hands.RECOVER | path.RECOVER | RECOVER | signal or control |
+| hands.THRU | time.THRU | THRU | 5 V events |
+| hands.FIRE | time.FIRE | FIRE | 5 V events |
+| path.DRIVE | send.DRIVE | DRIVE | analog drive |
+| path.WET | send.WET | WET | analog drive |
+| path.MIX | send.MIX | MIX | analog drive |
+| path.OPEN | time.OPEN | OPEN | timing resistance |
+| hands.+REF -REF | send.+REF -REF | +REF -REF | clamp references |
+
+#### P092-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Window endpoints** · .7 × (10 + 100) × 1 = 77 ms max nominal. 7 ms at minimum. Effective C, track and timer coefficient need testing.
+- **Driver current** · 3000 / hypot(250 + .8, 10) = 11.95223 mA peak. 3 V at unity HIT, 1 kHz inductive approximation. Current flatness deteriorates with frequency.
+- **Fast edge** · 6 × (1 − exp(−50/1100)) × 1100/50 = 5.86568 V peak. Settled −3 to +3 V over 50 µs, 110 kΩ and 10 nF. Reverse the edge too. Bound a full excursion by 6 V.
+- **Limiter references** · 5 × 74.8 / (51 + 74.8) = 2.97297 V magnitude. Two independent buffered dividers. Require each within ±3.05 V including offset and clamp current.
+- **Ballast limit** · 1000 × (3.05 + .50 + .10)/(1500 × .99 / 6) = 14.74747 mA peak. Shorted load, conditional diode drop ≤0.50 V and 100 mV total dynamic error. Reject driver peaks above 3.65 V.
+- **Power buffer heating** · (24 × .010 + 12 × .015) × 96.7 = 40.614 °C rise. Conservative continuous output envelope. Require hot dummy test, including clamp and driver dissipation.
+- **Pickup** · 0.020 × (1 + 100/10)² = 2.42 V peak. Both gains full. Check ±30 mV before overload.
+- **Return attenuation** · 2.5/.033 = 75.75758 dB. BRAKE down at nominal control slope. WASH remains independent.
+- **Reference load** · .63 × 3 + .063 × 2 + 1.3 = 3.316 mA. Include even signal tracks as a reserve and allow 1.3 for inverter, thresholds, ADC bias and loss subtractors.
+- **Integral lights** · 2.31 × 3 = 6.93 mA. At 5.01 V and 2178 Ω minimum, include time meters at full travel.
+- **Converted rail input** · (5.30 × 0 + 4.75 × 0)/(.80 × 11.3) = 0.0 mA. Upper rail ceilings, 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input.
+- **Positive rail** · 47 + 6.93 + 3.316 + 1.2 + 0.0000 + 11.14 + 22 = 91.586 mA. Dual rail packages, lamps, reference load and IQ, both bucks, logic and signal reserve. Check rail minimum and heating.
+- **Negative rail** · 47 + 22 + 1 = 70 mA. Dual rail ICs, drive allowance and bias sink.
+- **Hot PTC margin** · 96 − larger rail = 4.414 mA. 50 °C still-air screening assumption. Excludes faults.
+
+### P092-A
+
+Unplug IN and tick KICK, then line it up with FIRE on the next chord.
+
+Leave IN empty. Set THRU to WET and patch a sparse trigger to KICK. Open BRAKE and lift HIT cautiously. Catch the short internal thump as a wash, then cut every other decay.
+
+Keep for percussion without a sound source. Prove combined drive limits before trying coincident events.
+
+[Compact · 9 HP](/prototype-data/P092-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P092-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P092-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P092-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P092-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P092-A-Play-plugged.svg) · [Cutouts](/prototype-data/P092-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P092-A-Play-print.svg)
+
+Preferred front · Compact. 206 proposed fitted parts. [Expanded CSV](/prototype-data/P092-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P092-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Suppress power-on events** · Qualify contact and gate transitions
+- **Turn a strike into a separately gated wash** · FIRE admits a slice. Recovery continues independently of the drive window. Independent 0.7 ms one-shot injects an AC doublet. Allow either timer to finish without restarting.
+
+[Compare P092-A with the other versions](/docs/prototype/p092/?variant=A&compare=variants&view=plugged)
+
+**Hold** · A dedicated strike needs a known drive limit before pulse comparison.
+
+**Risk** · A coincident full-scale slice could exceed the coil allowance.
+
+**Cable path** · Patch left, top to bottom in this order. DRIVE → PICK → IN → FIRE → KICK → WET → MIX. Drop leads straight down.
+
+**Next rehearsal** · Fit both tank leads and alternate dummy FIRE and KICK leads. Close BRAKE on each downbeat with WASH fixed. Reject a crossed trigger, a stalled stroke or overload when the two strikes coincide in a later qualified test.
+
+#### P092-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN and qualified commands<small>5 V logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic bias</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>CREF, GND<small>threshold</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HPF, OPEN, HIT, WASH, BRAKE, IN, RECOVER<small>signal or control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>THRU, FIRE, KICK<small>5 V events</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DRIVE, WET, MIX<small>analog drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OPEN<small>timing resistance</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF -REF<small>clamp references</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.RUN and qualified commands | path.RUN and qualified commands | RUN and qualified commands | 5 V logic |
+| rack.5V | hands.5V | 5V | logic bias |
+| rack.GND | hands.GND | GND | logic bias |
+| rack.CREF | hands.CREF | CREF | threshold |
+| rack.GND | hands.GND | GND | threshold |
+| hands.HPF | path.HPF | HPF | signal or control |
+| hands.OPEN | path.OPEN | OPEN | signal or control |
+| hands.HIT | path.HIT | HIT | signal or control |
+| hands.WASH | path.WASH | WASH | signal or control |
+| hands.BRAKE | path.BRAKE | BRAKE | signal or control |
+| hands.IN | path.IN | IN | signal or control |
+| hands.RECOVER | path.RECOVER | RECOVER | signal or control |
+| hands.THRU | time.THRU | THRU | 5 V events |
+| hands.FIRE | time.FIRE | FIRE | 5 V events |
+| hands.KICK | time.KICK | KICK | 5 V events |
+| path.DRIVE | send.DRIVE | DRIVE | analog drive |
+| path.WET | send.WET | WET | analog drive |
+| path.MIX | send.MIX | MIX | analog drive |
+| path.OPEN | time.OPEN | OPEN | timing resistance |
+| hands.+REF -REF | send.+REF -REF | +REF -REF | clamp references |
+
+#### P092-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Window endpoints** · .7 × (10 + 100) × 1 = 77 ms max nominal. 7 ms at minimum. Effective C, track and timer coefficient need testing.
+- **Driver current** · 3000 / hypot(250 + .8, 10) = 11.95223 mA peak. 3 V at unity HIT, 1 kHz inductive approximation. Current flatness deteriorates with frequency.
+- **Fast edge** · 6 × (1 − exp(−50/1100)) × 1100/50 = 5.86568 V peak. Settled −3 to +3 V over 50 µs, 110 kΩ and 10 nF. Reverse the edge too. Bound a full excursion by 6 V.
+- **Limiter references** · 5 × 74.8 / (51 + 74.8) = 2.97297 V magnitude. Two independent buffered dividers. Require each within ±3.05 V including offset and clamp current.
+- **Ballast limit** · 1000 × (3.05 + .50 + .10)/(1500 × .99 / 6) = 14.74747 mA peak. Shorted load, conditional diode drop ≤0.50 V and 100 mV total dynamic error. Reject driver peaks above 3.65 V.
+- **Power buffer heating** · (24 × .010 + 12 × .015) × 96.7 = 40.614 °C rise. Conservative continuous output envelope. Require hot dummy test, including clamp and driver dissipation.
+- **Pickup** · 0.020 × (1 + 100/10)² = 2.42 V peak. Both gains full. Check ±30 mV before overload.
+- **Return attenuation** · 2.5/.033 = 75.75758 dB. BRAKE down at nominal control slope. WASH remains independent.
+- **Coincident edge** · (6/2 + 5.25 × 10/37.4) × 1.01/.99 = 4.49271 V peak. Before HIT and limiting. Worst aligned audio and KICK with adverse summing resistors, either sign.
+- **Reference load** · .63 × 3 + .063 × 2 + 1.3 = 3.316 mA. Include even signal tracks as a reserve and allow 1.3 for inverter, thresholds, ADC bias and loss subtractors.
+- **Integral lights** · 2.31 × 3 = 6.93 mA. At 5.01 V and 2178 Ω minimum, include time meters at full travel.
+- **Converted rail input** · (5.30 × 0 + 4.75 × 0)/(.80 × 11.3) = 0.0 mA. Upper rail ceilings, 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input.
+- **Positive rail** · 47 + 6.93 + 3.316 + 1.2 + 0.0000 + 12.28 + 22 = 92.726 mA. Dual rail packages, lamps, reference load and IQ, both bucks, logic and signal reserve. Check rail minimum and heating.
+- **Negative rail** · 47 + 22 + 1 = 70 mA. Dual rail ICs, drive allowance and bias sink.
+- **Hot PTC margin** · 96 − larger rail = 3.274 mA. 50 °C still-air screening assumption. Excludes faults.
+
+### P092-B
+
+Send ROOM to a second mixer and pull BRAKE down during a chord.
+
+After a successful dummy-load check, use a qualified isolated tank. Keep HIT down and FIRE low through reset and allow 500 ms to settle. Connect ROOM and WET to separate monitor buses. Open BRAKE and set WASH low but audible. Raise HIT cautiously. Sustain a chord at IN and pulse FIRE once. Lower WASH, restore it, then close BRAKE. Compare the continuing ROOM tail against the two changes at WET.
+
+Pick for parallel returns. Check hum and recovery loading with both buses connected.
+
+[Compact · 9 HP](/prototype-data/P092-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P092-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P092-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P092-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P092-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P092-B-Play-plugged.svg) · [Cutouts](/prototype-data/P092-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P092-B-Play-print.svg)
+
+Preferred front · Compact. 196 proposed fitted parts. [Expanded CSV](/prototype-data/P092-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P092-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Suppress power-on events** · Qualify contact and gate transitions
+- **Turn a strike into a separately gated wash** · FIRE admits a slice. Recovery continues independently of the drive window. ROOM taps the recovery buffer before either return cell.
+
+[Compare P092-B with the other versions](/docs/prototype/p092/?variant=B&compare=variants&view=plugged)
+
+**Hold** · A free tail is useful but shares the same unverified pickup interface.
+
+**Risk** · A shorted parallel bus could alter the brake or audible wash.
+
+**Cable path** · Patch left, top to bottom in this order. DRIVE → PICK → IN → FIRE → ROOM → WET → MIX. Drop leads straight down.
+
+**Next rehearsal** · Patch DRIVE, PICK, ROOM, WET and MIX. Pull BRAKE fully down in one beat, leaving WASH fixed. Reject a ROOM lead over the stop or a load on ROOM that changes WET.
+
+#### P092-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN and qualified commands<small>5 V logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic bias</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>CREF, GND<small>threshold</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HPF, OPEN, HIT, WASH, BRAKE, IN, RECOVER<small>signal or control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>THRU, FIRE<small>5 V events</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>DRIVE, WET, MIX, ROOM<small>analog drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OPEN<small>timing resistance</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>+REF -REF<small>clamp references</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.RUN and qualified commands | path.RUN and qualified commands | RUN and qualified commands | 5 V logic |
+| rack.5V | hands.5V | 5V | logic bias |
+| rack.GND | hands.GND | GND | logic bias |
+| rack.CREF | hands.CREF | CREF | threshold |
+| rack.GND | hands.GND | GND | threshold |
+| hands.HPF | path.HPF | HPF | signal or control |
+| hands.OPEN | path.OPEN | OPEN | signal or control |
+| hands.HIT | path.HIT | HIT | signal or control |
+| hands.WASH | path.WASH | WASH | signal or control |
+| hands.BRAKE | path.BRAKE | BRAKE | signal or control |
+| hands.IN | path.IN | IN | signal or control |
+| hands.RECOVER | path.RECOVER | RECOVER | signal or control |
+| hands.THRU | time.THRU | THRU | 5 V events |
+| hands.FIRE | time.FIRE | FIRE | 5 V events |
+| path.DRIVE | send.DRIVE | DRIVE | analog drive |
+| path.WET | send.WET | WET | analog drive |
+| path.MIX | send.MIX | MIX | analog drive |
+| path.ROOM | send.ROOM | ROOM | analog drive |
+| path.OPEN | time.OPEN | OPEN | timing resistance |
+| hands.+REF -REF | send.+REF -REF | +REF -REF | clamp references |
+
+#### P092-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Window endpoints** · .7 × (10 + 100) × 1 = 77 ms max nominal. 7 ms at minimum. Effective C, track and timer coefficient need testing.
+- **Driver current** · 3000 / hypot(250 + .8, 10) = 11.95223 mA peak. 3 V at unity HIT, 1 kHz inductive approximation. Current flatness deteriorates with frequency.
+- **Fast edge** · 6 × (1 − exp(−50/1100)) × 1100/50 = 5.86568 V peak. Settled −3 to +3 V over 50 µs, 110 kΩ and 10 nF. Reverse the edge too. Bound a full excursion by 6 V.
+- **Limiter references** · 5 × 74.8 / (51 + 74.8) = 2.97297 V magnitude. Two independent buffered dividers. Require each within ±3.05 V including offset and clamp current.
+- **Ballast limit** · 1000 × (3.05 + .50 + .10)/(1500 × .99 / 6) = 14.74747 mA peak. Shorted load, conditional diode drop ≤0.50 V and 100 mV total dynamic error. Reject driver peaks above 3.65 V.
+- **Power buffer heating** · (24 × .010 + 12 × .015) × 96.7 = 40.614 °C rise. Conservative continuous output envelope. Require hot dummy test, including clamp and driver dissipation.
+- **Pickup** · 0.020 × (1 + 100/10)² = 2.42 V peak. Both gains full. Check ±30 mV before overload.
+- **Return attenuation** · 2.5/.033 = 75.75758 dB. BRAKE down at nominal control slope. WASH remains independent.
+- **ROOM** · 2.42 × 100/101.5 = 2.38424 V peak. 20 mV pickup, BRAKE down, loaded at 100 kΩ.
+- **Reference load** · .63 × 3 + .063 × 2 + 1.3 = 3.316 mA. Include even signal tracks as a reserve and allow 1.3 for inverter, thresholds, ADC bias and loss subtractors.
+- **Integral lights** · 2.31 × 3 = 6.93 mA. At 5.01 V and 2178 Ω minimum, include time meters at full travel.
+- **Converted rail input** · (5.30 × 0 + 4.75 × 0)/(.80 × 11.3) = 0.0 mA. Upper rail ceilings, 80% efficiency assumption. Include control losses in reserve. Check low-load switching and hot protected input.
+- **Positive rail** · 47 + 6.93 + 3.316 + 1.2 + 0.0000 + 11.14 + 22 = 91.586 mA. Dual rail packages, lamps, reference load and IQ, both bucks, logic and signal reserve. Check rail minimum and heating.
+- **Negative rail** · 47 + 22 + 1 = 70 mA. Dual rail ICs, drive allowance and bias sink.
+- **Hot PTC margin** · 96 − larger rail = 4.414 mA. 50 °C still-air screening assumption. Excludes faults.

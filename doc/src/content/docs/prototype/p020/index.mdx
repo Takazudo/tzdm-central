@@ -1,0 +1,292 @@
+---
+title: "P020 · Reverse Reply"
+description: "Record an uneven three-hit bar and leave a hole at the end of its reversed answer with TRIM."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P114 · Palimpsest](/docs/prototype/p114/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P020-Core
+
+Record an uneven three-hit bar and leave a hole at the end of its reversed answer with TRIM.
+
+Set WIDTH once. Let the first phrase become audible, then choose HOLD on FREEZE before a boundary. Keep a finger by the lever while sweeping TRIM. Listen on the next restart. REC resumes capture while repeating the held bar once.
+
+Lead with the uneven three-note example. Very close replies can merge, so try shorter WIDTH before judging a missing note.
+
+[Compact · 8 HP](/prototype-data/P020-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P020-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P020-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P020-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P020-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P020-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P020-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P020-Core-Play-print.svg)
+
+Preferred front · Compact. 158 proposed fitted parts. [Expanded CSV](/prototype-data/P020-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P020-Core.json)
+
+- **Derive protected rails** · Feed both boards and threshold network
+- **Read FREEZE, TRIM, WIDTH, BAR, IN, CLEAR** · Translate hand position and patch voltage
+- **Read the reply window and shape** · Playback uses the prior bar length, even when the incoming frame is shorter. A frozen list can be windowed again at each restart.
+- **Exchange playback and recording at BAR** · First BAR opens capture. Later BAR closes &#91;0,T), swaps lists and starts a reply while capturing into the spare list. For each recorded time t schedule T−t in ascending reply order. TRIM x retains due times ≤ xT, with x=0 mute. Sample the window and W = 1 + 9w ms at BAR. FIRST accompanies the first emitted REPLY only. Merge attacks closer than W + 1 ms by keeping the first and count suppressed requests. Accept 50 ms…8 s frames. Require ≥1 ms high and low for inputs. Two lists of 64 × 32-bit timestamps take 512 bytes. Latch overflow and assert FULL on hit 65, holding until BAR subject to minimum high. Keep the first 64. BAR resets capture overflow independently of the FULL tip pulse. Count every rejected hit and separately tally merged, windowed, guard-delayed and boundary-cancelled playback requests.
+- **Drive REPLY, FIRST, FULL** · Keep tip faults behind 1.5 kΩ
+
+[Compare P020-Core with the other versions](/docs/prototype/p020/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Backwards attacks leave the player free to answer their own phrase.
+
+**Risk** · An early boundary may leak the last scheduled event into the next phrase.
+
+**Cable path** · Run BAR, IN and CLEAR below the controls. Take REPLY, FIRST and FULL out at the foot, in that order.
+
+**Next rehearsal** · Patch BAR and REPLY. Reject a sweep that moves WIDTH or flips FREEZE. Try freezing before a valid list and check for silence. Watch FULL on hit 65 in REC.
+
+#### P020-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, CREF<small>supply and bias</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, 3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>switch supply</small></span><span><strong>rack</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BAR, IN, CLEAR<small>5 V edge</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREEZE<small>mode contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIM, WIDTH<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>REPLY, FIRST, FULL<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>TRIM, WIDTH<small>0…2.5 V ADC</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>clamp return</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | power |
+| rack.VCC, VEE, GND, 5V, +REF, CREF | path.VCC, VEE, GND, 5V, +REF, CREF | VCC, VEE, GND, 5V, +REF, CREF | supply and bias |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.3V2 | hands.3V2 | 3V2 | supply |
+| time.3V2 | rack.3V2 | 3V2 | switch supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.BAR | time.BAR | BAR | 5 V edge |
+| hands.IN | time.IN | IN | 5 V edge |
+| hands.CLEAR | time.CLEAR | CLEAR | 5 V edge |
+| hands.FREEZE | time.FREEZE | FREEZE | mode contact |
+| hands.TRIM | path.TRIM | TRIM | buffered control |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered control |
+| time.REPLY | send.REPLY | REPLY | logic |
+| time.FIRST | send.FIRST | FIRST | logic |
+| time.FULL | send.FULL | FULL | logic |
+| path.TRIM, WIDTH | time.TRIM, WIDTH | TRIM, WIDTH | 0…2.5 V ADC |
+| time.3V2 | path.3V2 | 3V2 | clamp return |
+
+#### P020-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Last retained under early BAR** · 1000 − 350 = 650 ms. 700 ms input becomes first reply
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. All faders at full voltage
+- **Reference output** · 2 × 0.626 + 0 × 0.063 + 1.3 = 2.552 mA. Allow all tracks, inverter and auxiliary loads even if a follower supplies a track
+- **Logic feed** · 7 + 3 × 1.13 + 0 × 0.54 + 2 = 12.39 mA. Regulator overhead, gate and other pull-ups, divider and switching reserve
+- **Bipolar devices** · 4 × 6 + 0 × 0.05 + 0 × 5 = 24.0 mA. Per rail for quad amplifiers, switches and dual OTAs
+- **Positive rail** · 24 + 2 + 2.552 + 1.2 + 4.62 + 12.39 + 18 + 6 = 70.762 mA. Bipolar devices, comparators, reference load and overhead, lamps, logic, processor input and signal reserve
+- **Negative rail magnitude** · 24 + 8 = 32.0 mA. Bipolar devices plus return reserve
+
+### P020-A
+
+Keep the phrase frozen and patch SYNC as a restart cue. Compare the groove in both directions.
+
+Fix WIDTH. Select HOLD while reaching for TRIM, then flip FWD midway through a bar. Read the lever state for the next restart and listen for the gap after SYNC.
+
+Keep for effect timing. Check that the 1 ms SYNC reaches the receiving device even on muted repeats.
+
+[Compact · 9 HP](/prototype-data/P020-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P020-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P020-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P020-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P020-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P020-A-Play-plugged.svg) · [Cutouts](/prototype-data/P020-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P020-A-Play-print.svg)
+
+Preferred front · Compact. 166 proposed fitted parts. [Expanded CSV](/prototype-data/P020-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P020-A.json)
+
+- **Derive protected rails** · Feed both boards and threshold network
+- **Read FREEZE, TRIM, WIDTH, BAR, IN, CLEAR, FWD** · Translate hand position and patch voltage
+- **Read the reply window and shape** · FWD samples direction at BAR. Schedule t in forward mode, T−t in reverse. Raise SYNC for 1 ms at each playback restart after the first opening BAR, including a muted window.
+- **Exchange playback and recording at BAR** · First BAR opens capture. Later BAR closes &#91;0,T), swaps lists and starts a reply while capturing into the spare list. For each recorded time t schedule T−t in ascending reply order. TRIM x retains due times ≤ xT, with x=0 mute. Sample the window and W = 1 + 9w ms at BAR. FIRST accompanies the first emitted REPLY only. Merge attacks closer than W + 1 ms by keeping the first and count suppressed requests. Accept 50 ms…8 s frames. Require ≥1 ms high and low for inputs. Two lists of 64 × 32-bit timestamps take 512 bytes. Latch overflow and assert FULL on hit 65, holding until BAR subject to minimum high. Keep the first 64. BAR resets capture overflow independently of the FULL tip pulse. Count every rejected hit and separately tally merged, windowed, guard-delayed and boundary-cancelled playback requests.
+- **Drive REPLY, FIRST, FULL, SYNC** · Keep tip faults behind 1.5 kΩ
+
+[Compare P020-A with the other versions](/docs/prototype/p020/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Direction needs a clear restart cue to keep alternate bars intelligible.
+
+**Risk** · FIRST might incorrectly follow SYNC when the first note is delayed.
+
+**Cable path** · Run BAR, IN and CLEAR below the controls. Take REPLY, FIRST and FULL out at the foot, in that order.
+
+**Next rehearsal** · Patch BAR, SYNC and REPLY. Reject confusing the direction and freeze switches, a mid-bar reversal or FIRST firing on a fully trimmed reply.
+
+#### P020-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, CREF<small>supply and bias</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, 3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>switch supply</small></span><span><strong>rack</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BAR, IN, CLEAR<small>5 V edge</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREEZE, FWD<small>mode contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIM, WIDTH<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>REPLY, FIRST, FULL, SYNC<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>TRIM, WIDTH<small>0…2.5 V ADC</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>clamp return</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | power |
+| rack.VCC, VEE, GND, 5V, +REF, CREF | path.VCC, VEE, GND, 5V, +REF, CREF | VCC, VEE, GND, 5V, +REF, CREF | supply and bias |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.3V2 | hands.3V2 | 3V2 | supply |
+| time.3V2 | rack.3V2 | 3V2 | switch supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.BAR | time.BAR | BAR | 5 V edge |
+| hands.IN | time.IN | IN | 5 V edge |
+| hands.CLEAR | time.CLEAR | CLEAR | 5 V edge |
+| hands.FREEZE | time.FREEZE | FREEZE | mode contact |
+| hands.FWD | time.FWD | FWD | mode contact |
+| hands.TRIM | path.TRIM | TRIM | buffered control |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered control |
+| time.REPLY | send.REPLY | REPLY | logic |
+| time.FIRST | send.FIRST | FIRST | logic |
+| time.FULL | send.FULL | FULL | logic |
+| time.SYNC | send.SYNC | SYNC | logic |
+| path.TRIM, WIDTH | time.TRIM, WIDTH | TRIM, WIDTH | 0…2.5 V ADC |
+| time.3V2 | path.3V2 | 3V2 | clamp return |
+
+#### P020-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Forward cutoff** · 0.60 × 1000 = 600 ms. No mid-frame direction change
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. All faders at full voltage
+- **Reference output** · 2 × 0.626 + 0 × 0.063 + 1.3 = 2.552 mA. Allow all tracks, inverter and auxiliary loads even if a follower supplies a track
+- **Logic feed** · 7 + 3 × 1.13 + 0 × 0.54 + 2 = 12.39 mA. Regulator overhead, gate and other pull-ups, divider and switching reserve
+- **Bipolar devices** · 4 × 6 + 0 × 0.05 + 0 × 5 = 24.0 mA. Per rail for quad amplifiers, switches and dual OTAs
+- **Positive rail** · 24 + 2 + 2.552 + 1.2 + 4.62 + 12.39 + 18 + 6 = 70.762 mA. Bipolar devices, comparators, reference load and overhead, lamps, logic, processor input and signal reserve
+- **Negative rail magnitude** · 24 + 8 = 32.0 mA. Bipolar devices plus return reserve
+
+### P020-B
+
+Turn SIZE down to compact a reversed answer. Patch STRCH and step its voltage on alternate bars.
+
+Set WIDTH and hold the playing list at a boundary. Sweep TRIM from FREEZE, then hold TRIM steady while turning SIZE. Watch FIRST for the new offset only after BAR.
+
+Keep for call and response across unequal lengths. Explain early cancellation before offering very long replies.
+
+[Compact · 9 HP](/prototype-data/P020-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P020-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P020-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P020-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P020-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P020-B-Play-plugged.svg) · [Cutouts](/prototype-data/P020-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P020-B-Play-print.svg)
+
+Preferred front · Compact. 173 proposed fitted parts. [Expanded CSV](/prototype-data/P020-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P020-B.json)
+
+- **Derive protected rails** · Feed both boards and threshold network
+- **Read FREEZE, TRIM, WIDTH, BAR, IN, CLEAR, SIZE, STRCH** · Translate hand position and patch voltage
+- **Read the reply window and shape** · Capture m = clamp(0.5 + SIZE/5 V + STRCH/10 V, 0.5, 2) at BAR using buffered voltages. Replace due times and window length by m times their unscaled values. A change between boundaries waits for the next BAR.
+- **Exchange playback and recording at BAR** · First BAR opens capture. Later BAR closes &#91;0,T), swaps lists and starts a reply while capturing into the spare list. For each recorded time t schedule T−t in ascending reply order. TRIM x retains due times ≤ xT, with x=0 mute. Sample the window and W = 1 + 9w ms at BAR. FIRST accompanies the first emitted REPLY only. Merge attacks closer than W + 1 ms by keeping the first and count suppressed requests. Accept 50 ms…8 s frames. Require ≥1 ms high and low for inputs. Two lists of 64 × 32-bit timestamps take 512 bytes. Latch overflow and assert FULL on hit 65, holding until BAR subject to minimum high. Keep the first 64. BAR resets capture overflow independently of the FULL tip pulse. Count every rejected hit and separately tally merged, windowed, guard-delayed and boundary-cancelled playback requests.
+- **Drive REPLY, FIRST, FULL** · Keep tip faults behind 1.5 kΩ
+
+[Compare P020-B with the other versions](/docs/prototype/p020/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Test elastic replay beside overdubbing with the same uneven bar.
+
+**Risk** · Out-of-range timestamps and late attacks could survive a shortened frame.
+
+**Cable path** · Run BAR, IN and CLEAR below the controls. Take REPLY, FIRST and FULL out at the foot, in that order.
+
+**Next rehearsal** · Patch STRCH, BAR and REPLY. Reject a lead crossing the SIZE grip, an accidental WIDTH change or a late attack crossing the next BAR. Step STRCH midway to check sampling.
+
+#### P020-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF, CREF<small>supply and bias</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, 3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>switch supply</small></span><span><strong>rack</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BAR, IN, CLEAR<small>5 V edge</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FREEZE<small>mode contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIM, WIDTH, SIZE, STRCH<small>buffered control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>REPLY, FIRST, FULL<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>TRIM, WIDTH, SIZE, STRCH<small>0…2.5 V ADC</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>clamp return</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | power |
+| rack.VCC, VEE, GND, 5V, +REF, CREF | path.VCC, VEE, GND, 5V, +REF, CREF | VCC, VEE, GND, 5V, +REF, CREF | supply and bias |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.3V2 | hands.3V2 | 3V2 | supply |
+| time.3V2 | rack.3V2 | 3V2 | switch supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.BAR | time.BAR | BAR | 5 V edge |
+| hands.IN | time.IN | IN | 5 V edge |
+| hands.CLEAR | time.CLEAR | CLEAR | 5 V edge |
+| hands.FREEZE | time.FREEZE | FREEZE | mode contact |
+| hands.TRIM | path.TRIM | TRIM | buffered control |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered control |
+| hands.SIZE | path.SIZE | SIZE | buffered control |
+| hands.STRCH | path.STRCH | STRCH | buffered control |
+| time.REPLY | send.REPLY | REPLY | logic |
+| time.FIRST | send.FIRST | FIRST | logic |
+| time.FULL | send.FULL | FULL | logic |
+| path.TRIM, WIDTH, SIZE, STRCH | time.TRIM, WIDTH, SIZE, STRCH | TRIM, WIDTH, SIZE, STRCH | 0…2.5 V ADC |
+| time.3V2 | path.3V2 | 3V2 | clamp return |
+
+#### P020-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Longest scheduled offset** · 8 × 2 = 16 s. 16,000,000 µs fits 32 bits
+- **Lamp ceiling** · 2 × 2.31 = 4.62 mA. All faders at full voltage
+- **Reference output** · 2 × 0.626 + 1 × 0.063 + 1.3 = 2.615 mA. Allow all tracks, inverter and auxiliary loads even if a follower supplies a track
+- **Logic feed** · 7 + 3 × 1.13 + 0 × 0.54 + 2 = 12.39 mA. Regulator overhead, gate and other pull-ups, divider and switching reserve
+- **Bipolar devices** · 4 × 6 + 0 × 0.05 + 0 × 5 = 24.0 mA. Per rail for quad amplifiers, switches and dual OTAs
+- **Positive rail** · 24 + 2 + 2.615 + 1.2 + 4.62 + 12.39 + 18 + 6 = 70.825 mA. Bipolar devices, comparators, reference load and overhead, lamps, logic, processor input and signal reserve
+- **Negative rail magnitude** · 24 + 8 = 32.0 mA. Bipolar devices plus return reserve

@@ -1,0 +1,315 @@
+---
+title: "P031 · Undertone Organ"
+description: "Hold DRY steady. Bring DIV3 and DIV5 up around DIV2, then hear the deepest two alone at LOW."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P015 · Divider Chords](/docs/prototype/p015/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P031-Core
+
+Hold DRY steady. Bring DIV3 and DIV5 up around DIV2, then hear the deepest two alone at LOW.
+
+Tune the internal pulse once, then patch a 420 Hz square into EXT and monitor MIX. Keep DRY just audible. Raise DIV2, bring in DIV3 and DIV5 together and finish on DIV7.
+
+Choose Core for a sustained pedal chord. A adds a phrase restart that interrupts the bass.
+
+[Compact · 12 HP](/prototype-data/P031-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P031-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P031-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P031-Core-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P031-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P031-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P031-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P031-Core-Play-print.svg)
+
+Preferred front · Compact. 179 proposed fitted parts. [Expanded CSV](/prototype-data/P031-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P031-Core.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF, 5V, CREF** · Reverse diodes and separate PTCs before reservoirs
+- **Read DIV2, DIV3, DIV5, DIV7, DRY, FREQ, TUNE, PITCH, EXT** · Switched normals and isolated wipers
+- **Divide a single conditioned edge stream** · DIV2 stays high one of two states, DIV3 one of three, DIV5 two of five, DIV7 three of seven. At 420 Hz this gives 210, 140, 84 and 60 Hz. Each switch feeds 51 kΩ and a 1 µF series part into 100 kΩ. Even with low switch impedance the corner is about 1.6 Hz. Deep gain is −0.51 per leg, restored for LOW and weighted 20/51 at MIX. Bound MIX by 5 × 5 × 0.20 = 5 V before transients. A source duty far from 50% changes level. Allow 1 s to settle.
+- **Drive MIX, LOW** · One driver per tip, no cross-normal
+- **Wrap counters at the selected terminal word** · A Schmitt stage reads EXT. Separate inversions distribute one common rising countClock and isolate dryClock. Two falling samples qualify clear release. Require both phases ≥20 µs and 20 Hz…10 kHz.
+
+[Compare P031-Core with the other versions](/docs/prototype/p031/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Divided chord colours are immediate but phase changes can disguise the balance.
+
+**Risk** · Odd-duty registers can mask a skipped count.
+
+**Cable path** · Four divisors run left to right above the pitch dials. Approach the EXT and MIX sockets from below so neither lead returns over the middle two strokes.
+
+**Next rehearsal** · With EXT, MIX and LOW in place, push DIV3 and DIV5 together from bottom to top. Reject any drift of DIV7 or DRY.
+
+#### P031-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>D2A D3A D5B D7C dryClock<small>logic 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DIV2, DIV3, GND, DIV5, DIV7, GND, DRY, FREQ, GND, TUNE, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PITCH, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>INT, GND<small>normal feed</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXT, GND<small>logic</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MIX, LOW, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V, CREF | path.VCC, VEE, GND, +REF, -REF, 5V, CREF | VCC, VEE, GND, +REF, -REF, 5V, CREF | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V, CREF | time.VCC, VEE, GND, +REF, -REF, 5V, CREF | VCC, VEE, GND, +REF, -REF, 5V, CREF | supply |
+| time.D2A D3A D5B D7C dryClock | path.D2A D3A D5B D7C dryClock | D2A D3A D5B D7C dryClock | logic 0/5 V |
+| hands.DIV2 | path.DIV2 | DIV2 | buffered control |
+| hands.DIV3 | path.DIV3 | DIV3 | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.DIV5 | path.DIV5 | DIV5 | buffered control |
+| hands.DIV7 | path.DIV7 | DIV7 | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.DRY | path.DRY | DRY | buffered control |
+| hands.FREQ | path.FREQ | FREQ | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.TUNE | path.TUNE | TUNE | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.PITCH | path.PITCH | PITCH | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.INT | hands.INT | INT | normal feed |
+| path.GND | hands.GND | GND | normal feed |
+| hands.EXT | time.EXT | EXT | logic |
+| hands.GND | time.GND | GND | logic |
+| path.MIX | send.MIX | MIX | audio |
+| path.LOW | send.LOW | LOW | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P031-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Seventh period** · 1000 × 7 / 420 = 16.667 ms. Clock has one rising edge per period
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 0 = 5.438 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 8 × 6 + 2 × 0.05 + 1 × 12 = 60.1 mA. In order of fitted types only. OPA4197IPWR, TMUX6112PWR, AS3340AD
+- **Regulator input** · 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V = 11.2 mA. Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 105.56 mW. Ignore filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 98.488 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 = 77.1 mA. Includes inverted reference loads and signal returns
+
+### P031-A
+
+Hold a low chord across the bar. Raise START, drop it and listen for the same attack on every repeat.
+
+Feed a steady square to EXT, take MIX and LOW, and leave DRY halfway. Set a chord once. Hold START at 5 V across a bar line, then return to 0 V.
+
+Prefer A to Core for repeated downbeats if the four counters restart together. Keep Core for uninterrupted low drone.
+
+[Compact · 12 HP](/prototype-data/P031-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P031-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P031-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P031-A-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P031-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P031-A-Play-plugged.svg) · [Cutouts](/prototype-data/P031-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P031-A-Play-print.svg)
+
+Preferred front · Compact. 185 proposed fitted parts. [Expanded CSV](/prototype-data/P031-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P031-A.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF, 5V, CREF** · Reverse diodes and separate PTCs before reservoirs
+- **Read DIV2, DIV3, DIV5, DIV7, DRY, FREQ, TUNE, PITCH, EXT, START** · Switched normals and isolated wipers
+- **Divide a single conditioned edge stream** · DIV2 stays high one of two states, DIV3 one of three, DIV5 two of five, DIV7 three of seven. At 420 Hz this gives 210, 140, 84 and 60 Hz. Each switch feeds 51 kΩ and a 1 µF series part into 100 kΩ. Even with low switch impedance the corner is about 1.6 Hz. Deep gain is −0.51 per leg, restored for LOW and weighted 20/51 at MIX. Bound MIX by 5 × 5 × 0.20 = 5 V before transients. A source duty far from 50% changes level. Allow 1 s to settle. START wins over EXT and leaves the undivided voice running throughout clear.
+- **Drive MIX, LOW** · One driver per tip, no cross-normal
+- **Wrap counters at the selected terminal word** · A Schmitt stage reads EXT. Separate inversions distribute one common rising countClock and isolate dryClock. Two falling samples qualify clear release. Require both phases ≥20 µs and 20 Hz…10 kHz.
+
+[Compare P031-A with the other versions](/docs/prototype/p031/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Repeatable starts let the ear compare register changes between phrases.
+
+**Risk** · Clear release close to an edge can split the chord.
+
+**Cable path** · Four divisors run left to right above the pitch dials. Approach the EXT and MIX sockets from below so neither lead returns over the middle two strokes.
+
+**Next rehearsal** · Patch START between phrases with EXT and MIX occupied. Ride DIV3 and DIV5 together during the next attack. Reject a pull on either outer register or DRY.
+
+#### P031-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>D2A D3A D5B D7C dryClock<small>logic 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DIV2, DIV3, GND, DIV5, DIV7, GND, DRY, FREQ, GND, TUNE, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PITCH, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>INT, GND<small>normal feed</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXT, START, GND<small>logic</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MIX, LOW, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V, CREF | path.VCC, VEE, GND, +REF, -REF, 5V, CREF | VCC, VEE, GND, +REF, -REF, 5V, CREF | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V, CREF | time.VCC, VEE, GND, +REF, -REF, 5V, CREF | VCC, VEE, GND, +REF, -REF, 5V, CREF | supply |
+| time.D2A D3A D5B D7C dryClock | path.D2A D3A D5B D7C dryClock | D2A D3A D5B D7C dryClock | logic 0/5 V |
+| hands.DIV2 | path.DIV2 | DIV2 | buffered control |
+| hands.DIV3 | path.DIV3 | DIV3 | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.DIV5 | path.DIV5 | DIV5 | buffered control |
+| hands.DIV7 | path.DIV7 | DIV7 | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.DRY | path.DRY | DRY | buffered control |
+| hands.FREQ | path.FREQ | FREQ | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.TUNE | path.TUNE | TUNE | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.PITCH | path.PITCH | PITCH | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.INT | hands.INT | INT | normal feed |
+| path.GND | hands.GND | GND | normal feed |
+| hands.EXT | time.EXT | EXT | logic |
+| hands.START | time.START | START | logic |
+| hands.GND | time.GND | GND | logic |
+| path.MIX | send.MIX | MIX | audio |
+| path.LOW | send.LOW | LOW | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P031-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Release latency** · 2.5 / 420 × 1000 = 5.952 ms. Latest nominal start after missing the first fall at 50% duty
+- **Lamp ceiling** · 5 × 2.31 = 11.55 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 0 = 5.438 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 8 × 6 + 2 × 0.05 + 1 × 12 = 60.1 mA. In order of fitted types only. OPA4197IPWR, TMUX6112PWR, AS3340AD
+- **Regulator input** · 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V = 11.2 mA. Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 105.56 mW. Ignore filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 98.488 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 = 77.1 mA. Includes inverted reference loads and signal returns
+
+### P031-B
+
+Solo DIV5 and DIV7. Raise CHOP halfway and patch a 5 V accent into CV while listening to MIX.
+
+Drive EXT at 420 Hz. Listen to DIV5 and DIV7 at LOW, then add DRY at MIX. Set CHOP halfway and apply 5 V accents to CV. Keep DIV2 down.
+
+Keep B for rhythmic subtraction below a steady high note. A would restart the whole low chord. Use Play if the stacked controls invite a wrong pull.
+
+[Compact · 12 HP](/prototype-data/P031-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P031-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P031-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P031-B-Compact-print.svg)
+
+[Play · 19 HP](/prototype-data/P031-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P031-B-Play-plugged.svg) · [Cutouts](/prototype-data/P031-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P031-B-Play-print.svg)
+
+Preferred front · Compact. 195 proposed fitted parts. [Expanded CSV](/prototype-data/P031-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P031-B.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF, 5V, CREF** · Reverse diodes and separate PTCs before reservoirs
+- **Read DIV2, DIV3, DIV5, DIV7, DRY, FREQ, TUNE, PITCH, EXT, CHOP, CV** · Switched normals and isolated wipers
+- **Divide a single conditioned edge stream** · DIV2 stays high one of two states, DIV3 one of three, DIV5 two of five, DIV7 three of seven. At 420 Hz this gives 210, 140, 84 and 60 Hz. Each switch feeds 51 kΩ and a 1 µF series part into 100 kΩ. Even with low switch impedance the corner is about 1.6 Hz. Deep gain is −0.51 per leg, restored for LOW and weighted 20/51 at MIX. Bound MIX by 5 × 5 × 0.20 = 5 V before transients. A source duty far from 50% changes level. Allow 1 s to settle. During DIV2 low, cut ≈ CHOP + CV. The subtractive product leaves a factor 1 − cut/10. During high the cut pull returns to zero.
+- **Drive MIX, LOW** · One driver per tip, no cross-normal
+- **Wrap counters at the selected terminal word** · A Schmitt stage reads EXT. Separate inversions distribute one common rising countClock and isolate dryClock. Two falling samples qualify clear release. Require both phases ≥20 µs and 20 Hz…10 kHz.
+
+[Compare P031-B with the other versions](/docs/prototype/p031/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Chopping only the low pair makes one hand a rhythm section.
+
+**Risk** · A residual cut voltage can erase the fast half of the pair.
+
+**Cable path** · Four divisors run left to right above the pitch dials. Approach the EXT and MIX sockets from below so neither lead returns over the middle two strokes.
+
+**Next rehearsal** · With CV, EXT, MIX and LOW patched, move DIV3 with DIV5. Next hold DIV7 while taking CHOP to its low stop. Reject grazing LOW or moving DRY.
+
+#### P031-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>D2A D3A D5B D7C dryClock<small>logic 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DIV2, DIV3, GND, DIV5, DIV7, GND, DRY, FREQ, GND, TUNE, CHOP, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PITCH, CV, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>INT, GND<small>normal feed</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXT, GND<small>logic</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MIX, LOW, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V, CREF | path.VCC, VEE, GND, +REF, -REF, 5V, CREF | VCC, VEE, GND, +REF, -REF, 5V, CREF | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V, CREF | time.VCC, VEE, GND, +REF, -REF, 5V, CREF | VCC, VEE, GND, +REF, -REF, 5V, CREF | supply |
+| time.D2A D3A D5B D7C dryClock | path.D2A D3A D5B D7C dryClock | D2A D3A D5B D7C dryClock | logic 0/5 V |
+| hands.DIV2 | path.DIV2 | DIV2 | buffered control |
+| hands.DIV3 | path.DIV3 | DIV3 | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.DIV5 | path.DIV5 | DIV5 | buffered control |
+| hands.DIV7 | path.DIV7 | DIV7 | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.DRY | path.DRY | DRY | buffered control |
+| hands.FREQ | path.FREQ | FREQ | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.TUNE | path.TUNE | TUNE | buffered control |
+| hands.CHOP | path.CHOP | CHOP | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.PITCH | path.PITCH | PITCH | buffered input |
+| hands.CV | path.CV | CV | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| path.INT | hands.INT | INT | normal feed |
+| path.GND | hands.GND | GND | normal feed |
+| hands.EXT | time.EXT | EXT | logic |
+| hands.GND | time.GND | GND | logic |
+| path.MIX | send.MIX | MIX | audio |
+| path.LOW | send.LOW | LOW | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P031-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Remaining fraction** · 1 − (2.5 + 5)/10 = 0.25 V/V. Negligible switch loss, midband, DIV2 low
+- **Lamp ceiling** · 6 × 2.31 = 13.86 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 0 = 6.063 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 8 × 6 + 1 × 6 + 2 × 0.05 + 1 × 12 = 66.1 mA. In order of fitted types only. OPA4197IPWR, AD633ARZ-R7, TMUX6112PWR, AS3340AD
+- **Regulator input** · 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V = 11.2 mA. Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 105.56 mW. Ignore filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 107.423 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 = 83.1 mA. Includes inverted reference loads and signal returns

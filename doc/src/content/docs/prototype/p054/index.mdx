@@ -1,0 +1,315 @@
+---
+title: "P054 · Breathing Sustain"
+description: "Hold a drone and bring DIP gradually to zero while adjusting RETURN."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P055 · Dwell Oscillator](/docs/prototype/p055/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P054-Core
+
+Hold a drone and bring DIP gradually to zero while adjusting RETURN.
+
+Feed ENV to a drone filter, LOW to a display and slow CV to BEND. Hold GATE with REST halfway and AMT at the click. Raise DIP while shortening RETURN. Listen for the briefest near closure that still opens to REST.
+
+Shortlist the single breath if equal targets still let recovery finish.
+
+[Compact · 12 HP](/prototype-data/P054-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P054-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P054-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P054-Core-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P054-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P054-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P054-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P054-Core-Play-print.svg)
+
+Preferred front · Compact. 251 proposed fitted parts. [Expanded CSV](/prototype-data/P054-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P054-Core.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Track five envelope phases** · A released key overrides the ring. A low-point visit lasts at least one tick.
+- **Guide a key through five phases** · Reach the crest, descend toward REST minus the DIP contribution, recover to REST and stay there. A released key chooses TAIL immediately after synchronization. One low visit leads to a single sustained level.
+
+[Compare P054-Core with the other versions](/docs/prototype/p054/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A second plateau rewards long notes but five stages need a readable centre.
+
+**Risk** · Equal targets could prevent a return transition.
+
+**Cable path** · Let GATE / BEND drop between or outside the red nuts. Keep all leads below the dials.
+
+**Next rehearsal** · Pinch DIP and RETURN in opposite directions with the leads hanging. Reject a brushed REST. Sweep DIP to zero and check that LOW clears, then release during each phase and listen for silence.
+
+#### P054-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FALL, AMT, RISE, DIP, RETURN, REST, TAIL, BEND<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, LOW<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>STOP climb descend returnMode sustain released LOW<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>peak below recovered separated<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.FALL | path.FALL | FALL | buffered CV |
+| hands.AMT | path.AMT | AMT | buffered CV |
+| hands.RISE | path.RISE | RISE | buffered CV |
+| hands.DIP | path.DIP | DIP | buffered CV |
+| hands.RETURN | path.RETURN | RETURN | buffered CV |
+| hands.REST | path.REST | REST | buffered CV |
+| hands.TAIL | path.TAIL | TAIL | buffered CV |
+| hands.BEND | path.BEND | BEND | buffered CV |
+| hands.GATE | time.GATE | GATE | conditioned logic |
+| path.ENV | send.ENV | ENV | CV or gate to matching driver |
+| path.LOW | send.LOW | LOW | CV or gate to matching driver |
+| time.STOP climb descend returnMode sustain released LOW | path.STOP climb descend returnMode sustain released LOW | STOP climb descend returnMode sustain released LOW | 5 V control |
+| path.peak below recovered separated | time.peak below recovered separated | peak below recovered separated | collector status |
+
+#### P054-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **State clock** · 1 / (2 ln(2) × 37.4 kΩ × 10 nF) = 1928.8 Hz. Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature
+- **Dip target** · 4 × (1 − 0.75) = 1 V. REST 4 V, DIP 75%, effective fall from crest 4 V
+- **Fall slope time** · 4 × 0.1 / (5 − 25/12) = 0.13714 s. FALL 2.5 V with no external bend, ignore endpoint curvature
+- **Equal-target window** · 5 × 2.2 / 102.2 = 0.10763 V. Nonzero comparator allowance even at REST zero
+- **Mid-travel envelope current** · (5 − 10 × 2.5 / 12) / 100 kΩ = 29.16667 µA. Zero modulation, ideal emitter transfer and no attack boost
+- **Slowest neutral leg** · 5 × 1 µF / 8.333 µA = 0.6 s. Full travel 5 V, slope approximation. End curvature and switch loss excluded
+- **Dual supply packages** · 4 × 6 + 5 × 1 + 1 × 5 + 3 × 0.05 + 1 × 6 = 40.15 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 5 × 0.625 + 1 × 0.063 + 1 × 1.25 + 1.6 = 6.038 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 5 × 2.31 = 11.55 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 1 + 0.54 × 4 = 13.29 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 9.95771 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 40.15 + 3 + 11.55 + 6.038 + 1.2 + 13.29 + 6 = 81.228 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 40.15 + 8 = 48.15 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 14.772 mA. 50 °C fuse screen, excludes faults and inrush
+
+### P054-A
+
+Loop the shallow breath after one attack. Select ONCE to leave the loop.
+
+Send ENV to cutoff and LOW to a pulse display. Set a moderate REST and long FALL. Patch BEND at small positive AMT. Flip REPEAT from ONCE to LOOP and hold GATE to hear successive dips without another attack.
+
+Retain for cycling drones once equal targets and exit from the loop are predictable.
+
+[Compact · 12 HP](/prototype-data/P054-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P054-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P054-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P054-A-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P054-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P054-A-Play-plugged.svg) · [Cutouts](/prototype-data/P054-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P054-A-Play-print.svg)
+
+Preferred front · Compact. 261 proposed fitted parts. [Expanded CSV](/prototype-data/P054-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P054-A.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Track five envelope phases** · A released key overrides the ring. A low-point visit lasts at least one tick.
+- **Guide a key through five phases** · Reach the crest, descend toward REST minus the DIP contribution, recover to REST and stay there. A released key chooses TAIL immediately after synchronization. LOOP cycles through fall and recovery only when DIP clears the window. ONCE parks at REST.
+
+[Compare P054-A with the other versions](/docs/prototype/p054/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Looping only the dip could obscure when release takes priority.
+
+**Risk** · Chatter at zero depth could clock repeated spurious breaths.
+
+**Cable path** · Let GATE / BEND drop between or outside the red nuts. Keep all leads below the dials.
+
+**Next rehearsal** · Hold the key while trading DIP against RETURN. Reject a touched REST or mode switch. At zero depth check LOW for chatter. Key up during a loop and check that TAIL takes over.
+
+#### P054-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FALL, AMT, RISE, DIP, RETURN, REST, TAIL, BEND<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, REPEAT<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, LOW<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>STOP climb descend returnMode sustain released LOW<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>peak below recovered separated<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.FALL | path.FALL | FALL | buffered CV |
+| hands.AMT | path.AMT | AMT | buffered CV |
+| hands.RISE | path.RISE | RISE | buffered CV |
+| hands.DIP | path.DIP | DIP | buffered CV |
+| hands.RETURN | path.RETURN | RETURN | buffered CV |
+| hands.REST | path.REST | REST | buffered CV |
+| hands.TAIL | path.TAIL | TAIL | buffered CV |
+| hands.BEND | path.BEND | BEND | buffered CV |
+| hands.GATE | time.GATE | GATE | conditioned logic |
+| hands.REPEAT | time.REPEAT | REPEAT | conditioned logic |
+| path.ENV | send.ENV | ENV | CV or gate to matching driver |
+| path.LOW | send.LOW | LOW | CV or gate to matching driver |
+| time.STOP climb descend returnMode sustain released LOW | path.STOP climb descend returnMode sustain released LOW | STOP climb descend returnMode sustain released LOW | 5 V control |
+| path.peak below recovered separated | time.peak below recovered separated | peak below recovered separated | collector status |
+
+#### P054-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **State clock** · 1 / (2 ln(2) × 37.4 kΩ × 10 nF) = 1928.8 Hz. Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature
+- **Dip target** · 4 × (1 − 0.75) = 1 V. REST 4 V, DIP 75%, effective fall from crest 4 V
+- **Fall slope time** · 4 × 0.1 / (5 − 25/12) = 0.13714 s. FALL 2.5 V with no external bend, ignore endpoint curvature
+- **Equal-target window** · 5 × 2.2 / 102.2 = 0.10763 V. Nonzero comparator allowance even at REST zero
+- **Return and second dip** · 6 × 0.1 / (5 − 25/12) = 0.20571 s. Both speeds halfway, 3 V legs, plus settling and state latency
+- **Mid-travel envelope current** · (5 − 10 × 2.5 / 12) / 100 kΩ = 29.16667 µA. Zero modulation, ideal emitter transfer and no attack boost
+- **Slowest neutral leg** · 5 × 1 µF / 8.333 µA = 0.6 s. Full travel 5 V, slope approximation. End curvature and switch loss excluded
+- **Dual supply packages** · 4 × 6 + 5 × 1 + 1 × 5 + 3 × 0.05 + 1 × 6 = 40.15 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 5 × 0.625 + 1 × 0.063 + 1 × 1.25 + 1.6 = 6.038 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 5 × 2.31 = 11.55 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 1 + 0.54 × 5 = 13.83 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 9.90317 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 40.15 + 3 + 11.55 + 6.038 + 1.2 + 13.83 + 6 = 81.768 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 40.15 + 8 = 48.15 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 14.232 mA. 50 °C fuse screen, excludes faults and inrush
+
+### P054-B
+
+Choose WAIT and use a separate LIFT trigger to end the low plateau.
+
+Patch ENV to cutoff, LOW to a gate monitor and BEND to slow CV with AMT near zero. Select WAIT, hold GATE, and send a fresh LIFT after LOW goes high. Listen for the filter to reopen on cue.
+
+Keep for cued phrases if held and late edges cannot bypass the pause.
+
+[Compact · 12 HP](/prototype-data/P054-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P054-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P054-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P054-B-Compact-print.svg)
+
+[Play · 20 HP](/prototype-data/P054-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P054-B-Play-plugged.svg) · [Cutouts](/prototype-data/P054-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P054-B-Play-print.svg)
+
+Preferred front · Compact. 271 proposed fitted parts. [Expanded CSV](/prototype-data/P054-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P054-B.json)
+
+- **Protect the bus and make two separate 5 V domains** · SS14 then PTC and reservoir per rail. Keep analog references separate from logic.
+- **Read the gesture and patch** · Ground empty tips. Follow each wiper separately from its integral red lamp.
+- **Drive the cable** · Each return names the signal at its own driver plus input.
+- **Track five envelope phases** · A released key overrides the ring. A low-point visit lasts at least one tick.
+- **Guide a key through five phases** · Reach the crest, descend toward REST minus the DIP contribution, recover to REST and stay there. A released key chooses TAIL immediately after synchronization. AUTO returns after LOW. WAIT accepts a fresh LIFT only if LOW was already high at sampling and remains high at the decision. Opening WAIT releases the hold.
+
+[Compare P054-B with the other versions](/docs/prototype/p054/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Waiting for a cue gives a second player control of a drone’s return.
+
+**Risk** · A pre-held LIFT could silently bypass WAIT.
+
+**Cable path** · Let GATE / LIFT / BEND drop between or outside the red nuts. Keep all leads below the dials.
+
+**Next rehearsal** · Sweep DIP against RETURN with REST marked. Keep LIFT high before LOW and reject an early escape or a touched REST. Release the key while waiting and confirm TAIL wins over the cue.
+
+#### P054-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FALL, AMT, RISE, DIP, RETURN, REST, TAIL, BEND<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATE, LIFT, WAIT<small>conditioned logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ENV, LOW<small>CV or gate to matching driver</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>STOP climb descend returnMode sustain released LOW<small>5 V control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>peak below recovered separated<small>collector status</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF 5V | path.VCC VEE GND +REF -REF 5V | VCC VEE GND +REF -REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.FALL | path.FALL | FALL | buffered CV |
+| hands.AMT | path.AMT | AMT | buffered CV |
+| hands.RISE | path.RISE | RISE | buffered CV |
+| hands.DIP | path.DIP | DIP | buffered CV |
+| hands.RETURN | path.RETURN | RETURN | buffered CV |
+| hands.REST | path.REST | REST | buffered CV |
+| hands.TAIL | path.TAIL | TAIL | buffered CV |
+| hands.BEND | path.BEND | BEND | buffered CV |
+| hands.GATE | time.GATE | GATE | conditioned logic |
+| hands.LIFT | time.LIFT | LIFT | conditioned logic |
+| hands.WAIT | time.WAIT | WAIT | conditioned logic |
+| path.ENV | send.ENV | ENV | CV or gate to matching driver |
+| path.LOW | send.LOW | LOW | CV or gate to matching driver |
+| time.STOP climb descend returnMode sustain released LOW | path.STOP climb descend returnMode sustain released LOW | STOP climb descend returnMode sustain released LOW | 5 V control |
+| path.peak below recovered separated | time.peak below recovered separated | peak below recovered separated | collector status |
+
+#### P054-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **State clock** · 1 / (2 ln(2) × 37.4 kΩ × 10 nF) = 1928.8 Hz. Example Schmitt trip points 1/3 and 2/3 supply. Qualify 1…5 kHz over parts and temperature
+- **Dip target** · 4 × (1 − 0.75) = 1 V. REST 4 V, DIP 75%, effective fall from crest 4 V
+- **Fall slope time** · 4 × 0.1 / (5 − 25/12) = 0.13714 s. FALL 2.5 V with no external bend, ignore endpoint curvature
+- **Equal-target window** · 5 × 2.2 / 102.2 = 0.10763 V. Nonzero comparator allowance even at REST zero
+- **Wait and recover** · 0.5 + 0.3 / (5 − 25/12) = 0.60286 s. LIFT after 500 ms at the low point, RETURN halfway
+- **Controller packages** · HC132 plus HC74 = 31 IC. 22 clock pins. Allow another 0.1 mA per package beyond the initial 29 within this option
+- **Mid-travel envelope current** · (5 − 10 × 2.5 / 12) / 100 kΩ = 29.16667 µA. Zero modulation, ideal emitter transfer and no attack boost
+- **Slowest neutral leg** · 5 × 1 µF / 8.333 µA = 0.6 s. Full travel 5 V, slope approximation. End curvature and switch loss excluded
+- **Dual supply packages** · 4 × 6 + 5 × 1 + 1 × 5 + 3 × 0.05 + 1 × 6 = 40.15 mA. Per rail, in order of populated types from OPA4197, OPA4191, LM13700, TMUX6112, SSI2164, AD633
+- **Track and reference screen** · 5 × 0.625 + 1 × 0.063 + 1 × 1.25 + 1.6 = 6.038 mA. Includes signal dividers as full reference loads and 1.6 mA for bias, detectors and inverter
+- **Red lamps** · 5 × 2.31 = 11.55 mA. 5.01 V on minimum 2.178 kΩ, all tracks high
+- **Logic feed** · 7 + 3 + 1.13 × 2 + 0.54 × 5 + 0.2 = 15.16 mA. Regulator IQ, HC switching and threshold reserve, gate pulls, detector and toggle pulls
+- **Regulator input** · 11.3 − 0.101 × feed = 9.76884 V. 100 Ω +1%, steady state
+- **Driver headroom** · 11.3 − 5 × (1 + 1.515/100) = 6.22425 V. 100 kΩ destination. Check actual swing and stability
+- **Positive rail** · 40.15 + 3 + 11.55 + 6.038 + 1.2 + 15.16 + 6 = 83.098 mA. Dual ICs, comparators, lamps, tracks, reference IQ, logic, drive reserve
+- **Negative rail** · 40.15 + 8 = 48.15 mA. Dual ICs and sink reserve
+- **Continuous margin** · 96 − higher rail = 12.902 mA. 50 °C fuse screen, excludes faults and inrush

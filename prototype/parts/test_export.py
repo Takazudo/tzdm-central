@@ -1,0 +1,74 @@
+"""Isolated corruption tests against a fresh, repository-validated register."""
+import json
+import sys
+import unittest
+from copy import deepcopy
+from pathlib import Path
+from runpy import run_path
+from tempfile import TemporaryDirectory
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from prototype.parts.identity import HERE, read
+from prototype.parts.register import build, compact, export_bom
+from prototype.parts.verify_export import compare_index, verify_pair
+from prototype.shared.contract import digest
+
+
+class Export(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.expected = build()
+        cls.row = next(r for r in read(HERE.parent / "C06/records.json") if r["key"] == "P026-Core")
+        cls.expand = staticmethod(run_path(str(HERE.parent / "circuit-tools/validate.py"))["expanded_csv"])
+
+    def test_index(self):
+        # Round trip through JSON so counters, sets of keys and nested lists
+        # cannot share state with the trusted register.
+        index = json.loads(compact(self.expected))
+        compare_index(index, self.expected)
+        route = next(t for t, r in index["candidates"].items() if not r["order_code"])
+        gap = next(g for g, r in index["gaps"].items()
+                   if r["route"] == route and r["field"] == "order_code")
+        for section, mutation in (
+            ("gaps", lambda x: x[gap].update(resolve="resolved")),
+            ("gaps", lambda x: x[gap].update(consequence="none")),
+            ("candidates", lambda x: x[route].update(order_code="invented")),
+            ("candidates", lambda x: x[route]["evidence"].clear()),
+            ("candidates", lambda x: x[route]["open_fields"].clear()),
+            ("by_mpn", lambda x: x.pop("SSI2164S-TU")),
+        ):
+            with self.subTest(section=section, mutation=mutation):
+                changed = dict(index)
+                changed[section] = deepcopy(index[section])
+                mutation(changed[section])
+                self.assertNotEqual(changed[section], index[section])
+                with self.assertRaisesRegex(ValueError, section):
+                    compare_index(changed, self.expected)
+
+    def test_pair(self):
+        key = self.row["key"]
+        info = self.expected["options"][key]
+        access = self.expected["access"]
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            export_bom(path, "C06", self.row, access)
+            verify_pair(path, key, info, access, self.expand)
+            # Change a specification while preserving every instance and line ID.
+            changed = deepcopy(self.row)
+            changed["population"]["lines"][0]["value_spec"] = "different specification"
+            export_bom(path, "C06", changed, access)
+            forged = deepcopy(self.expected)
+            forged["options"][key]["digest"] = digest(changed)
+            with self.assertRaisesRegex(ValueError, "options"):
+                compare_index(forged, self.expected)
+            with self.assertRaisesRegex(ValueError, "standalone JSON"):
+                verify_pair(path, key, info, access, self.expand)
+            # Even given the forged digest, the original CSV contradicts the JSON.
+            with self.assertRaisesRegex(ValueError, "CSV differs from JSON"):
+                verify_pair(path, key, forged["options"][key], access, self.expand)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,262 @@
+---
+title: "P065 · Pitch Mirror"
+description: "Slide the meeting note through a two-voice phrase while keeping ROOT still."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P067 · Elastic Unison](/docs/prototype/p067/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P065-Core
+
+Slide the meeting note through a two-voice phrase while keeping ROOT still.
+
+Connect UP and DOWN to matched oscillator pitch inputs. Play a 0 to 2 V NOTE line, hold ROOT at zero, click FINE, open RANGE fully and set AXIS halfway. Listen for unison at 1 V and contrary motion either side. Raise ROOT to transpose both.
+
+Shortlist for contrary motion if loaded tuning holds over the full interval.
+
+[Compact · 6 HP](/prototype-data/P065-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P065-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P065-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P065-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P065-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P065-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P065-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P065-Core-Play-print.svg)
+
+Preferred front · Compact. 93 proposed fitted parts. [Expanded CSV](/prototype-data/P065-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P065-Core.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF** · Reverse isolation and separate current protection
+- **Condition AXIS, RANGE, FINE, NOTE, ROOT** · Follow local wipers and read grounded input normals
+- **Reflect pitch about a movable axis** · Manual axis = 0.4 × RANGE × AXIS fraction. Add FINE/101 to obtain pivot P. UP = NOTE + ROOT and DOWN = 2P − NOTE + ROOT. One volt per octave. RANGE sets the AXIS ceiling from 0 to 2 V. ROOT shifts both lines without moving their interval.
+- **Drive UP, DOWN** · Sense the actual tip at low frequency
+
+[Compare P065-Core with the other versions](/docs/prototype/p065/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · One pivot makes counterpoint visible within six HP.
+
+**Risk** · Two independent resistor ratios can put the reflected voice audibly out of tune.
+
+**Cable path** · Keep the vertical patch stack left. Trace NOTE and ROOT above the two red outputs.
+
+**Next rehearsal** · Cable all four jacks. Sweep AXIS end to end and return FINE to its click without turning RANGE. Reject contact or drift in UP plus DOWN away from twice the pivot at zero ROOT. Record error in cents at both loads.
+
+#### P065-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>AXIS, FINE, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOTE, ROOT, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>UP, GND<small>CV to UP</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>reflected, GND<small>CV to DOWN</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply and reference |
+| hands.AXIS | path.AXIS | AXIS | control voltage |
+| hands.FINE | path.FINE | FINE | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.NOTE | path.NOTE | NOTE | buffered CV |
+| hands.ROOT | path.ROOT | ROOT | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.UP | send.UP | UP | CV to UP |
+| path.GND | send.GND | GND | CV to UP |
+| path.reflected | send.reflected | reflected | CV to DOWN |
+| path.GND | send.GND | GND | CV to DOWN |
+
+#### P065-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **DOWN for NOTE 1.25 V, ROOT 0** · 2 × 1 − 1.25 = 0.75 V. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 1 × 2.31 = 2.31 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 3.154 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 36.0 mA. Standing current allowance including parked sections
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 50.664 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 48.57 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve
+
+### P065-A
+
+Put AXIS at zero, capture a keyboard pitch and play around the held centre.
+
+Route both outputs to tuned voices. Lower AXIS, click FINE and hold ROOT at zero. Settle NOTE at 1 V before raising SET to 5 V. Keep NOTE steady for at least 15 ms after the rising edge. Capture occurs at the close of the nominal 7 ms window. Give SET at least 20 ms high and 20 ms low, with rising edges at least 40 ms apart. Play above and below that pitch, then add a small manual correction.
+
+Defer long sustained intervals until droop and capture timing are measured.
+
+[Compact · 6 HP](/prototype-data/P065-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P065-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P065-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P065-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P065-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P065-A-Play-plugged.svg) · [Cutouts](/prototype-data/P065-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P065-A-Play-print.svg)
+
+Preferred front · Compact. 127 proposed fitted parts. [Expanded CSV](/prototype-data/P065-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P065-A.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF, 5V, CREF** · Reverse isolation and separate current protection
+- **Condition AXIS, RANGE, FINE, NOTE, ROOT, SET** · Follow local wipers and read grounded input normals
+- **Reflect pitch about a movable axis** · Manual axis = 0.4 × RANGE × AXIS fraction. Add FINE/101 to obtain pivot P. UP = NOTE + ROOT and DOWN = 2P − NOTE + ROOT. One volt per octave. SET opens a nominal 7 ms track window. The closing edge stores NOTE. Manual axis and FINE add to that value. Power reset clears the sample. A held gate cannot keep tracking.
+- **Drive UP, DOWN** · Sense the actual tip at low frequency
+- **Qualify reset and open a sampling aperture** · SET opens a nominal 7 ms track window. The closing edge stores NOTE. Manual axis and FINE add to that value. Power reset clears the sample. A held gate cannot keep tracking.
+
+[Compare P065-A with the other versions](/docs/prototype/p065/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A captured axis is useful only if its pitch stays fixed through the phrase.
+
+**Risk** · Leakage doubles in the reflected interval.
+
+**Cable path** · Keep the vertical patch stack left. Trace NOTE and ROOT above the two red outputs.
+
+**Next rehearsal** · Fit five cords. Before sampling, sweep AXIS and reset FINE without disturbing RANGE. Lower AXIS before SET. Reject a snag or continuing tracking while SET stays high. Log loaded sum error in cents during the hold.
+
+#### P065-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V, CREF<small>supply and reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V, GND<small>logic supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>AXIS, FINE, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOTE, ROOT, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>UP, GND<small>CV to UP</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>reflected, GND<small>CV to DOWN</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SET, GND<small>gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>window AND RUN, STOP<small>sample and zero, 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V, CREF | path.VCC, VEE, GND, +REF, -REF, 5V, CREF | VCC, VEE, GND, +REF, -REF, 5V, CREF | supply and reference |
+| rack.5V, GND | time.5V, GND | 5V, GND | logic supply |
+| hands.AXIS | path.AXIS | AXIS | control voltage |
+| hands.FINE | path.FINE | FINE | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.NOTE | path.NOTE | NOTE | buffered CV |
+| hands.ROOT | path.ROOT | ROOT | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.UP | send.UP | UP | CV to UP |
+| path.GND | send.GND | GND | CV to UP |
+| path.reflected | send.reflected | reflected | CV to DOWN |
+| path.GND | send.GND | GND | CV to DOWN |
+| hands.SET | time.SET | SET | gate |
+| hands.GND | time.GND | GND | gate |
+| time.window AND RUN, STOP | path.window AND RUN, STOP | window AND RUN, STOP | sample and zero, 0/5 V |
+
+#### P065-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Total leakage budget for four cents of drift** · 95 nF × (4/1200 V) / (2 × 0.25 s) = 0.63333 nA. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 1 × 2.31 = 2.31 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 3.154 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 36.1 mA. Standing current allowance including parked sections
+- **Regulator feed** · 7 + 3 + 1.2 per comparator IC = 11.2 mA. Includes logic, divider and collector loads. Measure switching spikes
+- **Regulator heat** · 6.3 × (feed − 7) + 11.3 × 7 = 105.56 mW. Ignore feed drop for dissipation
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 62.964 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 48.67 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve
+
+### P065-B
+
+Compare a contrary line with a parallel interval under one fixed pivot setting.
+
+Patch UP and DOWN to two oscillators and keep ROOT at zero. Set a modest pivot of 0.25 V with AXIS and RANGE, leaving FINE clicked. Play ascending notes in MIR, then switch to PAR between phrases. Expect a falling reply in MIR and a steady six-semitone interval in PAR.
+
+Keep for alternating harmony if the switch step can be managed between notes.
+
+[Compact · 6 HP](/prototype-data/P065-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P065-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P065-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P065-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P065-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P065-B-Play-plugged.svg) · [Cutouts](/prototype-data/P065-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P065-B-Play-print.svg)
+
+Preferred front · Compact. 111 proposed fitted parts. [Expanded CSV](/prototype-data/P065-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P065-B.json)
+
+- **Protect the bus and generate VCC, VEE, GND, +REF, -REF** · Reverse isolation and separate current protection
+- **Condition AXIS, RANGE, FINE, NOTE, ROOT, PAIR** · Follow local wipers and read grounded input normals
+- **Reflect pitch about a movable axis** · Manual axis = 0.4 × RANGE × AXIS fraction. Add FINE/101 to obtain pivot P. UP = NOTE + ROOT and DOWN = 2P − NOTE + ROOT. One volt per octave. MIR uses −NOTE. PAR uses +NOTE. Both anchor at DOWN = 2P + ROOT for NOTE zero. In PAR, DOWN − UP = 2P.
+- **Drive UP, DOWN** · Sense the actual tip at low frequency
+
+[Compare P065-B with the other versions](/docs/prototype/p065/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Switching to parallel movement gives a clear contrast at the same pivot.
+
+**Risk** · Switch resistance and common bleed add pitch error under load.
+
+**Cable path** · Keep the vertical patch stack left. Trace NOTE and ROOT above the two red outputs.
+
+**Next rehearsal** · Fit all four leads. Sweep AXIS and reset FINE in each state, keeping RANGE fixed. Reject a brushed PAIR or obscured state. After 40 ms compare MIR sum and PAR difference at zero ROOT in cents.
+
+#### P065-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF<small>supply and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PAIR<small>local control to DOWN</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>AXIS, FINE, GND<small>control voltage</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOTE, ROOT, GND<small>buffered CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>UP, GND<small>CV to UP</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>reflected, parallel, GND<small>buffered track or switch source</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF | path.VCC, VEE, GND, +REF, -REF | VCC, VEE, GND, +REF, -REF | supply and reference |
+| hands.PAIR | send.PAIR | PAIR | local control to DOWN |
+| hands.AXIS | path.AXIS | AXIS | control voltage |
+| hands.FINE | path.FINE | FINE | control voltage |
+| hands.GND | path.GND | GND | control voltage |
+| hands.NOTE | path.NOTE | NOTE | buffered CV |
+| hands.ROOT | path.ROOT | ROOT | buffered CV |
+| hands.GND | path.GND | GND | buffered CV |
+| path.UP | send.UP | UP | CV to UP |
+| path.GND | send.GND | GND | CV to UP |
+| path.reflected | hands.reflected | reflected | buffered track or switch source |
+| path.parallel | hands.parallel | parallel | buffered track or switch source |
+| path.GND | hands.GND | GND | buffered track or switch source |
+
+#### P065-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Parallel offset** · 1200 × 2 × 0.25 = 600 cent. Ideal at the stated settings. See operating notes for tolerances and load limits.
+- **Lamp allowance** · 1 × 2.31 = 2.31 mA. 5.02 V / 2.178 kΩ ceiling in normal operation, including negative return magnitude
+- **Reference screen** · 0.63s + 0.064k + 1.26b + 1.2 = 3.154 mA. Track counts at −20%, excluding LA…LD driven by zone amplifiers. Additional 1.2 mA for bias networks
+- **Dual rail standing load** · 6 per quad + 6 per multiplier + 0.1 per switch IC = 36.0 mA. Standing current allowance including parked sections
+- **Positive rail** · standing + regulator + lamps + reference + 1.2 + comparator count + 8 = 50.664 mA. 1.2 mA reference overhead, 1 mA per comparator pair, 8 mA signal and cable reserve
+- **Negative rail** · standing + lamps + 1.26b + 9 = 48.57 mA. Count lamp returns conservatively, 9 mA signal and inverter reserve

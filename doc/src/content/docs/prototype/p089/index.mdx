@@ -1,0 +1,300 @@
+---
+title: "P089 · Spectral Balance"
+description: "Patch HIGH and LOW to two modulation depths. With WIN connected, centre TILT and sweep a sine across SPLIT."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P044 · Spectral Imprint](/docs/prototype/p044/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P089-Core
+
+Patch HIGH and LOW to two modulation depths. With WIN connected, centre TILT and sweep a sine across SPLIT.
+
+Send a slowly brightening drone to IN. Patch HIGH and LOW to separate modulation depths and WIN to an accent gate. Set SMOOTH high and raise SENSE. Centre TILT, sweep SPLIT through the drone, then bias the accent toward the treble.
+
+Start here for a level comparison. Hysteresis and click offset can move the apparent crossover.
+
+[Compact · 8 HP](/prototype-data/P089-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P089-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P089-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P089-Core-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P089-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P089-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P089-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P089-Core-Play-print.svg)
+
+Preferred front · Compact. 186 proposed fitted parts. [Expanded CSV](/prototype-data/P089-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P089-Core.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Qualify changes before sending gates** · RUN follows delayed supply, STOP wins over events
+- **Compare relative energy without a false idle gate** · Derive a complementary pair before taking magnitudes. Tilt the comparison, keep both measurement outputs unweighted and veto small levels. Both band averages stay continuous when the weighted winner changes.
+
+[Compare P089-Core with the other versions](/docs/prototype/p089/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A bright gate is expressive if low-level noise cannot win.
+
+**Risk** · Click error and low-level hysteresis could overwhelm the intended frequency comparison.
+
+**Cable path** · Read left to right below the moving bank. IN → HIGH → LOW → WIN. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Fit HIGH, LOW and WIN. Park a finger on SPLIT and return TILT to its centre mark from both directions. Reject an obscured tick, a shifted split or a gate that stays high after silence settles.
+
+#### P089-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, treble, SENSE, SMOOTH, TILT<small>audio and weighted control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>HIGH, LOW<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>HIGH, negativeLow<small>signed comparison endpoints</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BRIGHT AUDIBLE<small>5 V collectors</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>WIN<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.IN | path.IN | IN | audio and weighted control |
+| hands.treble | path.treble | treble | audio and weighted control |
+| hands.SENSE | path.SENSE | SENSE | audio and weighted control |
+| hands.SMOOTH | path.SMOOTH | SMOOTH | audio and weighted control |
+| hands.TILT | path.TILT | TILT | audio and weighted control |
+| path.HIGH | send.HIGH | HIGH | level |
+| path.LOW | send.LOW | LOW | level |
+| path.HIGH | hands.HIGH | HIGH | signed comparison endpoints |
+| path.negativeLow | hands.negativeLow | negativeLow | signed comparison endpoints |
+| path.BRIGHT AUDIBLE | time.BRIGHT AUDIBLE | BRIGHT AUDIBLE | 5 V collectors |
+| time.WIN | send.WIN | WIN | gate |
+
+#### P089-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Crossover** · 1 / (2π × 54700 × 10 nF) = 290.95968 Hz. Mid travel, low = input − high. At equality each mean is 0.450 V per peak volt
+- **Rising bias** · 2 × 4.7/1000 × 2.5 = 0.0235 V. At electrical centre HIGH must beat LOW by about 23.5 mV. Mechanical click may differ
+- **Veto minimum** · 5 / (1+1000/22+1000/100) = 0.08857 V. Max sensitivity. Held pair also feeds both comparators
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 7 × 6 + 3 × 1 + 0 × 8 + 1 × 0.05 = 45.05 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 1 × .063 + 1 × 1.25 + 1.1 = 3.663 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 4 × .54 + 0 × 1.35 = 11.16 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 45.05 + 4.9 + 3.663 + 1.2 + 11.16 + 2 + 14 = 81.973 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 45.05 + 14 + 1.25 × 1 + 4.9 = 65.2 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 14.027 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling
+
+### P089-A
+
+Move CENTRE to follow a vowel while HIGH and LOW steer separate effects. Check the original WIN switching point again.
+
+Feed a sung vowel to IN. Let HIGH and LOW steer two effects while MID opens a third. Set SMOOTH, centre TILT and turn CENTRE. Listen for the third effect to find a different vowel without moving the WIN decision.
+
+Retain for vowel work if the extra detector does not load the pair. Check WIN with MID loaded.
+
+[Compact · 10 HP](/prototype-data/P089-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P089-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P089-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P089-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P089-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P089-A-Play-plugged.svg) · [Cutouts](/prototype-data/P089-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P089-A-Play-print.svg)
+
+Preferred front · Compact. 221 proposed fitted parts. [Expanded CSV](/prototype-data/P089-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P089-A.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Qualify changes before sending gates** · RUN follows delayed supply, STOP wins over events
+- **Compare relative energy without a false idle gate** · Derive a complementary pair before taking magnitudes. Tilt the comparison, keep both measurement outputs unweighted and veto small levels. MID takes a separate lower corner and fixed upper pole. It shares averaging speed and never votes in WIN.
+
+[Compare P089-A with the other versions](/docs/prototype/p089/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare a centre band with imprinting before adding another crossover.
+
+**Risk** · The extra rectifier might load IN or pull the other averages when its corner moves.
+
+**Cable path** · Read left to right below the moving bank. IN → HIGH → MID → LOW → WIN. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Patch all four outputs. Turn CENTRE, brace SPLIT and re-centre TILT repeatedly. Reject a moved CENTRE, a hidden tick or a systematic WIN shift as the mid channel moves.
+
+#### P089-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, treble, SENSE, SMOOTH, TILT<small>audio and weighted control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>middle<small>middle audio</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>HIGH, LOW, MID<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>HIGH, negativeLow<small>signed comparison endpoints</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BRIGHT AUDIBLE<small>5 V collectors</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>WIN<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.IN | path.IN | IN | audio and weighted control |
+| hands.treble | path.treble | treble | audio and weighted control |
+| hands.SENSE | path.SENSE | SENSE | audio and weighted control |
+| hands.SMOOTH | path.SMOOTH | SMOOTH | audio and weighted control |
+| hands.TILT | path.TILT | TILT | audio and weighted control |
+| hands.middle | path.middle | middle | middle audio |
+| path.HIGH | send.HIGH | HIGH | level |
+| path.LOW | send.LOW | LOW | level |
+| path.MID | send.MID | MID | level |
+| path.HIGH | hands.HIGH | HIGH | signed comparison endpoints |
+| path.negativeLow | hands.negativeLow | negativeLow | signed comparison endpoints |
+| path.BRIGHT AUDIBLE | time.BRIGHT AUDIBLE | BRIGHT AUDIBLE | 5 V collectors |
+| time.WIN | send.WIN | WIN | gate |
+
+#### P089-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Mid peak** · sqrt(3386 × 152) = 717.40644 Hz. CENTRE at bottom. Upper pole fixed, bandwidth narrows as lower pole rises
+- **Crossover** · 1 / (2π × 54700 × 10 nF) = 290.95968 Hz. Mid travel, low = input − high. At equality each mean is 0.450 V per peak volt
+- **Rising bias** · 2 × 4.7/1000 × 2.5 = 0.0235 V. At electrical centre HIGH must beat LOW by about 23.5 mV. Mechanical click may differ
+- **Veto minimum** · 5 / (1+1000/22+1000/100) = 0.08857 V. Max sensitivity. Held pair also feeds both comparators
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 8 × 6 + 4 × 1 + 0 × 8 + 2 × 0.05 = 52.1 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 2 × .063 + 1 × 1.25 + 1.1 = 3.726 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 4 × .54 + 0 × 1.35 = 11.16 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 52.1 + 4.9 + 3.726 + 1.2 + 11.16 + 2 + 14 = 89.086 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 52.1 + 14 + 1.25 × 1 + 4.9 = 72.25 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 6.914 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling
+
+### P089-B
+
+Capture a bright vowel by raising LATCH. Change the sound to a dark one, then release to hear the new weighting.
+
+Hold a bright syllable at IN, take HIGH and LOW to a pair of filter controls and send WIN to a gate monitor. Raise LATCH, darken the syllable and turn TILT. The filters should hold while the vote can still change. Release to catch up.
+
+Keep for short freezes. Measure both channels for droop and charge steps over 500 ms before extending a hold.
+
+[Compact · 10 HP](/prototype-data/P089-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P089-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P089-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P089-B-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P089-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P089-B-Play-plugged.svg) · [Cutouts](/prototype-data/P089-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P089-B-Play-print.svg)
+
+Preferred front · Compact. 211 proposed fitted parts. [Expanded CSV](/prototype-data/P089-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P089-B.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Qualify changes before sending gates** · RUN follows delayed supply, STOP wins over events
+- **Compare relative energy without a false idle gate** · Derive a complementary pair before taking magnitudes. Tilt the comparison, keep both measurement outputs unweighted and veto small levels. High freezes both measured outputs, including their vote. TILT and SENSE still act. Low tracks live averages. Startup forces track.
+
+[Compare P089-B with the other versions](/docs/prototype/p089/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Two stored levels can drift apart and reverse a close verdict.
+
+**Risk** · Unequal charge injection might reverse a close decision or stale data might survive release.
+
+**Cable path** · Read left to right below the moving bank. IN → LATCH → HIGH → LOW → WIN. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Fit LATCH, HIGH, LOW and WIN. Hold a bright pair, keep SPLIT fixed and re-centre TILT. Reject a covered mark, unequal release or a spurious decision flip with a strong lead.
+
+#### P089-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, treble, SENSE, SMOOTH, TILT<small>audio and weighted control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LATCH<small>5 V level</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>TRACK<small>switch enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>HIGH, LOW<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>HIGH, negativeLow<small>signed comparison endpoints</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>BRIGHT AUDIBLE<small>5 V collectors</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>WIN<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.IN | path.IN | IN | audio and weighted control |
+| hands.treble | path.treble | treble | audio and weighted control |
+| hands.SENSE | path.SENSE | SENSE | audio and weighted control |
+| hands.SMOOTH | path.SMOOTH | SMOOTH | audio and weighted control |
+| hands.TILT | path.TILT | TILT | audio and weighted control |
+| hands.LATCH | time.LATCH | LATCH | 5 V level |
+| time.TRACK | path.TRACK | TRACK | switch enable |
+| path.HIGH | send.HIGH | HIGH | level |
+| path.LOW | send.LOW | LOW | level |
+| path.HIGH | hands.HIGH | HIGH | signed comparison endpoints |
+| path.negativeLow | hands.negativeLow | negativeLow | signed comparison endpoints |
+| path.BRIGHT AUDIBLE | time.BRIGHT AUDIBLE | BRIGHT AUDIBLE | 5 V collectors |
+| time.WIN | send.WIN | WIN | gate |
+
+#### P089-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Hold drift** · 1 nA × 0.5 s / 95 nF = 5.26316 mV. 1 nA aggregate leakage assumption, both switches off for half a second
+- **Crossover** · 1 / (2π × 54700 × 10 nF) = 290.95968 Hz. Mid travel, low = input − high. At equality each mean is 0.450 V per peak volt
+- **Rising bias** · 2 × 4.7/1000 × 2.5 = 0.0235 V. At electrical centre HIGH must beat LOW by about 23.5 mV. Mechanical click may differ
+- **Veto minimum** · 5 / (1+1000/22+1000/100) = 0.08857 V. Max sensitivity. Held pair also feeds both comparators
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 7 × 6 + 4 × 1 + 0 × 8 + 2 × 0.05 = 46.1 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 1 × .063 + 1 × 1.25 + 1.1 = 3.663 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 4 × .54 + 1 × 1.35 = 12.51 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 46.1 + 4.9 + 3.663 + 1.2 + 12.51 + 3 + 14 = 85.373 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 46.1 + 14 + 1.25 × 1 + 4.9 = 66.25 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 10.627 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling

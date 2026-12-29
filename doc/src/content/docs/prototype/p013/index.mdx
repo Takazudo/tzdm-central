@@ -1,0 +1,290 @@
+---
+title: "P013 · Trigger Fan"
+description: "Place four percussion strokes at 10, 40, 20 and 60 ms and patch END as a cue."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P117 · Needlework](/docs/prototype/p117/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P013-Core
+
+Place four percussion strokes at 10, 40, 20 and 60 ms and patch END as a cue.
+
+Cable ONE through FOUR to four distinct drums and END to a cue. With RANGE near 100 ms, set DLY1 through DLY4 for 10, 40, 20 and 60 ms. Tap STRIKE. Listen for ONE, THREE, TWO, FOUR then END. Strike again 30 ms into another run.
+
+Keep Core for a readable flam without A’s pitch settings. An interrupted stroke must retire its old completion flag before the next END.
+
+[Compact · 11 HP](/prototype-data/P013-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P013-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P013-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P013-Core-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P013-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P013-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P013-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P013-Core-Play-print.svg)
+
+Preferred front · Compact. 227 proposed fitted parts. [Expanded CSV](/prototype-data/P013-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P013-Core.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read DLY1, DLY2, DLY3, DLY4, RANGE, STRIKE, KILL** · Condition patch inputs and isolate wipers
+- **Remember each voice and reduce all four flags to one cue** · Allow 2 ms between strokes and ≥0.5 ms high and low. One 0.7 ms pulse per voice. END starts about 70 µs after the fourth flag. On reload clear playback, retire the previous flags, then sample quiescent. If anything remains pending, suppress the new sweep and retry with a fresh strike.
+- **Order four independent attacks from a common stroke** · The falling edge of a discharge window arms a slope. Four crossing memories reject subsequent recrossings.
+- **Drive ONE, TWO, THREE, FOUR, END** · Isolate each patch load
+
+[Compare P013-Core with the other versions](/docs/prototype/p013/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · One strike becomes a roll whose order can be read from four heights.
+
+**Risk** · An old pending crossing or a delayed END might survive a second strike.
+
+**Cable path** · Let STRIKE, KILL, END fall down the left. Drop ONE through FOUR below their own tracks so the wire never crosses the scale.
+
+**Next rehearsal** · Slide DLY3 past DLY2 with two fingers and name the swapped drums without tracing leads. On the original settings reject an old TWO at 40 ms or FOUR at 60 ms. A new ONE near 40 ms belongs to the replacement stroke.
+
+#### P013-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STRIKE, KILL<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DLY1, DLY2, DLY3, DLY4, RANGE<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>ONE, TWO, THREE, FOUR, END<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>sweep enable and discharge<small>5 V ramp controls</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>past1…4 and atTop<small>5 V crossings</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.STRIKE | time.STRIKE | STRIKE | 5 V receiver |
+| hands.KILL | time.KILL | KILL | 5 V receiver |
+| hands.DLY1 | path.DLY1 | DLY1 | buffered settings |
+| hands.DLY2 | path.DLY2 | DLY2 | buffered settings |
+| hands.DLY3 | path.DLY3 | DLY3 | buffered settings |
+| hands.DLY4 | path.DLY4 | DLY4 | buffered settings |
+| hands.RANGE | path.RANGE | RANGE | buffered settings |
+| time.ONE | send.ONE | ONE | 5 V logic |
+| time.TWO | send.TWO | TWO | 5 V logic |
+| time.THREE | send.THREE | THREE | 5 V logic |
+| time.FOUR | send.FOUR | FOUR | 5 V logic |
+| time.END | send.END | END | 5 V logic |
+| time.sweep enable and discharge | path.sweep enable and discharge | sweep enable and discharge | 5 V ramp controls |
+| path.past1…4 and atTop | time.past1…4 and atTop | past1…4 and atTop | 5 V crossings |
+
+#### P013-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **New fourth event** · 30 + 60 = 90 ms. Measured from the original strike, settings include reload
+- **Lamp allowance** · 4 × 2.42 = 9.68 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 4 × 0.625 + 1 × 0.063 + 1.1 = 3.663 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 5 × 0.54 + 2 = 13.96 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 36.05 + 4 + 13.96 + 3.663 + 9.68 + 0 + 1.2 + 6 = 74.553 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 36.05 + 8 = 44.05 mA. Dual-supply packages plus inversion and sinking allowance
+
+### P013-A
+
+Patch VALUE to a filter. Set the third knob to 3 V and the fourth to 4 V.
+
+Drive four drums and patch VALUE to filter cutoff. Set RANGE near 100 ms and delays to 10, 40, 20 and 60 ms. Set CV3 to 3 V and CV4 to 4 V. Strike and listen for the filter to follow THREE and then reach FOUR after TWO. Read each winning voltage after 2 ms.
+
+Consider A for a melody shaped by strike order. Defer timing-critical use. FOUR should win an exact tie with THREE. At 50 ns spacing the circuit model still selects an earlier voice in 26 of 60 orders. Every distinct last event remains required.
+
+[Compact · 12 HP](/prototype-data/P013-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P013-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P013-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P013-A-Compact-print.svg)
+
+[Play · 21 HP](/prototype-data/P013-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P013-A-Play-plugged.svg) · [Cutouts](/prototype-data/P013-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P013-A-Play-print.svg)
+
+Preferred front · Compact. 323 proposed fitted parts. [Expanded CSV](/prototype-data/P013-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P013-A.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read DLY1, DLY2, DLY3, DLY4, RANGE, STRIKE, KILL, CV1, CV2, CV3, CV4** · Condition patch inputs and isolate wipers
+- **Remember each voice and reduce all four flags to one cue** · Allow 2 ms between strokes and ≥0.5 ms high and low. One 0.7 ms pulse per voice. END starts about 70 µs after the fourth flag. On reload clear playback, retire the previous flags, then sample quiescent. If anything remains pending, suppress the new sweep and retry with a fresh strike.
+- **Order four independent attacks from a common stroke** · The falling edge of a discharge window arms a slope. Four crossing memories reject subsequent recrossings.
+- **Drive ONE, TWO, THREE, FOUR, END, VALUE** · Isolate each patch load
+
+[Compare P013-A with the other versions](/docs/prototype/p013/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Companion notes require a predictable winner for equal delays.
+
+**Risk** · Overlapping winner windows might bridge two knob outputs.
+
+**Cable path** · Let STRIKE, KILL, END, VALUE fall down the left. Drop ONE through FOUR below their own tracks so the wire never crosses the scale.
+
+**Next rehearsal** · Trade DLY2 and DLY3 without touching CV2 or CV3. Trace each knob to the correct drum with all eight leads fitted. Tie THREE and FOUR, then separate them. Reject a missing selection or an earlier winner. KILL should return VALUE to zero.
+
+#### P013-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STRIKE, KILL<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DLY1, DLY2, DLY3, DLY4, RANGE, CV1, CV2, CV3, CV4<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>ONE, TWO, THREE, FOUR, END<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>VALUE<small>analog voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>sweep enable and discharge<small>5 V ramp controls</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>past1…4 and atTop<small>5 V crossings</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>winner1…4<small>latched one-hot</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.STRIKE | time.STRIKE | STRIKE | 5 V receiver |
+| hands.KILL | time.KILL | KILL | 5 V receiver |
+| hands.DLY1 | path.DLY1 | DLY1 | buffered settings |
+| hands.DLY2 | path.DLY2 | DLY2 | buffered settings |
+| hands.DLY3 | path.DLY3 | DLY3 | buffered settings |
+| hands.DLY4 | path.DLY4 | DLY4 | buffered settings |
+| hands.RANGE | path.RANGE | RANGE | buffered settings |
+| hands.CV1 | path.CV1 | CV1 | buffered settings |
+| hands.CV2 | path.CV2 | CV2 | buffered settings |
+| hands.CV3 | path.CV3 | CV3 | buffered settings |
+| hands.CV4 | path.CV4 | CV4 | buffered settings |
+| time.ONE | send.ONE | ONE | 5 V logic |
+| time.TWO | send.TWO | TWO | 5 V logic |
+| time.THREE | send.THREE | THREE | 5 V logic |
+| time.FOUR | send.FOUR | FOUR | 5 V logic |
+| time.END | send.END | END | 5 V logic |
+| path.VALUE | send.VALUE | VALUE | analog voltage |
+| time.sweep enable and discharge | path.sweep enable and discharge | sweep enable and discharge | 5 V ramp controls |
+| path.past1…4 and atTop | time.past1…4 and atTop | past1…4 and atTop | 5 V crossings |
+| time.winner1…4 | path.winner1…4 | winner1…4 | latched one-hot |
+
+#### P013-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loaded fourth knob** · 4 × 1000 / (1000 + 2.2 + 0.35) = 3.9898 V. kΩ, provisional switch resistance
+- **Lamp allowance** · 4 × 2.42 = 9.68 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 4 × 0.625 + 5 × 0.063 + 1.1 = 3.915 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 2 × 1.13 + 5 × 0.54 + 2 = 13.96 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 48.1 + 4 + 13.96 + 3.915 + 9.68 + 0 + 1.2 + 6 = 86.855 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 48.1 + 8 = 56.1 mA. Dual-supply packages plus inversion and sinking allowance
+
+### P013-B
+
+Drive MIRROR every other stroke. Use a quarter-travel DLY2 and a 100 ms sweep.
+
+Set RANGE to 100 ms and DLY2 to one quarter. Drive MIRROR on alternate strikes, stable at least 50 µs either side of STRIKE. Listen for TWO near 25.6 ms then 74.7 ms. Change MIRROR mid-stroke and wait for the next attack to reverse.
+
+Choose B for a reversible fill while keeping Core’s four settings intact. The gate direction is captured but the faders remain live. Test both extremes for lost crossings.
+
+[Compact · 11 HP](/prototype-data/P013-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P013-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P013-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P013-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P013-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P013-B-Play-plugged.svg) · [Cutouts](/prototype-data/P013-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P013-B-Play-print.svg)
+
+Preferred front · Compact. 273 proposed fitted parts. [Expanded CSV](/prototype-data/P013-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P013-B.json)
+
+- **Protect and distribute rack power** · Generate logic and bipolar references
+- **Read DLY1, DLY2, DLY3, DLY4, RANGE, STRIKE, KILL, MIRROR** · Condition patch inputs and isolate wipers
+- **Remember each voice and reduce all four flags to one cue** · Allow 2 ms between strokes and ≥0.5 ms high and low. One 0.7 ms pulse per voice. END starts about 70 µs after the fourth flag. On reload clear playback, retire the previous flags, then sample quiescent. If anything remains pending, suppress the new sweep and retry with a fresh strike.
+- **Order four independent attacks from a common stroke** · The falling edge of a discharge window arms a slope. Four crossing memories reject subsequent recrossings.
+- **Drive ONE, TWO, THREE, FOUR, END** · Isolate each patch load
+
+[Compare P013-B with the other versions](/docs/prototype/p013/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Compare reversal with counted bursts as two ways to answer a hit.
+
+**Risk** · A moving direction gate could invert pending delays mid-stroke.
+
+**Cable path** · Let MIRROR, STRIKE, KILL, END fall down the left. Drop ONE through FOUR below their own tracks so the wire never crosses the scale.
+
+**Next rehearsal** · With all four leads in, slide DLY3 past DLY2. Call the next order with MIRROR low and then high. Reject confusion between the two drums or more than one END per completed run.
+
+#### P013-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, 5V, GND, +REF, −REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>GND, VCC, VEE, 5V, CREF, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STRIKE, KILL, MIRROR<small>5 V receiver</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DLY1, DLY2, DLY3, DLY4, RANGE<small>buffered settings</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>ONE, TWO, THREE, FOUR, END<small>5 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>back and complement<small>5 V direction</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>sweep enable and discharge<small>5 V ramp controls</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>past1…4 and atTop<small>5 V crossings</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, 5V, GND, +REF, −REF | path.VCC, VEE, 5V, GND, +REF, −REF | VCC, VEE, 5V, GND, +REF, −REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.STRIKE | time.STRIKE | STRIKE | 5 V receiver |
+| hands.KILL | time.KILL | KILL | 5 V receiver |
+| hands.MIRROR | time.MIRROR | MIRROR | 5 V receiver |
+| hands.DLY1 | path.DLY1 | DLY1 | buffered settings |
+| hands.DLY2 | path.DLY2 | DLY2 | buffered settings |
+| hands.DLY3 | path.DLY3 | DLY3 | buffered settings |
+| hands.DLY4 | path.DLY4 | DLY4 | buffered settings |
+| hands.RANGE | path.RANGE | RANGE | buffered settings |
+| time.ONE | send.ONE | ONE | 5 V logic |
+| time.TWO | send.TWO | TWO | 5 V logic |
+| time.THREE | send.THREE | THREE | 5 V logic |
+| time.FOUR | send.FOUR | FOUR | 5 V logic |
+| time.END | send.END | END | 5 V logic |
+| time.back and complement | path.back and complement | back and complement | 5 V direction |
+| time.sweep enable and discharge | path.sweep enable and discharge | sweep enable and discharge | 5 V ramp controls |
+| path.past1…4 and atTop | time.past1…4 and atTop | past1…4 and atTop | 5 V crossings |
+
+#### P013-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Reflected delay** · 0.154 + 100 × (0.75 + 0.01) / 1.02 = 74.664 ms. At maximum RANGE
+- **Lamp allowance** · 4 × 2.42 = 9.68 mA. 5.25 V / 2.178 kΩ rounded up, includes tracking indicator
+- **Reference load** · 4 × 0.625 + 1 × 0.063 + 1.1 = 3.663 mA. All tracks included even when driven by followers, plus inverter and bias reserve
+- **Logic feed** · 7 + 3 × 1.13 + 5 × 0.54 + 2 = 15.09 mA. Regulator overhead, input collectors, local collector and contact pulls, divider and switching allowance
+- **Positive rail** · 48.15 + 5 + 15.09 + 3.663 + 9.68 + 0 + 1.2 + 6 = 88.783 mA. Dual-rail ICs including any divider, comparator packages, logic, reference load, lamps, processor input, reference IQ and remaining signal loads
+- **Negative rail** · 48.15 + 8 = 56.15 mA. Dual-supply packages plus inversion and sinking allowance

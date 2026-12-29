@@ -154,6 +154,12 @@ Take it where a control needs a very wide range and the part exists only as a li
 
 tzdm-sh holds a voltage on 20 nF behind a TMUX6112 switch, and loses about 0.5 mV per second. A [ring of copper at the same voltage](https://tzdm-sh.zudolab.dev/docs/project/tzdm-sh/#the-guard-ring-keeps-leakage-away-from-the-hold-node) keeps leakage away. It only works on a clean board.
 
+## Check the load behind a familiar part
+
+A proposed [Dwell Steps](/docs/prototype/p001/) output borrows the split feedback idea from SEL-V. The 100 kΩ and 1 nF feedback product is 100 µs. A 10 nF cable behind 1.5 kΩ adds a 15 µs load time constant. These two numbers cannot establish stability. Check settling at the jack, then short recovery, before relying on the pitch. Moving feedback ahead of the resistor changes the load error.
+
+Likewise, the 22 kΩ and 47 pF values in the minmax example give 1.034 µs. A matching capacitor in [P040](/docs/prototype/p040/?part=L0083) leaves the handover transient untested. Sweep equal inputs in both directions and look for a false edge. Keep the [exact package and role](/docs/research/prototype-parts/) attached to the comparison. These are proposed checks only.
+
 ## Two boards behind one panel
 
 When the panel parts fill the board, tzdm-osc shows how to add a second one: 11 mm spacers, two pin connectors, and a rule that nothing which sets the frequency crosses them. [Assembly](https://tzdm-osc.zudolab.dev/docs/project/assembly/)

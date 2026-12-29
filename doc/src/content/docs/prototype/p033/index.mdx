@@ -1,0 +1,307 @@
+---
+title: "P033 · Crackle Field"
+description: "Turn dense sparks into separated grains with REST. Extend WIDTH and brighten COLOR without disturbing the gaps."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P078 · Grain Spill](/docs/prototype/p078/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P033-Core
+
+Turn dense sparks into separated grains with REST. Extend WIDTH and brighten COLOR without disturbing the gaps.
+
+Monitor TICKS and GRAIN. Set short WIDTH and advance SPARKS until events crowd together. Raise REST, lengthen WIDTH a little, then brighten COLOR.
+
+Choose Core for an independent bed of noise. A earns its extra socket when the performance must follow another rhythm.
+
+[Compact · 7 HP](/prototype-data/P033-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P033-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P033-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P033-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P033-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P033-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P033-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P033-Core-Play-print.svg)
+
+Preferred front · Compact. 181 proposed fitted parts. [Expanded CSV](/prototype-data/P033-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P033-Core.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF, 5V** · Reverse diodes and separate PTCs before reservoirs
+- **Read SPARKS, REST, WIDTH, COLOR, S-CV, R-CV** · Switched normals and isolated wipers
+- **Convert fresh peaks into separated bursts** · At 5 V a control u sets stop level (5+5u)/7 V. Q charges C through R until −RC ln(1−stop/5), then the 221 stretches asynchronous clear. Ramp returns through 1.5 kΩ and the switch. RC = 5.1 ms for WIDTH and 100 ms for REST, giving 0.79…9.92 ms and 15.4…194.6 ms nominal. Measure actual quiet time before counting. A separate 200 µs low-pass averages the white stream for detection. SPARKS reduces the threshold from 3.25 to 2.916 V with about 49 mV hysteresis at the sense node. Two Schmitt stages restore the rising edge before BUSY. Plugged SOURCE where fitted bypasses the averaging. Mute switches +REF to a buffered divider.
+- **Drive TICKS, GRAIN** · One driver per tip, no cross-normal
+- **Accept one complete burst group** · Every rising crossing clocks BUSY high. BUSY remains high through the final quiet ramp. Only a fresh crossing after clear can start again.
+
+[Compare P033-Core with the other versions](/docs/prototype/p033/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Independent spacing and burst length make sparks playable from two gestures.
+
+**Risk** · A busy gate can retrigger from an old high level.
+
+**Cable path** · Enter S-CV and R-CV below the tracks and dress both down through the output row. Follow REST across to the slightly lower WIDTH, then down to COLOR.
+
+**Next rehearsal** · Drive S-CV and R-CV at steady mid levels. Extend REST, keep one finger there and turn COLOR without nudging WIDTH. Check the last two strokes by touch.
+
+#### P033-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>event, restLevel<small>analog and comparator decisions</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>mute<small>logic 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPARKS, REST, GND, COLOR, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH, GND<small>buffered control</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>S-CV, R-CV, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>TICKS, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GRAIN, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | time.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply |
+| path.event, restLevel | time.event, restLevel | event, restLevel | analog and comparator decisions |
+| time.mute | path.mute | mute | logic 0/5 V |
+| hands.SPARKS | path.SPARKS | SPARKS | buffered control |
+| hands.REST | path.REST | REST | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.COLOR | path.COLOR | COLOR | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.WIDTH | time.WIDTH | WIDTH | buffered control |
+| hands.GND | time.GND | GND | buffered control |
+| hands.S-CV | path.S-CV | S-CV | buffered input |
+| hands.R-CV | path.R-CV | R-CV | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| time.TICKS | send.TICKS | TICKS | logic |
+| time.GND | send.GND | GND | logic |
+| path.GRAIN | send.GRAIN | GRAIN | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P033-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Quiet time** · −100 ms × ln(1 − 2.5/5) = 69.315 ms. Half REST, nominal 5 V and fully discharged ramp
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 0 = 2.938 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 8 × 6 + 1 × 8 + 1 × 6 + 2 × 0.05 = 62.1 mA. In order of fitted types only. OPA4197IPWR, SSI2164S-TU, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V = 17.4 mA. Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 144.62 mW. Ignore filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 100.568 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 = 72.1 mA. Includes inverted reference loads and signal returns
+
+### P033-A
+
+Patch a field recording into SOURCE. Raise SPARKS until footfalls open the internal grain.
+
+Set WIDTH once. Patch a field recording into SOURCE and listen to GRAIN while watching TICKS. Raise SPARKS until footfalls open the noise. Extend REST past the scuffs between steps.
+
+Prefer A to Core for following footsteps. Return to internal detection by unplugging SOURCE when peaks are too small.
+
+[Compact · 7 HP](/prototype-data/P033-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P033-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P033-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P033-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P033-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P033-A-Play-plugged.svg) · [Cutouts](/prototype-data/P033-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P033-A-Play-print.svg)
+
+Preferred front · Compact. 193 proposed fitted parts. [Expanded CSV](/prototype-data/P033-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P033-A.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF, 5V** · Reverse diodes and separate PTCs before reservoirs
+- **Read SPARKS, REST, WIDTH, COLOR, S-CV, R-CV, SOURCE** · Switched normals and isolated wipers
+- **Convert fresh peaks into separated bursts** · At 5 V a control u sets stop level (5+5u)/7 V. Q charges C through R until −RC ln(1−stop/5), then the 221 stretches asynchronous clear. Ramp returns through 1.5 kΩ and the switch. RC = 5.1 ms for WIDTH and 100 ms for REST, giving 0.79…9.92 ms and 15.4…194.6 ms nominal. Measure actual quiet time before counting. A separate 200 µs low-pass averages the white stream for detection. SPARKS reduces the threshold from 3.25 to 2.916 V with about 49 mV hysteresis at the sense node. Two Schmitt stages restore the rising edge before BUSY. Plugged SOURCE where fitted bypasses the averaging. Mute switches +REF to a buffered divider. SOURCE takes over the detector only. A sustained high triggers once and must fall before rearming.
+- **Drive TICKS, GRAIN** · One driver per tip, no cross-normal
+- **Accept one complete burst group** · Every rising crossing clocks BUSY high. BUSY remains high through the final quiet ramp. Only a fresh crossing after clear can start again.
+
+[Compare P033-A with the other versions](/docs/prototype/p033/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Peaks in a recording at SOURCE time the sparks. GRAIN keeps the internal noise, so you can borrow a rhythm without copying the sound.
+
+**Risk** · A held positive peak can masquerade as repeated steps.
+
+**Cable path** · Enter S-CV and R-CV below the tracks and dress both down through the output row. Follow REST across to the slightly lower WIDTH, then down to COLOR.
+
+**Next rehearsal** · Fill both CVs, SOURCE and the outputs. Hold REST up as the other hand turns COLOR. Reject a hidden GRAIN name, a change of WIDTH or a mistaken pull on SOURCE.
+
+#### P033-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>event, restLevel<small>analog and comparator decisions</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>mute<small>logic 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPARKS, REST, GND, COLOR, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH, GND<small>buffered control</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>S-CV, R-CV, GND, SOURCE, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>TICKS, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GRAIN, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>WHITE, GND<small>normal feed</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | time.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply |
+| path.event, restLevel | time.event, restLevel | event, restLevel | analog and comparator decisions |
+| time.mute | path.mute | mute | logic 0/5 V |
+| hands.SPARKS | path.SPARKS | SPARKS | buffered control |
+| hands.REST | path.REST | REST | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.COLOR | path.COLOR | COLOR | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.WIDTH | time.WIDTH | WIDTH | buffered control |
+| hands.GND | time.GND | GND | buffered control |
+| hands.S-CV | path.S-CV | S-CV | buffered input |
+| hands.R-CV | path.R-CV | R-CV | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| hands.SOURCE | path.SOURCE | SOURCE | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| time.TICKS | send.TICKS | TICKS | logic |
+| time.GND | send.GND | GND | logic |
+| path.GRAIN | send.GRAIN | GRAIN | audio |
+| path.GND | send.GND | GND | audio |
+| path.WHITE | hands.WHITE | WHITE | normal feed |
+| path.GND | hands.GND | GND | normal feed |
+
+#### P033-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Sense excursion** · (3 + 5)/2 − 2.5 = 1.5 V. Recording at +3 V versus zero, before hysteresis
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 0 = 2.938 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 9 × 6 + 1 × 8 + 1 × 6 + 2 × 0.05 = 68.1 mA. In order of fitted types only. OPA4197IPWR, SSI2164S-TU, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V = 17.4 mA. Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 144.62 mW. Ignore filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 106.568 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 = 78.1 mA. Includes inverted reference loads and signal returns
+
+### P033-B
+
+Set WIDTH short, lengthen PAIR to distinguish the echo and use REST to space groups of two.
+
+Keep WIDTH short, turn PAIR up until two cracks separate and raise REST to isolate each pair. Listen to GRAIN and count the two gates at TICKS.
+
+Choose B over Core for a double attack with a single colour. Count groups separately from gates when comparing density.
+
+[Compact · 8 HP](/prototype-data/P033-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P033-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P033-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P033-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P033-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P033-B-Play-plugged.svg) · [Cutouts](/prototype-data/P033-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P033-B-Play-print.svg)
+
+Preferred front · Compact. 213 proposed fitted parts. [Expanded CSV](/prototype-data/P033-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P033-B.json)
+
+- **Protect the bus and furnish VCC, VEE, GND, +REF, -REF, 5V** · Reverse diodes and separate PTCs before reservoirs
+- **Read SPARKS, REST, WIDTH, COLOR, S-CV, R-CV, PAIR** · Switched normals and isolated wipers
+- **Convert fresh peaks into separated bursts** · At 5 V a control u sets stop level (5+5u)/7 V. Q charges C through R until −RC ln(1−stop/5), then the 221 stretches asynchronous clear. Ramp returns through 1.5 kΩ and the switch. RC = 5.1 ms for WIDTH and 100 ms for REST, giving 0.79…9.92 ms and 15.4…194.6 ms nominal. Measure actual quiet time before counting. A separate 200 µs low-pass averages the white stream for detection. SPARKS reduces the threshold from 3.25 to 2.916 V with about 49 mV hysteresis at the sense node. Two Schmitt stages restore the rising edge before BUSY. Plugged SOURCE where fitted bypasses the averaging. Mute switches +REF to a buffered divider. First falling edge starts the 10 ms RC gap. Gap falling starts a second independent window. Only its falling edge starts quiet. PAIR spans about 1.54…19.46 ms.
+- **Drive TICKS, GRAIN** · One driver per tip, no cross-normal
+- **Accept one complete burst group** · Every rising crossing clocks BUSY high. BUSY remains high through the final quiet ramp. Only a fresh crossing after clear can start again.
+
+[Compare P033-B with the other versions](/docs/prototype/p033/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A second crack must stay distinct from reducing the silence.
+
+**Risk** · An intervening peak may steal the second window.
+
+**Cable path** · Enter S-CV and R-CV below the tracks and dress both down through the output row. Follow REST across to the slightly lower WIDTH, then down to COLOR.
+
+**Next rehearsal** · Feed both CVs. Extend REST and turn COLOR with WIDTH fixed. Then vary PAIR alone and check that the inter-group silence still has the same minimum.
+
+#### P033-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>event, restLevel<small>analog and comparator decisions</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>mute<small>logic 0/5 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPARKS, REST, GND, COLOR, GND<small>buffered control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>WIDTH, PAIR, GND<small>buffered control</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>S-CV, R-CV, GND<small>buffered input</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>TICKS, GND<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GRAIN, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | path.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply |
+| rack.VCC, VEE, GND, +REF, -REF, 5V | time.VCC, VEE, GND, +REF, -REF, 5V | VCC, VEE, GND, +REF, -REF, 5V | supply |
+| path.event, restLevel | time.event, restLevel | event, restLevel | analog and comparator decisions |
+| time.mute | path.mute | mute | logic 0/5 V |
+| hands.SPARKS | path.SPARKS | SPARKS | buffered control |
+| hands.REST | path.REST | REST | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.COLOR | path.COLOR | COLOR | buffered control |
+| hands.GND | path.GND | GND | buffered control |
+| hands.WIDTH | time.WIDTH | WIDTH | buffered control |
+| hands.PAIR | time.PAIR | PAIR | buffered control |
+| hands.GND | time.GND | GND | buffered control |
+| hands.S-CV | path.S-CV | S-CV | buffered input |
+| hands.R-CV | path.R-CV | R-CV | buffered input |
+| hands.GND | path.GND | GND | buffered input |
+| time.TICKS | send.TICKS | TICKS | logic |
+| time.GND | send.GND | GND | logic |
+| path.GRAIN | send.GRAIN | GRAIN | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P033-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Pair onset interval** · (5.1 + 10) × ln(2) = 10.467 ms. Mid WIDTH and PAIR, nominal edge propagation ignored
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V on 2.178 kΩ, rounded up
+- **Reference load** · 0.625s + 0.063k + 1.25b + 1 + 0 = 3.001 mA. s, k, b are track counts at −20%, 1 mA for networks plus 0.67 per bipolar offset trim
+- **Dual rail allowance** · 9 × 6 + 1 × 8 + 1 × 6 + 2 × 0.05 = 68.1 mA. In order of fitted types only. OPA4197IPWR, SSI2164S-TU, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.2 per comparator pair + 0.54 per toggle + 5 per source IC on 5V = 18.6 mA. Quiescent allowance, logic, CREF, collector pulls, contacts and source. Verify transient loads
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 152.18 mW. Ignore filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference load + 1.2 + comparator packages + 8 = 108.831 mA. Continuous proposal including 8 mA signal and output allowance
+- **Negative rail** · dual + 7 per negative regulator + 5 per SSI2130 + 10 + 0 = 78.1 mA. Includes inverted reference loads and signal returns

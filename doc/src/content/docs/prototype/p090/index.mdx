@@ -1,0 +1,297 @@
+---
+title: "P090 · Cycle Evidence"
+description: "Feed a buzzy tone to IN. Monitor CLEAN and EXTRA together, then lower BLANK with HYST halfway until the main cycles pass."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P029 · Harmonic Lock](/docs/prototype/p029/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P090-Core
+
+Feed a buzzy tone to IN. Monitor CLEAN and EXTRA together, then lower BLANK with HYST halfway until the main cycles pass.
+
+Drive IN with a buzzy bass note. Send CLEAN to a kick, EXTRA to a short tick and ACTIVE to a gate monitor. Set LOWCUT and FLOOR for reliable activity. Keep HYST halfway and lower BLANK until the main beat passes.
+
+Try for splitting rough clocks. Confirm activity first and test the timing boundary before relying on the beat.
+
+[Compact · 8 HP](/prototype-data/P090-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P090-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P090-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P090-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P090-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P090-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P090-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P090-Core-Play-print.svg)
+
+Preferred front · Compact. 152 proposed fitted parts. [Expanded CSV](/prototype-data/P090-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P090-Core.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Qualify changes before sending gates** · RUN follows delayed supply, STOP wins over events
+- **Decide whether a crossing belongs to the current cycle** · Capture level qualification and the old busy state on the selected edge. Only after that decision can CLEAN discharge the timing ramp. Use rising crossings. The capture must precede any ramp discharge from that same event.
+
+[Compare P090-Core with the other versions](/docs/prototype/p090/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Audible rejects show the player what a stable clock costs.
+
+**Risk** · The first pulse may reject itself, or a rejected spike may extend blanking.
+
+**Cable path** · Read left to right below the moving bank. IN → CLEAN → EXTRA → ACTIVE. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Fit every output, hold HYST midway and run BLANK to its lower stop. Reject a clipped stroke, a moved HYST or a first crossing that rejects itself. Compare echoes inside and beyond the interval.
+
+#### P090-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ac, FLOOR, HYST, BLANK<small>filtered audio and thresholds</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>feedback<small>bipolar feedback</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LOUD CROSS BUSY<small>5 V collectors</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>DUMP<small>5 V timing</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>CLEAN, EXTRA, ACTIVE<small>5 V pulses and gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.ac | path.ac | ac | filtered audio and thresholds |
+| hands.FLOOR | path.FLOOR | FLOOR | filtered audio and thresholds |
+| hands.HYST | path.HYST | HYST | filtered audio and thresholds |
+| hands.BLANK | path.BLANK | BLANK | filtered audio and thresholds |
+| path.feedback | hands.feedback | feedback | bipolar feedback |
+| path.LOUD CROSS BUSY | time.LOUD CROSS BUSY | LOUD CROSS BUSY | 5 V collectors |
+| time.DUMP | path.DUMP | DUMP | 5 V timing |
+| time.CLEAN | send.CLEAN | CLEAN | 5 V pulses and gate |
+| time.EXTRA | send.EXTRA | EXTRA | 5 V pulses and gate |
+| time.ACTIVE | send.ACTIVE | ACTIVE | 5 V pulses and gate |
+
+#### P090-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Blank 0 V** · 0.7 × 37.4 × .01 − 10 ln(1 − Vtrip/5) = 2.53316 ms. Vtrip 1.016 V. Ignore decision delay and small hysteresis
+- **Blank 5 V** · 0.7 × 37.4 × .01 − 10 ln(1 − Vtrip/5) = 9.46463 ms. Vtrip 3.008 V. Ignore decision delay and small hysteresis
+- **Initial charge floor** · 5 × 1.3/1001.3 = 6.49156 mV. Ramp continues to receive up to 5 µA during dump. Add the transient residue below
+- **Discharge residue** · 5e6 exp(−200/13.65) = 2.16611 µV. At least 200 µs CLEAN, 1.30 kΩ and 10.5 nF
+- **Trigger example** · 0.7 × 10 kΩ × 10 nF = 70 µs. EXTRA width. A 500 µs second arrival during a 5 ms blank leaves the ramp running
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 6 × 6 + 1 × 1 + 0 × 8 + 1 × 0.05 = 37.05 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 2 × .063 + 0 × 1.25 + 1.1 = 2.476 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 3 × .54 + 0 × 1.35 = 10.62 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 37.05 + 4.9 + 2.476 + 1.2 + 10.62 + 2 + 11 = 69.246 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 37.05 + 11 + 1.25 × 0 + 4.9 = 52.95 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 26.754 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling
+
+### P090-A
+
+Sweep LOCK while holding BLANK halfway. Alternate a rough tone and paired test edges to hear when the second edge moves to EXTRA.
+
+Feed a repeated pair of clicks into IN with ACTIVE high. Centre BLANK and patch a slow ±2 V sweep to LOCK. Send CLEAN and EXTRA to two different drum triggers. The later click should change drums as positive voltage lengthens the interval.
+
+Keep for a voltage-steered rhythm test. Check the moving boundary separately from the three static CV settings.
+
+[Compact · 10 HP](/prototype-data/P090-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P090-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P090-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P090-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P090-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P090-A-Play-plugged.svg) · [Cutouts](/prototype-data/P090-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P090-A-Play-print.svg)
+
+Preferred front · Compact. 157 proposed fitted parts. [Expanded CSV](/prototype-data/P090-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P090-A.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Qualify changes before sending gates** · RUN follows delayed supply, STOP wins over events
+- **Decide whether a crossing belongs to the current cycle** · Capture level qualification and the old busy state on the selected edge. Only after that decision can CLEAN discharge the timing ramp. Positive LOCK raises the timeout threshold. The comparison is live and can reassert BUSY if increased during recovery.
+
+[Compare P090-A with the other versions](/docs/prototype/p090/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Changing blanking mid-cycle could admit a second pulse.
+
+**Risk** · A moving threshold can straddle the ramp and make timing nonmonotonic.
+
+**Cable path** · Read left to right below the moving bank. IN → LOCK → CLEAN → EXTRA → ACTIVE. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Cable LOCK and all outputs. Lower BLANK with HYST fixed halfway, then repeat at both static CV limits. Reject a snag, a stray pulse from LOCK alone or a reversed timing shift.
+
+#### P090-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ac, FLOOR, HYST, BLANK, LOCK<small>filtered audio and thresholds</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>feedback<small>bipolar feedback</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LOUD CROSS BUSY<small>5 V collectors</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>DUMP<small>5 V timing</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>CLEAN, EXTRA, ACTIVE<small>5 V pulses and gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.ac | path.ac | ac | filtered audio and thresholds |
+| hands.FLOOR | path.FLOOR | FLOOR | filtered audio and thresholds |
+| hands.HYST | path.HYST | HYST | filtered audio and thresholds |
+| hands.BLANK | path.BLANK | BLANK | filtered audio and thresholds |
+| hands.LOCK | path.LOCK | LOCK | filtered audio and thresholds |
+| path.feedback | hands.feedback | feedback | bipolar feedback |
+| path.LOUD CROSS BUSY | time.LOUD CROSS BUSY | LOUD CROSS BUSY | 5 V collectors |
+| time.DUMP | path.DUMP | DUMP | 5 V timing |
+| time.CLEAN | send.CLEAN | CLEAN | 5 V pulses and gate |
+| time.EXTRA | send.EXTRA | EXTRA | 5 V pulses and gate |
+| time.ACTIVE | send.ACTIVE | ACTIVE | 5 V pulses and gate |
+
+#### P090-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Blank 0 V** · 0.7 × 37.4 × .01 − 10 ln(1 − Vtrip/5) = 1.33013 ms. Vtrip 0.507 V, including aligned ±2 V LOCK. Ignore decision delay and small hysteresis
+- **Blank 5 V** · 0.7 × 37.4 × .01 − 10 ln(1 − Vtrip/5) = 8.64468 ms. Vtrip 2.838 V, including aligned ±2 V LOCK. Ignore decision delay and small hysteresis
+- **Initial charge floor** · 5 × 1.3/1001.3 = 6.49156 mV. Ramp continues to receive up to 5 µA during dump. Add the transient residue below
+- **Discharge residue** · 5e6 exp(−200/13.65) = 2.16611 µV. At least 200 µs CLEAN, 1.30 kΩ and 10.5 nF
+- **Trigger example** · 0.7 × 10 kΩ × 10 nF = 70 µs. EXTRA width. A 500 µs second arrival during a 5 ms blank leaves the ramp running
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 6 × 6 + 1 × 1 + 0 × 8 + 1 × 0.05 = 37.05 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 2 × .063 + 0 × 1.25 + 1.1 = 2.476 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 3 × .54 + 0 × 1.35 = 10.62 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 37.05 + 4.9 + 2.476 + 1.2 + 10.62 + 2 + 11 = 69.246 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 37.05 + 11 + 1.25 × 0 + 4.9 = 52.95 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 26.754 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling
+
+### P090-B
+
+Use a lopsided waveform. Select FALL in silence and compare the cleaned clock with the rising-edge version.
+
+Patch an uneven square wave to IN. Compare CLEAN against a reference pulse. Silence IN, wait for ACTIVE low and switch FALL from RISE to FALL. Restore the wave and listen for the kick to move to the other edge. Monitor EXTRA for close echoes.
+
+Keep if phase selection matters. Never depend on a quiet transition while a live crossing is present.
+
+[Compact · 8 HP](/prototype-data/P090-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P090-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P090-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P090-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P090-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P090-B-Play-plugged.svg) · [Cutouts](/prototype-data/P090-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P090-B-Play-print.svg)
+
+Preferred front · Compact. 163 proposed fitted parts. [Expanded CSV](/prototype-data/P090-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P090-B.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Qualify changes before sending gates** · RUN follows delayed supply, STOP wins over events
+- **Decide whether a crossing belongs to the current cycle** · Capture level qualification and the old busy state on the selected edge. Only after that decision can CLEAN discharge the timing ramp. RISE takes the positive transition and FALL its inverse. Switch only while ACTIVE is low, then wait for a stable state.
+
+[Compare P090-B with the other versions](/docs/prototype/p090/?variant=B&compare=variants&view=plugged)
+
+**Advance** · An opposite slope gives a simple check for asymmetric waveforms.
+
+**Risk** · Changing direction on a live waveform can look like a genuine edge.
+
+**Cable path** · Read left to right below the moving bank. IN → CLEAN → EXTRA → ACTIVE. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · With all returns plugged, verify both state words at rest. Set the lever in silence, hold HYST halfway and lower BLANK fully. Reject lever contact or a pulse caused by changing direction while inactive.
+
+#### P090-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ac, FLOOR, HYST, BLANK<small>filtered audio and thresholds</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>feedback<small>bipolar feedback</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>LOUD CROSS BUSY<small>5 V collectors</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>DUMP<small>5 V timing</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>positive, negative<small>selectable edge</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>direction<small>selected phase</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>CLEAN, EXTRA, ACTIVE<small>5 V pulses and gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| hands.ac | path.ac | ac | filtered audio and thresholds |
+| hands.FLOOR | path.FLOOR | FLOOR | filtered audio and thresholds |
+| hands.HYST | path.HYST | HYST | filtered audio and thresholds |
+| hands.BLANK | path.BLANK | BLANK | filtered audio and thresholds |
+| path.feedback | hands.feedback | feedback | bipolar feedback |
+| path.LOUD CROSS BUSY | time.LOUD CROSS BUSY | LOUD CROSS BUSY | 5 V collectors |
+| time.DUMP | path.DUMP | DUMP | 5 V timing |
+| time.positive | hands.positive | positive | selectable edge |
+| time.negative | hands.negative | negative | selectable edge |
+| hands.direction | time.direction | direction | selected phase |
+| time.CLEAN | send.CLEAN | CLEAN | 5 V pulses and gate |
+| time.EXTRA | send.EXTRA | EXTRA | 5 V pulses and gate |
+| time.ACTIVE | send.ACTIVE | ACTIVE | 5 V pulses and gate |
+
+#### P090-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Phase displacement** · 0.5 / 200 = 2.5 ms. 200 Hz symmetric input, equal excursions and steady direction
+- **Blank 0 V** · 0.7 × 37.4 × .01 − 10 ln(1 − Vtrip/5) = 2.53316 ms. Vtrip 1.016 V. Ignore decision delay and small hysteresis
+- **Blank 5 V** · 0.7 × 37.4 × .01 − 10 ln(1 − Vtrip/5) = 9.46463 ms. Vtrip 3.008 V. Ignore decision delay and small hysteresis
+- **Initial charge floor** · 5 × 1.3/1001.3 = 6.49156 mV. Ramp continues to receive up to 5 µA during dump. Add the transient residue below
+- **Discharge residue** · 5e6 exp(−200/13.65) = 2.16611 µV. At least 200 µs CLEAN, 1.30 kΩ and 10.5 nF
+- **Trigger example** · 0.7 × 10 kΩ × 10 nF = 70 µs. EXTRA width. A 500 µs second arrival during a 5 ms blank leaves the ramp running
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 6 × 6 + 2 × 1 + 0 × 8 + 1 × 0.05 = 38.05 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 2 × .063 + 0 × 1.25 + 1.1 = 2.476 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 3 × .54 + 0 × 1.35 = 10.62 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 38.05 + 4.9 + 2.476 + 1.2 + 10.62 + 2 + 11 = 70.246 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 38.05 + 11 + 1.25 × 0 + 4.9 = 53.95 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 25.754 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling

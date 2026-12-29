@@ -1,0 +1,310 @@
+---
+title: "P068 · Bend Table"
+description: "Patch a rising envelope. Cross LOW and HIGH without moving the endpoints."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P028 · Drawn Cycle](/docs/prototype/p028/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P068-Core
+
+Patch a rising envelope. Cross LOW and HIGH without moving the endpoints.
+
+Send a 0–3 V ramp at 10 V/s to CV and use CURVE for filter cutoff. Centre SHIFT, turn SMTH down and align all four heights halfway for a flat sweep. Lift LOW and drop HIGH, then cross them. Listen for a dip turning into a crest and watch SLOPE on a gate display.
+
+Keep as the simplest contour lesson. Test cancellation by measuring ripple with equal heights.
+
+[Compact · 9 HP](/prototype-data/P068-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P068-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P068-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P068-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P068-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P068-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P068-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P068-Core-Play-print.svg)
+
+Preferred front · Compact. 194 proposed fitted parts. [Expanded CSV](/prototype-data/P068-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P068-Core.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Interpolate adjacent height controls** · Increasing CV traverses START, LOW, HIGH and END. Interior weights trade linearly. SLOPE goes high only while the delivered contour outruns its delayed copy. Tents sum to one, so equal heights produce a level contour. Positive segments can also mark timing via SLOPE.
+
+[Compare P068-Core with the other versions](/docs/prototype/p068/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Drawing a nonmonotonic response gives a plain envelope a second peak.
+
+**Risk** · Subtraction mismatch can make a false peak or false gate.
+
+**Cable path** · Scan the knots from the left seam. Drop to SMTH for rounding and the signed SHIFT for height. Pull the patch leads straight down from the foot to uncover both end stops.
+
+**Next rehearsal** · With three plugs fitted, cross LOW and HIGH simultaneously. Reject a moved START or END or a SLOPE pulse on the settled flat sweep.
+
+#### P068-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>shape<small>buffered before time control</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>smooth<small>buffered after time control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SHIFT, START, LOW, HIGH, END, CV<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>basisSTART, basisLOW, basisHIGH, basisEND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CURVE, SLOPE<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.shape | hands.shape | shape | buffered before time control |
+| hands.smooth | path.smooth | smooth | buffered after time control |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered CV |
+| hands.START | path.START | START | buffered CV |
+| hands.LOW | path.LOW | LOW | buffered CV |
+| hands.HIGH | path.HIGH | HIGH | buffered CV |
+| hands.END | path.END | END | buffered CV |
+| hands.CV | path.CV | CV | buffered CV |
+| path.basisSTART | hands.basisSTART | basisSTART | track drive |
+| path.basisLOW | hands.basisLOW | basisLOW | track drive |
+| path.basisHIGH | hands.basisHIGH | basisHIGH | track drive |
+| path.basisEND | hands.basisEND | basisEND | track drive |
+| path.CURVE | send.CURVE | CURVE | buffered output |
+| path.SLOPE | send.SLOPE | SLOPE | buffered output |
+
+#### P068-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Rise criterion** · (5/101) / (100 kΩ × 100 nF) = 4.9505 V/s. Sustained output slope. Comparator offsets and noise excluded
+- **Middle sample** · 5 × (0.5 × 0.2 + 0.5 × 0.8) = 2.5 V. CV 1.5 V, LOW 20%, HIGH 80%, zero SHIFT. Return with BACK 60% on A. B holds this sample
+- **Tent lamp** · 1 V / 2.2 kΩ = 0.45455 mA. Full height at its knot. Confirm visibility, especially away from a knot
+- **Dual supply packages** · Sum of package count × rail allowance = 22.0 mA. See engineering notes for unloaded allocations
+- **All lamps** · 4 × 2.31 = 9.24 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 5.313 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 9.54 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 22 + 9.24 + 5.313 + 1.2 + 9.54 + 0.000 + 1 + 8 = 56.293 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 22 + 10 = 32.0 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 39.707 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified
+
+### P068-A
+
+Give the return a gentler first bend. Set LOW 20% and BACK 60%.
+
+Sweep CV up from 0 to 3 V and back at 10 V/s. Patch CURVE to a filter and SLOPE to a monitor. Centre SHIFT and minimize SMTH. Set LOW at 20% and BACK at 60%. Listen at 1 V for roughly 1 V going up and 3 V coming down.
+
+Keep for fast two-way gestures. Very slow turns can leave the previous branch selected.
+
+[Compact · 12 HP](/prototype-data/P068-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P068-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P068-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P068-A-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P068-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P068-A-Play-plugged.svg) · [Cutouts](/prototype-data/P068-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P068-A-Play-print.svg)
+
+Preferred front · Compact. 220 proposed fitted parts. [Expanded CSV](/prototype-data/P068-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P068-A.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Resolve switching order** · 5 V logic with grounded spare inputs
+- **Interpolate adjacent height controls** · Increasing CV traverses START, LOW, HIGH and END. Interior weights trade linearly. SLOPE goes high only while the delivered contour outruns its delayed copy. Descending selects BACK instead of LOW. A 100 ms reference and Schmitt band remember direction on a plateau. Start with a rising stroke.
+
+[Compare P068-A with the other versions](/docs/prototype/p068/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A separate descending endpoint risks jumps when the source changes direction.
+
+**Risk** · Very slow reversals may retain the old direction.
+
+**Cable path** · Scan the knots from the left seam. Drop to SMTH for rounding and the signed SHIFT for height. Pull the patch leads straight down from the foot to uncover both end stops.
+
+**Next rehearsal** · Cross LOW and HIGH without disturbing the ends, then span LOW and BACK with the ramp running. Reject confusion with END or loss of return contrast well after reversal.
+
+#### P068-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>shape<small>buffered before time control</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>smooth<small>buffered after time control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SHIFT, START, LOW, HIGH, END, CV, BACK<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>basisSTART, basisLOW, basisHIGH, basisEND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CURVE, SLOPE<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>direction or HOLD<small>logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>switch enables<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.shape | hands.shape | shape | buffered before time control |
+| hands.smooth | path.smooth | smooth | buffered after time control |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered CV |
+| hands.START | path.START | START | buffered CV |
+| hands.LOW | path.LOW | LOW | buffered CV |
+| hands.HIGH | path.HIGH | HIGH | buffered CV |
+| hands.END | path.END | END | buffered CV |
+| hands.CV | path.CV | CV | buffered CV |
+| hands.BACK | path.BACK | BACK | buffered CV |
+| path.basisSTART | hands.basisSTART | basisSTART | track drive |
+| path.basisLOW | hands.basisLOW | basisLOW | track drive |
+| path.basisHIGH | hands.basisHIGH | basisHIGH | track drive |
+| path.basisEND | hands.basisEND | basisEND | track drive |
+| path.CURVE | send.CURVE | CURVE | buffered output |
+| path.SLOPE | send.SLOPE | SLOPE | buffered output |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.direction or HOLD | time.direction or HOLD | direction or HOLD | logic |
+| time.switch enables | path.switch enables | switch enables | logic |
+
+#### P068-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Direction reversal** · 51 kΩ / 1 MΩ × 2.5 V / 0.1 s = 1.275 V/s. Asymptotic minimum slope. Slow reversals retain the old branch
+- **Rise criterion** · (5/101) / (100 kΩ × 100 nF) = 4.9505 V/s. Sustained output slope. Comparator offsets and noise excluded
+- **Middle sample** · 5 × (0.5 × 0.6 + 0.5 × 0.8) = 3.5 V. CV 1.5 V, LOW 20%, HIGH 80%, zero SHIFT. Return with BACK 60% on A. B holds this sample
+- **Tent lamp** · 1 V / 2.2 kΩ = 0.45455 mA. Full height at its knot. Confirm visibility, especially away from a knot
+- **Dual supply packages** · Sum of package count × rail allowance = 23.05 mA. See engineering notes for unloaded allocations
+- **All lamps** · 5 × 2.31 = 11.55 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 5.938 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 10.08 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 23.05 + 11.55 + 5.938 + 1.2 + 10.08 + 0.000 + 1 + 8 = 60.818 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 23.05 + 10 = 33.05 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 35.182 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified
+
+### P068-B
+
+Freeze the middle of a changing phrase and keep the CV moving.
+
+Start HOLD low. Run a rising 0–3 V envelope into CV and patch CURVE to cutoff. With SHIFT centred, short SMTH and rising heights, gate HOLD high near LOW. Watch SLOPE fall as the sound parks. Release near HIGH for a jump to the current contour.
+
+Use for short rhythmic stops. Check drift and a possible SLOPE accent on positive release.
+
+[Compact · 9 HP](/prototype-data/P068-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P068-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P068-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P068-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P068-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P068-B-Play-plugged.svg) · [Cutouts](/prototype-data/P068-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P068-B-Play-print.svg)
+
+Preferred front · Compact. 219 proposed fitted parts. [Expanded CSV](/prototype-data/P068-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P068-B.json)
+
+- **Protect and bias** · Separate analog, reference and logic loads
+- **Sense the patch and hand movements** · Local wiper followers and tip clamps
+- **Drive one cable per output** · Slow tip correction with fast local feedback
+- **Resolve switching order** · 5 V logic with grounded spare inputs
+- **Interpolate adjacent height controls** · Increasing CV traverses START, LOW, HIGH and END. Interior weights trade linearly. SLOPE goes high only while the delivered contour outruns its delayed copy. HOLD high isolates CURVE after smoothing. Low rejoins the current contour. Startup high holds cleared zero. SLOPE monitors the held result.
+
+[Compare P068-B with the other versions](/docs/prototype/p068/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Freezing the output needs a graceful return to a moving source.
+
+**Risk** · The release step may masquerade as motion.
+
+**Cable path** · Scan the knots from the left seam. Drop to SMTH for rounding and the signed SHIFT for height. Pull the patch leads straight down from the foot to uncover both end stops.
+
+**Next rehearsal** · Keep all four sockets patched. Cross LOW and HIGH together during HOLD. Reject movement at either endpoint, a following output during hold or a gate that stays high after the plateau settles.
+
+#### P068-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, GND, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>shape<small>buffered before time control</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>smooth<small>buffered after time control</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SHIFT, START, LOW, HIGH, END, CV<small>buffered CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOLD<small>discrete state</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>basisSTART, basisLOW, basisHIGH, basisEND<small>track drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CURVE, SLOPE<small>buffered output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>direction or HOLD<small>logic</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>switch enables<small>logic</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| path.shape | hands.shape | shape | buffered before time control |
+| hands.smooth | path.smooth | smooth | buffered after time control |
+| hands.SHIFT | path.SHIFT | SHIFT | buffered CV |
+| hands.START | path.START | START | buffered CV |
+| hands.LOW | path.LOW | LOW | buffered CV |
+| hands.HIGH | path.HIGH | HIGH | buffered CV |
+| hands.END | path.END | END | buffered CV |
+| hands.CV | path.CV | CV | buffered CV |
+| hands.HOLD | path.HOLD | HOLD | discrete state |
+| path.basisSTART | hands.basisSTART | basisSTART | track drive |
+| path.basisLOW | hands.basisLOW | basisLOW | track drive |
+| path.basisHIGH | hands.basisHIGH | basisHIGH | track drive |
+| path.basisEND | hands.basisEND | basisEND | track drive |
+| path.CURVE | send.CURVE | CURVE | buffered output |
+| path.SLOPE | send.SLOPE | SLOPE | buffered output |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.direction or HOLD | time.direction or HOLD | direction or HOLD | logic |
+| time.switch enables | path.switch enables | switch enables | logic |
+
+#### P068-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Warm storage screen** · 1 nA × 0.10 s / 95 nF = 1.05263 mV. Total leakage assumption, includes capacitor and board. Charge step separate
+- **Reacquisition** · 10 × (1001 + 300) Ω × 105 nF = 1.36605 ms. Assume switch ≤300 Ω and stationary source after the slew
+- **Rise criterion** · (5/101) / (100 kΩ × 100 nF) = 4.9505 V/s. Sustained output slope. Comparator offsets and noise excluded
+- **Middle sample** · 5 × (0.5 × 0.2 + 0.5 × 0.8) = 2.5 V. CV 1.5 V, LOW 20%, HIGH 80%, zero SHIFT. Return with BACK 60% on A. B holds this sample
+- **Tent lamp** · 1 V / 2.2 kΩ = 0.45455 mA. Full height at its knot. Confirm visibility, especially away from a knot
+- **Dual supply packages** · Sum of package count × rail allowance = 22.05 mA. See engineering notes for unloaded allocations
+- **All lamps** · 4 × 2.31 = 9.24 mA. Full 5 V track allowance even for weighted lamps
+- **Reference** · 0.625 per fader + 1.25 per signed + 0.063 per plain + 1.5 = 5.313 mA. Includes inverter, ladders, lifted comparisons and buffered targets. Screen below 10 mA
+- **Logic** · 9 + 0.54 per collector or lever + 1.13 per gate = 10.67 mA. Includes 7 mA overhead and 2 mA logic reserve if installed
+- **Positive rail** · 22.05 + 9.24 + 5.313 + 1.2 + 10.67 + 0.000 + 2 + 8 = 58.473 mA. Packages, lamps, reference and IQ, logic, processor, comparators, general drive
+- **Negative rail** · 22.05 + 10 = 32.05 mA. Sink and reference return reserve
+- **Hot margin** · 96 − larger rail = 37.527 mA. Continuous estimate. Inrush, sustained faults and rail imbalance unqualified

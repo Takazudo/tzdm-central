@@ -1,0 +1,266 @@
+---
+title: "P084 · Turntable Field"
+description: "Turn a steady source clockwise with a slow 0…5 V orbit ramp."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P082 · Hinge Stereo](/docs/prototype/p082/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P084-Core
+
+Turn a steady source clockwise with a slow 0…5 V orbit ramp.
+
+Watch ANGLE, add SPILL with a second finger and try reversing DEPTH against a held position. Park between corners and keep a finger on ANGLE while repatching SW.
+
+Start with Core for one moving source and its own quieter opposite. It tests the travel law without a second sound masking a bad handover.
+
+[Compact · 8 HP](/prototype-data/P084-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P084-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P084-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P084-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P084-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P084-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P084-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P084-Core-Play-print.svg)
+
+Preferred front · Compact. 227 proposed fitted parts. [Expanded CSV](/prototype-data/P084-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P084-Core.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read CURVE, DEPTH, ANGLE, SPILL, IN, ORBIT** · Ground unused tips except named switched normals
+- **Move a source and its quieter opposite around four corners** · ANGLE runs NW → NE → SE → SW → NW. Shape the motion with CURVE. The two banks share four distance voltages in opposite order. Corner polarity is inverted throughout. Set ANGLE to zero, DEPTH fully positive, SPILL low. Reset the ramp slowly through the wrap comparison.
+- **Drive NW, NE, SE, SW** · Dedicated isolated outputs
+
+[Compare P084-Core with the other versions](/docs/prototype/p084/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A continuous orbit needs unambiguous rear cable order.
+
+**Risk** · Hinge offsets can jump the NW image at the ends.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow SW → SE → IN → NW → NE → ORBIT.
+
+**Next rehearsal** · Connect all four corners. Reject reversed rear order, a displaced cap during the SW change or a jump between settled endpoint levels. Overdrive parks at an end instead of wrapping.
+
+#### P084-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>position, GND<small>position CV</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CURVE, DEPTH, GND, ANGLE, SPILL, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>NW, NE, GND, SE, SW, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| path.position | hands.position | position | position CV |
+| path.GND | hands.GND | GND | position CV |
+| hands.CURVE | path.CURVE | CURVE | buffered track |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.ANGLE | path.ANGLE | ANGLE | buffered track |
+| hands.SPILL | path.SPILL | SPILL | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.IN | path.IN | IN | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.NW | send.NW | NW | audio |
+| path.NE | send.NE | NE | audio |
+| path.GND | send.GND | GND | audio |
+| path.SE | send.SE | SE | audio |
+| path.SW | send.SW | SW | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P084-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Adjacent gain at half travel between corners** · 10^(−0.2 × 0.625 / 0.66) = 0.64656 V/V. Distance 0.625 V, settled
+- **Lamp drive** · 2 × 2.31 = 4.62 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 2.26 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 3 × 6 + 10 × 3 + 3 × 8 = 72.0 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 88.08 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 81.0 mA. 8 mA signal reserve and 1 mA for negative reference distribution
+
+### P084-A
+
+Send a second tone to the point opposite a stationary main voice.
+
+Set CURVE for a short glide. Balance ANGLE and SPILL together, then vary DEPTH under a held angle. Trace the corners clockwise and change SW without losing that angle.
+
+Keep A for two identifiable sounds travelling opposite each other. Core can only spread a copy. Check peaks when the two overlap.
+
+[Compact · 9 HP](/prototype-data/P084-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P084-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P084-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P084-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P084-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P084-A-Play-plugged.svg) · [Cutouts](/prototype-data/P084-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P084-A-Play-print.svg)
+
+Preferred front · Compact. 232 proposed fitted parts. [Expanded CSV](/prototype-data/P084-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P084-A.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read CURVE, DEPTH, ANGLE, SPILL, IN, ORBIT, REAR** · Ground unused tips except named switched normals
+- **Move a source and its quieter opposite around four corners** · ANGLE runs NW → NE → SE → SW → NW. Shape the motion with CURVE. The two banks share four distance voltages in opposite order. Corner polarity is inverted throughout. REAR breaks the normal from IN into the SPILL cell. DEPTH steers both sources on the same axis.
+- **Drive NW, NE, SE, SW** · Dedicated isolated outputs
+
+[Compare P084-A with the other versions](/docs/prototype/p084/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A second sound can make opposite corners feel unrelated.
+
+**Risk** · The substitute could bleed into the forward bank.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow SW → SE → IN → NW → NE → ORBIT → REAR.
+
+**Next rehearsal** · Cable the map, ORBIT and REAR. Check SW against the REAR lead and watch the cap. Fail if the opposite voice crosses into the main bank or opening the normal silences NE.
+
+#### P084-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>position, GND<small>position CV</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CURVE, DEPTH, GND, ANGLE, SPILL, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, REAR, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>NW, NE, GND, SE, SW, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| path.position | hands.position | position | position CV |
+| path.GND | hands.GND | GND | position CV |
+| hands.CURVE | path.CURVE | CURVE | buffered track |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.ANGLE | path.ANGLE | ANGLE | buffered track |
+| hands.SPILL | path.SPILL | SPILL | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.IN | path.IN | IN | audio or CV |
+| hands.REAR | path.REAR | REAR | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.NW | send.NW | NW | audio |
+| path.NE | send.NE | NE | audio |
+| path.GND | send.GND | GND | audio |
+| path.SE | send.SE | SE | audio |
+| path.SW | send.SW | SW | audio |
+| path.GND | send.GND | GND | audio |
+
+#### P084-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Opposite contribution** · 51/100 × 1 = 0.51 V. At the opposite peak, unloaded
+- **Lamp drive** · 2 × 2.31 = 4.62 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 2.26 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 3 × 6 + 10 × 3 + 3 × 8 = 72.0 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 88.08 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 81.0 mA. 8 mA signal reserve and 1 mA for negative reference distribution
+
+### P084-B
+
+Switch in a two-speaker audition while all four destinations remain connected.
+
+Set CURVE once. Hold ANGLE while adjusting DEPTH and then SPILL. Check the FOLD position, trace clockwise and unplug SW with the sweep hand still in place.
+
+Use B for rehearsing four feeds on a stereo desk. Verify the west and east means separately before trusting the audition.
+
+[Compact · 10 HP](/prototype-data/P084-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P084-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P084-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P084-B-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P084-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P084-B-Play-plugged.svg) · [Cutouts](/prototype-data/P084-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P084-B-Play-print.svg)
+
+Preferred front · Compact. 249 proposed fitted parts. [Expanded CSV](/prototype-data/P084-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P084-B.json)
+
+- **Protect ±12 V, establish reference and local services** · Reverse and overcurrent protection, then rail storage
+- **Read CURVE, DEPTH, ANGLE, SPILL, IN, ORBIT, FOLD** · Ground unused tips except named switched normals
+- **Move a source and its quieter opposite around four corners** · ANGLE runs NW → NE → SE → SW → NW. Shape the motion with CURVE. The two banks share four distance voltages in opposite order. Corner polarity is inverted throughout. ON passes both west and east means. OFF grounds their readout through pull-downs. Corner feeds always run.
+- **Drive NW, NE, SE, SW, L, R** · Dedicated isolated outputs
+
+[Compare P084-B with the other versions](/docs/prototype/p084/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Stereo audition makes a four-corner move useful in a smaller listening setup.
+
+**Risk** · A rear-pair reversal gives a false stereo image.
+
+**Cable path** · Drop the leads below the bank to keep the fader paths clear. Fit the lowest sockets first. Follow SW → SE → IN → R → NW → NE → ORBIT → L.
+
+**Next rehearsal** · Cable all six outputs. Fail if a stereo lead obscures SW, FOLD mutes a corner or either mean swaps front and rear sides. A stereo check loses front-to-back information.
+
+#### P084-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>position, GND<small>position CV</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CURVE, DEPTH, GND, ANGLE, SPILL, GND<small>buffered track</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, GND<small>audio or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>NW, NE, GND, SE, SW, GND, L, R, GND<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FOLD, GND<small>audition enable</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF -REF | path.VCC VEE GND +REF -REF | VCC VEE GND +REF -REF | supply |
+| path.position | hands.position | position | position CV |
+| path.GND | hands.GND | GND | position CV |
+| hands.CURVE | path.CURVE | CURVE | buffered track |
+| hands.DEPTH | path.DEPTH | DEPTH | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.ANGLE | path.ANGLE | ANGLE | buffered track |
+| hands.SPILL | path.SPILL | SPILL | buffered track |
+| hands.GND | path.GND | GND | buffered track |
+| hands.IN | path.IN | IN | audio or CV |
+| hands.GND | path.GND | GND | audio or CV |
+| path.NW | send.NW | NW | audio |
+| path.NE | send.NE | NE | audio |
+| path.GND | send.GND | GND | audio |
+| path.SE | send.SE | SE | audio |
+| path.SW | send.SW | SW | audio |
+| path.GND | send.GND | GND | audio |
+| path.L | send.L | L | audio |
+| path.R | send.R | R | audio |
+| path.GND | send.GND | GND | audio |
+| hands.FOLD | path.FOLD | FOLD | audition enable |
+| hands.GND | path.GND | GND | audition enable |
+
+#### P084-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Left at SW** · (1 + 10^(−0.25/0.66))/2 = 0.70902 V peak. Magnitude for unity SW with adjacent NW leakage
+- **Lamp drive** · 2 × 2.31 = 4.62 mA. 5.01 V over 2.178 kΩ, rounded up per slider
+- **Reference output** · 0.63 per illuminated track + 0.064 per DC dial + 1 = 2.26 mA. Track tolerance −20%, 1 mA reserve for dividers, ladder and inverter, hold charging checked separately
+- **Dual supplies** · 3 × 6 + 11 × 3 + 3 × 8 + 1 × 0.05 = 75.05 mA. Each rail, idle allowance in order OPA4197IPWR / OPA4991IPWR / SSI2164S-TU / TMUX6112PWR
+- **Positive rail** · dual + lamps + reference + 1.2 + regulator + 0.0 + 8 = 91.13 mA. Includes comparator supply and 8 mA combined signal reserve. Check hot PTC and inrush.
+- **Negative rail** · dual + 9 = 84.05 mA. 8 mA signal reserve and 1 mA for negative reference distribution

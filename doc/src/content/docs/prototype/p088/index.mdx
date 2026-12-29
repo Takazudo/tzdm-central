@@ -1,0 +1,269 @@
+---
+title: "P088 · Tide Compressor"
+description: "Send a bass line to IN and a burst of accents to KEY. Turn MEMORY up and compare how long the last strike holds down OUT."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P052 · Accumulating Accent](/docs/prototype/p052/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P088-Core
+
+Send a bass line to IN and a burst of accents to KEY. Turn MEMORY up and compare how long the last strike holds down OUT.
+
+Put a sustained bass into IN. With THRESH low, raise SQUASH and compare one kick at KEY with a quick run of kicks at the same peak. Set MAKE once. Raise MEMORY to hear the bass stay down longer after the run.
+
+Shortlist for the isolated-hit versus burst demonstration. Leakage could keep the last reduction audible.
+
+[Compact · 8 HP](/prototype-data/P088-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P088-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P088-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P088-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P088-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P088-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P088-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P088-Core-Play-print.svg)
+
+Preferred front · Compact. 156 proposed fitted parts. [Expanded CSV](/prototype-data/P088-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P088-Core.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Transfer repeated accents into a longer memory** · Choose the larger of fast excess and a weighted long memory. Scale that winner once for both reduction and the meter. The slow store builds across the phrase without feeding itself once the key falls.
+
+[Compare P088-Core with the other versions](/docs/prototype/p088/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A slow memory could reward phrasing but recovery changes are hard to predict.
+
+**Risk** · Standby diode currents or offsets might extend the tail indefinitely.
+
+**Cable path** · Read left to right below the moving bank. IN → KEY → LOSS → OUT. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Patch KEY, LOSS and OUT. Hold FAST, turn SLOW, then exchange fingers and repeat on FAST. Reject movement of MAKE or a gain difference after four seconds of quiet.
+
+#### P088-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>OUT, LOSS<small>buffered signal</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, KEY, THRESH, SQUASH<small>audio and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>excess, reduced<small>excess and compressed signal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| hands.OUT | send.OUT | OUT | buffered signal |
+| hands.LOSS | send.LOSS | LOSS | buffered signal |
+| hands.IN | path.IN | IN | audio and reference |
+| hands.KEY | path.KEY | KEY | audio and reference |
+| hands.THRESH | path.THRESH | THRESH | audio and reference |
+| hands.SQUASH | path.SQUASH | SQUASH | audio and reference |
+| path.excess | hands.excess | excess | excess and compressed signal |
+| path.reduced | hands.reduced | reduced | excess and compressed signal |
+
+#### P088-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **FAST single** · 2R/(R+Rc) × (1−exp(−10/τup)) = 1.96714 V. 2 V excess for 10 ms, both time knobs midway. τup = 0.984 ms
+- **FAST burst** · single × (1−q^12)/(1−q) = 1.96718 V. 12 hits with 40 ms gaps. q = exp(−10/τup−40/τdown), τdown = 60 ms
+- **SLOW single** · 2R/(R+Rc) × (1−exp(−10/τup)) = 0.12516 V. 2 V excess for 10 ms, both time knobs midway. τup = 114.179 ms
+- **SLOW burst** · single × (1−q^12)/(1−q) = 0.68057 V. 12 hits with 40 ms gaps. q = exp(−10/τup−40/τdown), τdown = 450 ms
+- **Tail separation** · 0.68057 exp(−250/450) − 0.12516 exp(−250/450) = 0.31867 V. MEMORY and SQUASH full. FAST falls to 30.5 mV so SLOW wins both at 250 ms
+- **Gain loss** · 2 × 22 / 122 / 0.033 = 10.92896 dB nominal. 2 V LOSS, unity MAKE. 2 V audio becomes 0.56 V before cable
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 6 × 6 + 5 × 1 + 1 × 8 + 0 × 0.05 = 49.0 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 4 × .063 + 0 × 1.25 + 1.1 = 2.602 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · No 5 V logic = 0 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 49.0 + 4.9 + 2.602 + 1.2 + 0 + 0 + 11 = 68.702 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 49.0 + 11 + 1.25 × 0 + 4.9 = 64.9 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 27.298 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling
+
+### P088-A
+
+Clock CLEAR between two phrases while a separate key drives SQUASH. Listen for the new phrase to start without the old long tail.
+
+Duck a chord at IN with a syncopated KEY. Set MAKE, raise MEMORY and hold CLEAR high over the bar line. The chord should return sooner there, yet a new kick can still duck it. Release CLEAR to rebuild the long response.
+
+Keep for phrased dynamics. Test isolation and residual charge under a simultaneous key hit.
+
+[Compact · 10 HP](/prototype-data/P088-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P088-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P088-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P088-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P088-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P088-A-Play-plugged.svg) · [Cutouts](/prototype-data/P088-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P088-A-Play-print.svg)
+
+Preferred front · Compact. 179 proposed fitted parts. [Expanded CSV](/prototype-data/P088-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P088-A.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Transfer repeated accents into a longer memory** · Choose the larger of fast excess and a weighted long memory. Scale that winner once for both reduction and the meter. High isolates slow charging and dumps its store. Low resumes from the residual. The fast path keeps working.
+
+[Compare P088-A with the other versions](/docs/prototype/p088/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Study clearing charge at a phrase break alongside accumulated accents.
+
+**Risk** · Leakage during clear may reload the slow branch from a coincident accent.
+
+**Cable path** · Read left to right below the moving bank. IN → KEY → CLEAR → LOSS → OUT. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Plug CLEAR between KEY and LOSS. Adjust FAST and SLOW separately while watching MAKE and the LOSS trace. Hold CLEAR through a fresh hit. Reject an obscured gate, a makeup shift or an immediate old tail on release.
+
+#### P088-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND, 5V, CREF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>OUT, LOSS<small>buffered signal</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, KEY, THRESH, SQUASH<small>audio and reference</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>excess, reduced<small>excess and compressed signal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF 5V | path.VCC VEE GND ±REF 5V | VCC VEE GND ±REF 5V | supply |
+| hands.OUT | send.OUT | OUT | buffered signal |
+| hands.LOSS | send.LOSS | LOSS | buffered signal |
+| hands.IN | path.IN | IN | audio and reference |
+| hands.KEY | path.KEY | KEY | audio and reference |
+| hands.THRESH | path.THRESH | THRESH | audio and reference |
+| hands.SQUASH | path.SQUASH | SQUASH | audio and reference |
+| path.excess | hands.excess | excess | excess and compressed signal |
+| path.reduced | hands.reduced | reduced | excess and compressed signal |
+
+#### P088-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Clear residual** · 3 exp(−30/(1.3 × 3.6)) = 0.00493 V. 30 ms high, ≤300 Ω switch, 3.6 µF. FAST remains live
+- **FAST single** · 2R/(R+Rc) × (1−exp(−10/τup)) = 1.96714 V. 2 V excess for 10 ms, both time knobs midway. τup = 0.984 ms
+- **FAST burst** · single × (1−q^12)/(1−q) = 1.96718 V. 12 hits with 40 ms gaps. q = exp(−10/τup−40/τdown), τdown = 60 ms
+- **SLOW single** · 2R/(R+Rc) × (1−exp(−10/τup)) = 0.12516 V. 2 V excess for 10 ms, both time knobs midway. τup = 114.179 ms
+- **SLOW burst** · single × (1−q^12)/(1−q) = 0.68057 V. 12 hits with 40 ms gaps. q = exp(−10/τup−40/τdown), τdown = 450 ms
+- **Tail separation** · 0.68057 exp(−250/450) − 0.12516 exp(−250/450) = 0.31867 V. MEMORY and SQUASH full. FAST falls to 30.5 mV so SLOW wins both at 250 ms
+- **Gain loss** · 2 × 22 / 122 / 0.033 = 10.92896 dB nominal. 2 V LOSS, unity MAKE. 2 V audio becomes 0.56 V before cable
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 6 × 6 + 5 × 1 + 1 × 8 + 1 × 0.05 = 49.05 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 4 × .063 + 0 × 1.25 + 1.1 = 2.602 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · 9 + 0 × .54 + 1 × 1.35 = 10.35 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 49.05 + 4.9 + 2.602 + 1.2 + 10.35 + 1 + 11 = 80.102 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 49.05 + 11 + 1.25 × 0 + 4.9 = 64.95 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 15.898 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling
+
+### P088-B
+
+Raise LOWCUT on a bass-heavy sidechain until kick fundamentals stop ducking a sustained upper note. Compare with the normalled input.
+
+Patch a bass-rich loop to IN and its kick stem to KEY. Park MAKE, set THRESH and raise LOWCUT until the kick ducks the loop less. Turn SQUASH down and sweep again. The low end of OUT should stay intact.
+
+Hold for tolerance and transient review. The proposed ceiling is 2.924 V nominal. The upper calculation uses 51 kΩ and 100 kΩ at 0.1%, 20 kΩ at 1% and a 5.01 V reference. At 2.93535 V the extra 50 mV error budget leaves only about 15 mV. Test overshoot at 0 and 1 nF.
+
+[Compact · 8 HP](/prototype-data/P088-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P088-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P088-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P088-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P088-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P088-B-Play-plugged.svg) · [Cutouts](/prototype-data/P088-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P088-B-Play-print.svg)
+
+Preferred front · Compact. 174 proposed fitted parts. [Expanded CSV](/prototype-data/P088-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P088-B.json)
+
+- **Protect and condition rack power** · Feed both boards from the same protected rails
+- **Read the playing controls and tips** · Terminate raw patches, timing tracks and lamp feedback locally
+- **Drive each cable independently** · Preserve internal levels if a cable is shorted
+- **Transfer repeated accents into a longer memory** · Choose the larger of fast excess and a weighted long memory. Scale that winner once for both reduction and the meter. Filter only the selected detector source. Limit the larger memory to 2.924 V nominal before SQUASH. Makeup receives the full-band program.
+
+[Compare P088-B with the other versions](/docs/prototype/p088/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Detector filtering needs an audible comparison at matched output gain.
+
+**Risk** · A shared coupling pole could remove bass even with compression defeated.
+
+**Cable path** · Read left to right below the moving bank. IN → KEY → LOSS → OUT. Let leads hang down so no return climbs over a cap.
+
+**Next rehearsal** · Drive KEY in bursts and patch LOSS. Hold FAST and turn SLOW, then reverse. Check LOWCUT and MAKE after each pass. Reject any sympathetic turn or LOSS over 3 V on the fast key ramp.
+
+#### P088-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>OUT, LOSS<small>buffered signal</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, filtered, THRESH, SQUASH<small>audio and reference</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>excess, reduced<small>excess and compressed signal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | supply |
+| hands.OUT | send.OUT | OUT | buffered signal |
+| hands.LOSS | send.LOSS | LOSS | buffered signal |
+| hands.IN | path.IN | IN | audio and reference |
+| hands.filtered | path.filtered | filtered | audio and reference |
+| hands.THRESH | path.THRESH | THRESH | audio and reference |
+| hands.SQUASH | path.SQUASH | SQUASH | audio and reference |
+| path.excess | hands.excess | excess | excess and compressed signal |
+| path.reduced | hands.reduced | reduced | excess and compressed signal |
+
+#### P088-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Bass rejection** · 50 / sqrt(50²+338.63²) = 0.14607 ratio. 50 Hz sine with LOWCUT fully up. Audio bypasses this filter
+- **Reduction ceiling** · 5 × 100/(51+20+100) = 2.92398 V. SQUASH full. FAST can reach 3.078 V on the −2 to +2 V ramp. Limit before both LOSS and gain
+- **Upper reference corner** · 5.01 × 100.1/(50.949+19.8+100.1) = 2.93535 V. Assume +REF ≤5.01 V. Allow 50 mV total downstream error including overshoot. Reject any excursion above 3 V
+- **Maximum nominal reduction** · 500/171 × 22/122 / 0.033 = 15.97801 dB. 0.527 V nominal cell command. A peak above the ceiling may extend the plateau without increasing its depth
+- **FAST single** · 2R/(R+Rc) × (1−exp(−10/τup)) = 1.96714 V. 2 V excess for 10 ms, both time knobs midway. τup = 0.984 ms
+- **FAST burst** · single × (1−q^12)/(1−q) = 1.96718 V. 12 hits with 40 ms gaps. q = exp(−10/τup−40/τdown), τdown = 60 ms
+- **SLOW single** · 2R/(R+Rc) × (1−exp(−10/τup)) = 0.12516 V. 2 V excess for 10 ms, both time knobs midway. τup = 114.179 ms
+- **SLOW burst** · single × (1−q^12)/(1−q) = 0.68057 V. 12 hits with 40 ms gaps. q = exp(−10/τup−40/τdown), τdown = 450 ms
+- **Tail separation** · 0.68057 exp(−250/450) − 0.12516 exp(−250/450) = 0.31867 V. MEMORY and SQUASH full. FAST falls to 30.5 mV so SLOW wins both at 250 ms
+- **Gain loss** · 2 × 22 / 122 / 0.033 = 10.92896 dB nominal. 2 V LOSS, unity MAKE. 2 V audio becomes 0.56 V before cable
+- **Cable divider** · 100 / (100 + 1.5) = 0.98522 ratio. 100 kΩ receiver. Capacitive pole at 1 nF is above 106 kHz. DC contour outputs sense the tip
+- **Opposed fault** · 24²/1485 = 0.38788 W. 1% low 1206 limit. Single 12 V ground short draws ≤8.09 mA in this model
+- **Dual rail packages** · 6 × 6 + 6 × 1 + 1 × 8 + 0 × 0.05 = 50.0 mA per rail. OPA4197, OPA4191, SSI2164, TMUX6112 package allowances in order. No signal current included
+- **Reference upper estimate** · 2 × 0.625 + 5 × .063 + 0 × 1.25 + 1.13 = 2.695 mA. Count every pot as a load even on audio, add inverter and 1 mA reserve. Target &lt;10 mA
+- **Lamp allowance** · 2 × 2.45 = 4.9 mA. 5.3 V / 2.178 kΩ rounded up. Reserve reverse current too
+- **Logic feed** · No 5 V logic = 0 mA. 7 regulator, 2 switching reserve, collectors, external gate and threshold. Screen below 20 mA
+- **Positive rail** · 50.0 + 4.9 + 2.695 + 1.2 + 0 + 0 + 12 = 70.795 mA. Dual packages, lamps, tracks, reference quiescent, logic, comparator packages and drive reserve
+- **Negative rail** · 50.0 + 12 + 1.25 × 0 + 4.9 = 66.9 mA. Dual packages, sink reserve, signed track and lamps
+- **Hot rail margin** · 96 − max(positive, negative) = 25.205 mA. 80% of 120 mA hold at 50 °C. Excludes faults, inrush and hot-spot coupling

@@ -1,0 +1,320 @@
+---
+title: "P047 · Plucked Charge Line"
+description: "Pluck with noise, leave LOSS low and shorten LENGTH while listening first to RAW and then STRING."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P091 · Echo Relay](/docs/prototype/p091/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P047-Core
+
+Pluck with noise, leave LOSS low and shorten LENGTH while listening first to RAW and then STRING.
+
+Choose a low pitch with LENGTH high. Cable PLUCK and a quiet short source at EXC. With LOSS initially high, scrub PICK and turn BURST to separate attack level from duration. Lower LOSS, sweep BRIGHT and compare RAW with STRING. Shorten LENGTH last to listen for a rise.
+
+Choose a low pitch with LENGTH high. Cable PLUCK and a quiet short source at EXC. With LOSS initially high, scrub PICK and turn BURST to separate attack level from duration. Lower LOSS, sweep BRIGHT and compare RAW with STRING. Shorten LENGTH last to listen for a rise.
+
+[Compact · 9 HP](/prototype-data/P047-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P047-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P047-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P047-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P047-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P047-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P047-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P047-Core-Play-print.svg)
+
+Preferred front · Compact. 210 proposed fitted parts. [Expanded CSV](/prototype-data/P047-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P047-Core.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Window the pick** · EXC and white noise mix only during the window. A new pulse refreshes the envelope after one-shot lockout.
+- **Clock, delay and spectral return** · PLUCK opens the finite burst. RAW precedes colour and STRING follows it. Feedback continues after excitation stops.
+
+[Compare P047-Core with the other versions](/docs/prototype/p047/?variant=Core&compare=variants&view=plugged)
+
+**Hold** · A pitched decay depends on delay and filter phase before tuning is credible.
+
+**Risk** · Phase loss or clock bleed hides the return and spoils pitch.
+
+**Cable path** · Fit the lower row (EXC, RAW) first, then the upper (PLUCK, L-CV, STRING). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves +1.580 mm in projection. Check clearance again with angled leads.
+
+**Next rehearsal** · Mark LENGTH and leave both input leads fitted. Move PICK through short strokes while turning BURST, then hold PICK and work BRIGHT. Reject accidental pitch shifts. Check RAW for a clock tone masking the first packet.
+
+#### P047-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V, CREF<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LENGTH, LOSS, BRIGHT, L-CV<small>buffered DC</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PICK, BURST<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PLUCK<small>5 V logic</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXC<small>audio</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · mixed</small></span><span>STRING, RAW<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>burst, pickGain<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.5V | hands.5V | 5V | power |
+| rack.CREF | hands.CREF | CREF | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V CREF | excite.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| rack.VCC VEE GND ±REF 5V CREF | body.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| hands.LENGTH | body.LENGTH | LENGTH | buffered DC |
+| hands.LOSS | body.LOSS | LOSS | buffered DC |
+| hands.BRIGHT | body.BRIGHT | BRIGHT | buffered DC |
+| hands.L-CV | body.L-CV | L-CV | buffered DC |
+| hands.PICK | excite.PICK | PICK | buffered DC |
+| hands.BURST | excite.BURST | BURST | buffered DC |
+| hands.PLUCK | excite.PLUCK | PLUCK | 5 V logic |
+| hands.EXC | excite.EXC | EXC | audio |
+| body.STRING | send.STRING | STRING | audio |
+| body.RAW | send.RAW | RAW | audio |
+| excite.burst, pickGain | body.burst, pickGain | burst, pickGain | audio and gain commands |
+
+#### P047-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Open injection** · (−10/100) × (−51/51) × (−10/20) = -0.05 V/V. Per input, G = 1, ideal switch, ignore compensation poles
+- **Noise alone** · 2500 × 0.05 = 125 mV peak. Full PICK, empty line, ideal switch
+- **Loaded injection** · 125 / (1 + 350 × (1/51000 + 1/1000000)) = 124.104863 mV peak. Full PICK, noise alone, assumed switch resistance
+- **Coherent overlap** · 375 / (1 − loop) = 990.822977 mV peak. Full pick plus EXC, ideal linear estimate exceeds screening target
+- **Reduced overlap** · 375 G(40/51) / (1 − loop) = 64.215806 mV peak. 3 V PICK, ideal switch, steady coherent stress scenario
+- **First packet** · 1024/(2 × 50000) = 0.01024 s. 50 kHz per phase before group delay
+- **Worst nominal recirculation** · 10^(4/20) × 20/51 = 0.621527 V/V. Both branches coherent, unity loss cell and +4 dB insertion
+- **LED bank** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 4 × 0.625 + signed and plain tracks + 1.1 = 3.663 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator feed drop** · I/1000 × 101 = 2.0968 V. At +1% R. Separate instance stress uses this drop with 99 Ω for a conservative power check
+- **Regulator input margin** · 11.3 − I/1000 × 101 − 7 = 2.2032 V. Check remaining headroom against rail sag, hot protection and dropout
+- **Regulator input** · 6.5 + 2 × 1.13 + timed and socket loads = 20.76 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 28.6488 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 43.5287 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 4 + 3 × 6 + 8 × 1 + 0.05 × 1 = 50.05 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 94.913 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 60.05 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = 1.087 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 1.8596 W. Rail input including protection. Excludes shorts and inrush
+
+### P047-A
+
+Hold LENGTH, send a short pluck in POS, then repeat in NEG without changing BRIGHT.
+
+Set LENGTH for a slow return, BRIGHT halfway and BURST short. Send even PLUCK pulses with a quiet EXC signal. Compare STRING in INVERT up (POS) and down (NEG) at the same PICK level. Use RAW to check that the initial packet spacing holds.
+
+Set LENGTH for a slow return, BRIGHT halfway and BURST short. Send even PLUCK pulses with a quiet EXC signal. Compare STRING in INVERT up (POS) and down (NEG) at the same PICK level. Use RAW to check that the initial packet spacing holds.
+
+[Compact · 9 HP](/prototype-data/P047-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P047-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P047-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P047-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P047-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P047-A-Play-plugged.svg) · [Cutouts](/prototype-data/P047-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P047-A-Play-print.svg)
+
+Preferred front · Compact. 235 proposed fitted parts. [Expanded CSV](/prototype-data/P047-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P047-A.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Window the pick** · A pluck during bounce keeps its polarity. Only recirculation changes, and brief mute or phase transients can occur.
+- **Clock, delay and spectral return** · POS closes the straight branch. NEG uses an additional inversion. Two current legs sum independently so a contact overlap cancels rather than shorts drivers.
+
+[Compare P047-A with the other versions](/docs/prototype/p047/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Polarity comparisons mean little until the original loop decays reliably.
+
+**Risk** · A polarity change alters gain or selects both branches for too long.
+
+**Cable path** · Fit the lower row (EXC, RAW) first, then the upper (PLUCK, L-CV, STRING). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves +1.580 mm in projection. Check clearance again with angled leads.
+
+**Next rehearsal** · Hold LENGTH fixed while scrubbing PICK and adjusting BURST. Reach across to flip INVERT without nudging BRIGHT. Reject an obscured state, a sustained level jump or a gain change mistaken for a pitch shift.
+
+#### P047-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V, CREF<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LENGTH, LOSS, BRIGHT, L-CV<small>buffered DC</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PICK, BURST<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PLUCK<small>5 V logic</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXC<small>audio</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · mixed</small></span><span>STRING, RAW<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INVERT<small>switch level</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>burst, pickGain<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.5V | hands.5V | 5V | power |
+| rack.CREF | hands.CREF | CREF | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V CREF | excite.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| rack.VCC VEE GND ±REF 5V CREF | body.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| hands.LENGTH | body.LENGTH | LENGTH | buffered DC |
+| hands.LOSS | body.LOSS | LOSS | buffered DC |
+| hands.BRIGHT | body.BRIGHT | BRIGHT | buffered DC |
+| hands.L-CV | body.L-CV | L-CV | buffered DC |
+| hands.PICK | excite.PICK | PICK | buffered DC |
+| hands.BURST | excite.BURST | BURST | buffered DC |
+| hands.PLUCK | excite.PLUCK | PLUCK | 5 V logic |
+| hands.EXC | excite.EXC | EXC | audio |
+| body.STRING | send.STRING | STRING | audio |
+| body.RAW | send.RAW | RAW | audio |
+| hands.INVERT | body.INVERT | INVERT | switch level |
+| excite.burst, pickGain | body.burst, pickGain | burst, pickGain | audio and gain commands |
+
+#### P047-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Open injection** · (−10/100) × (−51/51) × (−10/20) = -0.05 V/V. Per input, G = 1, ideal switch, ignore compensation poles
+- **Noise alone** · 2500 × 0.05 = 125 mV peak. Full PICK, empty line, ideal switch
+- **Loaded injection** · 125 / (1 + 350 × (1/51000 + 1/1000000)) = 124.104863 mV peak. Full PICK, noise alone, assumed switch resistance
+- **Coherent overlap** · 375 / (1 − loop) = 990.822977 mV peak. Full pick plus EXC, ideal linear estimate exceeds screening target
+- **Reduced overlap** · 375 G(40/51) / (1 − loop) = 64.215806 mV peak. 3 V PICK, ideal switch, steady coherent stress scenario
+- **First packet** · 1024/(2 × 50000) = 0.01024 s. 50 kHz per phase before group delay
+- **Worst nominal recirculation** · 10^(4/20) × 20/51 = 0.621527 V/V. Both branches coherent, unity loss cell and +4 dB insertion
+- **First inverted resonance** · 500/10.24 = 48.828125 Hz. Negative polarity, filter lag omitted
+- **LED bank** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 4 × 0.625 + signed and plain tracks + 1.1 = 3.663 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator feed drop** · I/1000 × 101 = 2.2614 V. At +1% R. Separate instance stress uses this drop with 99 Ω for a conservative power check
+- **Regulator input margin** · 11.3 − I/1000 × 101 − 7 = 2.0386 V. Check remaining headroom against rail sag, hot protection and dropout
+- **Regulator input** · 6.5 + 3 × 1.13 + timed and socket loads = 22.39 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 30.8982 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 50.6325 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 4 + 3 × 7 + 8 × 1 + 0.05 × 2 = 53.1 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 100.593 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 63.1 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = -4.593 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 1.9643 W. Rail input including protection. Excludes shorts and inrush
+
+### P047-B
+
+Pluck a sustained low string, hold TOUCH partway through the note, then release before the next pluck.
+
+Patch PLUCK, EXC and a long gate to TOUCH. Set LENGTH high, ease LOSS down and raise PICK. Let a note ring, hold TOUCH for several returns, pluck once more while held, then release. Follow the last packet on RAW and the fading colour on STRING.
+
+Patch PLUCK, EXC and a long gate to TOUCH. Set LENGTH high, ease LOSS down and raise PICK. Let a note ring, hold TOUCH for several returns, pluck once more while held, then release. Follow the last packet on RAW and the fading colour on STRING.
+
+[Compact · 9 HP](/prototype-data/P047-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P047-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P047-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P047-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P047-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P047-B-Play-plugged.svg) · [Cutouts](/prototype-data/P047-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P047-B-Play-print.svg)
+
+Preferred front · Compact. 231 proposed fitted parts. [Expanded CSV](/prototype-data/P047-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P047-B.json)
+
+- **Protect the rack and derive references** · ±12 V in, assume ±11.3 V after protection. Keep 5V logic apart from ±REF.
+- **Read gestures and external sources** · Empty inputs return to zero. Up and clockwise increase. Preserve bipolar centre marks.
+- **Isolate the listening taps** · Local unity feedback before 1.5 kΩ. Patch each output independently.
+- **Window the pick** · A fresh pluck while touched remains audible once. The damping cell sits outside the injection branch.
+- **Clock, delay and spectral return** · TOUCH raises a second feedback EC to about 2.5 V. Stored charge still exits. Release restores the previous loop factor.
+
+[Compare P047-B with the other versions](/docs/prototype/p047/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Contact damping is worth tracing separately as a bounded exit from ringing.
+
+**Risk** · A delayed packet survives damping and restarts the note.
+
+**Cable path** · Fit the lower row (EXC, TOUCH, RAW) first, then the upper (PLUCK, L-CV, STRING). Drop the leads below the strokes. A straight Ø4 cord beside the nearest lower Ø10 plug leaves -0.136 mm in projection. Bring the cord forward over the boot and check the bend with real leads.
+
+**Next rehearsal** · Adjust BURST while scrubbing PICK beside the patched leads. With LENGTH still on its mark, trace TOUCH and release after several returns. Reject a revived note or a reach that grazes the clock control.
+
+#### P047-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, 5V, CREF<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF 5V CREF<small>power</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LENGTH, LOSS, BRIGHT, L-CV<small>buffered DC</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PICK, BURST<small>buffered DC</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PLUCK<small>5 V logic</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>EXC<small>audio</small></span><span><strong>excite</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>body</strong><small>engine · mixed</small></span><span>STRING, RAW<small>audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TOUCH<small>5 V logic</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>excite</strong><small>engine · mixed</small></span><span>burst, pickGain<small>audio and gain commands</small></span><span><strong>body</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | power |
+| rack.5V | hands.5V | 5V | power |
+| rack.CREF | hands.CREF | CREF | power |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF 5V CREF | excite.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| rack.VCC VEE GND ±REF 5V CREF | body.VCC VEE GND ±REF 5V CREF | VCC VEE GND ±REF 5V CREF | power |
+| hands.LENGTH | body.LENGTH | LENGTH | buffered DC |
+| hands.LOSS | body.LOSS | LOSS | buffered DC |
+| hands.BRIGHT | body.BRIGHT | BRIGHT | buffered DC |
+| hands.L-CV | body.L-CV | L-CV | buffered DC |
+| hands.PICK | excite.PICK | PICK | buffered DC |
+| hands.BURST | excite.BURST | BURST | buffered DC |
+| hands.PLUCK | excite.PLUCK | PLUCK | 5 V logic |
+| hands.EXC | excite.EXC | EXC | audio |
+| body.STRING | send.STRING | STRING | audio |
+| body.RAW | send.RAW | RAW | audio |
+| hands.TOUCH | body.TOUCH | TOUCH | 5 V logic |
+| excite.burst, pickGain | body.burst, pickGain | burst, pickGain | audio and gain commands |
+
+#### P047-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Open injection** · (−10/100) × (−51/51) × (−10/20) = -0.05 V/V. Per input, G = 1, ideal switch, ignore compensation poles
+- **Noise alone** · 2500 × 0.05 = 125 mV peak. Full PICK, empty line, ideal switch
+- **Loaded injection** · 125 / (1 + 350 × (1/51000 + 1/1000000)) = 124.104863 mV peak. Full PICK, noise alone, assumed switch resistance
+- **Coherent overlap** · 375 / (1 − loop) = 990.822977 mV peak. Full pick plus EXC, ideal linear estimate exceeds screening target
+- **Reduced overlap** · 375 G(40/51) / (1 − loop) = 64.215806 mV peak. 3 V PICK, ideal switch, steady coherent stress scenario
+- **First packet** · 1024/(2 × 50000) = 0.01024 s. 50 kHz per phase before group delay
+- **Worst nominal recirculation** · 10^(4/20) × 20/51 = 0.621527 V/V. Both branches coherent, unity loss cell and +4 dB insertion
+- **Extra attenuation** · −2500/33 = -75.757576 dB. Held at 5 V before divide by two
+- **LED bank** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference source** · 4 × 0.625 + signed and plain tracks + 1.1 = 3.663 mA. −20% tracks, inversion and 1 mA auxiliary reserve, verify source and sink
+- **Regulator feed drop** · I/1000 × 101 = 2.2109 V. At +1% R. Separate instance stress uses this drop with 99 Ω for a conservative power check
+- **Regulator input margin** · 11.3 − I/1000 × 101 − 7 = 2.0891 V. Check remaining headroom against rail sag, hot protection and dropout
+- **Regulator input** · 6.5 + 3 × 1.13 + timed and socket loads = 21.89 mA. Includes 6.5 mA regulator and divider reserve. Noise 5, delay and clock group 6, monostables 1 each and switch 0.5 are allocations
+- **Regulator rise ceiling** · 12 × regulator input in A × 115 = 30.2082 °C. Overestimate using full rail input and provisional 115 °C/W
+- **Regulator feed loss** · (I/1000)² × 101 × 1000 = 48.3964 mW. 100 Ω +1%, screen against 80 mW
+- **Analog IC allocation** · 6 × 4 + 3 × 7 + 8 × 1 + 0.05 × 1 = 53.05 mA. Per rail, counting parked channels. Control current and output loads separate
+- **Positive rail** · Analog + 1 per comparator package + regulator + lamps + REF load + 1.2 + 8 = 99.043 mA. 8 mA for EC, tail, signal networks and nominal loads, verify at extremes
+- **Negative rail** · Analog + 10 = 63.05 mA. 10 mA for inversion, signed tracks, tail and signal currents
+- **Hot hold margin** · 96 − max(rail estimates) = -3.043 mA. Negative means fail at the 80% screen. Even positive margins need hot-load qualification
+- **Rack heat allocation** · 12 × (I+ + &#124;I−&#124;)/1000 = 1.9451 W. Rail input including protection. Excludes shorts and inrush

@@ -1,0 +1,549 @@
+---
+title: "P101 · Relay"
+description: "Send a snare to WAIT3 and HIT to the bass envelope. Leave the other cues empty."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P022 · Downbeat Request](/docs/prototype/p022/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P101-Core
+
+Send a snare to WAIT3 and HIT to the bass envelope. Leave the other cues empty.
+
+Send CV to filter cutoff and HIT to the filter envelope. Leave NEXT empty and patch only WAIT3 in the cue bank. Hold the drummer’s gate high before stage 3. Count four more clocks with V3 lit. Let the gate fall and strike again. Listen for one new attack as V4 lights.
+
+Lead with this one for a duet. Unlike Guest List it can prolong the current sound indefinitely. A high level mistaken for a fresh edge would erase the pause.
+
+[Compact · 12 HP](/prototype-data/P101-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P101-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P101-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P101-Core-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P101-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P101-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P101-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P101-Core-Play-print.svg)
+
+Preferred front · Compact. 248 proposed fitted parts. [Expanded CSV](/prototype-data/P101-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P101-Core.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Interrupt the five live pitches with a cue or a manual override.
+- **Transfer the active signal** · Play each reserved lane in order. SEL drives CV and each played arrival generates one HIT.
+- **Isolate cables** · CV, HIT
+
+[Compare P101-Core with the other versions](/docs/prototype/p101/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Waiting for a fresh hit lets the drummer hold a melody open.
+
+**Risk** · A high cue already in flight releases the bass on arrival.
+
+**Cable path** · Find NEXT between RST and HIT below the centre cue. Bring the override in from below to keep the five voltage marks visible.
+
+**Next rehearsal** · Override run. Patch a trigger to NEXT. Fill WAIT2 and WAIT4, then patch WAIT3 between them. Keep WAIT3 low. Clock to 2 and pulse WAIT2 to reach 3. Sweep V3 and pulse NEXT with the other hand. V4 should light with one new HIT. Reject a masked V2 or V4 mark or a snag on WAIT3.
+
+Separate hold run. Reset, unplug NEXT and leave only WAIT3 patched in the bank. Hold WAIT3 high before entering 3. V3 must stay lit through four more clocks. Drop WAIT3 low, then raise it again. Only then should V4 light with one new HIT.
+
+#### P101-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>buck input</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V reference for events or gain</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>CV, HIT<small>buffered audio, voltage or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>GPIO0 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>RST<small>GPIO1 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1<small>GPIO2 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L2<small>GPIO3 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L3<small>GPIO4 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L4<small>GPIO5 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L5<small>GPIO6 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>V wipers<small>unipolar level</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL1<small>GPIO7 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL2<small>GPIO8 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL3<small>GPIO9 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL4<small>GPIO10 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL5<small>GPIO11 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT1<small>GPIO12 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P1<small>GPIO13 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT2<small>GPIO14 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P2<small>GPIO15 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT3<small>GPIO16 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P3<small>GPIO17 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT4<small>GPIO18 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P4<small>GPIO19 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT5<small>GPIO20 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P5<small>GPIO21 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>NEXT<small>GPIO22 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT<small>GPIO23 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | buck input |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| hand +REF | route +REF | +REF | 5 V reference for events or gain |
+| route CV, HIT | out CV, HIT | CV, HIT | buffered audio, voltage or event |
+| sense CLK | time CLK | CLK | GPIO0 conditioned logic |
+| sense RST | time RST | RST | GPIO1 conditioned logic |
+| time L1 | hand L1 | L1 | GPIO2 step LED drive |
+| time L2 | hand L2 | L2 | GPIO3 step LED drive |
+| time L3 | hand L3 | L3 | GPIO4 step LED drive |
+| time L4 | hand L4 | L4 | GPIO5 step LED drive |
+| time L5 | hand L5 | L5 | GPIO6 step LED drive |
+| hand V wipers | route V wipers | V wipers | unipolar level |
+| time SEL1 | route SEL1 | SEL1 | GPIO7 3V2 switch command |
+| time SEL2 | route SEL2 | SEL2 | GPIO8 3V2 switch command |
+| time SEL3 | route SEL3 | SEL3 | GPIO9 3V2 switch command |
+| time SEL4 | route SEL4 | SEL4 | GPIO10 3V2 switch command |
+| time SEL5 | route SEL5 | SEL5 | GPIO11 3V2 switch command |
+| sense WAIT1 | time WAIT1 | WAIT1 | GPIO12 conditioned logic |
+| sense P1 | time P1 | P1 | GPIO13 open collector high means inserted |
+| sense WAIT2 | time WAIT2 | WAIT2 | GPIO14 conditioned logic |
+| sense P2 | time P2 | P2 | GPIO15 open collector high means inserted |
+| sense WAIT3 | time WAIT3 | WAIT3 | GPIO16 conditioned logic |
+| sense P3 | time P3 | P3 | GPIO17 open collector high means inserted |
+| sense WAIT4 | time WAIT4 | WAIT4 | GPIO18 conditioned logic |
+| sense P4 | time P4 | P4 | GPIO19 open collector high means inserted |
+| sense WAIT5 | time WAIT5 | WAIT5 | GPIO20 conditioned logic |
+| sense P5 | time P5 | P5 | GPIO21 open collector high means inserted |
+| sense NEXT | time NEXT | NEXT | GPIO22 conditioned logic |
+| time HIT | route HIT | HIT | GPIO23 3V2 switch command |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P101-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Lowest midpoint in switch model** · 2.5 × 1M/(1M+3000+210) = 2.4920006778241843 V. 12 kΩ full track, 210 Ω switch
+- **Positive rail** · 1 × 6 + 2 × 0.05 + 0 × 6 + 2 + 19.6 + 23 + 7 + 6 = 63.7 mA. allocation, no faults
+- **Negative magnitude** · 1 × 6 + 2 × 0.05 + 0 × 6 + 2 = 8.1 mA. allocation, no faults
+- **Hot single short margin** · 96 − 63.700 − 12/1.485 = 24.219 mA. positive rail, 80% of provisional 50 °C hold
+- **Output fault** · 24² / 1485 = 0.38788 W. opposed ±12 V, minimum resistance
+- **HIT loaded tip** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ
+- **CV split driver** · 5 × (1 + 1.5/100) = 5.074999999999999 V. driver for nominal tip at 100 kΩ, compare 11.3 V rails
+- **Distinct HIT spacing** · 2 + 1 + 0.2 = 3.2 ms. playback interval includes pulse, receiver low and guard
+- **Maximum playback delay** · 3 × 3.2 = 9.6 ms. three pending starts after servicing any due arrival
+- **Sustained playback** · 1000 / 3.2 = 312.5 Hz. upper service rate, burst envelope also applies
+- **Guaranteed four-request span** · 4 × 3.2 = 12.8 ms. at most four winning words per rolling half-open interval
+- **Occupied pilot leakage limit** · (4.75−1.8)/1.01 = 2.921 µA. 1 MΩ pull, worst high threshold allowance
+
+### P101-A
+
+Hold a second voice open with PARK while the drummer delays the third note.
+
+Drive a second voice’s gate from PARK. Plug WAIT3 and WAIT4, clock into three and raise V3 slowly. Cue four, then five. Listen for one continuous second voice through both waits, ending on five.
+
+Keep A for sustained harmony. Core’s short HIT cannot hold that voice. Watch for a false release when two occupied lanes touch.
+
+[Compact · 12 HP](/prototype-data/P101-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P101-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P101-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P101-A-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P101-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P101-A-Play-plugged.svg) · [Cutouts](/prototype-data/P101-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P101-A-Play-print.svg)
+
+Preferred front · Compact. 252 proposed fitted parts. [Expanded CSV](/prototype-data/P101-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P101-A.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Interrupt the five live pitches with a cue or a manual override.
+- **Transfer the active signal** · Play each reserved lane in order. SEL drives CV and each played arrival generates one HIT.
+- **Isolate cables** · CV, HIT, PARK
+
+[Compare P101-A with the other versions](/docs/prototype/p101/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A parked harmony depends on distinguishing a plug from an idle cue.
+
+**Risk** · Patched low can look like the empty normal, or two patched neighbours can notch PARK.
+
+**Cable path** · PARK finishes the lower row after CV. Feed the adjacent waits down through the stagger and take the long gate out to the right.
+
+**Next rehearsal** · Fill WAIT2 and WAIT4, add WAIT3 between them. Sweep V3 and pulse NEXT with the other hand. Reject if a cue masks V2 or V4, or a finger catches WAIT3. Leave PARK patched at the far end and check for a gate gap on 3 → 4.
+
+#### P101-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>buck input</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V reference for events or gain</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>CV, HIT, PARK<small>buffered audio, voltage or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>GPIO0 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>RST<small>GPIO1 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1<small>GPIO2 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L2<small>GPIO3 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L3<small>GPIO4 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L4<small>GPIO5 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L5<small>GPIO6 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>V wipers<small>unipolar level</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL1<small>GPIO7 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL2<small>GPIO8 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL3<small>GPIO9 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL4<small>GPIO10 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL5<small>GPIO11 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT1<small>GPIO12 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P1<small>GPIO13 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT2<small>GPIO14 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P2<small>GPIO15 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT3<small>GPIO16 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P3<small>GPIO17 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT4<small>GPIO18 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P4<small>GPIO19 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT5<small>GPIO20 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P5<small>GPIO21 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>NEXT<small>GPIO22 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT<small>GPIO23 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>PARK<small>GPIO24 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | buck input |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| hand +REF | route +REF | +REF | 5 V reference for events or gain |
+| route CV, HIT, PARK | out CV, HIT, PARK | CV, HIT, PARK | buffered audio, voltage or event |
+| sense CLK | time CLK | CLK | GPIO0 conditioned logic |
+| sense RST | time RST | RST | GPIO1 conditioned logic |
+| time L1 | hand L1 | L1 | GPIO2 step LED drive |
+| time L2 | hand L2 | L2 | GPIO3 step LED drive |
+| time L3 | hand L3 | L3 | GPIO4 step LED drive |
+| time L4 | hand L4 | L4 | GPIO5 step LED drive |
+| time L5 | hand L5 | L5 | GPIO6 step LED drive |
+| hand V wipers | route V wipers | V wipers | unipolar level |
+| time SEL1 | route SEL1 | SEL1 | GPIO7 3V2 switch command |
+| time SEL2 | route SEL2 | SEL2 | GPIO8 3V2 switch command |
+| time SEL3 | route SEL3 | SEL3 | GPIO9 3V2 switch command |
+| time SEL4 | route SEL4 | SEL4 | GPIO10 3V2 switch command |
+| time SEL5 | route SEL5 | SEL5 | GPIO11 3V2 switch command |
+| sense WAIT1 | time WAIT1 | WAIT1 | GPIO12 conditioned logic |
+| sense P1 | time P1 | P1 | GPIO13 open collector high means inserted |
+| sense WAIT2 | time WAIT2 | WAIT2 | GPIO14 conditioned logic |
+| sense P2 | time P2 | P2 | GPIO15 open collector high means inserted |
+| sense WAIT3 | time WAIT3 | WAIT3 | GPIO16 conditioned logic |
+| sense P3 | time P3 | P3 | GPIO17 open collector high means inserted |
+| sense WAIT4 | time WAIT4 | WAIT4 | GPIO18 conditioned logic |
+| sense P4 | time P4 | P4 | GPIO19 open collector high means inserted |
+| sense WAIT5 | time WAIT5 | WAIT5 | GPIO20 conditioned logic |
+| sense P5 | time P5 | P5 | GPIO21 open collector high means inserted |
+| sense NEXT | time NEXT | NEXT | GPIO22 conditioned logic |
+| time HIT | route HIT | HIT | GPIO23 3V2 switch command |
+| time PARK | route PARK | PARK | GPIO24 3V2 switch command |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P101-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loaded PARK** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. steady, 100 kΩ cable load
+- **Positive rail** · 1 × 6 + 2 × 0.05 + 0 × 6 + 2 + 19.6 + 23 + 7 + 6 = 63.7 mA. allocation, no faults
+- **Negative magnitude** · 1 × 6 + 2 × 0.05 + 0 × 6 + 2 = 8.1 mA. allocation, no faults
+- **Hot single short margin** · 96 − 63.700 − 12/1.485 = 24.219 mA. positive rail, 80% of provisional 50 °C hold
+- **Output fault** · 24² / 1485 = 0.38788 W. opposed ±12 V, minimum resistance
+- **HIT loaded tip** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ
+- **CV split driver** · 5 × (1 + 1.5/100) = 5.074999999999999 V. driver for nominal tip at 100 kΩ, compare 11.3 V rails
+- **PARK loaded tip** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ
+- **Distinct HIT spacing** · 2 + 1 + 0.2 = 3.2 ms. playback interval includes pulse, receiver low and guard
+- **Maximum playback delay** · 3 × 3.2 = 9.6 ms. three pending starts after servicing any due arrival
+- **Sustained playback** · 1000 / 3.2 = 312.5 Hz. upper service rate, burst envelope also applies
+- **Guaranteed four-request span** · 4 × 3.2 = 12.8 ms. at most four winning words per rolling half-open interval
+- **Occupied pilot leakage limit** · (4.75−1.8)/1.01 = 2.921 µA. 1 MΩ pull, worst high threshold allowance
+
+### P101-B
+
+Make an absent snare cost exactly three beats with LIMIT. Try changing the deadline mid-note.
+
+Clock a bass line and plug a silent lead into WAIT3. Aim LIMIT at 3 and let it settle before arrival. Turn it to 8 while V3 sounds. Count three further clock rises this time and eight on the next visit.
+
+Keep B for a drummer who sometimes leaves space. Core would wait forever. A stopped CLK also stops the deadline, so keep NEXT within reach. The eight numbers are provisional. Release the knob to read them and count clock rises to check the setting.
+
+[Compact · 12 HP](/prototype-data/P101-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P101-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P101-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P101-B-Compact-print.svg)
+
+[Play · 18 HP](/prototype-data/P101-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P101-B-Play-plugged.svg) · [Cutouts](/prototype-data/P101-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P101-B-Play-print.svg)
+
+Preferred front · Compact. 251 proposed fitted parts. [Expanded CSV](/prototype-data/P101-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P101-B.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · One decision per qualified 20 µs word. Queue whole arrivals in order, with up to three pending. Space playback starts by at least 3.2 ms.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Interrupt the five live pitches with a cue or a manual override.
+- **Transfer the active signal** · Play each reserved lane in order. SEL drives CV and each played arrival generates one HIT.
+- **Isolate cables** · CV, HIT
+
+[Compare P101-B with the other versions](/docs/prototype/p101/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A deadline rescues stalls but needs a winner on a simultaneous cue.
+
+**Risk** · Timeout and cue together consume two positions.
+
+**Cable path** · Set LIMIT above V3 and approach it over the top. Route the clock below the waits and leave the centre free for NEXT.
+
+**Next rehearsal** · Fill WAIT2 and WAIT4, add WAIT3 between them. Sweep V3 and pulse NEXT with the other hand. Reject if a cue masks V2 or V4, or a finger catches WAIT3. Repeat with a cue on the last count. Demand one HIT, then test the setting by counting clocks with no cue.
+
+#### P101-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>buck input</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>track or logic supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V reference for events or gain</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>CV, HIT<small>buffered audio, voltage or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>GPIO0 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>RST<small>GPIO1 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1<small>GPIO2 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L2<small>GPIO3 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L3<small>GPIO4 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L4<small>GPIO5 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L5<small>GPIO6 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>V wipers<small>unipolar level</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL1<small>GPIO7 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL2<small>GPIO8 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL3<small>GPIO9 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL4<small>GPIO10 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SEL5<small>GPIO11 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT1<small>GPIO12 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P1<small>GPIO13 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT2<small>GPIO14 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P2<small>GPIO15 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT3<small>GPIO16 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P3<small>GPIO17 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT4<small>GPIO18 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P4<small>GPIO19 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>WAIT5<small>GPIO20 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>P5<small>GPIO21 open collector high means inserted</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>NEXT<small>GPIO22 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT<small>GPIO23 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>LIMIT<small>GPIO40 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | buck input |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | track or logic supply |
+| hand +REF | route +REF | +REF | 5 V reference for events or gain |
+| route CV, HIT | out CV, HIT | CV, HIT | buffered audio, voltage or event |
+| sense CLK | time CLK | CLK | GPIO0 conditioned logic |
+| sense RST | time RST | RST | GPIO1 conditioned logic |
+| time L1 | hand L1 | L1 | GPIO2 step LED drive |
+| time L2 | hand L2 | L2 | GPIO3 step LED drive |
+| time L3 | hand L3 | L3 | GPIO4 step LED drive |
+| time L4 | hand L4 | L4 | GPIO5 step LED drive |
+| time L5 | hand L5 | L5 | GPIO6 step LED drive |
+| hand V wipers | route V wipers | V wipers | unipolar level |
+| time SEL1 | route SEL1 | SEL1 | GPIO7 3V2 switch command |
+| time SEL2 | route SEL2 | SEL2 | GPIO8 3V2 switch command |
+| time SEL3 | route SEL3 | SEL3 | GPIO9 3V2 switch command |
+| time SEL4 | route SEL4 | SEL4 | GPIO10 3V2 switch command |
+| time SEL5 | route SEL5 | SEL5 | GPIO11 3V2 switch command |
+| sense WAIT1 | time WAIT1 | WAIT1 | GPIO12 conditioned logic |
+| sense P1 | time P1 | P1 | GPIO13 open collector high means inserted |
+| sense WAIT2 | time WAIT2 | WAIT2 | GPIO14 conditioned logic |
+| sense P2 | time P2 | P2 | GPIO15 open collector high means inserted |
+| sense WAIT3 | time WAIT3 | WAIT3 | GPIO16 conditioned logic |
+| sense P3 | time P3 | P3 | GPIO17 open collector high means inserted |
+| sense WAIT4 | time WAIT4 | WAIT4 | GPIO18 conditioned logic |
+| sense P4 | time P4 | P4 | GPIO19 open collector high means inserted |
+| sense WAIT5 | time WAIT5 | WAIT5 | GPIO20 conditioned logic |
+| sense P5 | time P5 | P5 | GPIO21 open collector high means inserted |
+| sense NEXT | time NEXT | NEXT | GPIO22 conditioned logic |
+| time HIT | route HIT | HIT | GPIO23 3V2 switch command |
+| hand LIMIT | time LIMIT | LIMIT | GPIO40 filtered ADC |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P101-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Longest wait at 120 BPM** · 8 × 60/120 = 4 s. one master rise per beat, clock continues
+- **Positive rail** · 1 × 6 + 2 × 0.05 + 0 × 6 + 2 + 19.6 + 23 + 7 + 6 = 63.7 mA. allocation, no faults
+- **Negative magnitude** · 1 × 6 + 2 × 0.05 + 0 × 6 + 2 = 8.1 mA. allocation, no faults
+- **Hot single short margin** · 96 − 63.700 − 12/1.485 = 24.219 mA. positive rail, 80% of provisional 50 °C hold
+- **Output fault** · 24² / 1485 = 0.38788 W. opposed ±12 V, minimum resistance
+- **HIT loaded tip** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ
+- **CV split driver** · 5 × (1 + 1.5/100) = 5.074999999999999 V. driver for nominal tip at 100 kΩ, compare 11.3 V rails
+- **Distinct HIT spacing** · 2 + 1 + 0.2 = 3.2 ms. playback interval includes pulse, receiver low and guard
+- **Maximum playback delay** · 3 × 3.2 = 9.6 ms. three pending starts after servicing any due arrival
+- **Sustained playback** · 1000 / 3.2 = 312.5 Hz. upper service rate, burst envelope also applies
+- **Guaranteed four-request span** · 4 × 3.2 = 12.8 ms. at most four winning words per rolling half-open interval
+- **Occupied pilot leakage limit** · (4.75−1.8)/1.01 = 2.921 µA. 1 MΩ pull, worst high threshold allowance

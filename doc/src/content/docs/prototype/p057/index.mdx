@@ -1,0 +1,300 @@
+---
+title: "P057 · Spring Return"
+description: "Strike TRIG with PUSH grounded and listen to the bend settle. Introduce a slow PUSH and turn FORCE through zero."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P071 · Returning Drift](/docs/prototype/p071/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P057-Core
+
+Strike TRIG with PUSH grounded and listen to the bend settle. Introduce a slow PUSH and turn FORCE through zero.
+
+Send POS through a small attenuator to pitch and VEL to filter cutoff. Strike TRIG with modest KICK, DRAG low and DAMP halfway. Add a slow triangle to PUSH. Bring FORCE back to its click as the other hand raises DAMP.
+
+Shortlist the unassisted return first. Use small excursions to separate damping from clipping.
+
+[Compact · 8 HP](/prototype-data/P057-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P057-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P057-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P057-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P057-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P057-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P057-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P057-Core-Play-print.svg)
+
+Preferred front · Compact. 182 proposed fitted parts. [Expanded CSV](/prototype-data/P057-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P057-Core.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition KICK, RATE, DAMP, DRAG, FORCE, TRIG, PUSH** · Switched zero normals and isolated sensing
+- **Convert a kick and continuous push into displacement and velocity** · Velocity advances position. Position pulls velocity back. DAMP multiplies all velocity and DRAG multiplies the portion above a diode drop. KICK charges velocity directly. No external hold. A new strike adds velocity to the present motion.
+- **Qualify RUN, STOP and strike** · Rising TRIG launches a nominal 262 µs impulse. Use ≥1 ms high and ≥20 ms between edges. Ignore new strikes during the one-shot.
+- **Drive POS, VEL** · No output normals
+
+[Compare P057-Core with the other versions](/docs/prototype/p057/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Pitch overshoot and its speed let the same tap play two voices.
+
+**Risk** · Offset and weak damping can hide the return to tune.
+
+**Cable path** · Read each row left to right. Inputs TRIG → PUSH sit above outputs POS → VEL. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+
+**Next rehearsal** · Leave PUSH and both outputs patched. Follow FORCE through centre with DAMP moving and RATE still. Ground PUSH and tap again. Reject a missed click, a tugged patch or three equal or growing positive peaks at half DAMP.
+
+#### P057-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN, STOP and strike<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>KICK, RATE, GND, DAMP, DRAG, GND, FORCE, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PUSH, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>POS, VEL, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.RUN, STOP and strike | path.RUN, STOP and strike | RUN, STOP and strike | logic enable |
+| hands.KICK | path.KICK | KICK | buffered setting |
+| hands.RATE | path.RATE | RATE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.DAMP | path.DAMP | DAMP | buffered setting |
+| hands.DRAG | path.DRAG | DRAG | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.FORCE | path.FORCE | FORCE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.TRIG | time.TRIG | TRIG | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| hands.PUSH | path.PUSH | PUSH | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| path.POS | send.POS | POS | slow CV |
+| path.VEL | send.VEL | VEL | slow CV |
+| path.GND | send.GND | GND | slow CV |
+
+#### P057-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Successive peak ratio** · exp(−π × 0.35 / √(1−0.175²)) = 0.327328 ratio. Linear loss only, small signal
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 3.414 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 5 × 1 + 1 × 5 + 3 × 6 + 2 × 0.05 = 46.1 mA. Per package, in order. OPA4197IPWR, OPA4196ID, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 1 + 0.54 × 0 = 11.13 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 105.119 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 79.774 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 58.1 mA. Signal reserve and inverted reference. Fault currents separate
+
+### P057-A
+
+Stop a bend at its highest point with BRAKE, hold it across a note, then release.
+
+Route POS to filter pitch and VEL to a scope. Feed a slow PUSH and trigger a bend. Hold BRAKE near the top for a beat. Centre FORCE while raising DAMP, then let go. Listen for a return from the held pitch.
+
+Keep for suspended accents after verifying leakage over a long hold and the short-pulse release case.
+
+[Compact · 8 HP](/prototype-data/P057-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P057-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P057-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P057-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P057-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P057-A-Play-plugged.svg) · [Cutouts](/prototype-data/P057-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P057-A-Play-print.svg)
+
+Preferred front · Compact. 190 proposed fitted parts. [Expanded CSV](/prototype-data/P057-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P057-A.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition KICK, RATE, DAMP, DRAG, FORCE, TRIG, PUSH, BRAKE** · Switched zero normals and isolated sensing
+- **Convert a kick and continuous push into displacement and velocity** · Velocity advances position. Position pulls velocity back. DAMP multiplies all velocity and DRAG multiplies the portion above a diode drop. KICK charges velocity directly. BRAKE diverts both currents and shunts only velocity. The strike timer runs through a hold. Releasing mid-pulse passes its remaining fraction.
+- **Qualify RUN, STOP and strike** · Rising TRIG launches a nominal 262 µs impulse. Use ≥1 ms high and ≥20 ms between edges. Ignore new strikes during the one-shot.
+- **Drive POS, VEL** · No output normals
+
+[Compare P057-A with the other versions](/docs/prototype/p057/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Stopping momentum could feel like losing the note if the held position drifts.
+
+**Risk** · Residual velocity or a late fragment of a strike can jump the pitch on release.
+
+**Cable path** · Read each row left to right. Inputs TRIG → PUSH → BRAKE sit above outputs POS → VEL. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+
+**Next rehearsal** · Patch BRAKE between sustained notes and keep the PUSH and VEL leads in place. Reach FORCE and DAMP together without brushing RATE. Strike during the hold and release well after the pulse. Reject drift, residual VEL or a fresh kick.
+
+#### P057-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN, STOP and strike, brake override<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>KICK, RATE, GND, DAMP, DRAG, GND, FORCE, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, BRAKE, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PUSH, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>POS, VEL, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| time.RUN, STOP and strike, brake override | path.RUN, STOP and strike, brake override | RUN, STOP and strike, brake override | logic enable |
+| hands.KICK | path.KICK | KICK | buffered setting |
+| hands.RATE | path.RATE | RATE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.DAMP | path.DAMP | DAMP | buffered setting |
+| hands.DRAG | path.DRAG | DRAG | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.FORCE | path.FORCE | FORCE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.TRIG | time.TRIG | TRIG | 0/5 V |
+| hands.BRAKE | time.BRAKE | BRAKE | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| hands.PUSH | path.PUSH | PUSH | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| path.POS | send.POS | POS | slow CV |
+| path.VEL | send.VEL | VEL | slow CV |
+| path.GND | send.GND | GND | slow CV |
+
+#### P057-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Residual velocity** · 5 exp(−10 / 1.05) = 0.000365 V. 5 V initial, 1.05 ms discharge time constant
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 3.414 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 5 × 1 + 1 × 5 + 3 × 6 + 2 × 0.05 = 46.1 mA. Per package, in order. OPA4197IPWR, OPA4196ID, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 2 + 0.54 × 0 = 12.26 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 112.238 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 80.904 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 58.1 mA. Signal reserve and inverted reference. Fault currents separate
+
+### P057-B
+
+Raise WALL through repeated strong kicks. Patch HIT to an accent and compare rebound timing.
+
+Patch HIT to an accent, POS to a short pitch bend and VEL to a scope. Start with a low WALL. Raise KICK until the accent appears, then slide WALL up to move the bounce later.
+
+Reserve for rhythmic collisions. Compare fast hits with slow brushes before treating it as a trigger source.
+
+[Compact · 9 HP](/prototype-data/P057-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P057-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P057-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P057-B-Compact-print.svg)
+
+[Play · 17 HP](/prototype-data/P057-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P057-B-Play-plugged.svg) · [Cutouts](/prototype-data/P057-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P057-B-Play-print.svg)
+
+Preferred front · Compact. 243 proposed fitted parts. [Expanded CSV](/prototype-data/P057-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P057-B.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition KICK, RATE, DAMP, DRAG, FORCE, TRIG, PUSH, WALL** · Switched zero normals and isolated sensing
+- **Convert a kick and continuous push into displacement and velocity** · Velocity advances position. Position pulls velocity back. DAMP multiplies all velocity and DRAG multiplies the portion above a diode drop. KICK charges velocity directly. HIT starts on the rising conjunction of contact and qualified approach. Require VEL above 180 mV for reliable pickup. Slow brushes can pass silently. Freeze position, hold the incoming velocity sample and drive VEL toward its negative. Suppress new force during HIT.
+- **Qualify RUN, STOP and strike** · Rising TRIG launches a nominal 262 µs impulse. Use ≥1 ms high and ≥20 ms between edges. Ignore new strikes during the one-shot.
+- **Drive POS, VEL, HIT** · No output normals
+
+[Compare P057-B with the other versions](/docs/prototype/p057/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A movable collision turns an otherwise silent limit into percussion.
+
+**Risk** · A stale inbound decision can cause a false rebound as WALL descends through a turning point.
+
+**Cable path** · Read each row left to right. Inputs TRIG → PUSH sit above outputs POS → VEL → HIT. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+
+**Next rehearsal** · Keep TRIG, PUSH and all three sends patched. Ride WALL against KICK, then centre FORCE while damping without nudging RATE. Reject an obscured HIT, a second accent on recession or a strong hit without a velocity reversal.
+
+#### P057-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>collision, inbound<small>0/5 V thresholds</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN, STOP and strike, HIT<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>KICK, RATE, GND, DAMP, DRAG, GND, FORCE, WALL, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PUSH, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>POS, VEL, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>HIT, GND<small>logic pulse or level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.collision, inbound | time.collision, inbound | collision, inbound | 0/5 V thresholds |
+| time.RUN, STOP and strike, HIT | path.RUN, STOP and strike, HIT | RUN, STOP and strike, HIT | logic enable |
+| hands.KICK | path.KICK | KICK | buffered setting |
+| hands.RATE | path.RATE | RATE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.DAMP | path.DAMP | DAMP | buffered setting |
+| hands.DRAG | path.DRAG | DRAG | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.FORCE | path.FORCE | FORCE | buffered setting |
+| hands.WALL | path.WALL | WALL | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.TRIG | time.TRIG | TRIG | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| hands.PUSH | path.PUSH | PUSH | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| path.POS | send.POS | POS | slow CV |
+| path.VEL | send.VEL | VEL | slow CV |
+| path.GND | send.GND | GND | slow CV |
+| time.HIT | send.HIT | HIT | logic pulse or level |
+| time.GND | send.GND | GND | logic pulse or level |
+
+#### P057-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Threshold** · 5 / 11 + 1 × 100 / 120 = 1.287879 V. 1 V WALL wiper
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 4.044 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 7 × 1 + 1 × 5 + 3 × 6 + 3 × 0.05 = 48.15 mA. Per package, in order. OPA4197IPWR, OPA4196ID, LM13700MX/NOPB, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 1 + 0.54 × 2 = 12.21 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 111.923 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 86.844 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 60.15 mA. Signal reserve and inverted reference. Fault currents separate

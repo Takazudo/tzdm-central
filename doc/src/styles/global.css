@@ -12,6 +12,7 @@
 /* ADR-015: the package's unlayered styles, imported after the zudo-doc CSS. */
 @import "@takazudo/zudo-circuit-doc/styles.css";
 @import "./playground.css";
+@import "./prototype.css";
 
 /* Override design-token custom properties from the package theme here. */
 :root {
@@ -205,4 +206,38 @@
 .pv-stage[data-off~="screen"] [data-layer="screen"],
 .pv-stage[data-off~="screw"] [data-layer="screw"] {
   display: none;
+}
+
+/* Server-rendered signal bundles. Keep full terminal names in the table below. */
+.prototype-signal {
+  display: grid;
+  grid-template-columns: 26% 1fr 26%;
+  align-items: stretch;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+  margin-block: 0.75rem;
+}
+.prototype-signal > span {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: 0.5rem;
+}
+.prototype-signal small { color: var(--zd-muted); font-size: 0.875rem; }
+.prototype-signal > span:first-child,
+.prototype-signal > span:last-child {
+  border: 1px solid color-mix(in oklab, var(--zd-muted) 65%, transparent);
+  border-radius: 0.375rem;
+}
+.prototype-signal > span:nth-child(2) { padding-inline: 0; }
+.prototype-signal > span:nth-child(2)::after {
+  content: "";
+  display: block;
+  height: 0.75rem;
+  margin-top: 0.25rem;
+  background: var(--zd-accent);
+  clip-path: polygon(0 44%, calc(100% - 10px) 44%, calc(100% - 10px) 0, 100% 50%,
+                     calc(100% - 10px) 100%, calc(100% - 10px) 56%, 0 56%);
 }

@@ -1,0 +1,309 @@
+---
+title: "P006 · Sorted Arpeggio"
+description: "Cross the outer notes while a four-hit climb is playing. The ear should follow the original chord to the top before the new order appears."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P106 · Rank](/docs/prototype/p106/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P006-Core
+
+Cross the outer notes while a four-hit climb is playing. The ear should follow the original chord to the top before the new order appears.
+
+Leave the two settings alone. Slide NOTE2 above NOTE3 near the upper stops, then glance at their red lamps. They follow the live settings while the sounding chord stays captured.
+
+Start here for a one-handed chord rewrite. A second melody would obscure the moment the new chord takes over.
+
+[Compact · 9 HP](/prototype-data/P006-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P006-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P006-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P006-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P006-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P006-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P006-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P006-Core-Play-print.svg)
+
+Preferred front · Compact. 200 proposed fitted parts. [Expanded CSV](/prototype-data/P006-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P006-Core.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read SPAN, DESC, NOTE1, NOTE2, NOTE3, NOTE4, CLK, RESET** · Ground empty tips, sense movements and drive integral lamps
+- **Freeze and sort** · 20…250 ms per beat for the drift study. On beat one break all reads, set sources for 20 µs, track all four for 2 ms then wait 0.5 ms. Scan and order by 3.1 ms. Make the new selection at 3.2 ms on every clock, after a 10 µs break. At 5.2 ms pulse HIT and any TOP for 2 ms.
+- **Rank four held notes** · Leave SPAN full. With NOTE1…4 at 4, 1, 3, 2 V, the ascending address list is 2,4,3,1. Move NOTE1 to 0.5 V after hit one. The following list is 1,2,4,3. DESC reverses voltage groups while preserving panel order within each tie.
+- **Drive CV, HIT, TOP** · Individually isolate the tips from the internal decision paths
+
+[Compare P006-Core with the other versions](/docs/prototype/p006/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · A four-note pitch contour fits a single sweep and waits for the bar.
+
+**Risk** · Noise can swap two close voices even when the faders are stationary.
+
+**Cable path** · Fit CV, HIT and TOP first. Bring CLK and RESET forward of the three plug bodies, then down. Compact’s closest lower plugs are CV and HIT. At 16.8 mm pitch, Ø10 mm bodies leave 6.8 mm in projection. That spacing alone cannot establish a cable route. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Cross the middle pair with all five leads fitted. Reject a nudged DESC or a mid-lap pitch substitution. Repeat with equal notes and count four HIT pulses. Noise can swap near ties, so check the captured values too.
+
+#### P006-Core signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, SAMPLE, CV1sel, CV2sel, CV3sel, CV4sel<small>3.2 V control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>HELD1…4<small>pre-divider volts</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>switch supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>logic 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DESC<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOTE1, NOTE2, NOTE3, NOTE4<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, TOP<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.STOP, SAMPLE, CV1sel, CV2sel, CV3sel, CV4sel | path.STOP, SAMPLE, CV1sel, CV2sel, CV3sel, CV4sel | STOP, SAMPLE, CV1sel, CV2sel, CV3sel, CV4sel | 3.2 V control |
+| path.HELD1…4 | time.HELD1…4 | HELD1…4 | pre-divider volts |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| time.3V2 | hands.3V2 | 3V2 | switch supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.DESC | time.DESC | DESC | contact |
+| hands.NOTE1 | path.NOTE1 | NOTE1 | buffered volts |
+| hands.NOTE2 | path.NOTE2 | NOTE2 | buffered volts |
+| hands.NOTE3 | path.NOTE3 | NOTE3 | buffered volts |
+| hands.NOTE4 | path.NOTE4 | NOTE4 | buffered volts |
+| path.CV | send.CV | CV | analog volts |
+| time.HIT | send.HIT | HIT | logic level |
+| time.TOP | send.TOP | TOP | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P006-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Last pitch, first lap** · NOTE1 sampled before movement = 4 V. Ideal patch at the stated settings before errors unless noted
+- **Store settling** · ln(1000) × 1865 Ω × 105 nF = 1352.71118 µs. To 0.1%, conditioned on 350 Ω per closed switch
+- **Room memory error** · 1.18 nA × 1 s / 95 nF = 12.42105 mV. Conditional leakage screen, hot insulation unverified
+- **Warm memory error** · 16.4 nA × 1 s / 95 nF = 172.63158 mV. Conditional leakage screen, hot insulation unverified
+- **Rank conversion** · 4 channels × 2 / 20000 = 400 µs. One discarded sample each
+- **Worst divider difference** · 5 × (0.505 − 0.495) = 50 mV. At ADC before calibration, two opposing 1% resistor pairs
+- **Track and reference network** · 4 × 0.627 + 1 × 0.063 + 0 × 1.26 + 0.1 = 2.671 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 2 × 1.13 + 0 × 0.54 + 0 × 0.16 = 11.26 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 36.15 + 2.671 + 9.24 + 11.26 + 25.20 = 84.521 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 36.15 + 8 = 44.15 mA. Quads and switches plus sink allowance including signed loads
+
+### P006-A
+
+Send CV and OPP to two oscillators. Lower the lead line with DESC while the second part climbs through the same frozen chord.
+
+Park SPAN and move NOTE2 past NOTE3 while listening to both lines. Reach from NOTE4 to DESC between captures. The red lamps show the chord under your hand, even when the two readers visit different notes.
+
+Keep A for contrary motion from a single tuning gesture. Core needs another instrument to supply the answer.
+
+[Compact · 9 HP](/prototype-data/P006-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P006-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P006-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P006-A-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P006-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P006-A-Play-plugged.svg) · [Cutouts](/prototype-data/P006-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P006-A-Play-print.svg)
+
+Preferred front · Compact. 208 proposed fitted parts. [Expanded CSV](/prototype-data/P006-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P006-A.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read SPAN, DESC, NOTE1, NOTE2, NOTE3, NOTE4, CLK, RESET** · Ground empty tips, sense movements and drive integral lamps
+- **Freeze and sort** · 20…250 ms per beat for the drift study. On beat one break all reads, set sources for 20 µs, track all four for 2 ms then wait 0.5 ms. Scan and order by 3.1 ms. Make the new selection at 3.2 ms on every clock, after a 10 µs break. At 5.2 ms pulse HIT and any TOP for 2 ms.
+- **Rank four held notes** · Use one array of four held voltages. Reverse the index, including ties, for an independent second bank. OPP reads entry 3−j while CV reads j. TOP always refers to CV.
+- **Drive CV, HIT, TOP, OPP** · Individually isolate the tips from the internal decision paths
+
+[Compare P006-A with the other versions](/docs/prototype/p006/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Opposed ranks reward wide intervals but can collapse into unison.
+
+**Risk** · Sharing the selected bus would make the voices coincide or pull one another flat.
+
+**Cable path** · Connect CV and OPP as a pair, then TOP. Let CLK fall left. Bring RESET and HIT forward of the voice and accent plugs. Compact’s closest lower plugs are CV and OPP. At 13.7 mm pitch, Ø10 mm bodies leave 3.7 mm in projection. A Ø4 mm cord would need another 0.3 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Hold two pitches equal. Check both outputs on all four clocks and the reversed index through the tie. Reject if touching DESC moves NOTE4, if a voice drops a hit or if TOP follows OPP.
+
+#### P006-A signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, SAMPLE, CV1sel, CV2sel, CV3sel, CV4sel, OPP1sel, OPP2sel, OPP3sel, OPP4sel<small>3.2 V control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>HELD1…4<small>pre-divider volts</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>switch supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>logic 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DESC<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOTE1, NOTE2, NOTE3, NOTE4<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV, OPP<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, TOP<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.STOP, SAMPLE, CV1sel, CV2sel, CV3sel, CV4sel, OPP1sel, OPP2sel, OPP3sel, OPP4sel | path.STOP, SAMPLE, CV1sel, CV2sel, CV3sel, CV4sel, OPP1sel, OPP2sel, OPP3sel, OPP4sel | STOP, SAMPLE, CV1sel, CV2sel, CV3sel, CV4sel, OPP1sel, OPP2sel, OPP3sel, OPP4sel | 3.2 V control |
+| path.HELD1…4 | time.HELD1…4 | HELD1…4 | pre-divider volts |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| time.3V2 | hands.3V2 | 3V2 | switch supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.DESC | time.DESC | DESC | contact |
+| hands.NOTE1 | path.NOTE1 | NOTE1 | buffered volts |
+| hands.NOTE2 | path.NOTE2 | NOTE2 | buffered volts |
+| hands.NOTE3 | path.NOTE3 | NOTE3 | buffered volts |
+| hands.NOTE4 | path.NOTE4 | NOTE4 | buffered volts |
+| path.CV | send.CV | CV | analog volts |
+| path.OPP | send.OPP | OPP | analog volts |
+| time.HIT | send.HIT | HIT | logic level |
+| time.TOP | send.TOP | TOP | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P006-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Second voice on hit two** · sorted&#91;3−1&#93; from &#91;1,2,3,4&#93; = 3 V. Ideal patch at the stated settings before errors unless noted
+- **Store settling** · ln(1000) × 1865 Ω × 105 nF = 1352.71118 µs. To 0.1%, conditioned on 350 Ω per closed switch
+- **Room memory error** · 1.18 nA × 1 s / 95 nF = 12.42105 mV. Conditional leakage screen, hot insulation unverified
+- **Warm memory error** · 16.4 nA × 1 s / 95 nF = 172.63158 mV. Conditional leakage screen, hot insulation unverified
+- **Rank conversion** · 4 channels × 2 / 20000 = 400 µs. One discarded sample each
+- **Worst divider difference** · 5 × (0.505 − 0.495) = 50 mV. At ADC before calibration, two opposing 1% resistor pairs
+- **Track and reference network** · 4 × 0.627 + 1 × 0.063 + 0 × 1.26 + 0.1 = 2.671 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 2 × 1.13 + 0 × 0.54 + 0 × 0.16 = 11.26 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 36.2 + 2.671 + 9.24 + 11.26 + 25.20 = 84.571 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 36.2 + 8 = 44.2 mA. Quads and switches plus sink allowance including signed loads
+
+### P006-B
+
+Patch chord tones into CV1, CV2 and CV3. Leave CV4 empty and switch SOURCE to EXT mid-phrase. On the next lap, the empty socket plays a 0 V note with its own HIT.
+
+Prepare the four faders during the external lap. Read their red lamps as a preview of the local bank. Reach for SOURCE with NOTE1 held steady, then cross NOTE2 and NOTE3 before returning to FDR.
+
+Choose B when a second player should supply the next chord. Changing SPAN alone on Core cannot replace four independent notes.
+
+[Compact · 10 HP](/prototype-data/P006-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P006-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P006-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P006-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P006-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P006-B-Play-plugged.svg) · [Cutouts](/prototype-data/P006-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P006-B-Play-print.svg)
+
+Preferred front · Compact. 234 proposed fitted parts. [Expanded CSV](/prototype-data/P006-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P006-B.json)
+
+- **Protect both rails and derive timing supplies** · Provide ±11.3 V design headroom, local 5 V and CREF
+- **Read SPAN, DESC, NOTE1, NOTE2, NOTE3, NOTE4, CLK, RESET, CV1, CV2, CV3, CV4, SOURCE** · Ground empty tips, sense movements and drive integral lamps
+- **Freeze and sort** · 20…250 ms per beat for the drift study. On beat one break all reads, set sources for 20 µs, track all four for 2 ms then wait 0.5 ms. Scan and order by 3.1 ms. Make the new selection at 3.2 ms on every clock, after a 10 µs break. At 5.2 ms pulse HIT and any TOP for 2 ms.
+- **Rank four held notes** · Latch FDR or EXT once per lap. Open both source banks for 10 µs, enable exactly one bank, then track. SPAN sets only NOTE ceilings. External tones retain their own scale. Ground at an empty jack participates as a real note.
+- **Drive CV, HIT, TOP** · Individually isolate the tips from the internal decision paths
+
+[Compare P006-B with the other versions](/docs/prototype/p006/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Compare the external bank with Rank before adding another way to sort cables.
+
+**Risk** · Source overlap can connect two buffered sources. Out-of-range CV can drive the ADC clamps.
+
+**Cable path** · Patch CLK and CV1–4 first. Bring RESET, HIT, CV and TOP forward of the lower plugs. Trace the single red CV lead separately from the four black inputs. Compact’s closest lower plugs are CLK and CV1. At 10.1 mm pitch, Ø10 mm bodies leave 0.1 mm in projection. A Ø4 mm cord would need another 3.9 mm to pass through that gap. The overlay skips cable contact with plugs. Test bend radius, strain relief and insertion access with all leads fitted. Reject a blocked release or a hidden control name.
+
+**Next rehearsal** · Fit a grounded lead to CV4 for the full-cable trial. Reject a shared throw of SOURCE and DESC, any missing zero-note HIT or a change before the next capture. An unsettled lever can defer the change a lap.
+
+#### P006-B signal flow
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>STOP, SAMPLE, FADERS, JACKS, CV1sel, CV2sel, CV3sel, CV4sel<small>3.2 V control</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>HELD1…4<small>pre-divider volts</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>protected power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>3V2<small>switch supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, RESET<small>logic 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DESC, SOURCE<small>contact</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOTE1, NOTE2, NOTE3, NOTE4, CV1, CV2, CV3, CV4<small>buffered volts</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CV<small>analog volts</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>HIT, TOP<small>logic level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V<small>rails</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, 5V, GND<small>power</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| time.STOP, SAMPLE, FADERS, JACKS, CV1sel, CV2sel, CV3sel, CV4sel | path.STOP, SAMPLE, FADERS, JACKS, CV1sel, CV2sel, CV3sel, CV4sel | STOP, SAMPLE, FADERS, JACKS, CV1sel, CV2sel, CV3sel, CV4sel | 3.2 V control |
+| path.HELD1…4 | time.HELD1…4 | HELD1…4 | pre-divider volts |
+| rack.VCC | hands.VCC | VCC | protected power |
+| rack.VEE | hands.VEE | VEE | protected power |
+| rack.GND | hands.GND | GND | protected power |
+| rack.5V | hands.5V | 5V | protected power |
+| rack.CREF | hands.CREF | CREF | protected power |
+| time.3V2 | hands.3V2 | 3V2 | switch supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | logic 5 V |
+| hands.RESET | time.RESET | RESET | logic 5 V |
+| hands.DESC | time.DESC | DESC | contact |
+| hands.SOURCE | time.SOURCE | SOURCE | contact |
+| hands.NOTE1 | path.NOTE1 | NOTE1 | buffered volts |
+| hands.NOTE2 | path.NOTE2 | NOTE2 | buffered volts |
+| hands.NOTE3 | path.NOTE3 | NOTE3 | buffered volts |
+| hands.NOTE4 | path.NOTE4 | NOTE4 | buffered volts |
+| hands.CV1 | path.CV1 | CV1 | buffered volts |
+| hands.CV2 | path.CV2 | CV2 | buffered volts |
+| hands.CV3 | path.CV3 | CV3 | buffered volts |
+| hands.CV4 | path.CV4 | CV4 | buffered volts |
+| path.CV | send.CV | CV | analog volts |
+| time.HIT | send.HIT | HIT | logic level |
+| time.TOP | send.TOP | TOP | logic level |
+| rack.VCC, VEE, GND, 5V | path.VCC, VEE, GND, 5V | VCC, VEE, GND, 5V | rails |
+| rack.VCC, 5V, GND | time.VCC, 5V, GND | VCC, 5V, GND | power |
+
+#### P006-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **High external tone before ADC** · 4 × 1000000/(1000000+350) = 3.9986 V. Ideal patch at the stated settings before errors unless noted
+- **Store settling** · ln(1000) × 2215 Ω × 105 nF = 1606.57118 µs. To 0.1%, conditioned on 350 Ω per closed switch
+- **Room memory error** · 1.18 nA × 1 s / 95 nF = 12.42105 mV. Conditional leakage screen, hot insulation unverified
+- **Warm memory error** · 16.4 nA × 1 s / 95 nF = 172.63158 mV. Conditional leakage screen, hot insulation unverified
+- **Rank conversion** · 4 channels × 2 / 20000 = 400 µs. One discarded sample each
+- **Worst divider difference** · 5 × (0.505 − 0.495) = 50 mV. At ADC before calibration, two opposing 1% resistor pairs
+- **Track and reference network** · 4 × 0.627 + 1 × 0.063 + 0 × 1.26 + 0.1 = 2.671 mA. Includes any bank followers, inverter and bias networks. Peak Loop memory-driven tracks use the signal reserve.
+- **Integral LEDs** · 4 × 2.31 = 9.24 mA. 5.01 V across 2178 Ω, verify actual wiper maxima
+- **Logic regulator feed** · 7 + 2 + 2 × 1.13 + 0 × 0.54 + 0 × 0.16 = 11.26 mA. Overhead, dynamic and threshold allowance, receiver pulls, local pulls and fixed logic IC reserves
+- **Positive rail** · 42.25 + 2.671 + 9.24 + 11.26 + 25.20 = 90.621 mA. Quads and switches, tracks, LEDs, logic, then comparator, CPU, reference IQ and signal allowance
+- **Negative rail** · 42.25 + 8 = 50.25 mA. Quads and switches plus sink allowance including signed loads

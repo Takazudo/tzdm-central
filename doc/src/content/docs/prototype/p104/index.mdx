@@ -1,0 +1,530 @@
+---
+title: "P104 · Guest List"
+description: "Mute all invitations. Use SKIP as a clock for a second pattern, then admit only lane four."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P025 · Gate Vote](/docs/prototype/p025/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P104-Core
+
+Mute all invitations. Use SKIP as a clock for a second pattern, then admit only lane four.
+
+Set only YES1 and YES3 up. Patch an irregular gate to ASK2 and send CV to a voice with HIT as its attack. Listen for two between one and three only when permission is high. Disable all four and route SKIP to a rim sound.
+
+Use Core for omissions that keep the beat. Unlike Relay it can jump past a silent lane. A switch thrown too late may miss the snapshot.
+
+[Compact · 11 HP](/prototype-data/P104-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P104-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P104-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P104-Core-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P104-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P104-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P104-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P104-Core-Play-print.svg)
+
+Preferred front · Compact. 242 proposed fitted parts. [Expanded CSV](/prototype-data/P104-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P104-Core.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · Snapshot CLK and all ASK together from the low GPIO bank. Use the frame immediately preceding the first high sample.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Make permissions live until the beat and freeze the winning voltage.
+- **Transfer the active signal** · Store the winner and its voltage together. An empty scan rewrites neither.
+- **Isolate cables** · CV, HIT, SKIP
+
+[Compare P104-Core with the other versions](/docs/prototype/p104/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · A refused beat still plays through SKIP so the whole row can say no.
+
+**Risk** · Changing an unplayed fader corrupts the retained voltage during refusal.
+
+**Cable path** · Follow V2 down through YES2 to ASK2. The switch row sits above the plug field. Exit SKIP and HIT separately below it.
+
+**Next rehearsal** · Cable ASK1 and ASK3. Keep one finger on V2, throw YES2 in rhythm with the other and check both leads. Repeat with the lever down. Reject hidden states or an accidental pitch change. Finish throws at least 8 ms before the deciding edge. After eight refusals expect eight SKIPs and steady CV. Admit only four and listen for one HIT.
+
+#### P104-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>buck input</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>track or logic supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V reference for events or gain</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>CV, HIT, SKIP<small>buffered audio, voltage or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>GPIO0 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>RST<small>GPIO1 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1<small>GPIO2 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L2<small>GPIO3 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L3<small>GPIO4 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L4<small>GPIO5 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>YES normal bus 1–4<small>four isolated request levels</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F1<small>GPIO40 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK1<small>GPIO6 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F2<small>GPIO44 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK2<small>GPIO7 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F3<small>GPIO45 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK3<small>GPIO8 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F4<small>GPIO46 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK4<small>GPIO9 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>3V2 open-drain I2C</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>SDA<small>ACK and register readback on same contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ARM<small>GPIO28 permission, low on reset</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VALID<small>GPIO30 actual switch enable</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VREFIOCheck, DACheck, DBCheck<small>ADC monitor, 0–2.5 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>DAC supply</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT<small>GPIO10 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SKIP<small>GPIO11 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | buck input |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | track or logic supply |
+| hand +REF | route +REF | +REF | 5 V reference for events or gain |
+| route CV, HIT, SKIP | out CV, HIT, SKIP | CV, HIT, SKIP | buffered audio, voltage or event |
+| sense CLK | time CLK | CLK | GPIO0 conditioned logic |
+| sense RST | time RST | RST | GPIO1 conditioned logic |
+| time L1 | hand L1 | L1 | GPIO2 step LED drive |
+| time L2 | hand L2 | L2 | GPIO3 step LED drive |
+| time L3 | hand L3 | L3 | GPIO4 step LED drive |
+| time L4 | hand L4 | L4 | GPIO5 step LED drive |
+| hand YES normal bus 1–4 | sense YES normal bus 1–4 | YES normal bus 1–4 | four isolated request levels |
+| hand F1 | time F1 | F1 | GPIO40 filtered ADC |
+| sense ASK1 | time ASK1 | ASK1 | GPIO6 conditioned logic |
+| hand F2 | time F2 | F2 | GPIO44 filtered ADC |
+| sense ASK2 | time ASK2 | ASK2 | GPIO7 conditioned logic |
+| hand F3 | time F3 | F3 | GPIO45 filtered ADC |
+| sense ASK3 | time ASK3 | ASK3 | GPIO8 conditioned logic |
+| hand F4 | time F4 | F4 | GPIO46 filtered ADC |
+| sense ASK4 | time ASK4 | ASK4 | GPIO9 conditioned logic |
+| time SDA | route SDA | SDA | 3V2 open-drain I2C |
+| time SCL | route SCL | SCL | 3V2 open-drain I2C |
+| route SDA | time SDA | SDA | ACK and register readback on same contact |
+| time ARM | route ARM | ARM | GPIO28 permission, low on reset |
+| route VALID | time VALID | VALID | GPIO30 actual switch enable |
+| route VREFIOCheck | time VREFIOCheck | VREFIOCheck | ADC monitor, 0–2.5 V |
+| route DACheck | time DACheck | DACheck | ADC monitor, 0–2.5 V |
+| route DBCheck | time DBCheck | DBCheck | ADC monitor, 0–2.5 V |
+| sense 3V2 | route 3V2 | 3V2 | DAC supply |
+| time HIT | route HIT | HIT | GPIO10 3V2 switch command |
+| time SKIP | route SKIP | SKIP | GPIO11 3V2 switch command |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P104-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Failed eligibility checks** · 8 × 4 = 32 tests. four checks maximum per rise
+- **Positive rail** · 2 × 6 + 1 × 0.05 + 0 × 6 + 2 + 19.6 + 30 + 4 + 2 = 69.65 mA. allocation, no faults
+- **Negative magnitude** · 2 × 6 + 1 × 0.05 + 0 × 6 + 2 = 14.05 mA. allocation, no faults
+- **Hot single short margin** · 96 − 69.650 − 12/1.485 = 18.269 mA. positive rail, 80% of provisional 50 °C hold
+- **Output fault** · 24² / 1485 = 0.38788 W. opposed ±12 V, minimum resistance
+- **CV split driver** · 5 × (1 + 1.5/100) = 5.074999999999999 V. driver for nominal tip at 100 kΩ, compare 11.3 V rails
+- **HIT loaded tip** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ
+- **SKIP loaded tip** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ
+- **Converter frame slack** · 250−3 × 36−45−15−10−28 = 44 µs. 1 MHz, two words, latch, status, guards, settling and seven ADC pairs
+
+### P104-A
+
+Use WHO for a four-way timbre switch while all pitches match.
+
+Set every V halfway. Patch WHO to a stepped timbre selector. Admit only four, refuse twice, then admit only two. Check for 4, 4, 4, 2 V on WHO against a steady pitch.
+
+Keep A when equal pitches need distinct colours. Core’s pitch cannot identify their source. A return to zero on SKIP would select the wrong timbre.
+
+[Compact · 12 HP](/prototype-data/P104-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P104-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P104-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P104-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P104-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P104-A-Play-plugged.svg) · [Cutouts](/prototype-data/P104-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P104-A-Play-print.svg)
+
+Preferred front · Compact. 252 proposed fitted parts. [Expanded CSV](/prototype-data/P104-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P104-A.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · Snapshot CLK and all ASK together from the low GPIO bank. Use the frame immediately preceding the first high sample.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Make permissions live until the beat and freeze the winning voltage.
+- **Transfer the active signal** · Store the winner and its voltage together. An empty scan rewrites neither.
+- **Isolate cables** · CV, HIT, SKIP, WHO
+
+[Compare P104-A with the other versions](/docs/prototype/p104/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A retained address needs a clear distinction between refusal and repetition.
+
+**Risk** · Returning pitch or sorted order on WHO breaks the identity of a repeated note.
+
+**Cable path** · WHO is the rightmost red socket beside CV below the vote row. Drop the two voltage cords together.
+
+**Next rehearsal** · Cable ASK1 and ASK3. Keep one finger on V2, throw YES2 in rhythm with the other and check both leads. Repeat with the lever down. Reject hidden states or an accidental pitch change. Finish throws at least 8 ms before the deciding edge. Watch WHO through both refusals while changing the held winner’s fader.
+
+#### P104-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>buck input</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>track or logic supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V reference for events or gain</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>CV, HIT, SKIP, WHO<small>buffered audio, voltage or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>GPIO0 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>RST<small>GPIO1 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1<small>GPIO2 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L2<small>GPIO3 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L3<small>GPIO4 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L4<small>GPIO5 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>YES normal bus 1–4<small>four isolated request levels</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F1<small>GPIO40 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK1<small>GPIO6 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F2<small>GPIO44 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK2<small>GPIO7 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F3<small>GPIO45 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK3<small>GPIO8 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F4<small>GPIO46 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK4<small>GPIO9 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>3V2 open-drain I2C</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>SDA<small>ACK and register readback on same contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ARM<small>GPIO28 permission, low on reset</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VALID<small>GPIO30 actual switch enable</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VREFIOCheck, DACheck, DBCheck<small>ADC monitor, 0–2.5 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>DAC supply</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT<small>GPIO10 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SKIP<small>GPIO11 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | buck input |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | track or logic supply |
+| hand +REF | route +REF | +REF | 5 V reference for events or gain |
+| route CV, HIT, SKIP, WHO | out CV, HIT, SKIP, WHO | CV, HIT, SKIP, WHO | buffered audio, voltage or event |
+| sense CLK | time CLK | CLK | GPIO0 conditioned logic |
+| sense RST | time RST | RST | GPIO1 conditioned logic |
+| time L1 | hand L1 | L1 | GPIO2 step LED drive |
+| time L2 | hand L2 | L2 | GPIO3 step LED drive |
+| time L3 | hand L3 | L3 | GPIO4 step LED drive |
+| time L4 | hand L4 | L4 | GPIO5 step LED drive |
+| hand YES normal bus 1–4 | sense YES normal bus 1–4 | YES normal bus 1–4 | four isolated request levels |
+| hand F1 | time F1 | F1 | GPIO40 filtered ADC |
+| sense ASK1 | time ASK1 | ASK1 | GPIO6 conditioned logic |
+| hand F2 | time F2 | F2 | GPIO44 filtered ADC |
+| sense ASK2 | time ASK2 | ASK2 | GPIO7 conditioned logic |
+| hand F3 | time F3 | F3 | GPIO45 filtered ADC |
+| sense ASK3 | time ASK3 | ASK3 | GPIO8 conditioned logic |
+| hand F4 | time F4 | F4 | GPIO46 filtered ADC |
+| sense ASK4 | time ASK4 | ASK4 | GPIO9 conditioned logic |
+| time SDA | route SDA | SDA | 3V2 open-drain I2C |
+| time SCL | route SCL | SCL | 3V2 open-drain I2C |
+| route SDA | time SDA | SDA | ACK and register readback on same contact |
+| time ARM | route ARM | ARM | GPIO28 permission, low on reset |
+| route VALID | time VALID | VALID | GPIO30 actual switch enable |
+| route VREFIOCheck | time VREFIOCheck | VREFIOCheck | ADC monitor, 0–2.5 V |
+| route DACheck | time DACheck | DACheck | ADC monitor, 0–2.5 V |
+| route DBCheck | time DBCheck | DBCheck | ADC monitor, 0–2.5 V |
+| sense 3V2 | route 3V2 | 3V2 | DAC supply |
+| time HIT | route HIT | HIT | GPIO10 3V2 switch command |
+| time SKIP | route SKIP | SKIP | GPIO11 3V2 switch command |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P104-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Address 4** · 2 × 2.5 × 52429/65536 = 4.0000152587890625 V. ideal DAC, before validity switch
+- **Positive rail** · 3 × 6 + 1 × 0.05 + 0 × 6 + 2 + 19.6 + 30 + 4 + 2 = 75.65 mA. allocation, no faults
+- **Negative magnitude** · 3 × 6 + 1 × 0.05 + 0 × 6 + 2 = 20.05 mA. allocation, no faults
+- **Hot single short margin** · 96 − 75.650 − 12/1.485 = 12.269 mA. positive rail, 80% of provisional 50 °C hold
+- **Output fault** · 24² / 1485 = 0.38788 W. opposed ±12 V, minimum resistance
+- **CV split driver** · 5 × (1 + 1.5/100) = 5.074999999999999 V. driver for nominal tip at 100 kΩ, compare 11.3 V rails
+- **HIT loaded tip** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ
+- **SKIP loaded tip** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ
+- **WHO split driver** · 4 × (1 + 1.5/100) = 4.06 V. driver for nominal tip at 100 kΩ, compare 11.3 V rails
+- **Converter frame slack** · 250−3 × 36−45−15−10−28 = 44 µs. 1 MHz, two words, latch, status, guards, settling and seven ADC pairs
+
+### P104-B
+
+Hold ALL to fill the gaps between isolated permissions. Release it just after the third note.
+
+Admit only one. Take ALL high for two edges. Enable four as well as one and release ALL before the next edge. Follow the lamps through one, two, three, four and listen for uninterrupted attacks.
+
+Choose B for short straight fills. Core would require four live permission changes. Resuming from a hidden cursor would repeat one early.
+
+[Compact · 12 HP](/prototype-data/P104-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P104-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P104-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P104-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P104-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P104-B-Play-plugged.svg) · [Cutouts](/prototype-data/P104-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P104-B-Play-print.svg)
+
+Preferred front · Compact. 256 proposed fitted parts. [Expanded CSV](/prototype-data/P104-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P104-B.json)
+
+- **Reject reverse power** · Feed both boards from keyed ±12 V
+- **Choose the active lane** · Snapshot CLK and all ASK together from the low GPIO bank. Use the frame immediately preceding the first high sample.
+- **Condition patch inputs** · Clamp and compare gates, buffer signal tips
+- **Show which lane owns the beat** · Make permissions live until the beat and freeze the winning voltage.
+- **Transfer the active signal** · Store the winner and its voltage together. An empty scan rewrites neither.
+- **Isolate cables** · CV, HIT, SKIP
+
+[Compare P104-B with the other versions](/docs/prototype/p104/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Overriding permissions gives a reliable refrain without erasing the masks.
+
+**Risk** · A hidden scan cursor restarts from the old winner after override.
+
+**Cable path** · Patch ALL beside reset before touching the middle levers. Let that lead hang between request strips and keep SKIP to its right.
+
+**Next rehearsal** · Cable ASK1 and ASK3. Keep one finger on V2, throw YES2 in rhythm with the other and check both leads. Repeat with the lever down. Reject hidden states or an accidental pitch change. Finish throws at least 8 ms before the deciding edge. Hold ALL through the YES2 change, then release it with all ASK low. Check for SKIP on the first free scan.
+
+#### P104-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC<small>buck input</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND<small>return</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>VCC, VEE, GND, 5V<small>supply or return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>protected rails and return<small>power distribution</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>3V2<small>logic clamp supply</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>track or logic supply</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>+REF<small>5 V reference for events or gain</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>CV, HIT, SKIP<small>buffered audio, voltage or event</small></span><span><strong>out</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>CLK<small>GPIO0 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>RST<small>GPIO1 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L1<small>GPIO2 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L2<small>GPIO3 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L3<small>GPIO4 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>L4<small>GPIO5 step LED drive</small></span><span><strong>hand</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>YES normal bus 1–4<small>four isolated request levels</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F1<small>GPIO40 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK1<small>GPIO6 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F2<small>GPIO44 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK2<small>GPIO7 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F3<small>GPIO45 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK3<small>GPIO8 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hand</strong><small>Front · mixed</small></span><span>F4<small>GPIO46 filtered ADC</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ASK4<small>GPIO9 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SDA, SCL<small>3V2 open-drain I2C</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>SDA<small>ACK and register readback on same contact</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>ARM<small>GPIO28 permission, low on reset</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VALID<small>GPIO30 actual switch enable</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>route</strong><small>Front · analog</small></span><span>VREFIOCheck, DACheck, DBCheck<small>ADC monitor, 0–2.5 V</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>3V2<small>DAC supply</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>HIT<small>GPIO10 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>Rear · mixed</small></span><span>SKIP<small>GPIO11 3V2 switch command</small></span><span><strong>route</strong><small>Front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>sense</strong><small>Front · mixed</small></span><span>ALL<small>GPIO12 conditioned logic</small></span><span><strong>time</strong><small>Rear · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>Rear · power</small></span><span>GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND, GND<small>local return</small></span><span><strong>sense</strong><small>Front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack VCC | time VCC | VCC | buck input |
+| rack GND | time GND | GND | return |
+| rack VCC | sense VCC | VCC | supply or return |
+| rack VEE | sense VEE | VEE | supply or return |
+| rack GND | sense GND | GND | supply or return |
+| rack 5V | sense 5V | 5V | supply or return |
+| sense protected rails and return | out protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | route protected rails and return | protected rails and return | power distribution |
+| sense protected rails and return | hand protected rails and return | protected rails and return | power distribution |
+| time 3V2 | sense 3V2 | 3V2 | logic clamp supply |
+| sense 3V2 | hand 3V2 | 3V2 | track or logic supply |
+| hand +REF | route +REF | +REF | 5 V reference for events or gain |
+| route CV, HIT, SKIP | out CV, HIT, SKIP | CV, HIT, SKIP | buffered audio, voltage or event |
+| sense CLK | time CLK | CLK | GPIO0 conditioned logic |
+| sense RST | time RST | RST | GPIO1 conditioned logic |
+| time L1 | hand L1 | L1 | GPIO2 step LED drive |
+| time L2 | hand L2 | L2 | GPIO3 step LED drive |
+| time L3 | hand L3 | L3 | GPIO4 step LED drive |
+| time L4 | hand L4 | L4 | GPIO5 step LED drive |
+| hand YES normal bus 1–4 | sense YES normal bus 1–4 | YES normal bus 1–4 | four isolated request levels |
+| hand F1 | time F1 | F1 | GPIO40 filtered ADC |
+| sense ASK1 | time ASK1 | ASK1 | GPIO6 conditioned logic |
+| hand F2 | time F2 | F2 | GPIO44 filtered ADC |
+| sense ASK2 | time ASK2 | ASK2 | GPIO7 conditioned logic |
+| hand F3 | time F3 | F3 | GPIO45 filtered ADC |
+| sense ASK3 | time ASK3 | ASK3 | GPIO8 conditioned logic |
+| hand F4 | time F4 | F4 | GPIO46 filtered ADC |
+| sense ASK4 | time ASK4 | ASK4 | GPIO9 conditioned logic |
+| time SDA | route SDA | SDA | 3V2 open-drain I2C |
+| time SCL | route SCL | SCL | 3V2 open-drain I2C |
+| route SDA | time SDA | SDA | ACK and register readback on same contact |
+| time ARM | route ARM | ARM | GPIO28 permission, low on reset |
+| route VALID | time VALID | VALID | GPIO30 actual switch enable |
+| route VREFIOCheck | time VREFIOCheck | VREFIOCheck | ADC monitor, 0–2.5 V |
+| route DACheck | time DACheck | DACheck | ADC monitor, 0–2.5 V |
+| route DBCheck | time DBCheck | DBCheck | ADC monitor, 0–2.5 V |
+| sense 3V2 | route 3V2 | 3V2 | DAC supply |
+| time HIT | route HIT | HIT | GPIO10 3V2 switch command |
+| time SKIP | route SKIP | SKIP | GPIO11 3V2 switch command |
+| sense ALL | time ALL | ALL | GPIO12 conditioned logic |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+| return | ground | GND | local return |
+
+#### P104-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Next one-based candidate after 3** · 1 + (3 mod 4) = 4 lane. last actual winner, lane 4 high
+- **Positive rail** · 2 × 6 + 1 × 0.05 + 0 × 6 + 2 + 19.6 + 30 + 5 + 2 = 70.65 mA. allocation, no faults
+- **Negative magnitude** · 2 × 6 + 1 × 0.05 + 0 × 6 + 2 = 14.05 mA. allocation, no faults
+- **Hot single short margin** · 96 − 70.650 − 12/1.485 = 17.269 mA. positive rail, 80% of provisional 50 °C hold
+- **Output fault** · 24² / 1485 = 0.38788 W. opposed ±12 V, minimum resistance
+- **CV split driver** · 5 × (1 + 1.5/100) = 5.074999999999999 V. driver for nominal tip at 100 kΩ, compare 11.3 V rails
+- **HIT loaded tip** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ
+- **SKIP loaded tip** · 5 × 100000/100210 × 100/101.5 = 4.915785225410874 V. 210 Ω selector, 100 kΩ discharge, local unity before 1.5 kΩ into 100 kΩ
+- **Converter frame slack** · 250−3 × 36−45−15−10−28 = 44 µs. 1 MHz, two words, latch, status, guards, settling and seven ADC pairs

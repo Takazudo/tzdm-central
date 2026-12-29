@@ -1,3 +1,5 @@
+import PrototypePanels from "./components/prototype/panels";
+import PrototypeViewer from "./components/prototype/index";
 // ADR-016 seam: registers the package's MDX components (EvidenceAnchor,
 // EvidenceDetails, EvidenceFact, EvidenceTable, ComponentReferences,
 // PackageModelViewer) with zudo-doc's chrome, so generated component pages
@@ -17,6 +19,26 @@ function PanelViewerIsland() {
     <>
       <Island when="load">
         <PanelViewer />
+      </Island>
+    </>
+  );
+}
+
+function PrototypePanelsIsland() {
+  return (
+    <>
+      <Island when="load">
+        <PrototypePanels />
+      </Island>
+    </>
+  );
+}
+
+function PrototypeViewerIsland() {
+  return (
+    <>
+      <Island when="load">
+        <PrototypeViewer />
       </Island>
     </>
   );
@@ -43,5 +65,5 @@ function ModuleIndexIsland() {
 }
 
 export const chromeBindings = defineChromeBindings({
-  mdxExtras: { ...circuitDocMdxExtras, PanelViewer: PanelViewerIsland, Playground: PlaygroundIsland, ModuleIndex: ModuleIndexIsland },
+  mdxExtras: { ...circuitDocMdxExtras, PanelViewer: PanelViewerIsland, PrototypeViewer: PrototypeViewerIsland, PrototypePanels: PrototypePanelsIsland, Playground: PlaygroundIsland, ModuleIndex: ModuleIndexIsland },
 });

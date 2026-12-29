@@ -1,0 +1,317 @@
+---
+title: "P060 · Reversible Contour"
+description: "Ease DRIVE through the stationary band, park at a shoulder, then undo the move."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P068 · Bend Table](/docs/prototype/p068/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P060-Core
+
+Ease DRIVE through the stationary band, park at a shoulder, then undo the move.
+
+Send SHAPE to cutoff and POS to a scope. Patch a source at zero to MOVE. Pulse HOME, raise KNEE above half PEAK, open SPEED and set a small BRAKE. Roll DRIVE up to the shoulder, pause at the click and back out.
+
+Lead with this for learning to park a contour. Check the zero offset before comparing retraces.
+
+[Compact · 8 HP](/prototype-data/P060-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P060-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P060-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P060-Core-Compact-print.svg)
+
+[Play · 14 HP](/prototype-data/P060-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P060-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P060-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P060-Core-Play-print.svg)
+
+Preferred front · Compact. 247 proposed fitted parts. [Expanded CSV](/prototype-data/P060-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P060-Core.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition BRAKE, DRIVE, SPEED, PEAK, KNEE, MOVE, HOME** · Switched zero normals and isolated sensing
+- **Integrate only permitted signed travel and interpolate two straight segments** · Select the smaller of position and remaining distance to form a triangular weight. Twice that weight addresses the shoulder. The remaining linear term sets the endpoint. Both directions use the same KNEE. No new state is selected by the pause.
+- **Qualify RUN, STOP and travel permit** · Continuous response outside the window. Allow 2 ms after a step. Hold HOME ≥10 ms for discharge.
+- **Drive SHAPE, POS, END** · No output normals
+
+[Compare P060-Core with the other versions](/docs/prototype/p060/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Backing out of a phrase is direct if neutral really parks.
+
+**Risk** · Small current errors accumulate between equal drive pulses.
+
+**Cable path** · Read each row left to right. Inputs HOME → MOVE sit above outputs SHAPE → POS → END. Fit the outputs first. Drop the upper leads through the gaps beside the lower names to keep the sweep clear.
+
+**Next rehearsal** · With MOVE, POS and SHAPE plugged, rest one hand on BRAKE while crossing centre. Apply equal opposite MOVE pulses with DRIVE centred and a pause between them. Reject a moved brake setting, creeping POS or a distinct return path.
+
+#### P060-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>drive signs, speed, midpoint and end windows<small>0/5 V thresholds</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN, STOP and travel permit<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BRAKE, DRIVE, GND, SPEED, PEAK, GND, KNEE, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MOVE, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOME, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHAPE, POS, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>END, GND<small>logic pulse or level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.drive signs, speed, midpoint and end windows | time.drive signs, speed, midpoint and end windows | drive signs, speed, midpoint and end windows | 0/5 V thresholds |
+| time.RUN, STOP and travel permit | path.RUN, STOP and travel permit | RUN, STOP and travel permit | logic enable |
+| hands.BRAKE | path.BRAKE | BRAKE | buffered setting |
+| hands.DRIVE | path.DRIVE | DRIVE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.SPEED | path.SPEED | SPEED | buffered setting |
+| hands.PEAK | path.PEAK | PEAK | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.KNEE | path.KNEE | KNEE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.MOVE | path.MOVE | MOVE | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| hands.HOME | time.HOME | HOME | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| path.SHAPE | send.SHAPE | SHAPE | slow CV |
+| path.POS | send.POS | POS | slow CV |
+| path.GND | send.GND | GND | slow CV |
+| time.END | send.END | END | logic pulse or level |
+| time.GND | send.GND | GND | logic pulse or level |
+
+#### P060-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Outbound distance** · (2/2) × 5/10 × 0.2/0.2 = 0.5 V. DRIVE centred and MOVE +2 V
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 3.414 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 7 × 1 + 3 × 6 + 1 × 0.05 = 43.05 mA. Per package, in order. OPA4197IPWR, OPA4196ID, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 1 + 0.54 × 6 = 14.37 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 125.531 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 82.964 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 55.05 mA. Signal reserve and inverted reference. Fault currents separate
+
+### P060-A
+
+Mark one shoulder on the way up and a lower one with BACK on the way home.
+
+Patch POS horizontally and SHAPE vertically on a scope. Hold MOVE at zero, set KNEE high and BACK low and start at HOME. Advance with DRIVE, pause near mid travel, then reverse. Look for the return to take a lower shoulder.
+
+Keep for an intentional jump in timbre. Use matched shoulders for a continuous return.
+
+[Compact · 9 HP](/prototype-data/P060-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P060-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P060-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P060-A-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P060-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P060-A-Play-plugged.svg) · [Cutouts](/prototype-data/P060-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P060-A-Play-print.svg)
+
+Preferred front · Compact. 259 proposed fitted parts. [Expanded CSV](/prototype-data/P060-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P060-A.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition BRAKE, DRIVE, SPEED, PEAK, KNEE, MOVE, HOME, BACK** · Switched zero normals and isolated sensing
+- **Integrate only permitted signed travel and interpolate two straight segments** · Select the smaller of position and remaining distance to form a triangular weight. Twice that weight addresses the shoulder. The remaining linear term sets the endpoint. A signed excursion updates the direction latch. The deadband retains it. HOME selects KNEE. Reversal can deliberately step SHAPE.
+- **Qualify RUN, STOP and travel permit** · Continuous response outside the window. Allow 2 ms after a step. Hold HOME ≥10 ms for discharge.
+- **Drive SHAPE, POS, END** · No output normals
+
+[Compare P060-A with the other versions](/docs/prototype/p060/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Separate knees risk a jump when the player reverses on a shoulder.
+
+**Risk** · A zero crossing can spuriously choose the other contour while parked.
+
+**Cable path** · Read left to right. Inputs HOME → MOVE sit above outputs SHAPE → POS → END. Use the gap between HOME and MOVE to locate BACK. Leave the dial still while inserting MOVE and watch the DRIVE tick.
+
+**Next rehearsal** · Keep BRAKE fixed through centre. Match BACK to KNEE with two hands, then separate them. Reject a change of shoulder while parked, a clipped centre mark or a return that still tracks KNEE when the settings differ.
+
+#### P060-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>drive signs, speed, midpoint and end windows<small>0/5 V thresholds</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN, STOP and travel permit, returning<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BRAKE, DRIVE, GND, SPEED, PEAK, GND, KNEE, BACK, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MOVE, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOME, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHAPE, POS, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>END, GND<small>logic pulse or level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.drive signs, speed, midpoint and end windows | time.drive signs, speed, midpoint and end windows | drive signs, speed, midpoint and end windows | 0/5 V thresholds |
+| time.RUN, STOP and travel permit, returning | path.RUN, STOP and travel permit, returning | RUN, STOP and travel permit, returning | logic enable |
+| hands.BRAKE | path.BRAKE | BRAKE | buffered setting |
+| hands.DRIVE | path.DRIVE | DRIVE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.SPEED | path.SPEED | SPEED | buffered setting |
+| hands.PEAK | path.PEAK | PEAK | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.KNEE | path.KNEE | KNEE | buffered setting |
+| hands.BACK | path.BACK | BACK | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.MOVE | path.MOVE | MOVE | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| hands.HOME | time.HOME | HOME | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| path.SHAPE | send.SHAPE | SHAPE | slow CV |
+| path.POS | send.POS | POS | slow CV |
+| path.GND | send.GND | GND | slow CV |
+| time.END | send.END | END | logic pulse or level |
+| time.GND | send.GND | GND | logic pulse or level |
+
+#### P060-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Midpoint change** · 2 × (2 × 2.5) × (4 − 1) / 10 = 3 V. At POS 2.5 V
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 3.478 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 8 × 1 + 3 × 6 + 2 × 0.05 = 44.1 mA. Per package, in order. OPA4197IPWR, OPA4196ID, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 1 + 0.54 × 6 = 14.37 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 125.531 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 84.078 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 56.1 mA. Signal reserve and inverted reference. Fault currents separate
+
+### P060-B
+
+Enable TURN, hold a positive MOVE and listen for alternating sweeps through the shoulder.
+
+Send SHAPE to a folder, POS to a scope and END to a counter. HOME, raise SPEED and put TURN down to AUTO. Hold a positive MOVE. Ease DRIVE toward cancellation while keeping BRAKE fixed, pause, then increase demand.
+
+Choose for repeating sweeps if each endpoint produces one departure. Compare the pause with the manual version before trusting the latch.
+
+[Compact · 8 HP](/prototype-data/P060-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P060-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P060-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P060-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P060-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P060-B-Play-plugged.svg) · [Cutouts](/prototype-data/P060-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P060-B-Play-print.svg)
+
+Preferred front · Compact. 282 proposed fitted parts. [Expanded CSV](/prototype-data/P060-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P060-B.json)
+
+- **Furnish protected rails, local logic and references** · Check both rails before accepting events
+- **Condition BRAKE, DRIVE, SPEED, PEAK, KNEE, MOVE, HOME, TURN** · Switched zero normals and isolated sensing
+- **Integrate only permitted signed travel and interpolate two straight segments** · Select the smaller of position and remaining distance to form a triangular weight. Twice that weight addresses the shoulder. The remaining linear term sets the endpoint. MAN keeps signed control. AUTO uses magnitude and a direction latch set at the top and cleared at the foot. HOME restores upward travel.
+- **Qualify RUN, STOP and travel permit** · Continuous response outside the window. Allow 2 ms after a step. Hold HOME ≥10 ms for discharge.
+- **Drive SHAPE, POS, END** · No output normals
+
+[Compare P060-B with the other versions](/docs/prototype/p060/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Automatic turns could fight the external direction command at an endpoint.
+
+**Risk** · A held end comparator can cause chatter or trap the scan.
+
+**Cable path** · Read left to right. Inputs HOME → MOVE sit above outputs SHAPE → POS → END. The outer cords are tangent to the lower plugs in projection. Bring them forward before pulling SHAPE or END. Check both TURN positions with MOVE fitted.
+
+**Next rehearsal** · With all leads fitted, first cross centre in MAN with MOVE at zero. Repeat in AUTO, reversing the source and watching END. Reject an accidental BRAKE change, two turns at a boundary or a mid-course reversal caused by sign alone.
+
+#### P060-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF, +REF, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND 5V +REF -REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>drive signs, speed, midpoint and end windows<small>0/5 V thresholds</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>RUN, STOP and travel permit, automatic reversal<small>logic enable</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BRAKE, DRIVE, GND, SPEED, PEAK, GND, KNEE, GND<small>buffered setting</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MOVE, GND<small>DC voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HOME, GND<small>0/5 V</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SHAPE, POS, GND<small>slow CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>END, GND<small>logic pulse or level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TURN, GND<small>5 V mode</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND 5V +REF -REF | path.VCC VEE GND 5V +REF -REF | VCC VEE GND 5V +REF -REF | supply |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.drive signs, speed, midpoint and end windows | time.drive signs, speed, midpoint and end windows | drive signs, speed, midpoint and end windows | 0/5 V thresholds |
+| time.RUN, STOP and travel permit, automatic reversal | path.RUN, STOP and travel permit, automatic reversal | RUN, STOP and travel permit, automatic reversal | logic enable |
+| hands.BRAKE | path.BRAKE | BRAKE | buffered setting |
+| hands.DRIVE | path.DRIVE | DRIVE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.SPEED | path.SPEED | SPEED | buffered setting |
+| hands.PEAK | path.PEAK | PEAK | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.KNEE | path.KNEE | KNEE | buffered setting |
+| hands.GND | path.GND | GND | buffered setting |
+| hands.MOVE | path.MOVE | MOVE | DC voltage |
+| hands.GND | path.GND | GND | DC voltage |
+| hands.HOME | time.HOME | HOME | 0/5 V |
+| hands.GND | time.GND | GND | 0/5 V |
+| path.SHAPE | send.SHAPE | SHAPE | slow CV |
+| path.POS | send.POS | POS | slow CV |
+| path.GND | send.GND | GND | slow CV |
+| time.END | send.END | END | logic pulse or level |
+| time.GND | send.GND | GND | logic pulse or level |
+| hands.TURN | time.TURN | TURN | 5 V mode |
+| hands.GND | time.GND | GND | 5 V mode |
+
+#### P060-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Nominal round trip** · 2 × 4.8 × 0.2 / (2 × 5/10) = 1.92 s. MOVE +4 V, DRIVE at zero, nominal travel
+- **Lamp ceiling** · 3 × 2.31 = 6.93 mA. 5.01 V across 2.178 kΩ, rounded up
+- **Reference load** · 0.63s + 0.064k + 1.26b + 0.2 = 3.414 mA. −20% track screen, inverter and two local followers. Trim tracks load hi and lo
+- **Dual rail allowance** · 3 × 6 + 8 × 1 + 3 × 6 + 3 × 0.05 = 44.15 mA. Per package, in order. OPA4197IPWR, OPA4196ID, AD633ARZ-R7, TMUX6112PWR
+- **Regulator input** · 7 + 3 + 1.13 × 1 + 0.54 × 7 = 14.91 mA. Quiescent, logic plus threshold divider, 4.7 kΩ gates, 10 kΩ collector pulls and contacts
+- **Regulator heat** · 6.3 × (input − 7) + 11.3 × 7 = 128.933 mW. Ignoring filter drop for heat estimate
+- **Positive rail** · dual + regulator + lamps + reference + 1.2 + comparator packages + 10 = 84.604 mA. 1 mA per comparator pair, reference idle and 10 mA signal reserve including trims, bias, loads
+- **Negative rail** · dual + 12 = 56.15 mA. Signal reserve and inverted reference. Fault currents separate

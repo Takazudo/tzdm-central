@@ -1,0 +1,301 @@
+---
+title: "P003 · Voltage Canon"
+description: "Pass one 4 V accent along four voices. Ride the first and last weights against each other."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P115 · Glasshouse](/docs/prototype/p115/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P003-Core
+
+Pass one 4 V accent along four voices. Ride the first and last weights against each other.
+
+For a separate crossfade, clear again and clock in 4, 0, 0 and 2 V. Pause after tick four with Q1 at 2 V and Q4 at 4 V. Leave LEVEL and TAP1 full. Lower TAP4 fully before you start. Monitor SUM alone on the fifth filter. Sweep TAP1 down as TAP4 rises, then reverse. Expect SUM to move from about 0.5 V to 1 V and back. The two red lamps follow their weighted voltages while the individual Q outputs hold their values.
+
+Start with Core for four distinct delays and a freely weighted fifth contour. A only earns its return control when the accent should come round again.
+
+[Compact · 10 HP](/prototype-data/P003-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P003-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P003-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P003-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P003-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P003-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P003-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P003-Core-Play-print.svg)
+
+Preferred front · Compact. 180 proposed fitted parts. [Expanded CSV](/prototype-data/P003-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P003-Core.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Provide precision reference on engine
+- **Read TAP1, TAP2, TAP3, TAP4, LEVEL, IN, CLK, CLEAR** · Ground empty tips, buffer wipers and resolve gate levels
+- **Make disjoint read and transfer windows** · ≤100 Hz. CLK high and low ≥1 ms. Keep IN stable from 50 µs before CLK through 0.4 ms after. Read 262 µs, dead time 7 µs, copy 262 µs nominal.
+- **Snapshot all four sources before replacing any destination** · Read IN and old Q1 through Q3 into M1…M4. Copy each M into its Q after dead time. Weight the four independent Q voltages with their tracks and take the arithmetic mean before LEVEL. Q4 leaves the chain at the following transfer.
+- **Drive Q1, Q2, Q3, Q4, SUM** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P003-Core with the other versions](/docs/prototype/p003/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · A tap canon makes age playable if the outer fades survive a full patch.
+
+**Risk** · A storage cell reads its just-updated neighbour.
+
+**Cable path** · On Compact patch Q1–4 first, then let IN, CLK, CLEAR and SUM drop between the lower names. On Play lead the source bundle down the left edge and fan each Q downward.
+
+**Next rehearsal** · Fit all Q leads and SUM. Run TAP1 and TAP4 to opposite ends twice. Reject a cable touching either cap or any change to Q4 caused by moving its weight.
+
+#### P003-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, CLEAR<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TAP1, TAP2, TAP3, TAP4, LEVEL, IN<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>Q1, Q2, Q3, Q4, SUM<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>meanOut<small>pot drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>Q1…4 pre-driver branches<small>tap drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>read, copy, STOP<small>5 V phases</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V, +REF | path.VCC, VEE, GND, 5V, +REF | VCC, VEE, GND, 5V, +REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | gate 5 V |
+| hands.CLEAR | time.CLEAR | CLEAR | gate 5 V |
+| hands.TAP1 | path.TAP1 | TAP1 | control or CV |
+| hands.TAP2 | path.TAP2 | TAP2 | control or CV |
+| hands.TAP3 | path.TAP3 | TAP3 | control or CV |
+| hands.TAP4 | path.TAP4 | TAP4 | control or CV |
+| hands.LEVEL | path.LEVEL | LEVEL | control or CV |
+| hands.IN | path.IN | IN | control or CV |
+| path.Q1 | send.Q1 | Q1 | analog CV |
+| path.Q2 | send.Q2 | Q2 | analog CV |
+| path.Q3 | send.Q3 | Q3 | analog CV |
+| path.Q4 | send.Q4 | Q4 | analog CV |
+| path.SUM | send.SUM | SUM | analog CV |
+| path.meanOut | hands.meanOut | meanOut | pot drive |
+| send.Q1…4 pre-driver branches | hands.Q1…4 pre-driver branches | Q1…4 pre-driver branches | tap drive |
+| time.read, copy, STOP | path.read, copy, STOP | read, copy, STOP | 5 V phases |
+
+#### P003-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Full-level sum** · (4 + 0 + 0 + 0)/4 = 1 V. Lossless holds
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 0 × 0.625 + 1 × 0.063 + 0.1 + 0 + 1 = 1.163 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 2 × 1.13 + 0.54 + 2 = 11.8 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 54.2 + 9.24 + 1.163 + 1.2 + 11.8 + 0 + 0 + 1 + 6 = 84.603 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 54.2 + 0 + 8 = 62.2 mA. Amplifiers and switches, OTA and return allowance
+
+### P003-A
+
+Feed the oldest voice back into an otherwise silent first voice.
+
+Repeat the accent with RETURN halfway. Expect a quieter first repeat of about 1.02 V and faster decay. At 50 Hz the repeats still arrive every four clocks (80 ms) at either setting. Keep one hand on RETURN and change LEVEL with the other. LEVEL changes SUM alone. The red lamps show each tap’s contribution before LEVEL.
+
+Keep A for a repeating ghost on a dry source. Core gives one pass and has no recirculation to trim.
+
+[Compact · 10 HP](/prototype-data/P003-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P003-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P003-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P003-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P003-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P003-A-Play-plugged.svg) · [Cutouts](/prototype-data/P003-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P003-A-Play-print.svg)
+
+Preferred front · Compact. 211 proposed fitted parts. [Expanded CSV](/prototype-data/P003-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P003-A.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Provide precision reference on engine
+- **Read TAP1, TAP2, TAP3, TAP4, LEVEL, IN, CLK, CLEAR, RETURN** · Ground empty tips, buffer wipers and resolve gate levels
+- **Make disjoint read and transfer windows** · ≤100 Hz. CLK high and low ≥1 ms. Keep IN stable from 50 µs before CLK through 0.4 ms after. Read 262 µs, dead time 7 µs, copy 262 µs nominal.
+- **Snapshot all four sources before replacing any destination** · Read IN and old Q1 through Q3 into M1…M4. Copy each M into its Q after dead time. Weight the four independent Q voltages with their tracks and take the arithmetic mean before LEVEL. Before read use write = clamp(IN + 0.51 × RETURN fraction × Q4, 0, 5). Q4 is still old during read. Independent 0.1% gains leave a feedback factor below 0.515. A simple unity recirculator could run away.
+- **Drive Q1, Q2, Q3, Q4, SUM** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P003-A with the other versions](/docs/prototype/p003/?variant=A&compare=variants&view=plugged)
+
+**Hold** · Delay regeneration risks compounding drift before a clean single pass.
+
+**Risk** · The return drives the summer into a sustained rail or grows each lap.
+
+**Cable path** · Use the staggered bottom rows for Compact so no plug hangs across the first tap. On Play feed the left rail of inputs downward and leave the right corner free for RETURN.
+
+**Next rehearsal** · With all five outputs patched, fade opposite end taps and raise RETURN without moving LEVEL. Reject if a weight changes the dry memory or the echo grows each lap.
+
+#### P003-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, CLEAR<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TAP1, TAP2, TAP3, TAP4, LEVEL, RETURN, IN<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>Q1, Q2, Q3, Q4, SUM<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>meanOut<small>pot drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>Q1…4 pre-driver branches<small>tap drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>read, copy, STOP<small>5 V phases</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>low, high<small>5 V limit flags</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>window<small>5 V limit selection</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V, +REF | path.VCC, VEE, GND, 5V, +REF | VCC, VEE, GND, 5V, +REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | gate 5 V |
+| hands.CLEAR | time.CLEAR | CLEAR | gate 5 V |
+| hands.TAP1 | path.TAP1 | TAP1 | control or CV |
+| hands.TAP2 | path.TAP2 | TAP2 | control or CV |
+| hands.TAP3 | path.TAP3 | TAP3 | control or CV |
+| hands.TAP4 | path.TAP4 | TAP4 | control or CV |
+| hands.LEVEL | path.LEVEL | LEVEL | control or CV |
+| hands.RETURN | path.RETURN | RETURN | control or CV |
+| hands.IN | path.IN | IN | control or CV |
+| path.Q1 | send.Q1 | Q1 | analog CV |
+| path.Q2 | send.Q2 | Q2 | analog CV |
+| path.Q3 | send.Q3 | Q3 | analog CV |
+| path.Q4 | send.Q4 | Q4 | analog CV |
+| path.SUM | send.SUM | SUM | analog CV |
+| path.meanOut | hands.meanOut | meanOut | pot drive |
+| send.Q1…4 pre-driver branches | hands.Q1…4 pre-driver branches | Q1…4 pre-driver branches | tap drive |
+| time.read, copy, STOP | path.read, copy, STOP | read, copy, STOP | 5 V phases |
+| path.low, high | time.low, high | low, high | 5 V limit flags |
+| time.window | path.window | window | 5 V limit selection |
+
+#### P003-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Next echo** · 4 × 51 / 100 = 2.04 V. Q4 read before the copy phase
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 0 × 0.625 + 2 × 0.063 + 0.1 + 0 + 1 = 1.226 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 2 × 1.13 + 1.62 + 2 = 12.88 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 54.25 + 9.24 + 1.226 + 1.2 + 12.88 + 0 + 0 + 2 + 6 = 86.796 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 54.25 + 0 + 8 = 62.25 mA. Amplifiers and switches, OTA and return allowance
+
+### P003-B
+
+Hold the back pair of a chord while clocking two moving voices over it.
+
+Set LEVEL high and use an external gate to hold the back pair. Watch TAP3 and TAP4 while sweeping TAP1 against TAP4. Their lamps reflect weighted levels even during a hold.
+
+Keep B for a pedal under a moving duet. Core shifts every voice on each tick. Hold long-duration claims until both stores are measured.
+
+[Compact · 12 HP](/prototype-data/P003-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P003-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P003-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P003-B-Compact-print.svg)
+
+[Play · 16 HP](/prototype-data/P003-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P003-B-Play-plugged.svg) · [Cutouts](/prototype-data/P003-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P003-B-Play-print.svg)
+
+Preferred front · Compact. 202 proposed fitted parts. [Expanded CSV](/prototype-data/P003-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P003-B.json)
+
+- **Protect rack and establish thresholds** · Derive filtered +5 V logic and CREF. Provide precision reference on engine
+- **Read TAP1, TAP2, TAP3, TAP4, LEVEL, IN, CLK, CLEAR, FREEZE** · Ground empty tips, buffer wipers and resolve gate levels
+- **Make disjoint read and transfer windows** · ≤100 Hz. CLK high and low ≥1 ms. Keep IN stable from 50 µs before CLK through 0.4 ms after. Read 262 µs, dead time 7 µs, copy 262 µs nominal.
+- **Snapshot all four sources before replacing any destination** · Read IN and old Q1 through Q3 into M1…M4. Copy each M into its Q after dead time. Weight the four independent Q voltages with their tracks and take the arithmetic mean before LEVEL. Capture FREEZE on read rise. If high mask copy only to Q3 and Q4. Remember ice at copy end. THAW triggers for &#126;700 µs at the first unfrozen copy with lastIce high. Allow FREEZE 50 µs setup and hold.
+- **Drive Q1, Q2, Q3, Q4, SUM, THAW** · Drive isolated 100 kΩ loads and recover from a single short
+
+[Compare P003-B with the other versions](/docs/prototype/p003/?variant=B&compare=variants&view=plugged)
+
+**Advance** · Freezing only the tail turns moving counterpoint into a pedal chord.
+
+**Risk** · The first release duplicates a tap or generates THAW on a gate edge alone.
+
+**Cable path** · Patch the Q row and THAW before threading the upper row down between their names. On Play gather the four inputs at left and run THAW straight down at right.
+
+**Next rehearsal** · Patch all ten jacks. Ride both outside weights, identify THAW beside Q4 and release FREEZE between clocks. Reject a hidden THAW name, coupled caps or an early accent.
+
+#### P003-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, +REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, GND, 5V<small>supply</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK, CLEAR, FREEZE<small>gate 5 V</small></span><span><strong>time</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TAP1, TAP2, TAP3, TAP4, LEVEL, IN<small>control or CV</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>Q1, Q2, Q3, Q4, SUM<small>analog CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>THAW<small>logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>meanOut<small>pot drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · analog</small></span><span>Q1…4 pre-driver branches<small>tap drive</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>read, copy, STOP<small>5 V phases</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · mixed</small></span><span>notN10 late pair enable<small>5 V</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC, VEE, GND, 5V, +REF | path.VCC, VEE, GND, 5V, +REF | VCC, VEE, GND, 5V, +REF | supply |
+| rack.VCC, GND, 5V | time.VCC, GND, 5V | VCC, GND, 5V | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC, VEE, GND | send.VCC, VEE, GND | VCC, VEE, GND | supply |
+| hands.CLK | time.CLK | CLK | gate 5 V |
+| hands.CLEAR | time.CLEAR | CLEAR | gate 5 V |
+| hands.FREEZE | time.FREEZE | FREEZE | gate 5 V |
+| hands.TAP1 | path.TAP1 | TAP1 | control or CV |
+| hands.TAP2 | path.TAP2 | TAP2 | control or CV |
+| hands.TAP3 | path.TAP3 | TAP3 | control or CV |
+| hands.TAP4 | path.TAP4 | TAP4 | control or CV |
+| hands.LEVEL | path.LEVEL | LEVEL | control or CV |
+| hands.IN | path.IN | IN | control or CV |
+| path.Q1 | send.Q1 | Q1 | analog CV |
+| path.Q2 | send.Q2 | Q2 | analog CV |
+| path.Q3 | send.Q3 | Q3 | analog CV |
+| path.Q4 | send.Q4 | Q4 | analog CV |
+| path.SUM | send.SUM | SUM | analog CV |
+| time.THAW | send.THAW | THAW | logic |
+| path.meanOut | hands.meanOut | meanOut | pot drive |
+| send.Q1…4 pre-driver branches | hands.Q1…4 pre-driver branches | Q1…4 pre-driver branches | tap drive |
+| time.read, copy, STOP | path.read, copy, STOP | read, copy, STOP | 5 V phases |
+| time.notN10 late pair enable | path.notN10 late pair enable | notN10 late pair enable | 5 V |
+
+#### P003-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Resumed mean** · (3 + 0 + 5 + 2)/4 = 2.5 V. Full weights at 50 Hz
+- **Frozen tap drift** · 1.18 nA × 1 s / 19 nF = 62.106 mV. Conditional room screen at minimum C, rounded up
+- **Warm retention hold** · 16.4 nA × 1 s / 19 nF = 863.158 mV. Fails even assuming room insulation. Actual hot leakage unbounded by cited data
+- **Lamp ceiling** · 4 × 2.31 = 9.24 mA. 5.01 V across 2.178 kΩ per LED, rounded up
+- **Reference load** · 0 × 0.625 + 1 × 0.063 + 0.1 + 0 + 1 = 1.163 mA. Worst tracks plus inverter and 1 mA network reserve. Include continuous knobs even if driven elsewhere
+- **Regulator feed** · 7 + 3 × 1.13 + 0.54 + 2 = 12.93 mA. Regulator overhead, gate and local pulls, 2 mA for CREF and switching
+- **Positive rail** · 54.2 + 9.24 + 1.163 + 1.2 + 12.93 + 0 + 0 + 2 + 6 = 86.733 mA. Amplifiers and switches, lamps, reference load and IQ, logic, CPU input, OTA, comparators, other loads. Continuous design allowances
+- **Negative rail** · 54.2 + 0 + 8 = 62.2 mA. Amplifiers and switches, OTA and return allowance

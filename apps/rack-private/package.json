@@ -1,0 +1,23 @@
+{
+  "name": "@tzdm/rack-private",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "exports": {
+    "./worker": {
+      "workerd": "./verify.mjs",
+      "node": "./verify.mjs"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/rack-checks.mjs --build",
+    "test": "node ../../scripts/rack-checks.mjs --private"
+  },
+  "dependencies": {
+    "better-auth": "1.7.32"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261208.1"
+  }
+}
