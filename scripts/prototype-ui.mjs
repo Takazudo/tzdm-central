@@ -269,7 +269,11 @@ async function drumStudies() {
   const selected = [];
   for (let n = 131; n <= 140; n++) {
     const path = base + "p" + n + "/";
-    assert((await page.goto(origin + path)).ok());
+    // A fresh direct visit starts its own set. Follow the real collection
+    // link to carry the previous choices through the next study.
+    await button("Reset filters").click();
+    await page.locator('.pt-study h2 a[href^="' + path + '?"]').click();
+    await page.waitForURL(u => u.pathname === path);
     await page.locator("#source-and-proposed-controls").waitFor();
     assert.match(await page.locator("h1").first().innerText(), /study/i);
     await field("Drawing").selectOption("plugged");
@@ -281,6 +285,9 @@ async function drumStudies() {
         await field("Front").selectOption(layout);
         await report.locator("summary").first().waitFor();
         assert((await report.locator("h2").innerText()).startsWith(key + " · " + layout));
+        const prose = await report.textContent();
+        assert.equal(prose.split(row.patch).length, 2, key + " patch");
+        assert.equal(prose.split(row.recommendation).length, 2, key + " advice");
         const id = key + "-" + layout;
         const img = drawings.locator('img[src="/prototype-data/' + id + '-plugged.svg"]');
         await img.scrollIntoViewIfNeeded();
@@ -366,9 +373,9 @@ async function fallbacks() {
   }
 }
 try {
+  if (!regressionsOnly && !pilots) await drumStudies();
   await regressions(browser, origin, base, inspect);
   if (!regressionsOnly) {
-    if (!pilots) await drumStudies();
     await fallbacks();
     for (const theme of ["light", "dark"]) {
       for (const [w,h] of [[1440,900],[390,844]]) await run(w,h,theme);
