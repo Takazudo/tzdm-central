@@ -233,6 +233,11 @@ async function edgeCases() {
   await page.setViewportSize({ width: 800, height: 400 });
   await page.goto(url + "?front=unknown&page=1e300");
   await figures.first().waitFor();
+  await byName("Load more").evaluate(b => b.focus({ preventScroll: true }));
+  await page.keyboard.press("Enter");
+  assert.equal(await figures.count(), 40);
+  await byName("Reset").click();
+  await figures.first().waitFor();
   assert.equal(await figures.count(), 20);
   await pv.locator('input[type="range"]').focus();
   await page.keyboard.press("Tab");
@@ -248,6 +253,11 @@ async function edgeCases() {
   await byName("Enlarge P130-Core-Compact").waitFor();
   assert(await figures.last().locator("button:focus").count());
   assert(requests.length < 21);
+  await figures.last().locator("a").first().click();
+  await page.waitForURL(/p130\//);
+  await page.goBack();
+  await figures.last().waitFor();
+  assert.equal(await pv.count(), 1);
   await page.goto(url + "?page=99999");
   await figures.nth(120).locator("button:focus").waitFor();
   await ready();
@@ -303,10 +313,12 @@ async function edgeCases() {
   await page.evaluate(() => scrollTo(0, 0));
   await ready();
   await byName("Enlarge P001-Core-Compact").waitFor();
+  const extent = await figures.count();
+  assert(extent >= 60);
   await byName("Bare panels").click();
-  assert.equal(await figures.count(), 60);
+  assert.equal(await figures.count(), extent);
   await pv.locator('input[type="range"]').press("ArrowRight");
-  assert.equal(await figures.count(), 60);
+  assert.equal(await figures.count(), extent);
 }
 
 try {
@@ -339,6 +351,7 @@ try {
     await figures.first().waitFor();
     assert.equal(await status.textContent(), label(studies));
     assert.deepEqual(await capture(prefix + "-viewer"), styles);
+    console.log(prefix, "initial SVGs", requests.length - 1, "mounted", await pv.locator(".pv-hardware").count());
     assert(requests.length > 1 && requests.length <= 21);
     assert.equal(requests[0], "/prototype-data/fronts.json");
     assert.deepEqual(await figures.evaluateAll(fs => fs.map(f => f.dataset.front)),
@@ -370,7 +383,7 @@ try {
   const groups = { in: "jack", out: "jack", knob: "knob", slider: "slider", toggle: "switch", lamp: "lamp" };
   async function traverse(collection) {
     const initial = await page.evaluate(() => history.length);
-    let middle = false;
+    let middle = false, loaded = 0;
     for (let offset = 0; offset < collection.length;) {
       await figures.nth(offset).evaluate(f => window.scrollBy(0, f.getBoundingClientRect().top - 90));
       await ready();
@@ -386,6 +399,11 @@ try {
               [g.dataset.part, g.parentElement.dataset.layer, g.getAttribute("transform")]).sort() };
       }), offset);
       assert(found.length > 0);
+      const extent = await figures.count();
+      if (extent !== loaded) {
+        assert.equal(extent, Math.min(loaded + 20, collection.length));
+        loaded = extent;
+      }
       const mounted = await pv.locator(".pv-hardware").count();
       assert(mounted <= 61);
       if (!offset || (!middle && offset >= collection.length / 2) || offset + found.length === collection.length) {
