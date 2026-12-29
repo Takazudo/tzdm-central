@@ -23,7 +23,17 @@ pair each source with a sibling like voice.test.mjs for voice.mjs. For
 shared tests, add rack-tests.json at that module root with relative paths,
 for example `{"src/voice.cpp":"test/native.test.mjs"}`. Every referenced
 source and test must exist. All discovered .test.mjs files run once in
-sorted order within each root. The built-in Worker check owns verify.mjs.
+sorted discovery order within each root. Each file must report at least
+one passing Node test. Empty files, suites with only skipped or pending
+tests, and file-level success without test execution fail the check.
+Native sources including .c, .cxx and .swift follow the same pairing rule.
+The built-in Worker check owns verify.mjs.
+
+The CAT bridge at software/contracts/test/trial-source.test.mjs covers
+exactly catalogue.py, test_catalogue.py and check-viewer.mjs under
+software/trials/source. The viewer check also runs against doc/dist after
+the build. New sources in that directory still need their own pairing or
+an explicit local mapping.
 
 When software/packs exists, its runtime/check.mjs must handle --all in
 one invocation. That runner owns complete pack enumeration, cached
