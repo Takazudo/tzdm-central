@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from prototype.shared.contract import catalog, decode, digest, require, unique
+from prototype.shared.groups import records
 
 REVISION = "064c6d5260f7850a5fb2b4190850dda1d98925ce"
 SOURCE = Path(__file__).resolve().parents[3] / "prototype"
@@ -20,13 +21,6 @@ def sha(path):
 def keyed(rows, field, where):
     unique((r[field] for r in rows), where)
     return {r[field]: r for r in rows}
-
-
-def records(root, group, expected):
-    rows = decode((root / group / "records.json").read_text(encoding="utf8"))
-    result = keyed(rows, "key", group)
-    require(list(result) == expected, group + " record sequence")
-    return result
 
 
 def instrument(root, study, option, identity, circuit, design, choice, picks):
@@ -64,7 +58,7 @@ def instrument(root, study, option, identity, circuit, design, choice, picks):
         fronts.append(dict(id=front, hp=layout["hp"], order=placement,
                            sha256=sha(root / dg / drawing),
                            link=f"/prototype-data/{front}-visual_evidence.svg",
-                           viewer=f"/docs/prototype/panels/?front={front}"))
+                           viewer=f"/docs/prototype/panels/?front={front}&versions={option}&layouts={variant}"))
 
     analysis, guide = f"{cg}/{key}.md", f"{dg}/{key}/README.md"
     return dict(key=key, study=sid, variant=option, family=study["family"], name=study["name"],

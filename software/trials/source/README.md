@@ -18,3 +18,10 @@ drift.excludedInstruments after the upstream catalog accepts a longer register.
 No additional key enters the projection. Changes to pinned inputs stop the
 build. Review the source diff and its main validation before changing pins,
 bounds or tests in a separate expansion. Never regenerate pins from a draft.
+
+Run `node --test software/contracts/test/trial-source.test.mjs` for changes
+under `software/trials/source/`. After building the site, run
+`node software/trials/source/check-viewer.mjs` from the repository root.
+It checks the actual enlarged card for all 780 links using direct loads for
+six studies and the viewer’s history navigation for the rest. Both filters
+are explicit because the viewer defaults to Core and Recommended.

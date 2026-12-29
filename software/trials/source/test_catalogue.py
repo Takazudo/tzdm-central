@@ -47,6 +47,18 @@ class Rejection(unittest.TestCase):
         self.c.write_text('[{"key":"P001-Core"},{"key":"P001-Core"}]')
         self.reject("duplicate")
 
+    def test_group_order_and_membership(self):
+        for path in (self.c, self.d):
+            rows = json.loads(path.read_bytes())
+            keys = [r["key"] for r in rows]
+            path.write_text(json.dumps(rows[::-1]))
+            group = cat.records(self.root, path.parent.name, keys)
+            self.assertEqual([group[key] for key in keys], rows)
+            for invalid in (rows[:-1], rows + [{"key": "P999-A"}]):
+                path.write_text(json.dumps(invalid))
+                with self.assertRaisesRegex(ValueError, "expected exactly"):
+                    cat.records(self.root, path.parent.name, keys)
+
     def test_join_and_pins(self):
         c, d = json.loads(self.c.read_bytes()), json.loads(self.d.read_bytes())
         c[0]["patch"] = "Synthetic fixture"
@@ -72,7 +84,7 @@ class Rejection(unittest.TestCase):
         self.reject("scope")
         c[0]["key"] = "p001-Core"
         self.c.write_text(json.dumps(c))
-        self.reject("record sequence")
+        self.reject("expected exactly")
 
     def test_missing_front(self):
         (self.root / "D01/P001-Core/Play-visual_evidence.svg").unlink()

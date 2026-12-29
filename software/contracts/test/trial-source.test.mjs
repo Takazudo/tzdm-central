@@ -37,6 +37,23 @@ test('only the first 130 studies, with independent variants and two physical lay
   assert.doesNotMatch(JSON.stringify(rows), /"(population|mpn|parts|sources|supplier|evidence)":/);
 });
 
+test('all viewer links select their front after version and layout filtering', () => {
+  const cards = rows.flatMap(row => row.fronts.map((front, i) =>
+    ({...front, version: row.variant, layout: ['Compact', 'Play'][i], selected: row.design.selected})));
+  for (const card of cards) {
+    const url = new URL(card.viewer, 'https://example.invalid');
+    assert.equal(url.pathname, '/docs/prototype/panels/');
+    const version = url.searchParams.get('versions') ?? 'Core';
+    const layout = url.searchParams.get('layouts') ?? 'Recommended';
+    const matches = cards.filter(c => c.version === version &&
+      c.layout === (layout === 'Recommended' ? c.selected : layout));
+    const selected = matches.find(c => c.id === url.searchParams.get('front'));
+    assert.equal(selected?.id, card.id, card.viewer);
+    assert.equal(layout, card.layout);
+    assert.equal(version, card.version);
+  }
+});
+
 test('round-trip study, variant and front routes, including authored first picks', () => {
   const first = read('doc/src/content/docs/prototype/first-picks/index.mdx');
   const sets = JSON.parse(read('prototype/curation/sets.json'));
