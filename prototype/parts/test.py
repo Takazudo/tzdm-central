@@ -44,7 +44,12 @@ class Parts(unittest.TestCase):
     def test_receipts(self):
         access = provider_checks()
         reports = owner_receipts()
-        self.assertEqual((len(access), len(reports["C27"]), len(reports["C28"])), (228, 5, 13))
+        self.assertEqual((len(access), len(reports["C27"]), len(reports["C28"])), (228, 5, 14))
+        c28 = reports["C28"]
+        self.assertEqual(sum(r["http"] == 200 for r in c28.values()), 12)
+        reference = c28["https://www.ti.com/lit/ds/symlink/ref50.pdf"]
+        self.assertEqual((reference["authority"], reference["accessed"], reference["http"]),
+                         ("manufacturer", LATEST_RECEIPT, 200))
         self.assertEqual(len(set(reports["C28"]) - access.keys()), 1)
         for owner, expected in (("C27", 1), ("C28", 2)):
             rows = reports[owner]
