@@ -2,7 +2,7 @@
 
 import { computed, For, getScope, signal, type Signal } from "@takazudo/zfb/zudo-react";
 import { Hardware, LAYERS } from "../panel-viewer";
-import { base, data, get, type Layout } from "./data";
+import { base, data, get, layouts, type Layout } from "./data";
 import { button, el } from "./dom";
 
 type Profile = [kind: string, bore: number, red: boolean, window: number[]];
@@ -15,34 +15,67 @@ type Proposal = {
   controls: Record<string, [Profile, string, boolean]>;
   layouts: Front[];
 };
-type Card = { row: Proposal; front: Front; id: string; focused: boolean };
+type Card = { row: Proposal; front: Front; id: string; focused: boolean; live: Signal<number[]> };
 const limit = 20;
+const studies = 130;
+const versions = ["Core", "A", "B"];
+function validate(rows: Proposal[]) {
+  const expected = new Set(Array.from({ length: studies }, (_, i) =>
+    versions.map(v => "P" + String(i + 1).padStart(3, "0") + "-" + v)).flat());
+  if (!Array.isArray(rows)) throw Error("Invalid collection");
+  for (const row of rows) {
+    if (typeof row.key !== "string" || !expected.delete(row.key) || !layouts.includes(row.selected) ||
+        ![row.name, row.family].every(v => typeof v === "string" && v.trim()) ||
+        !Array.isArray(row.layouts) || row.layouts.length !== layouts.length ||
+        !layouts.every(id => row.layouts.some(f => f.layout === id))) throw Error("Invalid pair");
+    const controls = Object.entries(row.controls);
+    if (!controls.length || controls.some(([, [[kind, bore, red, window], name, centred]]) =>
+      !LAYERS.some(layer => layer.kinds.includes(kind)) || !Number.isFinite(bore) ||
+      typeof red !== "boolean" || !Array.isArray(window) || !window.every(Number.isFinite) ||
+      typeof name !== "string" || typeof centred !== "boolean")) throw Error("Invalid controls");
+    for (const f of row.layouts) {
+      const refs = new Set(controls.map(([ref]) => ref));
+      if (![f.w, f.h, f.hp].every(v => Number.isFinite(v) && v > 0) ||
+          !Array.isArray(f.screws) || !f.screws.length ||
+          f.screws.some(p => !Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite)) ||
+          !Array.isArray(f.points) || f.points.some(p => !Array.isArray(p) || p.length !== 4 ||
+            !refs.delete(p[0]) || !p.slice(1).every(Number.isFinite)) || refs.size) throw Error("Invalid geometry");
+    }
+  }
+  if (expected.size) throw Error("Incomplete collection");
+}
+
 const action = (text: string, run: () => void) => {
   const node = button(text, run);
   node.className = "pv-action";
   return node;
 };
 
-function picture({ row, front, id, focused }: Card, toggle: () => void) {
+function hardware(row: Proposal, front: Front) {
   const parts = front.points.map(([ref, x, y, rotation]) => {
     const [[kind, bore, red, window], name, centred] = row.controls[ref];
     return { ref, x, y, rotation, kind, bore, red, window, name, centred };
   });
+  return <Hardware panel={{ ...front, parts }} />;
+}
+
+function picture({ row, front, id, focused, live }: Card, toggle: () => void) {
   const study = row.key.slice(0, 4);
   const version = row.key.slice(5);
   const file = id + "-visual_evidence.svg";
   const href = base + study.toLowerCase() + "/?variant=" + version + "&layout=" + front.layout;
-  const art = signal<"loading" | "ready" | "failed">("loading");
+  const result = signal<"loading" | "ready" | "failed">("loading");
+  const art = computed(() => live.value.length ? result.value : "idle");
   const label = computed(() => {
     if (art.value === "failed") return "Retry artwork for " + id;
     if (art.value === "loading") return "Loading artwork for " + id;
     return focused ? "Return to results" : "Enlarge " + id;
   });
-  function open(button: HTMLButtonElement) {
-    if (art.value === "ready") toggle();
+  function open() {
+    if (art.value === "ready" || art.value === "idle") toggle();
     else if (art.value === "failed") {
-      art.value = "loading";
-      button.querySelector("img")!.src = data + file;
+      result.value = "loading";
+      live.value = [-live.value[0]];
     }
   }
   return (
@@ -50,11 +83,19 @@ function picture({ row, front, id, focused }: Card, toggle: () => void) {
       <div class="pv-drawing">
         <button type="button" data-art={art} aria-label={label}
           aria-disabled={computed(() => art.value === "loading")}
-          on:click={event => open(event.currentTarget)}>
-          <img src={data + file} alt={id + " bare panel"}
-            on:load={() => { art.value = "ready"; }}
-            on:error={() => { art.value = "failed"; }} />
-          <Hardware panel={{ ...front, parts }} />
+          on:click={open}>
+          <For each={live} by={key => key}>
+            {key => {
+              const attempt = key.value;
+              result.value = "loading";
+              return <>
+                <img src={data + file} alt={id + " bare panel"}
+                  on:load={() => { if (live.value[0] === attempt) result.value = "ready"; }}
+                  on:error={() => { if (live.value[0] === attempt) result.value = "failed"; }} />
+                {hardware(row, front)}
+              </>;
+            }}
+          </For>
           {computed(() => art.value === "failed" ? "Artwork unavailable. Retry" : "")}
         </button>
       </div>
@@ -71,7 +112,7 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
   const tools = root.querySelector<HTMLElement>(".pv-tools")!;
   const stage = root.querySelector<HTMLElement>(".pv-stage")!;
   const cards = rows.flatMap(row => row.layouts.map(front =>
-    ({ row, front, id: row.key + "-" + front.layout, focused: false })));
+    ({ row, front, id: row.key + "-" + front.layout, focused: false, live: signal<number[]>([]) })));
   const kinds = new Set(rows.flatMap(row => Object.values(row.controls).map(([profile]) => profile[0])));
   const families = [...new Set(rows.map(row => row.family))];
   const parts = el("fieldset", "pv-group", el("legend", "", "Parts"));
@@ -92,7 +133,7 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
   const filters = el("div", "pv-group");
   const menus = new Map<string, HTMLSelectElement>();
   for (const [key, label, values] of [
-    ["versions", "Version", ["Core", "A", "B", "All"]],
+    ["versions", "Version", [...versions, "All"]],
     ["layouts", "Layout", ["Recommended", "Compact", "Play", "Both"]],
     ["group", "Family", ["All", ...families]],
   ] as const) {
@@ -107,7 +148,7 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
   search.placeholder = "Name or ID";
   search.oninput = () => filter({ q: search.value }, true);
   filters.append(el("label", "pv-field", el("span", "", "Search"), search),
-    action("All 780 layouts", () => filter({ versions: "All", layouts: "Both", group: "", q: "" })),
+    action(`All ${cards.length} layouts`, () => filter({ versions: "All", layouts: "Both", group: "", q: "" })),
     action("Reset", () => change({}, false, true)));
   const size = el("input");
   size.type = "range";
@@ -115,48 +156,120 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
   size.oninput = () => change({ [focus ? "zoom" : "size"]: size.value }, true);
   const status = el("span");
   status.setAttribute("role", "status");
-  const previous = action("Previous", () => move(-1));
-  const next = action("Next", () => move(1));
-  const prevPage = action("Previous page", () => move(-1));
-  const nextPage = action("Next page", () => move(1));
-  const bottom = el("div", "pv-group", prevPage, nextPage);
+  const more = action("Load more", append);
+  const bottom = el("div", "pv-group", more);
   root.append(bottom);
   const back = action("Return to results", () => toggle(focus));
   tools.replaceChildren(parts, filters, el("div", "pv-group",
-    el("label", "pv-field", el("span", "", "Size"), size), status, previous, next, back));
-  let page = 1;
-  let focus = "";
-  let scroll: number | undefined;
-  const pans = new Map<string, number>();
+    el("label", "pv-field", el("span", "", "Size"), size), status, back));
+
+  type Position = { count: number; id?: string; top?: number; pans: Record<string, number>; active?: string };
+  let matches: Card[] = [], count = 0, focus = "", frame = 0, attempt = 0, timer = 0;
+  let stopped = false;
+  const grid = stage.querySelector<HTMLElement>(".pv-panels")!;
+  const oldRestoration = history.scrollRestoration;
+  history.scrollRestoration = "manual";
+  function position(): Position | undefined {
+    if (focus) return history.state?.panels;
+    const panels = [...grid.querySelectorAll<HTMLElement>("[data-front]")];
+    const active = panels.find(p => p.contains(document.activeElement));
+    const anchor = panels.find(p => p.getBoundingClientRect().bottom > 0);
+    const pans: Record<string, number> = {};
+    for (const p of panels) {
+      const x = p.firstElementChild!.scrollLeft;
+      if (x) pans[p.dataset.front!] = x;
+    }
+    return { count, id: anchor?.dataset.front, top: anchor?.getBoundingClientRect().top,
+      active: active?.dataset.front, pans };
+  }
+  function save() {
+    if (!focus && !stopped) history.replaceState({ ...history.state, panels: position() }, "");
+  }
   function change(values: Record<string, string>, replace = false, reset = false) {
+    clearTimeout(timer);
+    save();
     const url = new URL(location.href);
     if (reset) url.search = "";
     for (const [key, value] of Object.entries(values)) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    if (url.href !== location.href) history[replace ? "replaceState" : "pushState"](history.state, "", url);
-    draw();
+    const membership = reset || "page" in values;
+    const state = { ...history.state, panels: membership ? undefined : history.state?.panels };
+    history[replace || url.href === location.href ? "replaceState" : "pushState"](state, "", url);
+    if (membership) grid.querySelectorAll(".pv-drawing").forEach(d => d.scrollLeft = 0);
+    draw(!membership && "front" in values);
   }
   function filter(values: Record<string, string>, replace = false) {
     change({ ...values, page: "", front: "" }, replace);
   }
-  function move(delta: number) {
-    change({ page: String(page + delta) });
-    requestAnimationFrame(() => {
-      stage.querySelector("button")?.focus({ preventScroll: true });
-      stage.scrollIntoView({ block: "start" });
-    });
-  }
   function toggle(id: string) {
-    if (focus) return change({ front: "" });
+    if (focus) {
+      // A direct URL has no list entry. Keep enough slots to centre its card.
+      if (!history.state?.panels) history.replaceState({ ...history.state,
+        panels: { count, id, active: id, pans: {} } }, "");
+      return change({ front: "" });
+    }
     const listSize = Number(size.value);
     const zoom = Number(new URLSearchParams(location.search).get("zoom") ?? 6);
     // A previous manual zoom can be smaller than the current list.
     const initial = zoom > listSize ? zoom : Math.max(6, listSize * 1.25);
     change({ front: id, zoom: initial.toFixed(1) });
   }
-  function draw() {
+  function render(selected?: Card) {
+    bottom.hidden = !!focus || count >= matches.length;
+    back.hidden = !focus;
+    status.textContent = focus || (matches.length ?
+      `${count} of ${matches.length} layouts loaded${bottom.hidden ? " · End of results" : ""}` :
+      "No layouts found. Try Reset.");
+    const shown = selected ? [{ ...selected, focused: true, live: signal<number[]>([]) }] : matches.slice(0, count);
+    const kept = new Set(shown);
+    for (const card of visible.value) if (!kept.has(card)) card.live.value = [];
+    visible.value = shown;
+  }
+  function append() {
+    if (stopped || focus || count >= matches.length) return;
+    count = Math.min(count + limit, matches.length);
+    render();
+    checkAfterLayout = true;
+    schedule();
+  }
+  function checkEnd() {
+    if (!bottom.hidden && bottom.getBoundingClientRect().top <= innerHeight + 600) append();
+  }
+  function measure() {
+    frame = 0;
+    const figures = grid.querySelectorAll<HTMLElement>("[data-front]");
+    const near = Array.from(figures, p => {
+      const box = p.getBoundingClientRect();
+      return p.contains(document.activeElement) || (box.bottom >= -400 && box.top <= innerHeight + 400);
+    });
+    visible.value.forEach(({ live }, i) => {
+      if (near[i] && !live.value.length) live.value = [++attempt];
+      else if (!near[i] && live.value.length) live.value = [];
+    });
+    if (!observer || checkAfterLayout) {
+      checkAfterLayout = false;
+      checkEnd();
+    }
+  }
+  let checkAfterLayout = true;
+  function schedule() {
+    if (!stopped && !frame) frame = requestAnimationFrame(measure);
+  }
+  function moved() {
+    schedule();
+    clearTimeout(timer);
+    timer = window.setTimeout(save, 160);
+  }
+  const observer = typeof IntersectionObserver === "function" ?
+    new IntersectionObserver(() => { checkAfterLayout = true; schedule(); }, { rootMargin: "600px" }) : undefined;
+  observer?.observe(bottom);
+
+  function draw(restore = true) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    clearTimeout(timer);
     const params = new URLSearchParams(location.search);
     function read(key: string) {
       const menu = menus.get(key)!;
@@ -167,32 +280,21 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
     const version = read("versions"), layout = read("layouts"), family = read("group");
     const q = params.get("q") ?? "";
     if (search.value !== q) search.value = q;
-    const matches = cards.filter(({ row, front, id }) =>
+    matches = cards.filter(({ row, front, id }) =>
       (version === "All" || row.key.slice(5) === version) &&
       (layout === "Both" || front.layout === (layout === "Recommended" ? row.selected : layout)) &&
       (family === "All" || row.family === family) &&
       (id + " " + row.name).toLowerCase().includes(q.trim().toLowerCase()));
-    const pages = Math.max(1, Math.ceil(matches.length / limit));
-    page = Math.min(pages, Math.max(1, Math.floor(Number(params.get("page"))) || 1));
-    const start = (page - 1) * limit;
-    const list = matches.slice(start, start + limit);
-    const selected = list.find(item => item.id === params.get("front"));
+    const index = matches.findIndex(item => item.id === params.get("front"));
+    const selected = matches[index];
+    const saved: Position | undefined = history.state?.panels;
+    const legacy = params.get("page") ?? "";
+    const start = index < 0 && /^[1-9]\d*$/.test(legacy) ? Math.min(Number(legacy) - 1,
+      Math.max(0, Math.ceil(matches.length / limit) - 1)) * limit : 0;
     const old = focus;
-    if (!old && selected) {
-      // A direct link or reload has no list position to restore. Centre the card on return.
-      scroll = stage.querySelector(`[data-front="${selected.id}"]`) ? window.scrollY : undefined;
-      pans.clear();
-      for (const drawing of stage.querySelectorAll<HTMLElement>(".pv-drawing")) {
-        if (drawing.scrollLeft) pans.set(drawing.parentElement!.dataset.front!, drawing.scrollLeft);
-      }
-    }
     focus = selected?.id ?? "";
-    bottom.hidden = previous.hidden = next.hidden = !!focus || pages === 1;
-    prevPage.disabled = previous.disabled = page === 1;
-    nextPage.disabled = next.disabled = page === pages;
-    back.hidden = !focus;
-    status.textContent = focus ? focus : matches.length ?
-      `${start + 1}–${start + list.length} of ${matches.length} layouts` : "No layouts found. Try Reset.";
+    count = Math.min(matches.length, Math.max(saved?.count ?? (start + limit),
+      (Math.floor(index / limit) + 1) * limit));
     const off = params.get("off") ?? "";
     for (const input of layers) input.checked = !input.disabled && !off.split(" ").includes(input.name);
     stage.dataset.off = off;
@@ -200,26 +302,51 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
     size.max = focus ? "14" : "8";
     size.value = focus ? params.get("zoom") ?? "6" : params.get("size") ?? "3.1";
     stage.style.setProperty("--pv-mm", size.value + "px");
-    const shown = selected ? [{ ...selected, focused: true }] : list;
-    if (shown.length !== visible.value.length || shown.some((item, i) => item.id !== visible.value[i].id || item.focused !== visible.value[i].focused)) {
-      visible.value = shown;
-    }
-    if (old !== focus && (focus || !filters.contains(document.activeElement))) requestAnimationFrame(() => {
-      if (!focus) {
-        for (const drawing of stage.querySelectorAll<HTMLElement>(".pv-drawing")) {
-          drawing.scrollLeft = pans.get(drawing.parentElement!.dataset.front!) ?? 0;
+    if (!focus || old !== focus) render(selected);
+    frame = requestAnimationFrame(() => {
+      if (restore) {
+        const id = focus || saved?.id || old || (start ? matches[start]?.id : "");
+        const panel = grid.querySelector<HTMLElement>(`[data-front="${CSS.escape(id || "")}"]`);
+        const target = focus || saved?.active || old || (!saved && start ? id : "");
+        if (target) grid.querySelector<HTMLButtonElement>(`[data-front="${CSS.escape(target)}"] button`)?.focus({ preventScroll: true });
+        if (focus) stage.scrollIntoView({ block: "start" });
+        else {
+          for (const d of grid.querySelectorAll<HTMLElement>(".pv-drawing")) {
+            d.scrollLeft = saved?.pans[d.parentElement!.dataset.front!] ?? 0;
+          }
+          if (panel && saved?.top !== undefined) window.scrollBy(0, panel.getBoundingClientRect().top - saved.top);
+          else panel?.scrollIntoView({ block: "center" });
         }
       }
-      const target = stage.querySelector<HTMLButtonElement>(`[data-front="${focus || old}"] button`);
-      target?.focus({ preventScroll: true });
-      if (focus) stage.scrollIntoView({ block: "start" });
-      else if (target && scroll !== undefined) window.scrollTo(0, scroll);
-      else target?.scrollIntoView({ block: "center" });
+      checkAfterLayout = true;
+      measure();
     });
   }
+  const resize = () => { checkAfterLayout = true; schedule(); };
+  const navigate = () => draw();
+  const resume = (event: PageTransitionEvent) => { if (event.persisted) navigate(); };
   draw();
-  window.addEventListener("popstate", draw);
-  return { toggle, stop: () => window.removeEventListener("popstate", draw) };
+  window.addEventListener("popstate", navigate);
+  window.addEventListener("pageshow", resume);
+  window.addEventListener("pagehide", save);
+  window.addEventListener("scroll", moved, true);
+  window.addEventListener("resize", resize);
+  grid.addEventListener("focusin", schedule);
+  return { toggle, stop() {
+    stopped = true;
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    observer?.disconnect();
+    window.removeEventListener("popstate", navigate);
+    window.removeEventListener("pageshow", resume);
+    window.removeEventListener("pagehide", save);
+    window.removeEventListener("scroll", moved, true);
+    window.removeEventListener("resize", resize);
+    grid.removeEventListener("focusin", schedule);
+    history.scrollRestoration = oldRestoration;
+    bottom.remove();
+    visible.value = [];
+  } };
 }
 
 export default function PrototypePanels() {
@@ -233,7 +360,7 @@ export default function PrototypePanels() {
       tools.textContent = "Loading layouts…";
       try {
         const rows = await get<Proposal[]>(data + "fronts.json");
-        if (rows.length !== 390) throw new Error("Incomplete collection");
+        validate(rows);
         if (!disposed) viewer = activate(root.current!, rows, visible);
       } catch {
         if (!disposed) tools.replaceChildren("Could not load layouts.", action("Retry", load));
