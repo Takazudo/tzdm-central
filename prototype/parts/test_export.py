@@ -1,7 +1,9 @@
 """Isolated corruption tests against a fresh, repository-validated register."""
+import csv
 import json
 import sys
 import unittest
+from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 from runpy import run_path
@@ -23,6 +25,34 @@ class Export(unittest.TestCase):
         cls.row = next(r for r in read(HERE.parent / "C06/records.json") if r["key"] == "P026-Core")
         cls.expand = staticmethod(run_path(str(HERE.parent / "circuit-tools/validate.py"))["expanded_csv"])
 
+    def test_instance_totals(self):
+        # Count CSV instances once, independently of group_qty and the builder.
+        fields = ("manufacturer", "mpn", "suffix", "package", "supplier", "order_code")
+
+        def identity(row):
+            return tuple(row[k] or "" for k in fields)
+
+        candidates = self.expected["candidates"]
+        routes = {identity(row): rid for rid, row in candidates.items()}
+        self.assertEqual(len(routes), len(candidates))
+        coverage = Counter()
+        for key, option in self.expected["options"].items():
+            with self.subTest(key=key):
+                path = HERE.parent / option["owner"] / option["csv"]
+                with path.open(encoding="utf-8", newline="") as stream:
+                    rows = list(csv.DictReader(stream))
+                opened = [r for r in rows if json.loads(r["gaps"])]
+                counts = dict(lines=len({r["line"] for r in rows}), proposed=len(rows),
+                              open_lines=len({r["line"] for r in opened}), with_gaps=len(opened))
+                for name, value in counts.items():
+                    self.assertEqual(option[name], value)
+                assembly = Counter(r["assembly"] for r in rows)
+                self.assertEqual(assembly, option["assembly"])
+                self.assertEqual(Counter(routes[identity(r)] for r in rows), option["routes"])
+                coverage.update(counts, unresolved=assembly["unresolved"])
+        self.assertEqual(coverage, dict(lines=67201, proposed=87074, open_lines=65562,
+                                        with_gaps=85435, unresolved=85345))
+
     def test_index(self):
         # Round trip through JSON so counters, sets of keys and nested lists
         # cannot share state with the trusted register.
@@ -32,6 +62,8 @@ class Export(unittest.TestCase):
         gap = next(g for g, r in index["gaps"].items()
                    if r["route"] == route and r["field"] == "order_code")
         for section, mutation in (
+            ("owner_receipts", lambda x: x["C28"].clear()),
+            ("access", lambda x: x.pop(next(iter(x)))),
             ("gaps", lambda x: x[gap].update(resolve="resolved")),
             ("gaps", lambda x: x[gap].update(consequence="none")),
             ("candidates", lambda x: x[route].update(order_code="invented")),

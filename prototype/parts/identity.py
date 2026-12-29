@@ -1,18 +1,30 @@
 """Research groupings are deliberately weaker than permission to substitute."""
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 import csv
 import datetime
+import hashlib
+import io
 
 from prototype.shared.contract import decode, digest, require, unique
 from prototype.shared.circuits import PART_FIELDS
+from prototype.shared.groups import owned
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+# The original sweep covers every external BOM citation. Owner follow-ups
+# concern specific applications and do not redate that sweep or its claims.
 CHECKED = "2026-12-28"
+LATEST_RECEIPT = "2026-12-29"
+RECEIPTS = {
+    "parts/access.csv": "4faf078b66aee6e454359b15c353b36f8d70fb1338362366a54cdb508b8ac4a8",
+    "C27/access.csv": "43e721159d0b1a48dc3c68ffe579d0cf9707d2eed9ad4b43a53826a09803d1e1",
+    "C28/receipts.json": "2ad665cbc713d60afa2264ff9442ad2245709659e399fac1835f4ad462f04fc0",
+}
 IDENTITY_GAPS = {"order_code", "brand", "suffix", "supplier suffix", "programmed device identity",
                  "manufacturer evidence", "pinout", "model", "tube qualification",
-                 "current supply route", *PART_FIELDS}
+                 "current supply route", "supplier refresh", "current supplier evidence", *PART_FIELDS}
 
 # Exact ordering strings only. No case folding, punctuation stripping or family matches.
 # Each set describes labels to compare for research, never an alternate order.
@@ -46,24 +58,68 @@ def read(path):
     return decode(path.read_text(encoding="utf-8"))
 
 
-def provider_checks():
-    with (HERE / "access.csv").open(encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f))
+def receipt_rows(path):
+    # Lock the reviewed inputs, including denied responses and fields that
+    # differ between the owners. No network calls or synthetic CSV defaults.
+    raw = owned(HERE.parent, path).read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == RECEIPTS[path], "review receipt changes in " + path)
+    text = raw.decode("utf-8")
+    return decode(text) if path.endswith(".json") else list(csv.DictReader(io.StringIO(text)))
+
+
+def receipt_map(rows, expected):
     unique((a["url"] for a in rows), "provider access")
     for a in rows:
-        require(a["checked_utc"] == CHECKED and a["http"] in {"200", "403", "429"},
-                "review provider receipt")
+        date = a["checked_utc"] if "checked_utc" in a else a["accessed"]
+        require(datetime.date.fromisoformat(date).isoformat() == date == expected <= LATEST_RECEIPT
+                and str(a["http"]) in {"200", "403", "429"}, "review provider receipt")
     return {a["url"]: a for a in rows}
+
+
+def provider_checks():
+    return receipt_map(receipt_rows("parts/access.csv"), CHECKED)
+
+
+def owner_receipts():
+    # Independent observations may share URL and day. Never silently
+    # overwrite one owner with the other or resolve conflicting statuses.
+    reports = {"C27": receipt_map(receipt_rows("C27/access.csv"), LATEST_RECEIPT),
+               "C28": receipt_map(receipt_rows("C28/receipts.json"), LATEST_RECEIPT)}
+    for url in reports["C27"].keys() & reports["C28"].keys():
+        require(reports["C27"][url]["http"] == str(reports["C28"][url]["http"]),
+                "conflicting owner receipts for " + url)
+    return reports
+
+
+@lru_cache(maxsize=1)
+def reviewed_claims():
+    """Exact C01–C26 source records, including URL, authority, verdict and locator.
+
+    C27 and C28 reuse a subset. Lock the set independently of generated tables
+    so editing a circuit or refreshing the register cannot admit a new claim.
+    """
+    claims = set()
+    for number in range(1, 27):
+        rows = read(owned(HERE.parent, f"C{number:02d}/records.json"))
+        claims.update(digest(s) for row in rows for s in row["sources"])
+    require(digest(sorted(claims)) == "3c4686c01141d74c65f75eb6c10fa0718bf300f257460d39d437b31dff145bd8",
+            "review changed historical source claims")
+    return frozenset(claims)
 
 
 def check_source(source, access):
     url = source["url"]
     date = source["date"]
     require(datetime.date.fromisoformat(date).isoformat() == date <= CHECKED, "source date")
-    if not url.startswith("https://github.com/"):
-        require(url in access, "no dated provider receipt for " + url)
-        return url
-    return None
+    if url.startswith("https://github.com/"):
+        require(source.get("authority") == "project"
+                and source.get("verdict") in {"NEEDS BENCH", "UNSOURCED"}
+                and digest(source) in reviewed_claims(), "unreviewed project reference " + url)
+        return None
+    require(url in access and access[url]["url"] == url, "no dated provider receipt for " + url)
+    require(date <= access[url]["checked_utc"] <= CHECKED, "stale provider receipt for " + url)
+    require(digest(source) in reviewed_claims(), "unreviewed provider claim " + url)
+    return url
 
 
 def check_identities(routes):
