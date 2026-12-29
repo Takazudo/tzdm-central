@@ -27,9 +27,17 @@ Test each output from no load to 100 kΩ ∥ 1 nF. Reject oscillation or gain er
 
 A gate sees 100 kΩ to ground and 100 kΩ to comparator plus, with 1 MΩ positive feedback. Nominal trip is 1.833 V rising and 1.513 V falling. Allow reference error, 1% resistors, collector saturation and leakage. Verify rising 1.7…2.0 V, falling 1.35…1.7 V, hysteresis ≥0.18 V for 0…5 V drives. A held high cannot repeat. Ignore pulses that fail qualification. In the ambiguous sub-1 ms region allow one hit at most. TRIG uses GPIO6, DAMP or CHOKE GPIO7. Inhibits win at a simultaneous observation. Assign a new event to the next 16-frame boundary. With a ≤0.25 ms detector, ≤0.342 ms wait and the full-duplex budget, allow 2.5 ms to first response excluding intentional attack smoothing. Test using electrical markers. Delay parallel synthetic attacks by the measured physical capture path where used.
 
-For a knob or unipolar ACC use 10 kΩ/10 kΩ to scale 0…5 V to 0…2.5 V. With 1% arms the 5 V endpoint spans 2.475…2.525 V. For signed CV use 20 kΩ each from input and +REF and 10 kΩ to GND. Ideal (Vin+5)/4 gives 1.25 V at zero. At −5 V, unequal conductances can drive the node about 13 mV negative. Reserve a calibrated dead band at the negative stop and test clamp current. NOISE uses this same scaling after filtering. Tip followers isolate the 1 MΩ terminator. Unpatched TN is GND except the two explicit replacement normals. A grounded plug is valid data. Verify TN switching during insertion and no false shot. A mispatched +12 V into a 10 kΩ ADC leg could source 0.85 mA toward a 3.5 V clamp before shunt credit. Back-power, negative injection and unpowered inputs remain holds. Pull downstream mute on faults and remove offending leads before restart.
+For a knob or unipolar ACC use 10 kΩ/10 kΩ to scale 0…5 V to 0…2.5 V. With 1% arms the 5 V endpoint spans 2.475…2.525 V. P133-B NOISE keeps 20 kΩ each from filtered input and +REF with 10 kΩ to GND. At ±3 V the passive node stays inside 0.475…2.023 V for independent 1% arms and +REF at 4.99…5.01 V.
 
-Scan each control at 1 kHz or faster, discard a conversion on channel change and retain only complete scans. Allow passive settling before judging a step. Calibrate ends and midpoint with 256 settled scans through service access, store revision and monotone codes per input in integral flash, reject a missing or inverted map. Require residual ≤0.5% travel and stable endpoint snap within that band. A 9.2-bit estimate gives roughly 5.5 mV per effective step on a 3.2 V range. Verify noise, loading, drift and actual interval separately. Average eight scans for slow settings, latch ACC from the latest complete unsmoothed scan. Changing ACC after a strike does not change that strike. Values changing within the setup interval can land on either neighbouring complete scan. Scan live controls with a 5 ms slew unless the version explicitly latches them.
+P131-A PITCH, P132-B BENDCV and P135-A RATIOCV each add a 100 kΩ 0.1% bias resistor in parallel with the 20 kΩ 1% offset arm. Without it, 19.8 kΩ input, 20.2 kΩ offset, 10.1 kΩ ground and 4.99 V reference put −5 V at −27.613 mV. Clipping would start at −4.89119 V and erase information before calibration. With the extra arm, nominal ADC voltage is (Vin + 6)/4.2. At 32 independent resistor and reference corners the node spans 0.21020…0.26626 V at −5 V, 1.40695…1.45042 V at zero and 2.59228…2.64584 V at +5 V. This leaves >0.20 V above ground and >0.45 V below a 3.10 V ADC supply. Verify the actual isolated supply under load. The new arm draws ≤5.01/99.9 kΩ = 50.2 µA within the existing 1.3 mA allowance (both bias arms together <0.304 mA, threshold <0.169 mA). Source resistance stays below 5 kΩ. Allow 0.27 mA at the most negative input for the one signed follower (5.267 V / 19.8 kΩ), using 0.02 mA of the drive reserve above. The nominal inverse alone can miss zero by 92 mV.
+
+Tip followers isolate the 1 MΩ terminator. Unpatched TN is GND except the two explicit replacement normals. A grounded plug is valid data. Verify TN switching during insertion and no false shot. A mispatched +12 V into a 10 kΩ ADC leg could source 0.85 mA toward a 3.5 V clamp before shunt credit. Back-power, negative injection and unpowered inputs remain holds. Pull downstream mute on faults and remove offending leads before restart.
+
+Scan each control at 1 kHz or faster, discard a conversion on channel change and retain only complete scans. Allow passive settling before judging a step. Calibrate ends and midpoint with 256 settled scans through service access, store revision and monotone codes per input in integral flash, reject a missing or inverted map. Default residual limit is 0.5% travel including endpoint snap. Apply the tighter limits below where specified. A 9.2-bit estimate gives roughly 5.5 mV per effective step on a 3.2 V range. Verify noise, loading, drift and actual interval separately. Average eight scans for slow settings, latch ACC from the latest complete unsmoothed scan. Changing ACC after a strike does not change that strike. Values changing within the setup interval can land on either neighbouring complete scan. Scan live controls with a 5 ms slew unless the version explicitly latches them.
+
+For the three signed jacks fit an affine inverse to each unit’s settled −5 and +5 V readings. Use zero as an independent check. Require a monotone sweep without a negative dead zone. At fixed resistances let S be the ADC span (≥2.34587 V), q one ideal code (≤3.35/4096 V) and b = Rin × (1/Roffset + 1/Rbias) ≤1.22241. Quantization contributes at most one code between a reading and the line interpolating the two rounded calibration endpoints. Allow +REF to move by at most 4 mV from the measured calibration value. The input error is bounded by (10q + S × b × 0.004)/(S − q) ≤8.38 mV for the ideal ADC with stable supply. Budget 11 mV more input-referred for source error, followers, component drift, settling, leakage, ADC gain and supply movement, nonlinearity and noise together. Reject above 20 mV total (0.20% of travel) including any snap. An effective noise step near 5.5 mV at the ADC can consume more than this budget referred to the jack. Averaging needs bench evidence.
+
+Check every settled scan after smoothing, including latched values, on a 0.1 V grid and at ±4.99 V, with both 0 and 100 Ω sources. Repeat at 10…45 °C across supply and lamp loading, using a fixture to log +REF and ADC supply. Reject a reference excursion beyond 4 mV from calibration, a saturated endpoint, a missed limit or lost monotonicity of the averaged readings. Recalibrate and repeat the full sweep after any service change. The 4.99…5.01 V population range alone does not qualify drift. No continuous reference monitor is assumed.
 
 ## Timing resources and conversion
 
@@ -55,7 +63,7 @@ Use 40 + 25 BASE Hz at rest, with controls normalized 0…1. At ACC fraction a u
 
 ### A
 
-Apply the extension before PUNCH. A multiplies by 2^(0.1 SPAN × PITCH volts) and clips to 40…65 Hz.
+Apply the extension before PUNCH. A multiplies by 2^(0.1 SPAN × PITCH volts) and clips to 40…65 Hz. At full SPAN the 20 mV calibrated jack allowance contributes ≤2.4 cents before clamping. Check the complete pitch limit including SPAN and tank calibration.
 
 ### B
 
@@ -73,7 +81,7 @@ Replace fixed drive with d = 1 + 3 DRIVE. BODY in A takes only the shaped 0.55h 
 
 ### B
 
-B adds 2.4 × BENDCV volts before limiting D to 0…24.
+B adds 2.4 × BENDCV volts before limiting D to 0…24. The 20 mV jack limit contributes ≤0.048 semitone before limiting. Check BEND and BASE errors separately in the landing test.
 
 The independent ATT term feeds the second output. CLICK excludes the body.
 
@@ -115,7 +123,9 @@ For each gate after a 0.5 ms rise use 0.65 exp(−time/fast) + 0.35 exp(−time/
 
 ### A
 
-A adds 0.04 RATIOCV per volt to the ratio then clamps to 1.05…1.85. Its PAIR is 0.35 times the sum before either gate. Verify the minimum 1.05 ratio and 1.85 maximum separately.
+A adds 0.04 RATIOCV per volt to the ratio then clamps to 1.05…1.85. Limit RATIO error to 0.25% travel including snap, and RATIOCV to 20 mV. Their maximum contributions are 0.001 and 0.0008 respectively. Reserve 0.0002 for the remaining interval error including phase rounding. Verify ≤0.002 total for every settled combination including 1.05 and 1.85. Reject on either input limit even if their errors cancel.
+
+PAIR runs continuously at 0.35 × (lower + upper) before gates and filter. Bound each source including interpolation to ±1. Equal coincident extrema reach ±0.70 FS, leaving 0.10 FS below the word ceiling. Opposite extrema cancel. At nominal passband gain that corresponds to ±3.08 V unloaded, about ±3.03 V into 100 kΩ. Check service words, analog reconstruction overshoot and cable loading separately. Reject limiter engagement or upstream clipping.
 
 ### B
 

@@ -1,6 +1,7 @@
 """Independent desk checks. Run from the repository root with python3 -B -m prototype.C27.test."""
 from collections import Counter
 from copy import deepcopy
+from itertools import product
 import csv
 import math
 import unittest
@@ -100,6 +101,79 @@ class DrumTests(unittest.TestCase):
         self.assertNotIn("NOISEBUS", voice_notes("P133-A"))
         self.assertNotIn("DAMP", voice_notes("P131-Core"))
         self.assertNotIn("ACC2", voice_notes("P134-A"))
+
+    def test_signed_cv_corners(self):
+        # Independent nodal current balance, kΩ and V. Retain the failed corner as a control.
+        def node(x, ref, ri, ro, rg, rb=math.inf):
+            return (x/ri + ref/ro + ref/rb)/(1/ri + 1/ro + 1/rg + 1/rb)
+
+        self.assertAlmostEqual(node(-5, 4.99, 19.8, 20.2, 10.1), -.0276130653)
+        self.assertAlmostEqual(-4.99*19.8/20.2, -4.89119, places=5)
+        cases = {"P131-A": ("PITCH", "GPIO45"), "P132-B": ("BENDCV", "GPIO46"),
+                 "P135-A": ("RATIOCV", "GPIO45"), "P133-B": ("NOISE", "GPIO45")}
+        for key, (name, pin) in cases.items():
+            parts = {x["id"]: x for x in PLANS[key]["local"]}
+            expected = {"feed": ("RC0603FR-0720KL", "AA2" if name == "NOISE" else name, pin),
+                        "offset": ("RC0603FR-0720KL", "+REF", pin),
+                        "lower": ("RC0603FR-0710KL", pin, "GND")}
+            if name != "NOISE":
+                expected["bias"] = ("RT0603BRD07100KL", "+REF", pin)
+            else:
+                self.assertNotIn("NOISEbias", parts)
+            for suffix, (mpn, src, dst) in expected.items():
+                arm = parts[name+suffix]
+                self.assertEqual(arm["selection"]["mpn"], mpn)
+                self.assertEqual(arm["selection"]["tolerance"], "0.1%" if suffix == "bias" else "1%")
+                self.assertEqual(arm["need"]["terminals"], f"{src} to {dst}")
+
+        nodes = {-5: [], 0: [], 5: []}
+        spans, errors = [], []
+        for signs in product((-1, 1), repeat=5):
+            ri, ro, rg, rb, ref = [a + s*d for a, d, s in zip(
+                (20, 20, 10, 100, 5), (.2, .2, .1, .1, .01), signs)]
+            self.assertGreater(node(-3, ref, ri, ro, rg), .475)
+            self.assertLess(node(3, ref, ri, ro, rg), 2.023)
+            for x in nodes:
+                nodes[x].append(node(x, ref, ri, ro, rg, rb))
+            spans.append(nodes[5][-1]-nodes[-5][-1])
+            # Use a fixed pair of calibrated codes, then move REF 4 mV toward nominal.
+            for supply in (3.10, 3.208, 3.35):
+                low, high = (round(nodes[x][-1]*4096/supply) for x in (-5, 5))
+                self.assertTrue(0 < low < high < 4095)
+                for x in [-4.99, 4.99] + [i/10 for i in range(-50, 51)]:
+                    y = node(x, ref-.004*signs[-1], ri, ro, rg, rb)
+                    estimate = 10*(round(y*4096/supply)-low)/(high-low)-5
+                    errors.append(1000*abs(estimate-x))
+        self.assertGreater(min(nodes[-5]), .210)
+        self.assertLess(max(nodes[5]), 2.646)
+        self.assertGreater(max(abs(4.2*y-6) for y in nodes[0]), .09)
+        for key in ("P131-A", "P132-B", "P135-A"):
+            rows = {m["subject"]: m for m in ROWS[key]["calculations"]}
+            for x, values in nodes.items():
+                m = rows[f"Signed CV at {x} V"]
+                self.assertAlmostEqual(m["result"], min(values), places=5)
+                self.assertIn(f"Maximum {max(values):.5f} V", m["assumptions"])
+            self.assertAlmostEqual(rows["Signed CV span"]["result"], min(spans), places=5)
+            bound = rows["Signed CV calibration"]["result"]
+            self.assertLessEqual(max(errors), bound)
+            self.assertLessEqual(bound+11, 20)
+
+    def test_pair_headroom(self):
+        key = "P135-A"
+        pair, = [c for c in read("interfaces.json")[key] if c["id"] == "oPAIR"]
+        self.assertIn("0.35 × (lower + upper)", pair["function"])
+        self.assertIn("0.35 × (lower + upper)", voice_notes(key))
+        self.assertIn("±0.70 FS, ±3.08 V", pair["range"])
+        values = {m["subject"]: m["result"] for m in ROWS[key]["calculations"]}
+        peaks = [.35*(a+b) for a, b in product((-1, 1), repeat=2)]
+        self.assertEqual(peaks, [-.7, 0, 0, .7])
+        self.assertEqual(max(peaks), values["PAIR peak"])
+        self.assertAlmostEqual(.8-max(peaks), values["PAIR margin"])
+        self.assertGreater(.5*(1+1), .8)
+        self.assertAlmostEqual(max(peaks)*4.4, 3.08)
+        self.assertAlmostEqual(values["PAIR loaded"], 3.08/1.015, places=5)
+        self.assertAlmostEqual(.4*.0025+.04*.020+.0002, values["Interval error"])
+        self.assertLessEqual(values["Interval error"], .002)
 
     def test_damped_frequency_and_duty(self):
         # Recompute roots via trace/determinant in (Y,M), independent of duty inversion.

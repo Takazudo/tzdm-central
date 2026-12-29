@@ -1,7 +1,7 @@
 """C27 mixed-signal obligations. Reuse C19 supply primitives and C01 slot packing."""
 from prototype.C01.parts import Build
 from prototype.C19.parts import Instrument
-from .front import surface, BIPOLAR
+from .front import surface, BIPOLAR, SIGNED_CV
 
 
 class Voice(Instrument):
@@ -68,6 +68,8 @@ class Voice(Instrument):
                     src = self.lowpass("AA"+str(k), src, 20, "C1")
             if name in BIPOLAR:
                 self.resistor(name+"offset", 20, "+REF", pin, 6)
+            if name in SIGNED_CV:
+                self.resistor(name+"bias", 100, "+REF", pin, 6)
             self.resistor(name+"feed", 20 if name in BIPOLAR else 10, src, pin)
             self.resistor(name+"lower", 10, pin, "GND", 6)
             self.rc(name+"hold", "C1" if name == "NOISE" else "C10", pin+" to GND", 6)

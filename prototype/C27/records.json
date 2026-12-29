@@ -11601,6 +11601,13 @@
      "terminals": "+REF to GPIO45 · screened at 6 V, 0.00181818 W at Rmin"
     },
     {
+     "id": "PITCHbias",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to GPIO45",
+     "terminals": "+REF to GPIO45 · screened at 6 V, 0.00036036 W at Rmin"
+    },
+    {
      "id": "PITCHfeed",
      "block": "path",
      "kind": "passive",
@@ -16382,6 +16389,39 @@
     {
      "id": "L0110",
      "board_role": "engine",
+     "description": "+REF to GPIO45",
+     "instances": [
+      "PITCHbias"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd07100kl-ds",
+      "src-rt0603brd07100kl-jlcpcb",
+      "design-C122538"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD07100KL",
+     "package": "0603",
+     "value_spec": "100k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD07100KL",
+     "supplier": "JLCPCB",
+     "order_code": "C122538",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD07100KL",
+       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0111",
+     "board_role": "engine",
      "description": "PITCH to GPIO45",
      "instances": [
       "PITCHfeed"
@@ -16413,7 +16453,7 @@
      ]
     },
     {
-     "id": "L0111",
+     "id": "L0112",
      "board_role": "engine",
      "description": "GPIO45 to GND",
      "instances": [
@@ -16446,7 +16486,7 @@
      ]
     },
     {
-     "id": "L0112",
+     "id": "L0113",
      "board_role": "engine",
      "description": "GPIO45 to GND",
      "instances": [
@@ -16479,7 +16519,7 @@
      ]
     },
     {
-     "id": "L0113",
+     "id": "L0114",
      "board_role": "engine",
      "description": "ADC guard",
      "instances": [
@@ -16517,7 +16557,7 @@
      ]
     },
     {
-     "id": "L0114",
+     "id": "L0115",
      "board_role": "engine",
      "description": "SPAN to GPIO46",
      "instances": [
@@ -16550,7 +16590,7 @@
      ]
     },
     {
-     "id": "L0115",
+     "id": "L0116",
      "board_role": "engine",
      "description": "GPIO46 to GND",
      "instances": [
@@ -16583,7 +16623,7 @@
      ]
     },
     {
-     "id": "L0116",
+     "id": "L0117",
      "board_role": "engine",
      "description": "GPIO46 to GND",
      "instances": [
@@ -16616,7 +16656,7 @@
      ]
     },
     {
-     "id": "L0117",
+     "id": "L0118",
      "board_role": "engine",
      "description": "ADC guard",
      "instances": [
@@ -16654,7 +16694,7 @@
      ]
     },
     {
-     "id": "L0118",
+     "id": "L0119",
      "board_role": "engine",
      "description": "BassY to BassM",
      "instances": [
@@ -16687,7 +16727,7 @@
      ]
     },
     {
-     "id": "L0119",
+     "id": "L0120",
      "board_role": "engine",
      "description": "BassY to BassM",
      "instances": [
@@ -16720,7 +16760,7 @@
      ]
     },
     {
-     "id": "L0120",
+     "id": "L0121",
      "board_role": "engine",
      "description": "BassY to BassM",
      "instances": [
@@ -16753,7 +16793,7 @@
      ]
     },
     {
-     "id": "L0121",
+     "id": "L0122",
      "board_role": "engine",
      "description": "BassM to BassN",
      "instances": [
@@ -16786,7 +16826,7 @@
      ]
     },
     {
-     "id": "L0122",
+     "id": "L0123",
      "board_role": "engine",
      "description": "BassM to BassN",
      "instances": [
@@ -16819,7 +16859,7 @@
      ]
     },
     {
-     "id": "L0123",
+     "id": "L0124",
      "board_role": "engine",
      "description": "BassM to BassN",
      "instances": [
@@ -16852,7 +16892,7 @@
      ]
     },
     {
-     "id": "L0124",
+     "id": "L0125",
      "board_role": "engine",
      "description": "BassY to BassN",
      "instances": [
@@ -16885,7 +16925,7 @@
      ]
     },
     {
-     "id": "L0125",
+     "id": "L0126",
      "board_role": "engine",
      "description": "GPIO8 to GND",
      "instances": [
@@ -16918,7 +16958,7 @@
      ]
     },
     {
-     "id": "L0126",
+     "id": "L0127",
      "board_role": "engine",
      "description": "GPIO8 to BassM",
      "instances": [
@@ -16951,7 +16991,7 @@
      ]
     },
     {
-     "id": "L0127",
+     "id": "L0128",
      "board_role": "engine",
      "description": "BassM to BassFoot",
      "instances": [
@@ -16984,7 +17024,7 @@
      ]
     },
     {
-     "id": "L0128",
+     "id": "L0129",
      "board_role": "engine",
      "description": "BassM to BassFoot",
      "instances": [
@@ -17017,7 +17057,7 @@
      ]
     },
     {
-     "id": "L0129",
+     "id": "L0130",
      "board_role": "engine",
      "description": "GPIO10 to GND",
      "instances": [
@@ -17050,7 +17090,7 @@
      ]
     },
     {
-     "id": "L0130",
+     "id": "L0131",
      "board_role": "engine",
      "description": "BassY to BassJoint",
      "instances": [
@@ -17083,7 +17123,7 @@
      ]
     },
     {
-     "id": "L0131",
+     "id": "L0132",
      "board_role": "engine",
      "description": "BassJoint to BassNeg",
      "instances": [
@@ -17116,7 +17156,7 @@
      ]
     },
     {
-     "id": "L0132",
+     "id": "L0133",
      "board_role": "engine",
      "description": "BassAnti to BassNeg",
      "instances": [
@@ -17149,7 +17189,7 @@
      ]
     },
     {
-     "id": "L0133",
+     "id": "L0134",
      "board_role": "engine",
      "description": "GPIO12 to GND",
      "instances": [
@@ -17182,7 +17222,7 @@
      ]
     },
     {
-     "id": "L0134",
+     "id": "L0135",
      "board_role": "engine",
      "description": "BassReturn to BassM",
      "instances": [
@@ -17215,7 +17255,7 @@
      ]
     },
     {
-     "id": "L0135",
+     "id": "L0136",
      "board_role": "engine",
      "description": "BassReturn to BassM",
      "instances": [
@@ -17248,7 +17288,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0137",
      "board_role": "engine",
      "description": "BassY to BassTap",
      "instances": [
@@ -17281,7 +17321,7 @@
      ]
     },
     {
-     "id": "L0137",
+     "id": "L0138",
      "board_role": "engine",
      "description": "BassTap to GND",
      "instances": [
@@ -17314,7 +17354,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0139",
      "board_role": "engine",
      "description": "BassLP to VINLTap",
      "instances": [
@@ -17347,7 +17387,7 @@
      ]
     },
     {
-     "id": "L0139",
+     "id": "L0140",
      "board_role": "engine",
      "description": "VINLTap to GND",
      "instances": [
@@ -17380,7 +17420,7 @@
      ]
     },
     {
-     "id": "L0140",
+     "id": "L0141",
      "board_role": "engine",
      "description": "VINLTap to GND",
      "instances": [
@@ -17413,7 +17453,7 @@
      ]
     },
     {
-     "id": "L0141",
+     "id": "L0142",
      "board_role": "engine",
      "description": "VINLTap to VINL",
      "instances": [
@@ -17446,7 +17486,7 @@
      ]
     },
     {
-     "id": "L0142",
+     "id": "L0143",
      "board_role": "engine",
      "description": "Codec input guard",
      "instances": [
@@ -17484,7 +17524,7 @@
      ]
     },
     {
-     "id": "L0143",
+     "id": "L0144",
      "board_role": "engine",
      "description": "VINR to GND",
      "instances": [
@@ -17517,7 +17557,7 @@
      ]
     },
     {
-     "id": "L0144",
+     "id": "L0145",
      "board_role": "engine",
      "description": "VA to GND",
      "instances": [
@@ -17550,7 +17590,7 @@
      ]
     },
     {
-     "id": "L0145",
+     "id": "L0146",
      "board_role": "engine",
      "description": "3V2 to GND",
      "instances": [
@@ -17583,7 +17623,7 @@
      ]
     },
     {
-     "id": "L0146",
+     "id": "L0147",
      "board_role": "engine",
      "description": "Stereo 24-bit ADC and DAC",
      "instances": [
@@ -17625,7 +17665,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0148",
      "board_role": "engine",
      "description": "VA to GND at codec",
      "instances": [
@@ -17658,7 +17698,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0149",
      "board_role": "engine",
      "description": "3V2 to GND at codec",
      "instances": [
@@ -17691,7 +17731,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0150",
      "board_role": "engine",
      "description": "VCOM to GND at codec",
      "instances": [
@@ -17724,7 +17764,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0151",
      "board_role": "engine",
      "description": "VCOM to GND",
      "instances": [
@@ -17757,7 +17797,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0152",
      "board_role": "engine",
      "description": "3V2 to ma",
      "instances": [
@@ -17790,7 +17830,7 @@
      ]
     },
     {
-     "id": "L0152",
+     "id": "L0153",
      "board_role": "engine",
      "description": "ma to mb",
      "instances": [
@@ -17823,7 +17863,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0154",
      "board_role": "engine",
      "description": "mb to MODE",
      "instances": [
@@ -17856,7 +17896,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0155",
      "board_role": "engine",
      "description": "RESET to GND",
      "instances": [
@@ -17889,7 +17929,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0156",
      "board_role": "engine",
      "description": "VOUTL+ to OUTHigh",
      "instances": [
@@ -17922,7 +17962,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0157",
      "board_role": "engine",
      "description": "OUTHigh to OUT virtual ground",
      "instances": [
@@ -17955,7 +17995,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0158",
      "board_role": "engine",
      "description": "OUT to virtual ground",
      "instances": [
@@ -17988,7 +18028,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0159",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -18021,7 +18061,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0160",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -18054,7 +18094,7 @@
      ]
     },
     {
-     "id": "L0160",
+     "id": "L0161",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -18087,7 +18127,7 @@
      ]
     },
     {
-     "id": "L0161",
+     "id": "L0162",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -18120,7 +18160,7 @@
      ]
     },
     {
-     "id": "L0162",
+     "id": "L0163",
      "board_role": "front",
      "description": "sendlow1 VCC to ground",
      "instances": [
@@ -18153,7 +18193,7 @@
      ]
     },
     {
-     "id": "L0163",
+     "id": "L0164",
      "board_role": "front",
      "description": "sendlow1 VEE to ground",
      "instances": [
@@ -18186,7 +18226,7 @@
      ]
     },
     {
-     "id": "L0164",
+     "id": "L0165",
      "board_role": "front",
      "description": "Signal and control processing",
      "instances": [
@@ -18223,7 +18263,7 @@
      ]
     },
     {
-     "id": "L0165",
+     "id": "L0166",
      "board_role": "engine",
      "description": "pathlow1 VCC to ground",
      "instances": [
@@ -18256,7 +18296,7 @@
      ]
     },
     {
-     "id": "L0166",
+     "id": "L0167",
      "board_role": "engine",
      "description": "pathlow1 VEE to ground",
      "instances": [
@@ -18289,7 +18329,7 @@
      ]
     },
     {
-     "id": "L0167",
+     "id": "L0168",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -18326,7 +18366,7 @@
      ]
     },
     {
-     "id": "L0168",
+     "id": "L0169",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -18359,7 +18399,7 @@
      ]
     },
     {
-     "id": "L0169",
+     "id": "L0170",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -18392,7 +18432,7 @@
      ]
     },
     {
-     "id": "L0170",
+     "id": "L0171",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -18429,7 +18469,7 @@
      ]
     },
     {
-     "id": "L0171",
+     "id": "L0172",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -18462,7 +18502,7 @@
      ]
     },
     {
-     "id": "L0172",
+     "id": "L0173",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -18495,7 +18535,7 @@
      ]
     },
     {
-     "id": "L0173",
+     "id": "L0174",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -18532,7 +18572,7 @@
      ]
     },
     {
-     "id": "L0174",
+     "id": "L0175",
      "board_role": "front",
      "description": "handscmp1 VCC bypass to GND",
      "instances": [
@@ -18565,7 +18605,7 @@
      ]
     },
     {
-     "id": "L0175",
+     "id": "L0176",
      "board_role": "front",
      "description": "cmp sections",
      "instances": [
@@ -18598,7 +18638,7 @@
      ]
     },
     {
-     "id": "L0176",
+     "id": "L0177",
      "board_role": "engine",
      "description": "tankamp1 VCC bypass to GND",
      "instances": [
@@ -18631,7 +18671,7 @@
      ]
     },
     {
-     "id": "L0177",
+     "id": "L0178",
      "board_role": "engine",
      "description": "tankamp1 VEE bypass to GND",
      "instances": [
@@ -18664,7 +18704,7 @@
      ]
     },
     {
-     "id": "L0178",
+     "id": "L0179",
      "board_role": "engine",
      "description": "amp sections",
      "instances": [
@@ -18697,7 +18737,7 @@
      ]
     },
     {
-     "id": "L0179",
+     "id": "L0180",
      "board_role": "engine",
      "description": "tankmux1 VCC bypass to GND",
      "instances": [
@@ -18730,7 +18770,7 @@
      ]
     },
     {
-     "id": "L0180",
+     "id": "L0181",
      "board_role": "engine",
      "description": "tankmux1 VEE bypass to GND",
      "instances": [
@@ -18763,7 +18803,7 @@
      ]
     },
     {
-     "id": "L0181",
+     "id": "L0182",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -18795,7 +18835,7 @@
      ]
     }
    ],
-   "fitted": 225,
+   "fitted": 226,
    "extras": [
     {
      "id": "knobs",
@@ -20722,6 +20762,7 @@
       "PUNCHhold",
       "PUNCHrail",
       "PITCHoffset",
+      "PITCHbias",
       "PITCHfeed",
       "PITCHlower",
       "PITCHhold",
@@ -21169,6 +21210,41 @@
     "assumptions": "Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget."
    },
    {
+    "subject": "Signed CV at -5 V",
+    "formula": "(Vin + b × REF) / (1 + b + Ri/Rg)",
+    "result": 0.2102,
+    "units": "V min",
+    "assumptions": "Maximum 0.26626 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners."
+   },
+   {
+    "subject": "Signed CV at 0 V",
+    "formula": "(Vin + b × REF) / (1 + b + Ri/Rg)",
+    "result": 1.40695,
+    "units": "V min",
+    "assumptions": "Maximum 1.45042 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners."
+   },
+   {
+    "subject": "Signed CV at 5 V",
+    "formula": "(Vin + b × REF) / (1 + b + Ri/Rg)",
+    "result": 2.59228,
+    "units": "V min",
+    "assumptions": "Maximum 2.64584 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners."
+   },
+   {
+    "subject": "Signed CV span",
+    "formula": "min 10 / (1 + b + Ri/Rg)",
+    "result": 2.34587,
+    "units": "V",
+    "assumptions": "Fixed arms, full ±5 V sweep."
+   },
+   {
+    "subject": "Signed CV calibration",
+    "formula": "1000 × (10 LSB + max(b) × .004 × span) / (span − LSB)",
+    "result": 8.37897,
+    "units": "mV input",
+    "assumptions": "Minimum span, ideal 12-bit ADC ≤3.35 V, ±4 mV reference change. Allow 11 mV additional error."
+   },
+   {
     "subject": "Required shunt minimum",
     "formula": "Gmin × .99 Rs − .005",
     "result": 0.05495,
@@ -21316,11 +21392,11 @@
     "assumptions": "GPIO40 onward in order ACC, BASE, TAIL, TONE, PUNCH, PITCH, SPAN."
    },
    {
-    "subject": "Pitch quantization",
-    "formula": "3.208 / 4096 / 2.5",
-    "result": 0.00031,
-    "units": "travel/code",
-    "assumptions": "Ideal calibrated full stroke, excludes noise."
+    "subject": "Signed CV quantization",
+    "formula": "3.208 / 4096 × 4.2",
+    "result": 0.00329,
+    "units": "V/code",
+    "assumptions": "Nominal jack scale. Unipolar travel still uses 2.5 V full stroke."
    },
    {
     "subject": "Output ceiling",
@@ -52899,6 +52975,13 @@
      "terminals": "+REF to GPIO46 · screened at 6 V, 0.00181818 W at Rmin"
     },
     {
+     "id": "BENDCVbias",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to GPIO46",
+     "terminals": "+REF to GPIO46 · screened at 6 V, 0.00036036 W at Rmin"
+    },
+    {
      "id": "BENDCVfeed",
      "block": "path",
      "kind": "passive",
@@ -57652,6 +57735,39 @@
     {
      "id": "L0116",
      "board_role": "engine",
+     "description": "+REF to GPIO46",
+     "instances": [
+      "BENDCVbias"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd07100kl-ds",
+      "src-rt0603brd07100kl-jlcpcb",
+      "design-C122538"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD07100KL",
+     "package": "0603",
+     "value_spec": "100k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD07100KL",
+     "supplier": "JLCPCB",
+     "order_code": "C122538",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD07100KL",
+       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0117",
+     "board_role": "engine",
      "description": "BENDCV to GPIO46",
      "instances": [
       "BENDCVfeed"
@@ -57683,7 +57799,7 @@
      ]
     },
     {
-     "id": "L0117",
+     "id": "L0118",
      "board_role": "engine",
      "description": "GPIO46 to GND",
      "instances": [
@@ -57716,7 +57832,7 @@
      ]
     },
     {
-     "id": "L0118",
+     "id": "L0119",
      "board_role": "engine",
      "description": "GPIO46 to GND",
      "instances": [
@@ -57749,7 +57865,7 @@
      ]
     },
     {
-     "id": "L0119",
+     "id": "L0120",
      "board_role": "engine",
      "description": "ADC guard",
      "instances": [
@@ -57787,7 +57903,7 @@
      ]
     },
     {
-     "id": "L0120",
+     "id": "L0121",
      "board_role": "engine",
      "description": "VINL to GND",
      "instances": [
@@ -57820,7 +57936,7 @@
      ]
     },
     {
-     "id": "L0121",
+     "id": "L0122",
      "board_role": "engine",
      "description": "VINR to GND",
      "instances": [
@@ -57853,7 +57969,7 @@
      ]
     },
     {
-     "id": "L0122",
+     "id": "L0123",
      "board_role": "engine",
      "description": "VA to GND",
      "instances": [
@@ -57886,7 +58002,7 @@
      ]
     },
     {
-     "id": "L0123",
+     "id": "L0124",
      "board_role": "engine",
      "description": "3V2 to GND",
      "instances": [
@@ -57919,7 +58035,7 @@
      ]
     },
     {
-     "id": "L0124",
+     "id": "L0125",
      "board_role": "engine",
      "description": "Stereo 24-bit ADC and DAC",
      "instances": [
@@ -57961,7 +58077,7 @@
      ]
     },
     {
-     "id": "L0125",
+     "id": "L0126",
      "board_role": "engine",
      "description": "VA to GND at codec",
      "instances": [
@@ -57994,7 +58110,7 @@
      ]
     },
     {
-     "id": "L0126",
+     "id": "L0127",
      "board_role": "engine",
      "description": "3V2 to GND at codec",
      "instances": [
@@ -58027,7 +58143,7 @@
      ]
     },
     {
-     "id": "L0127",
+     "id": "L0128",
      "board_role": "engine",
      "description": "VCOM to GND at codec",
      "instances": [
@@ -58060,7 +58176,7 @@
      ]
     },
     {
-     "id": "L0128",
+     "id": "L0129",
      "board_role": "engine",
      "description": "VCOM to GND",
      "instances": [
@@ -58093,7 +58209,7 @@
      ]
     },
     {
-     "id": "L0129",
+     "id": "L0130",
      "board_role": "engine",
      "description": "3V2 to ma",
      "instances": [
@@ -58126,7 +58242,7 @@
      ]
     },
     {
-     "id": "L0130",
+     "id": "L0131",
      "board_role": "engine",
      "description": "ma to mb",
      "instances": [
@@ -58159,7 +58275,7 @@
      ]
     },
     {
-     "id": "L0131",
+     "id": "L0132",
      "board_role": "engine",
      "description": "mb to MODE",
      "instances": [
@@ -58192,7 +58308,7 @@
      ]
     },
     {
-     "id": "L0132",
+     "id": "L0133",
      "board_role": "engine",
      "description": "RESET to GND",
      "instances": [
@@ -58225,7 +58341,7 @@
      ]
     },
     {
-     "id": "L0133",
+     "id": "L0134",
      "board_role": "engine",
      "description": "VOUTL+ to OUTHigh",
      "instances": [
@@ -58258,7 +58374,7 @@
      ]
     },
     {
-     "id": "L0134",
+     "id": "L0135",
      "board_role": "engine",
      "description": "OUTHigh to OUT virtual ground",
      "instances": [
@@ -58291,7 +58407,7 @@
      ]
     },
     {
-     "id": "L0135",
+     "id": "L0136",
      "board_role": "engine",
      "description": "OUT to virtual ground",
      "instances": [
@@ -58324,7 +58440,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0137",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -58357,7 +58473,7 @@
      ]
     },
     {
-     "id": "L0137",
+     "id": "L0138",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -58390,7 +58506,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0139",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -58423,7 +58539,7 @@
      ]
     },
     {
-     "id": "L0139",
+     "id": "L0140",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -58456,7 +58572,7 @@
      ]
     },
     {
-     "id": "L0140",
+     "id": "L0141",
      "board_role": "engine",
      "description": "VOUTR+ to CLICKHigh",
      "instances": [
@@ -58489,7 +58605,7 @@
      ]
     },
     {
-     "id": "L0141",
+     "id": "L0142",
      "board_role": "engine",
      "description": "CLICKHigh to CLICK virtual ground",
      "instances": [
@@ -58522,7 +58638,7 @@
      ]
     },
     {
-     "id": "L0142",
+     "id": "L0143",
      "board_role": "engine",
      "description": "CLICK to virtual ground",
      "instances": [
@@ -58555,7 +58671,7 @@
      ]
     },
     {
-     "id": "L0143",
+     "id": "L0144",
      "board_role": "engine",
      "description": "CLICK across feedback",
      "instances": [
@@ -58588,7 +58704,7 @@
      ]
     },
     {
-     "id": "L0144",
+     "id": "L0145",
      "board_role": "engine",
      "description": "CLICK across feedback",
      "instances": [
@@ -58621,7 +58737,7 @@
      ]
     },
     {
-     "id": "L0145",
+     "id": "L0146",
      "board_role": "engine",
      "description": "CLICK across feedback",
      "instances": [
@@ -58654,7 +58770,7 @@
      ]
     },
     {
-     "id": "L0146",
+     "id": "L0147",
      "board_role": "engine",
      "description": "CLICK across feedback",
      "instances": [
@@ -58687,7 +58803,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0148",
      "board_role": "front",
      "description": "sendlow1 VCC to ground",
      "instances": [
@@ -58720,7 +58836,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0149",
      "board_role": "front",
      "description": "sendlow1 VEE to ground",
      "instances": [
@@ -58753,7 +58869,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0150",
      "board_role": "front",
      "description": "Signal and control processing",
      "instances": [
@@ -58790,7 +58906,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0151",
      "board_role": "engine",
      "description": "pathlow1 VCC to ground",
      "instances": [
@@ -58823,7 +58939,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0152",
      "board_role": "engine",
      "description": "pathlow1 VEE to ground",
      "instances": [
@@ -58856,7 +58972,7 @@
      ]
     },
     {
-     "id": "L0152",
+     "id": "L0153",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -58893,7 +59009,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0154",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -58926,7 +59042,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0155",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -58959,7 +59075,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0156",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -58996,7 +59112,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0157",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -59029,7 +59145,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0158",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -59062,7 +59178,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0159",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -59099,7 +59215,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0160",
      "board_role": "front",
      "description": "handscmp1 VCC bypass to GND",
      "instances": [
@@ -59132,7 +59248,7 @@
      ]
     },
     {
-     "id": "L0160",
+     "id": "L0161",
      "board_role": "front",
      "description": "cmp sections",
      "instances": [
@@ -59165,7 +59281,7 @@
      ]
     }
    ],
-   "fitted": 204,
+   "fitted": 205,
    "extras": [
     {
      "id": "knobs",
@@ -61021,6 +61137,7 @@
       "DEChold",
       "DECrail",
       "BENDCVoffset",
+      "BENDCVbias",
       "BENDCVfeed",
       "BENDCVlower",
       "BENDCVhold",
@@ -61395,6 +61512,41 @@
     "assumptions": "Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget."
    },
    {
+    "subject": "Signed CV at -5 V",
+    "formula": "(Vin + b × REF) / (1 + b + Ri/Rg)",
+    "result": 0.2102,
+    "units": "V min",
+    "assumptions": "Maximum 0.26626 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners."
+   },
+   {
+    "subject": "Signed CV at 0 V",
+    "formula": "(Vin + b × REF) / (1 + b + Ri/Rg)",
+    "result": 1.40695,
+    "units": "V min",
+    "assumptions": "Maximum 1.45042 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners."
+   },
+   {
+    "subject": "Signed CV at 5 V",
+    "formula": "(Vin + b × REF) / (1 + b + Ri/Rg)",
+    "result": 2.59228,
+    "units": "V min",
+    "assumptions": "Maximum 2.64584 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners."
+   },
+   {
+    "subject": "Signed CV span",
+    "formula": "min 10 / (1 + b + Ri/Rg)",
+    "result": 2.34587,
+    "units": "V",
+    "assumptions": "Fixed arms, full ±5 V sweep."
+   },
+   {
+    "subject": "Signed CV calibration",
+    "formula": "1000 × (10 LSB + max(b) × .004 × span) / (span − LSB)",
+    "result": 8.37897,
+    "units": "mV input",
+    "assumptions": "Minimum span, ideal 12-bit ADC ≤3.35 V, ±4 mV reference change. Allow 11 mV additional error."
+   },
+   {
     "subject": "Initial ceiling",
     "formula": "88 × 2^(24/12)",
     "result": 352,
@@ -61451,11 +61603,11 @@
     "assumptions": "GPIO40 onward in order ACC, BASE, BEND, FALL, ATT, DEC, BENDCV."
    },
    {
-    "subject": "Pitch quantization",
-    "formula": "3.208 / 4096 / 2.5",
-    "result": 0.00031,
-    "units": "travel/code",
-    "assumptions": "Ideal calibrated full stroke, excludes noise."
+    "subject": "Signed CV quantization",
+    "formula": "3.208 / 4096 × 4.2",
+    "result": 0.00329,
+    "units": "V/code",
+    "assumptions": "Nominal jack scale. Unipolar travel still uses 2.5 V full stroke."
    },
    {
     "subject": "Output ceiling",
@@ -133954,9 +134106,9 @@
     "role": "output",
     "role_alias": null,
     "reason": null,
-    "function": "Free-running half-sum before gates and filter",
+    "function": "Free-running 0.35 × (lower + upper) before gates and filter",
     "priority": "patch",
-    "range": "±3.52 V peak nominal limit",
+    "range": "±0.70 FS, ±3.08 V peak nominal unloaded",
     "normal": "Continuous even without TRIG",
     "load": "1.5 kΩ series to ≥100 kΩ, ≤1 nF",
     "states": [],
@@ -135032,6 +135184,13 @@
      "kind": "passive",
      "role": "+REF to GPIO45",
      "terminals": "+REF to GPIO45 · screened at 6 V, 0.00181818 W at Rmin"
+    },
+    {
+     "id": "RATIOCVbias",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to GPIO45",
+     "terminals": "+REF to GPIO45 · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
      "id": "RATIOCVfeed",
@@ -139604,6 +139763,39 @@
     {
      "id": "L0111",
      "board_role": "engine",
+     "description": "+REF to GPIO45",
+     "instances": [
+      "RATIOCVbias"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd07100kl-ds",
+      "src-rt0603brd07100kl-jlcpcb",
+      "design-C122538"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD07100KL",
+     "package": "0603",
+     "value_spec": "100k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD07100KL",
+     "supplier": "JLCPCB",
+     "order_code": "C122538",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD07100KL",
+       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0112",
+     "board_role": "engine",
      "description": "RATIOCV to GPIO45",
      "instances": [
       "RATIOCVfeed"
@@ -139635,7 +139827,7 @@
      ]
     },
     {
-     "id": "L0112",
+     "id": "L0113",
      "board_role": "engine",
      "description": "GPIO45 to GND",
      "instances": [
@@ -139668,7 +139860,7 @@
      ]
     },
     {
-     "id": "L0113",
+     "id": "L0114",
      "board_role": "engine",
      "description": "GPIO45 to GND",
      "instances": [
@@ -139701,7 +139893,7 @@
      ]
     },
     {
-     "id": "L0114",
+     "id": "L0115",
      "board_role": "engine",
      "description": "ADC guard",
      "instances": [
@@ -139739,7 +139931,7 @@
      ]
     },
     {
-     "id": "L0115",
+     "id": "L0116",
      "board_role": "engine",
      "description": "VINL to GND",
      "instances": [
@@ -139772,7 +139964,7 @@
      ]
     },
     {
-     "id": "L0116",
+     "id": "L0117",
      "board_role": "engine",
      "description": "VINR to GND",
      "instances": [
@@ -139805,7 +139997,7 @@
      ]
     },
     {
-     "id": "L0117",
+     "id": "L0118",
      "board_role": "engine",
      "description": "VA to GND",
      "instances": [
@@ -139838,7 +140030,7 @@
      ]
     },
     {
-     "id": "L0118",
+     "id": "L0119",
      "board_role": "engine",
      "description": "3V2 to GND",
      "instances": [
@@ -139871,7 +140063,7 @@
      ]
     },
     {
-     "id": "L0119",
+     "id": "L0120",
      "board_role": "engine",
      "description": "Stereo 24-bit ADC and DAC",
      "instances": [
@@ -139913,7 +140105,7 @@
      ]
     },
     {
-     "id": "L0120",
+     "id": "L0121",
      "board_role": "engine",
      "description": "VA to GND at codec",
      "instances": [
@@ -139946,7 +140138,7 @@
      ]
     },
     {
-     "id": "L0121",
+     "id": "L0122",
      "board_role": "engine",
      "description": "3V2 to GND at codec",
      "instances": [
@@ -139979,7 +140171,7 @@
      ]
     },
     {
-     "id": "L0122",
+     "id": "L0123",
      "board_role": "engine",
      "description": "VCOM to GND at codec",
      "instances": [
@@ -140012,7 +140204,7 @@
      ]
     },
     {
-     "id": "L0123",
+     "id": "L0124",
      "board_role": "engine",
      "description": "VCOM to GND",
      "instances": [
@@ -140045,7 +140237,7 @@
      ]
     },
     {
-     "id": "L0124",
+     "id": "L0125",
      "board_role": "engine",
      "description": "3V2 to ma",
      "instances": [
@@ -140078,7 +140270,7 @@
      ]
     },
     {
-     "id": "L0125",
+     "id": "L0126",
      "board_role": "engine",
      "description": "ma to mb",
      "instances": [
@@ -140111,7 +140303,7 @@
      ]
     },
     {
-     "id": "L0126",
+     "id": "L0127",
      "board_role": "engine",
      "description": "mb to MODE",
      "instances": [
@@ -140144,7 +140336,7 @@
      ]
     },
     {
-     "id": "L0127",
+     "id": "L0128",
      "board_role": "engine",
      "description": "RESET to GND",
      "instances": [
@@ -140177,7 +140369,7 @@
      ]
     },
     {
-     "id": "L0128",
+     "id": "L0129",
      "board_role": "engine",
      "description": "VOUTL+ to OUTHigh",
      "instances": [
@@ -140210,7 +140402,7 @@
      ]
     },
     {
-     "id": "L0129",
+     "id": "L0130",
      "board_role": "engine",
      "description": "OUTHigh to OUT virtual ground",
      "instances": [
@@ -140243,7 +140435,7 @@
      ]
     },
     {
-     "id": "L0130",
+     "id": "L0131",
      "board_role": "engine",
      "description": "OUT to virtual ground",
      "instances": [
@@ -140276,7 +140468,7 @@
      ]
     },
     {
-     "id": "L0131",
+     "id": "L0132",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -140309,7 +140501,7 @@
      ]
     },
     {
-     "id": "L0132",
+     "id": "L0133",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -140342,7 +140534,7 @@
      ]
     },
     {
-     "id": "L0133",
+     "id": "L0134",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -140375,7 +140567,7 @@
      ]
     },
     {
-     "id": "L0134",
+     "id": "L0135",
      "board_role": "engine",
      "description": "OUT across feedback",
      "instances": [
@@ -140408,7 +140600,7 @@
      ]
     },
     {
-     "id": "L0135",
+     "id": "L0136",
      "board_role": "engine",
      "description": "VOUTR+ to PAIRHigh",
      "instances": [
@@ -140441,7 +140633,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0137",
      "board_role": "engine",
      "description": "PAIRHigh to PAIR virtual ground",
      "instances": [
@@ -140474,7 +140666,7 @@
      ]
     },
     {
-     "id": "L0137",
+     "id": "L0138",
      "board_role": "engine",
      "description": "PAIR to virtual ground",
      "instances": [
@@ -140507,7 +140699,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0139",
      "board_role": "engine",
      "description": "PAIR across feedback",
      "instances": [
@@ -140540,7 +140732,7 @@
      ]
     },
     {
-     "id": "L0139",
+     "id": "L0140",
      "board_role": "engine",
      "description": "PAIR across feedback",
      "instances": [
@@ -140573,7 +140765,7 @@
      ]
     },
     {
-     "id": "L0140",
+     "id": "L0141",
      "board_role": "engine",
      "description": "PAIR across feedback",
      "instances": [
@@ -140606,7 +140798,7 @@
      ]
     },
     {
-     "id": "L0141",
+     "id": "L0142",
      "board_role": "engine",
      "description": "PAIR across feedback",
      "instances": [
@@ -140639,7 +140831,7 @@
      ]
     },
     {
-     "id": "L0142",
+     "id": "L0143",
      "board_role": "front",
      "description": "sendlow1 VCC to ground",
      "instances": [
@@ -140672,7 +140864,7 @@
      ]
     },
     {
-     "id": "L0143",
+     "id": "L0144",
      "board_role": "front",
      "description": "sendlow1 VEE to ground",
      "instances": [
@@ -140705,7 +140897,7 @@
      ]
     },
     {
-     "id": "L0144",
+     "id": "L0145",
      "board_role": "front",
      "description": "Signal and control processing",
      "instances": [
@@ -140742,7 +140934,7 @@
      ]
     },
     {
-     "id": "L0145",
+     "id": "L0146",
      "board_role": "engine",
      "description": "pathlow1 VCC to ground",
      "instances": [
@@ -140775,7 +140967,7 @@
      ]
     },
     {
-     "id": "L0146",
+     "id": "L0147",
      "board_role": "engine",
      "description": "pathlow1 VEE to ground",
      "instances": [
@@ -140808,7 +141000,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0148",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -140845,7 +141037,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0149",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -140878,7 +141070,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0150",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -140911,7 +141103,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0151",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -140948,7 +141140,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0152",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -140981,7 +141173,7 @@
      ]
     },
     {
-     "id": "L0152",
+     "id": "L0153",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -141014,7 +141206,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0154",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -141051,7 +141243,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0155",
      "board_role": "front",
      "description": "handscmp1 VCC bypass to GND",
      "instances": [
@@ -141084,7 +141276,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0156",
      "board_role": "front",
      "description": "cmp sections",
      "instances": [
@@ -141117,7 +141309,7 @@
      ]
     }
    ],
-   "fitted": 197,
+   "fitted": 198,
    "extras": [
     {
      "id": "knobs",
@@ -142965,6 +143157,7 @@
       "DEChold",
       "DECrail",
       "RATIOCVoffset",
+      "RATIOCVbias",
       "RATIOCVfeed",
       "RATIOCVlower",
       "RATIOCVhold",
@@ -143259,8 +143452,8 @@
   },
   "experiment": {
    "risk": "Modulation could saturate early or the raw tap might accidentally follow the gates.",
-   "procedure": "Set BASE 500 Hz and RATIO midpoint. Sweep ±5 V slowly. Compare PAIR amplitude and periods with and without TRIG while varying EDGE.",
-   "criterion": "Upper frequency 625…825 Hz within 1% and lower steady within 0.5%. Gate-dependent PAIR level variation <0.5 dB, silent idle OUT below 5 mV RMS."
+   "procedure": "Set BASE 500 Hz and RATIO midpoint. Sweep ±5 V slowly. Compare PAIR amplitude and periods with and without TRIG while varying EDGE. Check coherent and opposite PAIR extrema before the limiter.",
+   "criterion": "Upper frequency 625…825 Hz within 1% and lower steady within 0.5%. Absolute interval error ≤0.002. PAIR bounded by 0.70 FS with no limiting. Gate-dependent PAIR level variation <0.5 dB, silent idle OUT below 5 mV RMS."
   },
   "analysis": "P135-A.md",
   "calculations": [
@@ -143321,6 +143514,41 @@
     "assumptions": "Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget."
    },
    {
+    "subject": "Signed CV at -5 V",
+    "formula": "(Vin + b × REF) / (1 + b + Ri/Rg)",
+    "result": 0.2102,
+    "units": "V min",
+    "assumptions": "Maximum 0.26626 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners."
+   },
+   {
+    "subject": "Signed CV at 0 V",
+    "formula": "(Vin + b × REF) / (1 + b + Ri/Rg)",
+    "result": 1.40695,
+    "units": "V min",
+    "assumptions": "Maximum 1.45042 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners."
+   },
+   {
+    "subject": "Signed CV at 5 V",
+    "formula": "(Vin + b × REF) / (1 + b + Ri/Rg)",
+    "result": 2.59228,
+    "units": "V min",
+    "assumptions": "Maximum 2.64584 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners."
+   },
+   {
+    "subject": "Signed CV span",
+    "formula": "min 10 / (1 + b + Ri/Rg)",
+    "result": 2.34587,
+    "units": "V",
+    "assumptions": "Fixed arms, full ±5 V sweep."
+   },
+   {
+    "subject": "Signed CV calibration",
+    "formula": "1000 × (10 LSB + max(b) × .004 × span) / (span − LSB)",
+    "result": 8.37897,
+    "units": "mV input",
+    "assumptions": "Minimum span, ideal 12-bit ADC ≤3.35 V, ±4 mV reference change. Allow 11 mV additional error."
+   },
+   {
     "subject": "Upper square",
     "formula": "640 × 1.85",
     "result": 1184.0,
@@ -143333,6 +143561,34 @@
     "result": 17760.0,
     "units": "Hz",
     "assumptions": "Before modulation. Verify spectral images."
+   },
+   {
+    "subject": "Interval error",
+    "formula": ".40 × .0025 + .04 × .020 + .0002",
+    "result": 0.002,
+    "units": "ratio",
+    "assumptions": "RATIO travel, calibrated CV and residual allowance. Reject larger errors at any settled setting."
+   },
+   {
+    "subject": "PAIR peak",
+    "formula": ".35 × (1 + 1)",
+    "result": 0.7,
+    "units": "FS",
+    "assumptions": "Coincident normalized peaks before gates. Opposite peaks cancel."
+   },
+   {
+    "subject": "PAIR margin",
+    "formula": ".80 − .35 × 2",
+    "result": 0.1,
+    "units": "FS",
+    "assumptions": "No limiter action allowed on PAIR."
+   },
+   {
+    "subject": "PAIR loaded",
+    "formula": ".70 × 2 × 22/10 × 100/101.5",
+    "result": 3.03448,
+    "units": "V peak",
+    "assumptions": "Nominal passband scaling at 100 kΩ. Verify reconstruction peaks separately."
    },
    {
     "subject": "Trip up",
@@ -143363,11 +143619,11 @@
     "assumptions": "GPIO40 onward in order ACC, BASE, RATIO, EDGE, DEC, RATIOCV."
    },
    {
-    "subject": "Pitch quantization",
-    "formula": "3.208 / 4096 / 2.5",
-    "result": 0.00031,
-    "units": "travel/code",
-    "assumptions": "Ideal calibrated full stroke, excludes noise."
+    "subject": "Signed CV quantization",
+    "formula": "3.208 / 4096 × 4.2",
+    "result": 0.00329,
+    "units": "V/code",
+    "assumptions": "Nominal jack scale. Unipolar travel still uses 2.5 V full stroke."
    },
    {
     "subject": "Output ceiling",

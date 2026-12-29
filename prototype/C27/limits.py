@@ -2,6 +2,7 @@
 from collections import Counter
 from itertools import product
 from math import acos, cos, exp, log, pi, sin, sqrt
+from .front import SIGNED_CV
 
 FS = 46875
 K = 51/61
@@ -74,8 +75,34 @@ def bend(base, depth, fall, elapsed):
     return base*2**(depth*exp(-elapsed/fall)/12)
 
 
+def signed_budget(add):
+    # Resistances in kΩ. Every arm, including the extra parallel bias, varies independently.
+    spans, shifts = [], []
+    samples = {-5: [], 0: [], 5: []}
+    for ri, ro, rb, rg, ref in product((19.8, 20.2), (19.8, 20.2), (99.9, 100.1),
+                                       (9.9, 10.1), (4.99, 5.01)):
+        bias = ri*(1/ro + 1/rb)
+        divisor = 1 + bias + ri/rg
+        for x in samples:
+            samples[x].append((x + bias*ref)/divisor)
+        shifts.append(.004*bias)
+        spans.append(10/divisor)
+    for x, nodes in samples.items():
+        add(f"Signed CV at {x} V", "(Vin + b × REF) / (1 + b + Ri/Rg)", min(nodes), "V min",
+            f"Maximum {max(nodes):.5f} V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners.")
+    lsb = 3.35/4096
+    error = 1000*(10*lsb+max(shifts)*min(spans))/(min(spans)-lsb)
+    add("Signed CV span", "min 10 / (1 + b + Ri/Rg)", min(spans), "V", "Fixed arms, full ±5 V sweep.")
+    add("Signed CV calibration", "1000 × (10 LSB + max(b) × .004 × span) / (span − LSB)",
+        error, "mV input", "Minimum span, ideal 12-bit ADC ≤3.35 V, ±4 mV reference change. Allow 11 mV additional error.")
+    if min(samples[-5]) < .2 or max(samples[5]) > 2.65 or error+11 > 20:
+        raise ValueError("signed CV headroom or calibration budget")
+
+
 def check_math(b):
     n, v, add = b.idx, b.v, b.number
+    if SIGNED_CV.intersection(b.scan):
+        signed_budget(add)
     if n in (131, 133):
         kick = n == 131
         c = 30e-9 if kick else 10e-9
@@ -149,6 +176,13 @@ def check_math(b):
         ratio = 1.85 if v == "A" else 1.65
         add("Upper square", f"640 × {ratio}", 640*ratio, "Hz", "Maximum including allowed modulation.")
         add("Highest retained partial", f"15 × 640 × {ratio}", 15*640*ratio, "Hz", "Before modulation. Verify spectral images.")
+        if v == "A":
+            add("Interval error", ".40 × .0025 + .04 × .020 + .0002", .40*.0025+.04*.020+.0002,
+                "ratio", "RATIO travel, calibrated CV and residual allowance. Reject larger errors at any settled setting.")
+            add("PAIR peak", ".35 × (1 + 1)", .35*2, "FS", "Coincident normalized peaks before gates. Opposite peaks cancel.")
+            add("PAIR margin", ".80 − .35 × 2", .80-.35*2, "FS", "No limiter action allowed on PAIR.")
+            add("PAIR loaded", ".70 × 2 × 22/10 × 100/101.5", .70*2*2.2*100/101.5,
+                "V peak", "Nominal passband scaling at 100 kΩ. Verify reconstruction peaks separately.")
         if v == "B":
             add("Upper first drop", "24 × 1.5", 36, "ms", "Maximum, independent of 380 ms long decay.")
             add("Choke ramp", "1000 × 48/46875", 48000/FS, "ms", "Then clear both envelopes and filter.")
@@ -164,7 +198,11 @@ def budget(b, pop):
     add("ADC settling", "1.01 × 1.05 × 5000 × 10 nF × ln(8192)",
         1.01*1.05*50*log(8192), "µs", "Worst passive full-scale step to ½ LSB, neglect aperture and cable.")
     add("ADC spare", f"8 − {len(b.scan)}", 8-len(b.scan), "inputs", "GPIO40 onward in order "+", ".join(b.scan)+".")
-    add("Pitch quantization", "3.208 / 4096 / 2.5", 3.208/4096/2.5, "travel/code", "Ideal calibrated full stroke, excludes noise.")
+    if SIGNED_CV.intersection(b.scan):
+        add("Signed CV quantization", "3.208 / 4096 × 4.2", 3.208/4096*4.2, "V/code",
+            "Nominal jack scale. Unipolar travel still uses 2.5 V full stroke.")
+    else:
+        add("Pitch quantization", "3.208 / 4096 / 2.5", 3.208/4096/2.5, "travel/code", "Ideal calibrated full stroke, excludes noise.")
     add("Output ceiling", ".8 × 2 × 22/10 × 100/101.5", .8*2*2.2*100/101.5, "V peak",
         "Nominal 100 kΩ load, 1.5 kΩ series. AC passband only.")
     add("Ballast fault", "24² / (1500 × .99)", 24**2/1485, "W", "Opposed rails. Verify thermal and driver SOA before any forced fault.")

@@ -83,8 +83,8 @@ CASES = {
         "Listen to PAIR through an external gate. Sweep RATIOCV with TRIG idle, then strike and compare EDGE on OUT.",
         "The pre-gate pair runs continuously. CV moves the upper frequency ratio while BASE transposes both.",
         "Modulation could saturate early or the raw tap might accidentally follow the gates.",
-        "Set BASE 500 Hz and RATIO midpoint. Sweep ±5 V slowly. Compare PAIR amplitude and periods with and without TRIG while varying EDGE.",
-        "Upper frequency 625…825 Hz within 1% and lower steady within 0.5%. Gate-dependent PAIR level variation <0.5 dB, silent idle OUT below 5 mV RMS."),
+        "Set BASE 500 Hz and RATIO midpoint. Sweep ±5 V slowly. Compare PAIR amplitude and periods with and without TRIG while varying EDGE. Check coherent and opposite PAIR extrema before the limiter.",
+        "Upper frequency 625…825 Hz within 1% and lower steady within 0.5%. Absolute interval error ≤0.002. PAIR bounded by 0.70 FS with no limiting. Gate-dependent PAIR level variation <0.5 dB, silent idle OUT below 5 mV RMS."),
     "P135-B": (
         "Hold DEC high. Use CHOKE between hits, then open ATT to stretch the first drop and repeat.",
         "CHOKE takes priority and clears both shaped carriers and the band-pass after a short ramp. It does not restart the phase clocks.",

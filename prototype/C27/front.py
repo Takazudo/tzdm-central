@@ -58,13 +58,15 @@ ROLES_BY_STUDY = {
         "EDGE": ("Move the mixed band-pass upward", "550…1800 Hz centre"),
         "DEC": ("Lengthen the slower fall", "50…380 ms time constant"),
         "RATIOCV": ("Offset the interval continuously", "±5 V, +0.04/V"),
-        "PAIR": ("Free-running half-sum before gates and filter", COMMON["OUT"][1]),
+        "PAIR": ("Free-running 0.35 × (lower + upper) before gates and filter",
+                 "±0.70 FS, ±3.08 V peak nominal unloaded"),
         "CHOKE": ("High closes both gates and blocks hits", COMMON["TRIG"][1]),
         "ATT": ("Lengthen the first drop of each square", "2…24 ms lower, 1.5× upper"),
     },
 }
 GATES = {"TRIG": 6, "DAMP": 7, "CHOKE": 7}
-BIPOLAR = {"PITCH", "BENDCV", "RATIOCV", "NOISE"}
+SIGNED_CV = {"PITCH", "BENDCV", "RATIOCV"}
+BIPOLAR = SIGNED_CV | {"NOISE"}
 NORMALS = {"ACC2": "ACC follower via 10 kΩ", "NOISE": "local NOISEBUS via 1.5 kΩ"}
 
 

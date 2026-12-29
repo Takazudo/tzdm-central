@@ -9,11 +9,11 @@ Follow each key to a patch, gesture, two directed drawings, analysis, rejection 
 | Version | Study | Front | Fitted | IC | Used | Parked | Pairs | Open | Route | +12 | −12 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [P131-Core](P131-Core.md) | 808 Kick Bloom | 7 | 209 | 15 | 22 | 21 | 8 | 15 | 209 | 88.48 | 31.1 |
-| [P131-A](P131-A.md) | 808 Kick Bloom | 9 | 225 | 15 | 24 | 19 | 9 | 15 | 225 | 88.55 | 31.1 |
+| [P131-A](P131-A.md) | 808 Kick Bloom | 9 | 226 | 15 | 24 | 19 | 9 | 15 | 226 | 88.55 | 31.1 |
 | [P131-B](P131-B.md) | 808 Kick Bloom | 9 | 231 | 16 | 28 | 19 | 9 | 15 | 231 | 89.48 | 32.1 |
 | [P132-Core](P132-Core.md) | 909 Kick Drop | 8 | 184 | 13 | 17 | 18 | 8 | 15 | 184 | 82.45 | 25.0 |
 | [P132-A](P132-A.md) | 909 Kick Drop | 10 | 200 | 13 | 21 | 14 | 9 | 15 | 200 | 82.51 | 25.0 |
-| [P132-B](P132-B.md) | 909 Kick Drop | 10 | 204 | 13 | 21 | 14 | 9 | 15 | 204 | 82.45 | 25.0 |
+| [P132-B](P132-B.md) | 909 Kick Drop | 10 | 205 | 13 | 21 | 14 | 9 | 15 | 205 | 82.45 | 25.0 |
 | [P133-Core](P133-Core.md) | 808 Snare Pair | 7 | 223 | 15 | 26 | 17 | 8 | 15 | 223 | 88.48 | 31.1 |
 | [P133-A](P133-A.md) | 808 Snare Pair | 9 | 237 | 15 | 30 | 13 | 8 | 15 | 237 | 88.55 | 31.1 |
 | [P133-B](P133-B.md) | 808 Snare Pair | 9 | 258 | 16 | 33 | 14 | 10 | 15 | 258 | 89.55 | 32.1 |
@@ -21,7 +21,7 @@ Follow each key to a patch, gesture, two directed drawings, analysis, rejection 
 | [P134-A](P134-A.md) | 909 Snare Snap | 10 | 200 | 13 | 21 | 14 | 9 | 15 | 200 | 82.51 | 25.0 |
 | [P134-B](P134-B.md) | 909 Snare Snap | 10 | 200 | 13 | 19 | 16 | 9 | 15 | 200 | 82.51 | 25.0 |
 | [P135-Core](P135-Core.md) | 808 Cowbell | 7 | 179 | 13 | 16 | 19 | 8 | 15 | 179 | 82.38 | 25.0 |
-| [P135-A](P135-A.md) | 808 Cowbell | 9 | 197 | 13 | 20 | 15 | 8 | 15 | 197 | 82.38 | 25.0 |
+| [P135-A](P135-A.md) | 808 Cowbell | 9 | 198 | 13 | 20 | 15 | 8 | 15 | 198 | 82.38 | 25.0 |
 | [P135-B](P135-B.md) | 808 Cowbell | 9 | 192 | 13 | 18 | 17 | 9 | 15 | 192 | 82.45 | 25.0 |
 
 ## Handoff to D27
