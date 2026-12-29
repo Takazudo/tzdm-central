@@ -1,0 +1,464 @@
+---
+title: "P133 · 808 Snare Pair study"
+description: "Trigger a slow roll. Pull SNAP down and sweep TONE between the two shells. Raise SNAP again while shortening WIRE."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P134 · 909 Snare Snap](/docs/prototype/p134/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+## Source and proposed controls
+
+**Roland reference** · Q45/Q46 excite the two IC14 modes. VR8 blends the shells and VR9 controls the Q47 wire path. Level, Tone and Snappy were exposed.
+
+**tzdm study** · TONE blends the pair and SNAP raises the wires. TUNE and WIRE expose pole frequency and wire time. Both start at TRIG. Local noise replaces the shared feed.
+
+[TR-808 Service Notes, 15 June 1981](https://el34world.com/charts/Schematics/files/Roland/Roland_tr_808_service_manual.pdf), pp. 5–7 (4–6) Fig. 11 and SD, p. 9 (8) B–H/2–13. [TR-808 controls](https://support.roland.com/hc/en-us/articles/201963539-TR-808-Technical-Specifications), SD.
+
+[Rehearse at 150 BPM](/docs/prototype/#from-a-dry-hit-to-a-delayed-swell)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P133-Core
+
+**Voice** · TRIG + ACC → two bridges → TONE → sum with SNAP × WIRE noise → OUT
+
+Trigger a slow roll. Pull SNAP down and sweep TONE between the two shells. Raise SNAP again while shortening WIRE.
+
+Choose Compact at 6 HP. It saves 3 HP with the leads below the stroke. The tightest grip gap is 0.3 mm between kSNAP and sTONE. Play at 9 HP leaves 0.5 mm at its tightest pair and moves the cables left for a low approach.
+
+[Compact · 6 HP](/prototype-data/P133-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P133-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P133-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P133-Core-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P133-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P133-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P133-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P133-Core-Play-print.svg)
+
+Preferred front · Compact. 223 proposed fitted parts. [Expanded CSV](/prototype-data/P133-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P133-Core.json)
+
+- **Protect rack entry and establish reference** · Supply the engine and front from protected rails
+- **Sense patch and travel** · Terminate normals locally and isolate every wiper
+- **Isolate patch leads** · Limit current independently for each output
+- **Capture strikes and service the voice** · Latch accent on qualified edges and schedule the two codec channels
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert controls and sound** · Protect ADC pins and separate the two codec channels
+- **Ring the physical bridges** · Separate shunt tuning from regenerative damping
+
+[Compare P133-Core with the other versions](/docs/prototype/p133/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Close SNAP and rock TONE between shell peaks before bringing the wires back.
+
+**Risk** · A shared crossfade could mute the other path at either endpoint.
+
+**Cable path** · Patch from left to right across the staggered foot. TRIG → ACC → OUT. Drop leads straight down.
+
+**Next rehearsal** · Move TONE stop to stop at zero SNAP, then bring SNAP back while shortening WIRE. Reject if TUNE drifts or the WIRE grip catches TRIG.
+
+#### P133-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and digital interface</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>collector supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGQ, GND<small>3V2 logic</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, TUNE, GND, TONE, SNAP, GND, WIRE, GND<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, GND<small>line drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND<small>power</small></span><span><strong>tank</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GPIO8, GPIO9<small>Pulse 3V2</small></span><span><strong>tank</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GPIO10, GPIO11<small>Tune 3V2</small></span><span><strong>tank</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>tank</strong><small>engine · analog</small></span><span>LowTap, HighTap<small>filtered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and digital interface |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | collector supply |
+| clock.GND | hands.GND | GND | collector supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.TRIGQ | clock.TRIGQ | TRIGQ | 3V2 logic |
+| hands.GND | clock.GND | GND | 3V2 logic |
+| hands.ACC | path.ACC | ACC | buffered analog |
+| hands.TUNE | path.TUNE | TUNE | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.TONE | path.TONE | TONE | buffered analog |
+| hands.SNAP | path.SNAP | SNAP | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.WIRE | path.WIRE | WIRE | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| path.OUT | send.OUT | OUT | line drive |
+| path.GND | send.GND | GND | line drive |
+| rack.VCC VEE GND | tank.VCC VEE GND | VCC VEE GND | power |
+| clock.GPIO8 | tank.GPIO8 | GPIO8 | Pulse 3V2 |
+| clock.GPIO10 | tank.GPIO10 | GPIO10 | Tune 3V2 |
+| tank.LowTap | path.LowTap | LowTap | filtered analog |
+| clock.GPIO9 | tank.GPIO9 | GPIO9 | Pulse 3V2 |
+| clock.GPIO11 | tank.GPIO11 | GPIO11 | Tune 3V2 |
+| tank.HighTap | path.HighTap | HighTap | filtered analog |
+
+#### P133-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Required shunt minimum** · Gmin × .99 Rs − .005 = 0.0827 duty. Gmin uses minimum Rb and C, maximum feed and feedback conductance, zero damping credit.
+- **Required shunt maximum** · Gmax × (1.01 Rs + 250) + .005 = 0.71459 duty. Gmax uses maximum Rb and C, upper bound on unregenerated damping and no feedback load credit.
+- **Shunt at 135 Hz, return 1** · (Rb C² ((2πf)² + α²) − 1/51000 − t/500000) × ((2200 ∥ 37400) + 120) = 0.1107 duty. Nominal 120 Ω switch. Raw corner grid 123.04…148.58 Hz. Calibrate per bridge.
+- **Shunt at 180 Hz, return 1** · (Rb C² ((2πf)² + α²) − 1/51000 − t/500000) × ((2200 ∥ 37400) + 120) = 0.23369 duty. Nominal 120 Ω switch. Raw corner grid 164.47…197.55 Hz. Calibrate per bridge.
+- **Shunt at 270 Hz, return 1** · (Rb C² ((2πf)² + α²) − 1/51000 − t/500000) × ((2200 ∥ 37400) + 120) = 0.58509 duty. Nominal 120 Ω switch. Raw corner grid 247.16…295.73 Hz. Calibrate per bridge.
+- **Decay at return 1** · 1000 Rb C / (1 − 51t/61) = 61.0 ms. Amplitude 1/e. Separate from the short frequency change.
+- **PWM pole error** · max &#124;switched frequency / target − 1&#124; × 100 = 0.01451 %. Ideal same-edge PWM, 3840 ticks, endpoint grid. No analog delay or charge injection.
+- **PWM decay** · max √det(period transition) = 0.99948 ratio/period. Require complex pair strictly inside unit circle. Check switching artefacts on bench.
+- **Slowest corner** · 1000 / min(α) = 99.93403 ms. Sampled component extremes under the stated averaged model. Check switching residue independently.
+- **Single pulse scale** · 3.208 × 0.00021 / (51000 × 1e-08) = 1.32094 V. Initial slope times duration at full accent from rest. Accumulated energy can exceed this.
+- **Tank capture** · 5 × (10 ∥ 10) / (20 + (10 ∥ 10)) = 1 V peak. Reject above 5 V tank peak. Nominal 1.5 V peak ADC leaves 0.5 V. Check impedance and bias.
+- **Trip up** · 5/3 × 1.1 = 1.83333 V. Nominal zero collector low.
+- **Trip down** · 5/3 × 1.1 − .1 × 3.208 = 1.51253 V. Unloaded pull-up approximation.
+- **ADC settling** · 1.01 × 1.05 × 5000 × 10 nF × ln(8192) = 477.80368 µs. Worst passive full-scale step to ½ LSB, neglect aperture and cable.
+- **ADC spare** · 8 − 5 = 3 inputs. GPIO40 onward in order ACC, TUNE, TONE, SNAP, WIRE.
+- **Pitch quantization** · 3.208 / 4096 / 2.5 = 0.00031 travel/code. Ideal calibrated full stroke, excludes noise.
+- **Output ceiling** · .8 × 2 × 22/10 × 100/101.5 = 3.46798 V peak. Nominal 100 kΩ load, 1.5 kΩ series. AC passband only.
+- **Ballast fault** · 24² / (1500 × .99) = 0.38788 W. Opposed rails. Verify thermal and driver SOA before any forced fault.
+- **Block deadline** · 120e6 × 16/46875 = 40960 cycles. One core. Reserve 10240 for IO, arbitration and schedule jitter.
+- **Compute slack** · 30720 − 16 × 1640 = 4480 cycles/block. Target allocation including variant, no benchmark. See engineering notes.
+- **Conversion and buffers** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. Full duplex estimate. Excludes edge qualification, analog filters and PWM scheduling.
+- **Converted load** · (5.30 × 38 + 4.75 × 58)/(.8 × 11.3) = 52.75442 mA. Conditional ceilings, 80% efficiency on each buck. Recheck light load and heat.
+- **Reference** · .63 + .063 × 3 + 1.3 = 2.119 mA. Track minima plus threshold, bias legs and inverter reserve.
+- **Positive rail** · 23.1 + 52.75442 + 2.1190 + 2.31 + 1.2 + 7 = 88.48342 mA. ICs, converters, reference load, light, reference IQ and drive.
+- **Negative rail** · 23.1 + 7 + 1 = 31.1 mA. IC allocation, drive and bias reserve, magnitude.
+- **PTC margin** · 96 − 88.48342 = 7.51658 mA. Provisional continuous screen at 50 °C. Check startup separately.
+
+### P133-A
+
+**Voice** · TRIG + ACC → two bridges → TONE → sum with SNAP × WIRE noise → OUT
+
+**Branch** · RATIO → upper mode · shell blend → SKIN
+
+Patch SKIN to a separate processor. Hold TONE halfway while opening RATIO, then add wires on OUT.
+
+Choose Compact at 6 HP. It saves 4 HP with the leads below the stroke. The tightest grip gap is 0.4 mm between kRATIO and sTONE. Play at 10 HP leaves 1.911 mm at its tightest pair and moves the cables left for a low approach.
+
+[Compact · 6 HP](/prototype-data/P133-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P133-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P133-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P133-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P133-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P133-A-Play-plugged.svg) · [Cutouts](/prototype-data/P133-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P133-A-Play-print.svg)
+
+Preferred front · Compact. 237 proposed fitted parts. [Expanded CSV](/prototype-data/P133-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P133-A.json)
+
+- **Protect rack entry and establish reference** · Supply the engine and front from protected rails
+- **Sense patch and travel** · Terminate normals locally and isolate every wiper
+- **Isolate patch leads** · Limit current independently for each output
+- **Capture strikes and service the voice** · Latch accent on qualified edges and schedule the two codec channels
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert controls and sound** · Protect ADC pins and separate the two codec channels
+- **Ring the physical bridges** · Separate shunt tuning from regenerative damping
+
+[Compare P133-A with the other versions](/docs/prototype/p133/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Route SKIN separately to hear the interval widen under RATIO without losing the wire reference.
+
+**Risk** · The upper mode might run out of conductance or SNAP might load SKIN.
+
+**Cable path** · Patch the upper row first, then the lower, left to right. OUT → SKIN → TRIG → ACC. Drop leads straight down.
+
+**Next rehearsal** · Monitor SKIN, hold TONE midway and reach from RATIO to SNAP. Reject if the change moves TUNE or requires unplugging either output.
+
+#### P133-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and digital interface</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>collector supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGQ, GND<small>3V2 logic</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, TUNE, GND, TONE, SNAP, GND, WIRE, RATIO, GND<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, SKIN, GND<small>line drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND<small>power</small></span><span><strong>tank</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GPIO8, GPIO9<small>Pulse 3V2</small></span><span><strong>tank</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GPIO10, GPIO11<small>Tune 3V2</small></span><span><strong>tank</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>tank</strong><small>engine · analog</small></span><span>LowTap, HighTap<small>filtered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and digital interface |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | collector supply |
+| clock.GND | hands.GND | GND | collector supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.TRIGQ | clock.TRIGQ | TRIGQ | 3V2 logic |
+| hands.GND | clock.GND | GND | 3V2 logic |
+| hands.ACC | path.ACC | ACC | buffered analog |
+| hands.TUNE | path.TUNE | TUNE | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.TONE | path.TONE | TONE | buffered analog |
+| hands.SNAP | path.SNAP | SNAP | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.WIRE | path.WIRE | WIRE | buffered analog |
+| hands.RATIO | path.RATIO | RATIO | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| path.OUT | send.OUT | OUT | line drive |
+| path.SKIN | send.SKIN | SKIN | line drive |
+| path.GND | send.GND | GND | line drive |
+| rack.VCC VEE GND | tank.VCC VEE GND | VCC VEE GND | power |
+| clock.GPIO8 | tank.GPIO8 | GPIO8 | Pulse 3V2 |
+| clock.GPIO10 | tank.GPIO10 | GPIO10 | Tune 3V2 |
+| tank.LowTap | path.LowTap | LowTap | filtered analog |
+| clock.GPIO9 | tank.GPIO9 | GPIO9 | Pulse 3V2 |
+| clock.GPIO11 | tank.GPIO11 | GPIO11 | Tune 3V2 |
+| tank.HighTap | path.HighTap | HighTap | filtered analog |
+
+#### P133-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Required shunt minimum** · Gmin × .99 Rs − .005 = 0.0827 duty. Gmin uses minimum Rb and C, maximum feed and feedback conductance, zero damping credit.
+- **Required shunt maximum** · Gmax × (1.01 Rs + 250) + .005 = 0.92868 duty. Gmax uses maximum Rb and C, upper bound on unregenerated damping and no feedback load credit.
+- **Shunt at 135 Hz, return 1** · (Rb C² ((2πf)² + α²) − 1/51000 − t/500000) × ((2200 ∥ 37400) + 120) = 0.1107 duty. Nominal 120 Ω switch. Raw corner grid 123.04…148.58 Hz. Calibrate per bridge.
+- **Shunt at 180 Hz, return 1** · (Rb C² ((2πf)² + α²) − 1/51000 − t/500000) × ((2200 ∥ 37400) + 120) = 0.23369 duty. Nominal 120 Ω switch. Raw corner grid 164.47…197.55 Hz. Calibrate per bridge.
+- **Shunt at 306 Hz, return 1** · (Rb C² ((2πf)² + α²) − 1/51000 − t/500000) × ((2200 ∥ 37400) + 120) = 0.765 duty. Nominal 120 Ω switch. Raw corner grid 280.20…335.04 Hz. Calibrate per bridge.
+- **Decay at return 1** · 1000 Rb C / (1 − 51t/61) = 61.0 ms. Amplitude 1/e. Separate from the short frequency change.
+- **PWM pole error** · max &#124;switched frequency / target − 1&#124; × 100 = 0.01451 %. Ideal same-edge PWM, 3840 ticks, endpoint grid. No analog delay or charge injection.
+- **PWM decay** · max √det(period transition) = 0.99948 ratio/period. Require complex pair strictly inside unit circle. Check switching artefacts on bench.
+- **Slowest corner** · 1000 / min(α) = 99.93403 ms. Sampled component extremes under the stated averaged model. Check switching residue independently.
+- **Single pulse scale** · 3.208 × 0.00021 / (51000 × 1e-08) = 1.32094 V. Initial slope times duration at full accent from rest. Accumulated energy can exceed this.
+- **Tank capture** · 5 × (10 ∥ 10) / (20 + (10 ∥ 10)) = 1 V peak. Reject above 5 V tank peak. Nominal 1.5 V peak ADC leaves 0.5 V. Check impedance and bias.
+- **Maximum upper mode** · 180 × 1.70 = 306 Hz. Check after individual calibration.
+- **Trip up** · 5/3 × 1.1 = 1.83333 V. Nominal zero collector low.
+- **Trip down** · 5/3 × 1.1 − .1 × 3.208 = 1.51253 V. Unloaded pull-up approximation.
+- **ADC settling** · 1.01 × 1.05 × 5000 × 10 nF × ln(8192) = 477.80368 µs. Worst passive full-scale step to ½ LSB, neglect aperture and cable.
+- **ADC spare** · 8 − 6 = 2 inputs. GPIO40 onward in order ACC, TUNE, TONE, SNAP, WIRE, RATIO.
+- **Pitch quantization** · 3.208 / 4096 / 2.5 = 0.00031 travel/code. Ideal calibrated full stroke, excludes noise.
+- **Output ceiling** · .8 × 2 × 22/10 × 100/101.5 = 3.46798 V peak. Nominal 100 kΩ load, 1.5 kΩ series. AC passband only.
+- **Ballast fault** · 24² / (1500 × .99) = 0.38788 W. Opposed rails. Verify thermal and driver SOA before any forced fault.
+- **Block deadline** · 120e6 × 16/46875 = 40960 cycles. One core. Reserve 10240 for IO, arbitration and schedule jitter.
+- **Compute slack** · 30720 − 16 × 1640 = 4480 cycles/block. Target allocation including variant, no benchmark. See engineering notes.
+- **Conversion and buffers** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. Full duplex estimate. Excludes edge qualification, analog filters and PWM scheduling.
+- **Converted load** · (5.30 × 38 + 4.75 × 58)/(.8 × 11.3) = 52.75442 mA. Conditional ceilings, 80% efficiency on each buck. Recheck light load and heat.
+- **Reference** · .63 + .063 × 4 + 1.3 = 2.182 mA. Track minima plus threshold, bias legs and inverter reserve.
+- **Positive rail** · 23.1 + 52.75442 + 2.1820 + 2.31 + 1.2 + 7 = 88.54642 mA. ICs, converters, reference load, light, reference IQ and drive.
+- **Negative rail** · 23.1 + 7 + 1 = 31.1 mA. IC allocation, drive and bias reserve, magnitude.
+- **PTC margin** · 96 − 88.54642 = 7.45358 mA. Provisional continuous screen at 50 °C. Check startup separately.
+
+### P133-B
+
+**Voice** · TRIG + ACC → two bridges → TONE → sum with SNAP × WIRE noise → OUT
+
+**Branch** · NOISE replaces local noise → HP → wire gate
+
+Patch an external noise source, then a grounded lead, into NOISE. Sweep HP with WIRE long and TONE halfway.
+
+Choose Compact at 6 HP. It saves 4 HP with the leads below the stroke. The tightest grip gap is 0.4 mm between iNOISE and oOUT. Play at 10 HP leaves 1.911 mm at its tightest pair and moves the cables left for a low approach.
+
+[Compact · 6 HP](/prototype-data/P133-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P133-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P133-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P133-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P133-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P133-B-Play-plugged.svg) · [Cutouts](/prototype-data/P133-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P133-B-Play-print.svg)
+
+Preferred front · Compact. 258 proposed fitted parts. [Expanded CSV](/prototype-data/P133-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P133-B.json)
+
+- **Protect rack entry and establish reference** · Supply the engine and front from protected rails
+- **Sense patch and travel** · Terminate normals locally and isolate every wiper
+- **Isolate patch leads** · Limit current independently for each output
+- **Capture strikes and service the voice** · Latch accent on qualified edges and schedule the two codec channels
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert controls and sound** · Protect ADC pins and separate the two codec channels
+- **Ring the physical bridges** · Separate shunt tuning from regenerative damping
+
+[Compare P133-B with the other versions](/docs/prototype/p133/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Replace NOISE with silence before sweeping HP so a leaking normal cannot masquerade as wire colour.
+
+**Risk** · Normal leakage or sampling images might replace a deliberately silent wire.
+
+**Cable path** · Patch the upper row first, then the lower, left to right. NOISE → OUT → TRIG → ACC. Drop leads straight down.
+
+**Next rehearsal** · Swap a grounded NOISE lead for a source with all other ports occupied. Reject if HP turns during insertion or the hand cannot return to the same SNAP setting.
+
+#### P133-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and digital interface</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>collector supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGQ, GND<small>3V2 logic</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>NOISEBUS, GND<small>analog normal</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, TUNE, GND, TONE, SNAP, GND, WIRE, NOISE, GND, HP, GND<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, GND<small>line drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND<small>power</small></span><span><strong>tank</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GPIO8, GPIO9<small>Pulse 3V2</small></span><span><strong>tank</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GPIO10, GPIO11<small>Tune 3V2</small></span><span><strong>tank</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>tank</strong><small>engine · analog</small></span><span>LowTap, HighTap<small>filtered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and digital interface |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | collector supply |
+| clock.GND | hands.GND | GND | collector supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.TRIGQ | clock.TRIGQ | TRIGQ | 3V2 logic |
+| hands.GND | clock.GND | GND | 3V2 logic |
+| path.NOISEBUS | hands.NOISEBUS | NOISEBUS | analog normal |
+| path.GND | hands.GND | GND | analog normal |
+| hands.ACC | path.ACC | ACC | buffered analog |
+| hands.TUNE | path.TUNE | TUNE | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.TONE | path.TONE | TONE | buffered analog |
+| hands.SNAP | path.SNAP | SNAP | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.WIRE | path.WIRE | WIRE | buffered analog |
+| hands.NOISE | path.NOISE | NOISE | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.HP | path.HP | HP | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| path.OUT | send.OUT | OUT | line drive |
+| path.GND | send.GND | GND | line drive |
+| rack.VCC VEE GND | tank.VCC VEE GND | VCC VEE GND | power |
+| clock.GPIO8 | tank.GPIO8 | GPIO8 | Pulse 3V2 |
+| clock.GPIO10 | tank.GPIO10 | GPIO10 | Tune 3V2 |
+| tank.LowTap | path.LowTap | LowTap | filtered analog |
+| clock.GPIO9 | tank.GPIO9 | GPIO9 | Pulse 3V2 |
+| clock.GPIO11 | tank.GPIO11 | GPIO11 | Tune 3V2 |
+| tank.HighTap | path.HighTap | HighTap | filtered analog |
+
+#### P133-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Required shunt minimum** · Gmin × .99 Rs − .005 = 0.0827 duty. Gmin uses minimum Rb and C, maximum feed and feedback conductance, zero damping credit.
+- **Required shunt maximum** · Gmax × (1.01 Rs + 250) + .005 = 0.71459 duty. Gmax uses maximum Rb and C, upper bound on unregenerated damping and no feedback load credit.
+- **Shunt at 135 Hz, return 1** · (Rb C² ((2πf)² + α²) − 1/51000 − t/500000) × ((2200 ∥ 37400) + 120) = 0.1107 duty. Nominal 120 Ω switch. Raw corner grid 123.04…148.58 Hz. Calibrate per bridge.
+- **Shunt at 180 Hz, return 1** · (Rb C² ((2πf)² + α²) − 1/51000 − t/500000) × ((2200 ∥ 37400) + 120) = 0.23369 duty. Nominal 120 Ω switch. Raw corner grid 164.47…197.55 Hz. Calibrate per bridge.
+- **Shunt at 270 Hz, return 1** · (Rb C² ((2πf)² + α²) − 1/51000 − t/500000) × ((2200 ∥ 37400) + 120) = 0.58509 duty. Nominal 120 Ω switch. Raw corner grid 247.16…295.73 Hz. Calibrate per bridge.
+- **Decay at return 1** · 1000 Rb C / (1 − 51t/61) = 61.0 ms. Amplitude 1/e. Separate from the short frequency change.
+- **PWM pole error** · max &#124;switched frequency / target − 1&#124; × 100 = 0.01451 %. Ideal same-edge PWM, 3840 ticks, endpoint grid. No analog delay or charge injection.
+- **PWM decay** · max √det(period transition) = 0.99948 ratio/period. Require complex pair strictly inside unit circle. Check switching artefacts on bench.
+- **Slowest corner** · 1000 / min(α) = 99.93403 ms. Sampled component extremes under the stated averaged model. Check switching residue independently.
+- **Single pulse scale** · 3.208 × 0.00021 / (51000 × 1e-08) = 1.32094 V. Initial slope times duration at full accent from rest. Accumulated energy can exceed this.
+- **Tank capture** · 5 × (10 ∥ 10) / (20 + (10 ∥ 10)) = 1 V peak. Reject above 5 V tank peak. Nominal 1.5 V peak ADC leaves 0.5 V. Check impedance and bias.
+- **Noise antialias** · (1 + (2π × 46875 × 20 µs)²)^(−3/2) = 0.00469 ratio. Three buffered poles at the 93.75 kS/s Nyquist limit.
+- **Auxiliary ADC** · 4 × 93750 = 375000 conversions/s. One discard and one retained conversion each for NOISE and one rotating control.
+- **Trip up** · 5/3 × 1.1 = 1.83333 V. Nominal zero collector low.
+- **Trip down** · 5/3 × 1.1 − .1 × 3.208 = 1.51253 V. Unloaded pull-up approximation.
+- **ADC settling** · 1.01 × 1.05 × 5000 × 10 nF × ln(8192) = 477.80368 µs. Worst passive full-scale step to ½ LSB, neglect aperture and cable.
+- **ADC spare** · 8 − 7 = 1 inputs. GPIO40 onward in order ACC, TUNE, TONE, SNAP, WIRE, NOISE, HP.
+- **Pitch quantization** · 3.208 / 4096 / 2.5 = 0.00031 travel/code. Ideal calibrated full stroke, excludes noise.
+- **Output ceiling** · .8 × 2 × 22/10 × 100/101.5 = 3.46798 V peak. Nominal 100 kΩ load, 1.5 kΩ series. AC passband only.
+- **Ballast fault** · 24² / (1500 × .99) = 0.38788 W. Opposed rails. Verify thermal and driver SOA before any forced fault.
+- **Block deadline** · 120e6 × 16/46875 = 40960 cycles. One core. Reserve 10240 for IO, arbitration and schedule jitter.
+- **Compute slack** · 30720 − 16 × 1640 = 4480 cycles/block. Target allocation including variant, no benchmark. See engineering notes.
+- **Conversion and buffers** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. Full duplex estimate. Excludes edge qualification, analog filters and PWM scheduling.
+- **Converted load** · (5.30 × 38 + 4.75 × 58)/(.8 × 11.3) = 52.75442 mA. Conditional ceilings, 80% efficiency on each buck. Recheck light load and heat.
+- **Reference** · .63 + .063 × 4 + 1.3 = 2.182 mA. Track minima plus threshold, bias legs and inverter reserve.
+- **Positive rail** · 24.1 + 52.75442 + 2.1820 + 2.31 + 1.2 + 7 = 89.54642 mA. ICs, converters, reference load, light, reference IQ and drive.
+- **Negative rail** · 24.1 + 7 + 1 = 32.1 mA. IC allocation, drive and bias reserve, magnitude.
+- **PTC margin** · 96 − 89.54642 = 6.45358 mA. Provisional continuous screen at 50 °C. Check startup separately.

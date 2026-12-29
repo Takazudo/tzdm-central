@@ -132,11 +132,19 @@
 .pv-drawing button:not([data-art="ready"]) > * {
   visibility: hidden;
 }
-.pv-drawing button[data-art="failed"] {
-  width: 100%;
+.pv-fronts .pv-drawing button[data-art="failed"] {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.pv-fronts .pv-drawing button > .pv-retry {
+  display: none;
+}
+.pv-fronts .pv-drawing button[data-art="failed"] > .pv-retry {
+  display: block;
+  visibility: visible;
+  inset: clamp(2rem, var(--retry-y, 50%), 100% - 2rem) auto auto var(--retry-x, 50%);
+  transform: translate(-50%, -50%);
+  width: min(100%, 12rem);
   height: auto;
-  min-height: 3rem;
-  padding: 0.5rem;
-  border: 1px solid currentColor;
+  overflow-wrap: anywhere;
   text-decoration: underline;
 }
