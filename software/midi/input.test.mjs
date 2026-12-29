@@ -172,3 +172,56 @@ test('internal ignores transport, external timeout requires fresh Start', () => 
   assert.deepEqual(clocks.map(c => c.run), [0, 0, 5, 5])
   assert.equal(clocks.at(-1).phase, 0)
 })
+
+const zero = { ms: 0, frame: 0, rate: 48000 }
+const pairs = [
+  ['Note Off', on, [128, 60, 0], 'gate'],
+  ['velocity zero', on, [144, 60, 0], 'gate'],
+  ['all sound off', on, [176, 120, 0], 'gate'],
+  ['all notes off', on, [176, 123, 0], 'gate'],
+  ['reset controllers', [176, 1, 127], [176, 121, 0], 'value'],
+  ['stop transport', start, stop, 'run']
+]
+for (const [timing, feasible] of [['implicit', undefined], ['regressed', 0], ['equal', 1], ['increasing', 2]]) {
+  for (const [name, press, release, field] of pairs) {
+    test(name + ' at same timestamp with ' + timing + ' feasibility', () => {
+      const rx = receiver()
+      const { scope } = rx.select(ids, zero, { ...defaults(), source: 'external' })
+      rx.receive(scope, press, 0, 1)
+      rx.receive(scope, release, 0, feasible)
+      const events = rx.drain(scope, 2)
+      const values = events.flatMap(e => e.intents.filter(i => field in i && (field !== 'value' || i.lane === 0)).map(i => i[field]))
+      assert.deepEqual(values, [5, 0])
+      assert.equal(rx.counts.orphan, 0)
+      assert.deepEqual(events.map(e => e.order), [1, 2])
+      const last = timing === 'increasing' ? 2 : 1
+      assert.deepEqual(events.map(e => [e.accepted, e.applied, e.late]), [[1, 1, 1], [last, last, last]])
+    })
+  }
+}
+
+test('writable floor survives short drains, leaves future timestamps sortable and resets per epoch', () => {
+  const rx = receiver()
+  const { scope } = rx.select(ids, zero)
+  rx.receive(scope, off, 1, 10)
+  assert.deepEqual(rx.drain(scope, 3), [])
+  rx.receive(scope, on, 0, 0)
+  assert.deepEqual(rx.drain(scope, 48).map(e => [e.accepted, e.intents[0].gate]), [[10, 5], [48, 0]])
+  assert.equal(rx.receive(scope, on, 0, 0).accepted, 49)
+  const next = rx.select(ids, zero)
+  assert.equal(rx.receive(next.scope, on, 0).accepted, 0)
+})
+
+test('positive uint32 generation only, failed replacement leaves live scope intact', () => {
+  const rx = receiver()
+  for (const generation of [1, 0xffffffff]) {
+    const { scope } = rx.select({ ...ids, generation }, zero)
+    assert.equal(scope.generation, generation)
+    rx.receive(scope, on, 0)
+    for (const invalid of [0, -1, 1.5, NaN, '1', 0x100000000, 0x100000001]) {
+      assert.throws(() => rx.select({ ...ids, generation: invalid }, zero), RangeError)
+    }
+    rx.receive(scope, off, 0)
+    assert.deepEqual(rx.drain(scope, 0).map(e => e.intents[0].gate), [5, 0])
+  }
+})

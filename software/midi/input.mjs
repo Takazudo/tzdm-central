@@ -62,7 +62,7 @@ function validate({ notes, source, division, lanes }) {
  * @typedef {{ms:number, frame:number, rate:number}} Calibration
  */
 export function receiver() {
-  let scope, map, rate, origin, cursor, order = 0, epoch = 0, learning = null
+  let scope, map, rate, origin, cursor, writable, order = 0, epoch = 0, learning = null
   let pitch = 0, running = false, lost = false, deadline = null, phase = 0, bpm = null
   const ticks = [], held = [], queue = []
   const counts = { malformed: 0, unsupported: 0, stale: 0, refused: 0, duplicate: 0,
@@ -88,7 +88,8 @@ export function receiver() {
   /** @param {Calibration} calibration */
   function select({ session, generation, targetEpoch }, calibration, config = defaults()) {
     const { ms, frame, rate: hz } = calibration
-    if (![session, generation, targetEpoch, frame].every(n => integer(n)) ||
+    if (!integer(generation, 0xffffffff) || generation === 0) throw new RangeError('generation')
+    if (![session, targetEpoch, frame].every(n => integer(n)) ||
         !Number.isFinite(ms) || ms < 0 || !integer(hz, 192000) || hz < 8000)
       throw new RangeError('calibration')
     const next = validate(config)
@@ -98,6 +99,7 @@ export function receiver() {
     rate = hz
     origin = { ms, frame }
     cursor = frame
+    writable = frame
     return { scope, previous }
   }
 
@@ -113,15 +115,17 @@ export function receiver() {
     if (!current(token)) return
     const event = decode(bytes)
     if (typeof event === 'string') return count(event)
-    if (!Number.isFinite(ms) || ms < 0 || !integer(feasible) || feasible < cursor)
+    if (!Number.isFinite(ms) || ms < 0 || !integer(feasible))
       throw new RangeError('time')
     const requested = origin.frame + Math.round((ms - origin.ms) * rate / 1000)
     if (!Number.isSafeInteger(requested)) throw new RangeError('timestamp')
-    if (requested > feasible + 2048) {
+    // Advance only from writable frames. A future event may arrive before an earlier one.
+    writable = Math.max(writable, cursor, feasible)
+    if (requested > writable + 2048) {
       count('future')
       return clear(scope, 'lookahead')
     }
-    const accepted = Math.max(feasible, requested)
+    const accepted = Math.max(writable, requested)
     const late = accepted - requested
     if (late) count('late')
     const receipt = { scope, ms, requested, accepted, late, order: ++order }

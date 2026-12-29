@@ -16,7 +16,7 @@ storage dependency. No sound or permission is activated.
    can send these standard messages. Neither has been physically tested.
 2. Bind the note lane to @test.pitch, @test.gate and @test.velocity. Supply
    validated logical targets from the active plan and its numeric targetEpoch.
-   Use a fresh generation for a new plan or timebase. The receiver copies only
+   Use a fresh positive uint32 generation (1–4294967295) for a new plan or timebase. The receiver copies only
    map fields, has no registry and cannot check whether a target exists.
 3. Capture the returned scope object in each callback. Identity protects against
    delayed packets and disconnects even if numeric IDs repeat. On remap call
@@ -54,8 +54,11 @@ const reset = rx.clear(scope, 'disconnect')
 Use calibrated performance milliseconds and an audio sample frame at the
 same instant. Requested frame is origin plus rounded elapsed samples. Pass
 the earliest feasible frame to receive and the inclusive last and first
-writable frames to drain. Windows advance monotonically. Accepted frames
-clamp to feasibility. Applied frames clamp again to the actual window and
+writable frames to drain. Windows advance monotonically. Within an epoch the writable floor
+is the latest of the calibration frame, the next undrained frame and all
+reported feasible frames. Missing or older feasibility hints cannot move it
+backward. Accepted frames clamp to that floor. A future event timestamp
+does not advance the floor, so earlier timestamps can still sort ahead. Applied frames clamp again to the actual window and
 late reports total frames lost. These are simulator application receipts.
 A live bridge must compare them with actual render acknowledgements. Equal
 frames preserve arrival order. Only adjacent same-frame, same-channel and
