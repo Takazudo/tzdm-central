@@ -1,4 +1,4 @@
-"""Offline C01–C26 consumer. One physical instance, one proposed line, one route."""
+"""Offline C01–C28 consumer. One physical instance, one proposed line, one route."""
 import csv
 import io
 import json
@@ -8,8 +8,8 @@ from shutil import copyfile
 from prototype.shared.contract import GROUPS, catalog, digest, require, unique
 from prototype.shared.groups import artifacts, plugin, records
 from prototype.shared.circuits import check_circuit
-from .identity import (CHECKED, HERE, IDENTITY_GAPS, check_identities, check_source, compare,
-                       provider_checks, references, route_id, token)
+from .identity import (CHECKED, HERE, IDENTITY_GAPS, LATEST_RECEIPT, check_identities,
+                       check_source, compare, owner_receipts, provider_checks, references, route_id, token)
 
 PROTOTYPE = HERE.parent
 ASSEMBLY = ("standard", "global", "consigned", "hand", "unresolved")
@@ -123,6 +123,7 @@ def build(directory=None, choices=()):
     data = catalog()
     layouts = selection(choices, data[1])
     access, refs = provider_checks(), references()
+    followups = owner_receipts()
     seen = set()
     routes, options = {}, {}
     uses, work = defaultdict(Counter), defaultdict(Counter)
@@ -142,7 +143,9 @@ def build(directory=None, choices=()):
             options[key] = dict(owner=group, name=data[0][key[:4]], family=row["family"],
                                 digest=digest(row), analysis=row["analysis"], csv=pop["csv"],
                                 proposed=pop["fitted"], routes=by_route, assembly=by_work,
-                                lines=len(pop["lines"]), extras=len(pop["extras"]))
+                                lines=len(pop["lines"]), extras=len(pop["extras"]),
+                                open_lines=sum(bool(x["gaps"]) for x in pop["lines"]),
+                                with_gaps=sum(x["qty"] for x in pop["lines"] if x["gaps"]))
             if key in layouts:
                 selected.append(row)
             if directory:
@@ -180,7 +183,8 @@ def build(directory=None, choices=()):
                                evidence=sorted(source_links[rid]), open_fields=sorted(fields[rid]),
                                with_gaps=problems[rid], assembly=work[rid], where_used=uses[rid])
     index = dict(checked=CHECKED, hold=True, tests="NOT RUN", options=options, candidates=candidates,
-                 by_mpn=by_mpn, sources=sources, gaps=gaps, access=access)
+                 by_mpn=by_mpn, sources=sources, gaps=gaps, access=access,
+                 latest_receipt=LATEST_RECEIPT, owner_receipts=followups)
     verify_matrix(index)
     if choices:
         index["selection"] = selected_set(selected, layouts, routes, refs)
@@ -234,13 +238,14 @@ def summary(index):
         gaps.append([g["route"], candidates[g["route"]]["mpn"], g["field"], g["consequence"],
                      g["resolve"], " ".join(g["occurrences"])])
     versions = [["version", "name", "source", "instance_csv", "proposed", "distinct_mpns",
-                 "new_mpns", *ASSEMBLY, "circuit_sha256"]]
+                 "new_mpns", *ASSEMBLY, "circuit_sha256", "routes", "lines", "open_lines", "with_gaps"]]
     for key, r in options.items():
         parts = [candidates[t] for t in r["routes"]]
         versions.append([key, r["name"], f"../{r['owner']}/records.json", f"../{r['owner']}/{r['csv']}",
                          r["proposed"], len({p["mpn"] for p in parts}),
                          len({p["mpn"] for p in parts if not p["references"]}),
-                         *(r["assembly"].get(k, 0) for k in ASSEMBLY), r["digest"]])
+                         *(r["assembly"].get(k, 0) for k in ASSEMBLY), r["digest"],
+                         len(parts), r["lines"], r["open_lines"], r["with_gaps"]])
     return {file: csv_text(data) for file, data in
             [("reuse.csv", rows), ("candidates.csv", route_rows), ("where-used.csv", matrix),
              ("gaps.csv", gaps), ("versions.csv", versions)]}

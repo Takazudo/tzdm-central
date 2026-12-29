@@ -1,6 +1,6 @@
 # When can a proposed part be reused?
 
-**Scope, 28 December 2026.** Look for a matching research record before opening a new one. The decision concerns evidence reuse for a specific job in a proposed ±12 V instrument. Electrical qualification, service acceptance, physical fit and testing remain open. The [register](candidates.csv) gives each research question an ID and an example line. The [exception list](gaps.csv) supplies the next check for each open field.
+**Scope, 29 December 2026.** Look for a matching research record before opening a new one. The decision concerns evidence reuse for a specific job in a proposed ±12 V instrument. Electrical qualification, service acceptance, physical fit and testing remain open. The [register](candidates.csv) gives each research question an ID and an example line. The [exception list](gaps.csv) supplies the next check for each open field.
 
 ## Comparison criteria
 
@@ -35,5 +35,14 @@ The links below point to the operating circuits at the [usage pins](../../catalo
 ## Evidence limits and next action
 
 On 28 December 2026, HTTPS GET checks followed redirects for all 228 external URLs attached to the circuit evidence. [Response records](access.csv) retain the final host, HTTP status, media type, PDF signature and any case-sensitive literal MPN bytes found in the response. These tests do not parse compressed PDF text or establish that a page describes the intended listing. Of 204 HTTP 200 responses, some are family-level only. Seven Nexperia and eleven DigiKey URLs returned 403. Six JLCPCB links returned 429. C6761 illustrates why each URL retains its own result. A different cited detail path responded successfully. Original source dates span 28 September through 27 December 2026. No original evidence verdict was upgraded.
+
+## Drum and rumble follow-ups
+
+The 30 new options reuse the original dated line sources. On 29 December UTC the [C27 checks](../C27/access.csv) recorded four PDF responses and a denial. The [C28 checks](../C28/receipts.json) recorded eleven successful responses and two denials. Five URLs overlap. Preserve both owners’ observations. The Raspberry Pi variants page is additional [engineering context](../C28/engineering.md) for RP2354B, QFN-80-EP(10x10), JLCPCB C39843328. It supplies no new order evidence or timing guarantee.
+
+* **All 30 versions** use Texas Instruments PCM3060PWR, PW TSSOP-28 reel, DigiKey 296-38201-2-ND. The [C27 application notes](../C27/engineering.md) retain the 27 December listing observation. Both fresh DigiKey requests returned HTTP 403. Keep the C27 supplier refresh and C28 current supplier evidence gaps separate. The TI SLAS533B addendum identifies the package. Confirm the reel pairing and test converter reset and timing separately.
+* **P140 Core, A and B** each use Analog Devices AD633ARZ, SOIC_N R-8, DigiKey 505-AD633ARZ-ND. The C28 lookup returned HTTP 403. Rev K page 20 identifies the package. Confirm packing and verify transfer at the proposed rails. Each also uses Sound Semiconductor SSI2164S-TU, SOP-16 tube. The Thonk SKU returned HTTP 200 but leaves the TU suffix open.
+
+The [receipt checks](identity.py) pin all three reviewed files and reject duplicate URLs within a file, inconsistent same-day statuses between owners and dates beyond the relevant sweep. Keep the HTTP 403 and 429 observations even when earlier evidence exists. Recheck a changed file against its owner before updating any pin. Only the historical sweep covers every external line source. Machine history stays in the circuit narratives.
 
 Before reuse, start with the affected version's open fields. Recover primary pin and package documentation for unresolved models, verify the current supplier mapping and then qualify the actual operating role. For example, the Dailywell 2MS1T1B1M2QES-5 ON-ON low-current contact needs its own check. An ON-OFF-ON family drawing cannot establish either state. Retain the [existing holds](../../doc/src/content/docs/verification/holds.mdx) and [hand-work limits](../../doc/src/content/docs/project/hand-parts.mdx). No CAD or hardware qualification is part of this register.

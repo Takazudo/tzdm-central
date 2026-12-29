@@ -3,12 +3,14 @@ import sys
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from unittest.mock import patch
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from prototype.parts.check import parse_args
-from prototype.parts.identity import HERE, check_identities, read, route_id, token
+from prototype.parts.identity import (CHECKED, HERE, LATEST_RECEIPT, check_identities, check_source,
+                                      owner_receipts, provider_checks, read, receipt_map, route_id, token)
 from prototype.parts.register import count_lines, selected_set, selection, verify_matrix
 from prototype.shared.contract import catalog
 from prototype.shared.circuits import check_circuit
@@ -23,7 +25,8 @@ class Parts(unittest.TestCase):
     def test_selection(self):
         self.assertEqual(selection(["P001", "P130-B:Play"], self.ids),
                          {"P001-Core": "Compact", "P130-B": "Play"})
-        for args in (["P001", "P001-A"], ["P001-A", "P001-A:Play"], ["P131"],
+        for args in (["P001", "P001-A"], ["P001-A", "P001-A:Play"], ["P141"],
+                     ["P139-Core", "P139-B:Play"],
                      ["P012:"], ["P003:Wide"], ["P001-D"], ["P001-B:Play:Compact"]):
             with self.assertRaises(ValueError):
                 selection(args, self.ids)
@@ -36,6 +39,59 @@ class Parts(unittest.TestCase):
             with self.subTest(other=other), self.assertRaisesRegex(ValueError, "only once"):
                 repeated = parse_args(["--select", "P001", "--select", other])
                 selection(repeated.select, self.ids)
+
+    def test_receipts(self):
+        access = provider_checks()
+        reports = owner_receipts()
+        self.assertEqual((len(access), len(reports["C27"]), len(reports["C28"])), (228, 5, 13))
+        self.assertEqual(len(set(reports["C28"]) - access.keys()), 1)
+        for owner, expected in (("C27", 1), ("C28", 2)):
+            rows = reports[owner]
+            denied = [url for url, r in rows.items() if str(r["http"]) == "403"]
+            self.assertEqual(len(denied), expected)
+            for url in denied:
+                self.assertEqual(access[url]["http"], "403")
+                self.assertEqual(access[url]["checked_utc"], CHECKED)
+                if owner == "C28":
+                    self.assertIsNone(rows[url]["sha256"])
+                    self.assertIsNone(rows[url]["bytes"])
+
+    def test_invalid_receipts(self):
+        row = next(iter(provider_checks().values()))
+        url = row["url"]
+        source = dict(url=url, date="2026-12-27")
+        self.assertEqual(check_source(source, {url: row}), url)
+        for bad in ({}, {url: dict(row, checked_utc="2026-12-26")},
+                    {url: dict(row, url=url + "/other")}):
+            with self.assertRaises(ValueError):
+                check_source(source, bad)
+        for change in (dict(checked_utc="2026-02-29"), dict(checked_utc="20261228"),
+                       dict(checked_utc=LATEST_RECEIPT), dict(http="201")):
+            with self.assertRaises(ValueError):
+                receipt_map([dict(row, **change)], CHECKED)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            receipt_map([row, dict(row, http="403")], CHECKED)
+        with self.assertRaises(ValueError):
+            check_source(dict(source, date=LATEST_RECEIPT), {url: row})
+        with self.assertRaises(ValueError):
+            check_source(dict(source, url="https://github.com/unreviewed"), {})
+
+    def test_owner_collision(self):
+        reports = owner_receipts()
+        url = next(url for url, r in reports["C27"].items() if r["http"] == "403")
+        reports["C28"][url]["http"] = 200
+        rows = [list(group.values()) for group in reports.values()]
+        with patch("prototype.parts.identity.receipt_rows", side_effect=rows):
+            with self.assertRaisesRegex(ValueError, "conflicting owner receipts"):
+                owner_receipts()
+
+    def test_supplier_namespace(self):
+        line = self.row["population"]["lines"][0]
+        self.assertEqual(line["supplier"], "JLCPCB")
+        other = dict(line, supplier="LCSC", mpn="Other", suffix="Other")
+        with self.assertRaisesRegex(ValueError, "identity collision"):
+            check_identities({"a": line, "b": other})
+        check_identities({"a": line, "b": dict(other, supplier="DigiKey")})
 
     def test_assembly(self):
         r = self.row
