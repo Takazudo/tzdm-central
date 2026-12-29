@@ -1,10 +1,10 @@
-"""Exercise the finished pilot export checker with isolated, single-field corruptions."""
+"""Exercise the finished export checker with isolated, single-field corruptions."""
+import argparse
 import csv
 from io import StringIO
 import json
 from pathlib import Path
 import shutil
-import sys
 import tempfile
 
 from prototype.shared.contract import catalog
@@ -15,8 +15,8 @@ def encode(payload):
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode() + b"\n"
 
 
-def exercise(dist):
-    keys = [key for key, row in catalog()[1].items() if row["design_group"] in ("D01", "D22")]
+def exercise(dist, complete=False):
+    keys = [key for key, row in catalog()[1].items() if complete or row["design_group"] in ("D01", "D22")]
     check_outputs(dist, keys)
     data = dist / "prototype-data"
     accepted = []
@@ -60,13 +60,19 @@ def exercise(dist):
         payload = json.loads(index.read_bytes())
         next(r for r in payload["versions"] if r["key"] == key)["recommendation"] = "Wrong advice"
         reject(key + " recommendation", index, encode(payload))
+    if complete:
+        page = dist / "docs/prototype/p140/index.html"
+        reject("return order", page, page.read_bytes().replace(b"HP25", b"HP52"))
     if accepted:
         raise AssertionError(f"Corruptions accepted: {accepted}")
 
 
 if __name__ == "__main__":
-    source = Path(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--all", action="store_true", help="check the complete collection instead of the pilot")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as folder:
         for path in ("docs/prototype", "prototype-data"):
-            shutil.copytree(source / path, Path(folder) / path)
-        exercise(Path(folder))
+            shutil.copytree(args.source / path, Path(folder) / path)
+        exercise(Path(folder), args.all)

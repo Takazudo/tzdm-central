@@ -57,3 +57,11 @@ For site integration call `prototype.curation.check.projection()` or consume the
 - `nonstandardLines` includes unresolved routes and all routes other than standard. `openLines` counts any gap once per line. Counts can overlap. `fitted` is a proposed instance count and `packagesWithChannels` counts channel records. Read both alongside the actual failure mode. A single badly timed edge can matter more than a hundred familiar passives.
 
 The focused check validates the join and document links. Run the [full group checks](../README.md) separately for panel regeneration and circuit validation.
+
+## Ten strikes and returns
+
+For a paper rehearsal at 150 BPM mark every 400 ms. Give [Bloom](../D27/P131-Core/README.md) a longer TAIL, then stretch FALL on [Drop](../D27/P132-Core/README.md) at the same final pitch. Neither schedules the release answer of [P076](../C16/P076-Core.md). Sweep the two skins of [Pair](../D27/P133-Core/README.md) against the noise balance of [Snap](../D27/P134-Core/README.md). Both start the wires from the strike, unlike the crest-driven [P077](../C16/P077-Core.md).
+
+Draw the interval between two [bell](../D27/P135-Core/README.md) phases. Spread [six free phases](../D28/P136-Core/README.md) and interrupt OH with CH. Repeat on [two windows](../D28/P137-Core/README.md) and shorten START travel before blaming the decay. On [Ride](../D28/P138-Core/README.md) move BELL while keeping the address fixed. See the [strike sources](../C27/history.md) and [metal and return sources](../C28/traces.md) for the boundaries of each comparison.
+
+Take either kick into [Grid](../D28/P139-Core/README.md) and [Press](../D28/P140-Core/README.md) in turn. At DIV 1/8 mark the delay at 200 ms and the room swell later. Under KEY EXT compare an offbeat SC through the envelope follower with an independent CV ramp. Half DUCK at full key removes 12 dB from the entire wet return. Leave the dry trace alone before COMP. Compare [P091](../C19/P091-Core.md) for repeat steering, [P092](../C19/P092-Core.md) for a spring cut and [P095](../C19/P095-Core.md) for early taps alone. These exercises leave the three set budgets unchanged.

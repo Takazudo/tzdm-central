@@ -17,7 +17,7 @@ type Proposal = {
 };
 type Card = { row: Proposal; front: Front; id: string; focused: boolean; live: Signal<number[]> };
 const limit = 20;
-const studies = 130;
+const studies = 140;
 const versions = ["Core", "A", "B"];
 function validate(rows: Proposal[]) {
   if (!Array.isArray(rows) || rows.length !== studies * versions.length) throw Error("Incomplete collection");

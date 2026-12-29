@@ -23,18 +23,25 @@ if (captures) {
   await mkdir(captures);
 }
 const index = JSON.parse(await readFile(directory + "/prototype-data/index.json"));
-assert.equal(index.versions.length, pilots ? 30 : 390);
+assert.equal(index.versions.length, pilots ? 30 : 420);
 const refs = JSON.parse(await readFile("doc/src/components/panels.json")).filter(p => p.units === 3);
 assert.equal(refs.length, 15);
 const mime = { ".html":"text/html", ".js":"text/javascript", ".mjs":"text/javascript", ".css":"text/css",
   ".json":"application/json", ".svg":"image/svg+xml", ".wasm":"application/wasm", ".csv":"text/csv" };
+let guideTail;
 const server = createServer(async (request, response) => {
   try {
     const path = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
     const file = resolve(directory, "." + path + (path.endsWith("/") ? "index.html" : ""));
     assert(file.startsWith(directory + sep));
     const contents = await readFile(file);
-    response.writeHead(200, { "Content-Type": mime[extname(file)] || "application/octet-stream" }).end(contents);
+    response.writeHead(200, { "Content-Type": mime[extname(file)] || "application/octet-stream" });
+    // Commit the real guide before its links arrive, without a timer or fixture HTML.
+    if (guideTail && path === base + "p106/") {
+      response.write(contents.subarray(0, 1024));
+      await guideTail.promise;
+      response.end(contents.subarray(1024));
+    } else response.end(contents);
   } catch {
     response.writeHead(404).end();
   }
@@ -95,7 +102,7 @@ async function run(width, height, colorScheme) {
   await navigate(base);
   assert.deepEqual(await shot("index"), tokens);
   assert.deepEqual(downloads, ["index.json"]);
-  assert.equal(await pt.locator(".pt-study").count(), pilots ? 10 : 130);
+  assert.equal(await pt.locator(".pt-study").count(), pilots ? 10 : 140);
   const field = text => pt.getByRole(text.includes(" or ") ? "searchbox" : "combobox", {name:text, exact:true});
   const click = text => pt.getByRole("button", {name:text, exact:true}).click();
   const pick = id => pt.locator('[data-pick="' + id + '"]').click();
@@ -251,11 +258,88 @@ async function run(width, height, colorScheme) {
   assert.deepEqual(errors, []);
   await page.close();
 }
-async function fallbacks() {
-  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}});
+async function drumStudies() {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  page.setDefaultTimeout(10000);
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  const report = page.locator(".pt-report");
+  const drawings = page.locator(".pt-drawings .pt-stage");
+  const field = name => page.getByRole("combobox", { name, exact: true });
+  const button = name => page.getByRole("button", { name, exact: true });
   await page.goto(origin + base);
-  await page.getByRole("heading", {name:"Plain guide and downloads"}).first().waitFor();
-  await page.locator('a[href="/docs/prototype/p106/"]').last().click();
+  const rehearsal = page.locator("#from-a-dry-hit-to-a-delayed-swell");
+  await rehearsal.waitFor();
+  for (const id of [131, 132, 139, 140]) {
+    assert(await page.locator('p a[href="' + base + 'p' + id + '/"]').count());
+  }
+  const selected = [];
+  for (let n = 131; n <= 140; n++) {
+    const path = base + "p" + n + "/";
+    // A fresh direct visit starts its own set. Follow the real collection
+    // link to carry the previous choices through the next study.
+    await button("Reset filters").click();
+    await page.locator('.pt-study h2 a[href^="' + path + '?"]').click();
+    await page.waitForURL(u => u.pathname === path);
+    await page.locator("#source-and-proposed-controls").waitFor();
+    assert.match(await page.locator("h1").first().innerText(), /study/i);
+    await field("Drawing").selectOption("plugged");
+    for (const version of ["Core", "A", "B"]) {
+      const key = "P" + n + "-" + version;
+      const row = index.versions.find(r => r.key === key);
+      await field("Version").selectOption(version);
+      for (const layout of ["Compact", "Play"]) {
+        await field("Front").selectOption(layout);
+        await report.locator("summary").first().waitFor();
+        assert((await report.locator("h2").innerText()).startsWith(key + " · " + layout));
+        const prose = await report.textContent();
+        assert.equal(prose.split(row.patch).length, 2, key + " patch");
+        assert.equal(prose.split(row.recommendation).length, 2, key + " advice");
+        const id = key + "-" + layout;
+        const img = drawings.locator('img[src="/prototype-data/' + id + '-plugged.svg"]');
+        await img.scrollIntoViewIfNeeded();
+        await drawings.locator("img").evaluateAll(images => Promise.all(images.map(i => i.decode())));
+        assert.equal(await drawings.locator("img").count(), 2);
+        const box = await img.boundingBox();
+        assert(Math.abs(box.width - 3.1 * row.panels[layout].width_mm) < .02);
+        assert(Math.abs(box.height - 3.1 * row.panels[layout].height_mm) < .02);
+        if (layout === "Compact") {
+          await drawings.evaluate(e => e.scrollIntoView({ block: "center" }));
+          await inspect(page, key + "-pair");
+        }
+        await page.locator('[data-pick="' + id + '"]').click();
+        assert.equal(new URL(page.url()).searchParams.get("set").split(",").length, selected.length + 1);
+      }
+      if (version === "B") selected.push(row);
+    }
+    await report.locator("summary").filter({ hasText: "Parts and evidence" }).click();
+    const part = report.locator("details details").first();
+    await part.locator("summary").click();
+    const link = part.locator('a[href*="?component="]');
+    const term = new URL(await link.evaluate(a => a.href)).searchParams.get("component");
+    await link.click();
+    await page.locator(".pt-study").first().waitFor();
+    assert.equal(await page.getByRole("searchbox", {name:"Component or code"}).inputValue(), term);
+  }
+  for (const kind of ["CSV", "JSON"]) {
+    const [file] = await Promise.all([page.waitForEvent("download"), button("Set " + kind).click()]);
+    const body = await readFile(await file.path(), "utf8");
+    if (kind === "JSON") {
+      assert.deepEqual(JSON.parse(body).map(r => [r.key, r.layout, r.hp, r.fitted, r.hold]),
+        selected.map(r => [r.key, "Play", r.panels.Play.hp, r.fitted, true]));
+    } else {
+      assert.equal(body.trim().split(/\r?\n/).length, 11);
+      for (const r of selected) assert(body.includes('"' + r.key + '","Play","' + r.panels.Play.hp + '","' + r.fitted + '"'));
+    }
+  }
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log("P131–P140, 60 plugged layouts, parts, replacement and both exports passed");
+}
+
+async function plainDownloads(page) {
+  // Click can return at commit. isVisible() samples once, even during parsing.
+  await page.waitForURL(origin + base + "p106/", { waitUntil: "load" });
   for (const key of ["P106-Core","P106-A","P106-B"]) {
     for (const suffix of [".csv",".json","-Compact-visual_evidence.svg","-Play-print.svg"]) {
       const url = "/prototype-data/" + key + suffix;
@@ -263,8 +347,38 @@ async function fallbacks() {
       assert((await page.request.get(origin + url)).ok());
     }
   }
-  await inspect(page, "plain-guide");
-  await page.close();
+}
+
+async function plainGuide(delayed) {
+  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}});
+  await page.goto(origin + base);
+  await page.getByRole("heading", {name:"Plain guide and downloads"}).first().waitFor();
+  if (delayed) guideTail = Promise.withResolvers();
+  try {
+    await page.locator('a[href="/docs/prototype/p106/"]').last().click();
+    if (delayed) {
+      const csv = "/prototype-data/P106-Core.csv";
+      const link = page.locator('a[href="' + csv + '"]').first();
+      await Promise.all([
+        plainDownloads(page),
+        link.isVisible().then(visible => assert.equal(visible, false)).finally(() => guideTail.resolve())
+      ]);
+      await link.evaluate(a => a.remove());
+      await assert.rejects(plainDownloads(page), { name: "AssertionError", message: csv });
+      console.log("Delayed P106 guide passed all 12 downloads and rejected the missing Core CSV link");
+    } else {
+      await plainDownloads(page);
+      await inspect(page, "plain-guide");
+    }
+  } finally {
+    guideTail?.resolve();
+    guideTail = undefined;
+    await page.close();
+  }
+}
+
+async function fallbacks() {
+  await plainGuide(false);
   const mobile = await browser.newPage({ viewport:{width:390,height:844} });
   mobile.setDefaultTimeout(8000);
   await mobile.goto(origin + base);
@@ -294,6 +408,8 @@ async function fallbacks() {
   }
 }
 try {
+  if (!regressionsOnly && !pilots) await drumStudies();
+  await plainGuide(true);
   await regressions(browser, origin, base, inspect);
   if (!regressionsOnly) {
     await fallbacks();

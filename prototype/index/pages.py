@@ -6,6 +6,7 @@ import re
 
 from prototype.site.compiler import BASE, DATA, static_version, text
 from .procedures import PROCEDURES
+from . import drums
 
 PARTS = "/docs/research/prototype-parts/"
 GUIDE = BASE + "first-picks/"
@@ -38,12 +39,14 @@ def collection(studies):
             f"[{key} · {text(row['name'])}]({row['path']})")
     sections = [f"### [{family.capitalize()}]({BASE}?family={quote(family)})\n\n" + " · ".join(links)
                 for family, links in families.items()]
-    return page("Prototype", "Try 130 gestures across 20 families of proposed 3U instruments.", f"""
+    return page("Prototype", f"Try {len(studies)} gestures across {len(families)} families of proposed 3U instruments.", f"""
 Start with [one fader]({BASE}p061/) or [compare three shortlists]({GUIDE}). Core, A and B change what you can play. Compact and Play change where your hands land.
 
-{NAV}
+{NAV} · [Trace the drum studies and sources](#from-a-dry-hit-to-a-delayed-swell)
 
 <PrototypeViewer />
+
+{drums.REHEARSAL}
 
 ## Plain guide and downloads
 
@@ -91,9 +94,14 @@ def detail(versions, names):
     key, peer = row["key"][:4], decision["relative"]
     sections = [f"[All proposals]({BASE}) · Compare [{peer} · {text(names[peer])}]({BASE}{peer.lower()}/) · [Candidate evidence]({PARTS})",
                 "<PrototypeViewer />", "## Plain guide and downloads", STATUS]
+    if key in drums.NOTES:
+        sections.insert(1, drums.introduction(key))
     for v, choice, appendix in versions:
         k = v["key"]
-        sections += [static_version(v),
+        guide = static_version(v)
+        if key in drums.NOTES:
+            guide = guide.replace(f"### {k}\n\n", f"### {k}\n\n{drums.stages(k)}\n\n", 1)
+        sections += [guide,
                      f"[Compare {k} with the other versions]({address(k, '&compare=variants&view=plugged')})",
                      f"**{text(choice['decision'].capitalize())}** · {text(choice['reason'])}",
                      f"**Risk** · {text(choice['difficulty'])}",
@@ -101,7 +109,7 @@ def detail(versions, names):
                      f"**Next rehearsal** · {text(choice['nextTest'])}", appendix]
     if key in PROCEDURES:
         sections.append(PROCEDURES[key].guide)
-    return page(key + " · " + row["name"], row["patch"], "\n\n".join(sections))
+    return page(key + " · " + row["name"] + (" study" if key in drums.NOTES else ""), row["patch"], "\n\n".join(sections))
 
 
 def picks(sets, index, totals):
@@ -146,7 +154,7 @@ def research(candidates):
 
 Open an example to see its grouped bill of materials filtered to one line. Expand that line to check instance IDs, tolerance, rating, assembly rationale, unresolved fields and dated evidence. Choose the MPN to search across versions. A search includes partial matches. Use the exact route and the quantity in its version column for accounting.
 
-{STATUS} These 150 manufacturer, package and supplier combinations cover 120 full ordering strings. Of those, 57 appear in both the inventory and current designs, 34 only in current designs and 29 in neither. Even a familiar part can have an unresolved assembly route. No stock, price or substitution is assumed.
+{STATUS} These {len(candidates)} manufacturer, package and supplier combinations cover 120 full ordering strings. Of those, 57 appear in both the inventory and current designs, 34 only in current designs and 29 in neither. Even a familiar part can have an unresolved assembly route. No stock, price or substitution is assumed.
 
 [Candidate details]({DATA}candidates.csv) · [Exact quantities per option]({DATA}where-used.csv) · [Open fields and next checks]({DATA}gaps.csv) · [Reuse by study]({DATA}reuse.csv)
 

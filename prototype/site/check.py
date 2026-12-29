@@ -1,6 +1,7 @@
 """Check the final public projections against the authored circuit and panel records."""
 from collections import Counter
 import csv
+import re
 from html import unescape
 from itertools import groupby
 from pathlib import Path
@@ -50,6 +51,8 @@ def advice(path, fallback):
     # An explicit curation paragraph takes precedence over the opening recommendation.
     intro = path.read_text(encoding="utf-8").partition("\n## Compare ")[0]
     paragraphs = intro.strip().split("\n\n")[2:]
+    if path.parents[1].name in ("D27", "D28"):
+        return next(p.strip() for p in paragraphs if p.startswith("Choose "))
     for paragraph in paragraphs:
         if paragraph.startswith("**Curation.** "):
             return paragraph[len("**Curation.** "):].strip().replace("**", "")
@@ -82,8 +85,12 @@ def check_outputs(dist: Path, keys):
         pop = circuit["population"]
         require(c["population"] == {k: v for k, v in pop.items() if k != "csv"}, f"{key}: population")
         blocks = circuit["diagram"]["blocks"]
+        # Graphite collapses ASCII whitespace in prose, including alignment
+        # spaces in the ORDER diagrams. JSON must retain the exact source.
+        visible = re.sub(r"[ \t\r\n\f]+", " ", page)
         require(c["diagram"]["blocks"] == blocks and
-                all(b["purpose"] in page and b["behavior"] in page for b in blocks), f"{key}: blocks")
+                all(re.sub(r"[ \t\r\n\f]+", " ", b[k]) in visible
+                    for b in blocks for k in ("purpose", "behavior")), f"{key}: blocks")
         expanded = check_csv(data / f"{key}.csv", key, pop)
         require(row["fitted"] == pop["fitted"], f"{key}: fitted count")
         require(Counter(r["assembly"] for r in expanded) == row["burden"], f"{key}: assembly")

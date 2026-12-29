@@ -1,0 +1,396 @@
+---
+title: "P132 · 909 Kick Drop study"
+description: "Monitor OUT. Set BASE to 52 Hz and BEND to two octaves. Alternate short and long FALL while holding DEC high and ATT down."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P131 · 808 Kick Bloom](/docs/prototype/p131/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+## Source and proposed controls
+
+**Roland reference** · ENV3 and Tune act through IC12 on IC13. D11/D10 shape the triangle. Q12 gates the body separately from Q6 attack. The manual describes pitch broadly. [Robin Whittle, 10 October 2018](https://www.firstpr.com.au/rwi/tr-909/TR-909-Sound-Mods.pdf), pp. 3 and 12 (2 and 11), a secondary modification study, distinguishes stock sweep time from added pitch, depth and drive.
+
+**tzdm study** · FALL follows the sweep-time idea. BASE and BEND separate landing and excursion. DEC shapes body level, ATT adds pulse and filtered noise. No factory tuning law is assumed.
+
+[TR-909 Service Notes, 15 June 1984](https://www.polynominal.com/site/studio/gear/drum/roland-tr909/roland-tr909-service-manual.pdf), p. 4 (3) K–M, pp. 5–6 (4–5) Accent & Trig and Analog Voice Generators, p. 11 (10) VG 73133090 BD K–N/6–13. [TR-909 controls](https://support.roland.com/hc/en-us/articles/201921899-TR-909-Technical-Specifications), Bass Drum. [TR-909 Owner’s Manual](https://cdn.roland.com/assets/media/pdf/TR-909_OM.pdf), Sound Check p. 7 (5) and Sound Section p. 8 (6).
+
+[Rehearse at 150 BPM](/docs/prototype/#from-a-dry-hit-to-a-delayed-swell)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P132-Core
+
+**Voice** · TRIG + ACC → reset triangle → shaper → DEC → sum with ATT → OUT
+
+Monitor OUT. Set BASE to 52 Hz and BEND to two octaves. Alternate short and long FALL while holding DEC high and ATT down.
+
+Choose Compact at 6 HP. It saves 4 HP with the leads below the stroke. The tightest grip gap is 0.3 mm between kBEND and sFALL. Play at 10 HP leaves 1.68949 mm at its tightest pair and moves the cables left for a low approach.
+
+[Compact · 6 HP](/prototype-data/P132-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P132-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P132-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P132-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P132-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P132-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P132-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P132-Core-Play-print.svg)
+
+Preferred front · Compact. 184 proposed fitted parts. [Expanded CSV](/prototype-data/P132-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P132-Core.json)
+
+- **Protect rack entry and establish reference** · Supply the engine and front from protected rails
+- **Sense patch and travel** · Terminate normals locally and isolate every wiper
+- **Isolate patch leads** · Limit current independently for each output
+- **Capture strikes and service the voice** · Latch accent on qualified edges and schedule the two codec channels
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert controls and sound** · Protect ADC pins and separate the two codec channels
+
+[Compare P132-Core with the other versions](/docs/prototype/p132/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Stretch FALL with DEC fixed to separate the pitch dive from the length of the thump.
+
+**Risk** · A shared decay multiplier could move the landing pitch or the loudness contour.
+
+**Cable path** · Patch from left to right across the staggered foot. TRIG → ACC → OUT. Drop leads straight down.
+
+**Next rehearsal** · Mark BASE at 52 Hz and DEC high. Alternate both FALL stops with BEND at two octaves. Reject a moved mark or a hand that mistakes DEC for BEND.
+
+#### P132-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and digital interface</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>collector supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGQ, GND<small>3V2 logic</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, BASE, GND, BEND, FALL, GND, ATT, DEC, GND<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, GND<small>line drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and digital interface |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | collector supply |
+| clock.GND | hands.GND | GND | collector supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.TRIGQ | clock.TRIGQ | TRIGQ | 3V2 logic |
+| hands.GND | clock.GND | GND | 3V2 logic |
+| hands.ACC | path.ACC | ACC | buffered analog |
+| hands.BASE | path.BASE | BASE | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.BEND | path.BEND | BEND | buffered analog |
+| hands.FALL | path.FALL | FALL | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.ATT | path.ATT | ATT | buffered analog |
+| hands.DEC | path.DEC | DEC | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| path.OUT | send.OUT | OUT | line drive |
+| path.GND | send.GND | GND | line drive |
+
+#### P132-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Initial ceiling** · 88 × 2^(24/12) = 352 Hz. CV included before depth clamp.
+- **Residual at 900 ms, FALL 8** · 2400 exp(−900/8) = 0.0 cents. BEND maximum, same BASE. Use phase telemetry late in decay.
+- **Residual at 900 ms, FALL 90** · 2400 exp(−900/90) = 0.10896 cents. BEND maximum, same BASE. Use phase telemetry late in decay.
+- **Trip up** · 5/3 × 1.1 = 1.83333 V. Nominal zero collector low.
+- **Trip down** · 5/3 × 1.1 − .1 × 3.208 = 1.51253 V. Unloaded pull-up approximation.
+- **ADC settling** · 1.01 × 1.05 × 5000 × 10 nF × ln(8192) = 477.80368 µs. Worst passive full-scale step to ½ LSB, neglect aperture and cable.
+- **ADC spare** · 8 − 6 = 2 inputs. GPIO40 onward in order ACC, BASE, BEND, FALL, ATT, DEC.
+- **Pitch quantization** · 3.208 / 4096 / 2.5 = 0.00031 travel/code. Ideal calibrated full stroke, excludes noise.
+- **Output ceiling** · .8 × 2 × 22/10 × 100/101.5 = 3.46798 V peak. Nominal 100 kΩ load, 1.5 kΩ series. AC passband only.
+- **Ballast fault** · 24² / (1500 × .99) = 0.38788 W. Opposed rails. Verify thermal and driver SOA before any forced fault.
+- **Block deadline** · 120e6 × 16/46875 = 40960 cycles. One core. Reserve 10240 for IO, arbitration and schedule jitter.
+- **Compute slack** · 30720 − 16 × 1440 = 7680 cycles/block. Target allocation including variant, no benchmark. See engineering notes.
+- **Conversion and buffers** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. Full duplex estimate. Excludes edge qualification, analog filters and PWM scheduling.
+- **Converted load** · (5.30 × 38 + 4.75 × 58)/(.8 × 11.3) = 52.75442 mA. Conditional ceilings, 80% efficiency on each buck. Recheck light load and heat.
+- **Reference** · .63 + .063 × 4 + 1.3 = 2.182 mA. Track minima plus threshold, bias legs and inverter reserve.
+- **Positive rail** · 17.0 + 52.75442 + 2.1820 + 2.31 + 1.2 + 7 = 82.44642 mA. ICs, converters, reference load, light, reference IQ and drive.
+- **Negative rail** · 17.0 + 7 + 1 = 25.0 mA. IC allocation, drive and bias reserve, magnitude.
+- **PTC margin** · 96 − 82.44642 = 13.55358 mA. Provisional continuous screen at 50 °C. Check startup separately.
+
+### P132-A
+
+**Voice** · TRIG + ACC → reset triangle → shaper → DEC → sum with ATT → OUT
+
+**Branch** · DRIVE → shaper · body before sum → BODY
+
+Patch BODY and OUT to separate channels. Turn DRIVE from minimum to maximum, then alternate ATT extremes.
+
+Choose Compact at 7 HP. It saves 3 HP with the leads below the stroke. The tightest grip gap is 0.427154 mm between kATT and kBASE. Play at 10 HP leaves 1.23538 mm at its tightest pair and moves the cables left for a low approach.
+
+[Compact · 7 HP](/prototype-data/P132-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P132-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P132-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P132-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P132-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P132-A-Play-plugged.svg) · [Cutouts](/prototype-data/P132-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P132-A-Play-print.svg)
+
+Preferred front · Compact. 200 proposed fitted parts. [Expanded CSV](/prototype-data/P132-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P132-A.json)
+
+- **Protect rack entry and establish reference** · Supply the engine and front from protected rails
+- **Sense patch and travel** · Terminate normals locally and isolate every wiper
+- **Isolate patch leads** · Limit current independently for each output
+- **Capture strikes and service the voice** · Latch accent on qualified edges and schedule the two codec channels
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert controls and sound** · Protect ADC pins and separate the two codec channels
+
+[Compare P132-A with the other versions](/docs/prototype/p132/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Compare BODY against OUT at high DRIVE before trusting the attack to stay on its own path.
+
+**Risk** · Extra harmonics could alias or the attack could enter the isolated body.
+
+**Cable path** · Patch the upper row first, then the lower, left to right. TRIG → ACC → OUT → BODY. Drop leads straight down.
+
+**Next rehearsal** · Sweep FALL with BEND held, then trade DEC against DRIVE while comparing BODY and OUT. Reject a bumped BASE on the upstroke or a displaced BODY plug.
+
+#### P132-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and digital interface</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>collector supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGQ, GND<small>3V2 logic</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, BASE, GND, BEND, FALL, GND, ATT, DEC, GND, DRIVE, GND<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, BODY, GND<small>line drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and digital interface |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | collector supply |
+| clock.GND | hands.GND | GND | collector supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.TRIGQ | clock.TRIGQ | TRIGQ | 3V2 logic |
+| hands.GND | clock.GND | GND | 3V2 logic |
+| hands.ACC | path.ACC | ACC | buffered analog |
+| hands.BASE | path.BASE | BASE | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.BEND | path.BEND | BEND | buffered analog |
+| hands.FALL | path.FALL | FALL | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.ATT | path.ATT | ATT | buffered analog |
+| hands.DEC | path.DEC | DEC | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.DRIVE | path.DRIVE | DRIVE | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| path.OUT | send.OUT | OUT | line drive |
+| path.BODY | send.BODY | BODY | line drive |
+| path.GND | send.GND | GND | line drive |
+
+#### P132-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Initial ceiling** · 88 × 2^(24/12) = 352 Hz. CV included before depth clamp.
+- **Residual at 900 ms, FALL 8** · 2400 exp(−900/8) = 0.0 cents. BEND maximum, same BASE. Use phase telemetry late in decay.
+- **Residual at 900 ms, FALL 90** · 2400 exp(−900/90) = 0.10896 cents. BEND maximum, same BASE. Use phase telemetry late in decay.
+- **Body knee** · 1/4 = 0.25 triangle fraction. Maximum drive before unit shaper knee.
+- **Trip up** · 5/3 × 1.1 = 1.83333 V. Nominal zero collector low.
+- **Trip down** · 5/3 × 1.1 − .1 × 3.208 = 1.51253 V. Unloaded pull-up approximation.
+- **ADC settling** · 1.01 × 1.05 × 5000 × 10 nF × ln(8192) = 477.80368 µs. Worst passive full-scale step to ½ LSB, neglect aperture and cable.
+- **ADC spare** · 8 − 7 = 1 inputs. GPIO40 onward in order ACC, BASE, BEND, FALL, ATT, DEC, DRIVE.
+- **Pitch quantization** · 3.208 / 4096 / 2.5 = 0.00031 travel/code. Ideal calibrated full stroke, excludes noise.
+- **Output ceiling** · .8 × 2 × 22/10 × 100/101.5 = 3.46798 V peak. Nominal 100 kΩ load, 1.5 kΩ series. AC passband only.
+- **Ballast fault** · 24² / (1500 × .99) = 0.38788 W. Opposed rails. Verify thermal and driver SOA before any forced fault.
+- **Block deadline** · 120e6 × 16/46875 = 40960 cycles. One core. Reserve 10240 for IO, arbitration and schedule jitter.
+- **Compute slack** · 30720 − 16 × 1440 = 7680 cycles/block. Target allocation including variant, no benchmark. See engineering notes.
+- **Conversion and buffers** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. Full duplex estimate. Excludes edge qualification, analog filters and PWM scheduling.
+- **Converted load** · (5.30 × 38 + 4.75 × 58)/(.8 × 11.3) = 52.75442 mA. Conditional ceilings, 80% efficiency on each buck. Recheck light load and heat.
+- **Reference** · .63 + .063 × 5 + 1.3 = 2.245 mA. Track minima plus threshold, bias legs and inverter reserve.
+- **Positive rail** · 17.0 + 52.75442 + 2.2450 + 2.31 + 1.2 + 7 = 82.50942 mA. ICs, converters, reference load, light, reference IQ and drive.
+- **Negative rail** · 17.0 + 7 + 1 = 25.0 mA. IC allocation, drive and bias reserve, magnitude.
+- **PTC margin** · 96 − 82.50942 = 13.49058 mA. Provisional continuous screen at 50 °C. Check startup separately.
+
+### P132-B
+
+**Voice** · TRIG + ACC → reset triangle → shaper → DEC → sum with ATT → OUT
+
+**Branch** · BENDCV → sweep depth · attack → CLICK
+
+Route a bipolar envelope to BENDCV and monitor CLICK separately. Keep BEND halfway and strike at opposite modulation peaks.
+
+Choose Compact at 7 HP. It saves 3 HP with the leads below the stroke. The tightest grip gap is 1 mm between kATT and kBEND. Play at 10 HP leaves 3 mm at its tightest pair and moves the cables left for a low approach.
+
+[Compact · 7 HP](/prototype-data/P132-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P132-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P132-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P132-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P132-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P132-B-Play-plugged.svg) · [Cutouts](/prototype-data/P132-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P132-B-Play-print.svg)
+
+Preferred front · Compact. 205 proposed fitted parts. [Expanded CSV](/prototype-data/P132-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P132-B.json)
+
+- **Protect rack entry and establish reference** · Supply the engine and front from protected rails
+- **Sense patch and travel** · Terminate normals locally and isolate every wiper
+- **Isolate patch leads** · Limit current independently for each output
+- **Capture strikes and service the voice** · Latch accent on qualified edges and schedule the two codec channels
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert controls and sound** · Protect ADC pins and separate the two codec channels
+
+[Compare P132-B with the other versions](/docs/prototype/p132/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Send CLICK to a second channel and sweep BENDCV to compare two openings with the same landing.
+
+**Risk** · A negative depth or attack bleed could mask the body or alter final pitch.
+
+**Cable path** · Patch the upper row first, then the lower, left to right. BENDCV → CLICK → TRIG → ACC → OUT. Drop leads straight down.
+
+**Next rehearsal** · Insert BENDCV with both outputs occupied. Hold BEND halfway and vary FALL. Reject if the hand masks which lead is CLICK after release or brushes BASE.
+
+#### P132-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and digital interface</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>collector supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGQ, GND<small>3V2 logic</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, BASE, GND, BEND, FALL, GND, ATT, DEC, GND, BENDCV, GND<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, CLICK, GND<small>line drive</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and digital interface |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | collector supply |
+| clock.GND | hands.GND | GND | collector supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.TRIGQ | clock.TRIGQ | TRIGQ | 3V2 logic |
+| hands.GND | clock.GND | GND | 3V2 logic |
+| hands.ACC | path.ACC | ACC | buffered analog |
+| hands.BASE | path.BASE | BASE | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.BEND | path.BEND | BEND | buffered analog |
+| hands.FALL | path.FALL | FALL | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.ATT | path.ATT | ATT | buffered analog |
+| hands.DEC | path.DEC | DEC | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| hands.BENDCV | path.BENDCV | BENDCV | buffered analog |
+| hands.GND | path.GND | GND | buffered analog |
+| path.OUT | send.OUT | OUT | line drive |
+| path.CLICK | send.CLICK | CLICK | line drive |
+| path.GND | send.GND | GND | line drive |
+
+#### P132-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Signed CV at -5 V** · (Vin + b × REF) / (1 + b + Ri/Rg) = 0.2102 V min. Maximum 0.26626 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners.
+- **Signed CV at 0 V** · (Vin + b × REF) / (1 + b + Ri/Rg) = 1.40695 V min. Maximum 1.45042 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners.
+- **Signed CV at 5 V** · (Vin + b × REF) / (1 + b + Ri/Rg) = 2.59228 V min. Maximum 2.64584 V. b = Ri × (1/Roffset + 1/Rbias). All 32 independent corners.
+- **Signed CV span** · min 10 / (1 + b + Ri/Rg) = 2.34587 V. Fixed arms, full ±5 V sweep.
+- **Signed CV calibration** · 1000 × (10 LSB + max(b) × .004 × span) / (span − LSB) = 8.37897 mV input. Minimum span, ideal 12-bit ADC ≤3.35 V, ±4 mV reference change. Allow 11 mV additional error.
+- **Initial ceiling** · 88 × 2^(24/12) = 352 Hz. CV included before depth clamp.
+- **Residual at 900 ms, FALL 8** · 2400 exp(−900/8) = 0.0 cents. BEND maximum, same BASE. Use phase telemetry late in decay.
+- **Residual at 900 ms, FALL 90** · 2400 exp(−900/90) = 0.10896 cents. BEND maximum, same BASE. Use phase telemetry late in decay.
+- **Depth trim** · 12 + 2.4 × (−5) = 0 semitones. Negative CV can flatten only the sweep.
+- **Trip up** · 5/3 × 1.1 = 1.83333 V. Nominal zero collector low.
+- **Trip down** · 5/3 × 1.1 − .1 × 3.208 = 1.51253 V. Unloaded pull-up approximation.
+- **ADC settling** · 1.01 × 1.05 × 5000 × 10 nF × ln(8192) = 477.80368 µs. Worst passive full-scale step to ½ LSB, neglect aperture and cable.
+- **ADC spare** · 8 − 7 = 1 inputs. GPIO40 onward in order ACC, BASE, BEND, FALL, ATT, DEC, BENDCV.
+- **Signed CV quantization** · 3.208 / 4096 × 4.2 = 0.00329 V/code. Nominal jack scale. Unipolar travel still uses 2.5 V full stroke.
+- **Output ceiling** · .8 × 2 × 22/10 × 100/101.5 = 3.46798 V peak. Nominal 100 kΩ load, 1.5 kΩ series. AC passband only.
+- **Ballast fault** · 24² / (1500 × .99) = 0.38788 W. Opposed rails. Verify thermal and driver SOA before any forced fault.
+- **Block deadline** · 120e6 × 16/46875 = 40960 cycles. One core. Reserve 10240 for IO, arbitration and schedule jitter.
+- **Compute slack** · 30720 − 16 × 1440 = 7680 cycles/block. Target allocation including variant, no benchmark. See engineering notes.
+- **Conversion and buffers** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. Full duplex estimate. Excludes edge qualification, analog filters and PWM scheduling.
+- **Converted load** · (5.30 × 38 + 4.75 × 58)/(.8 × 11.3) = 52.75442 mA. Conditional ceilings, 80% efficiency on each buck. Recheck light load and heat.
+- **Reference** · .63 + .063 × 4 + 1.3 = 2.182 mA. Track minima plus threshold, bias legs and inverter reserve.
+- **Positive rail** · 17.0 + 52.75442 + 2.1820 + 2.31 + 1.2 + 7 = 82.44642 mA. ICs, converters, reference load, light, reference IQ and drive.
+- **Negative rail** · 17.0 + 7 + 1 = 25.0 mA. IC allocation, drive and bias reserve, magnitude.
+- **PTC margin** · 96 − 82.44642 = 13.55358 mA. Provisional continuous screen at 50 °C. Check startup separately.

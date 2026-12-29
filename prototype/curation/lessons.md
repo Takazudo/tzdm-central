@@ -17,3 +17,8 @@ These are drawing observations and proposed rejection tests. All figures below a
 - **Keep the source visible after a swap.** [Rank](../D22/P106-Core/README.md) uses black inputs and red triggers under six faders, with timing apart from the hand movement. At 13 HP, R5 and R6 fail paired grip at −0.5236 against 0.1. Compact at 14 HP clears its limiting R4/R5 pair at 0.30. Play at 20 HP has 3.46 at R1/R2 and moves shared sockets left. A wider rail helps if finding G6 requires lifting a lead. It cannot fix a tie rule. Trace equal heights in column order separately.
 
 All rejections refer to a particular trial. No width here is a global minimum. Preserve both layouts and test the opposite choice whenever grip, the neighbouring module or the patch changes.
+
+## Follow the hand from strike to return
+
+- On [Bloom](../D27/P131-Core/README.md) close PUNCH and extend TAIL with the leads in place. The tightest Compact grip leaves 0.35 mm at 6 HP. Play at 9 HP moves leads left and opens the minimum to 1.5 mm. Repeat on [Drop](../D27/P132-Core/README.md) with BEND and FALL to keep depth distinct from time.
+- On [Grid](../D28/P139-Core/README.md) change ORDER without moving KEY. On [Press B](../D28/P140-B/README.md) trace SEND through the RET normal, then insert a replacement. Move TRIM with DUCK before touching MIX. The tightest 12 HP pair is DUCK and MIX at 0.4 mm against 0.1 required. Try 15 HP for a vertical REL, DUCK and COMP sequence. Keep the selector pair clear even with both key leads fitted. All clearances are drawing estimates.

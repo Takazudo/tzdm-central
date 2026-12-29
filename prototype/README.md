@@ -19,11 +19,13 @@ Set `PRIVATE_DIR` to an existing private directory outside any checkout. Exports
 
 * Self-test uses disposable synthetic objects for **every** version. It works before any groups or tools arrive. Even the “passing” coordinates, circuits, gaps, URLs and counts there are artificial. Fixture output is for adapter testing only.
 * A circuit run requires one whole group. A design run also checks the matching circuit group. Each prints PARTIAL and cannot export. Missing groups, plugins or evidence are failures.
-* Full mode and export without a mode require **all 26 pairs**. There is no discovery, fixture fallback or subset switch in full mode. Both work from the same validated records. A failure exits nonzero.
+* Full mode and export without a mode require **all 28 pairs**. There is no discovery, fixture fallback or subset switch in full mode. Both work from the same validated records. A failure exits nonzero.
 
 ## Stable identity
 
-[The instrument register](shared/instruments.jsonl) contains one record per instrument. Family keys are lower-case slugs. Each record gives the full Core IDs and two independent lists of additions and removals. Use `catalog()` from [contract.py](shared/contract.py) to get names by study and 390 expanded identities by key. The register is byte-locked. A deliberate change needs a reviewed update to the lock and downstream consumers. Write UTF-8 with LF endings.
+[The instrument register](shared/instruments.jsonl) contains one record per instrument. Family keys are lower-case slugs. Each record gives the full Core IDs and two independent lists of additions and removals. Use `catalog()` from [contract.py](shared/contract.py) to get names by study and 420 expanded identities by key. The register is byte-locked. A deliberate change needs a reviewed update to the lock and downstream consumers. Write UTF-8 with LF endings.
+
+The 140 studies span 22 families. Across 420 options there are 5,086 stable controls and 840 fronts. P131–P138 belong to `drum-circuits` and P139–P140 to `kick-rumble`. Group 27 adds 131 stable controls and group 28 adds 192. The self-test counts 7,186 synthetic fitted instances. This figure has no bearing on real BOM quantities.
 
 A key such as `P001-A` scopes its control IDs. The first character supplies the immutable role, the rest the original legend.
 
@@ -49,7 +51,7 @@ P021-B divides WINDOW into WINA and WINB. P055-B replaces PACE with HI and LO. P
 
 ## Ownership and files
 
-For study number *n* the two-digit group number is `1 + (n - 1) // 5`. The following paths are relative to `prototype/`. The groups run from C01/D01 for P001–P005 through C26/D26 for P126–P130. Each group owns its own directory and `records.json` array of exactly 15 independent records. Order on disk is free. The join uses study order then Core, A and B. A group contains its own nonempty supporting files. Use relative slash paths with letters, digits, underscores, dots and hyphens, without symlinks or traversal.
+For study number *n* the two-digit group number is `1 + (n - 1) // 5`. The following paths are relative to `prototype/`. The groups run from C01/D01 for P001–P005 through C28/D28 for P136–P140. Each group owns its own directory and `records.json` array of exactly 15 independent records. Order on disk is free. The join uses study order then Core, A and B. A group contains its own nonempty supporting files. Use relative slash paths with letters, digits, underscores, dots and hyphens, without symlinks or traversal.
 
 [The executable schema](shared/schema.py) defines all required JSON fields and enums. No additional properties, duplicate keys, blank strings, non-finite numbers or boolean quantities. A nullable field must be present with a value or JSON null. Use empty arrays for inapplicable lists. Real groups require `scope: "proposal"`. Self-test requires `scope: "fixture"` and preserves it through index and export. All records carry integer `version: 1`, `hold: true`, `tests: "NOT RUN"`, key and family. New wire fields need a coordinated contract change. Put domain-specific working data in sibling files.
 
