@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -9,16 +9,30 @@ import { fileURLToPath } from 'node:url'
 import * as api from '@tzdm/contracts/rack-v4'
 
 test('strict external NodeNext consumer resolves the public rack-v4 API', t => {
-  // Use the compiler already pinned in the docs workspace. The consumer has
-  // only the package link, no path mappings, JS inference or ambient declarations.
+  // Use the workspace compiler but resolve only the installed public subpath.
   const docs = createRequire(new URL('../../../doc/package.json', import.meta.url))
   const ts = docs.resolve('typescript/package.json')
   const compiler = join(dirname(ts), docs(ts).bin.tsc)
   const cwd = mkdtempSync(join(tmpdir(), 'tzdm-v4-types-'))
   t.after(() => rmSync(cwd, { recursive: true, force: true }))
-  const scope = join(cwd, 'node_modules', '@tzdm')
-  mkdirSync(scope, { recursive: true })
-  symlinkSync(fileURLToPath(new URL('../', import.meta.url)), join(scope, 'contracts'), 'junction')
+  const source = fileURLToPath(new URL('../', import.meta.url))
+  writeFileSync(join(cwd, 'package.json'), '{"private":true}')
+  execFileSync('npm', ['install', '--offline', '--install-links', '--ignore-scripts',
+    '--no-package-lock', '--no-fund', '--no-audit', '--no-update-notifier', '--cache', join(cwd, 'cache'),
+    source], { cwd, stdio: 'pipe' })
+  const installed = join(cwd, 'node_modules', '@tzdm', 'contracts')
+  assert(lstatSync(installed).isDirectory())
+  for (const file of ['rack-v4.mjs', 'rack-v4.d.mts', 'v4/types.d.mts']) {
+    assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(source, file)))
+  }
+  const runtime = execFileSync(process.execPath, ['--input-type=module', '--eval', `
+    import * as api from '@tzdm/contracts/rack-v4'
+    import { openPatch } from '@tzdm/contracts/rack-v3'
+    if (api.openPatch !== openPatch) throw new Error('Legacy reader changed')
+    api.createCodec(api.descriptors)
+    console.log(JSON.stringify(Object.keys(api)))
+  `], { cwd, encoding: 'utf8' })
+  assert.deepEqual(JSON.parse(runtime), Object.keys(api))
   writeFileSync(join(cwd, 'import.mts'), `
     import * as api from '@tzdm/contracts/rack-v4'
     import { createCodec, type Codec, type Document, type Diagnostic, type Rack, type RackV3 }
@@ -26,7 +40,9 @@ test('strict external NodeNext consumer resolves the public rack-v4 API', t => {
 
     // Require parity in both directions with the actual JS exports.
     const keys: Record<keyof typeof api, true> = ${JSON.stringify(Object.fromEntries(Object.keys(api).map(k => [k, true])))}
-    const codec: Codec = createCodec(api.descriptors)
+    type Concrete<T> = 0 extends (1 & T) ? never : T
+    const checked: { [K in keyof typeof api]: Concrete<typeof api[K]> } = api
+    const codec: Codec = createCodec(checked.descriptors)
     const issue: Diagnostic = new api.PatchError('TUPLE', '/sound/modules/0')
     const message: string = api.diagnostics[issue.code]
     const max: 262144 = api.limits.bytes
