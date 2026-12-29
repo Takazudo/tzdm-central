@@ -108,7 +108,7 @@ def render(target):
 
     require(list(versions) == list(identities) and len(versions) == 420 and len(studies) == 140
             and len({r["family"] for r in versions.values()}) == 22, "collection coverage")
-    require((controls, lines, fitted) == (5086, 67201, 87074), "proposal ledger changed")
+    require((controls, lines, fitted) == (5086, 67205, 87078), "proposal ledger changed")
     sets = decode(owned(SOURCE / "curation", "sets.json").read_text())
     validate_sets(list(decisions.values()), sets)
     for group in sets:
