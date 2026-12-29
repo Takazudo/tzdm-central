@@ -266,6 +266,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | ADC clamp | BAT54S | See limits, no nominal passive tolerance | 30 V reverse, suffix open | Nexperia | BAT54S,215 | SOT23 | C47546 | unresolved | 1 | GP44limit | assembly, suffix |
 | engine | RELCV to GP45 | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | GP45feed | assembly |
 | engine | +REF to GP45 | 20k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0720KL | 0603 | C105575 | unresolved | 1 | GP45bias | assembly |
+| engine | +REF to GP45 | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | GP45guard | assembly |
 | engine | GP45 to GND | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | GP45load | assembly |
 | engine | GP45 to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | GP45reservoir | assembly |
 | engine | ADC clamp | BAT54S | See limits, no nominal passive tolerance | 30 V reverse, suffix open | Nexperia | BAT54S,215 | SOT23 | C47546 | unresolved | 1 | GP45limit | assembly, suffix |
@@ -323,7 +324,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | engine | product1 VEE bypass to GND | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | product1VEE | assembly |
 | engine | Analog product | Four-quadrant multiplier | 2% FS total error at rated conditions | ±8…18 V | Analog Devices | AD633ARZ | SOIC_N R-8 | 505-AD633ARZ-ND | unresolved | 1 | product1 | assembly, rail transfer, current supplier evidence |
 
-Proposed fitted total 366
+Proposed fitted total 367
 
 - Separate finish · 7 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 5 × Black jack nuts

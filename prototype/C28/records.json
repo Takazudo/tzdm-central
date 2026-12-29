@@ -9734,6 +9734,7 @@
       "GP45limit",
       "GP46feed",
       "GP46bias",
+      "GP46guard",
       "GP46load",
       "GP46reservoir",
       "GP46limit",
@@ -10055,6 +10056,13 @@
     "result": 3,
     "units": "V peak",
     "assumptions": "Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable."
+   },
+   {
+    "subject": "METALCV guarded zero",
+    "formula": "6 / 4.2",
+    "result": 1.42857,
+    "units": "V",
+    "assumptions": "GP46 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently."
    },
    {
     "subject": "External ADC reserve",
@@ -11458,6 +11466,13 @@
      "kind": "passive",
      "role": "+REF to GP46",
      "terminals": "+REF to GP46 · screened at 12 V, 0.00727273 W at Rmin"
+    },
+    {
+     "id": "GP46guard",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to GP46",
+     "terminals": "+REF to GP46 · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
      "id": "GP46load",
@@ -17189,6 +17204,39 @@
     {
      "id": "L0152",
      "board_role": "engine",
+     "description": "+REF to GP46",
+     "instances": [
+      "GP46guard"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd07100kl-ds",
+      "src-rt0603brd07100kl-jlcpcb",
+      "design-C122538"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD07100KL",
+     "package": "0603",
+     "value_spec": "100k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD07100KL",
+     "supplier": "JLCPCB",
+     "order_code": "C122538",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD07100KL",
+       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0153",
+     "board_role": "engine",
      "description": "GP46 to GND",
      "instances": [
       "GP46load"
@@ -17220,7 +17268,7 @@
      ]
     },
     {
-     "id": "L0153",
+     "id": "L0154",
      "board_role": "engine",
      "description": "GP46 to GND",
      "instances": [
@@ -17253,7 +17301,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0155",
      "board_role": "engine",
      "description": "ADC clamp",
      "instances": [
@@ -17291,7 +17339,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0156",
      "board_role": "front",
      "description": "sendlow1 VCC to ground",
      "instances": [
@@ -17324,7 +17372,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0157",
      "board_role": "front",
      "description": "sendlow1 VEE to ground",
      "instances": [
@@ -17357,7 +17405,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0158",
      "board_role": "front",
      "description": "Signal and control processing",
      "instances": [
@@ -17394,7 +17442,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0159",
      "board_role": "engine",
      "description": "pathlow1 VCC to ground",
      "instances": [
@@ -17427,7 +17475,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0160",
      "board_role": "engine",
      "description": "pathlow1 VEE to ground",
      "instances": [
@@ -17460,7 +17508,7 @@
      ]
     },
     {
-     "id": "L0160",
+     "id": "L0161",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -17497,7 +17545,7 @@
      ]
     },
     {
-     "id": "L0161",
+     "id": "L0162",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -17530,7 +17578,7 @@
      ]
     },
     {
-     "id": "L0162",
+     "id": "L0163",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -17563,7 +17611,7 @@
      ]
     },
     {
-     "id": "L0163",
+     "id": "L0164",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -17600,7 +17648,7 @@
      ]
     },
     {
-     "id": "L0164",
+     "id": "L0165",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -17633,7 +17681,7 @@
      ]
     },
     {
-     "id": "L0165",
+     "id": "L0166",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -17666,7 +17714,7 @@
      ]
     },
     {
-     "id": "L0166",
+     "id": "L0167",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -17703,7 +17751,7 @@
      ]
     },
     {
-     "id": "L0167",
+     "id": "L0168",
      "board_role": "front",
      "description": "handscmp1 VCC bypass to GND",
      "instances": [
@@ -17736,7 +17784,7 @@
      ]
     },
     {
-     "id": "L0168",
+     "id": "L0169",
      "board_role": "front",
      "description": "cmp sections",
      "instances": [
@@ -17769,7 +17817,7 @@
      ]
     }
    ],
-   "fitted": 206,
+   "fitted": 207,
    "extras": [
     {
      "id": "knobs",
@@ -39027,6 +39075,7 @@
       "GP45limit",
       "GP46feed",
       "GP46bias",
+      "GP46guard",
       "GP46load",
       "GP46reservoir",
       "GP46limit",
@@ -39357,6 +39406,13 @@
     "result": 3,
     "units": "V peak",
     "assumptions": "Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable."
+   },
+   {
+    "subject": "RATECV guarded zero",
+    "formula": "6 / 4.2",
+    "result": 1.42857,
+    "units": "V",
+    "assumptions": "GP46 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently."
    },
    {
     "subject": "External ADC reserve",
@@ -40774,6 +40830,13 @@
      "kind": "passive",
      "role": "+REF to GP46",
      "terminals": "+REF to GP46 · screened at 12 V, 0.00727273 W at Rmin"
+    },
+    {
+     "id": "GP46guard",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to GP46",
+     "terminals": "+REF to GP46 · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
      "id": "GP46load",
@@ -46537,6 +46600,39 @@
     {
      "id": "L0153",
      "board_role": "engine",
+     "description": "+REF to GP46",
+     "instances": [
+      "GP46guard"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd07100kl-ds",
+      "src-rt0603brd07100kl-jlcpcb",
+      "design-C122538"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD07100KL",
+     "package": "0603",
+     "value_spec": "100k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD07100KL",
+     "supplier": "JLCPCB",
+     "order_code": "C122538",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD07100KL",
+       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0154",
+     "board_role": "engine",
      "description": "GP46 to GND",
      "instances": [
       "GP46load"
@@ -46568,7 +46664,7 @@
      ]
     },
     {
-     "id": "L0154",
+     "id": "L0155",
      "board_role": "engine",
      "description": "GP46 to GND",
      "instances": [
@@ -46601,7 +46697,7 @@
      ]
     },
     {
-     "id": "L0155",
+     "id": "L0156",
      "board_role": "engine",
      "description": "ADC clamp",
      "instances": [
@@ -46639,7 +46735,7 @@
      ]
     },
     {
-     "id": "L0156",
+     "id": "L0157",
      "board_role": "front",
      "description": "sendlow1 VCC to ground",
      "instances": [
@@ -46672,7 +46768,7 @@
      ]
     },
     {
-     "id": "L0157",
+     "id": "L0158",
      "board_role": "front",
      "description": "sendlow1 VEE to ground",
      "instances": [
@@ -46705,7 +46801,7 @@
      ]
     },
     {
-     "id": "L0158",
+     "id": "L0159",
      "board_role": "front",
      "description": "Signal and control processing",
      "instances": [
@@ -46742,7 +46838,7 @@
      ]
     },
     {
-     "id": "L0159",
+     "id": "L0160",
      "board_role": "engine",
      "description": "pathlow1 VCC to ground",
      "instances": [
@@ -46775,7 +46871,7 @@
      ]
     },
     {
-     "id": "L0160",
+     "id": "L0161",
      "board_role": "engine",
      "description": "pathlow1 VEE to ground",
      "instances": [
@@ -46808,7 +46904,7 @@
      ]
     },
     {
-     "id": "L0161",
+     "id": "L0162",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -46845,7 +46941,7 @@
      ]
     },
     {
-     "id": "L0162",
+     "id": "L0163",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -46878,7 +46974,7 @@
      ]
     },
     {
-     "id": "L0163",
+     "id": "L0164",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -46911,7 +47007,7 @@
      ]
     },
     {
-     "id": "L0164",
+     "id": "L0165",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -46948,7 +47044,7 @@
      ]
     },
     {
-     "id": "L0165",
+     "id": "L0166",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -46981,7 +47077,7 @@
      ]
     },
     {
-     "id": "L0166",
+     "id": "L0167",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -47014,7 +47110,7 @@
      ]
     },
     {
-     "id": "L0167",
+     "id": "L0168",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -47051,7 +47147,7 @@
      ]
     },
     {
-     "id": "L0168",
+     "id": "L0169",
      "board_role": "front",
      "description": "handscmp1 VCC bypass to GND",
      "instances": [
@@ -47084,7 +47180,7 @@
      ]
     },
     {
-     "id": "L0169",
+     "id": "L0170",
      "board_role": "front",
      "description": "cmp sections",
      "instances": [
@@ -47117,7 +47213,7 @@
      ]
     }
    ],
-   "fitted": 207,
+   "fitted": 208,
    "extras": [
     {
      "id": "knobs",
@@ -77221,6 +77317,7 @@
       "GP44limit",
       "GP45feed",
       "GP45bias",
+      "GP45guard",
       "GP45load",
       "GP45reservoir",
       "GP45limit",
@@ -77524,6 +77621,13 @@
     "result": 3,
     "units": "V peak",
     "assumptions": "Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable."
+   },
+   {
+    "subject": "RATECV guarded zero",
+    "formula": "6 / 4.2",
+    "result": 1.42857,
+    "units": "V",
+    "assumptions": "GP45 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently."
    },
    {
     "subject": "External ADC reserve",
@@ -78794,6 +78898,13 @@
      "kind": "passive",
      "role": "+REF to GP45",
      "terminals": "+REF to GP45 · screened at 12 V, 0.00727273 W at Rmin"
+    },
+    {
+     "id": "GP45guard",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to GP45",
+     "terminals": "+REF to GP45 · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
      "id": "GP45load",
@@ -83931,6 +84042,39 @@
     {
      "id": "L0135",
      "board_role": "engine",
+     "description": "+REF to GP45",
+     "instances": [
+      "GP45guard"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd07100kl-ds",
+      "src-rt0603brd07100kl-jlcpcb",
+      "design-C122538"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD07100KL",
+     "package": "0603",
+     "value_spec": "100k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD07100KL",
+     "supplier": "JLCPCB",
+     "order_code": "C122538",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD07100KL",
+       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0136",
+     "board_role": "engine",
      "description": "GP45 to GND",
      "instances": [
       "GP45load"
@@ -83962,7 +84106,7 @@
      ]
     },
     {
-     "id": "L0136",
+     "id": "L0137",
      "board_role": "engine",
      "description": "GP45 to GND",
      "instances": [
@@ -83995,7 +84139,7 @@
      ]
     },
     {
-     "id": "L0137",
+     "id": "L0138",
      "board_role": "engine",
      "description": "ADC clamp",
      "instances": [
@@ -84033,7 +84177,7 @@
      ]
     },
     {
-     "id": "L0138",
+     "id": "L0139",
      "board_role": "front",
      "description": "sendlow1 VCC to ground",
      "instances": [
@@ -84066,7 +84210,7 @@
      ]
     },
     {
-     "id": "L0139",
+     "id": "L0140",
      "board_role": "front",
      "description": "sendlow1 VEE to ground",
      "instances": [
@@ -84099,7 +84243,7 @@
      ]
     },
     {
-     "id": "L0140",
+     "id": "L0141",
      "board_role": "front",
      "description": "Signal and control processing",
      "instances": [
@@ -84136,7 +84280,7 @@
      ]
     },
     {
-     "id": "L0141",
+     "id": "L0142",
      "board_role": "engine",
      "description": "pathlow1 VCC to ground",
      "instances": [
@@ -84169,7 +84313,7 @@
      ]
     },
     {
-     "id": "L0142",
+     "id": "L0143",
      "board_role": "engine",
      "description": "pathlow1 VEE to ground",
      "instances": [
@@ -84202,7 +84346,7 @@
      ]
     },
     {
-     "id": "L0143",
+     "id": "L0144",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -84239,7 +84383,7 @@
      ]
     },
     {
-     "id": "L0144",
+     "id": "L0145",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -84272,7 +84416,7 @@
      ]
     },
     {
-     "id": "L0145",
+     "id": "L0146",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -84305,7 +84449,7 @@
      ]
     },
     {
-     "id": "L0146",
+     "id": "L0147",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -84342,7 +84486,7 @@
      ]
     },
     {
-     "id": "L0147",
+     "id": "L0148",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -84375,7 +84519,7 @@
      ]
     },
     {
-     "id": "L0148",
+     "id": "L0149",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -84408,7 +84552,7 @@
      ]
     },
     {
-     "id": "L0149",
+     "id": "L0150",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -84445,7 +84589,7 @@
      ]
     },
     {
-     "id": "L0150",
+     "id": "L0151",
      "board_role": "front",
      "description": "handscmp1 VCC bypass to GND",
      "instances": [
@@ -84478,7 +84622,7 @@
      ]
     },
     {
-     "id": "L0151",
+     "id": "L0152",
      "board_role": "front",
      "description": "cmp sections",
      "instances": [
@@ -84511,7 +84655,7 @@
      ]
     }
    ],
-   "fitted": 187,
+   "fitted": 188,
    "extras": [
     {
      "id": "knobs",
@@ -141927,6 +142071,7 @@
       "GP44limit",
       "GP45feed",
       "GP45bias",
+      "GP45guard",
       "GP45load",
       "GP45reservoir",
       "GP45limit",
@@ -142408,6 +142553,13 @@
     "result": 10.75648,
     "units": "ms",
     "assumptions": "Time to 63% of loaded asymptote. 90.91 ms release. Calibrate storage and threshold."
+   },
+   {
+    "subject": "RELCV guarded zero",
+    "formula": "6 / 4.2",
+    "result": 1.42857,
+    "units": "V",
+    "assumptions": "GP45 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently."
    },
    {
     "subject": "External ADC reserve",
@@ -144686,6 +144838,13 @@
      "kind": "passive",
      "role": "+REF to GP45",
      "terminals": "+REF to GP45 · screened at 12 V, 0.00727273 W at Rmin"
+    },
+    {
+     "id": "GP45guard",
+     "block": "path",
+     "kind": "passive",
+     "role": "+REF to GP45",
+     "terminals": "+REF to GP45 · screened at 6 V, 0.00036036 W at Rmin"
     },
     {
      "id": "GP45load",
@@ -154785,6 +154944,39 @@
     {
      "id": "L0263",
      "board_role": "engine",
+     "description": "+REF to GP45",
+     "instances": [
+      "GP45guard"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd07100kl-ds",
+      "src-rt0603brd07100kl-jlcpcb",
+      "design-C122538"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD07100KL",
+     "package": "0603",
+     "value_spec": "100k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD07100KL",
+     "supplier": "JLCPCB",
+     "order_code": "C122538",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD07100KL",
+       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0264",
+     "board_role": "engine",
      "description": "GP45 to GND",
      "instances": [
       "GP45load"
@@ -154816,7 +155008,7 @@
      ]
     },
     {
-     "id": "L0264",
+     "id": "L0265",
      "board_role": "engine",
      "description": "GP45 to GND",
      "instances": [
@@ -154849,7 +155041,7 @@
      ]
     },
     {
-     "id": "L0265",
+     "id": "L0266",
      "board_role": "engine",
      "description": "ADC clamp",
      "instances": [
@@ -154887,7 +155079,7 @@
      ]
     },
     {
-     "id": "L0266",
+     "id": "L0267",
      "board_role": "front",
      "description": "sendlow1 VCC to ground",
      "instances": [
@@ -154920,7 +155112,7 @@
      ]
     },
     {
-     "id": "L0267",
+     "id": "L0268",
      "board_role": "front",
      "description": "sendlow1 VEE to ground",
      "instances": [
@@ -154953,7 +155145,7 @@
      ]
     },
     {
-     "id": "L0268",
+     "id": "L0269",
      "board_role": "front",
      "description": "Signal and control processing",
      "instances": [
@@ -154990,7 +155182,7 @@
      ]
     },
     {
-     "id": "L0269",
+     "id": "L0270",
      "board_role": "engine",
      "description": "pathlow1 VCC to ground",
      "instances": [
@@ -155023,7 +155215,7 @@
      ]
     },
     {
-     "id": "L0270",
+     "id": "L0271",
      "board_role": "engine",
      "description": "pathlow1 VEE to ground",
      "instances": [
@@ -155056,7 +155248,7 @@
      ]
     },
     {
-     "id": "L0271",
+     "id": "L0272",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -155093,7 +155285,7 @@
      ]
     },
     {
-     "id": "L0272",
+     "id": "L0273",
      "board_role": "engine",
      "description": "pathlow2 VCC to ground",
      "instances": [
@@ -155126,7 +155318,7 @@
      ]
     },
     {
-     "id": "L0273",
+     "id": "L0274",
      "board_role": "engine",
      "description": "pathlow2 VEE to ground",
      "instances": [
@@ -155159,7 +155351,7 @@
      ]
     },
     {
-     "id": "L0274",
+     "id": "L0275",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -155196,7 +155388,7 @@
      ]
     },
     {
-     "id": "L0275",
+     "id": "L0276",
      "board_role": "engine",
      "description": "pathlow3 VCC to ground",
      "instances": [
@@ -155229,7 +155421,7 @@
      ]
     },
     {
-     "id": "L0276",
+     "id": "L0277",
      "board_role": "engine",
      "description": "pathlow3 VEE to ground",
      "instances": [
@@ -155262,7 +155454,7 @@
      ]
     },
     {
-     "id": "L0277",
+     "id": "L0278",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -155299,7 +155491,7 @@
      ]
     },
     {
-     "id": "L0278",
+     "id": "L0279",
      "board_role": "engine",
      "description": "pathlow4 VCC to ground",
      "instances": [
@@ -155332,7 +155524,7 @@
      ]
     },
     {
-     "id": "L0279",
+     "id": "L0280",
      "board_role": "engine",
      "description": "pathlow4 VEE to ground",
      "instances": [
@@ -155365,7 +155557,7 @@
      ]
     },
     {
-     "id": "L0280",
+     "id": "L0281",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -155402,7 +155594,7 @@
      ]
     },
     {
-     "id": "L0281",
+     "id": "L0282",
      "board_role": "engine",
      "description": "pathlow5 VCC to ground",
      "instances": [
@@ -155435,7 +155627,7 @@
      ]
     },
     {
-     "id": "L0282",
+     "id": "L0283",
      "board_role": "engine",
      "description": "pathlow5 VEE to ground",
      "instances": [
@@ -155468,7 +155660,7 @@
      ]
     },
     {
-     "id": "L0283",
+     "id": "L0284",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -155505,7 +155697,7 @@
      ]
     },
     {
-     "id": "L0284",
+     "id": "L0285",
      "board_role": "engine",
      "description": "pathlow6 VCC to ground",
      "instances": [
@@ -155538,7 +155730,7 @@
      ]
     },
     {
-     "id": "L0285",
+     "id": "L0286",
      "board_role": "engine",
      "description": "pathlow6 VEE to ground",
      "instances": [
@@ -155571,7 +155763,7 @@
      ]
     },
     {
-     "id": "L0286",
+     "id": "L0287",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -155608,7 +155800,7 @@
      ]
     },
     {
-     "id": "L0287",
+     "id": "L0288",
      "board_role": "engine",
      "description": "pathlow7 VCC to ground",
      "instances": [
@@ -155641,7 +155833,7 @@
      ]
     },
     {
-     "id": "L0288",
+     "id": "L0289",
      "board_role": "engine",
      "description": "pathlow7 VEE to ground",
      "instances": [
@@ -155674,7 +155866,7 @@
      ]
     },
     {
-     "id": "L0289",
+     "id": "L0290",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -155711,7 +155903,7 @@
      ]
     },
     {
-     "id": "L0290",
+     "id": "L0291",
      "board_role": "engine",
      "description": "pathlow8 VCC to ground",
      "instances": [
@@ -155744,7 +155936,7 @@
      ]
     },
     {
-     "id": "L0291",
+     "id": "L0292",
      "board_role": "engine",
      "description": "pathlow8 VEE to ground",
      "instances": [
@@ -155777,7 +155969,7 @@
      ]
     },
     {
-     "id": "L0292",
+     "id": "L0293",
      "board_role": "engine",
      "description": "Signal and control processing",
      "instances": [
@@ -155814,7 +156006,7 @@
      ]
     },
     {
-     "id": "L0293",
+     "id": "L0294",
      "board_role": "front",
      "description": "handsslow1 VCC bypass to GND",
      "instances": [
@@ -155847,7 +156039,7 @@
      ]
     },
     {
-     "id": "L0294",
+     "id": "L0295",
      "board_role": "front",
      "description": "handsslow1 VEE bypass to GND",
      "instances": [
@@ -155880,7 +156072,7 @@
      ]
     },
     {
-     "id": "L0295",
+     "id": "L0296",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -155917,7 +156109,7 @@
      ]
     },
     {
-     "id": "L0296",
+     "id": "L0297",
      "board_role": "front",
      "description": "handsslow2 VCC bypass to GND",
      "instances": [
@@ -155950,7 +156142,7 @@
      ]
     },
     {
-     "id": "L0297",
+     "id": "L0298",
      "board_role": "front",
      "description": "handsslow2 VEE bypass to GND",
      "instances": [
@@ -155983,7 +156175,7 @@
      ]
     },
     {
-     "id": "L0298",
+     "id": "L0299",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -156020,7 +156212,7 @@
      ]
     },
     {
-     "id": "L0299",
+     "id": "L0300",
      "board_role": "front",
      "description": "handsslow3 VCC bypass to GND",
      "instances": [
@@ -156053,7 +156245,7 @@
      ]
     },
     {
-     "id": "L0300",
+     "id": "L0301",
      "board_role": "front",
      "description": "handsslow3 VEE bypass to GND",
      "instances": [
@@ -156086,7 +156278,7 @@
      ]
     },
     {
-     "id": "L0301",
+     "id": "L0302",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -156123,7 +156315,7 @@
      ]
     },
     {
-     "id": "L0302",
+     "id": "L0303",
      "board_role": "front",
      "description": "handsslow4 VCC bypass to GND",
      "instances": [
@@ -156156,7 +156348,7 @@
      ]
     },
     {
-     "id": "L0303",
+     "id": "L0304",
      "board_role": "front",
      "description": "handsslow4 VEE bypass to GND",
      "instances": [
@@ -156189,7 +156381,7 @@
      ]
     },
     {
-     "id": "L0304",
+     "id": "L0305",
      "board_role": "front",
      "description": "Local followers and processing",
      "instances": [
@@ -156226,7 +156418,7 @@
      ]
     },
     {
-     "id": "L0305",
+     "id": "L0306",
      "board_role": "front",
      "description": "handscmp1 VCC bypass to GND",
      "instances": [
@@ -156259,7 +156451,7 @@
      ]
     },
     {
-     "id": "L0306",
+     "id": "L0307",
      "board_role": "front",
      "description": "cmp sections",
      "instances": [
@@ -156292,7 +156484,7 @@
      ]
     },
     {
-     "id": "L0307",
+     "id": "L0308",
      "board_role": "engine",
      "description": "pathmux1 VCC bypass to GND",
      "instances": [
@@ -156325,7 +156517,7 @@
      ]
     },
     {
-     "id": "L0308",
+     "id": "L0309",
      "board_role": "engine",
      "description": "pathmux1 VEE bypass to GND",
      "instances": [
@@ -156358,7 +156550,7 @@
      ]
     },
     {
-     "id": "L0309",
+     "id": "L0310",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -156390,7 +156582,7 @@
      ]
     },
     {
-     "id": "L0310",
+     "id": "L0311",
      "board_role": "engine",
      "description": "pathmux2 VCC bypass to GND",
      "instances": [
@@ -156423,7 +156615,7 @@
      ]
     },
     {
-     "id": "L0311",
+     "id": "L0312",
      "board_role": "engine",
      "description": "pathmux2 VEE bypass to GND",
      "instances": [
@@ -156456,7 +156648,7 @@
      ]
     },
     {
-     "id": "L0312",
+     "id": "L0313",
      "board_role": "engine",
      "description": "mux sections",
      "instances": [
@@ -156488,7 +156680,7 @@
      ]
     },
     {
-     "id": "L0313",
+     "id": "L0314",
      "board_role": "engine",
      "description": "cell1 VCC bypass to GND",
      "instances": [
@@ -156521,7 +156713,7 @@
      ]
     },
     {
-     "id": "L0314",
+     "id": "L0315",
      "board_role": "engine",
      "description": "cell1 VEE bypass to GND",
      "instances": [
@@ -156554,7 +156746,7 @@
      ]
     },
     {
-     "id": "L0315",
+     "id": "L0316",
      "board_role": "engine",
      "description": "Gain control",
      "instances": [
@@ -156591,7 +156783,7 @@
      ]
     },
     {
-     "id": "L0316",
+     "id": "L0317",
      "board_role": "engine",
      "description": "product1 VCC bypass to GND",
      "instances": [
@@ -156624,7 +156816,7 @@
      ]
     },
     {
-     "id": "L0317",
+     "id": "L0318",
      "board_role": "engine",
      "description": "product1 VEE bypass to GND",
      "instances": [
@@ -156657,7 +156849,7 @@
      ]
     },
     {
-     "id": "L0318",
+     "id": "L0319",
      "board_role": "engine",
      "description": "Analog product",
      "instances": [
@@ -156699,7 +156891,7 @@
      ]
     }
    ],
-   "fitted": 366,
+   "fitted": 367,
    "extras": [
     {
      "id": "knobs",

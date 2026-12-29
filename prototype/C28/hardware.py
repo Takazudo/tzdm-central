@@ -105,6 +105,9 @@ def scan(b):
         b.resistor(k+"feed",20 if signed else 10,n,k)
         if signed:
             b.resistor(k+"bias",20,"+REF",k)
+            b.resistor(k+"guard",100,"+REF",k,6)
+            b.number(n+" guarded zero","6 / 4.2",6/4.2,"V",
+                     k+" nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently.")
         b.resistor(k+"load",10,k,"GND")
         b.rc(k+"reservoir","C1" if n=="BANK" else "C10",k+" to GND",6)
         b.part(k+"limit","path","C47546","discrete","ADC clamp","1 GND 2 3V2 3 "+k)

@@ -50,8 +50,8 @@ class Export(unittest.TestCase):
                 self.assertEqual(assembly, option["assembly"])
                 self.assertEqual(Counter(routes[identity(r)] for r in rows), option["routes"])
                 coverage.update(counts, unresolved=assembly["unresolved"])
-        self.assertEqual(coverage, dict(lines=67201, proposed=87074, open_lines=65562,
-                                        with_gaps=85435, unresolved=85345))
+        self.assertEqual(coverage, dict(lines=67205, proposed=87078, open_lines=65566,
+                                        with_gaps=85439, unresolved=85349))
 
     def test_index(self):
         # Round trip through JSON so counters, sets of keys and nested lists

@@ -44,8 +44,8 @@ Read [versions.csv](versions.csv) by version key. `routes` counts distinct six-f
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | C01–C26 · 390 | 150 | 61,733 | 60,094 | 80,336 | 78,697 | 78,607 |
 | C27 · 15 | 53 | 2,478 | 2,478 | 3,126 | 3,126 | 3,126 |
-| C28 · 15 | 57 | 2,990 | 2,990 | 3,612 | 3,612 | 3,612 |
-| C01–C28 · 420 | 150 | 67,201 | 65,562 | 87,074 | 85,435 | 85,345 |
+| C28 · 15 | 57 | 2,994 | 2,994 | 3,616 | 3,616 | 3,616 |
+| C01–C28 · 420 | 150 | 67,205 | 65,566 | 87,078 | 85,439 | 85,349 |
 
 The 30 additional options reuse 58 routes between them. Across all options, 8,745 IC packages account for 23,351 used and 4,568 parked slots. Among 120 distinct MPNs, 57 occur in both usage and inventory, 34 only in usage and 29 in neither. “New” is relative to those two lists. A repeated MPN does not establish identical terminals, conditions, service or purpose. A blank supplier code stays blank. The 150 literal routes include all package spellings and supplier differences.
 

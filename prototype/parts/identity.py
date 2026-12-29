@@ -20,7 +20,7 @@ LATEST_RECEIPT = "2026-12-29"
 RECEIPTS = {
     "parts/access.csv": "4faf078b66aee6e454359b15c353b36f8d70fb1338362366a54cdb508b8ac4a8",
     "C27/access.csv": "43e721159d0b1a48dc3c68ffe579d0cf9707d2eed9ad4b43a53826a09803d1e1",
-    "C28/receipts.json": "2ad665cbc713d60afa2264ff9442ad2245709659e399fac1835f4ad462f04fc0",
+    "C28/receipts.json": "a100cd0c3e626f6a5ef2f1c9345cc80c5cfd66895336c1d70e833503097db5ad",
 }
 IDENTITY_GAPS = {"order_code", "brand", "suffix", "supplier suffix", "programmed device identity",
                  "manufacturer evidence", "pinout", "model", "tube qualification",
