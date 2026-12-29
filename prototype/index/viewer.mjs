@@ -311,6 +311,75 @@ async function exactLinkFocus() {
   await check(1);
 }
 
+async function enlargedLinkFocus() {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    for (const [study, zoom, start] of [["P130", 14, 7], ["P016", 10, 1]]) {
+      const id = study + "-Core-Play";
+      await page.goto(url + "?layouts=Play&size=8&page=" + start + "&zoom=" + zoom);
+      const card = pv.locator(`[data-front="${id}"]`);
+      const drawing = card.locator(".pv-drawing");
+      const links = card.locator("a");
+      await card.waitFor();
+      await settle();
+      await card.evaluate(f => f.scrollIntoView({ block: "center" }));
+      await byName("Enlarge " + id).waitFor();
+      await card.locator("button").focus();
+      await drawing.evaluate(d => d.scrollLeft = 55);
+      const listTop = (await drawing.boundingBox()).y;
+      const extent = await figures.count();
+      await page.keyboard.press("Enter");
+      await card.locator("button:focus").waitFor();
+      await ready();
+      assert.equal(await figures.count(), 1);
+      const pan = await drawing.evaluate(d => d.scrollLeft = d.scrollWidth - d.clientWidth);
+      assert(pan > 55);
+      await page.keyboard.press("Tab");
+      await settle();
+      const top = (await drawing.boundingBox()).y;
+      assert(top < 0);
+      async function check(index, step) {
+        await links.nth(index).waitFor();
+        await ready();
+        // A cross-document view transition can temporarily cover the link.
+        // Hit-test without using a locator action that could scroll it into view.
+        await page.waitForFunction(index => {
+          const a = document.querySelectorAll(".pv-links a")[index];
+          const r = a.getBoundingClientRect();
+          return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === a;
+        }, index);
+        const actual = await drawing.evaluate(d => ({
+          control: document.activeElement.dataset.control, pan: d.scrollLeft, top: d.getBoundingClientRect().top,
+        }));
+        console.log(study, colorScheme, step, { pan, top }, actual);
+        if (captures) await page.screenshot({ path: captures + "/" + study + "-" + colorScheme + "-" + step + ".png" });
+        assert.equal(actual.control, index ? "download" : "details");
+        assert.equal(actual.pan, pan);
+        assert(Math.abs(actual.top - top) < 1);
+      }
+      await check(0, "before");
+      await page.keyboard.press("Enter");
+      await page.waitForURL(u => u.pathname.endsWith("/" + study.toLowerCase() + "/"));
+      await page.goBack();
+      await check(0, "back");
+      await page.reload();
+      await check(0, "details-reload");
+      await page.keyboard.press("Tab");
+      await check(1, "bare");
+      await page.reload();
+      await check(1, "bare-reload");
+      await byName("Return to results").first().click();
+      await byName("Enlarge " + id).waitFor();
+      await settle();
+      assert.equal(await figures.count(), extent);
+      assert.equal(await card.locator("button:focus").count(), 1);
+      assert.equal(await drawing.evaluate(d => d.scrollLeft), 55);
+      assert(Math.abs((await drawing.boundingBox()).y - listTop) < 1);
+    }
+  }
+}
+
 async function edgeCases() {
   for (const bad of [rows.slice(1), [...rows.slice(1), rows[1]],
     [{ ...rows[0], layouts: [rows[0].layouts[0], rows[0].layouts[0]] }, ...rows.slice(1)],
@@ -419,6 +488,7 @@ try {
   await artworkRecovery();
   await clippedRetry();
   await exactLinkFocus();
+  await enlargedLinkFocus();
   for (const colorScheme of ["light", "dark"]) for (const width of [390, 800, 801, 1440]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
     await page.emulateMedia({ colorScheme });

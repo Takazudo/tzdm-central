@@ -169,11 +169,10 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
   const grid = stage.querySelector<HTMLElement>(".pv-panels")!;
   const oldRestoration = history.scrollRestoration;
   history.scrollRestoration = "manual";
-  function position(): Position | undefined {
-    if (focus) return history.state?.panels;
+  function position(): Position {
     const panels = [...grid.querySelectorAll<HTMLElement>("[data-front]")];
     const active = panels.find(p => p.contains(document.activeElement));
-    const anchor = panels.find(p => p.getBoundingClientRect().bottom > 0);
+    const anchor = focus ? panels[0] : panels.find(p => p.getBoundingClientRect().bottom > 0);
     const pans: Record<string, number> = {};
     for (const p of panels) {
       const x = p.firstElementChild!.scrollLeft;
@@ -183,7 +182,8 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
       active: active?.dataset.front, control: active?.querySelector<HTMLElement>(":focus")?.dataset.control, pans };
   }
   function save() {
-    if (!focus && !stopped) history.replaceState({ ...history.state, panels: position() }, "");
+    // An enlarged history entry needs both its own view and the list to return to.
+    if (!stopped) history.replaceState({ ...history.state, [focus ? "enlarged" : "panels"]: position() }, "");
   }
   function change(values: Record<string, string>, replace = false, reset = false) {
     clearTimeout(timer);
@@ -195,7 +195,8 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
       else url.searchParams.delete(key);
     }
     const membership = reset || "page" in values;
-    const state = { ...history.state, panels: membership ? undefined : history.state?.panels };
+    const state = { ...history.state, panels: membership ? undefined : history.state?.panels,
+      enlarged: membership || "front" in values ? undefined : history.state?.enlarged };
     history[replace || url.href === location.href ? "replaceState" : "pushState"](state, "", url);
     if (membership) grid.querySelectorAll(".pv-drawing").forEach(d => d.scrollLeft = 0);
     draw(!membership && "front" in values);
@@ -297,13 +298,13 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
       (id + " " + row.name).toLowerCase().includes(q.trim().toLowerCase()));
     const index = matches.findIndex(item => item.id === params.get("front"));
     const selected = matches[index];
-    const saved: Position | undefined = history.state?.panels;
+    const list: Position | undefined = history.state?.panels;
     const legacy = params.get("page") ?? "";
     const start = index < 0 && /^[1-9]\d*$/.test(legacy) ? Math.min(Number(legacy) - 1,
       Math.max(0, Math.ceil(matches.length / limit) - 1)) * limit : 0;
     const old = focus;
     focus = selected?.id ?? "";
-    count = Math.min(matches.length, Math.max(saved?.count ?? (start + limit),
+    count = Math.min(matches.length, Math.max(list?.count ?? (start + limit),
       (Math.floor(index / limit) + 1) * limit));
     const off = params.get("off") ?? "";
     for (const input of layers) input.checked = !input.disabled && !off.split(" ").includes(input.name);
@@ -315,12 +316,13 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
     if (!focus || old !== focus) render(selected);
     frame = requestAnimationFrame(() => {
       if (restore) {
+        const enlarged: Position | undefined = history.state?.enlarged;
+        const saved = focus ? (enlarged?.id === focus ? enlarged : undefined) : list;
         const id = focus || saved?.id || old || (start ? matches[start]?.id : "");
         const panel = grid.querySelector<HTMLElement>(`[data-front="${CSS.escape(id || "")}"]`);
         const target = focus || saved?.active || old || (!saved && start ? id : "");
-        const control = !focus && saved?.control ? `[data-control="${CSS.escape(saved.control)}"]` : "button";
-        if (target) grid.querySelector<HTMLElement>(`[data-front="${CSS.escape(target)}"] ${control}`)?.focus({ preventScroll: true });
-        if (focus) stage.scrollIntoView({ block: "start" });
+        const control = saved?.control ? `[data-control="${CSS.escape(saved.control)}"]` : "button";
+        if (focus && !saved) stage.scrollIntoView({ block: "start" });
         else {
           for (const d of grid.querySelectorAll<HTMLElement>(".pv-drawing")) {
             d.scrollLeft = saved?.pans[d.parentElement!.dataset.front!] ?? 0;
@@ -328,6 +330,8 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
           if (panel && saved?.top !== undefined) window.scrollBy(0, panel.getBoundingClientRect().top - saved.top);
           else panel?.scrollIntoView({ block: "center" });
         }
+        // Focusing a link saves its position synchronously. Restore geometry first.
+        if (target) grid.querySelector<HTMLElement>(`[data-front="${CSS.escape(target)}"] ${control}`)?.focus({ preventScroll: true });
       }
       checkAfterLayout = true;
       measure();
