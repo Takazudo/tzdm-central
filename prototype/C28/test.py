@@ -2,6 +2,7 @@
 from cmath import exp
 from copy import deepcopy
 import importlib
+from itertools import product
 from math import ceil, log10, pi, sqrt
 import sys
 import unittest
@@ -96,6 +97,90 @@ class Identity(unittest.TestCase):
                 self.assertEqual(next(c["normal"] for c in r["controls"] if c["id"]=="iRET"),"SEND before output limit")
             adc=next(c for c in r["calculations"] if c["subject"]=="External ADC reserve")
             self.assertGreaterEqual(adc["result"],0)
+
+
+class Conversion(unittest.TestCase):
+    def test_signed_fittings(self):
+        expected = {"P136-A": ("METALCV", "GP46"), "P137-A": ("RATECV", "GP46"),
+                    "P138-B": ("RATECV", "GP45"), "P140-A": ("RELCV", "GP45")}
+        plans = read("recipes")
+        for row in read("records"):
+            key = row["key"]
+            parts = {p["id"]: p for p in plans[key]["local"]}
+            signed = [c["id"][1:] for c in row["controls"] if c["range"].startswith("±5 V")]
+            guards = [n for n in parts if n.startswith("GP") and n.endswith("guard")]
+            if key not in expected:
+                self.assertFalse(signed or guards)
+                continue
+            name, pin = expected[key]
+            self.assertEqual(signed, [name])
+            self.assertEqual(guards, [pin+"guard"])
+            nets = {"feed": ("RC0603FR-0720KL", name, pin),
+                    "bias": ("RC0603FR-0720KL", "+REF", pin),
+                    "guard": ("RT0603BRD07100KL", "+REF", pin),
+                    "load": ("RC0603FR-0710KL", pin, "GND")}
+            for suffix, (mpn, src, dst) in nets.items():
+                item = parts[pin+suffix]
+                self.assertEqual(item["need"]["terminals"], src+" to "+dst)
+                self.assertEqual(item["selection"]["mpn"], mpn)
+                line, = [r for r in row["population"]["lines"] if pin+suffix in r["instances"]]
+                self.assertEqual(line["mpn"], mpn)
+            self.assertEqual(parts[pin+"guard"]["selection"]["order_code"], "C122538")
+            self.assertAlmostEqual(next(x["result"] for x in row["calculations"]
+                                        if x["subject"] == name+" guarded zero"), 6/4.2, places=5)
+
+    def test_signed_range(self):
+        # kΩ, V. Preserve the old negative example, including lost input information.
+        old = lambda v: (v/19.8+5/20.2)/(1/19.8+1/20.2+1/10.1)
+        self.assertAlmostEqual(old(-5), -.02512562814)
+        self.assertAlmostEqual(-5*19.8/20.2, -4.900990099)
+        self.assertEqual(max(0, old(-5)), max(0, old(-4.91)))
+        corners = product((19.8,20.2), (19.8,20.2), (9.9,10.1), (99.9,100.1), (4.99,5.01))
+        for feed, bias, load, guard, ref in corners:
+            b = 1/bias + 1/guard
+            self.assertLess(ref*b, .304)
+            self.assertLess(feed*b, 1.22241)
+            for shunt, rail in ((0,0),(.01,0),(.01,3.35)):
+                r = 1/(1/feed+b+1/load+shunt)
+                self.assertLess(r, 4.808)
+                def node(x, delta=0):
+                    return r*(x/feed + (ref+delta)*b + shunt*rail)
+                lo, mid, hi = map(node, (-5,0,5))
+                self.assertTrue(.20069 < lo < mid < hi < 2.67785)
+                self.assertGreater(hi-lo, 2.23973)
+                self.assertLess((5+lo)/feed, .28)
+                if not shunt:
+                    self.assertTrue(.21020 < lo < .26626 and 1.40694 < mid < 1.45042
+                                    and 2.59227 < hi < 2.64584)
+                for supply in (3.10,3.35):
+                    q = supply/4096
+                    low, high = round(lo/q), round(hi/q)
+                    for change in (-.004,.004):
+                        codes = [round(node(j/100,change)/q) for j in range(-500,501)]
+                        self.assertTrue(0 < codes[0] < codes[-1] < 4095)
+                        self.assertTrue(all(x < y for x,y in zip(codes,codes[1:])))
+                        for j,c in enumerate(codes):
+                            self.assertLess(abs(10*(c-low)/(high-low)-j/100), .00855)
+        q = 3.35/4096
+        self.assertLess((10*q+2.23973*1.22241*.004)/(2.23973-q), .00855)
+
+    def test_dac_gain(self):
+        # SLAS533B p4. Conditional linear slope screen away from the table point.
+        def peaks(rails):
+            return [.4*v*(1+error)*22*fb/(10*arm)
+                    for v,error,fb,arm in product(rails,(-.06,.06),(.99,1.01),(.99,1.01))]
+        rated = peaks([5])
+        self.assertAlmostEqual(min(rated)*15/22, 2.764158416)
+        self.assertAlmostEqual(max(rated)*15/22, 3.244242424)
+        self.assertGreater(max(rated)*15/22, 3*1.02)
+        screen = peaks([4.5,5.30])
+        self.assertAlmostEqual(min(screen)*15/22, 2.487742574)
+        self.assertAlmostEqual(max(screen)*15/22, 3.438896970)
+        for peak in screen:
+            self.assertTrue(.594 < 3/peak < .823)
+            self.assertGreater(-20*log10(3/peak), 1.7)
+        # Fixed calibration at the nominal point cannot track rail movement.
+        self.assertLess(3*4.5/5, 3*.98)
 
 
 class Voice(unittest.TestCase):
