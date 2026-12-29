@@ -63,23 +63,35 @@ def division(x, zone):
 
 
 class Clock:
+    # Milliseconds. Adjacent timestamps may carry opposite one-tick errors.
+    tolerance = 2 * .125
+
     def __init__(self):
         self.period, self.last, self.candidate = 400, None, None
+
+    def missing(self, now):
+        return self.last is not None and now-self.last > 1.5*self.period
 
     def edge(self, now):
         if self.last is None:
             self.last = now
             return
         dt = now-self.last
-        if dt < 300:
+        if dt < 300-self.tolerance:
             return
         self.last = now
-        if dt > 750:
+        if dt > 750+self.tolerance:
             self.candidate = None
             return
         if self.candidate and abs(dt-self.candidate) <= .04*self.candidate:
+            # Preserve both raw intervals until averaging to avoid one-sided bias.
             target = (dt+self.candidate)/2
-            self.period += (target-self.period)*(.125 if abs(target-self.period) < .05*self.period else 1)
+            if target <= 300+self.tolerance:
+                target = 300
+            elif target >= 750-self.tolerance:
+                target = 750
+            alpha = .125 if abs(target-self.period) < .05*self.period else 1
+            self.period = bound(self.period + alpha*(target-self.period),300,750)
         self.candidate = dt
 
     def times(self):
@@ -158,7 +170,49 @@ def kernel(phase):
     return [v/sum(h) for v in h]
 
 
-def transition():
-    """Work ledger, including VCA settling margin. Do not allocate another field."""
-    frames = ceil(.012*FS/16)
-    return [("down",0)]*frames+[("clear",256)]*256+[("up",0)]*frames
+BLOCK_S = 16/FS
+FADE_BLOCKS = ceil(.012/BLOCK_S)
+SETTLE_BLOCKS = ceil(.006/BLOCK_S)
+
+
+def transition(press=False):
+    """Block work ledger. Only Press has the analog LOSS path."""
+    plateau = [("settle",0)]*SETTLE_BLOCKS if press else []
+    return ([("down",0)]*FADE_BLOCKS + plateau +
+            [("clear",256)]*256 + [("up",0)]*FADE_BLOCKS)
+
+
+def press_witness(ret, dry, m, tau=.00047):
+    """Constant insert after DAC, initially unducked. Report SUM terms at block entry."""
+    first = vc = 0.
+    h = BLOCK_S/tau
+    decay = exp(-h)
+    step = 0
+    for stage,_ in transition(press=True):
+        yield stage, vc, (1-m)*dry, m*ret*10**(-vc/.66)
+        if stage in ("down","up"):
+            step += 1
+            falling, rising = crossfade(step/FADE_BLOCKS)
+            drive = 3.1*(rising if stage == "down" else falling)
+        else:
+            step = 0
+            drive = 3.1
+        # Exact equal-pole response for a held command over one block.
+        vc = drive + (vc-drive+h*(first-drive))*decay
+        first = drive + (first-drive)*decay
+
+
+ADC_MHZ = 12*100/(5*5)
+CONVERSION_US = 96/ADC_MHZ
+RECOVERY_US = 16
+
+
+def scan_us(direct, switched):
+    """Two conversions per signal. The idle interval starts after the discard."""
+    return (direct+switched)*(2*CONVERSION_US+RECOVERY_US) + switched*(2+80)
+
+
+def memory_codes(gap_us, r_kohm, c_nf, step_v=2.5, sample_pf=1):
+    """One adverse charge transfer. No claim about subsequent SAR switching."""
+    kick_codes = 4096*step_v/3.208 * sample_pf/(1000*c_nf)
+    return kick_codes*exp(-gap_us/(r_kohm*c_nf))

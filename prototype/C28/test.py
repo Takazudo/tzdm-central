@@ -161,6 +161,70 @@ class Field(unittest.TestCase):
         self.assertEqual(ceil(.5625*a.FS),26368)
         self.assertLess(26368+2,32768)
 
+    def test_endpoint_jitter(self):
+        for t in (300,750):
+            for sign in (-1,1):
+                for errors in ((0,sign*.125),(-sign*.125,sign*.125)):
+                    c=a.Clock()
+                    for i in range(8):
+                        c.edge(i*t+errors[i%2])
+                        self.assertEqual(c.period,400 if i<2 else t)
+                        self.assertTrue(75<=min(c.times())<=max(c.times())<=562.5)
+                    # Hold through a gap, then require two fresh intervals at the other stop.
+                    restart=12*t
+                    self.assertTrue(c.missing(restart))
+                    c.edge(restart)
+                    self.assertIsNone(c.candidate)
+                    self.assertFalse(c.missing(restart))
+                    after=1050-t
+                    c.edge(restart+after+sign*.125)
+                    self.assertEqual(c.period,t)
+                    c.edge(restart+2*after)
+                    self.assertEqual(c.period,after)
+        c=a.Clock()
+        for now in (0,299.75,599.5,899.25):
+            c.edge(now)
+        self.assertEqual(c.period,300)
+        c.edge(899.25+750.375)
+        self.assertIsNone(c.candidate)
+        self.assertEqual(c.period,300)
+        for _ in range(2):
+            c.edge(c.last+750.25)
+        self.assertEqual(c.period,750)
+
+    def test_adc_recovery(self):
+        self.assertEqual((a.ADC_MHZ,a.CONVERSION_US),(48,2))
+        self.assertAlmostEqual(a.memory_codes(2,5.3,1),2.189,places=3)
+        self.assertGreater(a.memory_codes(2,5.3,1),1)
+        self.assertLess(a.memory_codes(a.RECOVERY_US,5.3,1),.157)
+        self.assertEqual(a.scan_us(7,4),548)
+        self.assertLess(a.scan_us(8,0),1000)
+        for r,lo,hi in ((5.3,.95,1.1),(5.05,9.5,10.5)):
+            # Bound the initial kick and slowest recovery independently at full scale.
+            error=a.memory_codes(a.RECOVERY_US,r,hi,3.208)*hi/lo
+            self.assertLess(error,.33)
+        self.assertGreater(a.memory_codes(a.RECOVERY_US,5.3,1.1,3.208,5),1)
+
+    def test_press_return(self):
+        work=a.transition(press=True)
+        self.assertEqual(work,[("down",0)]*36+[("settle",0)]*18+
+                         [("clear",256)]*256+[("up",0)]*36)
+        self.assertLess(17*a.BLOCK_S,.006)
+        self.assertGreaterEqual(18*a.BLOCK_S,.006)
+        for tau in (.00047,.00060):
+            for ret in (-1,1):
+                for m in (0,.35,1):
+                    rows=list(a.press_witness(ret,.6,m,tau))
+                    self.assertEqual(rows[0][-1],m*ret)
+                    self.assertLess(rows[36][1],3.098)
+                    self.assertEqual(rows[54][0],"clear")
+                    for stage,vc,dry,wet in rows:
+                        self.assertEqual(dry,(1-m)*.6)
+                        if stage=="clear":
+                            self.assertGreater(vc,3.098)
+                            self.assertLess(abs(wet),10**(-50/20))
+                    self.assertGreaterEqual(abs(rows[-1][-1]),.60*m)
+
     def test_transitions(self):
         workload=a.transition()
         self.assertEqual(sum(n for stage,n in workload),65536)
