@@ -148,7 +148,7 @@ Choose Compact at 8 HP. It saves 5 HP. Catch SPREAD high beside METAL and CUT, t
 
 [Play · 13 HP](/prototype-data/P136-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P136-A-Play-plugged.svg) · [Cutouts](/prototype-data/P136-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P136-A-Play-print.svg)
 
-Preferred front · Compact. 206 proposed fitted parts. [Expanded CSV](/prototype-data/P136-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P136-A.json)
+Preferred front · Compact. 207 proposed fitted parts. [Expanded CSV](/prototype-data/P136-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P136-A.json)
 
 - **Limit rack faults and isolate bias** · Feed front and processing from protected rails
 - **Sense patch and travel** · Terminate normals and read wipers locally
@@ -236,6 +236,7 @@ Calculated proposals only. The full JSON includes terminal functions, channel as
 - **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
 - **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
 - **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **METALCV guarded zero** · 6 / 4.2 = 1.42857 V. GP46 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently.
 - **External ADC reserve** · 8 − 7 = 1 pins. GPIO40 onward in order ACC, METAL, SPREAD, CUT, CHD, OHD, METALCV. Signed CV biased by +REF. Others halved.
 - **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
 - **Digital inputs** · Event and switch count = 2 pins. GP6 CHQ, GP7 OHQ after GP0…5 codec.

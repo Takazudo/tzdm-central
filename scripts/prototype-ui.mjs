@@ -28,13 +28,20 @@ const refs = JSON.parse(await readFile("doc/src/components/panels.json")).filter
 assert.equal(refs.length, 15);
 const mime = { ".html":"text/html", ".js":"text/javascript", ".mjs":"text/javascript", ".css":"text/css",
   ".json":"application/json", ".svg":"image/svg+xml", ".wasm":"application/wasm", ".csv":"text/csv" };
+let guideTail;
 const server = createServer(async (request, response) => {
   try {
     const path = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
     const file = resolve(directory, "." + path + (path.endsWith("/") ? "index.html" : ""));
     assert(file.startsWith(directory + sep));
     const contents = await readFile(file);
-    response.writeHead(200, { "Content-Type": mime[extname(file)] || "application/octet-stream" }).end(contents);
+    response.writeHead(200, { "Content-Type": mime[extname(file)] || "application/octet-stream" });
+    // Commit the real guide before its links arrive, without a timer or fixture HTML.
+    if (guideTail && path === base + "p106/") {
+      response.write(contents.subarray(0, 1024));
+      await guideTail.promise;
+      response.end(contents.subarray(1024));
+    } else response.end(contents);
   } catch {
     response.writeHead(404).end();
   }
@@ -330,11 +337,9 @@ async function drumStudies() {
   console.log("P131–P140, 60 plugged layouts, parts, replacement and both exports passed");
 }
 
-async function fallbacks() {
-  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}});
-  await page.goto(origin + base);
-  await page.getByRole("heading", {name:"Plain guide and downloads"}).first().waitFor();
-  await page.locator('a[href="/docs/prototype/p106/"]').last().click();
+async function plainDownloads(page) {
+  // Click can return at commit. isVisible() samples once, even during parsing.
+  await page.waitForURL(origin + base + "p106/", { waitUntil: "load" });
   for (const key of ["P106-Core","P106-A","P106-B"]) {
     for (const suffix of [".csv",".json","-Compact-visual_evidence.svg","-Play-print.svg"]) {
       const url = "/prototype-data/" + key + suffix;
@@ -342,8 +347,38 @@ async function fallbacks() {
       assert((await page.request.get(origin + url)).ok());
     }
   }
-  await inspect(page, "plain-guide");
-  await page.close();
+}
+
+async function plainGuide(delayed) {
+  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}});
+  await page.goto(origin + base);
+  await page.getByRole("heading", {name:"Plain guide and downloads"}).first().waitFor();
+  if (delayed) guideTail = Promise.withResolvers();
+  try {
+    await page.locator('a[href="/docs/prototype/p106/"]').last().click();
+    if (delayed) {
+      const csv = "/prototype-data/P106-Core.csv";
+      const link = page.locator('a[href="' + csv + '"]').first();
+      await Promise.all([
+        plainDownloads(page),
+        link.isVisible().then(visible => assert.equal(visible, false)).finally(() => guideTail.resolve())
+      ]);
+      await link.evaluate(a => a.remove());
+      await assert.rejects(plainDownloads(page), { name: "AssertionError", message: csv });
+      console.log("Delayed P106 guide passed all 12 downloads and rejected the missing Core CSV link");
+    } else {
+      await plainDownloads(page);
+      await inspect(page, "plain-guide");
+    }
+  } finally {
+    guideTail?.resolve();
+    guideTail = undefined;
+    await page.close();
+  }
+}
+
+async function fallbacks() {
+  await plainGuide(false);
   const mobile = await browser.newPage({ viewport:{width:390,height:844} });
   mobile.setDefaultTimeout(8000);
   await mobile.goto(origin + base);
@@ -374,6 +409,7 @@ async function fallbacks() {
 }
 try {
   if (!regressionsOnly && !pilots) await drumStudies();
+  await plainGuide(true);
   await regressions(browser, origin, base, inspect);
   if (!regressionsOnly) {
     await fallbacks();
