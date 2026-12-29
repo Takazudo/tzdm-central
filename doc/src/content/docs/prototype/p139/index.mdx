@@ -1,0 +1,428 @@
+---
+title: "P139 · Rumble Grid study"
+description: "Patch KICK alone. Leave KEY on KICK. Turn DUCK up, then change ORDER during a ringing return."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P140 · Rumble Press](/docs/prototype/p140/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+## Source and proposed controls
+
+**External input** · Use either [Kick Bloom](/docs/prototype/p131/) or [Kick Drop](/docs/prototype/p132/) as an external source. These studies accept mono kicks and generate none.
+
+**tzdm study** · Grid converts KICK once and keeps dry, wet and compression on one digital timeline.
+
+**Key path** · KEY chooses KICK or EXT. EXT chooses mono SC or unipolar CV. Either audio key goes through a high-pass, full-wave rectifier and attack/REL envelope follower. CV goes directly through protection, 0–5 V clamping and smoothing, bypassing rectification and REL. SC never enters the mix.
+
+**Wet path** · ORDER chooses clocked delay (DIV, FB) → soft drive → ROOM or ROOM → soft drive → clocked delay. The combined return passes a 25 Hz high-pass and LOW. Rotary DUCK acts on that entire wet path alone. At full key, zero, half and full depth give 0, −12 and −24 dB. MIX blends dry and reduced wet before final compression.
+
+[Underdog, Techno Rumble Mastery](https://www.youtube.com/watch?v=oUbACkekJZ8), 24 May 2021. Indexed chapter metadata only, checked 29 December 2026. Parallel foundation at 1:14, shaping and dynamics at 4:42 and texture at 8:16 are rehearsal prompts. Direct retrieval was blocked. No playback or circuit claim.
+
+[Rehearse at 150 BPM](/docs/prototype/#from-a-dry-hit-to-a-delayed-swell)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P139-Core
+
+**Field** · KICK → ORDER pair around soft drive → high-pass → LOW → DUCK
+
+**Output** · Converted dry KICK + ducked field → MIX → COMP → DAC → OUT
+
+Patch KICK alone. Leave KEY on KICK. Turn DUCK up, then change ORDER during a ringing return. Follow DIV and FB into ROOM, then ride MIX with DUCK. The converted dry copy and attenuated return meet in DSP. Start with KICK only, KEY up at KICK, EXT up at SC, D&gt;R and 35% MIX. Increase DUCK from zero. Repeat with every socket occupied. KEY down enables EXT. Its upper SC uses the follower and REL, lower CV requests positive loss directly and bypasses REL. Flip ORDER between phrases. DUCK acts on the entire wet return before MIX. At full key and half depth expect 12 dB loss from 24 × 1 × 0.5, or about 0.251 gain. Dry bypasses this stage. COMP acts on their sum.
+
+Choose Compact at 12 HP. It saves 3 HP. Set ORDER beside the delay and room cluster. Move across REL and DUCK into MIX, then down to COMP. Play changes the grip sequence. Trace the effects across the top. Slide from REL down to DUCK beside MIX, with the key switches low left.
+
+[Compact · 12 HP](/prototype-data/P139-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P139-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P139-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P139-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P139-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P139-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P139-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P139-Core-Play-print.svg)
+
+Preferred front · Compact. 256 proposed fitted parts. [Expanded CSV](/prototype-data/P139-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P139-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · KICK or SC → HP → &#124;x&#124; → attack / REL → ADC ┐ · CV → protected ADC → clamp ────────────────┴→ select → e × DUCK → loss · KICK → ADC L → excitation · D&gt;R   excitation → D ↺ FB → drive → R ↺ damped matrix ┐ · R&gt;D   excitation → R ↺ damped matrix → drive → D ↺ FB ┴→ HP25 → LOW → ducked W · ADC L + W → MIX → COMP → DAC L → OUT
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition the signal and controls** · The full program, including compression, traverses one DSP timeline. The key uses a separate analog detector.
+
+[Compare P139-Core with the other versions](/docs/prototype/p139/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Draw a dry kick over the old room tail and shade the entire return under DUCK.
+
+**Risk** · An order swap could gap the dry timeline or duck only early energy.
+
+**Cable path** · Patch top to bottom at left. KICK → CLK → SC → CV → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching. KICK alone leaves 40.385 / 0.10 mm from the DUCK pinch to the nearest plug (iKICK). All plugged leaves 20.680 / 0.10 mm from the DUCK pinch to the nearest plug (iSC).
+
+**Next rehearsal** · Swap D&gt;R and R&gt;D with all leads present. Reject if a finger flips KEY or if DUCK spares the late wash.
+
+#### P139-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>KICK, SC, CV, DIV, FB, ROOM, LOW, DUCK, REL, MIX, COMP<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, KEY, EXT, ORDER<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP14 KICK GP15 SC GP16 REL GP17 clear<small>exclusive gates and PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP20…23 DIV FB ROOM LOW<small>one-hot select</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.KICK | path.KICK | KICK | buffered analog |
+| hands.SC | path.SC | SC | buffered analog |
+| hands.CV | path.CV | CV | buffered analog |
+| hands.DIV | path.DIV | DIV | buffered analog |
+| hands.FB | path.FB | FB | buffered analog |
+| hands.ROOM | path.ROOM | ROOM | buffered analog |
+| hands.LOW | path.LOW | LOW | buffered analog |
+| hands.DUCK | path.DUCK | DUCK | buffered analog |
+| hands.REL | path.REL | REL | buffered analog |
+| hands.MIX | path.MIX | MIX | buffered analog |
+| hands.COMP | path.COMP | COMP | buffered analog |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| hands.KEY | clock.KEY | KEY | 3V2 contact or event |
+| hands.EXT | clock.EXT | EXT | 3V2 contact or event |
+| hands.ORDER | clock.ORDER | ORDER | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or envelope |
+| clock.GP14 KICK GP15 SC GP16 REL GP17 clear | path.GP14 KICK GP15 SC GP16 REL GP17 clear | GP14 KICK GP15 SC GP16 REL GP17 clear | exclusive gates and PWM |
+| clock.GP20…23 DIV FB ROOM LOW | path.GP20…23 DIV FB ROOM LOW | GP20…23 DIV FB ROOM LOW | one-hot select |
+
+#### P139-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **Tail rejection pole** · 1/(2π × 20k × 100n) = 79.57747 Hz. AC key only. At 40 Hz magnitude ≈0.449. Require release and ripple tests with long tails.
+- **Fast release duty** · 37.75 × (1/40 − 1/300) = 0.81792 fraction. 1 µF, 350 Ω assumed switch, parallel conductance, 0 duty for 300 ms.
+- **External ADC reserve** · 8 − 7 = 1 pins. GPIO40 onward in order BANK, AUDIOKEY, CV, DUCK, REL, MIX, COMP. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Switched settle** · 5.3 kΩ × 1.1 nF × ln(8192) = 52.53362 µs. Allow 500 Ω switch and 50 pF additional. Wait 80 µs then discard one conversion.
+- **Digital inputs** · Event and switch count = 4 pins. GP6 CLKQ, GP7 KEY, GP8 EXT, GP9 ORDER after GP0…5 codec.
+- **Scheduling** · 120e6 × 16 / 46875 = 40960 cycles. One core. Processing ceiling 30720, rest for service.
+- **Last tap** · ceil(0.5625 × 46875) = 26368 frames. Two guards inside 32768. Never sum old and new without complementary weights.
+- **Spare SRAM** · 520 × 1024 − 2 × 32768 × 4 − 196608 = 73728 bytes. Before extra transition and control reserves.
+- **Half depth** · 10^(−12/20) = 0.25119 gain. Full key, wet only.
+- **Full depth** · 10^(−24/20) = 0.0631 gain. Full key, wet only.
+- **Period at start** · 60000/(150 × 2) = 200 ms. 1/8. CLK governs taps only.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.371 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 8.2 + 2.371 + 2.31 + 1.2 + 52.7544 + 7 = 73.83542 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 8.2 + 8 = 16.2 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 22.16458 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P139-A
+
+**Field** · KICK → ORDER pair around soft drive → high-pass → LOW → DUCK
+
+**Output** · Converted dry KICK + ducked field → MIX → COMP → DAC → OUT
+
+**Branch** · DRIVE sets the middle stage. Ducked return → WET before MIX and COMP.
+
+Monitor WET separately at dry MIX. Advance DRIVE and swap ORDER while holding ROOM fixed. Hold FB as DRIVE changes between the effects. Check WET after reduction at dry MIX, independently of master COMP. Start with KICK only, KEY up at KICK, EXT up at SC, D&gt;R and 35% MIX. Increase DUCK from zero. Repeat with every socket occupied. KEY down enables EXT. Its upper SC uses the follower and REL, lower CV requests positive loss directly and bypasses REL. Flip ORDER between phrases. DUCK acts on the entire wet return before MIX. At full key and half depth expect 12 dB loss from 24 × 1 × 0.5, or about 0.251 gain. Dry bypasses this stage. COMP acts on their sum.
+
+Choose Compact at 12 HP. It saves 3 HP. Set ORDER beside the delay and room cluster. Move across REL and DUCK into MIX, then down to COMP. Play changes the grip sequence. Trace the effects across the top. Slide from REL down to DUCK beside MIX, with the key switches low left.
+
+[Compact · 12 HP](/prototype-data/P139-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P139-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P139-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P139-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P139-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P139-A-Play-plugged.svg) · [Cutouts](/prototype-data/P139-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P139-A-Play-print.svg)
+
+Preferred front · Compact. 276 proposed fitted parts. [Expanded CSV](/prototype-data/P139-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P139-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · KICK or SC → HP → &#124;x&#124; → attack / REL → ADC ┐ · CV → protected ADC → clamp ────────────────┴→ select → e × DUCK → loss · KICK → ADC L → excitation · D&gt;R   excitation → D ↺ FB → drive → R ↺ damped matrix ┐ · R&gt;D   excitation → R ↺ damped matrix → drive → D ↺ FB ┴→ HP25 → LOW → ducked W → WET via DAC R in parallel · ADC L + W → MIX → COMP → DAC L → OUT
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition the signal and controls** · DRIVE acts once between effects. WET follows duck independently of dry gain and COMP.
+
+[Compare P139-A with the other versions](/docs/prototype/p139/?variant=A&compare=variants&view=plugged)
+
+**Advance** · Listen on WET with MIX dry to isolate the effect of DRIVE between the two orders.
+
+**Risk** · A loudness difference may mask commuting effects.
+
+**Cable path** · Patch top to bottom at left. KICK → CLK → SC → CV → WET → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching. KICK alone leaves 40.385 / 0.10 mm from the DUCK pinch to the nearest plug (iKICK). All plugged leaves 21.067 / 0.10 mm from the DUCK pinch to the nearest plug (iSC).
+
+**Next rehearsal** · Take OUT and WET together. Reject a crossed lead at DRIVE, a hidden ORDER state or a tap that follows MIX.
+
+#### P139-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>KICK, SC, CV, DIV, FB, ROOM, LOW, DUCK, REL, MIX, COMP, DRIVE<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, KEY, EXT, ORDER<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, WET<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP14 KICK GP15 SC GP16 REL GP17 clear<small>exclusive gates and PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP20…23 DIV FB ROOM LOW<small>one-hot select</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.KICK | path.KICK | KICK | buffered analog |
+| hands.SC | path.SC | SC | buffered analog |
+| hands.CV | path.CV | CV | buffered analog |
+| hands.DIV | path.DIV | DIV | buffered analog |
+| hands.FB | path.FB | FB | buffered analog |
+| hands.ROOM | path.ROOM | ROOM | buffered analog |
+| hands.LOW | path.LOW | LOW | buffered analog |
+| hands.DUCK | path.DUCK | DUCK | buffered analog |
+| hands.REL | path.REL | REL | buffered analog |
+| hands.MIX | path.MIX | MIX | buffered analog |
+| hands.COMP | path.COMP | COMP | buffered analog |
+| hands.DRIVE | path.DRIVE | DRIVE | buffered analog |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| hands.KEY | clock.KEY | KEY | 3V2 contact or event |
+| hands.EXT | clock.EXT | EXT | 3V2 contact or event |
+| hands.ORDER | clock.ORDER | ORDER | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or envelope |
+| path.WET | send.WET | WET | audio or envelope |
+| clock.GP14 KICK GP15 SC GP16 REL GP17 clear | path.GP14 KICK GP15 SC GP16 REL GP17 clear | GP14 KICK GP15 SC GP16 REL GP17 clear | exclusive gates and PWM |
+| clock.GP20…23 DIV FB ROOM LOW | path.GP20…23 DIV FB ROOM LOW | GP20…23 DIV FB ROOM LOW | one-hot select |
+
+#### P139-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **Tail rejection pole** · 1/(2π × 20k × 100n) = 79.57747 Hz. AC key only. At 40 Hz magnitude ≈0.449. Require release and ripple tests with long tails.
+- **Fast release duty** · 37.75 × (1/40 − 1/300) = 0.81792 fraction. 1 µF, 350 Ω assumed switch, parallel conductance, 0 duty for 300 ms.
+- **External ADC reserve** · 8 − 8 = 0 pins. GPIO40 onward in order BANK, AUDIOKEY, CV, DUCK, REL, MIX, COMP, DRIVE. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Switched settle** · 5.3 kΩ × 1.1 nF × ln(8192) = 52.53362 µs. Allow 500 Ω switch and 50 pF additional. Wait 80 µs then discard one conversion.
+- **Digital inputs** · Event and switch count = 4 pins. GP6 CLKQ, GP7 KEY, GP8 EXT, GP9 ORDER after GP0…5 codec.
+- **Scheduling** · 120e6 × 16 / 46875 = 40960 cycles. One core. Processing ceiling 30720, rest for service.
+- **Last tap** · ceil(0.5625 × 46875) = 26368 frames. Two guards inside 32768. Never sum old and new without complementary weights.
+- **Spare SRAM** · 520 × 1024 − 2 × 32768 × 4 − 196608 = 73728 bytes. Before extra transition and control reserves.
+- **Half depth** · 10^(−12/20) = 0.25119 gain. Full key, wet only.
+- **Full depth** · 10^(−24/20) = 0.0631 gain. Full key, wet only.
+- **Period at start** · 60000/(150 × 2) = 200 ms. 1/8. CLK governs taps only.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.434 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 10.2 + 2.434 + 2.31 + 1.2 + 52.7544 + 7 = 75.89842 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 10.2 + 8 = 18.2 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 20.10158 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P139-B
+
+**Field** · (KICK + SEND × TEXT) → limiter → ORDER pair around soft drive → high-pass → LOW → DUCK
+
+**Output** · Converted dry KICK + ducked field → MIX → COMP → DAC → OUT
+
+Feed a texture into TEXT and leave KICK quiet. Raise SEND, then key the texture from an independent SC. Leave KICK silent and raise SEND on TEXT. The extra input excites only the field. Select SC to key it separately. Start with KICK only, KEY up at KICK, EXT up at SC, D&gt;R and 35% MIX. Increase DUCK from zero. Repeat with every socket occupied. KEY down enables EXT. Its upper SC uses the follower and REL, lower CV requests positive loss directly and bypasses REL. Flip ORDER between phrases. DUCK acts on the entire wet return before MIX. At full key and half depth expect 12 dB loss from 24 × 1 × 0.5, or about 0.251 gain. Dry bypasses this stage. COMP acts on their sum.
+
+Choose Compact at 12 HP. It saves 3 HP. Set ORDER beside the delay and room cluster. Move across REL and DUCK into MIX, then down to COMP. Play changes the grip sequence. Trace the effects across the top. Slide from REL down to DUCK beside MIX, with the key switches low left.
+
+[Compact · 12 HP](/prototype-data/P139-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P139-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P139-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P139-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P139-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P139-B-Play-plugged.svg) · [Cutouts](/prototype-data/P139-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P139-B-Play-print.svg)
+
+Preferred front · Compact. 274 proposed fitted parts. [Expanded CSV](/prototype-data/P139-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P139-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · KICK or SC → HP → &#124;x&#124; → attack / REL → ADC ┐ · CV → protected ADC → clamp ────────────────┴→ select → e × DUCK → loss · (KICK → ADC L) + (TEXT → ADC R × SEND) → limiter → excitation · D&gt;R   excitation → D ↺ FB → drive → R ↺ damped matrix ┐ · R&gt;D   excitation → R ↺ damped matrix → drive → D ↺ FB ┴→ HP25 → LOW → ducked W · ADC L + W → MIX → COMP → DAC L → OUT
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition the signal and controls** · Converter R joins only the wet excitation. KICK remains the sole dry source and internal detector feed.
+
+[Compare P139-B with the other versions](/docs/prototype/p139/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Raise SEND with TEXT alone and KICK selected to check for accidental self-ducking.
+
+**Risk** · A mistaken sum before the split could self-duck or leak texture into dry.
+
+**Cable path** · Patch top to bottom at left. KICK → CLK → TEXT → SC → CV → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching. KICK alone leaves 40.385 / 0.10 mm from the DUCK pinch to the nearest plug (iKICK). All plugged leaves 21.067 / 0.10 mm from the DUCK pinch to the nearest plug (iTEXT).
+
+**Next rehearsal** · Hold SEND through a MIX sweep. Reject a nudge to REL, texture in the dry copy or self-triggered reduction from TEXT.
+
+#### P139-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>KICK, SC, CV, DIV, FB, ROOM, LOW, DUCK, REL, MIX, COMP, TEXT, SEND<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, KEY, EXT, ORDER<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP14 KICK GP15 SC GP16 REL GP17 clear<small>exclusive gates and PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP20…23 DIV FB ROOM LOW<small>one-hot select</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.KICK | path.KICK | KICK | buffered analog |
+| hands.SC | path.SC | SC | buffered analog |
+| hands.CV | path.CV | CV | buffered analog |
+| hands.DIV | path.DIV | DIV | buffered analog |
+| hands.FB | path.FB | FB | buffered analog |
+| hands.ROOM | path.ROOM | ROOM | buffered analog |
+| hands.LOW | path.LOW | LOW | buffered analog |
+| hands.DUCK | path.DUCK | DUCK | buffered analog |
+| hands.REL | path.REL | REL | buffered analog |
+| hands.MIX | path.MIX | MIX | buffered analog |
+| hands.COMP | path.COMP | COMP | buffered analog |
+| hands.TEXT | path.TEXT | TEXT | buffered analog |
+| hands.SEND | path.SEND | SEND | buffered analog |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| hands.KEY | clock.KEY | KEY | 3V2 contact or event |
+| hands.EXT | clock.EXT | EXT | 3V2 contact or event |
+| hands.ORDER | clock.ORDER | ORDER | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or envelope |
+| clock.GP14 KICK GP15 SC GP16 REL GP17 clear | path.GP14 KICK GP15 SC GP16 REL GP17 clear | GP14 KICK GP15 SC GP16 REL GP17 clear | exclusive gates and PWM |
+| clock.GP20…23 DIV FB ROOM LOW | path.GP20…23 DIV FB ROOM LOW | GP20…23 DIV FB ROOM LOW | one-hot select |
+
+#### P139-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **Tail rejection pole** · 1/(2π × 20k × 100n) = 79.57747 Hz. AC key only. At 40 Hz magnitude ≈0.449. Require release and ripple tests with long tails.
+- **Fast release duty** · 37.75 × (1/40 − 1/300) = 0.81792 fraction. 1 µF, 350 Ω assumed switch, parallel conductance, 0 duty for 300 ms.
+- **External ADC reserve** · 8 − 8 = 0 pins. GPIO40 onward in order BANK, AUDIOKEY, CV, DUCK, REL, MIX, COMP, SEND. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Switched settle** · 5.3 kΩ × 1.1 nF × ln(8192) = 52.53362 µs. Allow 500 Ω switch and 50 pF additional. Wait 80 µs then discard one conversion.
+- **Digital inputs** · Event and switch count = 4 pins. GP6 CLKQ, GP7 KEY, GP8 EXT, GP9 ORDER after GP0…5 codec.
+- **Scheduling** · 120e6 × 16 / 46875 = 40960 cycles. One core. Processing ceiling 30720, rest for service.
+- **Last tap** · ceil(0.5625 × 46875) = 26368 frames. Two guards inside 32768. Never sum old and new without complementary weights.
+- **Spare SRAM** · 520 × 1024 − 2 × 32768 × 4 − 196608 = 73728 bytes. Before extra transition and control reserves.
+- **Half depth** · 10^(−12/20) = 0.25119 gain. Full key, wet only.
+- **Full depth** · 10^(−24/20) = 0.0631 gain. Full key, wet only.
+- **Period at start** · 60000/(150 × 2) = 200 ms. 1/8. CLK governs taps only.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.434 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 9.2 + 2.434 + 2.31 + 1.2 + 52.7544 + 7 = 74.89842 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 9.2 + 8 = 17.2 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 21.10158 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

@@ -1,0 +1,357 @@
+---
+title: "P138 · 909 Ride study"
+description: "Alternate BELL endpoints on successive strikes. Hold DEC still while increasing DAMP."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P137 · 909 Hats](/docs/prototype/p137/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+## Source and proposed controls
+
+**Roland reference** · Ride uses IC54, IC53, RA12 and Q69, with address-derived gain via RA13 and Q68. The IC62 example on p. 5 describes crash. Playback rate has a tuning precedent.
+
+**tzdm study** · BELL blends aligned bell and bow reads. DEC sets the low decay while DAMP shortens only the highs. Both original buffers remain empty.
+
+[TR-909 Service Notes, 15 June 1984](https://www.polynominal.com/site/studio/gear/drum/roland-tr909/roland-tr909-service-manual.pdf), p. 4 (3) Hi-Hat and Crash/Ride blocks, pp. 5–6 (4–5) Digital Voice Generators, address table and reset, p. 11 (10) VG 73133090 lower row. [TR-909 Owner’s Manual](https://cdn.roland.com/assets/media/pdf/TR-909_OM.pdf), Sound Check p. 7 (5) and Sound Section p. 8 (6). [TR-909 controls](https://support.roland.com/hc/en-us/articles/201921899-TR-909-Technical-Specifications), Ride Cymbal.
+
+[Rehearse at 150 BPM](/docs/prototype/#from-a-dry-hit-to-a-delayed-swell)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P138-Core
+
+**Voice** · TRIG + ACC → bell and bow → BELL → low and damped high → DEC → OUT
+
+Alternate BELL endpoints on successive strikes. Hold DEC still while increasing DAMP. Raise BELL toward bow, then return to bell. Keep the whole decay fixed and vary only high-band loss.
+
+Choose Compact at 6 HP. It saves 4 HP. Work down the right column from RATE to DEC and DAMP. Keep a finger on BELL to the left. Play changes the grip sequence. Follow a triangle from RATE through DAMP to DEC. Keep the whole right edge for BELL.
+
+[Compact · 6 HP](/prototype-data/P138-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P138-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P138-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P138-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P138-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P138-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P138-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P138-Core-Play-print.svg)
+
+Preferred front · Compact. 175 proposed fitted parts. [Expanded CSV](/prototype-data/P138-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P138-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · TRIG + ACC → arbitration → head and retirement weights · bell and bow readers → BELL → low and damped high → DEC → L DAC → OUT
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition the signal and controls** · Time-aligned bell and bow share the address. DAMP accelerates only the high residual.
+
+[Compare P138-Core with the other versions](/docs/prototype/p138/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Move BELL on alternate strikes and use DAMP to lose shimmer while holding the low decay.
+
+**Risk** · Damping might actually shorten the low component.
+
+**Cable path** · Patch left to right below the hands. TRIG → ACC → OUT. Drop leads vertically. Vertical leads cover 51.1% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · Retrigger through a loud tail. Reject if DAMP cannot turn during the blend without moving DEC or a release clicks.
+
+#### P138-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, RATE, BELL, DEC, DAMP<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.ACC | path.ACC | ACC | buffered analog |
+| hands.RATE | path.RATE | RATE | buffered analog |
+| hands.BELL | path.BELL | BELL | buffered analog |
+| hands.DEC | path.DEC | DEC | buffered analog |
+| hands.DAMP | path.DAMP | DAMP | buffered analog |
+| hands.TRIGQ | clock.TRIGQ | TRIGQ | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or envelope |
+
+#### P138-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 5 = 3 pins. GPIO40 onward in order ACC, RATE, BELL, DEC, DAMP. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 1 pins. GP6 TRIGQ after GP0…5 codec.
+- **Scheduling** · 120e6 × 16 / 46875 = 40960 cycles. One core. Processing ceiling 30720, rest for service.
+- **Original PCM reservation** · 2 × 300000 = 600000 bytes. Future mono 16-bit frames in integral flash. Empty at present.
+- **Passband ceiling** · 12000 × 1.5 = 18000 Hz. Offline cutoff target. Test image rejection at fastest rate.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P138-A
+
+**Voice** · TRIG + ACC → bell and bow → BELL → low and damped high → DEC → OUT
+
+**Branch** · Late mask → TAIL · CHOKE → both gains
+
+Send TAIL to a separate return. Strike, then close with CHOKE during both attack and wash. Sweep the blend during overlapping strikes. Compare OUT against the isolated tail that fades in from 30 to 40 ms.
+
+Choose Compact at 8 HP. It saves 3 HP. Work down the right column from RATE to DEC and DAMP. Keep a finger on BELL to the left. Play changes the grip sequence. Follow a triangle from RATE through DAMP to DEC. Keep the whole right edge for BELL.
+
+[Compact · 8 HP](/prototype-data/P138-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P138-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P138-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P138-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P138-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P138-A-Play-plugged.svg) · [Cutouts](/prototype-data/P138-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P138-A-Play-print.svg)
+
+Preferred front · Compact. 190 proposed fitted parts. [Expanded CSV](/prototype-data/P138-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P138-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · TRIG + ACC → arbitration → head and retirement weights · bell and bow readers → BELL → low and damped high → DEC → L DAC → OUT · CHOKE → both gains. Shaped ride → late mask → R DAC → TAIL
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition the signal and controls** · An independent DAC tap opens after the onset. The veto applies to both taps.
+
+[Compare P138-A with the other versions](/docs/prototype/p138/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Return TAIL alongside a closed hat and check that CHOKE stops the late contribution too.
+
+**Risk** · A tail gate might stay open on restart.
+
+**Cable path** · Patch top to bottom at left. TRIG → ACC → CHOKE → TAIL → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With both outputs occupied, kill at onset and again in the wash. Reject a hidden CHOKE name, a caught plug or a click.
+
+#### P138-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, RATE, BELL, DEC, DAMP<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGQ, CHOKEQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, TAIL<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.ACC | path.ACC | ACC | buffered analog |
+| hands.RATE | path.RATE | RATE | buffered analog |
+| hands.BELL | path.BELL | BELL | buffered analog |
+| hands.DEC | path.DEC | DEC | buffered analog |
+| hands.DAMP | path.DAMP | DAMP | buffered analog |
+| hands.TRIGQ | clock.TRIGQ | TRIGQ | 3V2 contact or event |
+| hands.CHOKEQ | clock.CHOKEQ | CHOKEQ | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or envelope |
+| path.TAIL | send.TAIL | TAIL | audio or envelope |
+
+#### P138-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 5 = 3 pins. GPIO40 onward in order ACC, RATE, BELL, DEC, DAMP. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 2 pins. GP6 TRIGQ, GP7 CHOKEQ after GP0…5 codec.
+- **Scheduling** · 120e6 × 16 / 46875 = 40960 cycles. One core. Processing ceiling 30720, rest for service.
+- **Original PCM reservation** · 2 × 300000 = 600000 bytes. Future mono 16-bit frames in integral flash. Empty at present.
+- **Passband ceiling** · 12000 × 1.5 = 18000 Hz. Offline cutoff target. Test image rejection at fastest rate.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P138-B
+
+**Voice** · TRIG + ACC → bell and bow → BELL → low and damped high → DEC → OUT
+
+**Branch** · REV latched at strike + RATECV → bounded address
+
+Set REV before each hit. Sweep RATECV during a reverse pass and flip direction again mid-decay. Set FWD or REV before the next attack, then ride the balance as RATECV moves the increment. Direction latches on strike.
+
+Choose Compact at 8 HP. It saves 2 HP. Work down the right column from RATE to DEC and DAMP. Keep a finger on BELL to the left. Play changes the grip sequence. Follow a triangle from RATE through DAMP to DEC. Keep the whole right edge for BELL.
+
+[Compact · 8 HP](/prototype-data/P138-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P138-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P138-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P138-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P138-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P138-B-Play-plugged.svg) · [Cutouts](/prototype-data/P138-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P138-B-Play-print.svg)
+
+Preferred front · Compact. 187 proposed fitted parts. [Expanded CSV](/prototype-data/P138-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P138-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · TRIG + ACC → arbitration → head and retirement weights · bell and bow readers → BELL → low and damped high → DEC → L DAC → OUT · REV latch + RATECV → bounded address
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition the signal and controls** · The mode is sampled only on acceptance. The reverse reader begins on the last legal word.
+
+[Compare P138-B with the other versions](/docs/prototype/p138/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Flip REV during a RATECV sweep and verify that direction waits for a fresh strike.
+
+**Risk** · Unsigned wrap would put another excitation at the end.
+
+**Cable path** · Patch top to bottom at left. TRIG → ACC → RATECV → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · Reach from RATE to REV mid-tail. Reject an accidental blend change, instant in-flight reversal, bad last address or sound after reset.
+
+#### P138-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ACC, RATE, BELL, DEC, DAMP, RATECV<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIGQ, REV<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.ACC | path.ACC | ACC | buffered analog |
+| hands.RATE | path.RATE | RATE | buffered analog |
+| hands.BELL | path.BELL | BELL | buffered analog |
+| hands.DEC | path.DEC | DEC | buffered analog |
+| hands.DAMP | path.DAMP | DAMP | buffered analog |
+| hands.RATECV | path.RATECV | RATECV | buffered analog |
+| hands.TRIGQ | clock.TRIGQ | TRIGQ | 3V2 contact or event |
+| hands.REV | clock.REV | REV | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or envelope |
+
+#### P138-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 6 = 2 pins. GPIO40 onward in order ACC, RATE, BELL, DEC, DAMP, RATECV. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 2 pins. GP6 TRIGQ, GP7 REV after GP0…5 codec.
+- **Scheduling** · 120e6 × 16 / 46875 = 40960 cycles. One core. Processing ceiling 30720, rest for service.
+- **Original PCM reservation** · 2 × 300000 = 600000 bytes. Future mono 16-bit frames in integral flash. Empty at present.
+- **Passband ceiling** · 12000 × 1.5 = 18000 Hz. Offline cutoff target. Test image rejection at fastest rate.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

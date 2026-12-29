@@ -15,9 +15,12 @@ class Choices(unittest.TestCase):
         cls.data = projection()
 
     def test_studies(self):
-        self.assertEqual(len(self.data["decisions"]), 390)
+        self.assertEqual(len(self.data["decisions"]), 420)
         for change in (
             lambda a: a.pop(),
+            lambda a: a[-1].update(compare="P095"),
+            lambda a: a[-6].update(compare="P137"),
+            lambda a: a[-3].update(compare="P136"),
             lambda a: a.append(a[0]),
             lambda a: a[0].update(compare="P000"),
             lambda a: a[1].update(compare="P002"),
@@ -35,6 +38,9 @@ class Choices(unittest.TestCase):
         reasons = {r["key"]: r["reason"] for r in self.data["decisions"]}
         # Pin the gesture and signal distinctions at the public export boundary.
         expected = {
+            "P139-B": ("SEND", "TEXT", "self-ducking"),
+            "P140-A": ("ENV", "RELCV", "direct CV"),
+            "P140-B": ("SEND", "RET", "TRIM"),
             "P018-Core": ("AMTA and AMTB", "fixed-duration trigger packets by hand"),
             "P019-Core": ("WAIT fader", "EDIT unpatched", "DEPTH only scales EDIT"),
             "P033-A": ("recording at SOURCE time the sparks", "GRAIN keeps the internal noise"),
