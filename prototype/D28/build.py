@@ -18,7 +18,7 @@ evidence = import_module("prototype.panel-tools.evidence")
 render = import_module("prototype.panel-tools.render").render
 geometry = import_module("prototype.panel-tools.geometry")
 # Lock the parsed digest map too. Regenerating C28 alone cannot silently renew a review.
-REVIEWED = "76cdbc0c624bcdd79b75f905fc2c4209b6315d581015864126b57acbb8bdf9ba"
+REVIEWED = "97e22fb1eb87bfd4db8df54ef67c890704900ba1630b5381d64de6361b484305"
 
 
 def save(target, obj):

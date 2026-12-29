@@ -38,9 +38,9 @@ architecture/dimensions.mdx · project panel table
 
 ## Same fitted population
 
-[C28 signal trace](../../C28/P138-B.md) · [All 187 fitted instances](../../C28/P138-B.csv) · [BOM](../../C28/P138-B-bom.md)
+[C28 signal trace](../../C28/P138-B.md) · [All 188 fitted instances](../../C28/P138-B.csv) · [BOM](../../C28/P138-B-bom.md)
 
-Parsed circuit digest `1d63dcce6842dc0fca8ef9893331ef25ec052f814e072274d1c18f301e9ffbb6`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `fc5023adf36e0f64a50bd089115af8a92aaf1dd1679fdaeec8b3b8f5725e5186`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |

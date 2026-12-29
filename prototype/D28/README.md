@@ -74,8 +74,16 @@ Check the proposed 5.08 × HP − 0.40 mm relief on a real strip. See [width sou
 
 Run at the repository root with the [pinned Linux CPython 3.12 packages](../../.github/workflows/panels.yml).
 Run the builder in a disposable copy and compare the entire directory byte for byte. It locks the parsed
-[C28 digest map](../C28/digests.json) from 516cb11e688a0295a516aa576010e10c755af3e1, joined at
-0595411c9fe821a5555cf4196857a5820b4bd2d6. Review changed circuits and renew that lock before repeating
+[C28 digest map](../C28/digests.json) from [correction #290](https://github.com/Takazudo/tzdm-central/pull/290)
+at `7c21841812f668668e798dbe172924a019f5de9e`, integrated at `06f58be42c902d5ee962c0eb7a29827c538b8ecf`.
+
+The [signed-input correction](../C28/engineering.md) adds a 100 kΩ reference arm on the engine
+at GP46 for P136-A and P137-A, and GP45 for P138-B and P140-A. Each gains one fitted part.
+The DAC review distinguishes ±6% maximum gain error at the specified table conditions from the
+±2% calibrated target. All front identities, terminal assignments, placements and drawings remain
+unchanged. Calibration and physical verification remain open.
+
+Review changed circuits and renew that lock before repeating
 the render and image assessment. The shared scoped run should say PARTIAL and count 15 versions.
 
 ```sh
