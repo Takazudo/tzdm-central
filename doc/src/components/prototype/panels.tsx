@@ -20,29 +20,39 @@ const limit = 20;
 const studies = 130;
 const versions = ["Core", "A", "B"];
 function validate(rows: Proposal[]) {
-  const expected = new Set(Array.from({ length: studies }, (_, i) =>
-    versions.map(v => "P" + String(i + 1).padStart(3, "0") + "-" + v)).flat());
-  if (!Array.isArray(rows)) throw Error("Invalid collection");
-  for (const row of rows) {
-    if (typeof row.key !== "string" || !expected.delete(row.key) || !layouts.includes(row.selected) ||
+  if (!Array.isArray(rows) || rows.length !== studies * versions.length) throw Error("Incomplete collection");
+  for (const [i, row] of rows.entries()) {
+    const study = String(Math.floor(i / versions.length) + 1).padStart(3, "0");
+    if (row.key !== `P${study}-${versions[i % versions.length]}` || !layouts.includes(row.selected) ||
         ![row.name, row.family].every(v => typeof v === "string" && v.trim()) ||
         !Array.isArray(row.layouts) || row.layouts.length !== layouts.length ||
-        !layouts.every(id => row.layouts.some(f => f.layout === id))) throw Error("Invalid pair");
+        !layouts.every((id, j) => row.layouts[j].layout === id)) throw Error("Invalid pair");
     const controls = Object.entries(row.controls);
     if (!controls.length || controls.some(([, [[kind, bore, red, window], name, centred]]) =>
-      !LAYERS.some(layer => layer.kinds.includes(kind)) || !Number.isFinite(bore) ||
-      typeof red !== "boolean" || !Array.isArray(window) || !window.every(Number.isFinite) ||
+      !LAYERS.some(layer => layer.kinds.includes(kind)) || !Number.isFinite(bore) || bore <= 0 ||
+      typeof red !== "boolean" || !Array.isArray(window) || window.length !== (kind === "slider" ? 3 : 0) ||
+      !window.every(v => Number.isFinite(v) && v > 0) ||
       typeof name !== "string" || typeof centred !== "boolean")) throw Error("Invalid controls");
     for (const f of row.layouts) {
+      // Match the 3U design contract and the adapter's slider-only half turn.
+      if (!Number.isSafeInteger(f.hp) || f.hp <= 0 || f.h !== 128.5 ||
+          !Number.isFinite(f.w) || f.w <= (f.hp - 1) * 5.08 || f.w > f.hp * 5.08 ||
+          !Array.isArray(f.screws) || !f.screws.length || f.screws.some(p =>
+            !Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite) ||
+            p[0] <= 0 || p[0] >= f.w || p[1] <= 0 || p[1] >= f.h) ||
+          !Array.isArray(f.points) || f.points.length !== controls.length) throw Error("Invalid geometry");
       const refs = new Set(controls.map(([ref]) => ref));
-      if (![f.w, f.h, f.hp].every(v => Number.isFinite(v) && v > 0) ||
-          !Array.isArray(f.screws) || !f.screws.length ||
-          f.screws.some(p => !Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite)) ||
-          !Array.isArray(f.points) || f.points.some(p => !Array.isArray(p) || p.length !== 4 ||
-            !refs.delete(p[0]) || !p.slice(1).every(Number.isFinite)) || refs.size) throw Error("Invalid geometry");
+      for (const p of f.points) {
+        if (!Array.isArray(p) || p.length !== 4 || !refs.delete(p[0])) throw Error("Invalid placement");
+        const [ref, x, y, rotation] = p;
+        const [[kind, bore, , window]] = row.controls[ref];
+        if (!Number.isFinite(x) || !Number.isFinite(y) ||
+            Math.min(x, f.w - x) < Math.max(bore, window[0] ?? 0) / 2 ||
+            Math.min(y, f.h - y) < Math.max(bore, window[1] ?? 0) / 2 ||
+            !(rotation === 0 || kind === "slider" && rotation === 180)) throw Error("Invalid geometry");
+      }
     }
   }
-  if (expected.size) throw Error("Incomplete collection");
 }
 
 const action = (text: string, run: () => void) => {
