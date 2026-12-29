@@ -38,9 +38,9 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 ## Same fitted population
 
-[C28 signal trace](../../C28/P136-A.md) · [All 206 fitted instances](../../C28/P136-A.csv) · [BOM](../../C28/P136-A-bom.md)
+[C28 signal trace](../../C28/P136-A.md) · [All 207 fitted instances](../../C28/P136-A.csv) · [BOM](../../C28/P136-A-bom.md)
 
-Parsed circuit digest `b75030af2f8dca7203529ef8170c1df4c26b27f683ce4615ff05ef3a6cab6dd0`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `1ed9df6f36d57be773efe4256258d6555887e622e57025e82971296e83becaf5`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
