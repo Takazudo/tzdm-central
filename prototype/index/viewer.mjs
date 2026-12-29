@@ -385,10 +385,17 @@ try {
     const initial = await page.evaluate(() => history.length);
     let middle = false, loaded = 0;
     for (let offset = 0; offset < collection.length;) {
-      await figures.nth(offset).evaluate(f => window.scrollBy(0, f.getBoundingClientRect().top - 90));
-      await ready();
-      const found = await figures.evaluateAll((fs, offset) => fs.slice(offset).filter(f =>
-        f.getBoundingClientRect().top < innerHeight - 50).map(f => {
+      await figures.nth(offset).evaluate(f => window.scrollBy({
+        top: f.getBoundingClientRect().top - 90, behavior: "instant",
+      }));
+      // Appending a new flex row can expose more slots after the image decode
+      // snapshot. Check readiness and read the same visible set in one frame.
+      const snapshot = await page.waitForFunction(offset => {
+        const batch = [...document.querySelectorAll(".pv [data-front]")].slice(offset)
+          .filter(f => f.getBoundingClientRect().top < innerHeight - 50);
+        if (!batch.length || !batch.every(f => f.getBoundingClientRect().bottom > 0 &&
+          f.querySelector('[data-art="ready"] img')?.naturalWidth && f.querySelector(".pv-hardware"))) return false;
+        return batch.map(f => {
           const img = f.querySelector("img"), svg = f.querySelector("svg");
           const a = img.getBoundingClientRect(), b = svg.getBoundingClientRect();
           return { id: f.dataset.front, image: img.getAttribute("src"), width: a.width, height: a.height,
@@ -397,7 +404,10 @@ try {
             screws: [...svg.querySelectorAll('[data-layer="screw"] > g')].map(g => g.getAttribute("transform")),
             parts: [...svg.querySelectorAll("[data-part]")].map(g =>
               [g.dataset.part, g.parentElement.dataset.layer, g.getAttribute("transform")]).sort() };
-      }), offset);
+        });
+      }, offset);
+      const found = await snapshot.jsonValue();
+      await snapshot.dispose();
       assert(found.length > 0);
       const extent = await figures.count();
       if (extent !== loaded) {
