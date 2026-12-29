@@ -311,6 +311,47 @@ async function exactLinkFocus() {
   await check(1);
 }
 
+// A view transition can cover a link or replace the whole viewer between polls.
+// Re-query the expected card each time without a locator action that might scroll.
+function exposedLink({ id, index }) {
+  const card = document.querySelector(`.pv-fronts [data-front="${CSS.escape(id)}"]`);
+  const a = card?.querySelectorAll(".pv-links a")[index];
+  if (!a?.isConnected || a.dataset.control !== (index ? "download" : "details") ||
+      !a.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false;
+  const r = a.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 &&
+    document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === a;
+}
+
+async function linkProbeControls() {
+  // Synthetic controls on the initial blank page, before any site navigation.
+  await page.setContent(`<div class="pv-fronts"><div data-front="fixture"><span class="pv-links">
+    <a data-control="details" href="#details">Details</a>
+    <a data-control="download" href="#download">Bare SVG</a>
+  </span></div></div>`);
+  const probe = (id = "fixture", index = 0) => page.evaluate(exposedLink, { id, index });
+  assert.equal(await probe("other"), false);
+  assert.equal(await probe(), true);
+  assert.equal(await probe("fixture", 1), true);
+  const link = page.locator(".pv-links a").first();
+  await link.evaluate(a => a.dataset.control = "download");
+  assert.equal(await probe(), false);
+  await link.evaluate(a => a.dataset.control = "details");
+  for (const style of ["visibility:hidden", "opacity:0", "display:block;width:0;height:0"]) {
+    await link.evaluate((a, style) => a.style.cssText = style, style);
+    assert.equal(await probe(), false, style);
+  }
+  await link.evaluate(a => {
+    a.removeAttribute("style");
+    document.body.insertAdjacentHTML("beforeend", '<div id="cover" style="position:fixed;inset:0"></div>');
+  });
+  assert.equal(await probe(), false, "covered");
+  await page.locator("#cover").evaluate(cover => cover.remove());
+  assert.equal(await probe(), true, "uncovered");
+  await link.evaluate(a => a.parentElement.remove());
+  assert.equal(await probe(), false, "unmounted");
+}
+
 async function enlargedLinkFocus() {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const colorScheme of ["light", "dark"]) {
@@ -342,26 +383,45 @@ async function enlargedLinkFocus() {
       async function check(index, step) {
         await links.nth(index).waitFor();
         await ready();
-        // A cross-document view transition can temporarily cover the link.
-        // Hit-test without using a locator action that could scroll it into view.
-        await page.waitForFunction(index => {
-          const a = document.querySelectorAll(".pv-links a")[index];
-          const r = a.getBoundingClientRect();
-          return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === a;
-        }, index);
-        const actual = await drawing.evaluate(d => ({
+        await page.waitForFunction(exposedLink, { id, index });
+        const actual = await drawing.evaluate((d, index) => ({
+          focused: d.parentElement.querySelectorAll(".pv-links a")[index] === document.activeElement,
           control: document.activeElement.dataset.control, pan: d.scrollLeft, top: d.getBoundingClientRect().top,
-        }));
+        }), index);
         console.log(study, colorScheme, step, { pan, top }, actual);
         if (captures) await page.screenshot({ path: captures + "/" + study + "-" + colorScheme + "-" + step + ".png" });
+        assert.equal(actual.focused, true);
         assert.equal(actual.control, index ? "download" : "details");
         assert.equal(actual.pan, pan);
         assert(Math.abs(actual.top - top) < 1);
       }
+      const viewerURL = page.url();
       await check(0, "before");
       await page.keyboard.press("Enter");
       await page.waitForURL(u => u.pathname.endsWith("/" + study.toLowerCase() + "/"));
-      await page.goBack();
+      // The router commits the URL before replacing the outgoing viewer.
+      await page.locator(`.pt-tools [data-pick="${id}"]`).waitFor();
+      assert.equal(await card.count(), 0);
+      if ((study === "P130" && colorScheme === "light") || (study === "P016" && colorScheme === "dark")) {
+        // Hold the real returning projection across the empty interval from #287.
+        const release = Promise.withResolvers();
+        await page.route("**/fronts.json", async route => {
+          await release.promise;
+          await route.fallback();
+        }, { times: 1 });
+        try {
+          await Promise.all([page.waitForRequest("**/fronts.json"), page.goBack()]);
+          await pv.getByText("Loading layouts…", { exact: true }).waitFor();
+          assert.equal(await figures.count(), 0);
+          assert.equal(await page.evaluate(exposedLink, { id, index: 0 }), false);
+          console.log(study, colorScheme, "Back waiting for layouts, no mounted link");
+        } finally {
+          release.resolve();
+        }
+      } else {
+        await page.goBack();
+      }
+      assert.equal(page.url(), viewerURL);
       await check(0, "back");
       await page.reload();
       await check(0, "details-reload");
@@ -483,6 +543,7 @@ async function edgeCases() {
 }
 
 try {
+  await linkProbeControls();
   await deepLinkReturn();
   await mobileDrawing();
   await artworkRecovery();
