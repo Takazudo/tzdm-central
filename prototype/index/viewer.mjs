@@ -219,6 +219,98 @@ async function artworkRecovery() {
   }
 }
 
+async function clippedRetry() {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    for (const [id, query] of [
+      ["P002-Core-Play", "?q=P002&layouts=Play&size=8"],
+      ["P130-Core-Compact", "?front=P130-Core-Compact&zoom=14"],
+    ]) {
+      await page.route("**/" + id + "-visual_evidence.svg", r => r.fulfill({ status: 503 }), { times: 1 });
+      await page.goto(url + query);
+      const retry = byName("Retry artwork for " + id);
+      await retry.waitFor();
+      const drawing = figures.first().locator(".pv-drawing");
+      const bounds = await retry.boundingBox();
+      let hit;
+      for (const fraction of [0, .5, 1]) {
+        await drawing.evaluate((d, fraction) => {
+          window.scrollBy(0, d.getBoundingClientRect().top - 80 + fraction * (d.clientHeight - 740));
+          d.scrollLeft = fraction * (d.scrollWidth - d.clientWidth);
+        }, fraction);
+        await settle();
+        if (captures) await page.screenshot({ path: captures + "/" + id + "-" + colorScheme + "-" + fraction + ".png" });
+        hit = await retry.evaluate(b => {
+          const d = b.parentElement.getBoundingClientRect();
+          const range = document.createRange();
+          const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            if (!walker.currentNode.textContent.includes("Retry")) continue;
+            if (!walker.currentNode.parentElement.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return null;
+            range.selectNodeContents(walker.currentNode);
+            const lines = [...range.getClientRects()];
+            if (!lines.length || lines.some(r => r.left < d.left || r.right > d.right || r.top < 0 ||
+              r.bottom > innerHeight || !b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)))) return null;
+            const r = lines.at(-1);
+            return [r.x + r.width / 2, r.y + r.height / 2];
+          }
+        });
+        assert(hit, id + " retry text clipped at pan " + fraction);
+      }
+      const x = await drawing.evaluate(d => d.scrollLeft);
+      assert(x > 0);
+      await page.touchscreen.tap(...hit);
+      await figures.first().locator('[data-art="ready"]').waitFor();
+      const restored = await figures.first().locator("button").boundingBox();
+      assert.equal(restored.width, bounds.width);
+      assert.equal(restored.height, bounds.height);
+      assert.equal(await drawing.evaluate(d => d.scrollLeft), x);
+    }
+  }
+}
+
+async function exactLinkFocus() {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(url + "?layouts=Play&size=8");
+  await figures.nth(19).evaluate(f => f.scrollIntoView());
+  await figures.nth(39).waitFor();
+  const target = figures.nth(15);
+  assert.equal(await target.getAttribute("data-front"), "P016-Core-Play");
+  await target.evaluate(f => f.scrollIntoView({ block: "end" }));
+  await ready();
+  await target.locator("button").focus();
+  await page.keyboard.press("Tab");
+  const links = target.locator("a");
+  const pans = () => figures.evaluateAll(fs => [1, 15].map(i => fs[i].firstElementChild.scrollLeft));
+  await figures.evaluateAll(fs => {
+    fs[1].firstElementChild.scrollLeft = 110;
+    fs[15].firstElementChild.scrollLeft = 60;
+  });
+  const expected = await pans();
+  assert.deepEqual(expected, [110, 60]);
+  const y = (await links.first().boundingBox()).y;
+  async function check(index) {
+    await links.nth(index).waitFor();
+    await settle();
+    assert.equal(await figures.count(), 40);
+    assert.equal(await links.nth(index).evaluate(a => a === document.activeElement), true, "Restore " + index);
+    assert.deepEqual(await pans(), expected);
+    assert(Math.abs((await links.first().boundingBox()).y - y) < 1);
+  }
+  await check(0);
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/p016\//);
+  await page.goBack();
+  await check(0);
+  await page.reload();
+  await check(0);
+  await page.keyboard.press("Tab");
+  await check(1);
+  await page.reload();
+  await check(1);
+}
+
 async function edgeCases() {
   for (const bad of [rows.slice(1), [...rows.slice(1), rows[1]],
     [{ ...rows[0], layouts: [rows[0].layouts[0], rows[0].layouts[0]] }, ...rows.slice(1)],
@@ -325,6 +417,8 @@ try {
   await deepLinkReturn();
   await mobileDrawing();
   await artworkRecovery();
+  await clippedRetry();
+  await exactLinkFocus();
   for (const colorScheme of ["light", "dark"]) for (const width of [390, 800, 801, 1440]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
     await page.emulateMedia({ colorScheme });

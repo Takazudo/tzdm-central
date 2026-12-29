@@ -96,13 +96,13 @@ function picture({ row, front, id, focused, live }: Card, toggle: () => void) {
               </>;
             }}
           </For>
-          {computed(() => art.value === "failed" ? "Artwork unavailable. Retry" : "")}
+          <span class="pv-retry">Artwork unavailable. Retry</span>
         </button>
       </div>
       <figcaption>
         <strong>{study} · {row.name}</strong>
         {version} · {front.layout} · {front.hp} HP
-        <span class="pv-links"><a href={href}>Details</a> · <a href={data + file} download={file}>Bare SVG</a></span>
+        <span class="pv-links"><a data-control="details" href={href}>Details</a> · <a data-control="download" href={data + file} download={file}>Bare SVG</a></span>
       </figcaption>
     </figure>
   );
@@ -163,7 +163,7 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
   tools.replaceChildren(parts, filters, el("div", "pv-group",
     el("label", "pv-field", el("span", "", "Size"), size), status, back));
 
-  type Position = { count: number; id?: string; top?: number; pans: Record<string, number>; active?: string };
+  type Position = { count: number; id?: string; top?: number; pans: Record<string, number>; active?: string; control?: string };
   let matches: Card[] = [], count = 0, focus = "", frame = 0, attempt = 0, timer = 0;
   let stopped = false;
   const grid = stage.querySelector<HTMLElement>(".pv-panels")!;
@@ -180,7 +180,7 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
       if (x) pans[p.dataset.front!] = x;
     }
     return { count, id: anchor?.dataset.front, top: anchor?.getBoundingClientRect().top,
-      active: active?.dataset.front, pans };
+      active: active?.dataset.front, control: active?.querySelector<HTMLElement>(":focus")?.dataset.control, pans };
   }
   function save() {
     if (!focus && !stopped) history.replaceState({ ...history.state, panels: position() }, "");
@@ -248,6 +248,16 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
       if (near[i] && !live.value.length) live.value = [++attempt];
       else if (!near[i] && live.value.length) live.value = [];
     });
+    // The drawing can exceed both the pan viewport and the screen. Keep the
+    // retry label over the visible area without changing the button or scroll.
+    for (const button of grid.querySelectorAll<HTMLElement>('[data-art="failed"]')) {
+      const box = button.getBoundingClientRect();
+      const pan = button.parentElement!;
+      const left = pan.scrollLeft + Math.min(button.clientWidth, pan.clientWidth) / 2;
+      const top = (Math.max(box.top, 80) + Math.min(box.bottom, innerHeight)) / 2 - box.top;
+      button.style.setProperty("--retry-x", left + "px");
+      button.style.setProperty("--retry-y", top + "px");
+    }
     if (!observer || checkAfterLayout) {
       checkAfterLayout = false;
       checkEnd();
@@ -308,7 +318,8 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
         const id = focus || saved?.id || old || (start ? matches[start]?.id : "");
         const panel = grid.querySelector<HTMLElement>(`[data-front="${CSS.escape(id || "")}"]`);
         const target = focus || saved?.active || old || (!saved && start ? id : "");
-        if (target) grid.querySelector<HTMLButtonElement>(`[data-front="${CSS.escape(target)}"] button`)?.focus({ preventScroll: true });
+        const control = !focus && saved?.control ? `[data-control="${CSS.escape(saved.control)}"]` : "button";
+        if (target) grid.querySelector<HTMLElement>(`[data-front="${CSS.escape(target)}"] ${control}`)?.focus({ preventScroll: true });
         if (focus) stage.scrollIntoView({ block: "start" });
         else {
           for (const d of grid.querySelectorAll<HTMLElement>(".pv-drawing")) {
@@ -331,7 +342,14 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
   window.addEventListener("pagehide", save);
   window.addEventListener("scroll", moved, true);
   window.addEventListener("resize", resize);
+  // Link navigation can finish before the pending debounced scroll save.
+  function rememberLink(event: Event) {
+    if (event.target instanceof HTMLAnchorElement) save();
+  }
   grid.addEventListener("focusin", schedule);
+  grid.addEventListener("focusin", rememberLink);
+  grid.addEventListener("click", rememberLink, true);
+  grid.addEventListener("error", schedule, true);
   return { toggle, stop() {
     stopped = true;
     clearTimeout(timer);
@@ -343,6 +361,9 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
     window.removeEventListener("scroll", moved, true);
     window.removeEventListener("resize", resize);
     grid.removeEventListener("focusin", schedule);
+    grid.removeEventListener("focusin", rememberLink);
+    grid.removeEventListener("click", rememberLink, true);
+    grid.removeEventListener("error", schedule, true);
     history.scrollRestoration = oldRestoration;
     bottom.remove();
     visible.value = [];
