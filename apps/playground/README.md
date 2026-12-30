@@ -23,8 +23,21 @@ Browser emulation gives no physical multitouch, listening or device proof.
 
 ## Entry and controls
 
-A clean browser opens Folding a triangle. Choose the patch name for the
-40 HP voice. Start with the volume low. Lesson 01 loops. In lesson 02 hold
+A clean visit opens one empty 84 HP 3U row. Add OSC revision 1, then
+right-click a free span, hold still for 500 ms on touch, or press Shift+F10
+on the stage. Search for FOLD and select it to add at the displayed Left HP.
+The + button opens the same picker. Use More actions → Add module for
+precise row, neighbour and HP placement. Review any shifts before placing.
+
+Drag OSC TRI to FOLD IN. Choose FOLD OUT in the monitor, or open the OUT
+actions and choose Monitor this output. Start with volume low and drag the
+FOLD slider. Monitoring leaves the jack free. Switch to Diagram with V.
+
+Try a patch opens Folding a triangle. The patch name opens Lessons, including
+the original JSON files and links to `?lesson=01` and `?lesson=02`. A bare
+visit restores local work first. Choosing a lesson or New rack preserves a
+different saved rack until you explicitly replace it with Save locally.
+Use Undo to return to the previous rack. Lesson 01 loops. In lesson 02 hold
 60 or 72, or use the separate Press and Release actions. Panic mutes and
 requires Resume. Escape, page exit or lost window focus stops playback.
 

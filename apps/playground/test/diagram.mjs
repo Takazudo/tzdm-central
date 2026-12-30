@@ -79,9 +79,12 @@ function compare(wasm, { rate, events, windows, edits }, blocks) {
       frame += n
     }
   }
+  const scopeLosses = []
   for (const w of windows) {
     assert.equal(w.raw.length, w.samples.length)
     assert(w.frame >= frame && (w.frame - frame) % w.samples.length === 0)
+    if (w.frame > frame) scopeLosses.push({ frame, missing: w.frame - frame,
+      gapMs: (w.frame - frame) * 1000 / rate })
     gaps += (w.frame - frame) / w.samples.length
     render(w.frame)
     render(w.frame + w.samples.length, w)
@@ -91,7 +94,7 @@ function compare(wasm, { rate, events, windows, edits }, blocks) {
   assert(frame > events.at(-1).frame + rate / 10)
   const monitorFrames = verifyMonitor(blocks, expected)
   assert.equal(monitorFrames, pairs + gaps * windows[0].samples.length)
-  return { rate, pairs, scopeGaps: gaps, monitorFrames, frames: events.map(e => e.frame) }
+  return { rate, pairs, scopeGaps: gaps, scopeLosses, monitorFrames, frames: events.map(e => e.frame) }
 }
 
 // Read Chromium's unconnected analyser output in the test process. The
@@ -154,9 +157,14 @@ function countAudio() {
       super(...args)
       ++window.worklets
       window.probeDrops = 0
+      window.probeLosses = []
       window.selections = 0
       this.port.addEventListener('message', ({ data }) => {
-        if (data.type === 'probes') window.probeDrops = data.dropped
+        if (data.type === 'probes' && data.dropped > window.probeDrops) {
+          const missing = data.dropped - window.probeDrops
+          window.probeLosses.push({ nextFrame: data.frame, missing, gapMs: missing * data.frames * 1000 / data.sampleRate })
+          window.probeDrops = data.dropped
+        }
         if (data.type === 'selectProbes') ++window.selections
       })
     }
@@ -216,7 +224,8 @@ async function playSequence(p, wasm, label, switching, interval = 0) {
   assert.deepEqual(await p.evaluate(() => [contexts.length, worklets, writes, trace.edits]), [1, 1, 0, 1])
   const { recording, blocks, stats } = await p.evaluate(() => ({
     recording: trace, blocks: finishMonitor(),
-    stats: { underruns: contexts[0].playbackStats?.underrunEvents, probeDrops },
+    stats: { underruns: contexts[0].playbackStats?.underrunEvents, probeDrops, probeLosses,
+      contexts: contexts.length, worklets, writes, plans: trace.edits, generation: trace.events.at(-1).generation },
   }))
   const result = compare(wasm, recording, blocks)
   console.log('V', label, '· offline replay', { ...result, ...stats })
@@ -225,7 +234,7 @@ async function playSequence(p, wasm, label, switching, interval = 0) {
   assert.equal(stats.underruns, 0, label + ' playback underruns')
 }
 
-async function paced(p, wasm) {
+async function paced(p, wasm, capture, t) {
   // Matching input cadence and note ownership in fresh documents.
   // The control sends an unbound key. The original unpaced run stays above.
   for (const switching of [false, true]) {
@@ -233,7 +242,8 @@ async function paced(p, wasm) {
     await lesson2(p)
     await hold(p)
     await port(p, 'split.a-out-2').focus()
-    await playSequence(p, wasm, switching ? 'paced 100 switches' : 'paced no-switch control', switching, 38)
+    const label = switching ? 'paced 100 switches' : 'paced no-switch control'
+    await t.test(label, () => playSequence(p, wasm, label, switching, 38))
     await p.click('#power')
     await p.waitForFunction(() => contexts[0].state === 'closed')
   }
@@ -521,7 +531,7 @@ async function layouts(p, wasm, capture) {
   const file = JSON.parse(bytes)
   assert.deepEqual(file.bindings, bound.bindings)
   assert.deepEqual(file.sound, bound.sound)
-  await p.reload()
+  await p.goto(new URL('./', p.url()).href)
   await menu(p, 'Open JSON')
   await p.setInputFiles('#file', { name: 'both.json', buffer: bytes, mimeType: 'application/json' })
   await p.locator('#sheet').waitFor({ state: 'hidden' })
@@ -533,6 +543,10 @@ async function layouts(p, wasm, capture) {
   await p.fill('#items input', 'fold')
   await action(p, /tzdm-fold/).click()
   await p.keyboard.press('Enter')
+  await p.waitForFunction(() => document.querySelector('#message').textContent.includes('Unsaved'))
+  assert.equal(await p.evaluate(() => writes), 0)
+  await menu(p, 'Save locally')
+  await action(p, 'Replace local rack').click()
   await writes(p, 1)
   const node = p.locator('#world [data-instance=module-1] .node-head')
   await node.press('Enter')
@@ -731,7 +745,7 @@ async function recovery(p, wasm, capture) {
   await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 })
 }
 
-export async function diagramTests(browser, url, wasm, capture) {
+export async function diagramTests(browser, url, wasm, capture, t) {
   const errors = []
   const cases = [lifecycle, continuity, paced, heldActivation, rackRefusal, diagramRefusal, titleFocus, pending, audition, layouts, recovery, capacity, matrix]
   for (const [run, dark] of [...cases.map(run => [run, false]), [matrix, true]]) {
@@ -742,10 +756,14 @@ export async function diagramTests(browser, url, wasm, capture) {
     await p.addInitScript(observe)
     await p.addInitScript(countAudio)
     if (run === continuity || run === paced) await p.addInitScript(captureMonitor)
-    await p.goto(url)
+    await p.goto(url + '?lesson=01')
     if (run === lifecycle) {
       await p.click('#diagram')
       await lifecycle(p, (page, name) => capture(page, 'V-' + name))
+    } else if (run === continuity || run === paced) {
+      // Keep each playback gate independently visible, including failures.
+      // A failing subtest still fails the suite and CI.
+      await t.test(run.name, child => run(p, wasm, capture, child))
     } else await run(p, wasm, capture)
     await p.close()
     assert.deepEqual(errors, [])

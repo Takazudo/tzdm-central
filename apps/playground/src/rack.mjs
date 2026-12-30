@@ -129,7 +129,7 @@ export function projections(session, index) {
     get items() { return current.items },
     get ports() { return current.ports },
     get wire() { return current.wire },
-    ...Object.fromEntries(['slot', 'onStage', 'previewLayout', 'navigate', 'fit', 'reveal', 'edgeScroll',
+    ...Object.fromEntries(['addPoint', 'slot', 'onStage', 'previewLayout', 'navigate', 'fit', 'reveal', 'edgeScroll',
       'snapshot', 'saveCamera', 'actual', 'offset', 'highlight', 'face', 'mark'].map(key =>
       [key, (...args) => current[key](...args)])),
   }
@@ -168,7 +168,8 @@ function projection(session, index, name, world) {
       top += h + 12
       return entry
     })
-    if (rail && rows.length) height = top - 12
+    if (rows.length) height = top - 12
+    if (!rail) width = Math.max(width, ...rows.map(r => r.hp * 5.08))
     for (const module of rack.sound.modules) {
       const face = index.faces[module.variant]
       const placement = layout?.placements.find(p => p.id === module.id)
@@ -197,9 +198,7 @@ function projection(session, index, name, world) {
     rows = frame.rows
     if (diagram) mountDiagram(world, frame, rack, items, anchors, faces)
     else mountRack(rack)
-    if (!frame.panels.size) {
-      element('div', 'empty', world).textContent = 'Empty rack · Add a module or choose a lesson'
-    }
+    world.classList.toggle('vacant', !frame.panels.size)
     box(world, 0, 0, diagram ? width / 10 : width, diagram ? height / 10 : height)
     for (const item of items.values()) if (item.hit.dataset.port) ports.set(item.part.address, item)
     wire = wiring(world, anchors, width, height, diagram ? routeDiagram(frame) : undefined)
@@ -351,6 +350,19 @@ function projection(session, index, name, world) {
     }
     const rect = panel.node.getBoundingClientRect()
     return { x: (point.x - rect.x) / camera.zoom, y: (point.y - rect.y) / camera.zoom }
+  }
+  // Capture once, before the sheet covers the invocation point. Header and
+  // keyboard invocations use the first visible HP in the centre row.
+  function addPoint(point) {
+    if (diagram) return
+    const rect = world.getBoundingClientRect(), scale = camera.zoom * unit
+    const bounds = stage.getBoundingClientRect(), v = viewport()
+    const x = point?.x ?? (bounds.left + v.cx - v.width / 2)
+    const y = point?.y ?? (bounds.top + v.cy)
+    const level = (y - rect.top) / scale
+    const distance = row => Math.max(0, row.top - level, level - row.top - row.h)
+    const ordered = [...rows].sort((a, b) => distance(a) - distance(b))
+    return { point, rows: ordered, left: (x - rect.left) / (scale * 5.08) }
   }
   function slot(point, offset) {
     const rect = world.getBoundingClientRect(), scale = camera.zoom * unit
@@ -513,7 +525,7 @@ function projection(session, index, name, world) {
     if (views.get(source)?.fitted) fit(true)
     else set(camera)
   }
-  return { items, ports, world, render, remember, prepare, resize, activate, mark, highlight, offset, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
+  return { items, ports, world, render, remember, prepare, resize, activate, mark, highlight, offset, addPoint, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
     get initialized() { return !!frame },
     get revision() { return revision },
     get wire() { return wire },

@@ -204,6 +204,7 @@ async function lockedHistory(p, capture, input) {
       await p.locator('#stage').press('ArrowRight')
     }
     await menu('Save locally')
+    if (model === current) await action(p, 'Replace local rack').click()
     snapshots.push({ camera: await camera(), bytes: await p.evaluate(() => localStorage.getItem('tzdm.playground.v3')) })
   }
   assert.notEqual(snapshots[0].camera, snapshots[1].camera)
@@ -244,6 +245,10 @@ async function lockedHistory(p, capture, input) {
     if (!index) await p.click('#close')
     await menu('Unlock cables')
     await change()
+    await p.waitForFunction(() => document.querySelector('#message').textContent.includes('Unsaved'))
+    assert.equal(await p.evaluate(() => writes), before.writes)
+    await menu('Save locally')
+    await action(p, 'Replace local rack').click()
     await waitWrites(p, before.writes + 1)
     assert.equal(await key.getAttribute('aria-pressed'), 'false')
     await p.keyboard.up('Space')
@@ -291,7 +296,7 @@ export async function plugTests(browser, url, wasm, capture) {
     page.on('pageerror', e => errors.push(e.message))
     page.setDefaultTimeout(5000)
     await page.addInitScript(observe)
-    await page.goto(url)
+    await page.goto(url + '?lesson=01')
     return page
   }
   for (const input of [false, true]) {
@@ -562,6 +567,10 @@ async function touch(p, capture) {
   await p.tap('#fit')
   await port(p, '@test.gate').tap()
   await port(p, 'source.saw').tap()
+  assert.equal(await p.evaluate(() => writes), 4)
+  await p.tap('#menu')
+  await action(p, 'Save locally').tap()
+  await action(p, 'Replace local rack').tap()
   await waitWrites(p, 5)
   assert.deepEqual((await cables(p))[1], { id: 'cable-2', from: 'source.saw', to: 'motion.sig' })
   console.log('J touch, wrong owner, tap-tap, pinch and edge scroll · max CSS px', max)

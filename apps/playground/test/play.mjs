@@ -1,0 +1,301 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { observe, replay, initial, voice } from './audio.mjs'
+import { geometry } from './geometry.mjs'
+
+const storageKey = 'tzdm.playground.v3'
+const saved = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey)
+const action = (page, name) => page.locator('#items').getByRole('button', { name, exact: typeof name === 'string' })
+const port = (page, id) => page.locator('#world [data-port="' + id + '"]')
+const centre = async item => {
+  const box = await item.boundingBox()
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+}
+async function readFileFromMenu(page, click) {
+  const file = page.waitForEvent('download')
+  await click('#menu')
+  await click(action(page, 'Download JSON'))
+  const bytes = await readFile(await (await file).path(), 'utf8')
+  await click('#close')
+  return bytes
+}
+
+export async function instrument(page, url, wasm, capture, mode) {
+  const keyboard = mode === 'keyboard', touch = mode === 'touch'
+  const cdp = await page.context().newCDPSession(page)
+  const send = (type, point) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: point ? [point] : [] })
+  let steps = 0
+  const click = async target => {
+    const loc = typeof target === 'string' ? page.locator(target) : target
+    steps++
+    if (touch) await loc.tap()
+    else if (keyboard) await loc.press('Enter')
+    else await loc.click()
+  }
+  const menu = async name => { await click('#menu'); await click(action(page, name)) }
+  const writes = n => page.waitForFunction(count => window.writes === count, n)
+  async function place(name) {
+    const search = page.getByRole('searchbox')
+    assert(await search.evaluate(n => n === document.activeElement))
+    steps++
+    await page.keyboard.type(name)
+    const choice = action(page, new RegExp('tzdm-' + name + ' · revision 1'))
+    const hp = Number((await choice.textContent()).match(/row-1 · (\d+) HP/)[1])
+    await click(choice)
+    await page.locator('#sheet').waitFor({ state: 'hidden' })
+    assert.equal((await saved(page)).layout.rack.placements.at(-1).left, hp)
+    return hp
+  }
+  async function plug(from, to) {
+    const start = port(page, from), end = port(page, to)
+    if (keyboard) {
+      await click(start)
+      await click(action(page, 'Choose jack'))
+      await click(action(page, new RegExp(to + '$')))
+    } else if (touch) {
+      await click(start)
+      await click(end)
+    } else {
+      const a = await centre(start), b = await centre(end)
+      steps++
+      await page.mouse.move(a.x, a.y)
+      await page.mouse.down()
+      await page.mouse.move(b.x, b.y, { steps: 6 })
+      await page.mouse.up()
+    }
+  }
+  const requests = []
+  page.on('request', r => requests.push(r.url()))
+  await page.addInitScript(observe)
+  await page.addInitScript(() => {
+    window.midiRequests = 0
+    navigator.requestMIDIAccess = () => { ++window.midiRequests }
+  })
+  await page.goto(url)
+  assert.equal(page.url(), url)
+  assert.equal(await page.locator('.face,[data-cable],.rail').count(), 0)
+  assert.equal(await page.locator('.row-guide[data-units="3"]').count(), 1)
+  assert.deepEqual(await page.evaluate(() => [writes, localStorage.length, midiRequests, !!window.trace]), [0, 0, 0, false])
+  assert(!requests.some(r => r.includes('playground-audio')))
+  await capture(page, 'PLAY-' + mode + '-empty')
+  await click('#begin')
+  const osc = await place('osc')
+  await writes(1)
+  const target = await page.locator('#world').evaluate((world, left) => {
+    const r = world.getBoundingClientRect()
+    const scale = new DOMMatrix(getComputedStyle(world).transform).a * 10
+    return { x: r.x + (left + .1) * scale * 5.08, y: r.y + 70 * scale }
+  }, osc + 10)
+  steps++
+  if (keyboard) await page.press('#stage', 'Shift+F10')
+  else if (touch) {
+    await send('touchStart', target)
+    await page.getByRole('searchbox').waitFor()
+    await send('touchEnd')
+  } else await page.mouse.click(target.x, target.y, { button: 'right' })
+  await capture(page, 'PLAY-' + mode + '-picker')
+  const fold = await place('fold')
+  if (!keyboard) assert.equal(fold, osc + 10)
+  await writes(2)
+  assert.equal(await page.getAttribute('#undo', 'title'), '2 to undo · 0 to redo')
+  await capture(page, 'PLAY-' + mode + '-placed')
+  await plug('module-1.tri', 'module-2.in')
+  await writes(3)
+  if (keyboard || touch) {
+    await click('#monitor')
+    await click(action(page, 'module-2.out'))
+  } else {
+    steps++
+    await port(page, 'module-2.out').click({ button: 'right' })
+    await click(action(page, 'Monitor this output'))
+  }
+  await writes(4)
+  const rack = await saved(page)
+  assert.deepEqual(rack.sound.cables, [{ id: 'cable-1', from: 'module-1.tri', to: 'module-2.in' }])
+  assert.equal(rack.sound.monitor, 'module-2.out')
+  await click('#power')
+  await page.waitForFunction(() => window.trace?.peak > 0)
+  const firstSound = steps
+  const slider = page.locator('#world [data-param="module-2.fold"]')
+  const start = await page.evaluate(() => trace.events.length)
+  steps++
+  if (keyboard) await slider.press('ArrowUp')
+  else {
+    const a = await centre(slider.locator('.cap'))
+    if (touch) await send('touchStart', a)
+    else { await page.mouse.move(a.x, a.y); await page.mouse.down() }
+    for (let i = 1; i <= 5; i++) {
+      if (touch) await send('touchMove', { x: a.x, y: a.y - i * 5 })
+      else await page.mouse.move(a.x, a.y - i * 5)
+      await page.waitForTimeout(100)
+    }
+    await capture(page, 'PLAY-' + mode + '-drag')
+    const trace = await page.evaluate(() => window.trace)
+    assert.deepEqual(await saved(page), rack)
+    console.log('PLAY before up', mode, replay(wasm, trace, [rack], start))
+    if (touch) await send('touchEnd')
+    else await page.mouse.up()
+  }
+  await writes(5)
+  const value = Number(await slider.getAttribute('aria-valuenow'))
+  assert(value > .28)
+  await click('#add')
+  await place('ar')
+  await writes(6)
+  await plug('module-3.env', 'module-2.fold-cv')
+  await writes(7)
+  await plug('module-2.fold-cv', 'module-2.bias-cv')
+  await writes(8)
+  await plug('module-1.tri', 'module-1.saw')
+  await writes(9)
+  const changed = await saved(page)
+  assert.deepEqual(changed.sound.cables, [
+    { id: 'cable-1', from: 'module-1.saw', to: 'module-2.in' },
+    { id: 'cable-2', from: 'module-3.env', to: 'module-2.bias-cv' },
+  ])
+  await click('#undo')
+  await writes(10)
+  assert.equal((await saved(page)).sound.cables[0].from, 'module-1.tri')
+  await menu('Redo')
+  await writes(11)
+  const plans = await page.evaluate(() => trace.edits)
+  await click('#diagram')
+  await click('#fit')
+  assert.equal(Number(await slider.getAttribute('aria-valuenow')), value)
+  assert.match(await port(page, 'module-2.in').getAttribute('aria-label'), /module-1.saw/)
+  await page.waitForSelector('#world .volts.live')
+  await capture(page, 'PLAY-' + mode + '-diagram')
+  await click('#rack')
+  assert.equal(await page.evaluate(() => trace.edits), plans)
+  assert.equal(await page.innerText('#monitor'), 'module-2.out')
+  assert.deepEqual((await saved(page)).sound, changed.sound)
+  await menu('Save locally')
+  await writes(12)
+  const stored = await saved(page)
+  const error = await geometry(page, stored)
+  const text = await readFileFromMenu(page, click)
+  assert.deepEqual(JSON.parse(text), stored)
+  await page.reload()
+  assert.equal(await page.innerText('#power'), 'Start')
+  assert.equal(await readFileFromMenu(page, click), text)
+  await menu('New rack')
+  await click(action(page, 'Keep editing'))
+  assert.equal(await page.locator('.face').count(), 3)
+  await menu('New rack')
+  await click(action(page, 'Replace patch'))
+  assert.equal(await page.locator('.face').count(), 0)
+  assert.deepEqual(await saved(page), stored)
+  await click('#undo')
+  assert.deepEqual((await saved(page)).sound, changed.sound)
+  console.log('PLAY', mode, { firstSoundActivations: firstSound, steps, osc, fold, value,
+    error, plans, ids: stored.sound.modules.map(m => m.id), cables: stored.sound.cables })
+}
+
+export async function playTests(browser, url, wasm, capture) {
+  await cancelAndRecover(browser, url, capture)
+  const errors = []
+  for (const mode of ['mouse', 'keyboard', 'touch']) {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 990 }, hasTouch: true })
+    page.setDefaultTimeout(6000)
+    page.on('pageerror', e => errors.push(e.message))
+    try { await instrument(page, url, wasm, capture, mode) }
+    finally { await page.close() }
+    assert.deepEqual(errors, [])
+  }
+  const page = await browser.newPage()
+  page.setDefaultTimeout(6000)
+  page.on('pageerror', e => errors.push(e.message))
+  await page.goto(url)
+  await page.click('#try')
+  assert.match(await page.title(), /^01/)
+  await page.press('[data-param="tone.fold"]', 'ArrowUp')
+  assert.match(await page.title(), /Custom rack/)
+  await page.click('#undo')
+  assert.match(await page.title(), /^01/)
+  const original = await saved(page)
+  for (const [id, rack] of [['01', initial], ['02', voice]]) {
+    await page.goto(url + '?lesson=' + id)
+    await page.reload()
+    assert.deepEqual(JSON.parse(await readFileFromMenu(page, async loc =>
+      typeof loc === 'string' ? page.click(loc) : loc.click())).sound, rack.sound)
+    assert.deepEqual(await saved(page), original)
+  }
+  await page.press('[data-param="tone.fold"]', 'ArrowUp')
+  assert.match(await page.innerText('#message'), /Unsaved/)
+  assert.deepEqual(await saved(page), original)
+  for (const query of ['03', '01&lesson=02', '', 'https://invalid.test/']) {
+    await page.goto(url + '?lesson=' + query)
+    assert.match(await page.innerText('#message'), /Invalid lesson link/)
+    assert.deepEqual(await saved(page), original)
+  }
+  await page.close()
+  assert.deepEqual(errors, [])
+}
+
+async function cancelAndRecover(browser, url, capture) {
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'ja-JP' })
+  const errors = []
+  p.on('pageerror', e => errors.push(e.message))
+  p.setDefaultTimeout(6000)
+  await p.addInitScript(observe)
+  await p.goto(url)
+  await p.tap('#begin')
+  await p.getByRole('searchbox').fill('ＦＯＬＤ')
+  assert.equal(await p.locator('#items button:visible').filter({ hasText: /tzdm-/ }).count(), 1)
+  await capture(p, 'PLAY-search')
+  await p.tap('#close')
+  assert(await p.locator('#begin:focus').count())
+  await p.press('#stage', 'Shift+F10')
+  await action(p, 'Precise placement').press('Enter')
+  await action(p, /tzdm-fold/).press('Enter')
+  await p.getByLabel('Left HP').press('Escape')
+  assert(await p.locator('#stage:focus').count())
+  const cdp = await p.context().newCDPSession(p)
+  const send = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
+  const a = { x: 70, y: 250 }, b = { x: 190, y: 250 }
+  await send('touchStart', a)
+  await send('touchCancel')
+  await send('touchStart', a)
+  await send('touchStart', a, b)
+  await send('touchMove', a, { ...b, x: 240 })
+  await p.waitForTimeout(550)
+  await send('touchEnd')
+  assert(await p.isHidden('#sheet'))
+  assert.equal(await p.evaluate(() => writes), 0)
+  await p.tap('#try')
+  await p.tap('#lessons')
+  await p.locator('a[href="?lesson=02"]').tap()
+  await action(p, 'Keep editing').tap()
+  assert.equal(p.url(), url)
+  await p.tap('#lessons')
+  await p.locator('a[href="?lesson=02"]').tap()
+  await action(p, 'Replace patch').tap()
+  assert.equal(p.url(), url + '?lesson=02')
+  await p.goBack()
+  await action(p, 'Keep editing').tap()
+  assert.match(await p.title(), /^02/)
+  await p.tap('#power')
+  await p.waitForFunction(() => window.trace?.windows.length)
+  await p.focus('[data-note="60"]')
+  await p.keyboard.down('Space')
+  await p.waitForFunction(() => trace.peak > 0)
+  await send('touchStart', await centre(p.locator('[data-note="72"]')))
+  await p.waitForFunction(() => trace.events.at(-1)?.note === 72)
+  await send('touchCancel')
+  await p.waitForFunction(() => trace.events.at(-1)?.type === 'noteOff')
+  await p.keyboard.up('Space')
+  await p.tap('#diagram')
+  await p.tap('#rack')
+  const release = await p.evaluate(() => trace.events.at(-1).frame)
+  await p.waitForFunction(frame => trace.windows.at(-1).frame >= frame + Math.ceil(trace.rate * .23), release)
+  const result = await p.evaluate(frame => ({
+    events: trace.events.map(e => [e.type, e.note ?? null]),
+    peak: Math.max(...trace.windows.find(w => w.frame >= frame + Math.ceil(trace.rate * .23)).samples.map(Math.abs)),
+    writes,
+  }), release)
+  assert.deepEqual(result, { events: [['applied', null], ['noteOn', 60], ['noteOn', 72],
+    ['noteOff', 72], ['noteOff', 60]], peak: 0, writes: 0 })
+  await p.tap('#power')
+  await p.close()
+  assert.deepEqual(errors, [])
+}

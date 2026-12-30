@@ -105,13 +105,15 @@ export async function matrix(p, url, colorScheme, capture) {
     assert.equal(await p.isVisible('#sheet'), false)
   }
   console.log(width, colorScheme, errors.length, 'geometry sweeps, max CSS px', Math.max(...errors))
-  await p.goto(url)
+  await p.goto(url + '?lesson=01')
 }
 
 function fileActions(p) {
   const menu = async name => {
     await p.click('#menu')
     await btn(p.locator('#items'), name).click()
+    if (name === 'Save locally' && await btn(p, 'Replace local rack').isVisible())
+      await btn(p, 'Replace local rack').click()
   }
   async function upload(buffer, dirty = false) {
     await menu('Open JSON')
@@ -150,7 +152,7 @@ export async function cameras(p, url, label, capture) {
     await menu('Save locally')
     assert.deepEqual((await saved()).rack, actual)
     assert.equal(await p.evaluate(() => writes), 1)
-    await p.reload()
+    await p.goto(url)
     assert.equal(await transform(), centred)
     assert.equal(await p.textContent('#scale'), '100%')
     await capture(p, name + '-actual-reload')
@@ -176,6 +178,7 @@ export async function cameras(p, url, label, capture) {
     assert.equal(await transform(), smallFit)
     await menu('Redo')
     assert.equal(await transform(), smallCentred)
+    await menu('Save locally')
     await resize(originalSize)
     assert.equal(await transform(), centred)
     assert.deepEqual((await saved()).rack, actual)
@@ -189,7 +192,7 @@ export async function cameras(p, url, label, capture) {
     assert.equal(await transform(), panned)
     await menu('Save locally')
     assert.deepEqual((await saved()).rack, { ...actual, panX: 10 })
-    await p.reload()
+    await p.goto(url)
     assert.equal(await transform(), panned)
 
     // A missing v3 camera is invalid. Only an older format can omit it.
@@ -220,11 +223,11 @@ export async function cameras(p, url, label, capture) {
     assert.equal(await transform(), smallFit)
     await menu('Save locally')
     assert.notEqual((await saved()).rack.zoom, 1)
-    await p.reload()
+    await p.goto(url)
     assert.equal(await transform(), smallFit)
     await resize(originalSize)
     await p.evaluate(() => localStorage.removeItem('tzdm.playground.v3'))
-    await p.goto(url)
+    await p.goto(url + '?lesson=01')
     console.log(name, 'camera save/reload, open, history, resize and pan passed, Fit', fitLabel, 'Actual 100%')
   }
 }
@@ -254,7 +257,8 @@ export async function imports(p, url, label, capture) {
     assert.equal(await transform(), fit)
     await menu('Redo')
     assert.equal(await transform(), imported)
-    await p.reload()
+    await menu('Save locally')
+    await p.goto(url)
     assert.equal(await transform(), imported)
     assert.equal(await p.textContent('#power'), 'Start')
 
@@ -313,7 +317,7 @@ export async function imports(p, url, label, capture) {
     await p.setViewportSize(originalSize)
     // Restore this browser context to a first visit for the next case.
     await p.evaluate(() => localStorage.removeItem('tzdm.playground.v3'))
-    await p.goto(url)
+    await p.goto(url + '?lesson=01')
   }
 }
 
@@ -356,7 +360,7 @@ export async function controls(p, url) {
   assert.equal(Number(await slider.getAttribute('aria-valuenow')), .28)
   await slider.click()
   assert(Math.abs(Number(await slider.getAttribute('aria-valuenow')) - .5) < .001)
-  await p.reload()
+  await p.goto(url)
   assert.equal(await p.textContent('#power'), 'Start')
   assert(Math.abs(Number(await slider.getAttribute('aria-valuenow')) - .5) < .001)
   await p.click('#menu')
@@ -405,7 +409,7 @@ export async function controls(p, url) {
   await p.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', { get() { throw Error('denied') } })
   })
-  await p.goto(url)
+  await p.goto(url + '?lesson=01')
   await p.focus(tune)
   await p.keyboard.press('ArrowUp')
   assert.match(await p.textContent('#message'), /Unsaved/)

@@ -12,7 +12,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const isView = view => view === 'rack' || view === 'diagram'
 const check = (ok, code = 'STALE') => { if (!ok) throw new PatchError(code) }
 
-function restore(storage, initial) {
+function restore(storage, initial, fallback) {
   let saved = null, recovery = null
   if (storage) {
     try {
@@ -34,14 +34,19 @@ function restore(storage, initial) {
       }
     }
   }
-  return { opened: openPatch(initial ?? JSON.stringify(lesson.patch)), saved, recovery }
+  return { opened: openPatch(initial ?? fallback ?? JSON.stringify(lesson.patch)), saved, recovery,
+    usedFallback: initial === undefined && fallback !== undefined }
 }
 
 // The source, conflicts and original bytes follow a document through undo.
 // A boundary is an import/conversion in either direction and always resets
 // the processor, even when IDs and parameter values happen to be identical.
-export function createSession({ audio, storage, initial, now = Date.now, onError = () => {} }) {
-  let { opened, saved, recovery } = restore(storage, initial)
+export function createSession({ audio, storage, initial, fallback, now = Date.now, onError = () => {} }) {
+  let { opened, saved, recovery, usedFallback } = restore(storage, initial, fallback)
+  // Standalone launches can select a fixture instead of the saved document.
+  // Only its owner may autosave over an existing copy. Other callers retain
+  // their original persistence policy. History restores the source identity.
+  let owner = initial === undefined ? opened : null
   let active = opened.rack, revision = 0, serial = 0
   let past = [], future = [], pending = false, disposed = false
   let view = 'rack', selection = null, cablesLocked = false, gesture = null
@@ -64,6 +69,7 @@ export function createSession({ audio, storage, initial, now = Date.now, onError
       pending, undoDepth: past.length, redoDepth: future.length,
       audio: transport, held: [...notes.values()].map(({ owner, note }) => ({ owner, note })),
       dirty, storageError, recovery,
+      ...(fallback === undefined ? {} : { replaceOnSave: saved !== null && owner !== opened }),
     })
   }
   let state = snapshot()
@@ -120,7 +126,7 @@ export function createSession({ audio, storage, initial, now = Date.now, onError
     return { status: 'live', ...window, ...reading, ageMs }
   }
 
-  function persist() {
+  function persist(explicit = false) {
     dirty = true
     if (!physical()) return
     if (!storage) { storageError = 'UNAVAILABLE'; return }
@@ -131,7 +137,12 @@ export function createSession({ audio, storage, initial, now = Date.now, onError
         return
       }
       const text = saveRack(active)
+      if (fallback !== undefined && !explicit && saved !== null && owner !== opened && text !== saved) {
+        storageError = 'REPLACE'
+        return
+      }
       storage.setItem(storageKey, text)
+      owner = opened
       saved = text
       dirty = false
       storageError = null
@@ -403,6 +414,7 @@ export function createSession({ audio, storage, initial, now = Date.now, onError
 
   return {
     get state() { return state },
+    usedFallback: !!usedFallback,
     subscribe(fn) {
       check(!disposed)
       listeners.add(fn)
@@ -425,7 +437,7 @@ export function createSession({ audio, storage, initial, now = Date.now, onError
     save() {
       idle()
       check(physical(), 'LEGACY')
-      persist()
+      persist(true)
       publish()
     },
     observe, voltage, noteOn, noteOff,

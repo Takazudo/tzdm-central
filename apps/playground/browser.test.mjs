@@ -1,3 +1,4 @@
+import { playTests } from './test/play.mjs'
 import { diagramTests } from './test/diagram.mjs'
 import { plugTests } from './test/plugs.mjs'
 import { synthetic } from './test/synthetic.mjs'
@@ -181,7 +182,8 @@ test('private /playground/ · panels, input, live audio, recovery and navigation
   const mime = { '.js': 'text/javascript', '.svg': 'image/svg+xml', '.wasm': 'application/wasm',
     '.html': 'text/html', '.css': 'text/css' }
   const server = createServer((req, res) => {
-    const path = req.url === '/playground/' ? 'playground/index.html' : req.url.slice(1)
+    const [pathname] = req.url.split('?')
+    const path = pathname === '/playground/' ? 'playground/index.html' : pathname.slice(1)
     if (!Object.hasOwn(hashes, path)) return res.writeHead(404).end()
     res.writeHead(200, { 'Content-Type': mime[extname(path)],
       'Content-Security-Policy': "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data:" })
@@ -197,10 +199,11 @@ test('private /playground/ · panels, input, live audio, recovery and navigation
   const errors = []
   console.log('Chromium', browser.version())
   await synthetic(browser)
+  await playTests(browser, url, wasm, capture)
   await placementReview(browser, url)
   await placementTests(browser, url)
   await plugTests(browser, url, wasm, capture)
-  await diagramTests(browser, url, wasm, capture)
+  await diagramTests(browser, url, wasm, capture, t)
   for (const colorScheme of ['light', 'dark']) {
     for (const [width, height, deviceScaleFactor] of [[1440, 990, 1], [390, 844, 2]]) {
       const page = await browser.newPage({ viewport: { width, height }, colorScheme, deviceScaleFactor,
@@ -208,7 +211,7 @@ test('private /playground/ · panels, input, live audio, recovery and navigation
       page.setDefaultTimeout(6000)
       page.on('pageerror', e => errors.push(e.message))
       await page.addInitScript(observe)
-      await page.goto(url)
+      await page.goto(url + '?lesson=01')
       const label = width + '-' + colorScheme
       await matrix(page, url, colorScheme, capture)
       await cameras(page, url, label, capture)
@@ -221,7 +224,7 @@ test('private /playground/ · panels, input, live audio, recovery and navigation
         player.setDefaultTimeout(6000)
         player.on('pageerror', e => errors.push(e.message))
         await player.addInitScript(observe)
-        await player.goto(url)
+        await player.goto(url + '?lesson=01')
         if (rack === initial && !slow) await live(player, wasm, width === 390, label)
         else {
           const name = label + (rack === voice ? '-voice' : '') + (slow ? '-slow-touch' : '')

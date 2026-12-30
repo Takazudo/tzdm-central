@@ -92,3 +92,25 @@ export function placement(session, view, say) {
   }
   return { move, drop, clear }
 }
+
+// Search free gaps, never the reducer's displacement path. Visit in HP order
+// and keep the first candidate on ties, including half-slot invocations.
+export function nearestSpan(target, variant, placements, width) {
+  const row = target.rows.find(r => r.u === variant.units)
+  if (!row) return null
+  const peers = placements.filter(p => p.row === row.id).sort((a, b) => a.left - b.left)
+  let start = 0, best, distance = Infinity
+  for (const peer of [...peers, { left: row.hp }]) {
+    const end = peer.left - variant.hp
+    if (start <= end) {
+      const left = Math.max(start, Math.min(end, Math.ceil(target.left - .5)))
+      const delta = Math.abs(left - target.left)
+      if (delta < distance) {
+        best = { row: row.id, left }
+        distance = delta
+      }
+    }
+    if (peer.id) start = peer.left + width(peer.id)
+  }
+  return best
+}
