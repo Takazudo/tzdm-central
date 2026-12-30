@@ -148,6 +148,8 @@ export async function paintTiming(page, face, label = 'R') {
     return (paint.ts + paint.dur - m.ts) / 1000
   }).sort((a, b) => a - b)
   console.log(label, '100/100 pointermove to Paint ms', { p95: times[94], max: times[99] })
+  assert(Number.isFinite(times[94]) && times[94] <= 50,
+    label + ' pointermove to Paint p95 must be finite and at most 50 ms, got ' + times[94] + ' ms')
 }
 
 export function capacityRack() {
