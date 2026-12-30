@@ -25,6 +25,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     return view.ports.get(ids?.[0])
   }
   function clear() {
+    interruptTap()
     placing.clear()
     plugs.clear()
     clearTimeout(timer)
@@ -51,6 +52,10 @@ export function gestures(session, view, { context, select, edit, reset, error, f
   })
   stage.addEventListener('focusin', e => {
     const item = getItem(e.target)
+    if (e.target.matches('button.node-head')) {
+      select(null, e.target.closest('.face').dataset.instance)
+      if (!active) view.reveal(e.target)
+    }
     if (item) {
       select(item)
       if (!active) view.reveal(item.hit)
@@ -69,7 +74,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       return
     }
     if (e.key === '[' || e.key === ']') {
-      const faces = [...stage.querySelectorAll('.face')]
+      const faces = [...stage.querySelectorAll('#world .face')]
       const i = faces.indexOf(e.target.closest('.face'))
       faces.at((i + (e.key === '[' ? -1 : 1)) % faces.length)?.querySelector('.hit')?.focus({ preventScroll: true })
       return
@@ -111,7 +116,9 @@ export function gestures(session, view, { context, select, edit, reset, error, f
   // Keep click for keyboard and assistive activations.
   stage.addEventListener('click', e => {
     const item = getItem(e.target)
-    if (e.detail || !item || active) return
+    if (e.detail || active) return
+    if (e.target.matches('button.node-head')) return context(null, e.target.closest('.face').dataset.instance)
+    if (!item) return
     if (item.hit.dataset.port) tap(item, plugs.picking)
     else context(item)
   })
@@ -145,18 +152,16 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     }
     if (!item && g.module && session.state.mode === 'physical') {
       const face = e.target.closest('.face')
-      const p = session.state.active.layout.rack.placements.find(p => p.id === g.module)
-      const left = view.slot(start, 0)?.left
-      if (left !== undefined) g.offset = left - p.left
+      g.offset = view.offset(start, g.module) ?? undefined
       g.face = face
     }
     const target = item?.hit ?? stage
     target.focus({ preventScroll: true })
-    select(item)
+    select(item, g.module)
     if (item?.param) {
-      const r = item.cap.getBoundingClientRect()
+      const r = item.cap?.getBoundingClientRect()
       g.value = item.value
-      g.slider = item.part.motion.axis === 'y'
+      g.slider = !!item.cap && item.part.motion.axis === 'y'
       g.onTrack = g.slider && (start.y < r.top || start.y > r.bottom)
       if (g.slider) {
         const { motion } = item.part

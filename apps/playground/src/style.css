@@ -59,10 +59,13 @@ main, #stage { position: relative; overflow: clip; }
 main {
   background: radial-gradient(circle, color-mix(in srgb, var(--ink) 14%, transparent) .8px, transparent 1px) center / 16px 16px, var(--surface);
 }
-#stage, #world, .face, .wire, .hit, .screw, .face img { position: absolute; }
+#stage, .world, .face, .wire, .hit, .screw, .face img { position: absolute; }
 #stage { inset: 0; touch-action: none; cursor: grab; user-select: none; -webkit-touch-callout: none; }
 #stage:active { cursor: grabbing; }
-#world { font-size: 10px; transform-origin: 0 0; }
+.world { font-size: 10px; transform-origin: 0 0; contain: layout style; will-change: opacity; }
+.world[inert] { opacity: 0; }
+/* Reuse panel art when selection or signal overlays change. */
+.world:not(:only-child) .face img { will-change: transform; }
 .face { background: #202122; box-shadow: 0 .8em 2em #0004; }
 .face img, .wire { inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .wire { overflow: visible; }
@@ -145,7 +148,7 @@ input { width: 100%; font-size: 16px; }
   #feedback { max-width: calc(100% - 16px); left: 50%; transform: translateX(-50%); width: max-content; top: 68px; }
 }
 @media (max-width: 680px) {
-  #undo, #parts { display: none; }
+  #undo, #parts, #add { display: none; }
   header { padding: 4px; gap: 3px; }
   button { padding-inline: 9px; }
   #lessons { padding-inline: 5px; }
@@ -233,3 +236,94 @@ input { width: 100%; font-size: 16px; }
 }
 .placing .row-guide[data-units="1"] { background: none; outline-color: var(--danger); }
 .placing .ghost, .placing .shifted, .placing .wire { will-change: transform; }
+
+#add { font-size: 21px; }
+#views { display: flex; box-shadow: inset 0 0 0 1px var(--line); border-radius: 6px; }
+#views button { padding-inline: 9px; }
+#views button[aria-pressed=true] { color: var(--paper); background: var(--accent); }
+#monitor::before { content: '◉ '; color: var(--accent); }
+@media (max-width: 420px) {
+  header { gap: 2px; padding-inline: 2px; }
+  header button, #views button { font-size: 12px; padding-inline: 4px; }
+  #lessons { flex: 1; padding-inline: 2px; }
+  #menu { padding: 0; letter-spacing: 0; }
+}
+@media (max-width: 355px) {
+  #lessons { min-width: 27px; }
+  #lessons span { position: absolute; clip-path: inset(100%); max-width: 20px; }
+}
+
+.diagram {
+  --signal: light-dark(#096554, #71e3c5);
+  --node: light-dark(#fafbf9, #262a2f);
+  --head: light-dark(#323b42, #14181b);
+}
+.diagram .block {
+  position: absolute;
+  z-index: 1;
+  background: var(--node);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
+}
+.diagram .block:focus-within, .diagram .ghost { z-index: 2; }
+.diagram .block.ghost::after { box-shadow: inset 0 0 0 3px var(--signal); border-radius: 9px; }
+.diagram .block.locked::after { content: none; }
+.diagram .node-head, .diagram .node-head:hover {
+  width: 100%; min-height: 0; height: 32px; padding: 0 12px; border: 0; border-radius: 9px 9px 0 0;
+  background: var(--head); color: #f1f5f2; font: 600 14px/1 system-ui, sans-serif;
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  cursor: inherit; touch-action: none;
+}
+.node-head span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: monospace; color: #a5f2d9; }
+.node-head small { color: #d2d9de; }
+.diagram .hit { color: var(--ink); font: 600 13px/1 system-ui,sans-serif; }
+.diagram .prop, .diagram .inactive { transform: none; border-radius: 3px; }
+.diagram .prop { display: flex; align-items: center; justify-content: space-between; padding-inline: 8px; }
+.prop b { font: 600 13px/1 monospace; color: var(--accent); }
+.diagram .prop[data-param]::before {
+  inset: auto 0 0; height: 2px; border: 0;
+  background: linear-gradient(to right, var(--accent) var(--amount), var(--line) var(--amount));
+}
+.diagram .inactive { font: 11px monospace; text-decoration: line-through; background: var(--line); }
+.diagram .jack { background: transparent; border-radius: 0; }
+.diagram .jack.in { border-radius: 8px 0 0 8px; }
+.diagram .jack.out { border-radius: 0 8px 8px 0; }
+.diagram .jack::before {
+  content: ''; position: absolute; width: 13px; height: 13px; top: 50%; left: 50%;
+  transform: translate(-50%,-50%); border: 2px solid var(--signal); border-radius: 50%; background: var(--node);
+}
+.diagram .jack.out::before { border-radius: 3px; transform: translate(-50%,-50%) rotate(45deg); }
+.diagram .jack.occupied::before { background: var(--signal); box-shadow: inset 0 0 0 3px var(--node); }
+.diagram .jack.normal::before { border-style: dashed; }
+.jack-copy {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 128px; left: 29px;
+  text-align: left; display: grid; gap: 0;
+}
+.out .jack-copy { left: auto; right: 29px; text-align: right; }
+.jack-copy > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jack-copy b { color: var(--signal); font-size: 12px; }
+.rating { font: 10.5px/1 system-ui,sans-serif; opacity: .85; }
+.peer, .volts { font: 11px/1 ui-monospace, monospace; }
+.volts { font-variant-numeric: tabular-nums; opacity: .72; }
+.volts.live { opacity: 1; color: var(--accent); font-weight: bold; }
+.diagram .wire { z-index: 0; }
+.patching .diagram .wire { z-index: 3; }
+.diagram .wire path { stroke-linejoin: round; }
+.diagram .wire [data-cable] path:first-child { stroke-width: 5; stroke: var(--surface); }
+.diagram .wire [data-cable] path + path { stroke: var(--signal); stroke-width: 2.6; }
+.diagram .wire .audio-lead path + path { stroke: var(--accent); }
+.diagram .wire .cycle path + path { stroke-dasharray: 6 3; }
+.diagram .wire circle { stroke-width: 1; stroke: var(--signal); fill: var(--signal); }
+.diagram .wire .tether path { stroke-width: 4; }
+.diagram .wire .tether path + path { stroke-width: 2; stroke: var(--node); }
+.diagram .wire .tether circle { r: 8; }
+.wire .traced path + path { stroke: #ff6482; stroke-width: 2; }
+.diagram .wire .traced path + path { stroke: light-dark(#bd1645, #ff87a6); stroke-width: 4; }
+.hit.counterpart { outline: .5em dashed #ff6482; outline-offset: .3em; }
+.diagram .hit:is(:focus-visible,:hover,.selected,.counterpart,.eligible,.hover-end) {
+  outline: 2px solid var(--signal); outline-offset: 0;
+}
+.diagram .hit.counterpart, .diagram .hit.eligible { outline-style: dashed; }
+.diagram .hit.hover-end { outline: 3px solid var(--danger); }
+.diagram .hit.eligible.hover-end { outline-color: var(--signal); }
+.diagram .jack:is(:focus-visible,.selected,.counterpart) .jack-copy { background: color-mix(in srgb, var(--signal) 13%, var(--node)); }

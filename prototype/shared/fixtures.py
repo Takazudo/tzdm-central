@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 from .circuits import check_circuit
-from .contract import ROLES, decode, digest, require
+from .contract import ROLES, decode, digest, parse_register, require
 from .designs import MINIMUM, check_design
 from .groups import load_all, load_group, owned
 
@@ -244,6 +244,35 @@ def populate(root, identities):
         (root / group / "records.json").write_text(json.dumps(rows), encoding="utf-8")
 
 
+def extension_mutations(identities):
+    raw = Path(__file__).with_name("instruments.jsonl").read_bytes()
+    lines = raw.splitlines(keepends=True)
+    lines[-2], lines[-1] = lines[-1], lines[-2]
+    reject("instrument lock", lambda: parse_register(b"".join(lines)))
+    reject("instrument lock", lambda: parse_register(raw.replace(b"Rumble Press", b"Rumble Grid")))
+
+    for group, count in (("C27", 131), ("C28", 192)):
+        members = [v for v in identities.values() if v["circuit_group"] == group]
+        require(len(members) == 15 and sum(len(v["controls"]) for v in members) == count,
+                f"{group} extension totals")
+
+    expected = identities["P140-B"]
+    circuit, _ = fixture(expected)
+    reject("identity", lambda: check_circuit(circuit, identities["P139-B"]))
+    reject("identity", lambda: check_circuit(dict(circuit, family="drum-circuits"), expected))
+    wrong = dict(circuit, delta=identities["P140-A"]["delta"])
+    reject("stale delta", lambda: check_circuit(wrong, expected))
+    reject("expected (1,)", lambda: check_circuit(dict(circuit, version=2), expected))
+    reject("scope: expected", lambda: check_circuit(dict(circuit, scope="test"), expected))
+    for study in ("P139", "P140"):
+        for version in ("Core", "A", "B"):
+            identity = identities[f"{study}-{version}"]
+            controls = identity["controls"].copy()
+            controls.remove("kDUCK")
+            missing, _ = fixture(dict(identity, controls=controls))
+            reject("front set", lambda: check_circuit(missing, identity))
+
+
 def self_test(data):
     _, identities = data
     for study, changes in PILOTS.items():
@@ -253,6 +282,7 @@ def self_test(data):
     for study, (old, additions) in REMOVALS.items():
         require(identities[study + "-B"]["delta"] == dict(add=additions, remove=[old]),
                 f"{study} removal")
+    extension_mutations(identities)
     mutations(identities["P001-A"])
     reject("duplicate", lambda: decode('{"hold":false,"hold":true}'))
     with tempfile.TemporaryDirectory() as tmp:
@@ -261,9 +291,15 @@ def self_test(data):
         reject("wrong record scope", lambda: load_all(root, data))
         collection_mutations(root, data)
         index, rows = load_all(root, data, fixtures=True)
-        require(len(index) == 390 and sum(len(r["controls"]) for r in rows) == 4763, "projection")
-        require(sum(r["fitted"] for r in rows) == 6713 and
-                sum(len(r["layouts"]) for r in rows) == 780, "fixture totals")
+        require(len(index) == 420 and sum(len(r["controls"]) for r in rows) == 5086, "projection")
+        require(sum(r["fitted"] for r in rows) == 7186 and
+                sum(len(r["layouts"]) for r in rows) == 840, "fixture totals")
+        for group in ("C28", "D28"):
+            last = root / group / "records.json"
+            saved = last.read_bytes()
+            last.unlink()
+            reject(f"{group}/records.json", lambda: load_all(root, data, fixtures=True))
+            last.write_bytes(saved)
         load_group(root, data, "C01", fixtures=True)
         reject("unsafe path", lambda: owned(root, "C01/../D01/records.json"))
         first = root / "C01/records.json"

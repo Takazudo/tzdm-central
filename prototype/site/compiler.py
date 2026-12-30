@@ -25,7 +25,7 @@ def write_json(path, data):
 
 def guide(path):
     # Both front guides open with authored listening and curation notes.
-    intro = re.split(r"^## Compare ", path.read_text(encoding="utf-8"), 1, flags=re.M)[0]
+    intro = re.split(r"^## (?:Compare |Image assessment$|Try to reject the choice$)", path.read_text(encoding="utf-8"), 1, flags=re.M)[0]
     return [p.replace("**", "").strip() for p in intro.strip().split("\n\n")[2:]
             if not p.startswith(("#", "|"))]
 
@@ -76,6 +76,11 @@ def project(entry, circuit, design, destination):
     notes = guide(owned(ddir, design.pop("comparison")))
     recommendation = next((p.removeprefix("Curation. ") for p in notes if p.startswith("Curation. ")),
                           notes[0] if notes else design["selection_reason"])
+    if entry["design_group"] in ("D27", "D28"):
+        # In these guides the opening restates the patch. The second paragraph
+        # gives the actual trade-off between Compact and Play.
+        require(len(notes) == 2 and notes[1].startswith("Choose "), key + " front advice")
+        recommendation = notes[1]
     design.pop("width_history")
     panels = {}
     for layout in design["layouts"]:
@@ -131,6 +136,9 @@ hide_toc: true
 def static_version(row):
     key = row["key"]
     body = [f"### {key}", text(row["patch"]), text(row["gesture"]), text(row["recommendation"]), text(row["hold"])]
+    if row["family"] in ("drum-circuits", "kick-rumble"):
+        require(row["gesture"].startswith(row["patch"]), key + " patch missing from gesture")
+        body = [body[0], text(row["gesture"]), text(row["recommendation"])]
     for name, size in row["panels"].items():
         root = f"{DATA}{key}-{name}"
         body.append(f"[{name} · {size['hp']} HP]({root}-visual_evidence.svg) · "
@@ -166,7 +174,7 @@ def compile_site(doc, *, pilots=False):
         for rows in pool.map(compile_group, groups, [assets] * len(groups)):
             for row in rows:
                 studies[row["key"][:4]].append(row)
-    require(len(studies) == (10 if pilots else 130), "incomplete collection")
+    require(len(studies) == (10 if pilots else 140), "incomplete collection")
     links, index, dictionary = [], [], {}
     for study, versions in studies.items():
         first = versions[0]

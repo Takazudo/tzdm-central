@@ -67,7 +67,7 @@ def replay():
                 counts[kind] += 1
             seen.add((key, name))
         project_fronts(table, choice, circuit, design)
-    require(len(seen) == 780, "panel coverage")
+    require(len(seen) == 840, "panel coverage")
     print(len(seen), counts)
     return json.dumps(table, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
 

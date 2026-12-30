@@ -120,7 +120,7 @@ export async function placementTests(browser, url) {
 // The double RAF sweep includes sub-HP motion. Separately cross a slot
 // boundary on every event and time Chromium dispatch to the end of the
 // first main-thread Paint. Neither measure includes physical scanout.
-async function paintTiming(page, face) {
+export async function paintTiming(page, face, label = 'R') {
   const cdp = await page.context().newCDPSession(page)
   const events = []
   cdp.on('Tracing.dataCollected', ({ value }) => {
@@ -147,10 +147,10 @@ async function paintTiming(page, face) {
     assert(paint, 'Missing Paint after pointermove')
     return (paint.ts + paint.dur - m.ts) / 1000
   }).sort((a, b) => a - b)
-  console.log('R 100/100 pointermove to Paint ms', { p95: times[94], max: times[99] })
+  console.log(label, '100/100 pointermove to Paint ms', { p95: times[94], max: times[99] })
 }
 
-async function capacity(browser, url) {
+export function capacityRack() {
   const modules = Array.from({ length: 32 }, (_, i) =>
     createInstance('unit-' + i, i < 8 ? 'tzdm-b-mult' : 'tzdm-fold', 1))
   const ports = group => modules.flatMap(m => descriptorFor(m.model, m.revision).slots[group]
@@ -161,6 +161,11 @@ async function capacity(browser, url) {
     sound: { modules, cables, monitor: outputs[0] }, bindings: [] })).rack)
   rack.layout.rack.rows[0].hp = 180
   validateRack(rack)
+  return rack
+}
+
+async function capacity(browser, url) {
+  const rack = capacityRack()
   const page = await browser.newPage({ viewport: { width: 1440, height: 990 } })
   page.setDefaultTimeout(5000)
   await page.addInitScript(() => {

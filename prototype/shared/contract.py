@@ -9,10 +9,10 @@ from typing import Literal, get_args, get_origin, is_typeddict
 
 from .schema import Identity, Instrument
 
-LOCK = "7c06ce46ce643c6bb5d68f6cf772f1f1d2c004ee7c3bd514cf904442b410d866"
+LOCK = "adf0856a9243117321a63341cb8ac5df45f3e5f261a41da42a2272a164d2b185"
 ROLES = {"s": "unipolar fader", "b": "centre click", "k": "continuous",
          "i": "input", "o": "output", "t": "two-state toggle"}
-GROUPS = tuple(f"{n:02}" for n in range(1, 27))
+GROUPS = tuple(f"{n:02}" for n in range(1, 29))
 
 
 def require(ok, detail):
@@ -96,10 +96,15 @@ def expand(study: Instrument) -> list[Identity]:
 
 def catalog():
     raw = Path(__file__).with_name("instruments.jsonl").read_bytes()
+    return parse_register(raw)
+
+
+def parse_register(raw: bytes):
     require(hashlib.sha256(raw).hexdigest() == LOCK, "v1 instrument lock changed")
     rows = [decode(line) for line in raw.decode().splitlines()]
-    require([r["id"] for r in rows] == [f"P{i:03}" for i in range(1, 131)], "study sequence")
-    require(len({r["family"] for r in rows}) == 20, "family count")
+    require([r["id"] for r in rows] == [f"P{i:03}" for i in range(1, 141)], "study sequence")
+    require(len({r["family"] for r in rows}) == 22, "family count")
     versions = {v["key"]: v for r in rows for v in expand(r)}
-    require(sum(len(v["controls"]) for v in versions.values()) == 4763, "control count")
+    require(len(versions) == 420, "version count")
+    require(sum(len(v["controls"]) for v in versions.values()) == 5086, "control count")
     return {r["id"]: r["name"] for r in rows}, versions

@@ -76,9 +76,14 @@ export async function showDetail(target: HTMLElement, item: Choice, query: URLSe
     const front = design.layouts.find(l => l.id === layout)!;
     const { blocks, edges } = circuit.diagram;
     const controls = [...circuit.controls, ...circuit.supplemental];
-    target.append(p(row.gesture), p(design.selection_reason),
-      el("p", "", el("strong", "", "When to choose it · "), row.recommendation),
-      fold("Playing guide", ...notes.filter(note => !note.endsWith(row.recommendation)).map(p), p("Try to disprove the choice · " + design.reject_test)),
+    // Some guides open with the exact patch and reuse the selection reason.
+    const repeatsPatch = row.gesture === row.patch || row.gesture.startsWith(row.patch + " ");
+    const gesture = repeatsPatch ? row.gesture.slice(row.patch.length).trim() : row.gesture;
+    if (gesture) target.append(p(gesture));
+    if (design.selection_reason !== row.recommendation) target.append(p(design.selection_reason));
+    const guide = notes.filter(note => !note.endsWith(row.recommendation) && !(repeatsPatch && note === row.gesture));
+    target.append(el("p", "", el("strong", "", "When to choose it · "), row.recommendation),
+      fold("Playing guide", ...guide.map(p), p("Try to disprove the choice · " + design.reject_test)),
       fold("Reach, cables and narrower trials", p(front.grouping), p(front.reach), p(front.cable_path), p(front.warning),
         ...design.rejections.map(r => p(r.hp + " HP · " + r.why))),
       fold("Controls and ports · " + controls.length, ...controls.map(c => el("p", "",
