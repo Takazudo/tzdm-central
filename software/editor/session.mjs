@@ -38,6 +38,14 @@ function restore(storage, initial, fallback) {
     usedFallback: initial === undefined && fallback !== undefined }
 }
 
+// In-document navigation uses the same validated choice as a bare launch.
+// Keep the live session's saved bytes and conflict checks until an explicit save.
+export function guestInput(storage, fallback) {
+  const { opened, usedFallback } = restore(storage, undefined, fallback)
+  // Like a file import, a stored document has no bundled lesson provenance.
+  return usedFallback ? fallback : new TextEncoder().encode(opened.original)
+}
+
 // The source, conflicts and original bytes follow a document through undo.
 // A boundary is an import/conversion in either direction and always resets
 // the processor, even when IDs and parameter values happen to be identical.

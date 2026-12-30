@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { lesson } from '@tzdm/contracts/lesson'
+import { voiceLesson } from '@tzdm/contracts/voice-lesson'
 import { observe, replay, initial, voice } from './audio.mjs'
 import { geometry } from './geometry.mjs'
 
@@ -191,7 +193,67 @@ export async function instrument(page, url, wasm, capture, mode) {
     error, plans, ids: stored.sound.modules.map(m => m.id), cables: stored.sound.cables })
 }
 
+export async function backToGuest(browser, url, invalid) {
+  const entries = { [storageKey]: invalid, 'tzdm.playground.v1': JSON.stringify(lesson.patch) }
+  const localStorage = Object.entries(entries).map(([name, value]) => ({ name, value }))
+  const p = await browser.newPage({
+    storageState: { cookies: [], origins: [{ origin: new URL(url).origin, localStorage }] },
+  })
+  try {
+    p.setDefaultTimeout(6000)
+    await p.addInitScript(observe)
+    await p.goto(url)
+    const guest = await p.textContent('#print')
+    assert.match(guest, /^Custom rack/)
+    assert.equal(await p.locator('.face').count(), initial.sound.modules.length)
+    await p.click('#lessons')
+    await p.click('a[href="?lesson=02"]')
+    await p.waitForURL(url + '?lesson=02')
+    assert.match(await p.title(), /^02/)
+    await p.press('[data-param="tone.fold"]', 'ArrowUp')
+    const edited = await p.textContent('#print')
+    assert.match(edited, /^Custom rack/)
+    await p.goBack()
+    await action(p, 'Keep editing').waitFor()
+    assert.equal(await p.textContent('#print'), edited)
+    await action(p, 'Replace patch').click()
+    assert.equal(p.url(), url)
+    assert.deepEqual(await p.evaluate(() => [writes, { ...localStorage }]), [0, entries])
+    assert.equal(await p.textContent('#problem'), '')
+    assert.equal(await p.textContent('#print'), guest)
+    assert.match(await p.title(), /^Custom rack/)
+    assert.match(await p.innerText('#message'), /Local copy protected/)
+    assert.equal(await p.innerText('#power'), 'Start')
+  } finally { await p.close() }
+}
+
+export async function pickerFocus(browser, url) {
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  try {
+    p.setDefaultTimeout(6000)
+    await p.goto(url)
+    for (const width of [390, 320]) {
+      await p.press('#add', 'Enter')
+      assert(await p.getByRole('searchbox').evaluate(el => el === document.activeElement))
+      await p.setViewportSize({ width, height: width === 390 ? 844 : 640 })
+      await p.keyboard.press('Escape')
+      await p.locator('#sheet').waitFor({ state: 'hidden' })
+      // Chromium clears a hidden input's focus at the next rendering opportunity.
+      await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.equal(await p.evaluate(() => document.activeElement.id || document.activeElement.tagName),
+        width === 390 ? 'add' : 'stage')
+    }
+    await p.keyboard.press('Shift+F10')
+    assert(await p.getByRole('searchbox').isVisible())
+    await p.keyboard.press('Escape')
+    assert(await p.locator('#stage:focus').count())
+  } finally { await p.close() }
+}
+
 export async function playTests(browser, url, wasm, capture) {
+  await backToGuest(browser, url, '{')
+  await backToGuest(browser, url, JSON.stringify(voiceLesson.patch))
+  await pickerFocus(browser, url)
   await cancelAndRecover(browser, url, capture)
   const errors = []
   for (const mode of ['mouse', 'keyboard', 'touch']) {

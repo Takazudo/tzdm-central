@@ -1,6 +1,6 @@
 import { chooseLesson, emptyRack, launch, lessons, patchTitle } from './lessons.mjs'
 import { limits } from '@tzdm/contracts/rack-v3'
-import { createSession } from '@tzdm/editor/session'
+import { createSession, guestInput } from '@tzdm/editor/session'
 import { adjust } from '@tzdm/editor/commands'
 import { createAudioPort } from '@tzdm/web-audio/session'
 import { readings } from './readings.mjs'
@@ -136,7 +136,9 @@ function dismiss(restore = true) {
     const id = returnTo?.matches('button.node-head') && returnTo.closest('.face')?.dataset.instance
     const target = returnTo?.isConnected && !returnTo.closest('[hidden]') ? returnTo : view.face(id)?.querySelector('.node-head') ?? stage
     target.focus({ preventScroll: true })
-    if (view.items.has(target)) view.reveal(target)
+    // A responsive header can hide the invoker while its sheet is open.
+    if (document.activeElement !== target) stage.focus({ preventScroll: true })
+    else if (view.items.has(target)) view.reveal(target)
   }
 }
 
@@ -621,8 +623,7 @@ window.addEventListener('popstate', () => {
   if (next.invalid) return say(invalidLink)
   if (next.initial) return replace(next.initial)
   try {
-    const stored = storage.getItem('tzdm.playground.v3') ?? storage.getItem('tzdm.playground.v1')
-    replace(stored === null ? emptyRack : new TextEncoder().encode(stored))
+    replace(guestInput(storage, next.fallback))
   } catch { say('Local rack unavailable · Keep editing or download JSON') }
 })
 window.addEventListener('beforeunload', event => {
