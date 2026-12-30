@@ -20,7 +20,7 @@ export function observe() {
       const sent = new Map()
       const send = this.port.postMessage.bind(this.port)
       this.port.postMessage = (message, ...args) => {
-        if (message.type === 'preview' || message.type === 'noteOn') sent.set(message.id, message)
+        if (['preview', 'noteOn', 'noteOff'].includes(message.type)) sent.set(message.id, message)
         if (message.type === 'edit') ++t.edits
         send(message, ...args)
       }

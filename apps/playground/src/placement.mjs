@@ -12,6 +12,14 @@ export function placement(session, view, say) {
   function paint() {
     const { g, point } = drag
     const slot = view.slot(point, g.offset)
+    if (drag.kind === 'position') {
+      if (!slot) {
+        view.previewLayout()
+        return say('Drop on the diagram')
+      }
+      view.previewLayout({ positions: [{ id: g.module, ...slot }] }, g.module)
+      return say(g.module + ' · ' + slot.x + ', ' + slot.y)
+    }
     // Ignore sub-slot motion. Revalidate the exact pointer on release.
     const hp = slot && Math.ceil(slot.left - .5)
     if (drag.hp === hp && drag.row === slot?.row) return
@@ -50,8 +58,9 @@ export function placement(session, view, say) {
   function move(g, point) {
     if (!drag) {
       if (g.face.classList.contains('locked')) throw Error('Unlock placement to move this module')
-      g.ticket = session.begin({ kind: 'move', id: g.module }, g.id)
-      drag = { g, camera: view.snapshot(), cache: new Map() }
+      const kind = session.state.view === 'diagram' ? 'position' : 'move'
+      g.ticket = session.begin({ kind, id: g.module }, g.id)
+      drag = { g, kind, camera: view.snapshot(), cache: new Map() }
     }
     drag.point = point
     paint()
@@ -60,12 +69,13 @@ export function placement(session, view, say) {
   }
   async function drop(g, point) {
     const slot = view.slot(point, g.offset)
+    const { kind } = drag
     const pan = slot && drag.scrolled && drag.camera
     clear(!pan)
     let restore
     try {
       if (slot) {
-        try { restore = view.prepare({ type: 'move', id: g.module, ...slot }, true) }
+        try { restore = view.prepare({ type: kind, id: g.module, ...slot }, true) }
         catch (reason) {
           await session.cancel(g.ticket, g.id)
           throw reason
