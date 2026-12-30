@@ -13,7 +13,7 @@ from prototype.shared.contract import digest, require
 
 def checked_index(index):
     # Only the requested studies and layouts are user input. Recompute everything
-    # else, including the original circuit digests, from validated C01–C26 data.
+    # else, including the original circuit digests, from validated C01–C28 data.
     choices = []
     if "selection" in index:
         choices = [c["key"] + ":" + c["layout"] for c in index["selection"]["choices"]]
@@ -51,6 +51,8 @@ def verify(path):
     expected = checked_index(read(path / "index.json"))
     expanded_csv = run_path(str(HERE.parent / "circuit-tools/validate.py"))["expanded_csv"]
     options = expected["options"]
+    names = {"index.json"} | {k + ext for k in options for ext in (".csv", ".json")}
+    require({p.name for p in path.iterdir()} == names, "unexpected or missing export files")
     for key, info in options.items():
         verify_pair(path, key, info, expected["access"], expanded_csv)
     print(f"PASS {len(options)} JSON/CSV pairs, {sum(o['proposed'] for o in options.values())}"

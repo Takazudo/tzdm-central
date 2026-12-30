@@ -37,6 +37,7 @@ def check_downloads(target, keys):
         allowed.update((key + ".json", key + ".csv"))
         allowed.update(f"{key}-{layout}-{view}.svg" for layout in ("Compact", "Play") for view in VIEWS)
     require({p.name for p in target.iterdir()} == allowed | {"fronts.json"}, "unexpected or missing downloads")
+    require(len(allowed) == 4205, "download count")
     hashes = []
     total = largest = 0
     for name in sorted(allowed):
@@ -105,9 +106,9 @@ def render(target):
         row["parts"] = [terms.setdefault(t, len(terms)) for t in row["parts"]]
         studies[key[:4]].append((row, choice, pages.engineering(circuit, choice)))
 
-    require(list(versions) == list(identities) and len(versions) == 390 and len(studies) == 130
-            and len({r["family"] for r in versions.values()}) == 20, "collection coverage")
-    require((controls, lines, fitted) == (4763, 61733, 80336), "proposal ledger changed")
+    require(list(versions) == list(identities) and len(versions) == 420 and len(studies) == 140
+            and len({r["family"] for r in versions.values()}) == 22, "collection coverage")
+    require((controls, lines, fitted) == (5086, 67205, 87078), "proposal ledger changed")
     sets = decode(owned(SOURCE / "curation", "sets.json").read_text())
     validate_sets(list(decisions.values()), sets)
     for group in sets:
@@ -115,7 +116,7 @@ def render(target):
         actual = (sum(versions[k]["fitted"] for k in keys), len(set.union(*(mpns[k] for k in keys))),
                   sum(versions[k]["burden"].get("unresolved", 0) for k in keys))
         require(actual == SETS[group["id"]], "recheck proposed set with parts exporter")
-    print(f"390 choices, 780 panels, {trials} narrower failures, {lines} lines, {fitted} instances "
+    print(f"{len(versions)} choices, {sum(len(v['layouts']) for v in panels)} panels, {trials} narrower failures, {lines} lines, {fitted} instances "
           "across alternatives. Physical hold. Tests NOT RUN.", flush=True)
     content = {
         "prototype": pages.collection({s: [v[0] for v in group] for s, group in studies.items()}),
@@ -165,7 +166,7 @@ def check_pages(dist, keys):
                 page.count(" signal flow<a") == page.count(" calculations<a") == 3,
                 f"{study}: missing signal diagram or calculations")
     print(f"{edges} directed connections in {sum(bundles.values())} bundles, "
-          f"{calculations} calculations, 150 candidate examples")
+          f"{calculations} calculations, {len(table('candidates.csv'))} candidate examples")
 
 
 def main():

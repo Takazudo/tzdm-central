@@ -145,7 +145,10 @@ async function examples(page) {
   const rows = await page.locator("table tbody tr").evaluateAll(rows => rows.map(row => ({
     url: row.cells[3].querySelector("a").href, mpn: row.cells[0].querySelector("a").textContent
   })));
-  assert.equal(rows.length, 150);
+  const routes = await readFile(resolve(directory, "prototype-data/candidates.csv"), "utf8");
+  const count = routes.trimEnd().split(/\r?\n/).length - 1;
+  assert.equal(count, 150);
+  assert.equal(rows.length, count);
   for (const [code, key, line] of [
     ["C2861168", "P117-Core", "L0106"], ["296-DAC80502DRXTTR-ND", "P069-Core", "L0089"],
     ["CD4046BPWR", "P012-Core", "L0051"]
@@ -187,8 +190,8 @@ async function examples(page) {
       if (changes % 100 === 0) console.log(changes, "version changes checked");
     }
   }
-  assert.equal(changes, 300);
-  console.log("DAC and PLL references, 150 candidate examples and 300 version changes passed");
+  assert.equal(changes, rows.length * (variants.length - 1));
+  console.log("DAC and PLL references,", rows.length, "candidate examples and", changes, "version changes passed");
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || process.env.CHROME });

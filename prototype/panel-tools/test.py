@@ -44,8 +44,12 @@ def reference():
 
 
 def all_ids():
-    count = 0
-    for identity in catalog()[1].values():
+    identities = catalog()[1]
+    assert list(identities) == [f"P{n:03}-{variant}" for n in range(1, 141)
+                                for variant in ("Core", "A", "B")]
+    counts = []
+    for key, identity in identities.items():
+        assert identity["key"] == key
         c, d = fixture(identity)
         points = d["layouts"][0]["parts"]
         controls = identity["controls"]
@@ -54,9 +58,12 @@ def all_ids():
         intent = dict(pairs=[], signal=[[start, output]], offsets=[], faders=adapter.tracks(points))
         panel, _ = adapter.build(c, 14, points, intent)
         assert {p.ref for p in panel.parts} == set(controls) | {"extra-status"}
-        count += len(controls)
-    assert count == 4763
-    print("PASS 390 synthetic mappings, 4763 stable and 390 supplemental controls")
+        assert len(panel.parts) == len(controls) + 1
+        counts.append(len(controls))
+    assert len(counts[:390]) == 390 and sum(counts[:390]) == 4763
+    assert len(counts[390:]) == 30 and sum(counts[390:]) == 323
+    assert len(counts) == 420 and sum(counts) == 5086
+    print("PASS 420 synthetic mappings, 5086 stable and 420 supplemental controls")
 
 
 def negatives():

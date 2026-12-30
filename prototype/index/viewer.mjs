@@ -14,6 +14,14 @@ assert.deepEqual(rows.map(r => r.key), catalog.versions.map(r => r.key));
 const cards = rows.flatMap(row => row.layouts.map(f => ({ ...f, row, id: row.key + "-" + f.layout })));
 const defaults = cards.filter(c => c.row.key.endsWith("-Core") && c.row.selected === c.layout);
 const studies = defaults.length;
+assert.equal(studies, 140);
+assert.equal(rows.length, 420);
+assert.equal(new Set(rows.map(r => r.family)).size, 22);
+assert.equal(cards.filter(c => c.row.family === "drum-circuits").length, 48);
+assert.equal(cards.filter(c => c.row.family === "kick-rumble").length, 12);
+assert.deepEqual(cards.map(c => c.id), Array.from({ length: studies }, (_, i) =>
+  ["Core", "A", "B"].flatMap(v => ["Compact", "Play"].map(l =>
+    "P" + String(i + 1).padStart(3, "0") + "-" + v + "-" + l))).flat());
 assert.equal(new Set(cards.map(f => f.id)).size, studies * 6);
 const label = n => `${Math.min(n, 20)} of ${n} layouts loaded${n <= 20 ? " · End of results" : ""}`;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || process.env.CHROME });
@@ -76,14 +84,21 @@ async function compareStates(prefix, build) {
       assert.equal(geometry.at(-1).scale, name === "focused" ? "6px" : "3.1px");
     }
     if (name === "empty") await status.scrollIntoViewIfNeeded();
-    await capture(prefix + "-" + build + "-" + name);
+    const styles = await capture(prefix + "-" + build + "-" + name);
+    geometry.push(styles, await pv.evaluate(root => {
+      const parent = root.parentElement;
+      return [parent.clientWidth, getComputedStyle(parent).padding, getComputedStyle(root).margin];
+    }));
+    if (name === "error") {
+      await byName("Retry").press("Enter");
+      await figures.first().waitFor();
+    }
   }
   return geometry;
 }
 
-async function deepLinkReturn() {
-  const id = "P130-Core-Compact";
-  const link = url + "?page=7&front=" + id + "&zoom=6.0";
+async function deepLinkReturn(id, total, query) {
+  const link = url + "?page=7&" + query + "front=" + id + "&zoom=6.0";
   const button = pv.locator(`[data-front="${id}"] button:focus`);
   for (const width of [390, 1440]) {
     const height = width === 390 ? 844 : 900;
@@ -97,16 +112,16 @@ async function deepLinkReturn() {
         await button.waitFor();
         await ready();
       }
-      await capture(`${width}-${mode}-focused`);
+      await capture(`${width}-${id}-${mode}-focused`);
       assert.equal(await button.getAttribute("aria-label"), "Return to results");
       // Locator.press would move focus and could scroll an offscreen target into view.
       await page.keyboard.press("Enter");
       await pv.locator(`[data-front="${id}"] button:focus[aria-label="Enlarge ${id}"]`).waitFor();
-      await capture(`${width}-${mode}-returned`);
+      await capture(`${width}-${id}-${mode}-returned`);
       assert.equal(new URL(page.url()).searchParams.get("page"), "7");
-      assert.equal(await figures.count(), studies);
+      assert.equal(await figures.count(), total);
       const { y, height: h } = await button.boundingBox();
-      console.log(width, mode, "P130 focused list button", y, y + h);
+      console.log(width, mode, id, "focused list button", y, y + h);
       assert(y >= 0 && y + h <= height, "Returned panel outside viewport");
       assert(await button.evaluate(b => {
         const r = b.getBoundingClientRect();
@@ -542,9 +557,9 @@ async function edgeCases() {
   await ready();
   await page.keyboard.press("Enter");
   await byName("Enlarge P130-Core-Compact").waitFor();
-  assert(await figures.last().locator("button:focus").count());
+  assert(await pv.locator('[data-front="P130-Core-Compact"] button:focus').count());
   assert(requests.length < 21);
-  await figures.last().locator("a").first().click();
+  await pv.locator('[data-front="P130-Core-Compact"] a').first().click();
   await page.waitForURL(/p130\//);
   await page.goBack();
   await figures.last().waitFor();
@@ -616,7 +631,8 @@ async function edgeCases() {
 
 try {
   await linkProbeControls();
-  await deepLinkReturn();
+  await deepLinkReturn("P130-Core-Compact", studies, "");
+  await deepLinkReturn("P140-B-Play", cards.length, "versions=All&layouts=Both&");
   await mobileDrawing();
   await artworkRecovery();
   await clippedRetry();
@@ -633,6 +649,7 @@ try {
       const expected = await compareStates(prefix, "main");
       directory = dist;
       assert.deepEqual(await compareStates(prefix, "candidate"), expected);
+      console.log(prefix, "matched main", JSON.stringify(expected));
       await page.goto(origin + "/docs/panels/");
       assert.deepEqual(await capture(prefix + "-unchanged"), before);
     }
@@ -673,6 +690,11 @@ try {
     const n = cards.filter(c => c.row.family === family).length;
     assert.equal(await status.textContent(), label(n));
   }
+  // Chromium can reuse decoded images from the family sweeps without
+  // requesting them again. Start the request audit in an empty document.
+  await page.goto(url + "?q=no-match");
+  await status.filter({ hasText: "No layouts" }).waitFor();
+  assert.equal(await figures.count(), 0);
   requests.length = 0;
   const start = performance.now();
   await byName(`All ${cards.length} layouts`).click();
@@ -682,9 +704,11 @@ try {
     const initial = await page.evaluate(() => history.length);
     let middle = false, loaded = 0;
     for (let offset = 0; offset < collection.length;) {
-      await figures.nth(offset).evaluate(f => window.scrollBy({
-        top: f.getBoundingClientRect().top - 90, behavior: "instant",
-      }));
+      const delta = Math.round((await figures.nth(offset).boundingBox()).y - 90);
+      if (delta) {
+        await page.mouse.wheel(0, delta);
+        await settle();
+      }
       // Appending a new flex row can expose more slots after the image decode
       // snapshot. Check readiness and read the same visible set in one frame.
       const snapshot = await page.waitForFunction(offset => {
@@ -738,6 +762,29 @@ try {
     assert.match(await status.textContent(), /End of results/);
     assert.equal(await byName("Load more").count(), 0);
     assert.equal(await figures.first().locator("img").count(), 0);
+    if (collection === cards) {
+      const art = new Set(requests.filter(path => path.endsWith(".svg")));
+      console.log("All/Both unique artwork requests", art.size);
+      assert.equal(art.size, collection.length);
+      for (const card of collection) assert(art.has("/prototype-data/" + card.id + "-visual_evidence.svg"), card.id);
+      const last = figures.last();
+      await last.locator("button").focus();
+      const y = (await last.boundingBox()).y;
+      await page.keyboard.press("Enter");
+      await byName("Return to results").last().waitFor();
+      await ready();
+      assert.equal(new URL(page.url()).searchParams.get("front"), "P140-B-Play");
+      await figures.locator("a").first().click();
+      await page.waitForURL(/p140\/\?variant=B&layout=Play/);
+      await page.goBack();
+      await figures.locator('a[data-control="details"]:focus').waitFor();
+      await byName("Return to results").first().click();
+      await byName("Enlarge P140-B-Play").waitFor();
+      await ready();
+      assert.equal(await figures.count(), collection.length);
+      assert.equal(await last.locator("button:focus").count(), 1);
+      assert(Math.abs((await last.boundingBox()).y - y) < 1);
+    }
     await page.evaluate(() => scrollTo(0, 0));
     await ready();
     await byName("Enlarge P001-Core-Compact").waitFor();
@@ -751,7 +798,7 @@ try {
   console.log("resources", await page.evaluate(() => ({
     nodes: document.querySelectorAll("*").length, heap: performance.memory?.usedJSHeapSize,
   })));
-  for (const id of ["P001", "P061", "P106", "P130"]) {
+  for (const id of ["P001", "P061", "P106", "P130", ...Array.from({ length: 10 }, (_, i) => "P" + (131 + i))]) {
     await search.fill(id);
     assert.equal(await figures.count(), 6);
     await page.locator(".pv-stage").evaluate(s => s.scrollIntoView({block:"start"}));
