@@ -169,20 +169,12 @@ function countAudio() {
           stream.receipts.push({ frame, generation, abi, physical })
           run.sample('applied', this.context)
         }
-        if (data.type === 'probes') {
-          // The processor's dropped count restarts on a new selection.
-          let previous = stream.probeDrops
-          if (run) {
-            previous = stream.selection === data.selection ? stream.lastReported : 0
-            stream.selection = data.selection
-            stream.lastReported = data.dropped
-          }
-          if (data.dropped > previous) {
-            const missing = data.dropped - previous
-            stream.probeLosses.push({ nextFrame: data.frame, missing, gapMs: missing * data.frames * 1000 / data.sampleRate,
-              ...(run && { selection: data.selection, session: data.session }) })
-            stream.probeDrops += missing
-          }
+        if (run && (data.type === 'probes' || data.type === 'selectProbes')) {
+          run.probe(stream, data)
+        } else if (data.type === 'probes' && data.dropped > stream.probeDrops) {
+          const missing = data.dropped - stream.probeDrops
+          stream.probeLosses.push({ nextFrame: data.frame, missing, gapMs: missing * data.frames * 1000 / data.sampleRate })
+          stream.probeDrops = data.dropped
         }
         if (data.type === 'selectProbes') ++window.selections
       })
@@ -596,25 +588,77 @@ function beginCapacity(index) {
     streams, playback,
     attach(context, session) {
       owner ??= context
-      const stream = { worklet: worklets, context: contexts.indexOf(context) + 1, session, receipts: [] }
+      const stream = { worklet: worklets, context: contexts.indexOf(context) + 1, session, receipts: [],
+        rate: context.sampleRate, serial: 0, probeErrors: [] }
       streams.push(stream)
       return stream
+    },
+    probe(stream, data) {
+      const { type, session, generation, serial, dropped, frame, frames, sampleRate } = data
+      const selection = type === 'selectProbes' ? data.id : data.selection
+      const active = stream.selection
+      const reject = reason => {
+        const observed = { session, generation, selection, serial, dropped, frame, frames, sampleRate }
+        // Keep invalid numbers visible through JSON, without copying packet payloads.
+        for (const [key, value] of Object.entries(observed)) {
+          if (!Number.isFinite(value)) observed[key] = typeof value === 'number' ? String(value) : typeof value
+        }
+        stream.probeErrors.push({ reason, type, observed, expectedSerial: stream.serial + 1,
+          active: active && { ...active } })
+      }
+      if (!Number.isSafeInteger(stream.session) || stream.session < 1) return reject('invalid owner session')
+      if (type === 'probes' && session !== stream.session) return reject('wrong session')
+      if (stream.receipts.length !== 1 || generation !== 1 || generation !== stream.receipts[0].generation)
+        return reject('wrong generation')
+      if (!Number.isSafeInteger(selection) || selection < 1) return reject('invalid selection')
+      // Only a successful command on this port starts a new loss baseline.
+      // The FIFO packet serial continues across selections on the worklet.
+      if (type === 'selectProbes') {
+        if (data.code !== 0 || (active && selection <= active.id)) return reject('invalid selection receipt')
+        stream.selection = { id: selection, dropped: 0 }
+        return
+      }
+      if (selection !== active?.id) return reject('wrong selection')
+      if (!Number.isSafeInteger(serial) || serial < 1) return reject('invalid serial')
+      if (serial <= stream.serial) return reject('duplicate or decreasing serial')
+      if (serial !== stream.serial + 1) return reject('serial gap')
+      if (!Number.isSafeInteger(dropped) || dropped < 0) return reject('invalid dropped count')
+      if (dropped < active.dropped) return reject('decreasing dropped count')
+      if (!Number.isSafeInteger(frame) || frame < 0 || sampleRate !== stream.rate ||
+          frames !== Math.ceil(stream.rate / 24)) return reject('invalid probe window')
+      const missing = dropped - active.dropped
+      stream.serial = serial
+      active.dropped = dropped
+      if (missing) {
+        stream.probeLosses.push({ session, generation, selection, serial, nextFrame: frame, missing,
+          gapMs: missing * frames * 1000 / sampleRate })
+        stream.probeDrops += missing
+      }
     },
     sample(phase, context = owner) {
       const previous = playback.at(-1)
       const point = { phase, context: contexts.indexOf(context) + 1, state: context.state,
-        contextSeconds: context.currentTime, retained: trace.windows.length,
+        browserMs: performance.now(), contextSeconds: context.currentTime, underrunDuration: null,
+        retained: trace.windows.length,
         lastScopeFrame: trace.windows.at(-1)?.frame ?? null, delta: null }
       playback.push(point)
       try {
-        const value = context.playbackStats?.underrunEvents
+        const stats = context.playbackStats
+        const value = stats?.underrunEvents
         if (value == null) point.error = 'unavailable'
         else if (!Number.isSafeInteger(value) || value < 0) point.error = 'invalid'
         else point.underruns = value
+        const duration = stats?.underrunDuration
+        if (duration != null) {
+          if (!Number.isFinite(duration) || duration < 0) point.error ??= 'invalid underrun duration'
+          else point.underrunDuration = duration
+        }
       } catch (error) { point.error = 'unreadable: ' + error.name }
       if (context !== owner || context !== contexts[index]) point.error = 'wrong context'
       if (!previous || previous.context !== point.context || previous.error || point.error) return
       if (point.underruns < previous.underruns) point.error = 'decreased'
+      else if (point.underrunDuration !== null && previous.underrunDuration !== null &&
+          point.underrunDuration < previous.underrunDuration) point.error = 'decreased underrun duration'
       else point.delta = point.underruns - previous.underruns
     },
   }
@@ -712,6 +756,7 @@ async function capacity(p, wasm, capture) {
     assert.equal(edits, 1)
     assert.equal(applied, 1)
     assert.deepEqual(receipts, [{ frame: 0, generation: 1, abi: 2, physical: true }])
+    assert.deepEqual(streams[0].probeErrors, [], 'Diagram session ' + session + ' invalid probe observations')
     assert.equal(audio, rate + ' Hz')
     assert.deepEqual(playback.map(p => p.phase), ['applied', 'twoWindows',
       ...(ordinal === 1 ? ['afterCancel'] : []), 'preStop', 'postClose'])
