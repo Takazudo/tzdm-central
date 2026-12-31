@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "product": "p154-core",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN to the ADC",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:intop",
+    "in:infoot",
+    "in:instop",
+    "in:adc1store",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s",
+    "in:tp-in-front",
+    "in:tp-in-half",
+    "in:tp-in-buf",
+    "in:tp-adc1",
+    "in:tp-adc1-clamp"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "V1 from the DAC to the jack",
+   "parts": [
+    "out:v1smooth",
+    "out:v1zero",
+    "out:v1hush",
+    "out:v1calm",
+    "out:ov1-limit",
+    "out:ov1-fast",
+    "out:ov1-sense",
+    "out:tp-v1-dac",
+    "out:tp-v1-plus",
+    "out:tp-v1-out",
+    "out:tp-v1-minus",
+    "out:tp-gain-4",
+    "out:tp-v1-mate",
+    "out:tp-gain-8",
+    "out:tp-gain-1",
+    "out:tp-ov1-drv",
+    "out:tp-ov1-t",
+    "out:tp-ov1-minus"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Three ADD faders to the ADC",
+   "parts": [
+    "own:add1top",
+    "own:add1foot",
+    "own:adc2store",
+    "own:add2top",
+    "own:add2foot",
+    "own:adc3store",
+    "own:add3top",
+    "own:add3foot",
+    "own:adc4store",
+    "own:tp-add1-buf",
+    "own:tp-adc2",
+    "own:tp-adc2-clamp",
+    "own:tp-add2-buf",
+    "own:tp-adc3",
+    "own:tp-adc3-clamp",
+    "own:tp-add3-buf",
+    "own:tp-adc4",
+    "own:tp-adc4-clamp"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

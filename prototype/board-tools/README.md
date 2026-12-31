@@ -44,7 +44,7 @@ def version(key, pop):            # pop is the fitted CSV, by instance name
 | `tile.part("ladder1", x, y, 90)` | Places a fitted resistor or capacitor. Returns pads `.a` and `.b` in the order of the CSV `terminals` field. At 0 degrees `.a` is left |
 | `tile.point("SUM", x, y, "SUM", "pool.front.amp.2", 6)` | Test point for one pin of a fitted part that has no drawing |
 | `tile.track(a, X(12), b)` | Copper through pads, `(x, y)`, `X(x)`, `Y(y)` and `SWITCH`. Straight lines only. `SWITCH` drops a via and changes the layer. Pass `net=` if no pad is in the path |
-| `cv_input`, `gate_input`, `cv_output`, `audio_output` | Finished rows for the standard [circuit recipes](../circuit-tools/README.md) |
+| `cv_input`, `gate_input`, `cv_output`, `audio_output` | Finished rows for the standard [circuit recipes](../circuit-tools/README.md). The call must be named like `frontiNOTE` or `frontoCV`, because the net names are cut from it |
 | `bus(tile, pad, …)` | Joins pads in one column on the back |
 
 Rules that the tool enforces:
@@ -52,7 +52,7 @@ Rules that the tool enforces:
 * The `terminals` field of every resistor and capacitor in the CSV reads `A to B`, optionally followed by ` · note`. Ends of a recipe part belong to that call and are written `frontiNOTE/tip`. Rails and ground have one name on the whole tile. Local names stand alone, so use the same local name for the same net.
 * At most 32 parts and 32 nets on one tile. Test points count. Split the tile if it needs more.
 * Every net has at least two terminals. Add a test point where a net leaves the tile.
-* An ID has at most 32 characters with the tile name in front. Pass `id=` for a long instance name.
+* An ID has at most 32 characters with the tile name in front. Pass `id=` for a long instance name. A net and a part need different names, in lower case too.
 * Foreign copper stays 0.2 mm apart, copper stays 0.3 mm from the edge. Tracks are 0.3 mm. These are choices for these drawings, not fabrication rules.
 * The tiles of a version fit together on one board of its narrower front. This needs the group's D records.
 
