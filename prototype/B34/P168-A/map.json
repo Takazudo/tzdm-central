@@ -1,0 +1,500 @@
+{
+ "key": "P168-A",
+ "circuit": "3beb799d08889303f0ad274b81cd217ab56f2d3fbe59604b0fda95e16788e8de",
+ "csv": "3828bc0bc1632edbb23e97411d11b4c643d4355f4817e71be0aa3879f28b3c6d",
+ "fitted": 144,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0023",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0024",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Six gate outputs",
+   "note": "Plain 1.5 kΩ behind each follower. A gate loses 13% into 10 kΩ.",
+   "size": [
+    20,
+    24.5
+   ],
+   "parts": [
+    {
+     "id": "og1-limit",
+     "instance": "frontoG1.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G1_D",
+      "G1_T"
+     ]
+    },
+    {
+     "id": "og2-limit",
+     "instance": "frontoG2.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G2_D",
+      "G2_T"
+     ]
+    },
+    {
+     "id": "og3-limit",
+     "instance": "frontoG3.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G3_D",
+      "G3_T"
+     ]
+    },
+    {
+     "id": "og4-limit",
+     "instance": "frontoG4.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G4_D",
+      "G4_T"
+     ]
+    },
+    {
+     "id": "og5-limit",
+     "instance": "frontoG5.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G5_D",
+      "G5_T"
+     ]
+    },
+    {
+     "id": "og6-limit",
+     "instance": "frontoG6.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G6_D",
+      "G6_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-og1-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "1",
+     "net": "G1_D"
+    },
+    {
+     "id": "tp-og1-t",
+     "instance": "frontoG1.panel",
+     "pin": "T",
+     "net": "G1_T"
+    },
+    {
+     "id": "tp-og2-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "G2_D"
+    },
+    {
+     "id": "tp-og2-t",
+     "instance": "frontoG2.panel",
+     "pin": "T",
+     "net": "G2_T"
+    },
+    {
+     "id": "tp-og3-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "G3_D"
+    },
+    {
+     "id": "tp-og3-t",
+     "instance": "frontoG3.panel",
+     "pin": "T",
+     "net": "G3_T"
+    },
+    {
+     "id": "tp-og4-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "14",
+     "net": "G4_D"
+    },
+    {
+     "id": "tp-og4-t",
+     "instance": "frontoG4.panel",
+     "pin": "T",
+     "net": "G4_T"
+    },
+    {
+     "id": "tp-og5-drv",
+     "instance": "pool.front.amp.3",
+     "pin": "1",
+     "net": "G5_D"
+    },
+    {
+     "id": "tp-og5-t",
+     "instance": "frontoG5.panel",
+     "pin": "T",
+     "net": "G5_T"
+    },
+    {
+     "id": "tp-og6-drv",
+     "instance": "pool.front.amp.3",
+     "pin": "7",
+     "net": "G6_D"
+    },
+    {
+     "id": "tp-og6-t",
+     "instance": "frontoG6.panel",
+     "pin": "T",
+     "net": "G6_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "G1_D",
+     "ends": [
+      "frontoG1/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G1_T",
+     "ends": [
+      "frontoG1/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "G2_D",
+     "ends": [
+      "frontoG2/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G2_T",
+     "ends": [
+      "frontoG2/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "G3_D",
+     "ends": [
+      "frontoG3/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G3_T",
+     "ends": [
+      "frontoG3/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "G4_D",
+     "ends": [
+      "frontoG4/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G4_T",
+     "ends": [
+      "frontoG4/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "G5_D",
+     "ends": [
+      "frontoG5/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G5_T",
+     "ends": [
+      "frontoG5/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "G6_D",
+     "ends": [
+      "frontoG6/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G6_T",
+     "ends": [
+      "frontoG6/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "DOT switch and direction",
+   "note": "10 ms keep the bouncing switch quiet. DIR tells the dot rule which end of the ladder is up.",
+   "size": [
+    25,
+    19
+   ],
+   "parts": [
+    {
+     "id": "dotpull",
+     "instance": "dotPull",
+     "line": "L0075",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V5",
+      "DOTC"
+     ]
+    },
+    {
+     "id": "dotrc",
+     "instance": "dotRC",
+     "line": "L0076",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "DOTC",
+      "DOTIN"
+     ]
+    },
+    {
+     "id": "dothold",
+     "instance": "dotHold",
+     "line": "L0077",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "DOTIN",
+      "GND"
+     ]
+    },
+    {
+     "id": "dirin",
+     "instance": "dirIn",
+     "line": "L0078",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "TOPB",
+      "DIRP"
+     ]
+    },
+    {
+     "id": "dirback",
+     "instance": "dirBack",
+     "line": "L0079",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "DIR",
+      "DIRP"
+     ]
+    },
+    {
+     "id": "dirpull",
+     "instance": "DIRpull",
+     "line": "L0080",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V5",
+      "DIR"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-v5",
+     "instance": "logic.ic",
+     "pin": "1",
+     "net": "V5"
+    },
+    {
+     "id": "tp-dot-2",
+     "instance": "parttDOT",
+     "pin": "2",
+     "net": "DOTC"
+    },
+    {
+     "id": "tp-nand-in",
+     "instance": "timenand1",
+     "pin": "1",
+     "net": "DOTIN"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-topb",
+     "instance": "pathamp1",
+     "pin": "7",
+     "net": "TOPB"
+    },
+    {
+     "id": "tp-dir-plus",
+     "instance": "pathcmp7",
+     "pin": "3",
+     "net": "DIRP"
+    },
+    {
+     "id": "tp-dir",
+     "instance": "pathcmp7",
+     "pin": "1",
+     "net": "DIR"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V5",
+     "ends": [
+      "5V"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOTC",
+     "ends": [
+      "DOTC"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOTIN",
+     "ends": [
+      "DOTRC"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOPB",
+     "ends": [
+      "TOPB"
+     ],
+     "because": null
+    },
+    {
+     "name": "DIRP",
+     "ends": [
+      "DIRP"
+     ],
+     "because": null
+    },
+    {
+     "name": "DIR",
+     "ends": [
+      "DIR"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

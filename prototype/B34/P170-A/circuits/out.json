@@ -1,0 +1,232 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "opitch-limit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "opitch-fast",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "opitch-sense",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "oout-limit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "tp-opitch-drv",
+   "ref": "TP1",
+   "value": "oPITCH.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-opitch-t",
+   "ref": "TP2",
+   "value": "oPITCH.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-opitch-minus",
+   "ref": "TP3",
+   "value": "oPITCH.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oout-drv",
+   "ref": "TP4",
+   "value": "oOUT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oout-t",
+   "ref": "TP5",
+   "value": "oOUT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "pitch-d",
+   "name": "PITCH_D",
+   "terminals": [
+    {
+     "component": "tp-opitch-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "opitch-limit",
+     "pin": "a"
+    },
+    {
+     "component": "opitch-fast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "pitch-t",
+   "name": "PITCH_T",
+   "terminals": [
+    {
+     "component": "opitch-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-opitch-t",
+     "pin": "tip"
+    },
+    {
+     "component": "opitch-sense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "pitch-m",
+   "name": "PITCH_M",
+   "terminals": [
+    {
+     "component": "opitch-fast",
+     "pin": "b"
+    },
+    {
+     "component": "opitch-sense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-opitch-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "out-d",
+   "name": "OUT_D",
+   "terminals": [
+    {
+     "component": "tp-oout-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "oout-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-t",
+   "name": "OUT_T",
+   "terminals": [
+    {
+     "component": "oout-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-oout-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

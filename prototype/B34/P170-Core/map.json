@@ -1,0 +1,855 @@
+{
+ "key": "P170-Core",
+ "circuit": "6c25dbd84a9feff8217cb53217f604dd682e050f624e8c889434b2227d7f05bc",
+ "csv": "31895ca5e9e7803eaf0691bd1000d450d1f2bbf732d81cee7fdadc294d78cbe9",
+ "fitted": 198,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0052",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0053",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "PITCH and OUT outputs",
+   "note": "PITCH senses its tip, because an oscillator listens to every cent.",
+   "size": [
+    20,
+    16.5
+   ],
+   "parts": [
+    {
+     "id": "opitch-limit",
+     "instance": "frontoPITCH.limit",
+     "line": "L0058",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "PITCH_D",
+      "PITCH_T"
+     ]
+    },
+    {
+     "id": "opitch-fast",
+     "instance": "frontoPITCH.fast",
+     "line": "L0060",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "PITCH_D",
+      "PITCH_M"
+     ]
+    },
+    {
+     "id": "opitch-sense",
+     "instance": "frontoPITCH.sense",
+     "line": "L0059",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "PITCH_T",
+      "PITCH_M"
+     ]
+    },
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0058",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-opitch-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "PITCH_D"
+    },
+    {
+     "id": "tp-opitch-t",
+     "instance": "frontoPITCH.panel",
+     "pin": "T",
+     "net": "PITCH_T"
+    },
+    {
+     "id": "tp-opitch-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "6",
+     "net": "PITCH_M"
+    },
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "PITCH_D",
+     "ends": [
+      "frontoPITCH/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "PITCH_T",
+     "ends": [
+      "frontoPITCH/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "PITCH_M",
+     "ends": [
+      "frontoPITCH/minus"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "Tuning law of the filter",
+   "note": "The 1 kΩ PTC in the feedback follows the temperature law of the gain cells. It must lie beside them. On this drawing it only shows its place in the loop.",
+   "size": [
+    28,
+    18
+   ],
+   "parts": [
+    {
+     "id": "tunea",
+     "instance": "tuneA",
+     "line": "L0100",
+     "mpn": "RT0603BRD073K01L",
+     "value": "3.01k",
+     "nets": [
+      "DB",
+      "TAP"
+     ]
+    },
+    {
+     "id": "tuneb",
+     "instance": "tuneB",
+     "line": "L0101",
+     "mpn": "RT0603BRD073K01L",
+     "value": "3.01k",
+     "nets": [
+      "TAP",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "tunepad",
+     "instance": "tunePad",
+     "line": "L0103",
+     "mpn": "RT0603BRD07300RL",
+     "value": "300",
+     "nets": [
+      "MID",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "tuneptc",
+     "instance": "tunePTC",
+     "line": "L0102",
+     "mpn": "TFPT0603L1001FV",
+     "value": "1k",
+     "nets": [
+      "LAW",
+      "MID"
+     ]
+    },
+    {
+     "id": "tunepole",
+     "instance": "tunePole",
+     "line": "L0104",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "LAW",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "scalein",
+     "instance": "scaleIn",
+     "line": "L0105",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "LAW",
+      "SUM"
+     ]
+    },
+    {
+     "id": "scaleb",
+     "instance": "scaleB",
+     "line": "L0107",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "HALF",
+      "SUM"
+     ]
+    },
+    {
+     "id": "scalea",
+     "instance": "scaleA",
+     "line": "L0106",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "VCF",
+      "HALF"
+     ]
+    },
+    {
+     "id": "scalepole",
+     "instance": "scalePole",
+     "line": "L0108",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "VCF",
+      "SUM"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-dac-b",
+     "instance": "pair",
+     "pin": "9",
+     "net": "DB"
+    },
+    {
+     "id": "tp-law-out",
+     "instance": "pathamp1",
+     "pin": "7",
+     "net": "LAW"
+    },
+    {
+     "id": "tp-law-minus",
+     "instance": "pathamp1",
+     "pin": "6",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-vcf-minus",
+     "instance": "pathamp1",
+     "pin": "9",
+     "net": "SUM"
+    },
+    {
+     "id": "tp-vcf-out",
+     "instance": "pathamp1",
+     "pin": "8",
+     "net": "VCF"
+    }
+   ],
+   "nets": [
+    {
+     "name": "DB",
+     "ends": [
+      "DB"
+     ],
+     "because": null
+    },
+    {
+     "name": "TAP",
+     "ends": [
+      "tuneTap"
+     ],
+     "because": null
+    },
+    {
+     "name": "MINUS",
+     "ends": [
+      "tuneMinus"
+     ],
+     "because": null
+    },
+    {
+     "name": "MID",
+     "ends": [
+      "tuneMid"
+     ],
+     "because": null
+    },
+    {
+     "name": "LAW",
+     "ends": [
+      "LAW"
+     ],
+     "because": null
+    },
+    {
+     "name": "SUM",
+     "ends": [
+      "scaleMinus"
+     ],
+     "because": null
+    },
+    {
+     "name": "HALF",
+     "ends": [
+      "scaleTap"
+     ],
+     "because": null
+    },
+    {
+     "name": "VCF",
+     "ends": [
+      "VCF"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "What makes the ring die away",
+   "note": "IN minus BP is the only thing that feeds the loop. Three 1 MΩ keep a rest of it that RING cannot turn off, so the filter never runs away.",
+   "size": [
+    28,
+    27
+   ],
+   "parts": [
+    {
+     "id": "lossplus",
+     "instance": "LOSSplus",
+     "line": "L0111",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "SUBPLUS",
+      "HALF"
+     ]
+    },
+    {
+     "id": "lossground",
+     "instance": "LOSSground",
+     "line": "L0112",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "lossminus",
+     "instance": "LOSSminus",
+     "line": "L0113",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "SUBMINUS",
+      "SENSE"
+     ]
+    },
+    {
+     "id": "lossfeedback",
+     "instance": "LOSSfeedback",
+     "line": "L0114",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "SUBOUT",
+      "SENSE"
+     ]
+    },
+    {
+     "id": "floor1",
+     "instance": "floor1",
+     "line": "L0118",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "SUBOUT",
+      "FLOORA"
+     ]
+    },
+    {
+     "id": "floor2",
+     "instance": "floor2",
+     "line": "L0119",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "FLOORA",
+      "FLOORB"
+     ]
+    },
+    {
+     "id": "floor3",
+     "instance": "floor3",
+     "line": "L0120",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "FLOORB",
+      "HPSUM"
+     ]
+    },
+    {
+     "id": "loop",
+     "instance": "loop",
+     "line": "L0121",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "LP",
+      "HPSUM"
+     ]
+    },
+    {
+     "id": "hpfb",
+     "instance": "HPfb",
+     "line": "L0122",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "HP",
+      "HPSUM"
+     ]
+    },
+    {
+     "id": "hppole",
+     "instance": "HPpole",
+     "line": "L0123",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "HP",
+      "HPSUM"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in",
+     "instance": "pool.front.amp.1",
+     "pin": "14",
+     "net": "SUBPLUS"
+    },
+    {
+     "id": "tp-loss-plus",
+     "instance": "pathamp2",
+     "pin": "3",
+     "net": "HALF"
+    },
+    {
+     "id": "tp-bp",
+     "instance": "pathamp2",
+     "pin": "8",
+     "net": "SUBMINUS"
+    },
+    {
+     "id": "tp-loss-minus",
+     "instance": "pathamp2",
+     "pin": "2",
+     "net": "SENSE"
+    },
+    {
+     "id": "tp-loss-out",
+     "instance": "pathamp2",
+     "pin": "1",
+     "net": "SUBOUT"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-lp",
+     "instance": "pathamp2",
+     "pin": "14",
+     "net": "LP"
+    },
+    {
+     "id": "tp-hp-minus",
+     "instance": "pathamp2",
+     "pin": "6",
+     "net": "HPSUM"
+    },
+    {
+     "id": "tp-hp-out",
+     "instance": "pathamp2",
+     "pin": "7",
+     "net": "HP"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "FLOORA",
+     "ends": [
+      "floorA"
+     ],
+     "because": null
+    },
+    {
+     "name": "FLOORB",
+     "ends": [
+      "floorB"
+     ],
+     "because": null
+    },
+    {
+     "name": "HPSUM",
+     "ends": [
+      "HPsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "LP",
+     "ends": [
+      "LP"
+     ],
+     "because": null
+    },
+    {
+     "name": "HP",
+     "ends": [
+      "HP"
+     ],
+     "because": null
+    },
+    {
+     "name": "SUBPLUS",
+     "ends": [
+      "IN"
+     ],
+     "because": null
+    },
+    {
+     "name": "SUBMINUS",
+     "ends": [
+      "BP"
+     ],
+     "because": null
+    },
+    {
+     "name": "SUBOUT",
+     "ends": [
+      "LOSS"
+     ],
+     "because": null
+    },
+    {
+     "name": "HALF",
+     "ends": [
+      "LOSShalf"
+     ],
+     "because": null
+    },
+    {
+     "name": "SENSE",
+     "ends": [
+      "LOSSsense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own3",
+   "title": "Pitch output stage",
+   "note": "51 kΩ and 3.01 kΩ over 51 kΩ stretch 2.5 V to 5.2 V. Two 1 MΩ lift the lowest note away from DAC code zero. The 0.1% parts here carry most of the pitch drift.",
+   "size": [
+    27,
+    18
+   ],
+   "parts": [
+    {
+     "id": "pitchrf",
+     "instance": "pitchRF",
+     "line": "L0093",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "DA",
+      "PLUS"
+     ]
+    },
+    {
+     "id": "pitchrfc",
+     "instance": "pitchRFc",
+     "line": "L0094",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "PLUS",
+      "GND"
+     ]
+    },
+    {
+     "id": "pitchfoot",
+     "instance": "pitchFoot",
+     "line": "L0095",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "MINUS",
+      "GND"
+     ]
+    },
+    {
+     "id": "pitchadd",
+     "instance": "pitchAdd",
+     "line": "L0097",
+     "mpn": "RT0603BRD073K01L",
+     "value": "3.01k",
+     "nets": [
+      "TRIM",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "pitchtop",
+     "instance": "pitchTop",
+     "line": "L0096",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "LEVEL",
+      "TRIM"
+     ]
+    },
+    {
+     "id": "pedestal1",
+     "instance": "pedestal1",
+     "line": "L0098",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "REF",
+      "LIFT"
+     ]
+    },
+    {
+     "id": "pedestal2",
+     "instance": "pedestal2",
+     "line": "L0099",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "LIFT",
+      "MINUS"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-dac-a",
+     "instance": "pair",
+     "pin": "2",
+     "net": "DA"
+    },
+    {
+     "id": "tp-pitch-plus",
+     "instance": "pathamp1",
+     "pin": "10",
+     "net": "PLUS"
+    },
+    {
+     "id": "tp-pitch-minus",
+     "instance": "pathamp1",
+     "pin": "9",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-pitch-out",
+     "instance": "pathamp1",
+     "pin": "8",
+     "net": "LEVEL"
+    },
+    {
+     "id": "tp-vref",
+     "instance": "reference.ic",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "DA",
+     "ends": [
+      "DA"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLUS",
+     "ends": [
+      "pitchPlus"
+     ],
+     "because": null
+    },
+    {
+     "name": "MINUS",
+     "ends": [
+      "pitchMinus"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRIM",
+     "ends": [
+      "pitchTrim"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEVEL",
+     "ends": [
+      "PITCHLEVEL"
+     ],
+     "because": null
+    },
+    {
+     "name": "LIFT",
+     "ends": [
+      "pedestalTap"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

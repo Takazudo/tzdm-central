@@ -1,0 +1,217 @@
+{
+ "version": "1",
+ "project": "own1",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "restbplus",
+   "ref": "R1",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "restbground",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "restbminus",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "restbfeedback",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-in",
+   "ref": "TP1",
+   "value": "IN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-restb-plus",
+   "ref": "TP2",
+   "value": "RESTB.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-outb",
+   "ref": "TP3",
+   "value": "OUTB",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-restb-minus",
+   "ref": "TP4",
+   "value": "RESTB.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-restb-out",
+   "ref": "TP5",
+   "value": "RESTB.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP6",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "restbground",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "subplus",
+   "name": "SUBPLUS",
+   "terminals": [
+    {
+     "component": "restbplus",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "subminus",
+   "name": "SUBMINUS",
+   "terminals": [
+    {
+     "component": "restbminus",
+     "pin": "a"
+    },
+    {
+     "component": "tp-outb",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "subout",
+   "name": "SUBOUT",
+   "terminals": [
+    {
+     "component": "restbfeedback",
+     "pin": "a"
+    },
+    {
+     "component": "tp-restb-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "name": "HALF",
+   "terminals": [
+    {
+     "component": "restbplus",
+     "pin": "b"
+    },
+    {
+     "component": "restbground",
+     "pin": "a"
+    },
+    {
+     "component": "tp-restb-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sense",
+   "name": "SENSE",
+   "terminals": [
+    {
+     "component": "restbminus",
+     "pin": "b"
+    },
+    {
+     "component": "restbfeedback",
+     "pin": "b"
+    },
+    {
+     "component": "tp-restb-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

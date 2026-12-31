@@ -1,0 +1,349 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "og1-limit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "og2-limit",
+   "ref": "R2",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "og3-limit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "og4-limit",
+   "ref": "R4",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "og5-limit",
+   "ref": "R5",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "og6-limit",
+   "ref": "R6",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "tp-og1-drv",
+   "ref": "TP1",
+   "value": "oG1.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og1-t",
+   "ref": "TP2",
+   "value": "oG1.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og2-drv",
+   "ref": "TP3",
+   "value": "oG2.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og2-t",
+   "ref": "TP4",
+   "value": "oG2.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og3-drv",
+   "ref": "TP5",
+   "value": "oG3.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og3-t",
+   "ref": "TP6",
+   "value": "oG3.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og4-drv",
+   "ref": "TP7",
+   "value": "oG4.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og4-t",
+   "ref": "TP8",
+   "value": "oG4.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og5-drv",
+   "ref": "TP9",
+   "value": "oG5.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og5-t",
+   "ref": "TP10",
+   "value": "oG5.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og6-drv",
+   "ref": "TP11",
+   "value": "oG6.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-og6-t",
+   "ref": "TP12",
+   "value": "oG6.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "g1-d",
+   "name": "G1_D",
+   "terminals": [
+    {
+     "component": "tp-og1-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "og1-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "g1-t",
+   "name": "G1_T",
+   "terminals": [
+    {
+     "component": "og1-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-og1-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "g2-d",
+   "name": "G2_D",
+   "terminals": [
+    {
+     "component": "tp-og2-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "og2-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "g2-t",
+   "name": "G2_T",
+   "terminals": [
+    {
+     "component": "og2-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-og2-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "g3-d",
+   "name": "G3_D",
+   "terminals": [
+    {
+     "component": "tp-og3-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "og3-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "g3-t",
+   "name": "G3_T",
+   "terminals": [
+    {
+     "component": "og3-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-og3-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "g4-d",
+   "name": "G4_D",
+   "terminals": [
+    {
+     "component": "tp-og4-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "og4-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "g4-t",
+   "name": "G4_T",
+   "terminals": [
+    {
+     "component": "og4-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-og4-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "g5-d",
+   "name": "G5_D",
+   "terminals": [
+    {
+     "component": "tp-og5-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "og5-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "g5-t",
+   "name": "G5_T",
+   "terminals": [
+    {
+     "component": "og5-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-og5-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "g6-d",
+   "name": "G6_D",
+   "terminals": [
+    {
+     "component": "tp-og6-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "og6-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "g6-t",
+   "name": "G6_T",
+   "terminals": [
+    {
+     "component": "og6-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-og6-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

@@ -1,0 +1,328 @@
+{
+ "key": "P167-B",
+ "circuit": "68c39734fdbd1d1912bd31fb01fcd55617a8bc68a099b7872bfffa0ce13df70d",
+ "csv": "29a776c4033b4d661e6321da25e134b1ae639e1b02d4fb47779368579721e184",
+ "fitted": 207,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0058",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0059",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "10",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Note and winner outputs",
+   "note": "OUT must hold its cents into any load, so it senses the tip.",
+   "size": [
+    20,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "oout-fast",
+     "instance": "frontoOUT.fast",
+     "line": "L0071",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "oout-sense",
+     "instance": "frontoOUT.sense",
+     "line": "L0070",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "oupper-limit",
+     "instance": "frontoUPPER.limit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "UPPER_D",
+      "UPPER_T"
+     ]
+    },
+    {
+     "id": "olower-limit",
+     "instance": "frontoLOWER.limit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "LOWER_D",
+      "LOWER_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.1",
+     "pin": "14",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-oout-minus",
+     "instance": "pool.front.amp.1",
+     "pin": "13",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-oupper-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "1",
+     "net": "UPPER_D"
+    },
+    {
+     "id": "tp-oupper-t",
+     "instance": "frontoUPPER.panel",
+     "pin": "T",
+     "net": "UPPER_T"
+    },
+    {
+     "id": "tp-olower-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "LOWER_D"
+    },
+    {
+     "id": "tp-olower-t",
+     "instance": "frontoLOWER.panel",
+     "pin": "T",
+     "net": "LOWER_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "frontoOUT/minus"
+     ],
+     "because": null
+    },
+    {
+     "name": "UPPER_D",
+     "ends": [
+      "frontoUPPER/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "UPPER_T",
+     "ends": [
+      "frontoUPPER/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "LOWER_D",
+     "ends": [
+      "frontoLOWER/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "LOWER_T",
+     "ends": [
+      "frontoLOWER/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "FAIR switch",
+   "note": "The switch pulls the line to ground, 10 kΩ pulls it up. These two resistors are all that B adds. The rest is a rule in the processor.",
+   "size": [
+    22,
+    6
+   ],
+   "parts": [
+    {
+     "id": "tfair-pull",
+     "instance": "fronttFAIR.pull",
+     "line": "L0055",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V32",
+      "SENSE"
+     ]
+    },
+    {
+     "id": "tfair-series",
+     "instance": "fronttFAIR.series",
+     "line": "L0056",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "SENSE",
+      "GPIO"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V32"
+    },
+    {
+     "id": "tp-fair",
+     "instance": "fronttFAIR.panel",
+     "pin": "2",
+     "net": "SENSE"
+    },
+    {
+     "id": "tp-gpio",
+     "instance": "cpu.processor",
+     "pin": "GPIO",
+     "net": "GPIO"
+    }
+   ],
+   "nets": [
+    {
+     "name": "V32",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "SENSE",
+     "ends": [
+      "fronttFAIR/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "GPIO",
+     "ends": [
+      "fronttFAIR/GPIO"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}
