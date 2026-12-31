@@ -535,17 +535,47 @@ async function cancelAndRecover(browser, url, capture) {
   await send('touchStart', await centre(p.locator('[data-note="72"]')))
   await p.waitForFunction(() => trace.events.at(-1)?.note === 72)
   await send('touchCancel')
-  await p.waitForFunction(() => trace.events.at(-1)?.type === 'noteOff')
+  // Keep the trace identity in the page across both view changes.
+  const cancelled = await p.waitForFunction(() => {
+    const [applied, on60, on72, off72] = trace.events
+    if (!off72) return false
+    if (applied.type !== 'applied' || applied.generation !== 1 ||
+        on60.type !== 'noteOn' || on60.note !== 60 || on72.type !== 'noteOn' || on72.note !== 72 ||
+        off72.type !== 'noteOff' || off72.note !== 72 || off72.owner !== on72.owner)
+      throw new Error('Unexpected touch cancellation sequence')
+    let id = 0, frame = 0
+    for (const e of [on60, on72, off72]) {
+      if (e.code !== 0 || e.generation !== applied.generation ||
+          !Number.isSafeInteger(e.owner) || e.owner < 0 || e.owner > 15 ||
+          !Number.isSafeInteger(e.id) || e.id <= id || !Number.isSafeInteger(e.frame) || e.frame < frame)
+        throw new Error('Invalid note receipt before releasing 60')
+      id = e.id
+      frame = e.frame
+    }
+    return { source: trace, on60: { ...on60 }, off72: { ...off72 } }
+  })
   await p.keyboard.up('Space')
   await p.tap('#diagram')
   await p.tap('#rack')
-  const release = await p.evaluate(() => trace.events.at(-1).frame)
-  await p.waitForFunction(frame => trace.windows.at(-1).frame >= frame + Math.ceil(trace.rate * .23), release)
-  const result = await p.evaluate(frame => ({
-    events: trace.events.map(e => [e.type, e.note ?? null]),
-    peak: Math.max(...trace.windows.find(w => w.frame >= frame + Math.ceil(trace.rate * .23)).samples.map(Math.abs)),
-    writes,
-  }), release)
+  const sample = await p.waitForFunction(({ source, on60, off72 }) => {
+    if (trace !== source) throw new Error('Audio trace changed during view switch')
+    const off60 = trace.events[4]
+    if (!off60) return false
+    if (off60.type !== 'noteOff' || off60.note !== 60 || off60.code !== 0 ||
+        off60.owner !== on60.owner || off60.generation !== on60.generation ||
+        !Number.isSafeInteger(off60.id) || off60.id <= off72.id ||
+        !Number.isSafeInteger(off60.frame) || off60.frame < off72.frame)
+      throw new Error('Invalid Note 60 release receipt')
+    const threshold = off60.frame + Math.ceil(trace.rate * .23)
+    const first = trace.windows.find(w => w.frame >= threshold)
+    if (!first) return false
+    // Return the first eligible window even if it is loud. Never wait for a quieter one.
+    return { off72, off60, threshold, windowFrame: first.frame,
+      events: trace.events.map(e => [e.type, e.note ?? null]),
+      peak: Math.max(...first.samples.map(Math.abs)), writes }
+  }, cancelled)
+  const { off72, off60, threshold, windowFrame, ...result } = await sample.jsonValue()
+  console.log('PLAY release 60', { off72, off60, threshold, windowFrame, peak: result.peak })
   assert.deepEqual(result, { events: [['applied', null], ['noteOn', 60], ['noteOn', 72],
     ['noteOff', 72], ['noteOff', 60]], peak: 0, writes: 0 })
   await p.tap('#power')
