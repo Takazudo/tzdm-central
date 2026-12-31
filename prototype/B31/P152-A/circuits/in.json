@@ -1,0 +1,310 @@
+{
+ "version": "1",
+ "project": "in",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "ichord-load",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ichord-series",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "chordtop",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "chordfoot",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "chordstop",
+   "ref": "R5",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adc2store",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-ichord-t",
+   "ref": "TP1",
+   "value": "iCHORD.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ichord-amp",
+   "ref": "TP2",
+   "value": "iCHORD.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ichord-clamp",
+   "ref": "TP3",
+   "value": "iCHORD.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ichord-s",
+   "ref": "TP4",
+   "value": "iCHORD.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-chord-front",
+   "ref": "TP5",
+   "value": "CHORD.front",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-chord-half",
+   "ref": "TP6",
+   "value": "CHORD.half",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-chord-buf",
+   "ref": "TP7",
+   "value": "CHORD.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc2",
+   "ref": "TP8",
+   "value": "ADC2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc2-clamp",
+   "ref": "TP9",
+   "value": "ADC2.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "ichord-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ichord-s",
+     "pin": "tip"
+    },
+    {
+     "component": "chordfoot",
+     "pin": "b"
+    },
+    {
+     "component": "adc2store",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "chord-t",
+   "name": "CHORD_T",
+   "terminals": [
+    {
+     "component": "tp-ichord-t",
+     "pin": "tip"
+    },
+    {
+     "component": "ichord-load",
+     "pin": "a"
+    },
+    {
+     "component": "ichord-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "chord-s",
+   "name": "CHORD_S",
+   "terminals": [
+    {
+     "component": "ichord-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ichord-amp",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ichord-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "chord",
+   "name": "CHORD",
+   "terminals": [
+    {
+     "component": "chordtop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-chord-front",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "chord-half",
+   "name": "CHORD_HALF",
+   "terminals": [
+    {
+     "component": "chordtop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-chord-half",
+     "pin": "tip"
+    },
+    {
+     "component": "chordfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "chord-buf",
+   "name": "CHORD_BUF",
+   "terminals": [
+    {
+     "component": "chordstop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-chord-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "chord-adc",
+   "name": "CHORD_ADC",
+   "terminals": [
+    {
+     "component": "chordstop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc2",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-adc2-clamp",
+     "pin": "tip"
+    },
+    {
+     "component": "adc2store",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

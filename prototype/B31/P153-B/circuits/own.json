@@ -1,0 +1,186 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "centertop",
+   "ref": "R1",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "centerfoot",
+   "ref": "R2",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adc4store",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-center-buf",
+   "ref": "TP1",
+   "value": "CENTER.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc4",
+   "ref": "TP2",
+   "value": "ADC4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc4-clamp",
+   "ref": "TP3",
+   "value": "ADC4.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-center-1",
+   "ref": "TP4",
+   "value": "CENTER.1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "centerfoot",
+     "pin": "b"
+    },
+    {
+     "component": "adc4store",
+     "pin": "b"
+    },
+    {
+     "component": "tp-center-1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "center",
+   "name": "CENTER",
+   "terminals": [
+    {
+     "component": "centertop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-center-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "center-adc",
+   "name": "CENTER_ADC",
+   "terminals": [
+    {
+     "component": "centertop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc4",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-adc4-clamp",
+     "pin": "tip"
+    },
+    {
+     "component": "centerfoot",
+     "pin": "a"
+    },
+    {
+     "component": "adc4store",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

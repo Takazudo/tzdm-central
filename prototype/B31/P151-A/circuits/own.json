@@ -1,0 +1,361 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "sevensmooth",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "sevenzero",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "sevenhush",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "sevencalm",
+   "ref": "C2",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "oseven-limit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "oseven-fast",
+   "ref": "C3",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "oseven-sense",
+   "ref": "R4",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-seven-dac",
+   "ref": "TP1",
+   "value": "SEVEN.dac",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-seven-plus",
+   "ref": "TP2",
+   "value": "SEVEN.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-seven-out",
+   "ref": "TP3",
+   "value": "SEVEN.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-seven-minus",
+   "ref": "TP4",
+   "value": "SEVEN.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-4",
+   "ref": "TP5",
+   "value": "gain.4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-seven-mate",
+   "ref": "TP6",
+   "value": "SEVEN.mate",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-8",
+   "ref": "TP7",
+   "value": "gain.8",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-1",
+   "ref": "TP8",
+   "value": "gain.1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oseven-drv",
+   "ref": "TP9",
+   "value": "oSEVEN.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oseven-t",
+   "ref": "TP10",
+   "value": "oSEVEN.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oseven-minus",
+   "ref": "TP11",
+   "value": "oSEVEN.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "sevenzero",
+     "pin": "b"
+    },
+    {
+     "component": "sevenhush",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gain-1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "seven",
+   "name": "SEVEN",
+   "terminals": [
+    {
+     "component": "sevencalm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-seven-out",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-gain-4",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-seven-mate",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "seven-dac",
+   "name": "SEVEN_DAC",
+   "terminals": [
+    {
+     "component": "sevensmooth",
+     "pin": "a"
+    },
+    {
+     "component": "tp-seven-dac",
+     "pin": "tip"
+    },
+    {
+     "component": "sevenzero",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "seven-ref",
+   "name": "SEVEN_REF",
+   "terminals": [
+    {
+     "component": "sevensmooth",
+     "pin": "b"
+    },
+    {
+     "component": "tp-seven-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "sevenhush",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "seven-sum",
+   "name": "SEVEN_SUM",
+   "terminals": [
+    {
+     "component": "sevencalm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-seven-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-gain-8",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "seven-d",
+   "name": "SEVEN_D",
+   "terminals": [
+    {
+     "component": "tp-oseven-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "oseven-limit",
+     "pin": "a"
+    },
+    {
+     "component": "oseven-fast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "seven-t",
+   "name": "SEVEN_T",
+   "terminals": [
+    {
+     "component": "oseven-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-oseven-t",
+     "pin": "tip"
+    },
+    {
+     "component": "oseven-sense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "seven-m",
+   "name": "SEVEN_M",
+   "terminals": [
+    {
+     "component": "oseven-fast",
+     "pin": "b"
+    },
+    {
+     "component": "oseven-sense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-oseven-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

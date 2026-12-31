@@ -1,0 +1,368 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "ishift-load",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ishift-series",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "shifttop",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "shiftfoot",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "shifttrim",
+   "ref": "R5",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "shiftup",
+   "ref": "R6",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "shiftstop",
+   "ref": "R7",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adc2store",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-ishift-t",
+   "ref": "TP1",
+   "value": "iSHIFT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ishift-amp",
+   "ref": "TP2",
+   "value": "iSHIFT.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ishift-clamp",
+   "ref": "TP3",
+   "value": "iSHIFT.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ishift-s",
+   "ref": "TP4",
+   "value": "iSHIFT.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-shift-front",
+   "ref": "TP5",
+   "value": "SHIFT.front",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-shift-half",
+   "ref": "TP6",
+   "value": "SHIFT.half",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref-6",
+   "ref": "TP7",
+   "value": "REF.6",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-shift-buf",
+   "ref": "TP8",
+   "value": "SHIFT.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc2",
+   "ref": "TP9",
+   "value": "ADC2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc2-clamp",
+   "ref": "TP10",
+   "value": "ADC2.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref-mate",
+   "ref": "TP11",
+   "value": "REF.mate",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "ishift-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ishift-s",
+     "pin": "tip"
+    },
+    {
+     "component": "shiftfoot",
+     "pin": "b"
+    },
+    {
+     "component": "shifttrim",
+     "pin": "b"
+    },
+    {
+     "component": "adc2store",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "vref",
+   "name": "VREF",
+   "terminals": [
+    {
+     "component": "shiftup",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ref-6",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ref-mate",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "shift-t",
+   "name": "SHIFT_T",
+   "terminals": [
+    {
+     "component": "tp-ishift-t",
+     "pin": "tip"
+    },
+    {
+     "component": "ishift-load",
+     "pin": "a"
+    },
+    {
+     "component": "ishift-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "shift-s",
+   "name": "SHIFT_S",
+   "terminals": [
+    {
+     "component": "ishift-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ishift-amp",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ishift-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "shift",
+   "name": "SHIFT",
+   "terminals": [
+    {
+     "component": "shifttop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-shift-front",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "shift-half",
+   "name": "SHIFT_HALF",
+   "terminals": [
+    {
+     "component": "shifttop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-shift-half",
+     "pin": "tip"
+    },
+    {
+     "component": "shiftfoot",
+     "pin": "a"
+    },
+    {
+     "component": "shifttrim",
+     "pin": "a"
+    },
+    {
+     "component": "shiftup",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "shift-buf",
+   "name": "SHIFT_BUF",
+   "terminals": [
+    {
+     "component": "shiftstop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-shift-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "shift-adc",
+   "name": "SHIFT_ADC",
+   "terminals": [
+    {
+     "component": "shiftstop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc2",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-adc2-clamp",
+     "pin": "tip"
+    },
+    {
+     "component": "adc2store",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}
