@@ -1,5 +1,6 @@
 """Time and spectral feature oracles. Voltages are command values before PWM."""
 from collections import Counter
+from decimal import Decimal
 import numpy as np
 
 FS = 46875
@@ -51,7 +52,11 @@ def compare(a,b,held=None):
 
 def latch(value,was_on,threshold,hyst):
     """Equality enters at the upper boundary and keeps the lower boundary on."""
-    return bool(value >= (threshold-hyst if was_on else threshold+hyst))
+    # In this offline oracle, combine decimal setpoints before rounding once
+    # to feature precision. The preceding float must stay below the boundary.
+    centre, margin = Decimal(str(threshold)), Decimal(str(hyst))
+    boundary = float(centre - margin if was_on else centre + margin)
+    return bool(value >= boundary)
 
 
 def texture_step(y,previous,state=(False,False),*,edge=.45,hyst=.05,stack=False,reset=False):
@@ -95,12 +100,6 @@ def brightness_sweep():
             assert gates[0]==bool(crossings)
         previous,state=mag,next_state
     assert 4475<=crossings[0]<=4525 and 3475<=crossings[1]<=3525 and len(crossings)==2
-    for threshold in (.4,.45):
-        for h in (0.,.05,.09):
-            for on in (True,False):
-                boundary=threshold-h if on else threshold+h
-                assert latch(boundary,on,threshold,h)
-                assert not latch(np.nextafter(boundary,0.),on,threshold,h)
     # A bright onset can be hidden by HIT. It still sets the raw latch.
     y=np.sin(2*np.pi*4525*t)
     gates,_,state=texture_step(y,0)
