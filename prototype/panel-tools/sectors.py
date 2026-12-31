@@ -226,8 +226,11 @@ def apply(panel, ink, metal, marks, spec=None):
         band = field.buffer(.35)
         rounded = contours.intersection(field.buffer(1)).buffer(-.08).buffer(.08)
         legends = [art.text(x, y, text, size) for _, x, y, text, size in art.labels(panel)]
-        lines = unary_union([contours.difference(band), rounded.intersection(band)])
-        for _ in range(4):
+        lines = [contours.difference(band), rounded.intersection(band)]
+        # One flat union keeps the bytes of the committed STEP drawings.
+        result = unary_union([*lines, marks, *legends])
+        lines = unary_union(lines)
+        for _ in range(4 if "zones" in spec else 0):
             result = unary_union([lines, marks, *legends])
             rest = art.thin(result)
             if not rest:

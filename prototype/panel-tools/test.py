@@ -426,9 +426,9 @@ def zones():
     for label, y in (("12", 72.5), ("1", 47.5)):
         assert outlines(art._path(art.text(39.9, y, label, 2.4, anchor="start"))) <= rings
     # A narrow front whose edge is no exact float, and a field that only touches a contour line.
-    for hp, x, y, out in ((8, 14, 60, 31), (10, 27, 60, 40)):
+    for hp, x, y, out in ((7, 17.5, 60, 27), (8, 14, 60, 31), (10, 27, 60, 40), (11, 25, 60, 45)):
         moved = dict(c, controls=[c["controls"][i] for i in (0, 1, 3)])
-        spots = [("iNOTE", 8, 109), ("kROOT", x, y), ("oOUT", out, 109), ("extra-status", 10, 28)]
+        spots = [("iNOTE", 8, 109), ("kROOT", x, y), ("oOUT", out, 109), ("extra-status", 17.5, 28)]
         rendering.render(moved, hp, [dict(control=k, x=u, y=v, rotation=0, group="test") for k, u, v in spots],
                          dict(signal=[["iNOTE", "kROOT", "oOUT"]], pairs=[], offsets=[], faders=[],
                               sectors=dict(spec, zones=dict(kROOT=notes))))
