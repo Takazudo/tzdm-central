@@ -45,7 +45,7 @@ def reference():
 
 def all_ids():
     identities = catalog()[1]
-    assert list(identities) == [f"P{n:03}-{variant}" for n in range(1, 141)
+    assert list(identities) == [f"P{n:03}-{variant}" for n in range(1, 261)
                                 for variant in ("Core", "A", "B")]
     counts = []
     for key, identity in identities.items():
@@ -61,9 +61,11 @@ def all_ids():
         assert len(panel.parts) == len(controls) + 1
         counts.append(len(controls))
     assert len(counts[:390]) == 390 and sum(counts[:390]) == 4763
-    assert len(counts[390:]) == 30 and sum(counts[390:]) == 323
-    assert len(counts) == 420 and sum(counts) == 5086
-    print("PASS 420 synthetic mappings, 5086 stable and 420 supplemental controls")
+    assert len(counts[390:420]) == 30 and sum(counts[390:420]) == 323
+    assert len(counts[:420]) == 420 and sum(counts[:420]) == 5086
+    assert len(counts[:510]) == 510 and sum(counts[:510]) == 5917
+    assert len(counts) == 780 and sum(counts) == 8185
+    print("PASS 780 synthetic mappings, 8185 stable and 780 supplemental controls")
 
 
 def negatives():

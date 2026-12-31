@@ -48,6 +48,9 @@ def main():
         from prototype.shared.fixtures import self_test
         rows = self_test(data)
         label = "SYNTHETIC ONLY"
+        print(f"{len(data[0])} studies / {len(GROUPS)} groups / "
+              f"{sum(len(r['controls']) for r in rows)} stable controls / "
+              f"{sum(r['fitted'] for r in rows)} synthetic fitted instances")
     else:
         _, rows = load_all(ROOT, data)
         label = "FULL STRUCTURAL CHECK"
