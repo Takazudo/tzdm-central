@@ -38,7 +38,8 @@ def numeric():
         w=depth*(1-cos(tau*t))/2
         return (1-w,w)
     assert swap(1,.5)==swap(1,0)[::-1] and swap(0,.5)==(1,0)
-    assert advance(.95,.125)==(.07499999999999996,True)
+    phase,wrapped=advance(.95,.125)
+    assert wrapped and abs(phase-.075)<1e-12
     assert advance(.95,.125,True)==(0,False)
     assert advance(.0625,-.125)==(.9375,True)
     for bpm in (80,120,150,200):

@@ -35,7 +35,10 @@ def lift(x,cap,hold=False,safe=False):
 
 def gap(a,b,lock,time,lag):
     target=.5*(1-min(a,b)*lock)
-    return target+(.5-target)*exp(-time/lag)
+    g=.5
+    for _ in range(time):
+        g+=max(-.002,min(.002,(target-g)*(1-exp(-1/lag))))
+    return g
 
 
 def window(events,look,offset,once):
@@ -66,8 +69,21 @@ def numeric():
     assert lift(0,4)==lift(.1,4,True)==1 and lift(.05,4)==4
     assert lift(.05,2,False,True)==2
     assert all(abs(v*lift(abs(v),4,False,True))<=.8 for v in bursts)
+    # The steady-state cap alone cannot protect the first loud frame.
+    old=lift(.05,4)
+    assert old*.4>1
+    def transient(x,gain,armed,safe):
+        if armed or not x:
+            return x
+        permitted=max(1,.8/abs(x)) if safe else gain
+        return x*min(gain,permitted)
+    assert transient(.4,old,False,True)==.8 and transient(-.4,old,False,True)==-.8
+    assert transient(.4,old,True,False)==.4 and transient(0,old,False,True)==0
+    assert transient(.97,old,False,True)==.97
     reject(lift,.1,5)
-    assert gap(1,0,1,500,30)==.5 and gap(1,1,1,500,30)<1e-6
+    assert gap(1,0,1,500,30)==.5 and gap(1,1,1,700,30)<1e-6
+    assert abs(gap(1,1,1,100,30)-.3)<1e-10
+    assert gap(.2,.8,1,700,30)>.39
     assert gap(1,1,1,100,300)>gap(1,1,1,100,30)
     for bpm in (80,120,150,200):
         p=quarter(bpm)
