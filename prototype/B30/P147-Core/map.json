@@ -1,0 +1,897 @@
+{
+ "key": "P147-Core",
+ "circuit": "868581f6d3cb7623bb70f4e722386b96c12aeaa7dfa893c99bc7adf85869bc0c",
+ "csv": "2544ce6faa9a8bc5f8497ee0f2486a6354ffe547c0fff4dae7b7180afe352ab3",
+ "fitted": 170,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "HEAR input",
+   "note": "The voice that teaches. Its own path, so that IN can play something else.",
+   "size": [
+    20,
+    15.5
+   ],
+   "parts": [
+    {
+     "id": "hearload",
+     "instance": "HEARload",
+     "line": "L0049",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "HEAR",
+      "GND"
+     ]
+    },
+    {
+     "id": "heararm",
+     "instance": "HEARarm",
+     "line": "L0050",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "HEAR",
+      "HEARS"
+     ]
+    },
+    {
+     "id": "hearfeed",
+     "instance": "HEARfeed",
+     "line": "L0107",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "HEARB",
+      "AHEAR"
+     ]
+    },
+    {
+     "id": "heardown",
+     "instance": "HEARdown",
+     "line": "L0108",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "AHEAR",
+      "GND"
+     ]
+    },
+    {
+     "id": "hearhold",
+     "instance": "HEARhold",
+     "line": "L0109",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "AHEAR",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-hear-t",
+     "instance": "jackHEAR",
+     "pin": "T",
+     "net": "HEAR"
+    },
+    {
+     "id": "tp-hear-plus",
+     "instance": "handsamp1",
+     "pin": "3",
+     "net": "HEARS"
+    },
+    {
+     "id": "tp-hear-guard",
+     "instance": "HEARguard",
+     "pin": "3",
+     "net": "HEARS"
+    },
+    {
+     "id": "tp-hear-s",
+     "instance": "jackHEAR",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-hear-out",
+     "instance": "handsamp1",
+     "pin": "1",
+     "net": "HEARB"
+    },
+    {
+     "id": "tp-hear-clamp",
+     "instance": "HEARclamp",
+     "pin": "3",
+     "net": "AHEAR"
+    },
+    {
+     "id": "tp-hear-clampg",
+     "instance": "HEARclamp",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "HEAR",
+     "ends": [
+      "HEAR"
+     ],
+     "because": null
+    },
+    {
+     "name": "HEARS",
+     "ends": [
+      "HEARs"
+     ],
+     "because": null
+    },
+    {
+     "name": "HEARB",
+     "ends": [
+      "HEARb"
+     ],
+     "because": null
+    },
+    {
+     "name": "AHEAR",
+     "ends": [
+      "AHEAR"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Pitch output",
+   "note": "Converter, filter, scaling with 0.1 % resistors, and the driver that senses the plug. The switch at the left chooses this note or the untouched input.",
+   "size": [
+    25,
+    30.5
+   ],
+   "parts": [
+    {
+     "id": "noter",
+     "instance": "noteR",
+     "line": "L0095",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "DA",
+      "DAF"
+     ]
+    },
+    {
+     "id": "notec",
+     "instance": "noteC",
+     "line": "L0096",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "DAF",
+      "GND"
+     ]
+    },
+    {
+     "id": "noteup",
+     "instance": "noteUp",
+     "line": "L0097",
+     "mpn": "RT0603BRD073K01L",
+     "value": "3.01k",
+     "nets": [
+      "OUTR",
+      "OUTN"
+     ]
+    },
+    {
+     "id": "notelift",
+     "instance": "noteLift",
+     "line": "L0098",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "OUTN",
+      "REF"
+     ]
+    },
+    {
+     "id": "notelow1",
+     "instance": "noteLow1",
+     "line": "L0099",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTN",
+      "OUTZ"
+     ]
+    },
+    {
+     "id": "notelow2",
+     "instance": "noteLow2",
+     "line": "L0100",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTZ",
+      "GND"
+     ]
+    },
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0072",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUTD",
+      "OUTT"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0074",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUTD",
+      "OUTM"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0073",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUTT",
+      "OUTM"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-da",
+     "instance": "pair",
+     "pin": "2",
+     "net": "DA"
+    },
+    {
+     "id": "tp-outr-plus",
+     "instance": "pathamp1",
+     "pin": "5",
+     "net": "DAF"
+    },
+    {
+     "id": "tp-outr-out",
+     "instance": "pathamp1",
+     "pin": "7",
+     "net": "OUTR"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-outn",
+     "instance": "pathamp1",
+     "pin": "6",
+     "net": "OUTN"
+    },
+    {
+     "id": "tp-outv-mux",
+     "instance": "pathmux1",
+     "pin": "15",
+     "net": "OUTV"
+    },
+    {
+     "id": "tp-outd-plus",
+     "instance": "sendamp1",
+     "pin": "3",
+     "net": "OUTV"
+    },
+    {
+     "id": "tp-out-drive",
+     "instance": "sendamp1",
+     "pin": "1",
+     "net": "OUTD"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "partoOUT",
+     "pin": "T",
+     "net": "OUTT"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "sendamp1",
+     "pin": "2",
+     "net": "OUTM"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "partoOUT",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTR",
+     "ends": [
+      "OUTr"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTN",
+     "ends": [
+      "OUTn"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTZ",
+     "ends": [
+      "OUTz"
+     ],
+     "because": null
+    },
+    {
+     "name": "DA",
+     "ends": [
+      "DA"
+     ],
+     "because": null
+    },
+    {
+     "name": "DAF",
+     "ends": [
+      "DAf"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTV",
+     "ends": [
+      "OUTv"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTD",
+     "ends": [
+      "OUTd"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTT",
+     "ends": [
+      "OUTt"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTM",
+     "ends": [
+      "OUTm"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "title": "MOVE output",
+   "note": "A pulse for every new note. The reference sets its height, not a logic pin.",
+   "size": [
+    17,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "movegoidle",
+     "instance": "MOVEgoidle",
+     "line": "L0117",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "MOVEGO",
+      "GND"
+     ]
+    },
+    {
+     "id": "moverest",
+     "instance": "MOVErest",
+     "line": "L0118",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MOVEV",
+      "GND"
+     ]
+    },
+    {
+     "id": "movelimit",
+     "instance": "MOVElimit",
+     "line": "L0076",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVED",
+      "MOVET"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-move-sel",
+     "instance": "pathmux1",
+     "pin": "1",
+     "net": "MOVEGO"
+    },
+    {
+     "id": "tp-move-d",
+     "instance": "pathmux1",
+     "pin": "2",
+     "net": "MOVEV"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "sendamp1",
+     "pin": "5",
+     "net": "MOVEV"
+    },
+    {
+     "id": "tp-move-drive",
+     "instance": "sendamp1",
+     "pin": "7",
+     "net": "MOVED"
+    },
+    {
+     "id": "tp-move-t",
+     "instance": "partoMOVE",
+     "pin": "T",
+     "net": "MOVET"
+    },
+    {
+     "id": "tp-move-s",
+     "instance": "partoMOVE",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEGO",
+     "ends": [
+      "MOVEgo"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEV",
+     "ends": [
+      "MOVEv"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED",
+     "ends": [
+      "MOVEd"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVET",
+     "ends": [
+      "MOVEt"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Pass or note switch",
+   "note": "With an empty memory the input goes straight to OUT. The pull-ups and pull-downs select the note path while the processor starts.",
+   "size": [
+    16.5,
+    16
+   ],
+   "parts": [
+    {
+     "id": "notegoarm",
+     "instance": "NOTEgoarm",
+     "line": "L0119",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTR",
+      "NOTEX"
+     ]
+    },
+    {
+     "id": "notegoidle",
+     "instance": "NOTEgoidle",
+     "line": "L0120",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "NOTEGO",
+      "V3V2"
+     ]
+    },
+    {
+     "id": "passgoarm",
+     "instance": "PASSgoarm",
+     "line": "L0121",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "INB",
+      "PASSX"
+     ]
+    },
+    {
+     "id": "passgoidle",
+     "instance": "PASSgoidle",
+     "line": "L0122",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "PASSGO",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-outr",
+     "instance": "pathamp1",
+     "pin": "7",
+     "net": "OUTR"
+    },
+    {
+     "id": "tp-note-s",
+     "instance": "pathmux1",
+     "pin": "14",
+     "net": "NOTEX"
+    },
+    {
+     "id": "tp-note-sel",
+     "instance": "pathmux1",
+     "pin": "16",
+     "net": "NOTEGO"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V3V2"
+    },
+    {
+     "id": "tp-inb",
+     "instance": "handsamp1",
+     "pin": "7",
+     "net": "INB"
+    },
+    {
+     "id": "tp-pass-s",
+     "instance": "pathmux1",
+     "pin": "11",
+     "net": "PASSX"
+    },
+    {
+     "id": "tp-pass-sel",
+     "instance": "pathmux1",
+     "pin": "9",
+     "net": "PASSGO"
+    },
+    {
+     "id": "tp-mux-gnd",
+     "instance": "pathmux1",
+     "pin": "5",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3V2",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTR",
+     "ends": [
+      "OUTr"
+     ],
+     "because": null
+    },
+    {
+     "name": "NOTEX",
+     "ends": [
+      "NOTEx"
+     ],
+     "because": null
+    },
+    {
+     "name": "NOTEGO",
+     "ends": [
+      "NOTEgo"
+     ],
+     "because": null
+    },
+    {
+     "name": "INB",
+     "ends": [
+      "INb"
+     ],
+     "because": null
+    },
+    {
+     "name": "PASSX",
+     "ends": [
+      "PASSx"
+     ],
+     "because": null
+    },
+    {
+     "name": "PASSGO",
+     "ends": [
+      "PASSgo"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "COUNT output",
+   "note": "The number of held notes as a voltage. Two equal 0.1 % resistors double the converter.",
+   "size": [
+    21.5,
+    30.5
+   ],
+   "parts": [
+    {
+     "id": "countr",
+     "instance": "COUNTR",
+     "line": "L0101",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "DB",
+      "DBF"
+     ]
+    },
+    {
+     "id": "countc",
+     "instance": "COUNTC",
+     "line": "L0102",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "DBF",
+      "GND"
+     ]
+    },
+    {
+     "id": "countup",
+     "instance": "COUNTup",
+     "line": "L0103",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "COUNTV",
+      "COUNTN"
+     ]
+    },
+    {
+     "id": "countlow",
+     "instance": "COUNTlow",
+     "line": "L0104",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "COUNTN",
+      "GND"
+     ]
+    },
+    {
+     "id": "countlimit",
+     "instance": "COUNTlimit",
+     "line": "L0078",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "COUNTD",
+      "COUNTT"
+     ]
+    },
+    {
+     "id": "countfast",
+     "instance": "COUNTfast",
+     "line": "L0080",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "COUNTD",
+      "COUNTM"
+     ]
+    },
+    {
+     "id": "countsense",
+     "instance": "COUNTsense",
+     "line": "L0079",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "COUNTT",
+      "COUNTM"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-db",
+     "instance": "pair",
+     "pin": "9",
+     "net": "DB"
+    },
+    {
+     "id": "tp-countv-plus",
+     "instance": "pathamp1",
+     "pin": "10",
+     "net": "DBF"
+    },
+    {
+     "id": "tp-countv-out",
+     "instance": "pathamp1",
+     "pin": "8",
+     "net": "COUNTV"
+    },
+    {
+     "id": "tp-countd-plus",
+     "instance": "sendamp1",
+     "pin": "10",
+     "net": "COUNTV"
+    },
+    {
+     "id": "tp-count-drive",
+     "instance": "sendamp1",
+     "pin": "8",
+     "net": "COUNTD"
+    },
+    {
+     "id": "tp-count-t",
+     "instance": "partoCOUNT",
+     "pin": "T",
+     "net": "COUNTT"
+    },
+    {
+     "id": "tp-count-minus",
+     "instance": "sendamp1",
+     "pin": "9",
+     "net": "COUNTM"
+    },
+    {
+     "id": "tp-count-s",
+     "instance": "partoCOUNT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-countn",
+     "instance": "pathamp1",
+     "pin": "9",
+     "net": "COUNTN"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "COUNTV",
+     "ends": [
+      "COUNTv"
+     ],
+     "because": null
+    },
+    {
+     "name": "COUNTN",
+     "ends": [
+      "COUNTn"
+     ],
+     "because": null
+    },
+    {
+     "name": "DB",
+     "ends": [
+      "DB"
+     ],
+     "because": null
+    },
+    {
+     "name": "DBF",
+     "ends": [
+      "DBf"
+     ],
+     "because": null
+    },
+    {
+     "name": "COUNTD",
+     "ends": [
+      "COUNTd"
+     ],
+     "because": null
+    },
+    {
+     "name": "COUNTT",
+     "ends": [
+      "COUNTt"
+     ],
+     "because": null
+    },
+    {
+     "name": "COUNTM",
+     "ends": [
+      "COUNTm"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "version": "1",
+ "project": "adc",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "sarfeed",
+   "ref": "R1",
+   "value": "10",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "sarrefa",
+   "ref": "C1",
+   "value": "22u",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "sarrefb",
+   "ref": "C2",
+   "value": "22u",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "saravdd",
+   "ref": "C3",
+   "value": "1u",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "sardvdd",
+   "ref": "C4",
+   "value": "1u",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-ref",
+   "ref": "TP1",
+   "value": "REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-sar-ref",
+   "ref": "TP2",
+   "value": "sar.REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP3",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-sar-avdd",
+   "ref": "TP4",
+   "value": "sar.AVDD",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-sar-gnd",
+   "ref": "TP5",
+   "value": "sar.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "sarrefa",
+     "pin": "b"
+    },
+    {
+     "component": "sarrefb",
+     "pin": "b"
+    },
+    {
+     "component": "saravdd",
+     "pin": "b"
+    },
+    {
+     "component": "sardvdd",
+     "pin": "b"
+    },
+    {
+     "component": "tp-sar-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "sarfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sref",
+   "name": "SREF",
+   "terminals": [
+    {
+     "component": "sarfeed",
+     "pin": "b"
+    },
+    {
+     "component": "sarrefa",
+     "pin": "a"
+    },
+    {
+     "component": "sarrefb",
+     "pin": "a"
+    },
+    {
+     "component": "tp-sar-ref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3v2",
+   "name": "V3V2",
+   "terminals": [
+    {
+     "component": "saravdd",
+     "pin": "a"
+    },
+    {
+     "component": "sardvdd",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-sar-avdd",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

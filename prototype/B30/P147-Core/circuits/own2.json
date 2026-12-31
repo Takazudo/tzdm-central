@@ -1,0 +1,339 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "countr",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "countc",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "countup",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "countlow",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "countlimit",
+   "ref": "R4",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "countfast",
+   "ref": "C2",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "countsense",
+   "ref": "R5",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-db",
+   "ref": "TP1",
+   "value": "DB",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-countv-plus",
+   "ref": "TP2",
+   "value": "COUNTv.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-countv-out",
+   "ref": "TP3",
+   "value": "COUNTv.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-countd-plus",
+   "ref": "TP4",
+   "value": "COUNTd.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-count-drive",
+   "ref": "TP5",
+   "value": "COUNT.drive",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-count-t",
+   "ref": "TP6",
+   "value": "COUNT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-count-minus",
+   "ref": "TP7",
+   "value": "COUNT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-count-s",
+   "ref": "TP8",
+   "value": "COUNT.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-countn",
+   "ref": "TP9",
+   "value": "COUNTn",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "countc",
+     "pin": "b"
+    },
+    {
+     "component": "countlow",
+     "pin": "b"
+    },
+    {
+     "component": "tp-count-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "countv",
+   "name": "COUNTV",
+   "terminals": [
+    {
+     "component": "countup",
+     "pin": "a"
+    },
+    {
+     "component": "tp-countv-out",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-countd-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "countn",
+   "name": "COUNTN",
+   "terminals": [
+    {
+     "component": "countup",
+     "pin": "b"
+    },
+    {
+     "component": "countlow",
+     "pin": "a"
+    },
+    {
+     "component": "tp-countn",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "db",
+   "name": "DB",
+   "terminals": [
+    {
+     "component": "countr",
+     "pin": "a"
+    },
+    {
+     "component": "tp-db",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "dbf",
+   "name": "DBF",
+   "terminals": [
+    {
+     "component": "countr",
+     "pin": "b"
+    },
+    {
+     "component": "countc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-countv-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "countd",
+   "name": "COUNTD",
+   "terminals": [
+    {
+     "component": "countlimit",
+     "pin": "a"
+    },
+    {
+     "component": "countfast",
+     "pin": "a"
+    },
+    {
+     "component": "tp-count-drive",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "countt",
+   "name": "COUNTT",
+   "terminals": [
+    {
+     "component": "countlimit",
+     "pin": "b"
+    },
+    {
+     "component": "countsense",
+     "pin": "a"
+    },
+    {
+     "component": "tp-count-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "countm",
+   "name": "COUNTM",
+   "terminals": [
+    {
+     "component": "countfast",
+     "pin": "b"
+    },
+    {
+     "component": "countsense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-count-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}
