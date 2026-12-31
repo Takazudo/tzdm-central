@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {copyFileSync,mkdirSync,mkdtempSync,readdirSync,readFileSync,rmSync,symlinkSync,writeFileSync} from 'node:fs'
+import {copyFileSync,mkdirSync,mkdtempSync,readdirSync,readFileSync,readlinkSync,rmSync,symlinkSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {demo,bom} from './fixtures.mjs'
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 const encode=data=>Buffer.from(JSON.stringify(data)+'\n')
-const bytes=encode(demo)
+// Preserve noncanonical whitespace so a JSON round trip cannot pass as a byte copy.
+const bytes=Buffer.from('  '+JSON.stringify(demo,null,2)+'\n')
 const digest=hash(bytes)
 const filename=digest+'.json'
 const {variant,board,revision,population}=demo
@@ -49,7 +50,11 @@ try{
     assert.deepEqual(contents(out),before)
   }
   function contents(dir){
-    return readdirSync(dir).sort().map(name=>[name,readFileSync(join(dir,name))])
+    return readdirSync(dir).sort().map(name=>{
+      const path=join(dir,name)
+      // Compare the dependency link itself without walking the installed packages.
+      return [name,dir===root && name==='node_modules'?readlinkSync(path):readFileSync(path)]
+    })
   }
   function destination(name){
     const dir=join(root,name)
@@ -57,11 +62,11 @@ try{
     return dir
   }
 
-  const initial=readdirSync(root).sort()
+  const initial=contents(root)
   const first=success()
-  assert.deepEqual(readdirSync(root).sort(),initial)
+  assert.deepEqual(contents(root),initial)
   assert.equal(success(),first)
-  assert.deepEqual(readdirSync(root).sort(),initial)
+  assert.deepEqual(contents(root),initial)
 
   const out=destination('accepted')
   success(out)
