@@ -1,0 +1,368 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "clkarm",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "clkhyst",
+   "ref": "R2",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "clkpull",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "clkload",
+   "ref": "R4",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "probeclk",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "triptop",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tripfoot",
+   "ref": "R7",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tripstore",
+   "ref": "C1",
+   "value": "100n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-clk-t",
+   "ref": "TP1",
+   "value": "CLK.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-clk-plus",
+   "ref": "TP2",
+   "value": "CLK.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-clk-clamp",
+   "ref": "TP3",
+   "value": "CLK.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-clk-q",
+   "ref": "TP4",
+   "value": "CLK.Q",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-clk-s",
+   "ref": "TP5",
+   "value": "CLK.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-probe-pin",
+   "ref": "TP6",
+   "value": "PROBE.pin",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-probe-clamp",
+   "ref": "TP7",
+   "value": "PROBE.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-clk-tn",
+   "ref": "TP8",
+   "value": "CLK.TN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trip-3v2",
+   "ref": "TP9",
+   "value": "TRIP.3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-clk-minus",
+   "ref": "TP10",
+   "value": "CLK.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pair-gnd",
+   "ref": "TP11",
+   "value": "pair.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "clkload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-clk-s",
+     "pin": "tip"
+    },
+    {
+     "component": "tripfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tripstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-pair-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "clkpull",
+     "pin": "a"
+    },
+    {
+     "component": "triptop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-trip-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "clk-t",
+   "name": "CLK_T",
+   "terminals": [
+    {
+     "component": "clkarm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-clk-t",
+     "pin": "tip"
+    },
+    {
+     "component": "clkload",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "clk-p",
+   "name": "CLK_P",
+   "terminals": [
+    {
+     "component": "clkarm",
+     "pin": "b"
+    },
+    {
+     "component": "clkhyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-clk-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-clk-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "clk-q",
+   "name": "CLK_Q",
+   "terminals": [
+    {
+     "component": "clkhyst",
+     "pin": "a"
+    },
+    {
+     "component": "clkpull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-clk-q",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "probe",
+   "name": "PROBE",
+   "terminals": [
+    {
+     "component": "probeclk",
+     "pin": "a"
+    },
+    {
+     "component": "tp-probe-pin",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-probe-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "clk-n",
+   "name": "CLK_N",
+   "terminals": [
+    {
+     "component": "probeclk",
+     "pin": "b"
+    },
+    {
+     "component": "tp-clk-tn",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "name": "TRIP",
+   "terminals": [
+    {
+     "component": "triptop",
+     "pin": "b"
+    },
+    {
+     "component": "tripfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tripstore",
+     "pin": "a"
+    },
+    {
+     "component": "tp-clk-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

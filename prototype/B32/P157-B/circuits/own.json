@@ -1,0 +1,339 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "repeatiso",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "repeatstore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "sametop",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "samelimit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "samefoot",
+   "ref": "R4",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "samegain",
+   "ref": "R5",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "samebase",
+   "ref": "R6",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-repeat-in",
+   "ref": "TP1",
+   "value": "REPEAT.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-repeat-adc",
+   "ref": "TP2",
+   "value": "REPEAT.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-repeat-gnd",
+   "ref": "TP3",
+   "value": "REPEAT.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-same-logic",
+   "ref": "TP4",
+   "value": "SAME.logic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-same-plus",
+   "ref": "TP5",
+   "value": "SAME.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-same-drv",
+   "ref": "TP6",
+   "value": "SAME.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-same-t",
+   "ref": "TP7",
+   "value": "SAME.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-same-minus",
+   "ref": "TP8",
+   "value": "SAME.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-same-s",
+   "ref": "TP9",
+   "value": "SAME.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "repeatstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-repeat-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "samefoot",
+     "pin": "b"
+    },
+    {
+     "component": "samebase",
+     "pin": "b"
+    },
+    {
+     "component": "tp-same-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "repeat-w",
+   "name": "REPEAT_W",
+   "terminals": [
+    {
+     "component": "repeatiso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-repeat-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "repeat-a",
+   "name": "REPEAT_A",
+   "terminals": [
+    {
+     "component": "repeatiso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-repeat-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "repeatstore",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "name": "SAME",
+   "terminals": [
+    {
+     "component": "sametop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-same-logic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "same-d",
+   "name": "SAME_D",
+   "terminals": [
+    {
+     "component": "sametop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-same-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "samefoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "same-o",
+   "name": "SAME_O",
+   "terminals": [
+    {
+     "component": "samelimit",
+     "pin": "a"
+    },
+    {
+     "component": "tp-same-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "samegain",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "same-f",
+   "name": "SAME_F",
+   "terminals": [
+    {
+     "component": "samegain",
+     "pin": "b"
+    },
+    {
+     "component": "samebase",
+     "pin": "a"
+    },
+    {
+     "component": "tp-same-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "same-t",
+   "name": "SAME_T",
+   "terminals": [
+    {
+     "component": "samelimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-same-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

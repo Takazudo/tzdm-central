@@ -1,0 +1,282 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "r-cvarm",
+   "ref": "R1",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "r-cvload",
+   "ref": "R2",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "r-cvtop",
+   "ref": "R3",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "r-cvfoot",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "r-cvstore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "r-cvlift",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-rcv-t",
+   "ref": "TP1",
+   "value": "RCV.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-rcv-plus",
+   "ref": "TP2",
+   "value": "RCV.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-rcv-clamp",
+   "ref": "TP3",
+   "value": "RCV.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-rcv-s",
+   "ref": "TP4",
+   "value": "RCV.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-rcv-buf",
+   "ref": "TP5",
+   "value": "RCV.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-rcv-adc",
+   "ref": "TP6",
+   "value": "RCV.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-rcv-3v2",
+   "ref": "TP7",
+   "value": "RCV.3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "r-cvload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-rcv-s",
+     "pin": "tip"
+    },
+    {
+     "component": "r-cvfoot",
+     "pin": "b"
+    },
+    {
+     "component": "r-cvstore",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "rcv-t",
+   "name": "RCV_T",
+   "terminals": [
+    {
+     "component": "r-cvarm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-rcv-t",
+     "pin": "tip"
+    },
+    {
+     "component": "r-cvload",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "rcv-s",
+   "name": "RCV_S",
+   "terminals": [
+    {
+     "component": "r-cvarm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-rcv-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-rcv-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "rcv-f",
+   "name": "RCV_F",
+   "terminals": [
+    {
+     "component": "r-cvtop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-rcv-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "rcv-a",
+   "name": "RCV_A",
+   "terminals": [
+    {
+     "component": "r-cvtop",
+     "pin": "b"
+    },
+    {
+     "component": "r-cvfoot",
+     "pin": "a"
+    },
+    {
+     "component": "r-cvstore",
+     "pin": "a"
+    },
+    {
+     "component": "tp-rcv-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "r-cvlift",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "r-cvlift",
+     "pin": "a"
+    },
+    {
+     "component": "tp-rcv-3v2",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}
