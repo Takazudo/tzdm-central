@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@KEY@ · Unverified output passives</title>
+<link rel="stylesheet" href="../@PACK@/viewer.css">
+<style>
+  :root { color-scheme:light dark; font: 14px/1.4 system-ui,sans-serif }
+  body { margin:0; height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) }
+  p { margin:0; padding:.5rem .875rem }
+  #viewer { min-width:0 }
+</style>
+<p><strong>@KEY@ · @COUNT@ output passives</strong> · Unrouted candidate. Synthetic pads and placement. Active drivers, jacks and controls omitted. No physical checks.</p>
+<div id="viewer">Loading candidate…</div>
+<script type="module">
+const config = @CONFIG@;
+const root = document.getElementById("viewer");
+const request = new AbortController();
+let viewer;
+function notify(state) {
+  if (parent !== window) parent.postMessage({state, key:config.key, hash:config.sha256}, location.origin);
+}
+function dispose() {
+  request.abort();
+  viewer?.dispose();
+}
+window.addEventListener("pagehide", event => {
+  if (!event.persisted) dispose();
+});
+window.disposeCandidate = dispose;
+try {
+  const response = await fetch("./view.json", {signal:request.signal, redirect:"error"});
+  if (!response.ok) throw Error();
+  const bytes = await response.arrayBuffer();
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  const data = JSON.parse(new TextDecoder().decode(bytes));
+  if (Array.from(digest, n => n.toString(16).padStart(2,"0")).join("") !== config.sha256 ||
+      data.version !== config.version || !Object.entries(config.revision).every(([k,v]) => data.revision[k] === v))
+    throw Error();
+  const {mount} = await import("../@PACK@/mount.js");
+  request.signal.throwIfAborted();
+  root.replaceChildren();
+  viewer = mount(root, {data, board:config.board, sheet:config.sheet, selected:config.selected,
+    allowedViews:config.modes, view:"pcb", theme:"auto", height:"100%"});
+  if (!root.querySelector(".zpg-stage")) throw Error();
+  notify("ready");
+} catch {
+  if (!request.signal.aborted) {
+    dispose();
+    root.textContent = "Candidate unavailable. Reload to retry.";
+    notify("error");
+  }
+}
+</script>
+</html>
