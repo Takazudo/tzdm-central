@@ -11,7 +11,9 @@ from prototype.shared.contract import digest, require
 from prototype.shared.designs import check_design
 from .fronts import adapter, plan, widths
 import argparse
-from importlib import import_module
+evidence = import_module("prototype.panel-tools.evidence")
+render = import_module("prototype.panel-tools.render").render
+geometry = import_module("prototype.panel-tools.geometry")
 
 
 def emit(path,data):

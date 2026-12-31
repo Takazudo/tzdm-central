@@ -20,7 +20,7 @@ def parameters(ids, spec):
         p,n = c[0],c[1:]
         if p=="o":
             action = extra.get(c, {"OUT":"Main body mix","L":"Left pickup","R":"Right pickup"}.get(n))
-            span = "AC ±3 V peak"
+            span = "0…3.2 V nominal, 2 ms high" if n=="LAP" else "AC ±3 V peak"
         elif p=="i":
             if n in GATES:
                 action = extra.get(c,"Excite the body on a rising edge")
@@ -75,7 +75,7 @@ def surface(b, spec):
                     b.resistor("peakArm",4,n,"PEAKsense",12,"hands")
                     b.part("peakLimit","hands","C155248","discrete","Peak guard","1 VEE 2 VCC 3 PEAKsense")
                     b.amp("PEAKbuf","PEAKsense",block="hands")
-                    ins.append("PEAK")
+                    ins.append("PEAKbuf")
             else:
                 b.part("tip"+n,"hands","C56407603","front","input",
                        f"T {n}, S ground, TN {normal}",control=c,normal=normal)
@@ -111,7 +111,7 @@ def surface(b, spec):
             ins.append(n)
         b.controls.append(dict(id=c,label=n,role=ROLES[p],role_alias=None,reason=None,
             function=action,priority=priority,range=span,normal=normal,load=load,
-            states=CONTACTS.get(n,[]),lamp=lamp,centre_zero=False,block=block,instance="unallocated"))
+            states=CONTACTS[n] if p=="t" else [],lamp=lamp,centre_zero=False,block=block,instance="unallocated"))
     b.scans = [n for n in ins if n!="INbuf"]
     b.outputs = outs
     b.cross("hands","path","buffered analog",ins)
@@ -173,7 +173,7 @@ def scan(b):
     assert len(names) <= 8
     for pin,n in enumerate(names,40):
         k = "GP"+str(pin)
-        signed = n.endswith("buf") and n!="FORCEbuf"
+        signed = n.endswith("buf") and n not in ("FORCEbuf","PEAKbuf")
         b.resistor(k+"feed",20 if signed else 10,n,k)
         if signed:
             b.resistor(k+"bias",20,"+REF",k)
@@ -198,6 +198,11 @@ def assemble(identity, spec, modes):
     b = Frame(identity)
     surface(b,spec)
     conversion(b)
+    if "LAP" in b.outputs:
+        b.edge("clock","path","GP12 lap","3V2 pulse")
+        b.resistor("lapIdle",100,"GP12","GND",4)
+        b.lowpass("LAP","GP12",4,"C1")
+    assert b.outputs[2:] in ([],["LAP"])
     scan(b)
     b.pack()
     for part in b.plan["local"]:

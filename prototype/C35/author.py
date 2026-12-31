@@ -30,6 +30,8 @@ def record(i, case):
                  "RP2354B ← ADC GP3 / GP40+ → "+body,change])
     for n,side in zip(b.outputs,"LR"):
         path.append(f"GP4 → VOUT{side}+ → 10 µF → −22k/10k → {n} follower → 1k5 → {n}")
+    if "LAP" in b.outputs:
+        path.append("GP12 → 100k pull-down → 4k7 / 1 nF → LAP buffer → follower → 1k5 → LAP")
     flow = "\n".join(path)
     b.block("path","engine","mixed","Convert and condition audio and controls",body+" "+change,
             "PCM3060PWR slave with AC coupling and dedicated scan dividers")
@@ -57,7 +59,7 @@ def record(i, case):
     row=dict(version=1,scope="proposal",key=k,family=i["family"],delta=i["delta"],hold=True,tests="NOT RUN",
              patch=patch,controls=b.controls,supplemental=[],behavior=states,analysis=k+".md",
              diagram=dict(drawing=k+".md",blocks=b.blocks,edges=b.edges),
-             experiment=dict(risk="A failure would invalidate this choice. "+verdict,procedure=patch+" Compare against Core at the same root and level.",criterion=criterion),
+             experiment=dict(risk="Check the predicted response under changing excitation. "+change+" "+verdict,procedure=patch+" Compare against Core at the same root and level.",criterion=criterion),
              calculations=b.math,population=pop,sources=data["sources"])
     check_circuit(row,i)
     API["reconcile"](row,b.plan)
@@ -65,12 +67,15 @@ def record(i, case):
 
 
 def write_group(root, studies, check):
-    group = root.name
-    h = int(group[1:])
     raw = (root.parent/"shared/instruments.jsonl").read_bytes()
     assert len(raw)==57385 and sha256(raw).hexdigest()==LOCK
     assert sha256(raw[38819:44948]).hexdigest()==SLICE
-    names,ids = catalog()
+    write_artifacts(root, studies, check, *catalog())
+
+
+def write_artifacts(root, studies, check, names, ids):
+    group = root.name
+    h = int(group[1:])
 
     def save(name,body):
         data=body.encode("utf-8")
