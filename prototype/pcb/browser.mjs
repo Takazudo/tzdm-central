@@ -75,6 +75,56 @@ async function ready(page, row) {
   return viewer;
 }
 
+async function mixedAssets(browser) {
+  const {page,requests} = await open(browser,dist,390,"dark",true);
+  const row = options.find(o=>o.key==="P001-B");
+  const {frame,snapshot} = row.artifact;
+  const html = read(frame+"index.html").toString();
+  const css = prefix+pack+"/viewer.css", js = prefix+pack+"/mount.js";
+  await page.goto(route(row.key));
+  await inspect(page).waitFor();
+  for (const [path,response] of [
+    [frame,{body:html.replace("send:ocv-limit","send:owrap-fast")}],
+    [frame,{body:html.replace(',"parts","checks"','')}],
+    [css,{status:404}],
+    [css,{body:read(css)+"\n/* stale */"}],
+    [js,{body:read(js)+"\n// stale"}],
+  ]) {
+    const start = requests.length;
+    await page.route(origin+path,r=>r.fulfill(response),{times:1});
+    await inspect(page).focus();
+    await page.keyboard.press("Enter");
+    await page.getByRole("button",{name:"Retry PCB"}).waitFor();
+    assert.equal(await page.locator(".pt-pcb :is(iframe,a)").count(),0);
+    assert(await inspect(page).evaluate(n=>n===document.activeElement));
+    if (path===frame) assert.equal(requests.length,start,"executed a stale frame");
+  }
+  await inspect(page).click();
+  await ready(page,row);
+  await page.goto(origin+frame);
+  await page.locator(".zpg-viewer").waitFor();
+  // Give a changed mount call its own valid frame address. The actual mounted
+  // selection, scope, revision and tabs still have to match the declared ones.
+  for (const change of [
+    'host.dataset.selected = "send:owrap-fast"',
+    'host.dataset.scope = "board:other"',
+    'host.dataset.revision = "stale"',
+    'host.querySelector("nav [data-view=parts]").remove()',
+  ]) {
+    const body = html.replace("  checkMount();",
+      '  const host = root.querySelector(".zpg-viewer"); '+change+'; checkMount();');
+    assert.notEqual(body,html);
+    const address = origin+prefix+hash(body)+"/";
+    await page.route(address,r=>r.fulfill({contentType:"text/html",body}),{times:2});
+    await page.route(address+"view.json",r=>r.fulfill({body:read(snapshot)}),{times:1});
+    await page.goto(address);
+    await page.getByText("Candidate unavailable. Reload to retry.").waitFor();
+    assert.equal(await page.locator(".zpg-viewer").count(),0);
+  }
+  await page.close();
+  console.log("Rejected changed frames, missing/mixed CSS, changed JS and four mounted-state mismatches");
+}
+
 async function suite(browser) {
   const {page, requests} = await open(browser);
   await page.goto(base);
@@ -164,6 +214,7 @@ for (const [engine,executablePath] of engines) {
   const browser = await engine.launch({executablePath});
   console.log(engine.name(), browser.version());
   try {
+    await mixedAssets(browser);
     await suite(browser);
     await matrix(browser);
   } finally { await browser.close(); }

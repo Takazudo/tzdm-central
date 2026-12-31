@@ -2,7 +2,7 @@ import type { Version } from "./data";
 import { button, el, link, p, strip } from "./dom";
 
 // Review with prototype.pcb.check. A mixed deployment must fail closed.
-const manifestHash = "785c1597b60d9e1441350c064fbb03537733a7408d34bbdc15bc76df7dd2fcf8";
+const manifestHash = "4aace65e037d2b36bc213871d760c63b6124117386d772fe4acb947b863fbdfc";
 const base = "/prototype-pcb/v1/";
 interface Entry {
   key: string;
@@ -13,13 +13,18 @@ interface Entry {
   artifact: null | { key:string; frame:string; sha256:string };
 }
 
-async function readManifest(rows: Version[], signal: AbortSignal) {
-  const response = await fetch(base + "index.json", { signal, redirect:"error", cache:"no-cache" });
+async function verified(path: string, expected: string, signal: AbortSignal) {
+  const response = await fetch(path, { signal, redirect:"error", cache:"no-cache" });
   if (!response.ok) throw Error();
   const bytes = await response.arrayBuffer();
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-  if (Array.from(hash, n => n.toString(16).padStart(2, "0")).join("") !== manifestHash) throw Error();
-  const {version, options} = JSON.parse(new TextDecoder().decode(bytes));
+  if (Array.from(hash, n => n.toString(16).padStart(2, "0")).join("") !== expected) throw Error();
+  signal.throwIfAborted();
+  return new TextDecoder("utf-8", {fatal:true}).decode(bytes);
+}
+
+async function readManifest(rows: Version[], signal: AbortSignal) {
+  const {version, options} = JSON.parse(await verified(base + "index.json", manifestHash, signal));
   if (version !== 1 || options.length !== rows.length) throw Error();
   const entries = new Map<string, Entry>();
   for (const [i, row] of rows.entries()) {
@@ -99,7 +104,8 @@ export function candidates(rows: Version[]) {
         const frame = el("iframe");
         frame.title = row.key + " unrouted PCB candidate";
         frame.style.visibility = "hidden";
-        frame.src = asset.frame;
+        const pending = new AbortController();
+        const address = new URL(asset.frame, location.origin).href;
         const cancel = button("Close PCB", () => {
           close();
           loadButton.focus();
@@ -110,6 +116,7 @@ export function candidates(rows: Version[]) {
         if (focus) cancel.focus({preventScroll:true});
         const timeout = window.setTimeout(error, 20000);
         function detach() {
+          pending.abort();
           clearTimeout(timeout);
           window.removeEventListener("message", receive);
         }
@@ -135,7 +142,7 @@ export function candidates(rows: Version[]) {
           if (!asset || event.origin !== location.origin || !frame.isConnected ||
               event.source !== frame.contentWindow || !event.data?.state) return;
           if (event.data.state !== "ready" || event.data.key !== row.key ||
-              event.data.hash !== asset.sha256 || frame.contentWindow?.location.pathname !== asset.frame) {
+              event.data.hash !== asset.sha256 || frame.contentDocument?.baseURI !== address) {
             error();
             return;
           }
@@ -149,7 +156,14 @@ export function candidates(rows: Version[]) {
           frame.style.visibility = "visible";
         }
         window.addEventListener("message", receive);
-        root.append(frame);
+        // Execute only the bytes just checked. Navigating again could load a different response.
+        void verified(asset.frame, asset.frame.slice(base.length, -1), pending.signal).then(html => {
+          if (pending.signal.aborted || !root.isConnected) return;
+          frame.srcdoc = html.replace("<head>", `<head><base href="${address}">`);
+          root.append(frame);
+        }).catch(() => {
+          if (!pending.signal.aborted) error();
+        });
       }
     };
     refresh();
