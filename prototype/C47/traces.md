@@ -1,0 +1,10 @@
+# Source boundaries
+
+Manufacturer pages inspected 2026-12-31 UTC. These document player actions only. No claims about internal circuits, numerical algorithms or rights to assets follow.
+
+* [Rossum Electro-Music, Panharmonium Mutating Spectral Resynthesizer](https://www.rossum-electro.com/blogs/news/panharmonium-mutating-spectral-resynthesizer), announcement introduction, spectral analysis driving 1–33 oscillators. Peak Orchard makes survival time outrank instantaneous level. A short louder intruder then fails to win a voice. Vowel Compass reduces the spectrum to two reliable coordinates, keeping a vowel through low confidence. Noise Census discards pitch and regenerates only the flat fraction. Missing Root can mute an ambiguous octave. Chord Fossil retains classes across frames instead of a live spectrum.
+* [Make Noise, Morphagene](https://www.makenoisemusic.com/modules/morphagene/), basic uses, recording and reorganizing splices, changing speed and direction. An addressable recording would preserve transient detail. These five retain only features, so reverse playback is deliberately unavailable.
+* [Instruō, arbhar](https://www.instruomodular.com/product/arbhar/), introductory paragraphs on per-grain parameters and layering. Here Noise Census fixes classification per gate and creates new noise. No source recording can leak through a held grain.
+* [4ms, Ensemble Oscillator](https://4mscompany.com/enosc.php), overview of sixteen oscillators quantized to scales or harmonic series. Chord Fossil derives its interval set from counted classes. Reordering a chord without changing its census therefore leaves recall unchanged.
+
+[Application receipts](receipts.json) retain the original C28 access dates, digests and failed DigiKey challenge. No new PDF or supplier download claimed. Sources in each proposal and CSV preserve the earlier individual identity evidence. Check manufacturer suffix, package, temperature and packing first, then exact supplier order code. All assembly routes remain unresolved. Obtain engineering confirmation before any change in hold status.
