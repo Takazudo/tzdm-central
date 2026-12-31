@@ -28,7 +28,7 @@ class Parts(unittest.TestCase):
     def test_selection(self):
         self.assertEqual(selection(["P001", "P130-B:Play"], self.ids),
                          {"P001-Core": "Compact", "P130-B": "Play"})
-        for args in (["P001", "P001-A"], ["P001-A", "P001-A:Play"], ["P171"],
+        for args in (["P001", "P001-A"], ["P001-A", "P001-A:Play"], ["P261"], ["P201-A", "P201-B"],
                      ["P139-Core", "P139-B:Play"],
                      ["P012:"], ["P003:Wide"], ["P001-D"], ["P001-B:Play:Compact"]):
             with self.assertRaises(ValueError):
@@ -63,6 +63,24 @@ class Parts(unittest.TestCase):
                 if owner == "C28":
                     self.assertIsNone(rows[url]["sha256"])
                     self.assertIsNone(rows[url]["bytes"])
+
+    def test_line_sources(self):
+        from prototype.parts.identity import check_group_sources, line_receipts
+        reports = owner_receipts()
+        for n in range(35, 53):
+            group = f"C{n}"
+            self.assertEqual(len(reports[group]["followups"]), 9 if n < 41 else 8 if n < 47 else 0)
+            rows = read(HERE.parent / group / "records.json")
+            check_group_sources(group, rows)
+            rows[-1]["sources"][0]["locator"] += " drift"
+            with self.assertRaisesRegex(ValueError, "changed source claims"):
+                check_group_sources(group, rows)
+        for bad in ("url", "accessed", "sha256"):
+            entries = receipt_rows("C47/receipts.json")
+            entries[0][bad] = entries[1]["url"] if bad == "url" else "2026-12-28"
+            with patch("prototype.parts.identity.receipt_rows", return_value=entries):
+                with self.assertRaises(ValueError):
+                    line_receipts("C47", reports["C28"])
 
     def test_quantizer_receipts(self):
         first = {r["url"] for r in receipt_rows("parts/access.csv")}

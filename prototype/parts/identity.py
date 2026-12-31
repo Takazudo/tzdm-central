@@ -31,6 +31,36 @@ CLAIMS = (
     (range(1, 27), "3c4686c01141d74c65f75eb6c10fa0718bf300f257460d39d437b31dff145bd8"),
     (range(29, 35), "ade5dede328edd2674ff17750e67e2cc9768afaa63561647aa838b30d1e08f15"),
 )
+# Bind each new option to its reviewed set of complete source claims.
+GROUP_SOURCES = {
+    "C35": "97471691df20157487e92f57f5fedc4bfeca438dba3281ac317edd278c167cbc",
+    "C36": "618bb7637e2cc6a9579512e47038d173de8a5a1aa775092d9b205099be1548a1",
+    "C37": "8e84b3dea3b6c8749e7120d933b54952c399699699ffe53c9615f096276c1e0b",
+    "C38": "6db55057fb10162f1aef99dbfe3d63b329a5f41c859bf23259001c00f6f443e2",
+    "C39": "8e187e46ceece269d832973fd0d2fd8c16d3b719d4726e50fb1eb413ba27de2b",
+    "C40": "c3bfe18233fc5cbd1f25f8c5c88fc913bfea193b2e6b29f989dd7fb2ae5d95bc",
+    "C41": "72a8159a76dd19375089d19c2336592deba0f1ce0f9c6794bdd51e7d29c63a84",
+    "C42": "9498361b33f7cb7dcb8e13658185c5d6d4e9eba7311f6ad6ce63b8a5f53c1d09",
+    "C43": "98087cb414f6da276c5cb706d4930a17451dcdd659281c0320d263dd8ba63626",
+    "C44": "49d2b6889ffd46d09e26c6d3125ff2f3f4b8a295d057c358777a72b1244f0869",
+    "C45": "80ab6707c23b3c9802577e002ac4aad02121340db3d1206333687aba7296d7aa",
+    "C46": "215c0e90a271725de94dce4fe0133591655e725f765ab5f53216aa742be25b30",
+    "C47": "490571d1cb3755fe76ff38a4b55c366f3b5b0371ef577098b19d0aa427a6f988",
+    "C48": "185b337b46a8195e90d99d9be34fffdf3ab55c6d9b5dee8c327fa7dcd12efa87",
+    "C49": "8cd39e64e9f40e34c58fcbd66f7d5aa63b8c6793a12f3fbc59585c181283ca91",
+    "C50": "7831f81d33e6619b36b811f8b4a6a6bcae977a11dbfef9f840453a4283583db4",
+    "C51": "89058603e95e4fdef95b6d2d0cf6cb3bcd5bdceef74f26f876026bd2ea32d5cf",
+    "C52": "3284505934d003179cd33aa59a4e59759fbc9586bc67ec9ac1526c44301e3dbf",
+}
+
+# All six groups in each line retain identical access observations.
+RECEIPTS.update({f"C{n}/receipts.json": "b0411de5d5a849f27970914db078e225ddf6ef3125fb5620bcc3042890a778af"
+                 for n in range(35, 41)})
+RECEIPTS.update({f"C{n}/receipts.json": "be11e7ac9cfa53af03e6c1631e8ec6c2f089225e7f5e49de4dac93612939b9c7"
+                 for n in range(41, 47)})
+RECEIPTS.update({f"C{n}/receipts.json": "7cdfd1fcd8732e9d5d0983664588e2fee7b795b6282aed433ff4dd31c1b627c6"
+                 for n in range(47, 53)})
+
 IDENTITY_GAPS = {"order_code", "brand", "suffix", "supplier suffix", "programmed device identity",
                  "manufacturer evidence", "pinout", "model", "tube qualification",
                  "current supply route", "supplier refresh", "current supplier evidence", *PART_FIELDS}
@@ -95,6 +125,37 @@ def provider_checks():
     return first | second
 
 
+def check_group_sources(group, rows):
+    if group in GROUP_SOURCES:
+        actual = {r["key"]: sorted(digest(s) for s in r["sources"]) for r in rows}
+        require(digest(actual) == GROUP_SOURCES[group], group + " changed source claims")
+
+
+def line_receipts(group, previous):
+    """Preserve separate observations of the same URL and the original C28 bytes."""
+    rows = receipt_rows(group + "/receipts.json")
+    inherited, followups = [], []
+    for row in rows:
+        if type(row.get("inherited")) is dict:
+            inherited.append(row["inherited"])
+            require(row["checked"] == "2026-12-31" and
+                    all(row[k] is None for k in ("http", "bytes", "sha256")),
+                    group + " inaccessible follow-up")
+            followups.append(row)
+        elif row.get("inherited") == "C28":
+            inherited.append({k: v for k, v in row.items() if k != "inherited"})
+        elif "result" in row:
+            require(row["accessed"] == "2026-12-31", group + " review date")
+            followups.append(row)
+        else:
+            inherited.append(row)
+    original = receipt_map(inherited, OWNER_RECEIPT)
+    require(len(original) == 8 and all(previous.get(url) == item for url, item in original.items()),
+            group + " inherited receipt mismatch")
+    unique((r.get("inherited", r)["url"] for r in followups), group + " repeated follow-up")
+    return dict(inherited=original, followups=followups)
+
+
 def owner_receipts():
     # Independent observations may share URL and day. Never silently
     # overwrite one owner with the other or resolve conflicting statuses.
@@ -103,6 +164,8 @@ def owner_receipts():
     for url in reports["C27"].keys() & reports["C28"].keys():
         require(reports["C27"][url]["http"] == str(reports["C28"][url]["http"]),
                 "conflicting owner receipts for " + url)
+    for group in GROUP_SOURCES:
+        reports[group] = line_receipts(group, reports["C28"])
     return reports
 
 

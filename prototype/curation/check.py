@@ -40,7 +40,8 @@ def editorial(names, rows):
                         ("P141", "P147"), ("P151", "P154"), ("P161", "P163")):
         require(by_id[left]["compare"] == right and by_id[right]["compare"] == left, left + " pair")
     for study, peer in (("P135", "P136"), ("P138", "P137"),
-                        ("P156", "P159"), ("P169", "P166")):
+                        ("P156", "P159"), ("P169", "P166"),
+                        ("P171", "P046"), ("P203", "P091"), ("P234", "P036")):
         require(by_id[study]["compare"] == peer, study + " comparison")
     return decisions
 
