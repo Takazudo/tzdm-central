@@ -1,0 +1,309 @@
+---
+title: "P150 · Vibrato Keeper"
+description: "Theremin, ribbon or voice pitch → IN, OUT → oscillator, WARP → filter. SPLIT at 2 Hz, KEEP at the top: in tune and still alive."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P069 · Interval Magnet](/docs/prototype/p069/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P150-Core
+
+Theremin, ribbon or voice pitch → IN, OUT → oscillator, WARP → filter. SPLIT at 2 Hz, KEEP at the top: in tune and still alive.
+
+Set SPLIT where the correction starts to work, then play KEEP like a vibrato pedal.
+
+Set SPLIT where the correction starts to work, then play KEEP like a vibrato pedal.
+
+[Compact · 7 HP](/prototype-data/P150-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P150-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P150-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P150-Core-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P150-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P150-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P150-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P150-Core-Play-print.svg)
+
+Preferred front · Compact. 169 proposed fitted parts. [Expanded CSV](/prototype-data/P150-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P150-Core.json)
+
+- **Take ±12 V from the case and make the 5 V reference** · One diode and one resettable fuse per rail
+- **Read jacks, dials, faders and switches** · Input clamps, wiper followers, gate comparators and fader lamps next to the part they serve
+- **Drive one cable per output** · Pitch outputs sense the jack tip, pulse outputs do not
+- **Decide the note once per millisecond** · Notes are chosen from the slow part only. A jump of more than 75 cents makes the slow part follow IN at once for 3 ms, so melody steps are not smeared.
+- **Separate slow melody from fast movement** · WARP is taken before KEEP. With KEEP down the pitch is straight while the vibrato still moves the filter.
+
+[Compare P150-Core with the other versions](/docs/prototype/p150/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · SPLIT and KEEP tune the note and leave the vibrato alive, a job no snap can do.
+
+**Risk** · A wide vibrato around a bad centre could reach the next note.
+
+**Cable path** · IN → OUT → MOVE → WARP. Cables hang straight down. 3 plugs sit behind a cable from a jack above them, so bend that cable aside to reach them. No printed control name is under a cable. They cover 0 % of the module name at the bottom right.
+
+**Next rehearsal** · Move SPLIT and KEEP against each other. Reject if the fingers meet at any height.
+
+#### P150-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, GND<small>3.0 V for all tracks</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>3.2 V for contacts</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINORq<small>contacts and gates</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPLITe, KEEPe, ROOTb, INb<small>voltages of the hand and the patch</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVEv, OUTv, WARPv<small>outputs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>converter pins and serial data<small>0…3.0 V and SPI</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>serial data and switch lines<small>SPI and 3.2 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.TRACK | hands.TRACK | TRACK | 3.0 V for all tracks |
+| path.GND | hands.GND | GND | 3.0 V for all tracks |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| brain.3V2 GND | path.3V2 GND | 3V2 GND | supply |
+| brain.3V2 | hands.3V2 | 3V2 | 3.2 V for contacts |
+| brain.GND | hands.GND | GND | 3.2 V for contacts |
+| hands.MINORq | brain.MINORq | MINORq | contacts and gates |
+| hands.SPLITe | path.SPLITe | SPLITe | voltages of the hand and the patch |
+| hands.KEEPe | path.KEEPe | KEEPe | voltages of the hand and the patch |
+| hands.ROOTb | path.ROOTb | ROOTb | voltages of the hand and the patch |
+| hands.INb | path.INb | INb | voltages of the hand and the patch |
+| path.MOVEv | send.MOVEv | MOVEv | outputs |
+| path.OUTv | send.OUTv | OUTv | outputs |
+| path.WARPv | send.WARPv | WARPv | outputs |
+| path.converter pins and serial data | brain.converter pins and serial data | converter pins and serial data | 0…3.0 V and SPI |
+| brain.serial data and switch lines | path.serial data and switch lines | serial data and switch lines | SPI and 3.2 V |
+
+#### P150-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **OUT range** · D × (1 + 3.01/2 + 3.01/51) − 5 V × 3.01/51, D = 0…2.5 V = 6.11495 V top. Bottom −0.295 V. DAC with REF-DIV 1 and BUFF-GAIN 1, full scale 2.5 V
+- **One DAC step at OUT** · 2.5 V × 2.564 / 65536 × 1200 cents/V = 0.11737 cents. Ideal step
+- **Pitch error at 5 V** · 1.87 + 0.32 + 0.03 + 0.06 + 0.06 + 0.11 + 0.23 + 0.06 + 0.12 = 2.85676 ± cents. All parts at their worst limit at once, ±10 K after calibration at 0 V and 5 V. Terms in the electrical study
+- **One converter step at IN** · 5 V / 65536 / 0.2032 = 0.45058 cents. 100 kΩ from IN, 51 kΩ to +REF, 51 kΩ to ground
+- **Converter pin at IN = +12 V** · (12/100 + 5/51) / (1/100 + 2/51) = 4.43028 V. Below the 5 V reference. At −12 V the arm asks for −0.45 V, the 100 Ω then carries under 2 mA
+- **6 Hz left in the slow part at SPLIT 2 Hz** · 1 / (1 + (6/2)²) = 0.1 of the vibrato. ±30 cents become ±3 cents, far from a border
+- **Small drift to half, SPLIT 0.5 Hz** · 1.678 / (2π × 0.5 Hz) = 534.2354 ms. 33 ms at 8 Hz. Steps above 75 cents skip the filter
+- **Step of 200 cents to OUT** · Two decisions 1 ms apart = 1.9 ms. Model in notes.py, plus 0.01 ms output filter
+- **Digital supply seen by +12 V** · 4.51 V × 58 mA / (0.80 × 11.3 V) = 28.93584 mA. 58 mA is a ceiling for processor, flash, converters and pull-ups. 80 % buck efficiency is an estimate
+- **+12 V load** · 18.1 chips + 2.72 lamps + 0.85 tracks + 28.94 digital + 1.2 reference + 7 cables = 58.80584 mA. 6 mA per OPA4197 package, all faders at the top, 10 kΩ tracks 20 % low
+- **−12 V load** · 18.1 chips + 7 cables = 25.1 mA. Same amplifier ceiling
+- **Rail margin** · 96 − 58.81 = 37.19416 mA. Fuse 1206L016WR taken as 120 mA at 50 °C and used to 80 %. Start-up surge not included
+
+### P150-A
+
+Envelope → K-CV, KEEP at zero. Attacks are straight, held notes begin to sing.
+
+K-CV does the slow swell, so one finger stays on KEEP as the floor.
+
+K-CV does the slow swell, so one finger stays on KEEP as the floor.
+
+[Compact · 7 HP](/prototype-data/P150-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P150-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P150-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P150-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P150-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P150-A-Play-plugged.svg) · [Cutouts](/prototype-data/P150-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P150-A-Play-print.svg)
+
+Preferred front · Compact. 182 proposed fitted parts. [Expanded CSV](/prototype-data/P150-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P150-A.json)
+
+- **Take ±12 V from the case and make the 5 V reference** · One diode and one resettable fuse per rail
+- **Read jacks, dials, faders and switches** · Input clamps, wiper followers, gate comparators and fader lamps next to the part they serve
+- **Drive one cable per output** · Pitch outputs sense the jack tip, pulse outputs do not
+- **Decide the note once per millisecond** · Notes are chosen from the slow part only. A jump of more than 75 cents makes the slow part follow IN at once for 3 ms, so melody steps are not smeared.
+- **Separate slow melody from fast movement** · K-CV scales the fast part and never the note. Crossing zero cannot turn the vibrato upside down because KEEP stops at 0.
+
+[Compare P150-A with the other versions](/docs/prototype/p150/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Vibrato that grows with an envelope is worth hearing if fast control stays out of the pitch.
+
+**Risk** · A fast signal at K-CV multiplies the vibrato and makes new frequencies.
+
+**Cable path** · IN → K-CV → OUT → MOVE → WARP. Cables hang straight down. 4 plugs sit behind a cable from a jack above them, so bend that cable aside to reach them. No printed control name is under a cable. They cover 0 % of the module name at the bottom right.
+
+**Next rehearsal** · Patch five cables and pull KEEP to the bottom quickly. Reject if the hand hits a plug.
+
+#### P150-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, GND<small>3.0 V for all tracks</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>3.2 V for contacts</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINORq<small>contacts and gates</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPLITe, KEEPe, ROOTb, INb, KCVb<small>voltages of the hand and the patch</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVEv, OUTv, WARPv<small>outputs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>converter pins and serial data<small>0…3.0 V and SPI</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>serial data and switch lines<small>SPI and 3.2 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.TRACK | hands.TRACK | TRACK | 3.0 V for all tracks |
+| path.GND | hands.GND | GND | 3.0 V for all tracks |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| brain.3V2 GND | path.3V2 GND | 3V2 GND | supply |
+| brain.3V2 | hands.3V2 | 3V2 | 3.2 V for contacts |
+| brain.GND | hands.GND | GND | 3.2 V for contacts |
+| hands.MINORq | brain.MINORq | MINORq | contacts and gates |
+| hands.SPLITe | path.SPLITe | SPLITe | voltages of the hand and the patch |
+| hands.KEEPe | path.KEEPe | KEEPe | voltages of the hand and the patch |
+| hands.ROOTb | path.ROOTb | ROOTb | voltages of the hand and the patch |
+| hands.INb | path.INb | INb | voltages of the hand and the patch |
+| hands.KCVb | path.KCVb | KCVb | voltages of the hand and the patch |
+| path.MOVEv | send.MOVEv | MOVEv | outputs |
+| path.OUTv | send.OUTv | OUTv | outputs |
+| path.WARPv | send.WARPv | WARPv | outputs |
+| path.converter pins and serial data | brain.converter pins and serial data | converter pins and serial data | 0…3.0 V and SPI |
+| brain.serial data and switch lines | path.serial data and switch lines | serial data and switch lines | SPI and 3.2 V |
+
+#### P150-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **OUT range** · D × (1 + 3.01/2 + 3.01/51) − 5 V × 3.01/51, D = 0…2.5 V = 6.11495 V top. Bottom −0.295 V. DAC with REF-DIV 1 and BUFF-GAIN 1, full scale 2.5 V
+- **One DAC step at OUT** · 2.5 V × 2.564 / 65536 × 1200 cents/V = 0.11737 cents. Ideal step
+- **Pitch error at 5 V** · 1.87 + 0.32 + 0.03 + 0.06 + 0.06 + 0.11 + 0.23 + 0.06 + 0.12 = 2.85676 ± cents. All parts at their worst limit at once, ±10 K after calibration at 0 V and 5 V. Terms in the electrical study
+- **One converter step at IN** · 5 V / 65536 / 0.2032 = 0.45058 cents. 100 kΩ from IN, 51 kΩ to +REF, 51 kΩ to ground
+- **Converter pin at IN = +12 V** · (12/100 + 5/51) / (1/100 + 2/51) = 4.43028 V. Below the 5 V reference. At −12 V the arm asks for −0.45 V, the 100 Ω then carries under 2 mA
+- **6 Hz left in the slow part at SPLIT 2 Hz** · 1 / (1 + (6/2)²) = 0.1 of the vibrato. ±30 cents become ±3 cents, far from a border
+- **Small drift to half, SPLIT 0.5 Hz** · 1.678 / (2π × 0.5 Hz) = 534.2354 ms. 33 ms at 8 Hz. Steps above 75 cents skip the filter
+- **Step of 200 cents to OUT** · Two decisions 1 ms apart = 1.9 ms. Model in notes.py, plus 0.01 ms output filter
+- **K-CV pin at 0 V** · 5/20 / (2/20 + 1/14.7) = 1.48785 V. Zero is read at start-up as a stored constant
+- **Digital supply seen by +12 V** · 4.51 V × 58 mA / (0.80 × 11.3 V) = 28.93584 mA. 58 mA is a ceiling for processor, flash, converters and pull-ups. 80 % buck efficiency is an estimate
+- **+12 V load** · 24.1 chips + 2.72 lamps + 0.85 tracks + 28.94 digital + 1.2 reference + 7 cables = 64.80584 mA. 6 mA per OPA4197 package, all faders at the top, 10 kΩ tracks 20 % low
+- **−12 V load** · 24.1 chips + 7 cables = 31.1 mA. Same amplifier ceiling
+- **Rail margin** · 96 − 64.81 = 31.19416 mA. Fuse 1206L016WR taken as 120 mA at 50 °C and used to 80 %. Start-up surge not included
+
+### P150-B
+
+Ribbon → IN with SLIDE: short steps snap to notes, a long glissando passes unbroken and lands on a note.
+
+SLIDE is thrown between phrases. It stands next to MINOR, so its two words must be read apart.
+
+SLIDE is thrown between phrases. It stands next to MINOR, so its two words must be read apart.
+
+[Compact · 7 HP](/prototype-data/P150-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P150-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P150-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P150-B-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P150-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P150-B-Play-plugged.svg) · [Cutouts](/prototype-data/P150-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P150-B-Play-print.svg)
+
+Preferred front · Compact. 172 proposed fitted parts. [Expanded CSV](/prototype-data/P150-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P150-B.json)
+
+- **Take ±12 V from the case and make the 5 V reference** · One diode and one resettable fuse per rail
+- **Read jacks, dials, faders and switches** · Input clamps, wiper followers, gate comparators and fader lamps next to the part they serve
+- **Drive one cable per output** · Pitch outputs sense the jack tip, pulse outputs do not
+- **Decide the note once per millisecond** · Notes are chosen from the slow part only. A jump of more than 75 cents makes the slow part follow IN at once for 3 ms, so melody steps are not smeared.
+- **Separate slow melody from fast movement** · A glide counts from 250 cents per second for 160 ms. It ends when the slope falls under 125 cents per second. Then one MOVE marks the landing.
+
+[Compare P150-B with the other versions](/docs/prototype/p150/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · The first quarter second of each slide stays in steps, which may sound like a fault.
+
+**Risk** · The first quarter second of every glide is still in steps, because nobody can know earlier that it will be long.
+
+**Cable path** · IN → OUT → MOVE → WARP. Cables hang straight down. 3 plugs sit behind a cable from a jack above them, so bend that cable aside to reach them. No printed control name is under a cable. They cover 0 % of the module name at the bottom right.
+
+**Next rehearsal** · Throw SLIDE ten times in a row in dim light. Reject if MINOR is thrown once.
+
+#### P150-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, GND<small>3.0 V for all tracks</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>3.2 V for contacts</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINORq, SLIDEq<small>contacts and gates</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPLITe, KEEPe, ROOTb, INb<small>voltages of the hand and the patch</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVEv, OUTv, WARPv<small>outputs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>converter pins and serial data<small>0…3.0 V and SPI</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>serial data and switch lines<small>SPI and 3.2 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.TRACK | hands.TRACK | TRACK | 3.0 V for all tracks |
+| path.GND | hands.GND | GND | 3.0 V for all tracks |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| brain.3V2 GND | path.3V2 GND | 3V2 GND | supply |
+| brain.3V2 | hands.3V2 | 3V2 | 3.2 V for contacts |
+| brain.GND | hands.GND | GND | 3.2 V for contacts |
+| hands.MINORq | brain.MINORq | MINORq | contacts and gates |
+| hands.SLIDEq | brain.SLIDEq | SLIDEq | contacts and gates |
+| hands.SPLITe | path.SPLITe | SPLITe | voltages of the hand and the patch |
+| hands.KEEPe | path.KEEPe | KEEPe | voltages of the hand and the patch |
+| hands.ROOTb | path.ROOTb | ROOTb | voltages of the hand and the patch |
+| hands.INb | path.INb | INb | voltages of the hand and the patch |
+| path.MOVEv | send.MOVEv | MOVEv | outputs |
+| path.OUTv | send.OUTv | OUTv | outputs |
+| path.WARPv | send.WARPv | WARPv | outputs |
+| path.converter pins and serial data | brain.converter pins and serial data | converter pins and serial data | 0…3.0 V and SPI |
+| brain.serial data and switch lines | path.serial data and switch lines | serial data and switch lines | SPI and 3.2 V |
+
+#### P150-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **OUT range** · D × (1 + 3.01/2 + 3.01/51) − 5 V × 3.01/51, D = 0…2.5 V = 6.11495 V top. Bottom −0.295 V. DAC with REF-DIV 1 and BUFF-GAIN 1, full scale 2.5 V
+- **One DAC step at OUT** · 2.5 V × 2.564 / 65536 × 1200 cents/V = 0.11737 cents. Ideal step
+- **Pitch error at 5 V** · 1.87 + 0.32 + 0.03 + 0.06 + 0.06 + 0.11 + 0.23 + 0.06 + 0.12 = 2.85676 ± cents. All parts at their worst limit at once, ±10 K after calibration at 0 V and 5 V. Terms in the electrical study
+- **One converter step at IN** · 5 V / 65536 / 0.2032 = 0.45058 cents. 100 kΩ from IN, 51 kΩ to +REF, 51 kΩ to ground
+- **Converter pin at IN = +12 V** · (12/100 + 5/51) / (1/100 + 2/51) = 4.43028 V. Below the 5 V reference. At −12 V the arm asks for −0.45 V, the 100 Ω then carries under 2 mA
+- **6 Hz left in the slow part at SPLIT 2 Hz** · 1 / (1 + (6/2)²) = 0.1 of the vibrato. ±30 cents become ±3 cents, far from a border
+- **Small drift to half, SPLIT 0.5 Hz** · 1.678 / (2π × 0.5 Hz) = 534.2354 ms. 33 ms at 8 Hz. Steps above 75 cents skip the filter
+- **Step of 200 cents to OUT** · Two decisions 1 ms apart = 1.9 ms. Model in notes.py, plus 0.01 ms output filter
+- **Digital supply seen by +12 V** · 4.51 V × 58 mA / (0.80 × 11.3 V) = 28.93584 mA. 58 mA is a ceiling for processor, flash, converters and pull-ups. 80 % buck efficiency is an estimate
+- **+12 V load** · 18.1 chips + 2.72 lamps + 0.85 tracks + 28.94 digital + 1.2 reference + 7 cables = 58.80584 mA. 6 mA per OPA4197 package, all faders at the top, 10 kΩ tracks 20 % low
+- **−12 V load** · 18.1 chips + 7 cables = 25.1 mA. Same amplifier ceiling
+- **Rail margin** · 96 − 58.81 = 37.19416 mA. Fuse 1206L016WR taken as 120 mA at 50 °C and used to 80 %. Start-up surge not included

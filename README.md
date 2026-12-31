@@ -65,6 +65,6 @@ Both `@takazudo/zudo-circuit-doc` and `create-zudo-circuit-doc` are published on
 
 ## Prototype
 
-[Start with a playing gesture](doc/src/content/docs/prototype/first-picks/index.mdx) or open `/docs/prototype/` after the standard site build. The 140 proposals cover 420 independent versions and 840 fronts. Their complete proposed populations and [candidate research](doc/src/content/docs/research/prototype-parts/index.mdx) stay separate from module usage and release data. Physical development remains on hold.
+[Start with a playing gesture](doc/src/content/docs/prototype/first-picks/index.mdx) or open `/docs/prototype/` after the standard site build. The 170 proposals cover 510 independent versions and 1,020 fronts. Their complete proposed populations and [candidate research](doc/src/content/docs/research/prototype-parts/index.mdx) stay separate from module usage and release data. Physical development remains on hold.
 
 The [site projection](prototype/index/README.md) joins the reviewed records during the build. Run `python3 -B -m prototype.index.build --check doc/dist` and `node scripts/prototype-ui.mjs` on the built site. The full panel replay needs the [pinned panel tools](prototype/panel-tools/README.md).

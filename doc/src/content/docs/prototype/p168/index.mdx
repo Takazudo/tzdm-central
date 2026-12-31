@@ -1,0 +1,276 @@
+---
+title: "P168 · Rung Gates"
+description: "Envelope into IN, six gates to six voices. TOP and BOTTOM frame the part of the envelope that counts."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P063 · Four-zone Sweep](/docs/prototype/p063/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P168-Core
+
+Envelope into IN, six gates to six voices. TOP and BOTTOM frame the part of the envelope that counts.
+
+Push TOP and BOTTOM towards each other with two fingers and pull them apart again.
+
+Envelope into IN, six gates to six voices. TOP and BOTTOM frame the part of the envelope that counts.
+
+[Compact · 7 HP](/prototype-data/P168-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P168-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P168-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P168-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P168-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P168-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P168-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P168-Core-Play-print.svg)
+
+Preferred front · Compact. 121 proposed fitted parts. [Expanded CSV](/prototype-data/P168-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P168-Core.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Compare one voltage with six evenly spaced lines** · Each lane has two comparators. The first adds hysteresis, the second turns the result into 5 V logic.
+
+[Compare P168-Core with the other versions](/docs/prototype/p168/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · TOP and BOTTOM choose the part of an envelope that opens six gates in order.
+
+**Risk** · Two neighbouring lines could swap if comparator offsets exceed the distance between them.
+
+**Cable path** · IN, G6, G5, G4, G3, G2, G1. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if the fingers meet before the levers are level, or if G4 cannot be unplugged alone.
+
+#### P168-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TOP, BOTTOM, HYST, IN<small>setting or voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ON1, ON2, ON3, ON4, ON5, ON6<small>0/5 V gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| hands.TOP | path.TOP | TOP | setting or voltage |
+| hands.BOTTOM | path.BOTTOM | BOTTOM | setting or voltage |
+| hands.HYST | path.HYST | HYST | setting or voltage |
+| hands.IN | path.IN | IN | setting or voltage |
+| path.ON1 | send.ON1 | ON1 | 0/5 V gate |
+| path.ON2 | send.ON2 | ON2 | 0/5 V gate |
+| path.ON3 | send.ON3 | ON3 | 0/5 V gate |
+| path.ON4 | send.ON4 | ON4 | 0/5 V gate |
+| path.ON5 | send.ON5 | ON5 | 0/5 V gate |
+| path.ON6 | send.ON6 | ON6 | 0/5 V gate |
+
+#### P168-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Smallest band** · 51/1000 × (0.42 − 0.10) V = 16.15 mV. HYST fully left. Out goes this far below its line
+- **Largest band** · 51/1000 × (4.58 − 0.10) V = 228.65 mV. HYST fully right
+- **Line error** · 4 + 2.4 + 2.6 = 9.0 mV. Comparator offset at −40…85 °C, 1 MΩ loads at ±1%, 50 nA in 51 kΩ. Two lines closer than 18 mV may swap
+- **Ladder current** · 5 V / 5 kΩ = 1.0 mA. BOTTOM and TOP at opposite ends
+- **Rung error** · 0.1% + 0.1% of 5 V × 0.24 = 2.4 mV. Middle line, five 1 kΩ 0.1% parts at opposite limits. Order of the lines cannot change
+- **Packages on both rails** · 6 × 5 + 8 × 0 + 0.05 × 0 = 30.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 2 × 2.31 = 4.62 mA. All levers at the top
+- **Reference load** · 0.625 × 2 + 0.063 × 1 + 1.25 × 0 + 2.5 = 3.813 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 6 = 12.24 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Positive rail** · 30.00 + 4.62 + 3.81 + 1.2 + 12.24 + 0.00 + 6 + 6 = 63.873 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 30.00 + 1.25 × 0 + 8 = 38.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 32.127 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included
+
+### P168-A
+
+Slow LFO into IN and the switch at DOT: one gate walks over the six outputs, a sequencer drawn by a voltage.
+
+Flip DOT while an LFO runs, then cross the two levers so that the dot walks backwards.
+
+Slow LFO into IN and the switch at DOT: one gate walks over the six outputs, a sequencer drawn by a voltage.
+
+[Compact · 7 HP](/prototype-data/P168-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P168-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P168-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P168-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P168-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P168-A-Play-plugged.svg) · [Cutouts](/prototype-data/P168-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P168-A-Play-print.svg)
+
+Preferred front · Compact. 144 proposed fitted parts. [Expanded CSV](/prototype-data/P168-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P168-A.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Turn the bar into a dot** · Six small rules, one per rung, all alike
+- **Compare one voltage with six evenly spaced lines** · Each lane has two comparators. The first adds hysteresis, the second turns the result into 5 V logic.
+
+[Compare P168-A with the other versions](/docs/prototype/p168/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · DOT makes a voltage draw a sequence, if two lamps never fire at the same step.
+
+**Risk** · During a change two outputs or none could be lit long enough to fire an envelope.
+
+**Cable path** · IN, G6, G5, G4, G3, G2, G1. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if DOT sits so near HYST that turning one flips the other.
+
+#### P168-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TOP, BOTTOM, HYST, IN<small>setting or voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DOTRC<small>lever</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>LIT1, LIT2, LIT3, LIT4, LIT5, LIT6<small>0/5 V gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ON1…ON6 TOPB BOTTOMB<small>5 V state</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| hands.TOP | path.TOP | TOP | setting or voltage |
+| hands.BOTTOM | path.BOTTOM | BOTTOM | setting or voltage |
+| hands.HYST | path.HYST | HYST | setting or voltage |
+| hands.IN | path.IN | IN | setting or voltage |
+| hands.DOTRC | time.DOTRC | DOTRC | lever |
+| time.LIT1 | send.LIT1 | LIT1 | 0/5 V gate |
+| time.LIT2 | send.LIT2 | LIT2 | 0/5 V gate |
+| time.LIT3 | send.LIT3 | LIT3 | 0/5 V gate |
+| time.LIT4 | send.LIT4 | LIT4 | 0/5 V gate |
+| time.LIT5 | send.LIT5 | LIT5 | 0/5 V gate |
+| time.LIT6 | send.LIT6 | LIT6 | 0/5 V gate |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.ON1…ON6 TOPB BOTTOMB | time.ON1…ON6 TOPB BOTTOMB | ON1…ON6 TOPB BOTTOMB | 5 V state |
+
+#### P168-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Dot change-over** · 3 × 25 ns = 75.0 ns. Three gates at 4.5 V and 85 °C. For this time two outputs or none may be lit
+- **Smallest band** · 51/1000 × (0.42 − 0.10) V = 16.15 mV. HYST fully left. Out goes this far below its line
+- **Largest band** · 51/1000 × (4.58 − 0.10) V = 228.65 mV. HYST fully right
+- **Line error** · 4 + 2.4 + 2.6 = 9.0 mV. Comparator offset at −40…85 °C, 1 MΩ loads at ±1%, 50 nA in 51 kΩ. Two lines closer than 18 mV may swap
+- **Ladder current** · 5 V / 5 kΩ = 1.0 mA. BOTTOM and TOP at opposite ends
+- **Rung error** · 0.1% + 0.1% of 5 V × 0.24 = 2.4 mV. Middle line, five 1 kΩ 0.1% parts at opposite limits. Order of the lines cannot change
+- **Packages on both rails** · 6 × 5 + 8 × 0 + 0.05 × 0 = 30.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 2 × 2.31 = 4.62 mA. All levers at the top
+- **Reference load** · 0.625 × 2 + 0.063 × 1 + 1.25 × 0 + 2.5 = 3.813 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 8 = 13.32 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Positive rail** · 30.00 + 4.62 + 3.81 + 1.2 + 13.32 + 0.00 + 7 + 6 = 65.953 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 30.00 + 1.25 × 0 + 8 = 38.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 30.047 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included
+
+### P168-B
+
+Audio-rate or random voltage into IN, a slow gate into LATCH. The chord of gates freezes and thaws.
+
+Freeze the gates with a button in LATCH, move both levers, then let go.
+
+Audio-rate or random voltage into IN, a slow gate into LATCH. The chord of gates freezes and thaws.
+
+[Compact · 7 HP](/prototype-data/P168-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P168-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P168-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P168-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P168-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P168-B-Play-plugged.svg) · [Cutouts](/prototype-data/P168-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P168-B-Play-print.svg)
+
+Preferred front · Compact. 140 proposed fitted parts. [Expanded CSV](/prototype-data/P168-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P168-B.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Hold the picture** · While LATCH is high the outputs of the latch do not follow
+- **Compare one voltage with six evenly spaced lines** · Each lane has two comparators. The first adds hysteresis, the second turns the result into 5 V logic.
+
+[Compare P168-B with the other versions](/docs/prototype/p168/?variant=B&compare=variants&view=plugged)
+
+**Advance** · LATCH freezes a chord of gates and gives the ladder a use at audio rate.
+
+**Risk** · A lane that changes just as LATCH rises could be caught halfway.
+
+**Cable path** · IN, G6, G5, G4, G3, G2, G1, LATCH. Hanging leads hide no name of a control and 17% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if LATCH is taken for a seventh gate.
+
+#### P168-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, GND, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TOP, BOTTOM, HYST, IN<small>setting or voltage</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LATCH<small>5 V gate</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>time</strong><small>engine · logic</small></span><span>LIT1, LIT2, LIT3, LIT4, LIT5, LIT6<small>0/5 V gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>5V GND<small>supply</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ON1…ON6<small>5 V state</small></span><span><strong>time</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| hands.TOP | path.TOP | TOP | setting or voltage |
+| hands.BOTTOM | path.BOTTOM | BOTTOM | setting or voltage |
+| hands.HYST | path.HYST | HYST | setting or voltage |
+| hands.IN | path.IN | IN | setting or voltage |
+| hands.LATCH | time.LATCH | LATCH | 5 V gate |
+| time.LIT1 | send.LIT1 | LIT1 | 0/5 V gate |
+| time.LIT2 | send.LIT2 | LIT2 | 0/5 V gate |
+| time.LIT3 | send.LIT3 | LIT3 | 0/5 V gate |
+| time.LIT4 | send.LIT4 | LIT4 | 0/5 V gate |
+| time.LIT5 | send.LIT5 | LIT5 | 0/5 V gate |
+| time.LIT6 | send.LIT6 | LIT6 | 0/5 V gate |
+| rack.5V GND | time.5V GND | 5V GND | supply |
+| path.ON1…ON6 | time.ON1…ON6 | ON1…ON6 | 5 V state |
+
+#### P168-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Latch set-up** · 0.075 + 0.15 = 0.225 µs. 10 kΩ into 15 pF of latch input plus the gate. A gate that changes in this window may land on either side
+- **Smallest band** · 51/1000 × (0.42 − 0.10) V = 16.15 mV. HYST fully left. Out goes this far below its line
+- **Largest band** · 51/1000 × (4.58 − 0.10) V = 228.65 mV. HYST fully right
+- **Line error** · 4 + 2.4 + 2.6 = 9.0 mV. Comparator offset at −40…85 °C, 1 MΩ loads at ±1%, 50 nA in 51 kΩ. Two lines closer than 18 mV may swap
+- **Ladder current** · 5 V / 5 kΩ = 1.0 mA. BOTTOM and TOP at opposite ends
+- **Rung error** · 0.1% + 0.1% of 5 V × 0.24 = 2.4 mV. Middle line, five 1 kΩ 0.1% parts at opposite limits. Order of the lines cannot change
+- **Packages on both rails** · 6 × 5 + 8 × 0 + 0.05 × 0 = 30.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 2 × 2.31 = 4.62 mA. All levers at the top
+- **Reference load** · 0.625 × 2 + 0.063 × 1 + 1.25 × 0 + 2.5 = 3.813 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 6 = 12.24 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Positive rail** · 30.00 + 4.62 + 3.81 + 1.2 + 12.24 + 0.00 + 7 + 6 = 64.873 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 30.00 + 1.25 × 0 + 8 = 38.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 31.127 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included

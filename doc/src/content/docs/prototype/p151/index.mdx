@@ -1,0 +1,298 @@
+---
+title: "P151 · Open Triad"
+description: "Patch a slow bass line to IN and the same clock to TRIG. Send ONE, THREE and FIVE to three oscillators. Raise SPREAD during a long note to open the chord without changing its name."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P154 · Parallel Degrees](/docs/prototype/p154/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P151-Core
+
+Patch a slow bass line to IN and the same clock to TRIG. Send ONE, THREE and FIVE to three oscillators. Raise SPREAD during a long note to open the chord without changing its name.
+
+Patch a slow bass line to IN and the same clock to TRIG. Send ONE, THREE and FIVE to three oscillators. Raise SPREAD during a long note to open the chord without changing its name. Hold a bass note and push SPREAD up with one finger. Each number on the fader is one voice that jumps an octave.
+
+Patch a slow bass line to IN and the same clock to TRIG. Send ONE, THREE and FIVE to three oscillators. Raise SPREAD during a long note to open the chord without changing its name. Hold a bass note and push SPREAD up with one finger. Each number on the fader is one voice that jumps an octave.
+
+[Compact · 6 HP](/prototype-data/P151-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P151-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P151-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P151-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P151-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P151-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P151-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P151-Core-Play-print.svg)
+
+Preferred front · Compact. 194 proposed fitted parts. [Expanded CSV](/prototype-data/P151-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P151-Core.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Stack a chord on one note and open it voice by voice** · Round IN to the scale. Take the second and fourth scale note above it. Each border of SPREAD then lifts exactly one voice by one octave and leaves the others where they are. Three voices and five zones: close, third up, fifth up, third up again, fifth up again.
+
+[Compare P151-Core with the other versions](/docs/prototype/p151/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · One bass line and one fader open a chord without changing its name.
+
+**Risk** · A fader at a zone border could make one voice flip by an octave.
+
+**Cable path** · Jacks from top to bottom: IN, TRIG, ONE, THREE, FIVE. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Move from 0 to 4 in steps while turning ROOT with the other hand. Reject if a number stays hidden under the finger or ROOT turns by accident.
+
+#### P151-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, PLUG<small>gate</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPREAD, ROOT<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ONE, THREE, FIVE<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.IN | path.IN | IN | pitch or CV |
+| hands.TRIG | path.TRIG | TRIG | gate |
+| hands.PLUG | path.PLUG | PLUG | gate |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered track |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.ONE | send.ONE | ONE | pitch |
+| path.THREE | send.THREE | THREE | pitch |
+| path.FIVE | send.FIVE | FIVE | pitch |
+
+#### P151-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 92 / 12 = 7.66667 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1452 + 1000) / 833.3 = 2.94266 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 1069 / 833.3 = 2.56532 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Fader travel per zone** · 30 / 5 = 6.0 mm. Equal zones
+- **Overlap at a border** · 30 / 5 × 0.24 = 1.44 mm. The zone in use reaches 12% of a zone past both borders
+- **Span of the widest C chord** · (55 − 24) / 12 = 2.58333 V. Root on C at 2 V: 24, 52, 55 semitones
+- **Trigger to settled chord** · 1 + 1 + 1 + 0.85 = 3.85 ms. Edge to frame, wait, reading and choice, settling
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **5 V feed** · 9 + 1.13 × 1 = 10.13 mA. Regulator, threshold divider and one collector per gate
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 10.13 + 25.40 + 1 + 8 = 80.22844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 80.23 = 15.77156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included
+
+### P151-A
+
+Patch SEVEN to a quiet fourth oscillator and play a II V I bass into IN. With SPREAD low the seventh rubs against the root, at the fourth zone it floats above the chord.
+
+Patch SEVEN to a quiet fourth oscillator and play a II V I bass into IN. With SPREAD low the seventh rubs against the root, at the fourth zone it floats above the chord. Push SPREAD through seven zones. The numbers stand 4.3 mm apart, so stop at 3 to float the seventh and at 6 for the widest chord.
+
+Patch SEVEN to a quiet fourth oscillator and play a II V I bass into IN. With SPREAD low the seventh rubs against the root, at the fourth zone it floats above the chord. Push SPREAD through seven zones. The numbers stand 4.3 mm apart, so stop at 3 to float the seventh and at 6 for the widest chord.
+
+[Compact · 6 HP](/prototype-data/P151-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P151-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P151-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P151-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P151-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P151-A-Play-plugged.svg) · [Cutouts](/prototype-data/P151-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P151-A-Play-print.svg)
+
+Preferred front · Compact. 205 proposed fitted parts. [Expanded CSV](/prototype-data/P151-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P151-A.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Stack a chord on one note and open it voice by voice** · Round IN to the scale. Take the second and fourth scale note above it. Each border of SPREAD then lifts exactly one voice by one octave and leaves the others where they are. A fourth voice on the sixth scale step. Seven zones, since the seventh takes part in the climb: third, fifth, seventh, then the same three again.
+
+[Compare P151-A with the other versions](/docs/prototype/p151/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · The seventh reaches 7.92 V, where the pitch error of this study is largest.
+
+**Risk** · The highest seventh, 7.92 V, shows the largest pitch error of the study.
+
+**Cable path** · Jacks from top to bottom: IN, TRIG, ONE, THREE, FIVE, SEVEN. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Stop at each of the seven numbers without looking at the oscillators. Reject if two of ten tries land in a neighbouring zone.
+
+#### P151-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, PLUG<small>gate</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPREAD, ROOT<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ONE, THREE, FIVE, SEVEN<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.IN | path.IN | IN | pitch or CV |
+| hands.TRIG | path.TRIG | TRIG | gate |
+| hands.PLUG | path.PLUG | PLUG | gate |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered track |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.ONE | send.ONE | ONE | pitch |
+| path.THREE | send.THREE | THREE | pitch |
+| path.FIVE | send.FIVE | FIVE | pitch |
+| path.SEVEN | send.SEVEN | SEVEN | pitch |
+
+#### P151-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 95 / 12 = 7.91667 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1483 + 1000) / 833.3 = 2.98016 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 1088 / 833.3 = 2.61032 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Fader travel per zone** · 30 / 7 = 4.28571 mm. Equal zones
+- **Overlap at a border** · 30 / 7 × 0.24 = 1.02857 mm. The zone in use reaches 12% of a zone past both borders
+- **Span of the widest C chord** · (59 − 24) / 12 = 2.91667 V. Root on C at 2 V: 24, 52, 55, 59 semitones
+- **Trigger to settled chord** · 1 + 1 + 1 + 0.85 = 3.85 ms. Edge to frame, wait, reading and choice, settling
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **5 V feed** · 9 + 1.13 × 1 = 10.13 mA. Regulator, threshold divider and one collector per gate
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 10.13 + 25.40 + 1 + 8 = 80.22844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 80.23 = 15.77156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included
+
+### P151-B
+
+Patch a slow triangle to S-CV and hold one chord at IN. The chord opens and closes while its notes keep their names. Set the middle of the movement with SPREAD.
+
+Patch a slow triangle to S-CV and hold one chord at IN. The chord opens and closes while its notes keep their names. Set the middle of the movement with SPREAD. With SPREAD at the top only the falling half of the S-CV swing moves the chord. Use that to choose which half you hear.
+
+Patch a slow triangle to S-CV and hold one chord at IN. The chord opens and closes while its notes keep their names. Set the middle of the movement with SPREAD. With SPREAD at the top only the falling half of the S-CV swing moves the chord. Use that to choose which half you hear.
+
+[Compact · 6 HP](/prototype-data/P151-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P151-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P151-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P151-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P151-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P151-B-Play-plugged.svg) · [Cutouts](/prototype-data/P151-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P151-B-Play-print.svg)
+
+Preferred front · Compact. 205 proposed fitted parts. [Expanded CSV](/prototype-data/P151-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P151-B.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Stack a chord on one note and open it voice by voice** · Round IN to the scale. Take the second and fourth scale note above it. Each border of SPREAD then lifts exactly one voice by one octave and leaves the others where they are. S-CV is added to the fader before the zones are chosen. One volt moves one zone.
+
+[Compare P151-B with the other versions](/docs/prototype/p151/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Compare a chord opened by S-CV with the moving register of P153-B on the same bass.
+
+**Risk** · Noise on S-CV could shake a voice between two octaves.
+
+**Cable path** · Jacks from top to bottom: IN, TRIG, S-CV, ONE, THREE, FIVE. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Pull the S-CV plug while holding SPREAD at 2. Reject if the hand pushes the fader into another zone.
+
+#### P151-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, S-CV<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, PLUG<small>gate</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPREAD, ROOT<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ONE, THREE, FIVE<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.IN | path.IN | IN | pitch or CV |
+| hands.S-CV | path.S-CV | S-CV | pitch or CV |
+| hands.TRIG | path.TRIG | TRIG | gate |
+| hands.PLUG | path.PLUG | PLUG | gate |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered track |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.ONE | send.ONE | ONE | pitch |
+| path.THREE | send.THREE | THREE | pitch |
+| path.FIVE | send.FIVE | FIVE | pitch |
+
+#### P151-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 92 / 12 = 7.66667 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1452 + 1000) / 833.3 = 2.94266 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 1069 / 833.3 = 2.56532 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Fader travel per zone** · 30 / 5 = 6.0 mm. Equal zones
+- **Overlap at a border** · 30 / 5 × 0.24 = 1.44 mm. The zone in use reaches 12% of a zone past both borders
+- **Span of the widest C chord** · (55 − 24) / 12 = 2.58333 V. Root on C at 2 V: 24, 52, 55 semitones
+- **Trigger to settled chord** · 1 + 1 + 1 + 0.85 = 3.85 ms. Edge to frame, wait, reading and choice, settling
+- **S-CV per zone** · 5 / 5 = 1 V. 5 V moves over the whole fader
+- **S-CV overlap at a border** · 1 × 0.24 = 0.24 V. 20 mV noise is 8% of it
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **5 V feed** · 9 + 1.13 × 1 = 10.13 mA. Regulator, threshold divider and one collector per gate
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 10.13 + 25.40 + 1 + 8 = 80.22844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 80.23 = 15.77156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included

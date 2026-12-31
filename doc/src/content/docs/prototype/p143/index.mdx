@@ -1,0 +1,339 @@
+---
+title: "P143 · Leaning Snap"
+description: "Triangle LFO to IN, UP to a bright voice, DOWN to a dark one. LEAN at the bottom makes rising notes come early and falling notes late. At the top it is the other way round. The rhythm swings and the notes stay the same."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P144 · Patient Note](/docs/prototype/p144/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P143-Core
+
+Triangle LFO to IN, UP to a bright voice, DOWN to a dark one. LEAN at the bottom makes rising notes come early and falling notes late. At the top it is the other way round. The rhythm swings and the notes stay the same.
+
+Triangle LFO to IN, UP to a bright voice, DOWN to a dark one. LEAN at the bottom makes rising notes come early and falling notes late. At the top it is the other way round. The rhythm swings and the notes stay the same. Send UP and DOWN to two voices. Ride LEAN, then widen HYST until the voices slow down.
+
+Triangle LFO to IN, UP to a bright voice, DOWN to a dark one. LEAN at the bottom makes rising notes come early and falling notes late. At the top it is the other way round. The rhythm swings and the notes stay the same. Send UP and DOWN to two voices. Ride LEAN, then widen HYST until the voices slow down.
+
+[Compact · 6 HP](/prototype-data/P143-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P143-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P143-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P143-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P143-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P143-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P143-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P143-Core-Play-print.svg)
+
+Preferred front · Compact. 155 proposed fitted parts. [Expanded CSV](/prototype-data/P143-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P143-Core.json)
+
+- **Protect the bus and make +5 V** · Both rails pass a Schottky diode and a resettable fuse. +REF starts with VCC.
+- **Turn jacks, faders, dials and levers into clean signals** · Every wiper and tip is buffered beside its part.
+- **Drive one cable per output** · Pitch outputs feel the tip. Level outputs give 0 or about 4.9 V.
+- **Measure IN and make PITCH** · One matched array scales each converter. No trimmer.
+- **Decide early or late between two neighbours** · The line between two notes sits where LEAN puts it. The note goes up above line plus band and down below line minus band, so each place has one or two valid notes and never none. LEAN moves the line, HYST widens the band around it.
+
+[Compare P143-Core with the other versions](/docs/prototype/p143/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Early rises and late falls can swing a line if full HYST never swallows a note.
+
+**Risk** · At one end of LEAN with full HYST the band could reach the note itself, and the note would never come back.
+
+**Cable path** · IN → OUT → UP → DOWN. Cables hang straight down. They cover no control name and 24 % of the module name at the foot.
+
+**Next rehearsal** · Turn HYST while LEAN is held at the top and at the bottom. Reject if either hand has to let go.
+
+#### P143-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>driveOUT driveUP driveDOWN<small>amplifier to limit</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF<small>supply</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>RX<small>serial</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>CONV SCLK SYNC DCLK TX 3V2<small>serial</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>buffered pitch</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAN, HYST, ROOT<small>buffered setting</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>3V2, GND<small>contact supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>PITCH<small>voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>gUP, gDOWN<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.driveOUT driveUP driveDOWN | send.driveOUT driveUP driveDOWN | driveOUT driveUP driveDOWN | amplifier to limit |
+| rack.VCC VEE GND +REF | pitch.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND +REF | mind.VCC GND +REF | VCC GND +REF | supply |
+| pitch.RX | mind.RX | RX | serial |
+| mind.CONV SCLK SYNC DCLK TX 3V2 | pitch.CONV SCLK SYNC DCLK TX 3V2 | CONV SCLK SYNC DCLK TX 3V2 | serial |
+| hands.IN | pitch.IN | IN | buffered pitch |
+| hands.LEAN | mind.LEAN | LEAN | buffered setting |
+| hands.HYST | mind.HYST | HYST | buffered setting |
+| hands.ROOT | mind.ROOT | ROOT | buffered setting |
+| mind.3V2 | hands.3V2 | 3V2 | contact supply |
+| mind.GND | hands.GND | GND | contact supply |
+| hands.MINOR | mind.MINOR | MINOR | contact |
+| pitch.PITCH | send.PITCH | PITCH | voltage |
+| mind.gUP | send.gUP | gUP | level |
+| mind.gDOWN | send.gDOWN | gDOWN | level |
+
+#### P143-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input step** · 20 V / 65536 = 0.30518 mV. IN −10…+10 V over the full converter, 0.37 cent
+- **Output step** · 4 × 2.5 V / 65536 = 0.15259 mV. 0.18 cent. Settings REF-DIV 1 and BUFF-GAIN 1 keep the DAC at 0…2.5 V from 3V2
+- **OUT error at 0 V** · Sum of ten lines, see engineering notes = 1.76726 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 5 V** · Sum of ten lines, see engineering notes = 2.73476 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 6 V** · Sum of ten lines, see engineering notes = 2.95076 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **Decision error at 5 V** · Sum of seven lines, see engineering notes = 3.92205 cents. Moves the place where the note changes, never the note itself
+- **OUT settled** · 1.5 ms after a step of 8 V into 10 nF and 100 kΩ = 0.05338 millicents. Ideal amplifier with 1.5 kΩ, 100 kΩ and 1 nF
+- **IN to trigger** · 0.5 + 0.125 + 1.5 = 2.125 ms. Mean of four readings, one scan, settling wait
+- **Trigger level** · 3.208 × (1 + 20 / 37.4) × 100 / 101.5 = 4.85075 V. Into 100 kΩ, nominal 3V2
+- **Converter input after a fault** · (11.3 − 0) / 2.2 = 5.13636 mA. Driver stuck at VCC with the converter unpowered. The part allows 10 mA
+- **Converter input recovery** · 2.2 kΩ × 1.06 nF × ln(65536) = 25.86271 µs. The scan leaves 110 µs between two conversions
+- **Setting recovery** · 5 kΩ × 10.5 nF × ln(4096) = 436.68272 µs. Internal converter, LEAN on GP40, HYST on GP41, ROOT on GP42
+- **ROOT zone** · 280° / 12 = 23.33333 degrees. Nominal travel. A zone is left after 3.5° more
+- **Closest band to a note** · 100 × (0.22 − 0.16) = 6.0 cents. Semitone, LEAN at an end, HYST at maximum
+- **Reserve at that end** · 6 − decision error = 2.07795 cents. IN on the exact note at 5 V, worst case
+- **Amplifier packages** · 3 × 5.2 = 15.6 mA. 1.3 mA maximum per channel, both rails
+- **Logic on 3V2** · 24 + 2 + 2 + 0.35 per lever or gate = 28.35 mA. Processor allowance, DAC maximum 2 mA, ADC and pull-ups
+- **Positive rail** · 15.6 + 2.31 + 2.72 + 15.11 + 4 + 0 = 39.74228 mA. Amplifiers, lamps, +REF, logic through the buck, outputs, comparators
+- **Negative rail** · 15.6 + 4 = 19.6 mA. Amplifiers, outputs and −REF loads
+- **Hot margin** · 0.80 × 120 − larger rail = 56.25772 mA. Fuse holds 120 mA at 50 °C. Continuous estimate without inrush
+
+### P143-A
+
+As Core with a second, slower LFO to L-CV. The swing of the line now breathes over eight bars.
+
+As Core with a second, slower LFO to L-CV. The swing of the line now breathes over eight bars. Patch a slow sine to L-CV and set LEAN in the middle. The melody leans to and fro.
+
+As Core with a second, slower LFO to L-CV. The swing of the line now breathes over eight bars. Patch a slow sine to L-CV and set LEAN in the middle. The melody leans to and fro.
+
+[Compact · 6 HP](/prototype-data/P143-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P143-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P143-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P143-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P143-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P143-A-Play-plugged.svg) · [Cutouts](/prototype-data/P143-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P143-A-Play-print.svg)
+
+Preferred front · Compact. 167 proposed fitted parts. [Expanded CSV](/prototype-data/P143-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P143-A.json)
+
+- **Protect the bus and make +5 V** · Both rails pass a Schottky diode and a resettable fuse. +REF starts with VCC.
+- **Turn jacks, faders, dials and levers into clean signals** · Every wiper and tip is buffered beside its part.
+- **Drive one cable per output** · Pitch outputs feel the tip. Level outputs give 0 or about 4.9 V.
+- **Measure IN and make PITCH** · One matched array scales each converter. No trimmer.
+- **Decide early or late between two neighbours** · The line between two notes sits where LEAN puts it. The note goes up above line plus band and down below line minus band, so each place has one or two valid notes and never none. L-CV adds to LEAN and stops at both ends.
+
+[Compare P143-A with the other versions](/docs/prototype/p143/?variant=A&compare=variants&view=plugged)
+
+**Hold** · A moving decision line can trill on a resting input, so prove Core on slow ramps first.
+
+**Risk** · A fast L-CV moves the line through a resting input and could make a trill.
+
+**Cable path** · IN → L-CV → OUT → UP → DOWN. Cables hang straight down. They cover no control name and 25 % of the module name at the foot.
+
+**Next rehearsal** · Read L-CV and IN with all cables patched. Reject if the wrong jack is taken once in ten tries.
+
+#### P143-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>driveOUT driveUP driveDOWN<small>amplifier to limit</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF<small>supply</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>RX<small>serial</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>CONV SCLK SYNC DCLK TX 3V2<small>serial</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>buffered pitch</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAN, HYST, ROOT, L-CV<small>buffered setting</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>3V2, GND<small>contact supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>PITCH<small>voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>gUP, gDOWN<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.driveOUT driveUP driveDOWN | send.driveOUT driveUP driveDOWN | driveOUT driveUP driveDOWN | amplifier to limit |
+| rack.VCC VEE GND +REF | pitch.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND +REF | mind.VCC GND +REF | VCC GND +REF | supply |
+| pitch.RX | mind.RX | RX | serial |
+| mind.CONV SCLK SYNC DCLK TX 3V2 | pitch.CONV SCLK SYNC DCLK TX 3V2 | CONV SCLK SYNC DCLK TX 3V2 | serial |
+| hands.IN | pitch.IN | IN | buffered pitch |
+| hands.LEAN | mind.LEAN | LEAN | buffered setting |
+| hands.HYST | mind.HYST | HYST | buffered setting |
+| hands.ROOT | mind.ROOT | ROOT | buffered setting |
+| hands.L-CV | mind.L-CV | L-CV | buffered setting |
+| mind.3V2 | hands.3V2 | 3V2 | contact supply |
+| mind.GND | hands.GND | GND | contact supply |
+| hands.MINOR | mind.MINOR | MINOR | contact |
+| pitch.PITCH | send.PITCH | PITCH | voltage |
+| mind.gUP | send.gUP | gUP | level |
+| mind.gDOWN | send.gDOWN | gDOWN | level |
+
+#### P143-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input step** · 20 V / 65536 = 0.30518 mV. IN −10…+10 V over the full converter, 0.37 cent
+- **Output step** · 4 × 2.5 V / 65536 = 0.15259 mV. 0.18 cent. Settings REF-DIV 1 and BUFF-GAIN 1 keep the DAC at 0…2.5 V from 3V2
+- **OUT error at 0 V** · Sum of ten lines, see engineering notes = 1.76726 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 5 V** · Sum of ten lines, see engineering notes = 2.73476 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 6 V** · Sum of ten lines, see engineering notes = 2.95076 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **Decision error at 5 V** · Sum of seven lines, see engineering notes = 3.92205 cents. Moves the place where the note changes, never the note itself
+- **OUT settled** · 1.5 ms after a step of 8 V into 10 nF and 100 kΩ = 0.05338 millicents. Ideal amplifier with 1.5 kΩ, 100 kΩ and 1 nF
+- **IN to trigger** · 0.5 + 0.125 + 1.5 = 2.125 ms. Mean of four readings, one scan, settling wait
+- **Trigger level** · 3.208 × (1 + 20 / 37.4) × 100 / 101.5 = 4.85075 V. Into 100 kΩ, nominal 3V2
+- **Converter input after a fault** · (11.3 − 0) / 2.2 = 5.13636 mA. Driver stuck at VCC with the converter unpowered. The part allows 10 mA
+- **Converter input recovery** · 2.2 kΩ × 1.06 nF × ln(65536) = 25.86271 µs. The scan leaves 110 µs between two conversions
+- **Setting recovery** · 5 kΩ × 10.5 nF × ln(4096) = 436.68272 µs. Internal converter, LEAN on GP40, HYST on GP41, ROOT on GP42, L-CV on GP43
+- **ROOT zone** · 280° / 12 = 23.33333 degrees. Nominal travel. A zone is left after 3.5° more
+- **Closest band to a note** · 100 × (0.22 − 0.16) = 6.0 cents. Semitone, LEAN at an end, HYST at maximum
+- **Reserve at that end** · 6 − decision error = 2.07795 cents. IN on the exact note at 5 V, worst case
+- **Amplifier packages** · 3 × 5.2 = 15.6 mA. 1.3 mA maximum per channel, both rails
+- **Logic on 3V2** · 24 + 2 + 2 + 0.35 per lever or gate = 28.35 mA. Processor allowance, DAC maximum 2 mA, ADC and pull-ups
+- **Positive rail** · 15.6 + 2.31 + 2.97 + 15.11 + 4 + 0 = 39.99228 mA. Amplifiers, lamps, +REF, logic through the buck, outputs, comparators
+- **Negative rail** · 15.6 + 4 = 19.6 mA. Amplifiers, outputs and −REF loads
+- **Hot margin** · 0.80 × 120 − larger rail = 56.00772 mA. Fuse holds 120 mA at 50 °C. Continuous estimate without inrush
+
+### P143-B
+
+As Core with GLIDE near 60 ms on a bass line. Each step slides and lands on the beat. UP and DOWN still mark the moment of the decision.
+
+As Core with GLIDE near 60 ms on a bass line. Each step slides and lands on the beat. UP and DOWN still mark the moment of the decision. Ride LEAN and open GLIDE for the long notes only. Bring it back before the next run.
+
+As Core with GLIDE near 60 ms on a bass line. Each step slides and lands on the beat. UP and DOWN still mark the moment of the decision. Ride LEAN and open GLIDE for the long notes only. Bring it back before the next run.
+
+[Compact · 7 HP](/prototype-data/P143-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P143-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P143-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P143-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P143-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P143-B-Play-plugged.svg) · [Cutouts](/prototype-data/P143-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P143-B-Play-print.svg)
+
+Preferred front · Compact. 162 proposed fitted parts. [Expanded CSV](/prototype-data/P143-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P143-B.json)
+
+- **Protect the bus and make +5 V** · Both rails pass a Schottky diode and a resettable fuse. +REF starts with VCC.
+- **Turn jacks, faders, dials and levers into clean signals** · Every wiper and tip is buffered beside its part.
+- **Drive one cable per output** · Pitch outputs feel the tip. Level outputs give 0 or about 4.9 V.
+- **Measure IN and make PITCH** · One matched array scales each converter. No trimmer.
+- **Decide early or late between two neighbours** · The line between two notes sits where LEAN puts it. The note goes up above line plus band and down below line minus band, so each place has one or two valid notes and never none. GLIDE moves OUT in a straight line. Small and large steps take the same time.
+
+[Compare P143-B with the other versions](/docs/prototype/p143/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Slides soften the steps but UP and DOWN must still mark the decision and not the landing.
+
+**Risk** · A new step inside a glide could leave a wrong end voltage.
+
+**Cable path** · IN → OUT → UP → DOWN. Cables hang straight down. They cover no control name and 22 % of the module name at the foot.
+
+**Next rehearsal** · Change from HYST to GLIDE five times without looking. Reject if the wrong dial moves.
+
+#### P143-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>driveOUT driveUP driveDOWN<small>amplifier to limit</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF<small>supply</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>RX<small>serial</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>CONV SCLK SYNC DCLK TX 3V2<small>serial</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>buffered pitch</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAN, HYST, ROOT, GLIDE<small>buffered setting</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>3V2, GND<small>contact supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>PITCH<small>voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>gUP, gDOWN<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.driveOUT driveUP driveDOWN | send.driveOUT driveUP driveDOWN | driveOUT driveUP driveDOWN | amplifier to limit |
+| rack.VCC VEE GND +REF | pitch.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND +REF | mind.VCC GND +REF | VCC GND +REF | supply |
+| pitch.RX | mind.RX | RX | serial |
+| mind.CONV SCLK SYNC DCLK TX 3V2 | pitch.CONV SCLK SYNC DCLK TX 3V2 | CONV SCLK SYNC DCLK TX 3V2 | serial |
+| hands.IN | pitch.IN | IN | buffered pitch |
+| hands.LEAN | mind.LEAN | LEAN | buffered setting |
+| hands.HYST | mind.HYST | HYST | buffered setting |
+| hands.ROOT | mind.ROOT | ROOT | buffered setting |
+| hands.GLIDE | mind.GLIDE | GLIDE | buffered setting |
+| mind.3V2 | hands.3V2 | 3V2 | contact supply |
+| mind.GND | hands.GND | GND | contact supply |
+| hands.MINOR | mind.MINOR | MINOR | contact |
+| pitch.PITCH | send.PITCH | PITCH | voltage |
+| mind.gUP | send.gUP | gUP | level |
+| mind.gDOWN | send.gDOWN | gDOWN | level |
+
+#### P143-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input step** · 20 V / 65536 = 0.30518 mV. IN −10…+10 V over the full converter, 0.37 cent
+- **Output step** · 4 × 2.5 V / 65536 = 0.15259 mV. 0.18 cent. Settings REF-DIV 1 and BUFF-GAIN 1 keep the DAC at 0…2.5 V from 3V2
+- **OUT error at 0 V** · Sum of ten lines, see engineering notes = 1.76726 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 5 V** · Sum of ten lines, see engineering notes = 2.73476 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 6 V** · Sum of ten lines, see engineering notes = 2.95076 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **Decision error at 5 V** · Sum of seven lines, see engineering notes = 3.92205 cents. Moves the place where the note changes, never the note itself
+- **OUT settled** · 1.5 ms after a step of 8 V into 10 nF and 100 kΩ = 0.05338 millicents. Ideal amplifier with 1.5 kΩ, 100 kΩ and 1 nF
+- **IN to trigger** · 0.5 + 0.125 + 1.5 = 2.125 ms. Mean of four readings, one scan, settling wait
+- **Trigger level** · 3.208 × (1 + 20 / 37.4) × 100 / 101.5 = 4.85075 V. Into 100 kΩ, nominal 3V2
+- **Converter input after a fault** · (11.3 − 0) / 2.2 = 5.13636 mA. Driver stuck at VCC with the converter unpowered. The part allows 10 mA
+- **Converter input recovery** · 2.2 kΩ × 1.06 nF × ln(65536) = 25.86271 µs. The scan leaves 110 µs between two conversions
+- **Setting recovery** · 5 kΩ × 10.5 nF × ln(4096) = 436.68272 µs. Internal converter, LEAN on GP40, HYST on GP41, ROOT on GP42, GLIDE on GP43
+- **ROOT zone** · 280° / 12 = 23.33333 degrees. Nominal travel. A zone is left after 3.5° more
+- **Closest band to a note** · 100 × (0.22 − 0.16) = 6.0 cents. Semitone, LEAN at an end, HYST at maximum
+- **Reserve at that end** · 6 − decision error = 2.07795 cents. IN on the exact note at 5 V, worst case
+- **Longest glide** · 800 × 8 = 6400.0 scans. Straight line in cents, last scan writes the exact code
+- **Amplifier packages** · 3 × 5.2 = 15.6 mA. 1.3 mA maximum per channel, both rails
+- **Logic on 3V2** · 24 + 2 + 2 + 0.35 per lever or gate = 28.35 mA. Processor allowance, DAC maximum 2 mA, ADC and pull-ups
+- **Positive rail** · 15.6 + 2.31 + 3.03 + 15.11 + 4 + 0 = 40.05228 mA. Amplifiers, lamps, +REF, logic through the buck, outputs, comparators
+- **Negative rail** · 15.6 + 4 = 19.6 mA. Amplifiers, outputs and −REF loads
+- **Hot margin** · 0.80 × 120 − larger rail = 55.94772 mA. Fuse holds 120 mA at 50 °C. Continuous estimate without inrush

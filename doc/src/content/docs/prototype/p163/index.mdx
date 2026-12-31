@@ -1,0 +1,281 @@
+---
+title: "P163 · Tight Loop"
+description: "Send sixteenths to CLK, CLEAR once and tap a beat into HIT for one bar. Your own playing loops. Raise TIGHT until it sits, stop before it sounds like a machine."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P161 · Grid Pull](/docs/prototype/p161/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P163-Core
+
+Send sixteenths to CLK, CLEAR once and tap a beat into HIT for one bar. Your own playing loops. Raise TIGHT until it sits, stop before it sounds like a machine.
+
+Tap one bar, then raise TIGHT slowly and stop at the first point where it sounds stiff.
+
+Tap one bar, then raise TIGHT slowly and stop at the first point where it sounds stiff.
+
+[Compact · 6 HP](/prototype-data/P163-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P163-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P163-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P163-Core-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P163-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P163-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P163-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P163-Core-Play-print.svg)
+
+Preferred front · Compact. 141 proposed fitted parts. [Expanded CSV](/prototype-data/P163-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P163-Core.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · A recorded hit can play earlier than it was played, because the loop already knows it. That is the one thing a live quantizer cannot do.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P163-Core with the other versions](/docs/prototype/p163/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · TIGHT corrects a played loop, once a hit at the seam is never lost or doubled.
+
+**Risk** · A hit played just before the end of the loop belongs to the first line of the next pass. Moved there, it can be skipped or played twice.
+
+**Cable path** · From the top: HIT → CLEAR → CLK → RESET → DOWN → PLAY. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLEAR, CLK, RESET, DOWN, PLAY. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Unplug and replug HIT while a loop plays. Reject the front if the hand catches CLEAR and the loop is lost.
+
+#### P163-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HITQ, CLKQ, RESETQ, CLEARQ<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TIGHT, BARS<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>PLAYcmd, DOWNcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.HITQ | clock.HITQ | HITQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.CLEARQ | clock.CLEARQ | CLEARQ | events and switch |
+| hands.TIGHT | path.TIGHT | TIGHT | buffered controls |
+| hands.BARS | path.BARS | BARS | buffered controls |
+| clock.PLAYcmd | send.PLAYcmd | PLAYcmd | 3.2 V logic |
+| clock.DOWNcmd | send.DOWNcmd | DOWNcmd | 3.2 V logic |
+
+#### P163-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loop length** · 4 × 16 × 125 = 8000 ms. Four bars at a 125 ms sixteenth, 120 BPM.
+- **Largest move** · 125 / 2 = 62.5 ms. Hit halfway between two sixteenths at TIGHT 100 %. It goes to the later one.
+- **Closest stored hits** · 125 / 8 = 15.625 ms. A closer hit counts as the same hit and is not stored.
+- **Hit memory** · 128 × 8 = 1024 bytes. Position as 32 bits, flags and order as 32 bits.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 4.00 + 2.02 + 2.31 + 25.22 + 0.30 + 1 = 34.84791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 4.00 + 1 = 5.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 34.85 = 61.15209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.
+
+### P163-A
+
+Record the kick, flip to ADD and tap the ghost notes in the next pass. Flip back to PLAY and jam over the loop without changing it.
+
+Flip OVER up to ADD for one pass, tap two ghost notes and flip down before the first line.
+
+Flip OVER up to ADD for one pass, tap two ghost notes and flip down before the first line.
+
+[Compact · 6 HP](/prototype-data/P163-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P163-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P163-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P163-A-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P163-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P163-A-Play-plugged.svg) · [Cutouts](/prototype-data/P163-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P163-A-Play-print.svg)
+
+Preferred front · Compact. 144 proposed fitted parts. [Expanded CSV](/prototype-data/P163-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P163-A.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · ADD writes hits into the running loop. A hit less than an eighth of a clock from a stored one is not stored again.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P163-A with the other versions](/docs/prototype/p163/?variant=A&compare=variants&view=plugged)
+
+**Advance** · ADD builds the ghost notes in a second pass and PLAY protects the loop while jamming.
+
+**Risk** · An added hit is already heard live. If the loop then plays it in the same pass, it sounds twice, and on tight settings it can be early enough to come right after the finger.
+
+**Cable path** · From the top: HIT → CLEAR → CLK → RESET → DOWN → PLAY. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLEAR, CLK, RESET, DOWN, PLAY. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Flip OVER with the hand that taps HIT. Reject the front if ADD and PLAY cannot be told apart at a glance.
+
+#### P163-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HITQ, CLKQ, RESETQ, CLEARQ, OVER<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TIGHT, BARS<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>PLAYcmd, DOWNcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.HITQ | clock.HITQ | HITQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.CLEARQ | clock.CLEARQ | CLEARQ | events and switch |
+| hands.OVER | clock.OVER | OVER | events and switch |
+| hands.TIGHT | path.TIGHT | TIGHT | buffered controls |
+| hands.BARS | path.BARS | BARS | buffered controls |
+| clock.PLAYcmd | send.PLAYcmd | PLAYcmd | 3.2 V logic |
+| clock.DOWNcmd | send.DOWNcmd | DOWNcmd | 3.2 V logic |
+
+#### P163-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loop length** · 4 × 16 × 125 = 8000 ms. Four bars at a 125 ms sixteenth, 120 BPM.
+- **Largest move** · 125 / 2 = 62.5 ms. Hit halfway between two sixteenths at TIGHT 100 %. It goes to the later one.
+- **Closest stored hits** · 125 / 8 = 15.625 ms. A closer hit counts as the same hit and is not stored.
+- **Hit memory** · 128 × 8 = 1024 bytes. Position as 32 bits, flags and order as 32 bits.
+- **Room for added hits** · 128 / 4 = 32 hits per bar. Four bars. Two hits on every sixteenth.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 4.00 + 2.02 + 2.31 + 25.22 + 0.30 + 1 = 34.84791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 4.00 + 1 = 5.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 34.85 = 61.15209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.
+
+### P163-B
+
+Loop a dense sixteenth hat line and pull THIN up in the breakdown: first the sixteenths go, then the eighths, last the beats. Send LOST to a quiet noise tick and the removed hits stay as a shadow.
+
+Raise THIN with one finger and lower TIGHT with the next one. The loop gets loose while it gets empty.
+
+Raise THIN with one finger and lower TIGHT with the next one. The loop gets loose while it gets empty.
+
+[Compact · 8 HP](/prototype-data/P163-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P163-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P163-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P163-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P163-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P163-B-Play-plugged.svg) · [Cutouts](/prototype-data/P163-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P163-B-Play-print.svg)
+
+Preferred front · Compact. 154 proposed fitted parts. [Expanded CSV](/prototype-data/P163-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P163-B.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · THIN ranks the stored hits by the weight of their line and moves the weakest from PLAY to LOST.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P163-B with the other versions](/docs/prototype/p163/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Thinning by weight is a clear breakdown if a hit does not flicker between PLAY and LOST.
+
+**Risk** · The ranking changes when TIGHT or an old hit order changes. A hit near the border can flicker between PLAY and LOST from one pass to the next.
+
+**Cable path** · From the top: HIT → CLEAR → CLK → RESET → LOST → DOWN → PLAY. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLEAR, CLK, RESET, DOWN, LOST, PLAY. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Move THIN alone, then both faders in opposite directions. Reject the front if one finger drags both levers.
+
+#### P163-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HITQ, CLKQ, RESETQ, CLEARQ<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TIGHT, BARS, THIN<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>PLAYcmd, DOWNcmd, LOSTcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.HITQ | clock.HITQ | HITQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.CLEARQ | clock.CLEARQ | CLEARQ | events and switch |
+| hands.TIGHT | path.TIGHT | TIGHT | buffered controls |
+| hands.BARS | path.BARS | BARS | buffered controls |
+| hands.THIN | path.THIN | THIN | buffered controls |
+| clock.PLAYcmd | send.PLAYcmd | PLAYcmd | 3.2 V logic |
+| clock.DOWNcmd | send.DOWNcmd | DOWNcmd | 3.2 V logic |
+| clock.LOSTcmd | send.LOSTcmd | LOSTcmd | 3.2 V logic |
+
+#### P163-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Loop length** · 4 × 16 × 125 = 8000 ms. Four bars at a 125 ms sixteenth, 120 BPM.
+- **Largest move** · 125 / 2 = 62.5 ms. Hit halfway between two sixteenths at TIGHT 100 %. It goes to the later one.
+- **Closest stored hits** · 125 / 8 = 15.625 ms. A closer hit counts as the same hit and is not stored.
+- **Hit memory** · 128 × 8 = 1024 bytes. Position as 32 bits, flags and order as 32 bits.
+- **Hits silenced at 50 %** · round(0.5 × (14 − 1)) = 7 hits. Fourteen stored hits. 6.5 rounds up.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 4.00 + 2.52 + 4.62 + 25.22 + 0.45 + 1 = 37.80791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 4.00 + 1 = 5.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 37.81 = 58.19209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.

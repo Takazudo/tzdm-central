@@ -1,0 +1,313 @@
+---
+title: "P153 · Short Steps"
+description: "Patch chord roots to CHORD and their clock to TRIG. Send V1, V2 and V3 to one timbre and MOVED to its envelope. Keep REACH low for a gliding choir, raise it when the lowest voice should play the bass."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P151 · Open Triad](/docs/prototype/p151/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P153-Core
+
+Patch chord roots to CHORD and their clock to TRIG. Send V1, V2 and V3 to one timbre and MOVED to its envelope. Keep REACH low for a gliding choir, raise it when the lowest voice should play the bass.
+
+Patch chord roots to CHORD and their clock to TRIG. Send V1, V2 and V3 to one timbre and MOVED to its envelope. Keep REACH low for a gliding choir, raise it when the lowest voice should play the bass. In 3000 random chords V1 plays the root 32% of the time with REACH at the bottom, 80% at 5 semitones and always at the top.
+
+Patch chord roots to CHORD and their clock to TRIG. Send V1, V2 and V3 to one timbre and MOVED to its envelope. Keep REACH low for a gliding choir, raise it when the lowest voice should play the bass. In 3000 random chords V1 plays the root 32% of the time with REACH at the bottom, 80% at 5 semitones and always at the top.
+
+[Compact · 6 HP](/prototype-data/P153-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P153-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P153-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P153-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P153-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P153-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P153-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P153-Core-Play-print.svg)
+
+Preferred front · Compact. 203 proposed fitted parts. [Expanded CSV](/prototype-data/P153-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P153-Core.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Reach the next chord with small steps in every voice** · List every three-note voicing of the chord between 0 and 7 V that spans a tenth or less. Keep the ones whose mean lies within six semitones of the centre. Among them avoid jumps longer than REACH, then prefer the root in V1, then take the least total movement. At 2 semitones voices creep. From about 5 semitones the root is in V1 for most chords, at 10 for nearly all.
+
+[Compare P153-Core with the other versions](/docs/prototype/p153/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Voices that move as little as possible must not drift upward when a progression repeats.
+
+**Risk** · A minimum-movement rule alone drifts upward when a progression repeats.
+
+**Cable path** · Jacks from top to bottom: CHORD, TRIG, MOVED, V3, V2, V1. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Move REACH from end to end between two triggers. Reject if the hand has to leave the fader to pass ROOT or the switch.
+
+#### P153-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CHORD<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, PLUG<small>gate</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROOT, REACH<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>V1, V2, V3<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVED<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.CHORD | path.CHORD | CHORD | pitch or CV |
+| hands.TRIG | path.TRIG | TRIG | gate |
+| hands.PLUG | path.PLUG | PLUG | gate |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.REACH | path.REACH | REACH | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.V1 | send.V1 | V1 | pitch |
+| path.V2 | send.V2 | V2 | pitch |
+| path.V3 | send.V3 | V3 | pitch |
+| path.MOVED | send.MOVED | MOVED | gate |
+
+#### P153-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 50 / 12 = 4.16667 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1015 + 1000) / 833.3 = 2.41766 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 806 / 833.3 = 1.93532 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Voicings to compare** · V1 &lt; V2 &lt; V3, 0…84, span ≤ 16 = 32 chords. Largest count over all keys and degrees
+- **REACH 2: total movement per chord** · mean over 400 chords = 3.5575 semitone. Root in V1 for 32% of the chords. Largest single jump 4 semitones
+- **REACH 5: total movement per chord** · mean over 400 chords = 6.9025 semitone. Root in V1 for 80% of the chords. Largest single jump 6 semitones
+- **REACH 10: total movement per chord** · mean over 400 chords = 8.8125 semitone. Root in V1 for 100% of the chords. Largest single jump 10 semitones
+- **Movement with the root rule left out** · same walk, REACH 4 to 10 = 4.54 semitone. Every REACH from 4 upward then gives the same chords. The fader would do nothing, so V1 now looks for the root
+- **TRIG to MOVED** · 1 + 1 + 1 + 2 = 5 ms. Edge to frame, wait, reading and search, settling wait
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **5 V feed** · 9 + 1.13 × 1 = 10.13 mA. Regulator, threshold divider and one collector per gate
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 10.13 + 25.40 + 1 + 8 = 80.22844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 80.23 = 15.77156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included
+
+### P153-A
+
+Patch the first beat of every fourth bar to RESET. The voices wander for four bars and then stand up straight again.
+
+Patch the first beat of every fourth bar to RESET. The voices wander for four bars and then stand up straight again. REACH shapes the walk between two resets: a crawl at the bottom, wide steps at the top.
+
+Patch the first beat of every fourth bar to RESET. The voices wander for four bars and then stand up straight again. REACH shapes the walk between two resets: a crawl at the bottom, wide steps at the top.
+
+[Compact · 6 HP](/prototype-data/P153-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P153-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P153-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P153-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P153-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P153-A-Play-plugged.svg) · [Cutouts](/prototype-data/P153-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P153-A-Play-print.svg)
+
+Preferred front · Compact. 211 proposed fitted parts. [Expanded CSV](/prototype-data/P153-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P153-A.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Reach the next chord with small steps in every voice** · List every three-note voicing of the chord between 0 and 7 V that spans a tenth or less. Keep the ones whose mean lies within six semitones of the centre. Among them avoid jumps longer than REACH, then prefer the root in V1, then take the least total movement. RESET ignores the sounding chord and REACH. It chooses the close root position whose mean is nearest to 3 V.
+
+[Compare P153-A with the other versions](/docs/prototype/p153/?variant=A&compare=variants&view=plugged)
+
+**Advance** · RESET stands the voices up again after four bars and answers the drift directly.
+
+**Risk** · RESET and TRIG from one clock could give two moves.
+
+**Cable path** · Jacks from top to bottom: CHORD, TRIG, RESET, MOVED, V3, V2, V1. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Patch one clock to TRIG and a divided clock to RESET. Reject if the two cables hide each other's names.
+
+#### P153-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CHORD<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, RESET, PLUG<small>gate</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROOT, REACH<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>V1, V2, V3<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVED<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.CHORD | path.CHORD | CHORD | pitch or CV |
+| hands.TRIG | path.TRIG | TRIG | gate |
+| hands.RESET | path.RESET | RESET | gate |
+| hands.PLUG | path.PLUG | PLUG | gate |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.REACH | path.REACH | REACH | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.V1 | send.V1 | V1 | pitch |
+| path.V2 | send.V2 | V2 | pitch |
+| path.V3 | send.V3 | V3 | pitch |
+| path.MOVED | send.MOVED | MOVED | gate |
+
+#### P153-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 50 / 12 = 4.16667 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1015 + 1000) / 833.3 = 2.41766 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 806 / 833.3 = 1.93532 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Voicings to compare** · V1 &lt; V2 &lt; V3, 0…84, span ≤ 16 = 32 chords. Largest count over all keys and degrees
+- **REACH 2: total movement per chord** · mean over 400 chords = 3.5575 semitone. Root in V1 for 32% of the chords. Largest single jump 4 semitones
+- **REACH 5: total movement per chord** · mean over 400 chords = 6.9025 semitone. Root in V1 for 80% of the chords. Largest single jump 6 semitones
+- **REACH 10: total movement per chord** · mean over 400 chords = 8.8125 semitone. Root in V1 for 100% of the chords. Largest single jump 10 semitones
+- **Movement with the root rule left out** · same walk, REACH 4 to 10 = 4.54 semitone. Every REACH from 4 upward then gives the same chords. The fader would do nothing, so V1 now looks for the root
+- **TRIG to MOVED** · 1 + 1 + 1 + 2 = 5 ms. Edge to frame, wait, reading and search, settling wait
+- **RESET chord on C** · 36 40 43 = 3.30556 V. Mean of the three voices, centre 3 V
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **5 V feed** · 9 + 1.13 × 2 = 11.26 mA. Regulator, threshold divider and one collector per gate
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 11.26 + 25.40 + 1 + 8 = 81.35844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 81.36 = 14.64156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included
+
+### P153-B
+
+Turn CENTER slowly while a progression runs. The chords climb through the register one move at a time. Turn it back for the second part.
+
+Turn CENTER slowly while a progression runs. The chords climb through the register one move at a time. Turn it back for the second part. Turn CENTER with two fingers while the thumb holds REACH. The register climbs with the triggers and not with the turn.
+
+Turn CENTER slowly while a progression runs. The chords climb through the register one move at a time. Turn it back for the second part. Turn CENTER with two fingers while the thumb holds REACH. The register climbs with the triggers and not with the turn.
+
+[Compact · 6 HP](/prototype-data/P153-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P153-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P153-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P153-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P153-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P153-B-Play-plugged.svg) · [Cutouts](/prototype-data/P153-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P153-B-Play-print.svg)
+
+Preferred front · Compact. 208 proposed fitted parts. [Expanded CSV](/prototype-data/P153-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P153-B.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Reach the next chord with small steps in every voice** · List every three-note voicing of the chord between 0 and 7 V that spans a tenth or less. Keep the ones whose mean lies within six semitones of the centre. Among them avoid jumps longer than REACH, then prefer the root in V1, then take the least total movement. The working centre follows CENTER by at most three semitones per chord, so a quick turn gives a staircase of inversions and no leap.
+
+[Compare P153-B with the other versions](/docs/prototype/p153/?variant=B&compare=variants&view=plugged)
+
+**Hold** · CENTER and REACH both decide which octave a voice takes, so one hides the other.
+
+**Risk** · A register that moves faster than the voices could force large jumps.
+
+**Cable path** · Jacks from top to bottom: CHORD, TRIG, MOVED, V3, V2, V1. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Turn CENTER through its whole range with a finger on REACH. Reject if REACH moves by more than 1 mm.
+
+#### P153-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CHORD<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG, PLUG<small>gate</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROOT, REACH, CENTER<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>V1, V2, V3<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVED<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.CHORD | path.CHORD | CHORD | pitch or CV |
+| hands.TRIG | path.TRIG | TRIG | gate |
+| hands.PLUG | path.PLUG | PLUG | gate |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.REACH | path.REACH | REACH | buffered track |
+| hands.CENTER | path.CENTER | CENTER | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.V1 | send.V1 | V1 | pitch |
+| path.V2 | send.V2 | V2 | pitch |
+| path.V3 | send.V3 | V3 | pitch |
+| path.MOVED | send.MOVED | MOVED | gate |
+
+#### P153-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 74 / 12 = 6.16667 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1265 + 1000) / 833.3 = 2.71766 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 956 / 833.3 = 2.29532 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Voicings to compare** · V1 &lt; V2 &lt; V3, 0…84, span ≤ 16 = 32 chords. Largest count over all keys and degrees
+- **REACH 2: total movement per chord** · mean over 400 chords = 3.5575 semitone. Root in V1 for 32% of the chords. Largest single jump 4 semitones
+- **REACH 5: total movement per chord** · mean over 400 chords = 6.9025 semitone. Root in V1 for 80% of the chords. Largest single jump 6 semitones
+- **REACH 10: total movement per chord** · mean over 400 chords = 8.8125 semitone. Root in V1 for 100% of the chords. Largest single jump 10 semitones
+- **Movement with the root rule left out** · same walk, REACH 4 to 10 = 4.54 semitone. Every REACH from 4 upward then gives the same chords. The fader would do nothing, so V1 now looks for the root
+- **TRIG to MOVED** · 1 + 1 + 1 + 2 = 5 ms. Edge to frame, wait, reading and search, settling wait
+- **Triggers from one end of CENTER to the other** · (60 − 12) / 3 = 16 chords. Three semitones per chord
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.45 = 4.761 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **5 V feed** · 9 + 1.13 × 1 = 10.13 mA. Regulator, threshold divider and one collector per gate
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.45 + 10.13 + 25.40 + 1 + 8 = 80.29144 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 80.29 = 15.70856 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included

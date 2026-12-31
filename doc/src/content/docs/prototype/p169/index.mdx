@@ -1,0 +1,307 @@
+---
+title: "P169 · Decibel Steps"
+description: "Drone into IN, slow LFO into G-CV, MOVE to a percussion voice. Loudness comes down like steps on a staircase."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P166 · Rounded Stairs](/docs/prototype/p166/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P169-Core
+
+Drone into IN, slow LFO into G-CV, MOVE to a percussion voice. Loudness comes down like steps on a staircase.
+
+Throw GAIN to the bottom and turn FADE up before the ladder has arrived.
+
+Drone into IN, slow LFO into G-CV, MOVE to a percussion voice. Loudness comes down like steps on a staircase.
+
+[Compact · 6 HP](/prototype-data/P169-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P169-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P169-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P169-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P169-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P169-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P169-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P169-Core-Play-print.svg)
+
+Preferred front · Compact. 174 proposed fitted parts. [Expanded CSV](/prototype-data/P169-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P169-Core.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Set the level of IN with one exponential gain cell** · The control voltage is 0 V for full level and 33 mV more for each decibel less. Code zero is silence.
+- **Walk the ladder of decibels** · Every 21 µs: move the level along the running fade. Every 1 ms: find the wanted rung. If it is another one, take one step towards it.
+
+[Compare P169-Core with the other versions](/docs/prototype/p169/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Loudness in equal decibel steps is new here, but FADE must hide the click first.
+
+**Risk** · Each step is a jump in level. Without a fade it clicks.
+
+**Cable path** · IN, G-CV, OUT, MOVE. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if the thrower's hand hits STEP, or if STEP cannot be read with FADE in the other hand.
+
+#### P169-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>G-CV, GAIN, STEP, FADE<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>signal</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA<small>level command</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>OUTB<small>stepped audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>MOVE<small>0/5 V event</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| hands.G-CV | brain.G-CV | G-CV | setting or voltage |
+| hands.GAIN | brain.GAIN | GAIN | setting or voltage |
+| hands.STEP | brain.STEP | STEP | setting or voltage |
+| hands.FADE | brain.FADE | FADE | setting or voltage |
+| hands.IN | path.IN | IN | signal |
+| brain.DA | path.DA | DA | level command |
+| path.OUTB | send.OUTB | OUTB | stepped audio |
+| brain.MOVE | send.MOVE | MOVE | 0/5 V event |
+
+#### P169-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **Rest attenuation** · 5 × 51/175 × (1 + 73/51) / 0.033 = 107.35931 dB. Code zero, 3.54 V at the control pin. The cell reaches −100 dB typically, so its floor decides
+- **Most gain possible** · (2.5 × 73/51 − 3.54) / 0.033 = 1.07801 dB. Top code. A processor fault cannot make the output louder than this
+- **Level resolution** · 2.5/65536 × 73/51 / 0.033 = 0.00165 dB. One code
+- **Law drift** · 60 dB × 0.33%/K × 10 K = 1.98 dB. At the −60 dB rung, 10 K from calibration. A 3 dB step becomes 2.9 or 3.1 dB
+- **Control settling** · 73 kΩ × 22 pF = 1.606 µs. Smooths the 48 kHz updates of a fade
+- **Packages on both rails** · 6 × 4 + 8 × 1 + 0.05 × 0 = 32.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 1 × 2.31 = 2.31 mA. All levers at the top
+- **Reference load** · 0.625 × 1 + 0.063 × 2 + 1.25 × 0 + 2.5 = 3.251 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 1 = 9.54 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 32.00 + 2.31 + 3.25 + 1.2 + 9.54 + 25.40 + 1 + 6 = 80.70144 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 32.00 + 1.25 × 0 + 8 = 40.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 15.29856 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included
+
+### P169-A
+
+Bass note into IN, FADE at 0 and the switch at ZERO. The level still jumps, but the jump lands where the wave crosses 0 V.
+
+With a bass drone, flip ZERO between two throws of GAIN.
+
+Bass note into IN, FADE at 0 and the switch at ZERO. The level still jumps, but the jump lands where the wave crosses 0 V.
+
+[Compact · 6 HP](/prototype-data/P169-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P169-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P169-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P169-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P169-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P169-A-Play-plugged.svg) · [Cutouts](/prototype-data/P169-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P169-A-Play-print.svg)
+
+Preferred front · Compact. 192 proposed fitted parts. [Expanded CSV](/prototype-data/P169-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P169-A.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Set the level of IN with one exponential gain cell** · The control voltage is 0 V for full level and 33 mV more for each decibel less. Code zero is silence.
+- **Walk the ladder of decibels** · Every 21 µs: move the level along the running fade. Every 1 ms: find the wanted rung. If it is another one, take one step towards it.
+
+[Compare P169-A with the other versions](/docs/prototype/p169/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Jumps at the crossing suit a bass, while high notes move on within 22 µs.
+
+**Risk** · The step comes about 22 µs after the crossing. High notes have moved on by then.
+
+**Cable path** · IN, G-CV, OUT, MOVE. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if the lead in MOVE lies over the switch.
+
+#### P169-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>3V2, GND<small>lever supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>G-CV, GAIN, STEP, FADE<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>signal</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ZERO<small>3V2 lever</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA<small>level command</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>OUTB<small>stepped audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>MOVE<small>0/5 V event</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>CROSS<small>zero crossing</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| brain.3V2 | hands.3V2 | 3V2 | lever supply |
+| brain.GND | hands.GND | GND | lever supply |
+| hands.G-CV | brain.G-CV | G-CV | setting or voltage |
+| hands.GAIN | brain.GAIN | GAIN | setting or voltage |
+| hands.STEP | brain.STEP | STEP | setting or voltage |
+| hands.FADE | brain.FADE | FADE | setting or voltage |
+| hands.IN | path.IN | IN | signal |
+| hands.ZERO | brain.ZERO | ZERO | 3V2 lever |
+| brain.DA | path.DA | DA | level command |
+| path.OUTB | send.OUTB | OUTB | stepped audio |
+| brain.MOVE | send.MOVE | MOVE | 0/5 V event |
+| path.CROSS | brain.CROSS | CROSS | zero crossing |
+
+#### P169-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **CROSS logic high** · 5 × 30/(10 + 20 + 30) = 2.5 V. At the GPIO, from the collector pull-up. The RP2350 needs 0.625 × 3.208 = 2.0 V
+- **Step after a crossing** · 2.2 µs × 5 + 10.4 µs + 1 µs = 22.4 µs. Half an update at 48 kHz, comparator, control settling to 1%
+- **Residual step at 1 kHz** · sin(2π × 1000 × 22.4 µs) × 100 = 14.03 %. Share of the peak where the level changes. At 5 kHz it is 65%, so ZERO helps bass and not treble
+- **Longest wait** · 1/(2 × 20 Hz) = 25.0 ms. Then the step happens anyway. DC always takes this long
+- **Rest attenuation** · 5 × 51/175 × (1 + 73/51) / 0.033 = 107.35931 dB. Code zero, 3.54 V at the control pin. The cell reaches −100 dB typically, so its floor decides
+- **Most gain possible** · (2.5 × 73/51 − 3.54) / 0.033 = 1.07801 dB. Top code. A processor fault cannot make the output louder than this
+- **Level resolution** · 2.5/65536 × 73/51 / 0.033 = 0.00165 dB. One code
+- **Law drift** · 60 dB × 0.33%/K × 10 K = 1.98 dB. At the −60 dB rung, 10 K from calibration. A 3 dB step becomes 2.9 or 3.1 dB
+- **Control settling** · 73 kΩ × 22 pF = 1.606 µs. Smooths the 48 kHz updates of a fade
+- **Packages on both rails** · 6 × 4 + 8 × 1 + 0.05 × 0 = 32.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 1 × 2.31 = 2.31 mA. All levers at the top
+- **Reference load** · 0.625 × 1 + 0.063 × 2 + 1.25 × 0 + 2.5 = 3.251 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 2 = 10.08 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 32.00 + 2.31 + 3.25 + 1.2 + 10.08 + 25.40 + 2 + 6 = 82.24144 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 32.00 + 1.25 × 0 + 8 = 40.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 13.75856 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included
+
+### P169-B
+
+Chord into IN, clock into CLK, GAIN thrown from top to bottom. The chord counts itself down on the beat.
+
+Throw GAIN, then pull the lead out of CLK half way down. The ladder must finish by itself.
+
+Chord into IN, clock into CLK, GAIN thrown from top to bottom. The chord counts itself down on the beat.
+
+[Compact · 6 HP](/prototype-data/P169-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P169-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P169-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P169-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P169-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P169-B-Play-plugged.svg) · [Cutouts](/prototype-data/P169-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P169-B-Play-print.svg)
+
+Preferred front · Compact. 193 proposed fitted parts. [Expanded CSV](/prototype-data/P169-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P169-B.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Set the level of IN with one exponential gain cell** · The control voltage is 0 V for full level and 33 mV more for each decibel less. Code zero is silence.
+- **Walk the ladder of decibels** · Every 21 µs: move the level along the running fade. Every 1 ms: find the wanted rung. If it is another one, take one step towards it.
+
+[Compare P169-B with the other versions](/docs/prototype/p169/?variant=B&compare=variants&view=plugged)
+
+**Advance** · A clock turns one throw of GAIN into a countdown on the beat.
+
+**Risk** · A clock faster than FADE must not leave the level between two rungs forever.
+
+**Cable path** · IN, G-CV, CLK, OUT, MOVE. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if pulling CLK shakes G-CV loose.
+
+#### P169-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, GND, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>G-CV, GAIN, STEP, FADE<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>signal</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK<small>5 V gate</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA<small>level command</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>OUTB<small>stepped audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>MOVE<small>0/5 V event</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>PROBE<small>plug test</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| hands.G-CV | brain.G-CV | G-CV | setting or voltage |
+| hands.GAIN | brain.GAIN | GAIN | setting or voltage |
+| hands.STEP | brain.STEP | STEP | setting or voltage |
+| hands.FADE | brain.FADE | FADE | setting or voltage |
+| hands.IN | path.IN | IN | signal |
+| hands.CLK | brain.CLK | CLK | 5 V gate |
+| brain.DA | path.DA | DA | level command |
+| path.OUTB | send.OUTB | OUTB | stepped audio |
+| brain.MOVE | send.MOVE | MOVE | 0/5 V event |
+| brain.PROBE | hands.PROBE | PROBE | plug test |
+
+#### P169-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **CLK logic high** · 5 × 30/(4.7 + 20 + 30) = 2.74223 V. At the GPIO, from the collector pull-up. The RP2350 needs 0.625 × 3.208 = 2.0 V
+- **Plug test level** · 3.208 × 100/(100 + 10) = 2.91636 V. At the open jack. The receiver switches at about 1.83 V up and 1.33 V down
+- **Rest attenuation** · 5 × 51/175 × (1 + 73/51) / 0.033 = 107.35931 dB. Code zero, 3.54 V at the control pin. The cell reaches −100 dB typically, so its floor decides
+- **Most gain possible** · (2.5 × 73/51 − 3.54) / 0.033 = 1.07801 dB. Top code. A processor fault cannot make the output louder than this
+- **Level resolution** · 2.5/65536 × 73/51 / 0.033 = 0.00165 dB. One code
+- **Law drift** · 60 dB × 0.33%/K × 10 K = 1.98 dB. At the −60 dB rung, 10 K from calibration. A 3 dB step becomes 2.9 or 3.1 dB
+- **Control settling** · 73 kΩ × 22 pF = 1.606 µs. Smooths the 48 kHz updates of a fade
+- **Packages on both rails** · 6 × 4 + 8 × 1 + 0.05 × 0 = 32.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 1 × 2.31 = 2.31 mA. All levers at the top
+- **Reference load** · 0.625 × 1 + 0.063 × 2 + 1.25 × 0 + 2.5 = 3.251 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 1 = 9.54 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 32.00 + 2.31 + 3.25 + 1.2 + 9.54 + 25.40 + 2 + 6 = 81.70144 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 32.00 + 1.25 × 0 + 8 = 40.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 14.29856 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included

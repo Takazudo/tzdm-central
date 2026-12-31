@@ -1,0 +1,278 @@
+---
+title: "P162 · Swung Catch"
+description: "Send a random trigger to HIT and the drum clock to CLK. OUT plays the hat and GRID the ride. Raise SWING slowly: both move together from straight to a hard shuffle and the random hits stay in the pocket."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P011 · Elastic Offbeat](/docs/prototype/p011/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P162-Core
+
+Send a random trigger to HIT and the drum clock to CLK. OUT plays the hat and GRID the ride. Raise SWING slowly: both move together from straight to a hard shuffle and the random hits stay in the pocket.
+
+Sweep SWING over four bars and shorten WIDTH at the hard end, so the late steps stay short.
+
+Sweep SWING over four bars and shorten WIDTH at the hard end, so the late steps stay short.
+
+[Compact · 6 HP](/prototype-data/P162-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P162-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P162-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P162-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P162-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P162-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P162-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P162-Core-Play-print.svg)
+
+Preferred front · Compact. 138 proposed fitted parts. [Expanded CSV](/prototype-data/P162-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P162-Core.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · The same swung lines feed GRID and release HIT, so the two outputs share every edge.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P162-Core with the other versions](/docs/prototype/p162/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Random hits and the ride swing together from one fader.
+
+**Risk** · The late line of the last pair may still be ahead when an early clock arrives. A catch-up burst or a missing downbeat would break the groove at every tempo change.
+
+**Cable path** · From the top: HIT → CLK → RESET → GRID → OUT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLK, RESET, GRID, OUT. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Sweep SWING from end to end with one hand and turn DIV with the other. Reject the front if a knuckle turns the dial.
+
+#### P162-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HITQ, CLKQ, RESETQ<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWING, DIV, WIDTH<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>OUTcmd, GRIDcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.HITQ | clock.HITQ | HITQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.SWING | path.SWING | SWING | buffered controls |
+| hands.DIV | path.DIV | DIV | buffered controls |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered controls |
+| clock.OUTcmd | send.OUTcmd | OUTcmd | 3.2 V logic |
+| clock.GRIDcmd | send.GRIDcmd | GRIDcmd | 3.2 V logic |
+
+#### P162-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Late line at 75 %** · 0.75 × 2 × 500 / 2 = 375 ms. DIV 2. The even line is at 0, the next pair at 500 ms.
+- **Shortest gap at 75 %** · 0.25 × 2 × 32 / 8 = 2 ms. DIV 8 with a 32 ms clock. Below this OUT and GRID would run together.
+- **SWING step** · 25 / 512 × 500 / 100 = 0.24414 ms. Nine effective bits over 25 points of a 500 ms pair.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 4.00 + 2.07 + 2.31 + 25.22 + 0.30 + 1 = 34.89791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 4.00 + 1 = 5.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 34.90 = 61.10209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.
+
+### P162-A
+
+Patch a slow triangle or a bar-long sequence to S-CV, SWING in the middle. The hats lean back in the second half of each bar and return for the downbeat.
+
+Set the mean with SWING, then hold S-CV by hand to feel how far the voltage carries the groove.
+
+Set the mean with SWING, then hold S-CV by hand to feel how far the voltage carries the groove.
+
+[Compact · 6 HP](/prototype-data/P162-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P162-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P162-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P162-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P162-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P162-A-Play-plugged.svg) · [Cutouts](/prototype-data/P162-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P162-A-Play-print.svg)
+
+Preferred front · Compact. 150 proposed fitted parts. [Expanded CSV](/prototype-data/P162-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P162-A.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · S-CV adds to the fader. The sum is limited to 50…75 % and is applied to the line that comes next.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P162-A with the other versions](/docs/prototype/p162/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Swing that leans by voltage must not fire the late line twice or lose it.
+
+**Risk** · The late line moves while it is still ahead. A falling voltage can put it into the past, and a rising one can push it away again just before it fires.
+
+**Cable path** · From the top: HIT → CLK → S-CV → RESET → GRID → OUT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLK, RESET, S-CV, GRID, OUT. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · With S-CV patched, pull SWING to the bottom. Reject the front if the lead of S-CV rubs the finger.
+
+#### P162-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HITQ, CLKQ, RESETQ<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWING, DIV, WIDTH, S-CV<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>OUTcmd, GRIDcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.HITQ | clock.HITQ | HITQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.SWING | path.SWING | SWING | buffered controls |
+| hands.DIV | path.DIV | DIV | buffered controls |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered controls |
+| hands.S-CV | path.S-CV | S-CV | buffered controls |
+| clock.OUTcmd | send.OUTcmd | OUTcmd | 3.2 V logic |
+| clock.GRIDcmd | send.GRIDcmd | GRIDcmd | 3.2 V logic |
+
+#### P162-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Late line at 75 %** · 0.75 × 2 × 500 / 2 = 375 ms. DIV 2. The even line is at 0, the next pair at 500 ms.
+- **Shortest gap at 75 %** · 0.25 × 2 × 32 / 8 = 2 ms. DIV 8 with a 32 ms clock. Below this OUT and GRID would run together.
+- **SWING step** · 25 / 512 × 500 / 100 = 0.24414 ms. Nine effective bits over 25 points of a 500 ms pair.
+- **S-CV zero error** · 11 / 5000 × 25 / 100 × 500 = 0.275 ms. 11 mV of offset after both ends of the voltage range are stored. Shift of the late line at DIV 2.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 4.00 + 2.07 + 2.31 + 25.22 + 0.30 + 1 = 34.89791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 4.00 + 1 = 5.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 34.90 = 61.10209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.
+
+### P162-B
+
+Play HIT by hand. In LATE every hit counts. In DROP a hit that comes just after a line is thrown away and MISS clicks, so the player learns to come early. Send MISS to a rim shot for a call and answer.
+
+Play early on purpose, then flip LATE down and listen for MISS when a hit comes too late.
+
+Play early on purpose, then flip LATE down and listen for MISS when a hit comes too late.
+
+[Compact · 6 HP](/prototype-data/P162-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P162-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P162-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P162-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P162-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P162-B-Play-plugged.svg) · [Cutouts](/prototype-data/P162-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P162-B-Play-print.svg)
+
+Preferred front · Compact. 149 proposed fitted parts. [Expanded CSV](/prototype-data/P162-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P162-B.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · The first quarter of each gap is the late window. DROP removes hits there, except the first 5 ms, which still belong to the line.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P162-B with the other versions](/docs/prototype/p162/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · MISS trains the hand to come early, but the short gap drops fewer hits than the long one.
+
+**Risk** · With swing the gaps differ. A quarter of the short gap at 75 % is a third of the quarter of the long gap, so the same finger is dropped on one line and accepted on the next.
+
+**Cable path** · From the top: HIT → CLK → RESET → MISS → GRID → OUT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLK, RESET, GRID, MISS, OUT. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Flip LATE between two beats at 120 BPM while SWING stays in place. Reject the front if the fader is touched.
+
+#### P162-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HITQ, CLKQ, RESETQ, LATE<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWING, DIV, WIDTH<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>OUTcmd, GRIDcmd, MISScmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.HITQ | clock.HITQ | HITQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.LATE | clock.LATE | LATE | events and switch |
+| hands.SWING | path.SWING | SWING | buffered controls |
+| hands.DIV | path.DIV | DIV | buffered controls |
+| hands.WIDTH | path.WIDTH | WIDTH | buffered controls |
+| clock.OUTcmd | send.OUTcmd | OUTcmd | 3.2 V logic |
+| clock.GRIDcmd | send.GRIDcmd | GRIDcmd | 3.2 V logic |
+| clock.MISScmd | send.MISScmd | MISScmd | 3.2 V logic |
+
+#### P162-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Late line at 75 %** · 0.75 × 2 × 500 / 2 = 375 ms. DIV 2. The even line is at 0, the next pair at 500 ms.
+- **Shortest gap at 75 %** · 0.25 × 2 × 32 / 8 = 2 ms. DIV 8 with a 32 ms clock. Below this OUT and GRID would run together.
+- **SWING step** · 25 / 512 × 500 / 100 = 0.24414 ms. Nine effective bits over 25 points of a 500 ms pair.
+- **Late window, long gap** · 375 / 4 = 93.75 ms. SWING 75 %, DIV 2. The short gap gives 31.25 ms.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 4.00 + 2.07 + 2.31 + 25.22 + 0.45 + 1 = 35.04791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 4.00 + 1 = 5.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 35.05 = 60.95209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.

@@ -8,17 +8,33 @@ const dist = resolve("doc/dist");
 const origin = "http://prototype.test";
 const url = origin + "/docs/prototype/panels/";
 const captures = process.env.FRONT_CAPTURES;
-const rows = JSON.parse(await readFile(dist + "/prototype-data/fronts.json"));
+const unpack = ({ profiles, proposals }) => proposals.map(row => ({ ...row, controls: Object.fromEntries(
+  Object.entries(row.controls).map(([ref, [profile, ...rest]]) => [ref, [structuredClone(profiles[profile]), ...rest]])) }));
+function pack(proposals) {
+  const profiles = [];
+  return { proposals: proposals.map(row => ({ ...row, controls: Object.fromEntries(
+    Object.entries(row.controls).map(([ref, [profile, ...rest]]) => {
+      const wire = JSON.stringify(profile);
+      if (!profiles.includes(wire)) profiles.push(wire);
+      return [ref, [profiles.indexOf(wire), ...rest]];
+    })) })), profiles: profiles.map(p => JSON.parse(p)) };
+}
+const wire = JSON.parse(await readFile(dist + "/prototype-data/fronts.json"));
+const rows = unpack(wire);
+assert.deepEqual(pack(rows), wire);
 const catalog = JSON.parse(await readFile(dist + "/prototype-data/index.json"));
 assert.deepEqual(rows.map(r => r.key), catalog.versions.map(r => r.key));
 const cards = rows.flatMap(row => row.layouts.map(f => ({ ...f, row, id: row.key + "-" + f.layout })));
 const defaults = cards.filter(c => c.row.key.endsWith("-Core") && c.row.selected === c.layout);
 const studies = defaults.length;
-assert.equal(studies, 140);
-assert.equal(rows.length, 420);
-assert.equal(new Set(rows.map(r => r.family)).size, 22);
+assert.equal(studies, 170);
+assert.equal(rows.length, 510);
+assert.equal(new Set(rows.map(r => r.family)).size, 27);
 assert.equal(cards.filter(c => c.row.family === "drum-circuits").length, 48);
 assert.equal(cards.filter(c => c.row.family === "kick-rumble").length, 12);
+for (const [family, count] of [["scale-quantizers", 60], ["chord-quantizers", 30], ["quantized-melody", 30],
+  ["time-quantizers", 30], ["quantized-control", 30]])
+  assert.equal(cards.filter(c => c.row.family === family).length, count);
 assert.deepEqual(cards.map(c => c.id), Array.from({ length: studies }, (_, i) =>
   ["Core", "A", "B"].flatMap(v => ["Compact", "Play"].map(l =>
     "P" + String(i + 1).padStart(3, "0") + "-" + v + "-" + l))).flat());
@@ -518,7 +534,8 @@ async function edgeCases() {
     change(row);
     return [row, ...rows.slice(1)];
   }
-  for (const bad of [rows.slice(1), [...rows.slice(1), rows[1]],
+  for (const bad of [rows, { ...wire, profiles: wire.profiles.slice(0, 1) }, ...[
+    rows.slice(1), [...rows.slice(1), rows[1]],
     [{ ...rows[0], layouts: [rows[0].layouts[0], rows[0].layouts[0]] }, ...rows.slice(1)],
     [{ ...rows[0], controls: {} }, ...rows.slice(1)],
     rows.toReversed(),
@@ -528,7 +545,7 @@ async function edgeCases() {
     changedFirst(r => r.controls[r.layouts[0].points[0][0]][0][1] = -5),
     changedFirst(r => r.layouts[0].screws[0][0] = r.layouts[0].w),
     changedFirst(r => r.layouts[0].points[0][3] = 45),
-    changedFirst(r => r.layouts[0].w *= 2)]) {
+    changedFirst(r => r.layouts[0].w *= 2)].map(pack)]) {
     await page.route("**/fronts.json", route => route.fulfill({ json: bad }), { times: 1 });
     await page.goto(url);
     await byName("Retry").waitFor();

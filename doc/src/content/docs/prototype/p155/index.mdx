@@ -1,0 +1,286 @@
+---
+title: "P155 · Sweet Second"
+description: "Patch two unrelated sequences to LEAD and MATE. Raise SWEET from the bottom: first the semitone rubs vanish, then the seconds and sevenths, until only fifths and octaves are left. Patch CLASH to an accent."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P152 · Chord Magnet](/docs/prototype/p152/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P155-Core
+
+Patch two unrelated sequences to LEAD and MATE. Raise SWEET from the bottom: first the semitone rubs vanish, then the seconds and sevenths, until only fifths and octaves are left. Patch CLASH to an accent.
+
+Patch two unrelated sequences to LEAD and MATE. Raise SWEET from the bottom: first the semitone rubs vanish, then the seconds and sevenths, until only fifths and octaves are left. Patch CLASH to an accent. ALL, 3RD and 5TH beside SWEET are the three resting points for the finger, the ticks between them are the steps on the way.
+
+Patch two unrelated sequences to LEAD and MATE. Raise SWEET from the bottom: first the semitone rubs vanish, then the seconds and sevenths, until only fifths and octaves are left. Patch CLASH to an accent. ALL, 3RD and 5TH beside SWEET are the three resting points for the finger, the ticks between them are the steps on the way.
+
+[Compact · 6 HP](/prototype-data/P155-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P155-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P155-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P155-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P155-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P155-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P155-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P155-Core-Play-print.svg)
+
+Preferred front · Compact. 177 proposed fitted parts. [Expanded CSV](/prototype-data/P155-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P155-Core.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Let two melodies meet only at intervals that suit SWEET** · LEAD is rounded to the scale and goes first. TWO is the scale note nearest to MATE whose distance from ONE is on the list of the present zone. The list gets shorter from the bottom to the top of the fader. Unison and octave are on every list. Five lists of intervals. CLASH tells when the second melody had to give way by more than a semitone.
+
+[Compare P155-Core with the other versions](/docs/prototype/p155/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · The rub between two melodies disappears step by step while both keep moving.
+
+**Risk** · The same two note names can be a fourth or a fifth, depending on which voice is lower.
+
+**Cable path** · Jacks from top to bottom: LEAD, ONE, MATE, TWO, CLASH. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Ride SWEET between ALL and 5TH while LEAD and MATE run. Reject if a zone cannot be found by its mark.
+
+#### P155-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAD, MATE<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWEET, ROOT<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ONE, TWO<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CLASH<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.LEAD | path.LEAD | LEAD | pitch or CV |
+| hands.MATE | path.MATE | MATE | pitch or CV |
+| hands.SWEET | path.SWEET | SWEET | buffered track |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.ONE | send.ONE | ONE | pitch |
+| path.TWO | send.TWO | TWO | pitch |
+| path.CLASH | send.CLASH | CLASH | gate |
+
+#### P155-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 66 / 12 = 5.5 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1181 + 1000) / 833.3 = 2.61766 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 906 / 833.3 = 2.17532 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Partners for C in each zone** · 7 / 6 / 5 / 4 / 2 = 2 notes in the last zone. Note names above C in C major
+- **Largest correction in the last zone** · 3.5 / 12 = 0.29167 V. ONE on C at 2 V, MATE from 1 to 4 V
+- **CLASH border** · (1 ± 0.1) / 12 = 83.33333 mV. Rises at 91.7 mV, falls at 75 mV distance between MATE and TWO
+- **Input step to CLASH** · 1 + 2 + 2 = 5 ms. Frame phase, two equal frames, settling wait
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 0.00 + 25.40 + 0 + 8 = 69.09844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 69.10 = 26.90156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included
+
+### P155-A
+
+Send ONE to a lead and TWO to a warm bass. Throw BELOW and the second melody jumps under the first one. Back at ABOVE it is a descant again.
+
+Send ONE to a lead and TWO to a warm bass. Throw BELOW and the second melody jumps under the first one. Back at ABOVE it is a descant again. Keep a finger on SWEET while the switch moves. The second melody changes sides, its intervals stay.
+
+Send ONE to a lead and TWO to a warm bass. Throw BELOW and the second melody jumps under the first one. Back at ABOVE it is a descant again. Keep a finger on SWEET while the switch moves. The second melody changes sides, its intervals stay.
+
+[Compact · 6 HP](/prototype-data/P155-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P155-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P155-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P155-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P155-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P155-A-Play-plugged.svg) · [Cutouts](/prototype-data/P155-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P155-A-Play-print.svg)
+
+Preferred front · Compact. 180 proposed fitted parts. [Expanded CSV](/prototype-data/P155-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P155-A.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Let two melodies meet only at intervals that suit SWEET** · LEAD is rounded to the scale and goes first. TWO is the scale note nearest to MATE whose distance from ONE is on the list of the present zone. The list gets shorter from the bottom to the top of the fader. Unison and octave are on every list. MATE is first moved by whole octaves to the chosen side, then matched. Its note name survives the move.
+
+[Compare P155-A with the other versions](/docs/prototype/p155/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A second voice under the first needs a rule for the lowest octave, where no note is left.
+
+**Risk** · Near the bottom of the range there may be no note below LEAD.
+
+**Cable path** · Jacks from top to bottom: LEAD, ONE, MATE, TWO, CLASH. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Flip BELOW ten times in tempo with a finger on SWEET. Reject if SWEET moves into another zone.
+
+#### P155-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAD, MATE<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWEET, ROOT<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR, BELOW<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ONE, TWO<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CLASH<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.LEAD | path.LEAD | LEAD | pitch or CV |
+| hands.MATE | path.MATE | MATE | pitch or CV |
+| hands.SWEET | path.SWEET | SWEET | buffered track |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| hands.BELOW | path.BELOW | BELOW | contact |
+| path.ONE | send.ONE | ONE | pitch |
+| path.TWO | send.TWO | TWO | pitch |
+| path.CLASH | send.CLASH | CLASH | gate |
+
+#### P155-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 72 / 12 = 6.0 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1244 + 1000) / 833.3 = 2.69266 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 944 / 833.3 = 2.26532 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Partners for C in each zone** · 7 / 6 / 5 / 4 / 2 = 2 notes in the last zone. Note names above C in C major
+- **Largest correction in the last zone** · 3.5 / 12 = 0.29167 V. ONE on C at 2 V, MATE from 1 to 4 V
+- **CLASH border** · (1 ± 0.1) / 12 = 83.33333 mV. Rises at 91.7 mV, falls at 75 mV distance between MATE and TWO
+- **Input step to CLASH** · 1 + 2 + 2 = 5 ms. Frame phase, two equal frames, settling wait
+- **LEAD that leaves a full octave below** · 12 / 12 = 1 V. Under this BELOW has fewer partners, at 0 V only the unison
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 0.00 + 25.40 + 0 + 8 = 69.09844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 69.10 = 26.90156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included
+
+### P155-B
+
+Patch a slow envelope to S-CV with SWEET low. Each phrase begins with free intervals and ends in fifths. A negative voltage makes the tension return.
+
+Patch a slow envelope to S-CV with SWEET low. Each phrase begins with free intervals and ends in fifths. A negative voltage makes the tension return. SWEET sets where each phrase starts, so ride it from phrase to phrase and not inside one.
+
+Patch a slow envelope to S-CV with SWEET low. Each phrase begins with free intervals and ends in fifths. A negative voltage makes the tension return. SWEET sets where each phrase starts, so ride it from phrase to phrase and not inside one.
+
+[Compact · 6 HP](/prototype-data/P155-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P155-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P155-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P155-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P155-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P155-B-Play-plugged.svg) · [Cutouts](/prototype-data/P155-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P155-B-Play-print.svg)
+
+Preferred front · Compact. 188 proposed fitted parts. [Expanded CSV](/prototype-data/P155-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P155-B.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Let two melodies meet only at intervals that suit SWEET** · LEAD is rounded to the scale and goes first. TWO is the scale note nearest to MATE whose distance from ONE is on the list of the present zone. The list gets shorter from the bottom to the top of the fader. Unison and octave are on every list. S-CV is added to the fader. One volt moves one zone.
+
+[Compare P155-B with the other versions](/docs/prototype/p155/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Compare moving SWEET by S-CV with STRICT on P152 when both melodies rest.
+
+**Risk** · A moving S-CV can change TWO while both melodies rest, which may sound like a mistake.
+
+**Cable path** · Jacks from top to bottom: LEAD, ONE, MATE, TWO, S-CV, CLASH. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Hold SWEET at 3RD and plug S-CV. Reject if the plug or its cable touches the hand.
+
+#### P155-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAD, MATE, S-CV<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWEET, ROOT<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ONE, TWO<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CLASH<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.LEAD | path.LEAD | LEAD | pitch or CV |
+| hands.MATE | path.MATE | MATE | pitch or CV |
+| hands.S-CV | path.S-CV | S-CV | pitch or CV |
+| hands.SWEET | path.SWEET | SWEET | buffered track |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.ONE | send.ONE | ONE | pitch |
+| path.TWO | send.TWO | TWO | pitch |
+| path.CLASH | send.CLASH | CLASH | gate |
+
+#### P155-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 66 / 12 = 5.5 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1181 + 1000) / 833.3 = 2.61766 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 906 / 833.3 = 2.17532 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Partners for C in each zone** · 7 / 6 / 5 / 4 / 2 = 2 notes in the last zone. Note names above C in C major
+- **Largest correction in the last zone** · 3.5 / 12 = 0.29167 V. ONE on C at 2 V, MATE from 1 to 4 V
+- **CLASH border** · (1 ± 0.1) / 12 = 83.33333 mV. Rises at 91.7 mV, falls at 75 mV distance between MATE and TWO
+- **Input step to CLASH** · 1 + 2 + 2 = 5 ms. Frame phase, two equal frames, settling wait
+- **S-CV per zone** · 5 / 5 = 1 V. 5 V moves over the whole fader
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 0.00 + 25.40 + 0 + 8 = 69.09844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 69.10 = 26.90156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included

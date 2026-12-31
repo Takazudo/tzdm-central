@@ -1,0 +1,306 @@
+---
+title: "P166 · Rounded Stairs"
+description: "Slow LFO into IN, OUT to pitch or cutoff, EDGE to an envelope. Few STEPS give big jumps, ROUND turns them into waves."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P039 · Voltage Terraces](/docs/prototype/p039/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P166-Core
+
+Slow LFO into IN, OUT to pitch or cutoff, EDGE to an envelope. Few STEPS give big jumps, ROUND turns them into waves.
+
+Hold ROUND at a quarter of its way and walk STEPS from 16 down to 3 with the same hand.
+
+Slow LFO into IN, OUT to pitch or cutoff, EDGE to an envelope. Few STEPS give big jumps, ROUND turns them into waves.
+
+[Compact · 6 HP](/prototype-data/P166-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P166-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P166-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P166-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P166-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P166-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P166-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P166-Core-Play-print.svg)
+
+Preferred front · Compact. 176 proposed fitted parts. [Expanded CSV](/prototype-data/P166-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P166-Core.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Turn a level command into stairs at the tip** · OUT = 4 DA − 5 V. A switch holds OUT at 0 V until the converters have been read back.
+- **Choose the stair and bend its corners** · Every 1 ms: average 64 readings of IN, add OFFSET, find the stair, start a new S curve if the stair changed. Every 100 µs: write the sum of all running curves.
+
+[Compare P166-Core with the other versions](/docs/prototype/p166/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · ROUND leads from hard stairs to waves with the number of steps untouched.
+
+**Risk** · A corner that is still bending when the next stair begins would never reach the flat part.
+
+**Cable path** · IN, S-CV, OUT, EDGE. Hanging leads hide no name of a control and 24% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if ROUND moves along, or if a finger on OFFSET pulls the lead out of IN.
+
+#### P166-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEPS, ROUND, OFFSET, IN, S-CV<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA<small>level 0…2.5 V</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>ARM<small>output enable</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>OUTB<small>stairs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>EDGE<small>0/5 V event</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| hands.STEPS | brain.STEPS | STEPS | setting or voltage |
+| hands.ROUND | brain.ROUND | ROUND | setting or voltage |
+| hands.OFFSET | brain.OFFSET | OFFSET | setting or voltage |
+| hands.IN | brain.IN | IN | setting or voltage |
+| hands.S-CV | brain.S-CV | S-CV | setting or voltage |
+| brain.DA | path.DA | DA | level 0…2.5 V |
+| brain.ARM | path.ARM | ARM | output enable |
+| path.OUTB | send.OUTB | OUTB | stairs |
+| brain.EDGE | send.EDGE | EDGE | 0/5 V event |
+
+#### P166-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **Output step** · 4 × 2.5 / 65536 = 152.58789 µV. One code at OUT = 4 DA − 5 V
+- **Smallest stair** · 10 / 15 = 0.66667 V. N = 16. N = 2 gives one stair of 10 V
+- **Decision error** · 1/2 code + 0.1% arms + 20 mV band = 31.7 mV. Where a stair begins. It moves the edge of a tread and never its height
+- **Top speed with full rounding** · 1 / 0.25 s = 4.0 steps/s. Slower than this every corner is finished before the next. At N = 16 that is a ramp of 2.67 V/s
+- **Top speed without rounding** · 1 / 3 ms = 333.33333 steps/s. 2 ms EDGE and 1 ms rest. Faster steps still reach OUT but share one EDGE
+- **Packages on both rails** · 6 × 4 + 8 × 0 + 0.05 × 1 = 24.05 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 2 × 2.31 = 4.62 mA. All levers at the top
+- **Reference load** · 0.625 × 2 + 0.063 × 0 + 1.25 × 1 + 2.5 = 5.0 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 1 = 9.54 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 24.05 + 4.62 + 5.00 + 1.2 + 9.54 + 25.40 + 1 + 6 = 76.81044 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 24.05 + 1.25 × 1 + 8 = 33.3 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 19.18956 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included
+
+### P166-A
+
+Same LFO, a sequencer clock in CLK. The LFO may do what it likes, OUT only steps on the beat.
+
+Patch CLK last. Then change STEPS between two beats and listen for the change on the next one.
+
+Same LFO, a sequencer clock in CLK. The LFO may do what it likes, OUT only steps on the beat.
+
+[Compact · 6 HP](/prototype-data/P166-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P166-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P166-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P166-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P166-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P166-A-Play-plugged.svg) · [Cutouts](/prototype-data/P166-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P166-A-Play-print.svg)
+
+Preferred front · Compact. 195 proposed fitted parts. [Expanded CSV](/prototype-data/P166-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P166-A.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Turn a level command into stairs at the tip** · OUT = 4 DA − 5 V. A switch holds OUT at 0 V until the converters have been read back.
+- **Choose the stair and bend its corners** · Every 1 ms: average 64 readings of IN, add OFFSET, find the stair, start a new S curve if the stair changed. Every 100 µs: write the sum of all running curves.
+
+[Compare P166-A with the other versions](/docs/prototype/p166/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare clocked stairs with the sampled landmarks of P005-B on the same slow wave.
+
+**Risk** · A cable that rests at 0 V must stop the stairs, and an empty jack must not.
+
+**Cable path** · IN, S-CV, CLK, OUT, EDGE. Hanging leads hide no name of a control and 27% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if the lead in S-CV has to come out before CLK goes in.
+
+#### P166-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, -REF, 5V, GND, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEPS, ROUND, OFFSET, IN, S-CV<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLK<small>5 V gate</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA<small>level 0…2.5 V</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>ARM<small>output enable</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>OUTB<small>stairs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>EDGE<small>0/5 V event</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>PROBE<small>plug test</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| hands.STEPS | brain.STEPS | STEPS | setting or voltage |
+| hands.ROUND | brain.ROUND | ROUND | setting or voltage |
+| hands.OFFSET | brain.OFFSET | OFFSET | setting or voltage |
+| hands.IN | brain.IN | IN | setting or voltage |
+| hands.S-CV | brain.S-CV | S-CV | setting or voltage |
+| hands.CLK | brain.CLK | CLK | 5 V gate |
+| brain.DA | path.DA | DA | level 0…2.5 V |
+| brain.ARM | path.ARM | ARM | output enable |
+| path.OUTB | send.OUTB | OUTB | stairs |
+| brain.EDGE | send.EDGE | EDGE | 0/5 V event |
+| brain.PROBE | hands.PROBE | PROBE | plug test |
+
+#### P166-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **CLK logic high** · 5 × 30/(4.7 + 20 + 30) = 2.74223 V. At the GPIO, from the collector pull-up. The RP2350 needs 0.625 × 3.208 = 2.0 V
+- **Plug test level** · 3.208 × 100/(100 + 10) = 2.91636 V. At the open jack. The receiver switches at about 1.83 V up and 1.33 V down
+- **Output step** · 4 × 2.5 / 65536 = 152.58789 µV. One code at OUT = 4 DA − 5 V
+- **Smallest stair** · 10 / 15 = 0.66667 V. N = 16. N = 2 gives one stair of 10 V
+- **Decision error** · 1/2 code + 0.1% arms + 20 mV band = 31.7 mV. Where a stair begins. It moves the edge of a tread and never its height
+- **Top speed with full rounding** · 1 / 0.25 s = 4.0 steps/s. Slower than this every corner is finished before the next. At N = 16 that is a ramp of 2.67 V/s
+- **Top speed without rounding** · 1 / 3 ms = 333.33333 steps/s. 2 ms EDGE and 1 ms rest. Faster steps still reach OUT but share one EDGE
+- **Packages on both rails** · 6 × 4 + 8 × 0 + 0.05 × 1 = 24.05 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 2 × 2.31 = 4.62 mA. All levers at the top
+- **Reference load** · 0.625 × 2 + 0.063 × 0 + 1.25 × 1 + 2.5 = 5.0 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 1 = 9.54 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 24.05 + 4.62 + 5.00 + 1.2 + 9.54 + 25.40 + 2 + 6 = 77.81044 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 24.05 + 1.25 × 1 + 8 = 33.3 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 18.18956 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included
+
+### P166-B
+
+LFO in IN, OUT to one oscillator, REST to the cutoff. What the stairs skip appears as a sawtooth between them.
+
+Take the lead out of REST and put it back while OUT keeps playing.
+
+LFO in IN, OUT to one oscillator, REST to the cutoff. What the stairs skip appears as a sawtooth between them.
+
+[Compact · 6 HP](/prototype-data/P166-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P166-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P166-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P166-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P166-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P166-B-Play-plugged.svg) · [Cutouts](/prototype-data/P166-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P166-B-Play-print.svg)
+
+Preferred front · Compact. 186 proposed fitted parts. [Expanded CSV](/prototype-data/P166-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P166-B.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Turn a level command into stairs at the tip** · OUT = 4 DA − 5 V. A switch holds OUT at 0 V until the converters have been read back.
+- **Choose the stair and bend its corners** · Every 1 ms: average 64 readings of IN, add OFFSET, find the stair, start a new S curve if the stair changed. Every 100 µs: write the sum of all running curves.
+
+[Compare P166-B with the other versions](/docs/prototype/p166/?variant=B&compare=variants&view=plugged)
+
+**Combine** · Hear REST beside ERROR of P142-B and keep the one that makes the better second voice.
+
+**Risk** · Four arms of 0.1% can leave more error than the smallest stair allows.
+
+**Cable path** · IN, S-CV, OUT, EDGE, REST. Hanging leads hide no name of a control and 26% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if REST and EDGE get mixed up in the dark. Both are red and stand in one line.
+
+#### P166-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>IN<small>signal to subtract from</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEPS, ROUND, OFFSET, IN, S-CV<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA<small>level 0…2.5 V</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>ARM<small>output enable</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>OUTB<small>stairs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>EDGE<small>0/5 V event</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>RESTB<small>remainder</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| brain.IN | path.IN | IN | signal to subtract from |
+| hands.STEPS | brain.STEPS | STEPS | setting or voltage |
+| hands.ROUND | brain.ROUND | ROUND | setting or voltage |
+| hands.OFFSET | brain.OFFSET | OFFSET | setting or voltage |
+| hands.IN | brain.IN | IN | setting or voltage |
+| hands.S-CV | brain.S-CV | S-CV | setting or voltage |
+| brain.DA | path.DA | DA | level 0…2.5 V |
+| brain.ARM | path.ARM | ARM | output enable |
+| path.OUTB | send.OUTB | OUTB | stairs |
+| brain.EDGE | send.EDGE | EDGE | 0/5 V event |
+| path.RESTB | send.RESTB | RESTB | remainder |
+
+#### P166-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **Remainder error** · 4 × 0.1% / 2 × 5 V = 10.0 mV. Four 51 kΩ arms at opposite limits, IN and OUT at the same end of the range. Trim is not fitted
+- **Output step** · 4 × 2.5 / 65536 = 152.58789 µV. One code at OUT = 4 DA − 5 V
+- **Smallest stair** · 10 / 15 = 0.66667 V. N = 16. N = 2 gives one stair of 10 V
+- **Decision error** · 1/2 code + 0.1% arms + 20 mV band = 31.7 mV. Where a stair begins. It moves the edge of a tread and never its height
+- **Top speed with full rounding** · 1 / 0.25 s = 4.0 steps/s. Slower than this every corner is finished before the next. At N = 16 that is a ramp of 2.67 V/s
+- **Top speed without rounding** · 1 / 3 ms = 333.33333 steps/s. 2 ms EDGE and 1 ms rest. Faster steps still reach OUT but share one EDGE
+- **Packages on both rails** · 6 × 4 + 8 × 0 + 0.05 × 1 = 24.05 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 2 × 2.31 = 4.62 mA. All levers at the top
+- **Reference load** · 0.625 × 2 + 0.063 × 0 + 1.25 × 1 + 2.5 = 5.0 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 1 = 9.54 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 24.05 + 4.62 + 5.00 + 1.2 + 9.54 + 25.40 + 1 + 6 = 76.81044 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 24.05 + 1.25 × 1 + 8 = 33.3 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 19.18956 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included

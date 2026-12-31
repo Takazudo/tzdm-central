@@ -174,7 +174,7 @@ def compile_site(doc, *, pilots=False):
         for rows in pool.map(compile_group, groups, [assets] * len(groups)):
             for row in rows:
                 studies[row["key"][:4]].append(row)
-    require(len(studies) == (10 if pilots else 140), "incomplete collection")
+    require(len(studies) == (10 if pilots else 170), "incomplete collection")
     links, index, dictionary = [], [], {}
     for study, versions in studies.items():
         first = versions[0]

@@ -1,0 +1,356 @@
+---
+title: "P141 · Twelve Doors"
+description: "Slow triangle LFO, 0…4 V, to IN. OUT to an oscillator, MOVE to an envelope. Start with C, G and A open. Open D# on a downbeat and hear the line change colour while the LFO keeps its path."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P147 · Heard Scale](/docs/prototype/p147/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P141-Core
+
+Slow triangle LFO, 0…4 V, to IN. OUT to an oscillator, MOVE to an envelope. Start with C, G and A open. Open D# on a downbeat and hear the line change colour while the LFO keeps its path.
+
+Slow triangle LFO, 0…4 V, to IN. OUT to an oscillator, MOVE to an envelope. Start with C, G and A open. Open D# on a downbeat and hear the line change colour while the LFO keeps its path. Rest one finger on D#. Open it on the first beat of a phrase and close it on the last.
+
+Slow triangle LFO, 0…4 V, to IN. OUT to an oscillator, MOVE to an envelope. Start with C, G and A open. Open D# on a downbeat and hear the line change colour while the LFO keeps its path. Rest one finger on D#. Open it on the first beat of a phrase and close it on the last.
+
+[Compact · 6 HP](/prototype-data/P141-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P141-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P141-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P141-Core-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P141-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P141-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P141-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P141-Core-Play-print.svg)
+
+Preferred front · Compact. 167 proposed fitted parts. [Expanded CSV](/prototype-data/P141-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P141-Core.json)
+
+- **Protect the bus and make +5 V** · Both rails pass a Schottky diode and a resettable fuse. +REF starts with VCC.
+- **Turn jacks, faders, dials and levers into clean signals** · Every wiper and tip is buffered beside its part.
+- **Drive one cable per output** · Pitch outputs feel the tip. Level outputs give 0 or about 4.9 V.
+- **Measure IN and make PITCH** · One matched array scales each converter. No trimmer.
+- **Choose the nearest open door** · Twelve levers set a twelve bit mask in one register read. The nearest allowed note wins and leaves only 8 cents past the middle. One lever per note is the whole instrument.
+
+[Compare P141-Core with the other versions](/docs/prototype/p141/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · One lever per semitone lets a hand change the tune in the middle of a bar.
+
+**Risk** · A lever that bounces for longer than two readings makes a wrong note.
+
+**Cable path** · MOVE → OUT → IN. Cables hang straight down. They cover no control name and 24 % of the module name at the foot.
+
+**Next rehearsal** · Flip F# ten times without looking. Reject if a neighbour moves or if ON and OFF get mixed up.
+
+#### P141-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>driveOUT driveMOVE<small>amplifier to limit</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF<small>supply</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>RX<small>serial</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>CONV SCLK SYNC DCLK TX 3V2<small>serial</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>buffered pitch</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>3V2, GND<small>contact supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>C, CS, D, DS, E, F, FS, G, GS, A, AS, B<small>contact</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>PITCH<small>voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>gMOVE<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.driveOUT driveMOVE | send.driveOUT driveMOVE | driveOUT driveMOVE | amplifier to limit |
+| rack.VCC VEE GND +REF | pitch.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND +REF | mind.VCC GND +REF | VCC GND +REF | supply |
+| pitch.RX | mind.RX | RX | serial |
+| mind.CONV SCLK SYNC DCLK TX 3V2 | pitch.CONV SCLK SYNC DCLK TX 3V2 | CONV SCLK SYNC DCLK TX 3V2 | serial |
+| hands.IN | pitch.IN | IN | buffered pitch |
+| mind.3V2 | hands.3V2 | 3V2 | contact supply |
+| mind.GND | hands.GND | GND | contact supply |
+| hands.C | mind.C | C | contact |
+| hands.CS | mind.CS | CS | contact |
+| hands.D | mind.D | D | contact |
+| hands.DS | mind.DS | DS | contact |
+| hands.E | mind.E | E | contact |
+| hands.F | mind.F | F | contact |
+| hands.FS | mind.FS | FS | contact |
+| hands.G | mind.G | G | contact |
+| hands.GS | mind.GS | GS | contact |
+| hands.A | mind.A | A | contact |
+| hands.AS | mind.AS | AS | contact |
+| hands.B | mind.B | B | contact |
+| pitch.PITCH | send.PITCH | PITCH | voltage |
+| mind.gMOVE | send.gMOVE | gMOVE | level |
+
+#### P141-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input step** · 20 V / 65536 = 0.30518 mV. IN −10…+10 V over the full converter, 0.37 cent
+- **Output step** · 4 × 2.5 V / 65536 = 0.15259 mV. 0.18 cent. Settings REF-DIV 1 and BUFF-GAIN 1 keep the DAC at 0…2.5 V from 3V2
+- **OUT error at 0 V** · Sum of ten lines, see engineering notes = 1.76726 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 5 V** · Sum of ten lines, see engineering notes = 2.73476 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 6 V** · Sum of ten lines, see engineering notes = 2.95076 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **Decision error at 5 V** · Sum of seven lines, see engineering notes = 3.92205 cents. Moves the place where the note changes, never the note itself
+- **OUT settled** · 1.5 ms after a step of 8 V into 10 nF and 100 kΩ = 0.05338 millicents. Ideal amplifier with 1.5 kΩ, 100 kΩ and 1 nF
+- **IN to trigger** · 0.5 + 0.125 + 1.5 = 2.125 ms. Mean of four readings, one scan, settling wait
+- **Trigger level** · 3.208 × (1 + 20 / 37.4) × 100 / 101.5 = 4.85075 V. Into 100 kΩ, nominal 3V2
+- **Converter input after a fault** · (11.3 − 0) / 2.2 = 5.13636 mA. Driver stuck at VCC with the converter unpowered. The part allows 10 mA
+- **Converter input recovery** · 2.2 kΩ × 1.06 nF × ln(65536) = 25.86271 µs. The scan leaves 110 µs between two conversions
+- **Band past the line** · 8 − decision error = 4.07795 cents. Reserve of the 8 cent band against the worst case reading error at 5 V
+- **Lever current** · 12 × 3.208 / 10 = 3.8496 mA. All twelve OFF, 10 kΩ each
+- **Lever to note** · 2 × 1 + 0.5 + 0.125 = 2.625 ms. Two equal readings, then the ordinary decision
+- **Amplifier packages** · 2 × 5.2 = 10.4 mA. 1.3 mA maximum per channel, both rails
+- **Logic on 3V2** · 24 + 2 + 2 + 0.35 per lever or gate = 32.2 mA. Processor allowance, DAC maximum 2 mA, ADC and pull-ups
+- **Positive rail** · 10.4 + 0 + 1.30 + 17.03 + 3 + 0 = 31.72876 mA. Amplifiers, lamps, +REF, logic through the buck, outputs, comparators
+- **Negative rail** · 10.4 + 3 = 13.4 mA. Amplifiers, outputs and −REF loads
+- **Hot margin** · 0.80 × 120 − larger rail = 64.27124 mA. Fuse holds 120 mA at 50 °C. Continuous estimate without inrush
+
+### P141-A
+
+As Core, with a clocked gate to HOLD. The LFO runs on under a held note, and the doors for the next bar can be set in silence before the gate falls.
+
+As Core, with a clocked gate to HOLD. The LFO runs on under a held note, and the doors for the next bar can be set in silence before the gate falls. Raise HOLD, set the next chord on the levers, then let HOLD fall on the downbeat.
+
+As Core, with a clocked gate to HOLD. The LFO runs on under a held note, and the doors for the next bar can be set in silence before the gate falls. Raise HOLD, set the next chord on the levers, then let HOLD fall on the downbeat.
+
+[Compact · 6 HP](/prototype-data/P141-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P141-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P141-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P141-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P141-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P141-A-Play-plugged.svg) · [Cutouts](/prototype-data/P141-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P141-A-Play-print.svg)
+
+Preferred front · Compact. 180 proposed fitted parts. [Expanded CSV](/prototype-data/P141-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P141-A.json)
+
+- **Protect the bus and make +5 V** · Both rails pass a Schottky diode and a resettable fuse. +REF starts with VCC.
+- **Turn jacks, faders, dials and levers into clean signals** · Every wiper and tip is buffered beside its part.
+- **Drive one cable per output** · Pitch outputs feel the tip. Level outputs give 0 or about 4.9 V.
+- **Measure IN and make PITCH** · One matched array scales each converter. No trimmer.
+- **Choose the nearest open door** · Twelve levers set a twelve bit mask in one register read. The nearest allowed note wins and leaves only 8 cents past the middle. HOLD keeps the note while the hands prepare the next chord.
+
+[Compare P141-A with the other versions](/docs/prototype/p141/?variant=A&compare=variants&view=plugged)
+
+**Advance** · HOLD lets the next bar be prepared in silence behind the note that still sounds.
+
+**Risk** · A door that changes at the same moment as HOLD could slip through.
+
+**Cable path** · MOVE → OUT → HOLD → IN. Cables hang straight down. They cover no control name and 22 % of the module name at the foot.
+
+**Next rehearsal** · Set four levers with all cables patched while HOLD is high. Reject if a cable has to be moved aside.
+
+#### P141-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>driveOUT driveMOVE<small>amplifier to limit</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF<small>supply</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>RX<small>serial</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>CONV SCLK SYNC DCLK TX 3V2<small>serial</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>buffered pitch</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>3V2, GND<small>contact supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>C, CS, D, DS, E, F, FS, G, GS, A, AS, B, HOLD<small>contact</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>PITCH<small>voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>gMOVE<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.driveOUT driveMOVE | send.driveOUT driveMOVE | driveOUT driveMOVE | amplifier to limit |
+| rack.VCC VEE GND +REF | pitch.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND +REF | mind.VCC GND +REF | VCC GND +REF | supply |
+| pitch.RX | mind.RX | RX | serial |
+| mind.CONV SCLK SYNC DCLK TX 3V2 | pitch.CONV SCLK SYNC DCLK TX 3V2 | CONV SCLK SYNC DCLK TX 3V2 | serial |
+| hands.IN | pitch.IN | IN | buffered pitch |
+| mind.3V2 | hands.3V2 | 3V2 | contact supply |
+| mind.GND | hands.GND | GND | contact supply |
+| hands.C | mind.C | C | contact |
+| hands.CS | mind.CS | CS | contact |
+| hands.D | mind.D | D | contact |
+| hands.DS | mind.DS | DS | contact |
+| hands.E | mind.E | E | contact |
+| hands.F | mind.F | F | contact |
+| hands.FS | mind.FS | FS | contact |
+| hands.G | mind.G | G | contact |
+| hands.GS | mind.GS | GS | contact |
+| hands.A | mind.A | A | contact |
+| hands.AS | mind.AS | AS | contact |
+| hands.B | mind.B | B | contact |
+| hands.HOLD | mind.HOLD | HOLD | contact |
+| pitch.PITCH | send.PITCH | PITCH | voltage |
+| mind.gMOVE | send.gMOVE | gMOVE | level |
+
+#### P141-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input step** · 20 V / 65536 = 0.30518 mV. IN −10…+10 V over the full converter, 0.37 cent
+- **Output step** · 4 × 2.5 V / 65536 = 0.15259 mV. 0.18 cent. Settings REF-DIV 1 and BUFF-GAIN 1 keep the DAC at 0…2.5 V from 3V2
+- **OUT error at 0 V** · Sum of ten lines, see engineering notes = 1.76726 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 5 V** · Sum of ten lines, see engineering notes = 2.73476 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 6 V** · Sum of ten lines, see engineering notes = 2.95076 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **Decision error at 5 V** · Sum of seven lines, see engineering notes = 3.92205 cents. Moves the place where the note changes, never the note itself
+- **OUT settled** · 1.5 ms after a step of 8 V into 10 nF and 100 kΩ = 0.05338 millicents. Ideal amplifier with 1.5 kΩ, 100 kΩ and 1 nF
+- **IN to trigger** · 0.5 + 0.125 + 1.5 = 2.125 ms. Mean of four readings, one scan, settling wait
+- **Trigger level** · 3.208 × (1 + 20 / 37.4) × 100 / 101.5 = 4.85075 V. Into 100 kΩ, nominal 3V2
+- **Converter input after a fault** · (11.3 − 0) / 2.2 = 5.13636 mA. Driver stuck at VCC with the converter unpowered. The part allows 10 mA
+- **Converter input recovery** · 2.2 kΩ × 1.06 nF × ln(65536) = 25.86271 µs. The scan leaves 110 µs between two conversions
+- **Band past the line** · 8 − decision error = 4.07795 cents. Reserve of the 8 cent band against the worst case reading error at 5 V
+- **Lever current** · 12 × 3.208 / 10 = 3.8496 mA. All twelve OFF, 10 kΩ each
+- **Lever to note** · 2 × 1 + 0.5 + 0.125 = 2.625 ms. Two equal readings, then the ordinary decision
+- **Amplifier packages** · 2 × 5.2 = 10.4 mA. 1.3 mA maximum per channel, both rails
+- **Logic on 3V2** · 24 + 2 + 2 + 0.35 per lever or gate = 32.55 mA. Processor allowance, DAC maximum 2 mA, ADC and pull-ups
+- **Positive rail** · 10.4 + 0 + 1.47 + 17.20 + 3 + 1 = 33.07299 mA. Amplifiers, lamps, +REF, logic through the buck, outputs, comparators
+- **Negative rail** · 10.4 + 3 = 13.4 mA. Amplifiers, outputs and −REF loads
+- **Hot margin** · 0.80 × 120 − larger rail = 62.92701 mA. Fuse holds 120 mA at 50 °C. Continuous estimate without inrush
+
+### P141-B
+
+As Core, with a bass sequence of whole semitones to ROOT. The door pattern moves with the bass. Turn SHIFT past the click for a higher answer.
+
+As Core, with a bass sequence of whole semitones to ROOT. The door pattern moves with the bass. Turn SHIFT past the click for a higher answer. Keep the doors. Turn SHIFT up by a fifth for the second half, then return to the centre click.
+
+As Core, with a bass sequence of whole semitones to ROOT. The door pattern moves with the bass. Turn SHIFT past the click for a higher answer. Keep the doors. Turn SHIFT up by a fifth for the second half, then return to the centre click.
+
+[Compact · 7 HP](/prototype-data/P141-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P141-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P141-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P141-B-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P141-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P141-B-Play-plugged.svg) · [Cutouts](/prototype-data/P141-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P141-B-Play-print.svg)
+
+Preferred front · Compact. 195 proposed fitted parts. [Expanded CSV](/prototype-data/P141-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P141-B.json)
+
+- **Protect the bus and make +5 V** · Both rails pass a Schottky diode and a resettable fuse. +REF starts with VCC.
+- **Turn jacks, faders, dials and levers into clean signals** · Every wiper and tip is buffered beside its part.
+- **Drive one cable per output** · Pitch outputs feel the tip. Level outputs give 0 or about 4.9 V.
+- **Measure IN and make PITCH** · One matched array scales each converter. No trimmer.
+- **Choose the nearest open door** · Twelve levers set a twelve bit mask in one register read. The nearest allowed note wins and leaves only 8 cents past the middle. ROOT and SHIFT move the chosen note, so the doors name the notes before transposing.
+
+[Compare P141-B with the other versions](/docs/prototype/p141/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A bass at ROOT moves the pattern, once its reading is proven safe within 35 cents.
+
+**Risk** · ROOT comes through the slow converter. An error above 35 cents would pick the wrong semitone.
+
+**Cable path** · MOVE → OUT → ROOT → IN. Cables hang straight down. They cover no control name and 18 % of the module name at the foot.
+
+**Next rehearsal** · Return SHIFT to its click without looking. Reject if the hand touches a lever.
+
+#### P141-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>driveOUT driveMOVE<small>amplifier to limit</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF<small>supply</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>RX<small>serial</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>CONV SCLK SYNC DCLK TX 3V2<small>serial</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>buffered pitch</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROOT, SHIFT<small>buffered setting</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>3V2, GND<small>contact supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>C, CS, D, DS, E, F, FS, G, GS, A, AS, B<small>contact</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>PITCH<small>voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>gMOVE<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.driveOUT driveMOVE | send.driveOUT driveMOVE | driveOUT driveMOVE | amplifier to limit |
+| rack.VCC VEE GND +REF | pitch.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND +REF | mind.VCC GND +REF | VCC GND +REF | supply |
+| pitch.RX | mind.RX | RX | serial |
+| mind.CONV SCLK SYNC DCLK TX 3V2 | pitch.CONV SCLK SYNC DCLK TX 3V2 | CONV SCLK SYNC DCLK TX 3V2 | serial |
+| hands.IN | pitch.IN | IN | buffered pitch |
+| hands.ROOT | mind.ROOT | ROOT | buffered setting |
+| hands.SHIFT | mind.SHIFT | SHIFT | buffered setting |
+| mind.3V2 | hands.3V2 | 3V2 | contact supply |
+| mind.GND | hands.GND | GND | contact supply |
+| hands.C | mind.C | C | contact |
+| hands.CS | mind.CS | CS | contact |
+| hands.D | mind.D | D | contact |
+| hands.DS | mind.DS | DS | contact |
+| hands.E | mind.E | E | contact |
+| hands.F | mind.F | F | contact |
+| hands.FS | mind.FS | FS | contact |
+| hands.G | mind.G | G | contact |
+| hands.GS | mind.GS | GS | contact |
+| hands.A | mind.A | A | contact |
+| hands.AS | mind.AS | AS | contact |
+| hands.B | mind.B | B | contact |
+| pitch.PITCH | send.PITCH | PITCH | voltage |
+| mind.gMOVE | send.gMOVE | gMOVE | level |
+
+#### P141-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input step** · 20 V / 65536 = 0.30518 mV. IN −10…+10 V over the full converter, 0.37 cent
+- **Output step** · 4 × 2.5 V / 65536 = 0.15259 mV. 0.18 cent. Settings REF-DIV 1 and BUFF-GAIN 1 keep the DAC at 0…2.5 V from 3V2
+- **OUT error at 0 V** · Sum of ten lines, see engineering notes = 1.76726 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 5 V** · Sum of ten lines, see engineering notes = 2.73476 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 6 V** · Sum of ten lines, see engineering notes = 2.95076 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **Decision error at 5 V** · Sum of seven lines, see engineering notes = 3.92205 cents. Moves the place where the note changes, never the note itself
+- **OUT settled** · 1.5 ms after a step of 8 V into 10 nF and 100 kΩ = 0.05338 millicents. Ideal amplifier with 1.5 kΩ, 100 kΩ and 1 nF
+- **IN to trigger** · 0.5 + 0.125 + 1.5 = 2.125 ms. Mean of four readings, one scan, settling wait
+- **Trigger level** · 3.208 × (1 + 20 / 37.4) × 100 / 101.5 = 4.85075 V. Into 100 kΩ, nominal 3V2
+- **Converter input after a fault** · (11.3 − 0) / 2.2 = 5.13636 mA. Driver stuck at VCC with the converter unpowered. The part allows 10 mA
+- **Converter input recovery** · 2.2 kΩ × 1.06 nF × ln(65536) = 25.86271 µs. The scan leaves 110 µs between two conversions
+- **Setting recovery** · 5 kΩ × 10.5 nF × ln(4096) = 436.68272 µs. Internal converter, ROOT on GP40, SHIFT on GP41
+- **Band past the line** · 8 − decision error = 4.07795 cents. Reserve of the 8 cent band against the worst case reading error at 5 V
+- **Lever current** · 12 × 3.208 / 10 = 3.8496 mA. All twelve OFF, 10 kΩ each
+- **Lever to note** · 2 × 1 + 0.5 + 0.125 = 2.625 ms. Two equal readings, then the ordinary decision
+- **ROOT reserve** · 50 − 15 − 25 = 10.0 cents. Half a semitone less the band less the allowed reading error
+- **Amplifier packages** · 4 × 5.2 = 20.8 mA. 1.3 mA maximum per channel, both rails
+- **Logic on 3V2** · 24 + 2 + 2 + 0.35 per lever or gate = 32.2 mA. Processor allowance, DAC maximum 2 mA, ADC and pull-ups
+- **Positive rail** · 20.8 + 0 + 3.00 + 17.03 + 3 + 0 = 43.82876 mA. Amplifiers, lamps, +REF, logic through the buck, outputs, comparators
+- **Negative rail** · 20.8 + 4.2 = 25.0 mA. Amplifiers, outputs and −REF loads
+- **Hot margin** · 0.80 × 120 − larger rail = 52.17124 mA. Fuse holds 120 mA at 50 °C. Continuous estimate without inrush

@@ -1,0 +1,293 @@
+---
+title: "P146 · Two Scale Fade"
+description: "Random voltage → IN, OUT → oscillator, MOVE → envelope. SCALE A on MINOR, SCALE B on MAJOR. Push BLEND up over a minute: ♭6, ♭7 and ♭3 leave one after the other, then 7, 6 and 3 come in."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P142 · Thinning Scale](/docs/prototype/p142/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P146-Core
+
+Random voltage → IN, OUT → oscillator, MOVE → envelope. SCALE A on MINOR, SCALE B on MAJOR. Push BLEND up over a minute: ♭6, ♭7 and ♭3 leave one after the other, then 7, 6 and 3 come in.
+
+Set both scales first, then move only BLEND for the rest of the piece.
+
+Set both scales first, then move only BLEND for the rest of the piece.
+
+[Compact · 10 HP](/prototype-data/P146-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P146-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P146-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P146-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P146-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P146-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P146-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P146-Core-Play-print.svg)
+
+Preferred front · Compact. 153 proposed fitted parts. [Expanded CSV](/prototype-data/P146-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P146-Core.json)
+
+- **Take ±12 V from the case and make the 5 V reference** · One diode and one resettable fuse per rail
+- **Read jacks, dials, faders and switches** · Input clamps, wiper followers, gate comparators and fader lamps next to the part they serve
+- **Drive one cable per output** · Pitch outputs sense the jack tip, pulse outputs do not
+- **Decide the note once per millisecond** · List the notes that differ between A and B in the fixed order ♯4, ♭2, ♭6, ♭7, ♭3, 7, 6, 2, 4, 3, 5 above ROOT. BLEND sets how many of them already follow B.
+- **Blend two scales and play the result** · BLEND over all 56 ordered pairs of different scales needs two to ten steps. Every step takes out one note or puts in one note.
+
+[Compare P146-Core with the other versions](/docs/prototype/p146/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · The fade is long for distant scales and nearly empty between MINOR and DORIAN.
+
+**Risk** · Close scales make a dull fader: MINOR and DORIAN differ in two notes, so the whole travel holds two changes.
+
+**Cable path** · IN → B-CV → OUT → MOVE. Cables hang straight down. 3 plugs sit behind a cable from a jack above them, so bend that cable aside to reach them. No printed control name is under a cable. They cover 0 % of the module name at the bottom right.
+
+**Next rehearsal** · Turn SCALE B with BLEND at the top. Reject if the fader moves or a mark is hidden by the finger.
+
+#### P146-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, GND<small>3.0 V for all tracks</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SCALEAb, SCALEBb, BLENDe, ROOTb, INb, BCVb<small>voltages of the hand and the patch</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVEv, OUTv<small>outputs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>converter pins and serial data<small>0…3.0 V and SPI</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>serial data and switch lines<small>SPI and 3.2 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.TRACK | hands.TRACK | TRACK | 3.0 V for all tracks |
+| path.GND | hands.GND | GND | 3.0 V for all tracks |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| brain.3V2 GND | path.3V2 GND | 3V2 GND | supply |
+| hands.SCALEAb | path.SCALEAb | SCALEAb | voltages of the hand and the patch |
+| hands.SCALEBb | path.SCALEBb | SCALEBb | voltages of the hand and the patch |
+| hands.BLENDe | path.BLENDe | BLENDe | voltages of the hand and the patch |
+| hands.ROOTb | path.ROOTb | ROOTb | voltages of the hand and the patch |
+| hands.INb | path.INb | INb | voltages of the hand and the patch |
+| hands.BCVb | path.BCVb | BCVb | voltages of the hand and the patch |
+| path.MOVEv | send.MOVEv | MOVEv | outputs |
+| path.OUTv | send.OUTv | OUTv | outputs |
+| path.converter pins and serial data | brain.converter pins and serial data | converter pins and serial data | 0…3.0 V and SPI |
+| brain.serial data and switch lines | path.serial data and switch lines | serial data and switch lines | SPI and 3.2 V |
+
+#### P146-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **OUT range** · D × (1 + 3.01/2 + 3.01/51) − 5 V × 3.01/51, D = 0…2.5 V = 6.11495 V top. Bottom −0.295 V. DAC with REF-DIV 1 and BUFF-GAIN 1, full scale 2.5 V
+- **One DAC step at OUT** · 2.5 V × 2.564 / 65536 × 1200 cents/V = 0.11737 cents. Ideal step
+- **Pitch error at 5 V** · 1.87 + 0.32 + 0.03 + 0.06 + 0.06 + 0.11 + 0.23 + 0.06 + 0.12 = 2.85676 ± cents. All parts at their worst limit at once, ±10 K after calibration at 0 V and 5 V. Terms in the electrical study
+- **Converter noise at IN** · 3.208 V / 512 / √12 × 2 × 1200 = 4.34095 cents RMS. RP2350 table 1685, 9 effective bits at least. One reading, 64 readings per millisecond are averaged
+- **Room for a wrong reading** · 50 − 10 hysteresis = 40 cents. A chromatic neighbour. ±25 cents are allowed for the uncalibrated curve of the converter, which RP2350 leaves open
+- **Steps of BLEND** · Notes that differ between two scales = 10 at most. At least 2. Steps + 1 zones share the travel
+- **B-CV pin at −5, 0, +5 V** · (V + 5)/20 / (2/20 + 1/14.7) = 1.48785 V at 0 V. 0.00 V at −5 V and 2.976 V at +5 V
+- **Digital supply seen by +12 V** · 4.51 V × 58 mA / (0.80 × 11.3 V) = 28.93584 mA. 58 mA is a ceiling for processor, flash, converters and pull-ups. 80 % buck efficiency is an estimate
+- **+12 V load** · 24.1 chips + 1.36 lamps + 0.47 tracks + 28.94 digital + 1.2 reference + 7 cables = 63.07084 mA. 6 mA per OPA4197 package, all faders at the top, 10 kΩ tracks 20 % low
+- **−12 V load** · 24.1 chips + 7 cables = 31.1 mA. Same amplifier ceiling
+- **Rail margin** · 96 − 63.07 = 32.92916 mA. Fuse 1206L016WR taken as 120 mA at 50 °C and used to 80 %. Start-up surge not included
+
+### P146-A
+
+Bar clock divided by two → SWAP. Bars change between A and B, and BLEND still sets how far apart they are.
+
+SWAP gets a clock, so the cable next to the output cables is live all the time.
+
+SWAP gets a clock, so the cable next to the output cables is live all the time.
+
+[Compact · 10 HP](/prototype-data/P146-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P146-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P146-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P146-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P146-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P146-A-Play-plugged.svg) · [Cutouts](/prototype-data/P146-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P146-A-Play-print.svg)
+
+Preferred front · Compact. 168 proposed fitted parts. [Expanded CSV](/prototype-data/P146-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P146-A.json)
+
+- **Take ±12 V from the case and make the 5 V reference** · One diode and one resettable fuse per rail
+- **Read jacks, dials, faders and switches** · Input clamps, wiper followers, gate comparators and fader lamps next to the part they serve
+- **Drive one cable per output** · Pitch outputs sense the jack tip, pulse outputs do not
+- **Decide the note once per millisecond** · List the notes that differ between A and B in the fixed order ♯4, ♭2, ♭6, ♭7, ♭3, 7, 6, 2, 4, 3, 5 above ROOT. BLEND sets how many of them already follow B.
+- **Blend two scales and play the result** · SWAP exchanges the two ends of BLEND. With BLEND in the middle the exchange still changes notes, because the order starts from the other side.
+
+[Compare P146-A with the other versions](/docs/prototype/p146/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare a swap per bar with opening doors one by one on P141 before adding the socket.
+
+**Risk** · A SWAP edge just before a melody step could make two triggers for one musical event.
+
+**Cable path** · IN → B-CV → SWAP → OUT → MOVE. Cables hang straight down. 4 plugs sit behind a cable from a jack above them, so bend that cable aside to reach them. No printed control name is under a cable. They cover 0 % of the module name at the bottom right.
+
+**Next rehearsal** · Plug all five cables and ride BLEND ten times over its full way. Reject if a cable is touched.
+
+#### P146-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, GND<small>3.0 V for all tracks</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>3.2 V for contacts</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWAPq<small>contacts and gates</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SCALEAb, SCALEBb, BLENDe, ROOTb, INb, BCVb<small>voltages of the hand and the patch</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVEv, OUTv<small>outputs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>converter pins and serial data<small>0…3.0 V and SPI</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>serial data and switch lines<small>SPI and 3.2 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.TRACK | hands.TRACK | TRACK | 3.0 V for all tracks |
+| path.GND | hands.GND | GND | 3.0 V for all tracks |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| brain.3V2 GND | path.3V2 GND | 3V2 GND | supply |
+| brain.3V2 | hands.3V2 | 3V2 | 3.2 V for contacts |
+| brain.GND | hands.GND | GND | 3.2 V for contacts |
+| hands.SWAPq | brain.SWAPq | SWAPq | contacts and gates |
+| hands.SCALEAb | path.SCALEAb | SCALEAb | voltages of the hand and the patch |
+| hands.SCALEBb | path.SCALEBb | SCALEBb | voltages of the hand and the patch |
+| hands.BLENDe | path.BLENDe | BLENDe | voltages of the hand and the patch |
+| hands.ROOTb | path.ROOTb | ROOTb | voltages of the hand and the patch |
+| hands.INb | path.INb | INb | voltages of the hand and the patch |
+| hands.BCVb | path.BCVb | BCVb | voltages of the hand and the patch |
+| path.MOVEv | send.MOVEv | MOVEv | outputs |
+| path.OUTv | send.OUTv | OUTv | outputs |
+| path.converter pins and serial data | brain.converter pins and serial data | converter pins and serial data | 0…3.0 V and SPI |
+| brain.serial data and switch lines | path.serial data and switch lines | serial data and switch lines | SPI and 3.2 V |
+
+#### P146-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **OUT range** · D × (1 + 3.01/2 + 3.01/51) − 5 V × 3.01/51, D = 0…2.5 V = 6.11495 V top. Bottom −0.295 V. DAC with REF-DIV 1 and BUFF-GAIN 1, full scale 2.5 V
+- **One DAC step at OUT** · 2.5 V × 2.564 / 65536 × 1200 cents/V = 0.11737 cents. Ideal step
+- **Pitch error at 5 V** · 1.87 + 0.32 + 0.03 + 0.06 + 0.06 + 0.11 + 0.23 + 0.06 + 0.12 = 2.85676 ± cents. All parts at their worst limit at once, ±10 K after calibration at 0 V and 5 V. Terms in the electrical study
+- **Converter noise at IN** · 3.208 V / 512 / √12 × 2 × 1200 = 4.34095 cents RMS. RP2350 table 1685, 9 effective bits at least. One reading, 64 readings per millisecond are averaged
+- **Room for a wrong reading** · 50 − 10 hysteresis = 40 cents. A chromatic neighbour. ±25 cents are allowed for the uncalibrated curve of the converter, which RP2350 leaves open
+- **Steps of BLEND** · Notes that differ between two scales = 10 at most. At least 2. Steps + 1 zones share the travel
+- **B-CV pin at −5, 0, +5 V** · (V + 5)/20 / (2/20 + 1/14.7) = 1.48785 V at 0 V. 0.00 V at −5 V and 2.976 V at +5 V
+- **Digital supply seen by +12 V** · 4.51 V × 58 mA / (0.80 × 11.3 V) = 28.93584 mA. 58 mA is a ceiling for processor, flash, converters and pull-ups. 80 % buck efficiency is an estimate
+- **+12 V load** · 25.1 chips + 1.36 lamps + 0.47 tracks + 28.94 digital + 1.2 reference + 7 cables = 64.07084 mA. 6 mA per OPA4197 package, all faders at the top, 10 kΩ tracks 20 % low
+- **−12 V load** · 25.1 chips + 7 cables = 32.1 mA. Same amplifier ceiling
+- **Rail margin** · 96 − 64.07 = 31.92916 mA. Fuse 1206L016WR taken as 120 mA at 50 °C and used to 80 %. Start-up surge not included
+
+### P146-B
+
+DIFFER → a second envelope or an accent. It marks exactly the notes that give the mood away.
+
+DIFFER is patched with a short cable to an envelope beside the module.
+
+DIFFER is patched with a short cable to an envelope beside the module.
+
+[Compact · 10 HP](/prototype-data/P146-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P146-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P146-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P146-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P146-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P146-B-Play-plugged.svg) · [Cutouts](/prototype-data/P146-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P146-B-Play-print.svg)
+
+Preferred front · Compact. 157 proposed fitted parts. [Expanded CSV](/prototype-data/P146-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P146-B.json)
+
+- **Take ±12 V from the case and make the 5 V reference** · One diode and one resettable fuse per rail
+- **Read jacks, dials, faders and switches** · Input clamps, wiper followers, gate comparators and fader lamps next to the part they serve
+- **Drive one cable per output** · Pitch outputs sense the jack tip, pulse outputs do not
+- **Decide the note once per millisecond** · List the notes that differ between A and B in the fixed order ♯4, ♭2, ♭6, ♭7, ♭3, 7, 6, 2, 4, 3, 5 above ROOT. BLEND sets how many of them already follow B.
+- **Blend two scales and play the result** · DIFFER compares the two pure scales, not the mixture. It does not depend on BLEND.
+
+[Compare P146-B with the other versions](/docs/prototype/p146/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Accents on the notes that differ are useful once the two shadow decisions stop flickering.
+
+**Risk** · Two shadow decisions near a border can flicker although OUT stands still.
+
+**Cable path** · IN → B-CV → OUT → MOVE → DIFFER. Cables hang straight down. 4 plugs sit behind a cable from a jack above them, so bend that cable aside to reach them. No printed control name is under a cable. They cover 0 % of the module name at the bottom right.
+
+**Next rehearsal** · Read DIFFER with a plug in every jack. Reject if the name is not legible from 60 cm.
+
+#### P146-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, GND<small>3.0 V for all tracks</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SCALEAb, SCALEBb, BLENDe, ROOTb, INb, BCVb<small>voltages of the hand and the patch</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVEv, DIFFERv, OUTv<small>outputs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>converter pins and serial data<small>0…3.0 V and SPI</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>serial data and switch lines<small>SPI and 3.2 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.TRACK | hands.TRACK | TRACK | 3.0 V for all tracks |
+| path.GND | hands.GND | GND | 3.0 V for all tracks |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| brain.3V2 GND | path.3V2 GND | 3V2 GND | supply |
+| hands.SCALEAb | path.SCALEAb | SCALEAb | voltages of the hand and the patch |
+| hands.SCALEBb | path.SCALEBb | SCALEBb | voltages of the hand and the patch |
+| hands.BLENDe | path.BLENDe | BLENDe | voltages of the hand and the patch |
+| hands.ROOTb | path.ROOTb | ROOTb | voltages of the hand and the patch |
+| hands.INb | path.INb | INb | voltages of the hand and the patch |
+| hands.BCVb | path.BCVb | BCVb | voltages of the hand and the patch |
+| path.MOVEv | send.MOVEv | MOVEv | outputs |
+| path.DIFFERv | send.DIFFERv | DIFFERv | outputs |
+| path.OUTv | send.OUTv | OUTv | outputs |
+| path.converter pins and serial data | brain.converter pins and serial data | converter pins and serial data | 0…3.0 V and SPI |
+| brain.serial data and switch lines | path.serial data and switch lines | serial data and switch lines | SPI and 3.2 V |
+
+#### P146-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **OUT range** · D × (1 + 3.01/2 + 3.01/51) − 5 V × 3.01/51, D = 0…2.5 V = 6.11495 V top. Bottom −0.295 V. DAC with REF-DIV 1 and BUFF-GAIN 1, full scale 2.5 V
+- **One DAC step at OUT** · 2.5 V × 2.564 / 65536 × 1200 cents/V = 0.11737 cents. Ideal step
+- **Pitch error at 5 V** · 1.87 + 0.32 + 0.03 + 0.06 + 0.06 + 0.11 + 0.23 + 0.06 + 0.12 = 2.85676 ± cents. All parts at their worst limit at once, ±10 K after calibration at 0 V and 5 V. Terms in the electrical study
+- **Converter noise at IN** · 3.208 V / 512 / √12 × 2 × 1200 = 4.34095 cents RMS. RP2350 table 1685, 9 effective bits at least. One reading, 64 readings per millisecond are averaged
+- **Room for a wrong reading** · 50 − 10 hysteresis = 40 cents. A chromatic neighbour. ±25 cents are allowed for the uncalibrated curve of the converter, which RP2350 leaves open
+- **Steps of BLEND** · Notes that differ between two scales = 10 at most. At least 2. Steps + 1 zones share the travel
+- **B-CV pin at −5, 0, +5 V** · (V + 5)/20 / (2/20 + 1/14.7) = 1.48785 V at 0 V. 0.00 V at −5 V and 2.976 V at +5 V
+- **Digital supply seen by +12 V** · 4.51 V × 58 mA / (0.80 × 11.3 V) = 28.93584 mA. 58 mA is a ceiling for processor, flash, converters and pull-ups. 80 % buck efficiency is an estimate
+- **+12 V load** · 24.1 chips + 1.36 lamps + 0.47 tracks + 28.94 digital + 1.2 reference + 7 cables = 63.07084 mA. 6 mA per OPA4197 package, all faders at the top, 10 kΩ tracks 20 % low
+- **−12 V load** · 24.1 chips + 7 cables = 31.1 mA. Same amplifier ceiling
+- **Rail margin** · 96 − 63.07 = 32.92916 mA. Fuse 1206L016WR taken as 120 mA at 50 °C and used to 80 %. Start-up surge not included

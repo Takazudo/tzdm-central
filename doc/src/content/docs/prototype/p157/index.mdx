@@ -1,0 +1,292 @@
+---
+title: "P157 · Degree Walk"
+description: "Clock it with eighths and patch OUT to a voice. LEAP low and HOME high gives a tune around the root, LEAP high and HOME low roams four octaves. Pulse RESET once per bar."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P158 · Phrase Stamp](/docs/prototype/p158/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P157-Core
+
+Clock it with eighths and patch OUT to a voice. LEAP low and HOME high gives a tune around the root, LEAP high and HOME low roams four octaves. Pulse RESET once per bar.
+
+Raise LEAP for four bars, then raise HOME instead and hear the tune gather round the root.
+
+Proposal on physical hold. Print, fitting and hand tests NOT RUN. &#91;Circuit&#93;(../../C32/P157-Core.md) · &#91;What the pictures show&#93;(../review.md#p157-core) · &#91;Intents and trials&#93;(study.json)
+
+[Compact · 7 HP](/prototype-data/P157-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P157-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P157-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P157-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P157-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P157-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P157-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P157-Core-Play-print.svg)
+
+Preferred front · Compact. 128 proposed fitted parts. [Expanded CSV](/prototype-data/P157-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P157-Core.json)
+
+- **Protect both rails** · Polarity, overload and storage
+- **Read cables and hands** · Clamp, buffer and compare next to the jack
+- **Make volts from the chosen note** · Update OUT, wait, then raise the triggers
+- **Choose the note and the moment** · Draw a step of 1…LEAP degrees, prefer the side of the root by HOME, mirror at two octaves.
+- **Fit every voltage to 0…3.2 V** · Continuous dividers, one converter pin each
+
+[Compare P157-Core with the other versions](/docs/prototype/p157/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Small leaps around a root make a tune if HOME gives an audible centre and not only a brake.
+
+**Risk** · HOME may only slow the walk without an audible centre.
+
+**Cable path** · Jacks in the order CLK RESET HIT OUT. Cables hang straight down and cover no control name. They cover 0% of the module name at the bottom.
+
+**Next rehearsal** · Go from LEAP to HOME without looking, ten times. Reject if ROOT is turned once.
+
+#### P157-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND 3V2<small>supply</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>logic supply</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAPwip, HOMEwip, ROOTwip<small>voltage</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR, CLKQ, RESETQ<small>3.2 V state</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>TX, DCLK, SYNC<small>serial pitch</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>HIT<small>3.2 V event</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>scan</strong><small>engine · mixed</small></span><span>LEAPadc HOMEadc ROOTadc<small>0…3.2 V</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND 3V2 | send.VCC VEE GND 3V2 | VCC VEE GND 3V2 | supply |
+| brain.3V2 | hands.3V2 | 3V2 | logic supply |
+| brain.GND | hands.GND | GND | logic supply |
+| brain.3V2 GND | scan.3V2 GND | 3V2 GND | logic supply |
+| hands.LEAPwip | scan.LEAPwip | LEAPwip | voltage |
+| hands.HOMEwip | scan.HOMEwip | HOMEwip | voltage |
+| hands.ROOTwip | scan.ROOTwip | ROOTwip | voltage |
+| hands.MINOR | brain.MINOR | MINOR | 3.2 V state |
+| hands.CLKQ | brain.CLKQ | CLKQ | 3.2 V state |
+| hands.RESETQ | brain.RESETQ | RESETQ | 3.2 V state |
+| brain.TX | send.TX | TX | serial pitch |
+| brain.DCLK | send.DCLK | DCLK | serial pitch |
+| brain.SYNC | send.SYNC | SYNC | serial pitch |
+| brain.HIT | send.HIT | HIT | 3.2 V event |
+| scan.LEAPadc HOMEadc ROOTadc | brain.LEAPadc HOMEadc ROOTadc | LEAPadc HOMEadc ROOTadc | 0…3.2 V |
+
+#### P157-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Output law** · 4 × DACA − VREF, highest note = 4.92 V. Lowest 0 V. DAC full scale 2.5 V gives −2.5…+7.5 V. Array pins 1-8 feedback, 2-7 and 3-6 ground, 4-5 VREF
+- **Pitch error sum** · 0.153 + 0.076 + 0.246 + 0.371 + 0.540 + 0.100 + 0.100 + 0.500 = 2.08588 mV. converter INL, 1 LSB × 4; code rounding, half LSB × 4; reference drift, 5 ppm/K; array tracking, 5 ppm/K each; DAC gain and offset drift, 3 × typical; amplifier drift, 2.5 µV/K × 4; bias current, 1 nA × 100 kΩ; calibration meter
+- **Pitch error in cents** · 2.086 mV × 1.2 = 2.50306 cent. Worst sum within ±10 °C of the calibration, 0…4.92 V. Limit ±3. Ageing excluded, recalibrate yearly
+- **Settling left at the trigger** · 5 V × exp(−1.5 ms / 105 µs) = 0.00312 mV. 100 kΩ × 1 nF +5%. OUT is written 1.5 ms before HIT rises
+- **Trigger level** · 3.208 × 37.4/47.4 × 2 = 5.06241 V. No load. 4.99 V into 100 kΩ behind 1.5 kΩ
+- **Event rise** · 1.604 × 1.1 = 1.7644 V. Tip voltage, collector low
+- **Event fall** · 1.604 × 1.099 − 3.208 × 0.099 = 1.44519 V. Collector pulled to 3V2 through 10 kΩ
+- **Event threshold shift** · 2 µA × 100 kΩ × 1010 kΩ / 1110 kΩ = 0.18198 V. Hot limit of the clamp leakage, lowers both levels. Low ≤0.8 V and high ≥2.2 V stay valid
+- **Converter pins** · 8 − 3 = 5.0 spare. GP12 HIT, GP16 MINOR, GP17 CLKQ, GP18 RESETQ, GP40 LEAPadc, GP41 HOMEadc, GP42 ROOTadc
+- **Positive rail** · 6 + 2.92 + 27.89 + 1 + 6 = 43.80574 mA. Amplifiers 1.5 mA per section, lamps at full travel, 50 mA at 4.5 V through an 80% buck, comparators, cable drive
+- **Negative rail** · 6 + 3 = 9.0 mA. Amplifiers and cable drive
+- **Hot margin** · 96 − larger rail = 52.19426 mA. PTC hold 120 mA at 50 °C, 80% used. Inrush and shorts excluded
+
+### P157-A
+
+Patch a stepped or drawn voltage to SOURCE. 0 V jumps down by LEAP, 5 V jumps up by LEAP, 2.5 V is the border between one down and one up.
+
+Draw the tune with SOURCE and keep LEAP as its size.
+
+Proposal on physical hold. Print, fitting and hand tests NOT RUN. &#91;Circuit&#93;(../../C32/P157-A.md) · &#91;What the pictures show&#93;(../review.md#p157-a) · &#91;Intents and trials&#93;(study.json)
+
+[Compact · 7 HP](/prototype-data/P157-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P157-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P157-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P157-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P157-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P157-A-Play-plugged.svg) · [Cutouts](/prototype-data/P157-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P157-A-Play-print.svg)
+
+Preferred front · Compact. 143 proposed fitted parts. [Expanded CSV](/prototype-data/P157-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P157-A.json)
+
+- **Protect both rails** · Polarity, overload and storage
+- **Read cables and hands** · Clamp, buffer and compare next to the jack
+- **Make volts from the chosen note** · Update OUT, wait, then raise the triggers
+- **Choose the note and the moment** · SOURCE divided by 5 V takes the place of the random number, one reading per clock.
+- **Fit every voltage to 0…3.2 V** · Continuous dividers, one converter pin each
+
+[Compare P157-A with the other versions](/docs/prototype/p157/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare a drawn SOURCE with the same shape in P141 and listen for the slow drift to one end.
+
+**Risk** · A repeating SOURCE pattern whose steps do not sum to zero drifts to one end.
+
+**Cable path** · Jacks in the order CLK RESET SOURCE HIT OUT. Cables hang straight down and cover no control name. They cover 0% of the module name at the bottom.
+
+**Next rehearsal** · Patch SOURCE between RESET and HIT with all cables in. Reject if a fingertip cannot reach the nut.
+
+#### P157-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND 3V2<small>supply</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND, PROBE<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>logic supply</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAPwip, HOMEwip, ROOTwip, SOURCEbuf<small>voltage</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR, CLKQ, RESETQ<small>3.2 V state</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>TX, DCLK, SYNC<small>serial pitch</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>HIT<small>3.2 V event</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>scan</strong><small>engine · mixed</small></span><span>LEAPadc HOMEadc ROOTadc SOURCEadc<small>0…3.2 V</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND 3V2 | send.VCC VEE GND 3V2 | VCC VEE GND 3V2 | supply |
+| brain.3V2 | hands.3V2 | 3V2 | logic supply |
+| brain.GND | hands.GND | GND | logic supply |
+| brain.PROBE | hands.PROBE | PROBE | logic supply |
+| brain.3V2 GND | scan.3V2 GND | 3V2 GND | logic supply |
+| hands.LEAPwip | scan.LEAPwip | LEAPwip | voltage |
+| hands.HOMEwip | scan.HOMEwip | HOMEwip | voltage |
+| hands.ROOTwip | scan.ROOTwip | ROOTwip | voltage |
+| hands.SOURCEbuf | scan.SOURCEbuf | SOURCEbuf | voltage |
+| hands.MINOR | brain.MINOR | MINOR | 3.2 V state |
+| hands.CLKQ | brain.CLKQ | CLKQ | 3.2 V state |
+| hands.RESETQ | brain.RESETQ | RESETQ | 3.2 V state |
+| brain.TX | send.TX | TX | serial pitch |
+| brain.DCLK | send.DCLK | DCLK | serial pitch |
+| brain.SYNC | send.SYNC | SYNC | serial pitch |
+| brain.HIT | send.HIT | HIT | 3.2 V event |
+| scan.LEAPadc HOMEadc ROOTadc SOURCEadc | brain.LEAPadc HOMEadc ROOTadc SOURCEadc | LEAPadc HOMEadc ROOTadc SOURCEadc | 0…3.2 V |
+
+#### P157-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Output law** · 4 × DACA − VREF, highest note = 4.92 V. Lowest 0 V. DAC full scale 2.5 V gives −2.5…+7.5 V. Array pins 1-8 feedback, 2-7 and 3-6 ground, 4-5 VREF
+- **Pitch error sum** · 0.153 + 0.076 + 0.246 + 0.371 + 0.540 + 0.100 + 0.100 + 0.500 = 2.08588 mV. converter INL, 1 LSB × 4; code rounding, half LSB × 4; reference drift, 5 ppm/K; array tracking, 5 ppm/K each; DAC gain and offset drift, 3 × typical; amplifier drift, 2.5 µV/K × 4; bias current, 1 nA × 100 kΩ; calibration meter
+- **Pitch error in cents** · 2.086 mV × 1.2 = 2.50306 cent. Worst sum within ±10 °C of the calibration, 0…4.92 V. Limit ±3. Ageing excluded, recalibrate yearly
+- **Settling left at the trigger** · 5 V × exp(−1.5 ms / 105 µs) = 0.00312 mV. 100 kΩ × 1 nF +5%. OUT is written 1.5 ms before HIT rises
+- **Trigger level** · 3.208 × 37.4/47.4 × 2 = 5.06241 V. No load. 4.99 V into 100 kΩ behind 1.5 kΩ
+- **Event rise** · 1.604 × 1.1 = 1.7644 V. Tip voltage, collector low
+- **Event fall** · 1.604 × 1.099 − 3.208 × 0.099 = 1.44519 V. Collector pulled to 3V2 through 10 kΩ
+- **Event threshold shift** · 2 µA × 100 kΩ × 1010 kΩ / 1110 kΩ = 0.18198 V. Hot limit of the clamp leakage, lowers both levels. Low ≤0.8 V and high ≥2.2 V stay valid
+- **Converter pins** · 8 − 4 = 4.0 spare. GP12 HIT, GP16 MINOR, GP17 CLKQ, GP18 RESETQ, GP24 PROBE, GP40 LEAPadc, GP41 HOMEadc, GP42 ROOTadc, GP43 SOURCEadc
+- **Positive rail** · 12 + 2.92 + 27.89 + 1 + 6 = 49.80574 mA. Amplifiers 1.5 mA per section, lamps at full travel, 50 mA at 4.5 V through an 80% buck, comparators, cable drive
+- **Negative rail** · 12 + 3 = 15.0 mA. Amplifiers and cable drive
+- **Hot margin** · 96 − larger rail = 46.19426 mA. PTC hold 120 mA at 50 °C, 80% used. Inrush and shorts excluded
+
+### P157-B
+
+Set REPEAT near one third and patch SAME to an accent or a hi-hat. The walk now hesitates, and every hesitation is marked.
+
+Raise REPEAT until SAME answers every third note.
+
+Proposal on physical hold. Print, fitting and hand tests NOT RUN. &#91;Circuit&#93;(../../C32/P157-B.md) · &#91;What the pictures show&#93;(../review.md#p157-b) · &#91;Intents and trials&#93;(study.json)
+
+[Compact · 8 HP](/prototype-data/P157-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P157-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P157-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P157-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P157-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P157-B-Play-plugged.svg) · [Cutouts](/prototype-data/P157-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P157-B-Play-print.svg)
+
+Preferred front · Compact. 142 proposed fitted parts. [Expanded CSV](/prototype-data/P157-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P157-B.json)
+
+- **Protect both rails** · Polarity, overload and storage
+- **Read cables and hands** · Clamp, buffer and compare next to the jack
+- **Make volts from the chosen note** · Update OUT, wait, then raise the triggers
+- **Choose the note and the moment** · Before the step, stay with the chance of REPEAT. SAME marks every clock that kept the note.
+- **Fit every voltage to 0…3.2 V** · Continuous dividers, one converter pin each
+
+[Compare P157-B with the other versions](/docs/prototype/p157/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · SAME can turn hesitation into rhythm if repeats do not sound like a stuck module.
+
+**Risk** · Repeats could sound like a stuck module instead of phrasing.
+
+**Cable path** · Jacks in the order CLK RESET SAME HIT OUT. Cables hang straight down and cover no control name. They cover 0% of the module name at the bottom.
+
+**Next rehearsal** · Hold HOME and turn REPEAT. Reject if HOME follows by a visible amount.
+
+#### P157-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND 3V2<small>supply</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>logic supply</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LEAPwip, HOMEwip, ROOTwip, REPEATwip<small>voltage</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR, CLKQ, RESETQ<small>3.2 V state</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>TX, DCLK, SYNC<small>serial pitch</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>HIT, SAME<small>3.2 V event</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>scan</strong><small>engine · mixed</small></span><span>LEAPadc HOMEadc ROOTadc REPEATadc<small>0…3.2 V</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND 3V2 | send.VCC VEE GND 3V2 | VCC VEE GND 3V2 | supply |
+| brain.3V2 | hands.3V2 | 3V2 | logic supply |
+| brain.GND | hands.GND | GND | logic supply |
+| brain.3V2 GND | scan.3V2 GND | 3V2 GND | logic supply |
+| hands.LEAPwip | scan.LEAPwip | LEAPwip | voltage |
+| hands.HOMEwip | scan.HOMEwip | HOMEwip | voltage |
+| hands.ROOTwip | scan.ROOTwip | ROOTwip | voltage |
+| hands.REPEATwip | scan.REPEATwip | REPEATwip | voltage |
+| hands.MINOR | brain.MINOR | MINOR | 3.2 V state |
+| hands.CLKQ | brain.CLKQ | CLKQ | 3.2 V state |
+| hands.RESETQ | brain.RESETQ | RESETQ | 3.2 V state |
+| brain.TX | send.TX | TX | serial pitch |
+| brain.DCLK | send.DCLK | DCLK | serial pitch |
+| brain.SYNC | send.SYNC | SYNC | serial pitch |
+| brain.HIT | send.HIT | HIT | 3.2 V event |
+| brain.SAME | send.SAME | SAME | 3.2 V event |
+| scan.LEAPadc HOMEadc ROOTadc REPEATadc | brain.LEAPadc HOMEadc ROOTadc REPEATadc | LEAPadc HOMEadc ROOTadc REPEATadc | 0…3.2 V |
+
+#### P157-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Output law** · 4 × DACA − VREF, highest note = 4.92 V. Lowest 0 V. DAC full scale 2.5 V gives −2.5…+7.5 V. Array pins 1-8 feedback, 2-7 and 3-6 ground, 4-5 VREF
+- **Pitch error sum** · 0.153 + 0.076 + 0.246 + 0.371 + 0.540 + 0.100 + 0.100 + 0.500 = 2.08588 mV. converter INL, 1 LSB × 4; code rounding, half LSB × 4; reference drift, 5 ppm/K; array tracking, 5 ppm/K each; DAC gain and offset drift, 3 × typical; amplifier drift, 2.5 µV/K × 4; bias current, 1 nA × 100 kΩ; calibration meter
+- **Pitch error in cents** · 2.086 mV × 1.2 = 2.50306 cent. Worst sum within ±10 °C of the calibration, 0…4.92 V. Limit ±3. Ageing excluded, recalibrate yearly
+- **Settling left at the trigger** · 5 V × exp(−1.5 ms / 105 µs) = 0.00312 mV. 100 kΩ × 1 nF +5%. OUT is written 1.5 ms before HIT rises
+- **Trigger level** · 3.208 × 37.4/47.4 × 2 = 5.06241 V. No load. 4.99 V into 100 kΩ behind 1.5 kΩ
+- **Event rise** · 1.604 × 1.1 = 1.7644 V. Tip voltage, collector low
+- **Event fall** · 1.604 × 1.099 − 3.208 × 0.099 = 1.44519 V. Collector pulled to 3V2 through 10 kΩ
+- **Event threshold shift** · 2 µA × 100 kΩ × 1010 kΩ / 1110 kΩ = 0.18198 V. Hot limit of the clamp leakage, lowers both levels. Low ≤0.8 V and high ≥2.2 V stay valid
+- **Converter pins** · 8 − 4 = 4.0 spare. GP12 HIT, GP13 SAME, GP16 MINOR, GP17 CLKQ, GP18 RESETQ, GP40 LEAPadc, GP41 HOMEadc, GP42 ROOTadc, GP43 REPEATadc
+- **Positive rail** · 12 + 2.92 + 27.89 + 1 + 6 = 49.80574 mA. Amplifiers 1.5 mA per section, lamps at full travel, 50 mA at 4.5 V through an 80% buck, comparators, cable drive
+- **Negative rail** · 12 + 3 = 15.0 mA. Amplifiers and cable drive
+- **Hot margin** · 96 − larger rail = 46.19426 mA. PTC hold 120 mA at 50 °C, 80% used. Inrush and shorts excluded

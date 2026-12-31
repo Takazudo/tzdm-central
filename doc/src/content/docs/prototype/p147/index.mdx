@@ -1,0 +1,305 @@
+---
+title: "P147 · Heard Scale"
+description: "Keyboard pitch → HEAR, keyboard gate → MARK, slow LFO → IN. Play three keys: the LFO now walks on these three notes in all octaves."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P141 · Twelve Doors](/docs/prototype/p141/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P147-Core
+
+Keyboard pitch → HEAR, keyboard gate → MARK, slow LFO → IN. Play three keys: the LFO now walks on these three notes in all octaves.
+
+Play the teaching line with one hand on the keyboard and pull KEEP down with the other.
+
+Play the teaching line with one hand on the keyboard and pull KEEP down with the other.
+
+[Compact · 9 HP](/prototype-data/P147-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P147-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P147-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P147-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P147-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P147-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P147-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P147-Core-Play-print.svg)
+
+Preferred front · Compact. 170 proposed fitted parts. [Expanded CSV](/prototype-data/P147-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P147-Core.json)
+
+- **Take ±12 V from the case and make the 5 V reference** · One diode and one resettable fuse per rail
+- **Read jacks, dials, faders and switches** · Input clamps, wiper followers, gate comparators and fader lamps next to the part they serve
+- **Drive one cable per output** · Pitch outputs sense the jack tip, pulse outputs do not
+- **Decide the note once per millisecond** · MARK moves its note to the front of the list. The first KEEP entries, in every octave, are the scale. COUNT shows how many there are.
+- **Remember marked notes and play IN on them** · KEEP only hides older notes. Pull it back up and they sound again, up to twelve.
+
+[Compare P147-Core with the other versions](/docs/prototype/p147/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Playing three keys teaches the scale faster than setting it on any dial.
+
+**Risk** · A keyboard that raises its gate before its pitch would teach the previous key.
+
+**Cable path** · HEAR → MARK → CLEAR → IN → OUT → MOVE → COUNT. Cables hang straight down. 5 plugs sit behind a cable from a jack above them, so bend that cable aside to reach them. No printed control name is under a cable. They cover 15 % of the module name at the bottom right.
+
+**Next rehearsal** · Patch all seven jacks, then set KEEP to 3 without looking at the scale twice. Reject if the marks are covered.
+
+#### P147-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, GND<small>3.0 V for all tracks</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>3.2 V for contacts</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MARKq, CLEARq<small>contacts and gates</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HEARb, INb, KEEPe<small>voltages of the hand and the patch</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVEv, OUTv, COUNTv<small>outputs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>converter pins and serial data<small>0…3.0 V and SPI</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>serial data and switch lines<small>SPI and 3.2 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.TRACK | hands.TRACK | TRACK | 3.0 V for all tracks |
+| path.GND | hands.GND | GND | 3.0 V for all tracks |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| brain.3V2 GND | path.3V2 GND | 3V2 GND | supply |
+| brain.3V2 | hands.3V2 | 3V2 | 3.2 V for contacts |
+| brain.GND | hands.GND | GND | 3.2 V for contacts |
+| hands.MARKq | brain.MARKq | MARKq | contacts and gates |
+| hands.CLEARq | brain.CLEARq | CLEARq | contacts and gates |
+| hands.HEARb | path.HEARb | HEARb | voltages of the hand and the patch |
+| hands.INb | path.INb | INb | voltages of the hand and the patch |
+| hands.KEEPe | path.KEEPe | KEEPe | voltages of the hand and the patch |
+| path.MOVEv | send.MOVEv | MOVEv | outputs |
+| path.OUTv | send.OUTv | OUTv | outputs |
+| path.COUNTv | send.COUNTv | COUNTv | outputs |
+| path.converter pins and serial data | brain.converter pins and serial data | converter pins and serial data | 0…3.0 V and SPI |
+| brain.serial data and switch lines | path.serial data and switch lines | serial data and switch lines | SPI and 3.2 V |
+
+#### P147-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **OUT range** · D × (1 + 3.01/2 + 3.01/51) − 5 V × 3.01/51, D = 0…2.5 V = 6.11495 V top. Bottom −0.295 V. DAC with REF-DIV 1 and BUFF-GAIN 1, full scale 2.5 V
+- **One DAC step at OUT** · 2.5 V × 2.564 / 65536 × 1200 cents/V = 0.11737 cents. Ideal step
+- **Pitch error at 5 V** · 1.87 + 0.32 + 0.03 + 0.06 + 0.06 + 0.11 + 0.23 + 0.06 + 0.12 = 2.85676 ± cents. All parts at their worst limit at once, ±10 K after calibration at 0 V and 5 V. Terms in the electrical study
+- **Converter noise at IN** · 3.208 V / 512 / √12 × 2 × 1200 = 4.34095 cents RMS. RP2350 table 1685, 9 effective bits at least. One reading, 64 readings per millisecond are averaged
+- **Room for a wrong reading** · 50 − 10 hysteresis = 40 cents. A chromatic neighbour. ±25 cents are allowed for the uncalibrated curve of the converter, which RP2350 leaves open
+- **COUNT step** · 0.4 V × 12 notes = 4.8 V. DAC B × 2, 51 kΩ over 51 kΩ, ±0.1 % each
+- **Current with both switches closed** · 11 V / (2 × 1.1 kΩ) = 5.0 mA. Only if the program closes both. The 1 kΩ arms keep it harmless
+- **Digital supply seen by +12 V** · 4.51 V × 58 mA / (0.80 × 11.3 V) = 28.93584 mA. 58 mA is a ceiling for processor, flash, converters and pull-ups. 80 % buck efficiency is an estimate
+- **+12 V load** · 19.1 chips + 1.36 lamps + 0.47 tracks + 28.94 digital + 1.2 reference + 7 cables = 58.07084 mA. 6 mA per OPA4197 package, all faders at the top, 10 kΩ tracks 20 % low
+- **−12 V load** · 19.1 chips + 7 cables = 26.1 mA. Same amplifier ceiling
+- **Rail margin** · 96 − 58.07 = 37.92916 mA. Fuse 1206L016WR taken as 120 mA at 50 °C and used to 80 %. Start-up surge not included
+
+### P147-A
+
+FREEZE from a bar pulse: the scale is learned in bar one and stays for bars two to four while the same keyboard plays on.
+
+FREEZE is the last jack of the teaching group, so a hand can pull it in the dark.
+
+FREEZE is the last jack of the teaching group, so a hand can pull it in the dark.
+
+[Compact · 9 HP](/prototype-data/P147-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P147-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P147-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P147-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P147-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P147-A-Play-plugged.svg) · [Cutouts](/prototype-data/P147-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P147-A-Play-print.svg)
+
+Preferred front · Compact. 178 proposed fitted parts. [Expanded CSV](/prototype-data/P147-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P147-A.json)
+
+- **Take ±12 V from the case and make the 5 V reference** · One diode and one resettable fuse per rail
+- **Read jacks, dials, faders and switches** · Input clamps, wiper followers, gate comparators and fader lamps next to the part they serve
+- **Drive one cable per output** · Pitch outputs sense the jack tip, pulse outputs do not
+- **Decide the note once per millisecond** · MARK moves its note to the front of the list. The first KEEP entries, in every octave, are the scale. COUNT shows how many there are.
+- **Remember marked notes and play IN on them** · FREEZE blocks MARK only. CLEAR still works, so a frozen scale can be thrown away.
+
+[Compare P147-A with the other versions](/docs/prototype/p147/?variant=A&compare=variants&view=plugged)
+
+**Advance** · FREEZE separates learning in bar one from playing in the bars that follow.
+
+**Risk** · FREEZE and MARK from the same clock decide by a race whether the note counts.
+
+**Cable path** · HEAR → MARK → CLEAR → FREEZE → IN → OUT → MOVE → COUNT. Cables hang straight down. 6 plugs sit behind a cable from a jack above them, so bend that cable aside to reach them. No printed control name is under a cable. They cover 23 % of the module name at the bottom right.
+
+**Next rehearsal** · Pull and replug FREEZE with all others in. Reject if CLEAR comes loose.
+
+#### P147-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, GND<small>3.0 V for all tracks</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>3.2 V for contacts</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MARKq, CLEARq, FREEZEq<small>contacts and gates</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HEARb, INb, KEEPe<small>voltages of the hand and the patch</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVEv, OUTv, COUNTv<small>outputs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>converter pins and serial data<small>0…3.0 V and SPI</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>serial data and switch lines<small>SPI and 3.2 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.TRACK | hands.TRACK | TRACK | 3.0 V for all tracks |
+| path.GND | hands.GND | GND | 3.0 V for all tracks |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| brain.3V2 GND | path.3V2 GND | 3V2 GND | supply |
+| brain.3V2 | hands.3V2 | 3V2 | 3.2 V for contacts |
+| brain.GND | hands.GND | GND | 3.2 V for contacts |
+| hands.MARKq | brain.MARKq | MARKq | contacts and gates |
+| hands.CLEARq | brain.CLEARq | CLEARq | contacts and gates |
+| hands.FREEZEq | brain.FREEZEq | FREEZEq | contacts and gates |
+| hands.HEARb | path.HEARb | HEARb | voltages of the hand and the patch |
+| hands.INb | path.INb | INb | voltages of the hand and the patch |
+| hands.KEEPe | path.KEEPe | KEEPe | voltages of the hand and the patch |
+| path.MOVEv | send.MOVEv | MOVEv | outputs |
+| path.OUTv | send.OUTv | OUTv | outputs |
+| path.COUNTv | send.COUNTv | COUNTv | outputs |
+| path.converter pins and serial data | brain.converter pins and serial data | converter pins and serial data | 0…3.0 V and SPI |
+| brain.serial data and switch lines | path.serial data and switch lines | serial data and switch lines | SPI and 3.2 V |
+
+#### P147-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **OUT range** · D × (1 + 3.01/2 + 3.01/51) − 5 V × 3.01/51, D = 0…2.5 V = 6.11495 V top. Bottom −0.295 V. DAC with REF-DIV 1 and BUFF-GAIN 1, full scale 2.5 V
+- **One DAC step at OUT** · 2.5 V × 2.564 / 65536 × 1200 cents/V = 0.11737 cents. Ideal step
+- **Pitch error at 5 V** · 1.87 + 0.32 + 0.03 + 0.06 + 0.06 + 0.11 + 0.23 + 0.06 + 0.12 = 2.85676 ± cents. All parts at their worst limit at once, ±10 K after calibration at 0 V and 5 V. Terms in the electrical study
+- **Converter noise at IN** · 3.208 V / 512 / √12 × 2 × 1200 = 4.34095 cents RMS. RP2350 table 1685, 9 effective bits at least. One reading, 64 readings per millisecond are averaged
+- **Room for a wrong reading** · 50 − 10 hysteresis = 40 cents. A chromatic neighbour. ±25 cents are allowed for the uncalibrated curve of the converter, which RP2350 leaves open
+- **COUNT step** · 0.4 V × 12 notes = 4.8 V. DAC B × 2, 51 kΩ over 51 kΩ, ±0.1 % each
+- **Current with both switches closed** · 11 V / (2 × 1.1 kΩ) = 5.0 mA. Only if the program closes both. The 1 kΩ arms keep it harmless
+- **Digital supply seen by +12 V** · 4.51 V × 58 mA / (0.80 × 11.3 V) = 28.93584 mA. 58 mA is a ceiling for processor, flash, converters and pull-ups. 80 % buck efficiency is an estimate
+- **+12 V load** · 20.1 chips + 1.36 lamps + 0.47 tracks + 28.94 digital + 1.2 reference + 7 cables = 59.07084 mA. 6 mA per OPA4197 package, all faders at the top, 10 kΩ tracks 20 % low
+- **−12 V load** · 20.1 chips + 7 cables = 27.1 mA. Same amplifier ceiling
+- **Rail margin** · 96 − 59.07 = 36.92916 mA. Fuse 1206L016WR taken as 120 mA at 50 °C and used to 80 %. Start-up surge not included
+
+### P147-B
+
+FADE at noon, about 8 s. The melody keeps only what the hand has played lately, and thins out during a rest.
+
+FADE is set once per piece. KEEP stays the control under the finger.
+
+FADE is set once per piece. KEEP stays the control under the finger.
+
+[Compact · 9 HP](/prototype-data/P147-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P147-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P147-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P147-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P147-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P147-B-Play-plugged.svg) · [Cutouts](/prototype-data/P147-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P147-B-Play-print.svg)
+
+Preferred front · Compact. 175 proposed fitted parts. [Expanded CSV](/prototype-data/P147-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P147-B.json)
+
+- **Take ±12 V from the case and make the 5 V reference** · One diode and one resettable fuse per rail
+- **Read jacks, dials, faders and switches** · Input clamps, wiper followers, gate comparators and fader lamps next to the part they serve
+- **Drive one cable per output** · Pitch outputs sense the jack tip, pulse outputs do not
+- **Decide the note once per millisecond** · MARK moves its note to the front of the list. The first KEEP entries, in every octave, are the scale. COUNT shows how many there are.
+- **Remember marked notes and play IN on them** · Each note has its own age. The newest note never fades, so the module does not fall back to the direct path during a rest.
+
+[Compare P147-B with the other versions](/docs/prototype/p147/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Forgetting thins the tune during a rest, but a sounding note must not step when it fades.
+
+**Risk** · A note that fades while it is sounding makes a step nobody played.
+
+**Cable path** · HEAR → MARK → CLEAR → IN → OUT → MOVE → COUNT. Cables hang straight down. 5 plugs sit behind a cable from a jack above them, so bend that cable aside to reach them. No printed control name is under a cable. They cover 21 % of the module name at the bottom right.
+
+**Next rehearsal** · Turn FADE from stop to stop with all cables in. Reject if a knuckle moves KEEP.
+
+#### P147-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TRACK, GND<small>3.0 V for all tracks</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>3.2 V for contacts</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MARKq, CLEARq<small>contacts and gates</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HEARb, INb, KEEPe, FADEb<small>voltages of the hand and the patch</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVEv, OUTv, COUNTv<small>outputs</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>converter pins and serial data<small>0…3.0 V and SPI</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>serial data and switch lines<small>SPI and 3.2 V</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.TRACK | hands.TRACK | TRACK | 3.0 V for all tracks |
+| path.GND | hands.GND | GND | 3.0 V for all tracks |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| brain.3V2 GND | path.3V2 GND | 3V2 GND | supply |
+| brain.3V2 | hands.3V2 | 3V2 | 3.2 V for contacts |
+| brain.GND | hands.GND | GND | 3.2 V for contacts |
+| hands.MARKq | brain.MARKq | MARKq | contacts and gates |
+| hands.CLEARq | brain.CLEARq | CLEARq | contacts and gates |
+| hands.HEARb | path.HEARb | HEARb | voltages of the hand and the patch |
+| hands.INb | path.INb | INb | voltages of the hand and the patch |
+| hands.KEEPe | path.KEEPe | KEEPe | voltages of the hand and the patch |
+| hands.FADEb | path.FADEb | FADEb | voltages of the hand and the patch |
+| path.MOVEv | send.MOVEv | MOVEv | outputs |
+| path.OUTv | send.OUTv | OUTv | outputs |
+| path.COUNTv | send.COUNTv | COUNTv | outputs |
+| path.converter pins and serial data | brain.converter pins and serial data | converter pins and serial data | 0…3.0 V and SPI |
+| brain.serial data and switch lines | path.serial data and switch lines | serial data and switch lines | SPI and 3.2 V |
+
+#### P147-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **OUT range** · D × (1 + 3.01/2 + 3.01/51) − 5 V × 3.01/51, D = 0…2.5 V = 6.11495 V top. Bottom −0.295 V. DAC with REF-DIV 1 and BUFF-GAIN 1, full scale 2.5 V
+- **One DAC step at OUT** · 2.5 V × 2.564 / 65536 × 1200 cents/V = 0.11737 cents. Ideal step
+- **Pitch error at 5 V** · 1.87 + 0.32 + 0.03 + 0.06 + 0.06 + 0.11 + 0.23 + 0.06 + 0.12 = 2.85676 ± cents. All parts at their worst limit at once, ±10 K after calibration at 0 V and 5 V. Terms in the electrical study
+- **Converter noise at IN** · 3.208 V / 512 / √12 × 2 × 1200 = 4.34095 cents RMS. RP2350 table 1685, 9 effective bits at least. One reading, 64 readings per millisecond are averaged
+- **Room for a wrong reading** · 50 − 10 hysteresis = 40 cents. A chromatic neighbour. ±25 cents are allowed for the uncalibrated curve of the converter, which RP2350 leaves open
+- **COUNT step** · 0.4 V × 12 notes = 4.8 V. DAC B × 2, 51 kΩ over 51 kΩ, ±0.1 % each
+- **Current with both switches closed** · 11 V / (2 × 1.1 kΩ) = 5.0 mA. Only if the program closes both. The 1 kΩ arms keep it harmless
+- **Digital supply seen by +12 V** · 4.51 V × 58 mA / (0.80 × 11.3 V) = 28.93584 mA. 58 mA is a ceiling for processor, flash, converters and pull-ups. 80 % buck efficiency is an estimate
+- **+12 V load** · 19.1 chips + 1.36 lamps + 0.47 tracks + 28.94 digital + 1.2 reference + 7 cables = 58.07084 mA. 6 mA per OPA4197 package, all faders at the top, 10 kΩ tracks 20 % low
+- **−12 V load** · 19.1 chips + 7 cables = 26.1 mA. Same amplifier ceiling
+- **Rail margin** · 96 − 58.07 = 37.92916 mA. Fuse 1206L016WR taken as 120 mA at 50 °C and used to 80 %. Start-up surge not included
