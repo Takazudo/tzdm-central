@@ -5,12 +5,13 @@ from hashlib import sha256
 from pathlib import Path
 
 from prototype.curation.check import collect, VIEWS
-from prototype.shared.contract import catalog, digest, require, unique, LOCK
+from prototype.shared.contract import catalog, decode, digest, require, unique, LOCK
 from prototype.shared.groups import owned
 from prototype.shared.designs import index_entry
 
 ROOT = Path(__file__).resolve().parents[1]
 P001 = {"P001-Core": 172, "P001-A": 188, "P001-B": 196}
+TILED = [f"P{n}-{v}" for n in range(141, 171) for v in ("Core", "A", "B")]
 # C01/engineering.md, output bank. Pin order is our passive convention.
 FUNCTIONS = {
     "limit": ("output limit", "1.5k 1% 0.5W", "RC1206FR-7W1K5L", "driver", "tip"),
@@ -70,10 +71,30 @@ def fragment(key, record, needs, lines):
     return mapping
 
 
+def tiles(key, entry, needs, lines):
+    """Counts come from the instances that the tile map names, never from its own totals."""
+    group = ROOT / ("B" + f"{1 + (int(key[1:4]) - 1) // 5:02}")
+    mapping = decode(owned(group, key + "/map.json").read_text("utf8"))
+    receipt = decode(owned(group, "receipt.json").read_text("utf8"))["versions"][key]
+    require((mapping["key"], mapping["circuit"], mapping["csv"], mapping["fitted"]) ==
+            (key, entry["source"], entry["csv"], entry["fitted"]), key + " stale tiles")
+    drawn = unique((p["instance"] for t in mapping["tiles"] for p in t["parts"]), key + " tile parts")
+    for tile in mapping["tiles"]:
+        for part in tile["parts"]:
+            i = part["instance"]
+            require(i in needs and needs[i]["kind"] == "passive" and
+                    (lines[i]["id"], lines[i]["mpn"]) == (part["line"], part["mpn"]), key + " tile " + i)
+        require(all(p["instance"] in needs and p["instance"] not in drawn for p in tile["points"]), key + " test point")
+    excluded = Counter(n["kind"] for i, n in needs.items() if i not in drawn)
+    return dict(**entry, tiles=[[t["id"], len(t["parts"]), len(t["points"])] for t in mapping["tiles"]],
+                selected=mapping["tiles"][0]["id"] + ":" + mapping["tiles"][0]["parts"][0]["id"],
+                excluded=dict(sorted(excluded.items())), view=receipt["view"], revision=receipt["revision"])
+
+
 def inventory():
     names, identities = catalog()
-    require(LOCK == "adf0856a9243117321a63341cb8ac5df45f3e5f261a41da42a2272a164d2b185", "register")
-    files, routes, entries, candidates = set(), set(), [], {}
+    require(LOCK == "3c0efae1ee552aff8ea634a2a980e4f740ad76315eee9cef9c5ead977c47618b", "register")
+    files, routes, entries, candidates, tiled = set(), set(), [], {}, {}
     for choice, circuit, design in collect():
         key = choice["key"]
         identity = identities[key]
@@ -91,6 +112,8 @@ def inventory():
         csv_sha, needs, lines = population(folder, circuit)
         entries.append(dict(key=key, source=design["circuit_sha256"], csv=csv_sha,
                             design=digest(design), fitted=info["fitted"]))
+        if key in TILED:
+            tiled[key] = tiles(key, entries[-1], needs, lines)
         if key in P001:
             require(circuit["population"]["csv"] == key + ".csv", key + " CSV")
             parts = fragment(key, circuit, needs, lines)
@@ -98,12 +121,12 @@ def inventory():
             excluded = Counter(n["kind"] for i, n in needs.items() if i not in included)
             candidates[key] = dict(**entries[-1], parts=parts, excluded=dict(sorted(excluded.items())),
                                    engineering=sha(owned(folder, "engineering.md").read_bytes()))
-    require([r["key"] for r in entries] == list(identities) and len(files) == 3360 and len(routes) == 140
-            and candidates.keys() == P001.keys(), "collection coverage")
-    return entries, candidates
+    require([r["key"] for r in entries] == list(identities) and len(files) == 4080 and len(routes) == 170
+            and candidates.keys() == P001.keys() and list(tiled) == TILED, "collection coverage")
+    return entries, candidates, tiled
 
 
 if __name__ == "__main__":
     import json
-    rows, candidates = inventory()
+    rows, candidates, _ = inventory()
     print(json.dumps(dict(collection=digest(rows), candidates=candidates)))

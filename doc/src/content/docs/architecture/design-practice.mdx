@@ -55,6 +55,12 @@ An op amp without feedback runs to its supply rail and needs up to a microsecond
 
 The rule is 0 V, but in a circuit that compares its inputs a 0 V input wins or loses against the signal. In minmax an empty input repeats its neighbour. Ask for each input what the user hears while nothing is plugged in, and write an exception down.
 
+### Tell the converter to divide its own reference
+
+DAC80501, 80502, 80504 and 80508 have a 2.5 V reference inside. Without its divider it must stay below half of the supply, and below half of VDD − 0.2 V under 3.3 V. On 3.2 V that limit is 1.5 V. On a 5 V rail at its lower tolerance it is 2.45 V. Above the limit the chip holds its output at 0 V. Two [quantizer studies](/docs/prototype/p161/) had "gain 1" in their notes and would have stayed silent.
+
+Set REF-DIV to 1 and BUFF-GAIN to 1 before the first value. On the two-channel DAC80502 that is `0103h` in register 4. The full range is then 2.5 V. **After reset the divider is off,** so this belongs in the first lines of the firmware.
+
 ### Set the limit before you choose the circuit
 
 For mix4 the question was how far a CV step may move the output. The LM13700 of the original draft gives 0.3 V, a 2164 a few millivolts, so the mixer uses the 2164. Write such a limit down first, with its reason, and never widen it to make a circuit pass.
@@ -178,6 +184,16 @@ On a dense board there is no room left for names and test points afterwards. Giv
 
 The panel is metal and lies at ground: [panel style guide](/docs/architecture/panels/#metal). Joints of parts on the rear come out on the front, below the panel.
 
+## Fronts
+
+These came up while 180 fronts for the [quantizer studies](/docs/prototype/) were drawn.
+
+- **Print the name of a switch beside the position that it names.** On six switches the name stood above the lever, while the named state was the lower position. Every spacing number was right. Put the named state on top, and let a test compare the two.
+- **Read a narrow front aloud, name by name.** At 6 HP one study passed every number, but IN stood beside MAJOR and GLIDE beside MINOR. A player would have taken the wrong name. It got 7 HP.
+- **Below 6 HP a front may miss the holes of a threaded strip.** It gets the [short slot](/docs/architecture/panels/#screw-holes), and the trials at 5 HP did not line up with the strip. Sliding nuts do not have this limit.
+- **Try the whole range of a control on paper before you draw it.** On [Short Steps](/docs/prototype/p153/) the first rule gave the same chord for every setting of REACH from 4 semitones up. A table with 3,000 random chords showed it in a second.
+- **The narrower front is not always the better one.** The faders of [Compact P149](/docs/prototype/p149/) are 11.65 mm apart, so a thick finger may move two. Try both widths on paper.
+
 ## Checks and scripts
 
 - **A pipe hides a failure.** `build | tail` ends with success even if the build failed. Use `set -o pipefail`, or write to a file and print the exit code.
@@ -185,6 +201,7 @@ The panel is metal and lies at ground: [panel style guide](/docs/architecture/pa
 - **Record the simulation last.** Its record holds a hash of all parts, so even another power header makes it out of date.
 - **Look at a picture of every 3D model.** In b-mult two screws were drawn 10 cm beside the module. Every number was right, because the fit check used other coordinates than the model.
 - **A check must not depend on the order of parts in a board file.** In vcf three jacks were equally near to a pot, so the bending check took the first one in the file. A rebuilt board changed the answer. Pick by position until only one part is left.
+- **A check that passes on numbers does not read words.** In the quantizer fronts all mistakes that were found by eye had passed every calculation. Look at each front as a picture, with cables in it.
 - **A new kind of panel part breaks old spacing.** The trial boards of the tool tests put the parts 18 mm apart, which was too close for a slider.
 
 ## Assembly

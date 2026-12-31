@@ -35,7 +35,8 @@ for (const { name } of readdirSync(root, { withFileTypes: true }).filter(d => d.
     assert.equal(await compile(join(root, name)), first, name + ": replays differ");
     writeFileSync(join(out, name + ".json"), first, { flag: "wx" });
   } catch (error) {
-    console.error(`${name}: ${error.diagnostic?.message ?? error.message}`);
+    const place = error.diagnostic?.origin?.source;
+    console.error(`${name}: ${error.diagnostic?.message ?? error.message}${place ? ` (${place})` : ""}`);
     process.exitCode = 1;
   }
 }
