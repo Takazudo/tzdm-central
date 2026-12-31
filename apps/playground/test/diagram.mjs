@@ -230,8 +230,65 @@ async function playSequence(p, wasm, label, switching, interval = 0) {
     if (remaining > 0) await p.waitForTimeout(remaining)
   }
   await p.keyboard.up('Space')
-  await p.waitForFunction(() => trace.events.at(-1)?.type === 'noteOff' && !trace.peak &&
-    trace.windows.at(-1).frame > trace.events.at(-1).frame + trace.rate / 10)
+  const invocation = crypto.randomUUID()
+  try {
+    await p.waitForFunction(invocation => {
+      const released = trace.events.at(-1)?.type === 'noteOff' && !trace.peak &&
+        trace.windows.at(-1).frame > trace.events.at(-1).frame + trace.rate / 10
+      if (released) return released
+
+      // Attempt replacement first. Even this assignment can fail or be ignored.
+      try {
+        const sample = window.lastReleasePoll = { invocation, status: 'capture unavailable' }
+        const browserMs = performance.now()
+        const event = trace.events.at(-1)
+        const { peak, rate, windows } = trace
+        const frame = windows?.at(-1)?.frame
+        const threshold = Number.isFinite(event?.frame) && Number.isFinite(rate) ? event.frame + rate / 10 : null
+        const comparable = Number.isFinite(frame) && Number.isFinite(threshold)
+        const number = value => {
+          if (value == null) return 'missing'
+          if (typeof value !== 'number') return 'invalid ' + typeof value
+          return Number.isFinite(value) ? value : String(value)
+        }
+        const noteOff = event?.type === 'noteOff'
+        Object.assign(sample, {
+          browserMs, eventType: event?.type ?? 'missing', eventId: number(event?.id),
+          generation: number(event?.generation), eventFrame: number(event?.frame),
+          peak: number(peak), peakType: typeof peak,
+          peakState: peak == null ? 'missing' : typeof peak !== 'number' ? 'invalid' :
+            !Number.isFinite(peak) ? 'nonfinite' : peak === 0 ? 'zero' : 'nonzero',
+          rate: number(rate),
+          retained: number(windows?.length), lastRetainedFrame: number(frame), threshold: number(threshold),
+          margin: comparable ? number(frame - threshold) : null, equal: comparable ? frame === threshold : null,
+          noteOff, peakFalsy: !peak, afterThreshold: comparable ? frame > threshold : null,
+          lastTermEvaluated: !noteOff ? 'noteOff' : peak ? 'peakFalsy' : 'afterThreshold',
+          status: 'recorded false poll',
+        })
+      } catch { /* A diagnostic read must never change the predicate result. */ }
+      return released
+    }, invocation)
+  } catch (error) {
+    if (error?.name === 'TimeoutError') {
+      let evidence
+      try {
+        evidence = await p.evaluate(invocation => {
+          const sample = window.lastReleasePoll
+          const readAtMs = performance.now()
+          if (!sample || sample.invocation !== invocation)
+            return { readAtMs, status: sample ? 'different invocation' : 'no sample' }
+          // Matching the invocation does not prove a later slot write succeeded.
+          return { ...sample, readAtMs, freshness: 'unverified · a later false poll may have failed to store' }
+        }, invocation)
+      } catch { evidence = { status: 'page read unavailable' } }
+      try {
+        console.error('V release timeout', { label, switching, interval, invocation, ...evidence })
+      } catch {
+        try { console.log('V release timeout · logging unavailable', label, invocation) } catch { /* best effort */ }
+      }
+    }
+    throw error
+  }
   assert.deepEqual(await p.evaluate(() => [contexts.length, worklets, writes, trace.edits]), [1, 1, 0, 1])
   const { recording, blocks, stats } = await p.evaluate(() => ({
     recording: trace, blocks: finishMonitor(),
