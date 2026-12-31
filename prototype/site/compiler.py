@@ -1,5 +1,4 @@
 """Compile validated proposals into small search records and per-version assets."""
-from prototype.site.drawings import drawing
 from concurrent.futures import ProcessPoolExecutor
 from collections import Counter, defaultdict
 from html import escape
@@ -12,6 +11,7 @@ from xml.etree import ElementTree
 
 from prototype.shared.contract import GROUPS, catalog, decode, require
 from prototype.shared.groups import load_group, owned, records
+from prototype.site.drawings import drawing
 
 SOURCE = Path(__file__).resolve().parents[1]
 BASE = "/docs/prototype/"
@@ -32,7 +32,7 @@ def guide(path):
             if not p.startswith(("#", "|"))]
 
 
-def quantizer_notes(path, design, patch):
+def opening_notes(path, design, patch):
     """These guides go straight on with positions and links, so only their opening is prose for a player."""
     opening = path.read_text(encoding="utf-8").partition("\n## ")[0]
     prose = (p.replace("**", "").strip() for p in opening.strip().split("\n\n")[1:])
@@ -85,11 +85,11 @@ def project(entry, circuit, design, destination):
     circuit.pop("analysis")
     circuit["diagram"].pop("drawing")
     comparison = owned(ddir, design.pop("comparison"))
-    quantizer = entry["design_group"] in QUANTIZERS or key >= "P171"
-    notes = quantizer_notes(comparison, design, circuit["patch"]) if quantizer else guide(comparison)
+    use_opening = entry["design_group"] in QUANTIZERS or key >= "P171"
+    notes = opening_notes(comparison, design, circuit["patch"]) if use_opening else guide(comparison)
     recommendation = next((p.removeprefix("Curation. ") for p in notes if p.startswith("Curation. ")),
                           notes[0] if notes else design["selection_reason"])
-    if quantizer:
+    if use_opening:
         recommendation = design["selection_reason"]
     if entry["design_group"] in ("D27", "D28"):
         # In these guides the opening restates the patch. The second paragraph

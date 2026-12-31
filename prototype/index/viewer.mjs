@@ -820,12 +820,18 @@ try {
     }
     await page.evaluate(() => scrollTo(0, 0));
     await ready();
-    await byName("Enlarge P001-Core-Compact").waitFor();
+    await byName("Enlarge " + collection[0].id).waitFor();
   }
   await traverse(cards);
   requests.length = 0;
   await byName("Reset").click();
   await traverse(defaults);
+  await byName(`All ${cards.length} layouts`).click();
+  await menus.nth(2).selectOption("sound-memory");
+  const memory = cards.filter(card => card.row.family === "sound-memory");
+  assert.equal(memory.length, 30);
+  assert.equal(await figures.count(), 20);
+  await traverse(memory);
   await byName(`All ${cards.length} layouts`).click();
   console.log(browser.version(), cards.length, "fronts", counts, Math.round(performance.now() - start), "ms");
   console.log("resources", await page.evaluate(() => ({
