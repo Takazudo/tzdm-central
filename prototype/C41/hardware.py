@@ -2,11 +2,11 @@
 from collections import Counter
 from math import log
 from prototype.C28.hardware import Frame, FS, pwm, API
-from .front import surface, AUDIO, CV_OUT, event_input
+from .front import surface, audio_input, CV_OUT, event_input
 
 
 def conversion(b):
-    audio = [c[1:]+"bus" for c in b.ident["controls"] if c[0]=="i" and c[1:] in AUDIO]
+    audio = [c[1:]+"bus" for c in b.ident["controls"] if c[0]=="i" and audio_input(b.idx,c[1:])]
     returns = [c[1:] for c in b.ident["controls"] if c[0]=="o" and c[1:] not in CV_OUT]
     assert 1 <= len(audio) <= 2 and 1 <= len(returns) <= 3
     adc = audio + [None]*(2-len(audio))
@@ -70,7 +70,7 @@ def scan(b):
         p, n = c["id"][0], c["id"][1:]
         if p == "o" and n in CV_OUT:
             pwm(b,n,10,True)
-        if p in "ksb" or p=="i" and n not in AUDIO and not event_input(b.idx,n):
+        if p in "ksb" or p=="i" and not audio_input(b.idx,n) and not event_input(b.idx,n):
             names.append(n+"bus" if p=="i" else n)
             if p=="b" or c["range"].startswith("±"):
                 signed_nets.add(names[-1])

@@ -12,6 +12,10 @@ def event_input(idx, name):
     return name in EVENT or name == "KEY" and idx == 204
 
 
+def audio_input(idx, name):
+    return name in AUDIO or name=="KEY" and idx in (217,221)
+
+
 def parameters(spec):
     values = dict(IN="Live programme", OUT="Insert after MIX", L="Left after MIX",
                   R="Right after MIX", MIX="Fade dry to wet;0…1 wet")
