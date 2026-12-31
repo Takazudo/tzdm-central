@@ -134,7 +134,8 @@ def plan(c, play, trial=None):
     signal=[]
     for out in (x for x in ids if x[0]=="o"):
         for src in ids:
-            if src[0]=="o" or out in TAPS and src not in TAPS[out].split():
+            allowed = {(247, "oLAP"): "iCLK kSTEPS iCLEAR", (249, "oCONF"): "iIN iSYNC kRATE sEDGE kHYST iRST"}.get((n,out),TAPS.get(out))
+            if src[0]=="o" or allowed and src not in allowed.split():
                 continue
             route=[] if src[0]=="t" or src[0]=="i" and src[1:] in spec.events else ["path"]
             signal.append([src,*route,"clock","path",out])

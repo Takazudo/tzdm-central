@@ -61,3 +61,5 @@ CLR text is near the edge of the slider reach. Play leaves a clean gap to GATE a
 ## P250-B
 
 EARLY above LATE fits below LOOP. Play keeps AMT at upper left and allows sweeping FIT between both hands.
+
+Reviewed P247-A and P249-A again after correcting the LAP and CONF signal sources. New line paths leave the lower caption and all seven jack labels accessible.

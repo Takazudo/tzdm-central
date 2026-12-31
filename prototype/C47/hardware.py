@@ -1,5 +1,5 @@
 """Counted input, conversion and output assignments using C28 power and bias."""
-from prototype.C28.hardware import Frame, FS, budget, API
+from prototype.C28.hardware import Frame, FS, budget as audio_budget, API
 from .front import surface
 
 
@@ -47,10 +47,43 @@ def conversion(b, spec):
              "Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.")
 
 
+class ControlFrame(Frame):
+    """The GP40 scan bank needs only digital power. No ADC/DAC codec rail."""
+
+    def converter(self):
+        pass
+
+    def edge(self, src, dst, signal, kind, *args, **kwargs):
+        if "I²S" in kind:
+            signal,kind = ("3V2", "power") if src=="clock" else ("GP40 upward", "0…2.5 V DC")
+        return super().edge(src,dst,signal,kind,*args,**kwargs)
+
+
+def budget(b,pop):
+    if not isinstance(b,ControlFrame):
+        return audio_budget(b,pop)
+    from collections import Counter
+    q=Counter()
+    for line in pop["lines"]:
+        q[line["mpn"]]+=line["qty"]
+    idle=q["OPA4191IPWR"]+q["LM393BIPWR"]+6*q["OPA4197IPWR"]
+    ref=1.93+.063*q["PTV09A-4025F-B104"]
+    switch=58*4.75/(.8*11.3)
+    plus,minus=idle+ref+2.31+1.2+switch+7,idle+8
+    b.number("Reference load","1.93 + .063 per knob",ref,"mA","Includes threshold and divider allowance.")
+    b.number("Converted input","58 × 4.75 / (.8 × 11.3)",switch,"mA","Single digital feed.")
+    b.number("Positive rail",f"{idle} + {ref:g} + 2.31 + 1.2 + {switch:.4f} + 7",plus,"mA",
+             "Dual packages, REF load, lamp, reference IQ, converter and dynamic allowance.")
+    b.number("Negative rail",f"{idle} + 8",minus,"mA","Dual packages plus sinking and bias.")
+    b.number("Hot margin","0.80 × 120 − larger rail",96-max(plus,minus),"mA",
+             "50 °C allocation. Excludes faults and startup.")
+
+
 def assemble(identity, spec):
-    b = Frame(identity)
+    b = Frame(identity) if spec.audio_in or spec.audio_out else ControlFrame(identity)
     surface(b, spec)
-    conversion(b, spec)
+    if spec.audio_in or spec.audio_out:
+        conversion(b, spec)
     scan = []
     for c in b.controls:
         p, n = c["id"][0], c["id"][1:]

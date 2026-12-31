@@ -39,6 +39,11 @@ def record(i, studies=STUDIES):
     blocks = {x["id"]:x for x in b.blocks}
     blocks["send"]["topology"] = "Local unity feedback and 1.5 kΩ per tip"
     blocks["clock"]["behavior"] = " · ".join(active)
+    control_only = not (spec.audio_in or spec.audio_out)
+    if control_only:
+        route = "\n".join(line for line in route.splitlines() if not line.startswith(("AC ", "GP4 ")))
+        blocks["path"]["topology"]="Dedicated DC dividers, protected ADC pins and separate buffered sends"
+        blocks["clock"]["purpose"]="Timestamp and commit control events"
     data = API["expand"](b.plan,{a["id"]:a["board"] for a in b.blocks},k+".csv")
     pop = data["population"]
     window, hop, batch, sample, cap, live = spec.work
@@ -67,6 +72,11 @@ def record(i, studies=STUDIES):
         impedance="≤100 Ω sources and ≥100 kΩ loads. Buffered controls. Calibrate at the intended load.",
         depth_with_cable="10 mm shoulder + 12 mm stack + 21.3 mm rear + 15 mm ribbon bend. Verify 58.3 mm and strain relief.",
         processing="RP2354B 120 MHz, 46,875 frames/s, stereo 24-bit I²S, 16-frame DMA, binary32 math and uint32 phases. SWD at target level. No firmware.")
+    if control_only:
+        states.update(startup="Zero GPIO and duty. Wait 150 ms for power and completed scans. Arm on qualified low.",
+            processing="RP2354B 120 MHz. Timer ticks at 46,875 Hz, 16-tick service, 1 kHz ADC and 8 kHz events. Binary32, uint32 phases. No codec or firmware.",
+            clipping="Clamp commands to 0…5 V, inhibit on invalid scans, nonfinite state or queue overflow.",
+            recovery="Clear queued commands and outputs on missed service. Restart after qualified low and valid scans.")
     row=dict(version=1,scope="proposal",key=k,family=i["family"],delta=i["delta"],hold=True,tests="NOT RUN",
              patch=spec.question+" "+spec.patch+" "+task,controls=b.controls,supplemental=[],behavior=states,analysis=k+".md",
              diagram=dict(drawing=k+".md",blocks=b.blocks,edges=b.edges),
