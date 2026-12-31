@@ -7,7 +7,7 @@ from .hardware import Quantizer
 LABEL = {"kSCALEA": "SCALE A", "kSCALEB": "SCALE B", "bDEG1": "1ST", "bDEG2": "2ND", "bDEG3": "3RD",
          "bDEG4": "5TH", "bDEG5": "6TH", "bDEG6": "4TH", "bDEG7": "7TH"}
 WHY = {"kSCALEA": "A space makes the letter readable", "kSCALEB": "A space makes the letter readable"}
-STATES = {"tMINOR": ["MINOR", "MAJOR"], "tSEVEN": ["FIVE", "SEVEN"], "tSLIDE": ["STEP", "SLIDE"]}
+STATES = {"tMINOR": ["MINOR", "MAJOR"], "tSEVEN": ["SEVEN", "FIVE"], "tSLIDE": ["SLIDE", "STEP"]}
 ROOTS = ["C", "", "D", "", "E", "F", "", "G", "", "A", "", "B"]
 
 # id: (function, range, what an unused or untouched control does)

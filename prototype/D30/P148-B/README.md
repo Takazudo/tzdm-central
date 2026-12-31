@@ -36,7 +36,7 @@ Width: Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 ## Same parts on both fronts
 
-Circuit digest `94661ceaf0e0025ad0d883a57c73fce335c12d2fcfda052da75d8bebc5ef15aa`. Positions are x, y in mm from the upper left.
+Circuit digest `a38ac52cb411d982287ab639fb419c749d13bff3fd193101aa7740d20c01687a`. Positions are x, y in mm from the upper left.
 
 | ID | Printed | Compact | Play |
 | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ Circuit digest `94661ceaf0e0025ad0d883a57c73fce335c12d2fcfda052da75d8bebc5ef15aa
 | iIN | IN | 7, 108 | 7, 107 |
 | oOUT | OUT | 25.25, 108 | 42.98, 107 |
 | oMOVE | MOVE | 43.5, 108 | 78.96, 107 |
-| tSEVEN | SEVEN / FIVE / SEVEN | 44.6, 84 | 40, 22 |
+| tSEVEN | SEVEN / SEVEN / FIVE | 44.6, 84 | 40, 22 |
 | bDEG6 | 4TH | 29, 40 | 37.2, 45 |
 | bDEG7 | 7TH | 9.6, 82 | 64.8, 66 |
 
@@ -65,8 +65,8 @@ Found / needed, in mm.
 | centre | bDEG1 / label mask · 3.4 / 0.05 | bDEG2 / label mask · 6.0 / 0.05 |
 | drape | kROOT / oOUT · 13.291202 / 0.1 | bDEG1 / iIN · 30.082356 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | tSEVEN FIVE / tSEVEN SEVEN · 0.6845 / 0.05 | tSEVEN FIVE / tSEVEN SEVEN · 0.6845 / 0.05 |
-| legend | tSEVEN FIVE / tSEVEN · 0.0999 / 0.05 | tSEVEN FIVE / tSEVEN · 0.0999 / 0.05 |
+| label | tSEVEN SEVEN / tSEVEN SEVEN · 0.62675 / 0.05 | tSEVEN SEVEN / tSEVEN SEVEN · 0.62675 / 0.05 |
+| legend | tSEVEN SEVEN / tSEVEN · 0.0999 / 0.05 | tSEVEN SEVEN / tSEVEN · 0.0999 / 0.05 |
 | motion | bDEG6 / sAMOUNT · 6.25 / 0.1 | bDEG7 / sAMOUNT · 5.468991 / 0.1 |
 | plug | iIN / oOUT · 8.25 / 0.1 | iIN / oOUT · 25.98 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |

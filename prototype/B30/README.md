@@ -135,7 +135,7 @@ Numbers are drawn / fitted. A test point stands for one pin of a fitted part tha
 - **Pitch input of the 16 bit converter** (in). 0.1 % resistors move the pitch into 0 to 5 V. The last pair keeps the converter from kicking the amplifier.
 - **Pitch output** (out). Converter, filter, scaling with 0.1 % resistors, and the driver that senses the plug.
 - **MOVE output** (move). A pulse for every new note. The reference sets its height, not a logic pin.
-- **SLIDE switch** (own). One contact, two resistors. The switch changes how the slow part moves, STEP or SLIDE.
+- **SLIDE switch** (own). One contact, two resistors. The switch changes how the slow part moves, SLIDE (up, open) or STEP.
 
 ## What is missing
 

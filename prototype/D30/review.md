@@ -1,7 +1,8 @@
 # What the pictures showed · D30
 
 I drew all 30 fronts, turned the bare and plugged SVGs into images in headless Chromium and looked at each pair. This is
-the author's own look. The independent review is still open. Nothing was printed, cut or touched.
+the author's own look. A second reader then found two switches with their words in the
+wrong order, see P148-B. Nothing was printed, cut or touched.
 
 ## Changed after looking or measuring
 
@@ -17,7 +18,7 @@ the author's own look. The independent review is still open. Nothing was printed
 
 Three things stay as they are. A finger on KEEP covers the number it stands on, so read the number above or below it.
 On column fronts every cable hangs in front of the plugs below it. And a switch prints its name above its upper state,
-so MINOR reads twice.
+so MINOR reads twice. The upper state always has the name of the switch.
 
 ## P146-Core
 
@@ -62,8 +63,8 @@ hand that fades. On Play the four jacks have 24 mm each, more than needed. The w
 
 ## P148-B
 
-Eight dials, a fader and a switch on 10 HP: the fullest front. The dials still read in pairs. The switch says SEVEN,
-FIVE, SEVEN from top to bottom. The first word is the name. On Play the seven dials are a clear zigzag.
+Eight dials, a fader and a switch on 10 HP: the fullest front. The dials still read in pairs. SEVEN is up
+and FIVE is down. In the first drawing they were the other way round, with the name above the wrong state. On Play the seven dials are a clear zigzag.
 
 ## P149-Core
 

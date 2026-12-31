@@ -74,7 +74,7 @@ every 1 ms:
 * **Changed scale or root.** If the sounding note is still allowed, it stays, even if IN is now nearer to another one by less than the hysteresis. If it is no longer allowed, the nearest allowed note is played with one MOVE.
 * **Limits.** Below 0 V the lowest allowed note plays, above 5 V the highest. OUT never leaves 0…5 V except by a bend or by vibrato.
 * **ROOT** has twelve equal zones without clicks. A zone is left 1.2 % of the travel past its line.
-* **MINOR** is the natural minor scale. The switch is up for MINOR, its contact is open and the pin reads high. FIVE and STEP are also the upper, high positions.
+* **MINOR** is the natural minor scale. The switch is up for MINOR, its contact is open and the pin reads high. SEVEN and SLIDE work the same way. The upper position is always the one with the name of the switch, open and high.
 
 ## Processor
 
@@ -139,13 +139,13 @@ KEEP counts different notes, not MARK pulses. A repeated note only becomes young
 base = nearest equal-tempered note of the scale (+ ROOT)      only this can make a MOVE
 bend = 50 cents × dial (dead zone ±5 % around the click)
 depth = 0 below 3 % of AMOUNT, then 0…1
-SEVEN: if two neighbours come closer than 30 cents, both give way equally
+SEVENq high: seven notes. If two neighbours come closer than 30 cents, both give way equally
 OUT = base + bend × depth, moving at most 1 cent per ms while a note is held
 ```
 
 The bent notes are not used for the choice of the note. If they were, turning a dial could change the melody. A turned dial moves the pitch of the sounding note smoothly and is not a new event.
 
-The five notes are 1, 2, 3, 5 and 6 of the major scale. SEVEN adds 4 and 7, so the five dials keep their notes when the switch is thrown. The panel prints 1ST, 2ND, 3RD, 5TH, 6TH, 4TH, 7TH. A plain number DEG4 would sit beside the fifth and mislead.
+The five notes are 1, 2, 3, 5 and 6 of the major scale. With SEVENq high the scale also has 4 and 7, so the five dials keep their notes when the switch is thrown. The panel prints 1ST, 2ND, 3RD, 5TH, 6TH, 4TH, 7TH. A plain number DEG4 would sit beside the fifth and mislead.
 
 The accuracy of a bend is lower than that of the note: ±2 cents at full bend, from the pot and the processor converter. Bends are set by ear against a second voice. In the click the bend is exactly zero.
 
@@ -187,7 +187,7 @@ once per millisecond: want = nearest note for slow
 
 **Why the jump gate.** Without it a melody step of an octave would pass through the slow filter. The fast part would be a big spike at OUT, and the note would arrive late. The gate is set at 75 cents, more than the vibrato and less than the 100 cents of a semitone.
 
-**SLIDE.** The mean of IN over 160 ms, almost one vibrato period, is compared with the mean 80 and 160 ms earlier. 40 cents in one direction open the glide, a slope under 125 cents per second closes it. While it is open OUT follows IN. The first quarter second is always in steps.
+**SLIDE.** It works while SLIDEq is high, lever up. The mean of IN over 160 ms, almost one vibrato period, is compared with the mean 80 and 160 ms earlier. 40 cents in one direction open the glide, a slope under 125 cents per second closes it. While it is open OUT follows IN. The first quarter second is always in steps.
 
 **Limits to say aloud.** Vibrato wider than ±70 cents is taken for melody. Glides slower than 250 cents per second stay stepped with SLIDE on. A trill of a whole tone is melody, not vibrato.
 

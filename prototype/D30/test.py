@@ -89,7 +89,7 @@ class Delivered(unittest.TestCase):
     def test_same_words_everywhere(self):
         for c, _, _, intent in layouts():
             states = {k["id"]: k["states"] for k in c["controls"]}
-            self.assertEqual(states.get("tMINOR", ["MINOR", "MAJOR"]), ["MINOR", "MAJOR"])
+            self.assertTrue(all(s[0] == k[1:] for k, s in states.items() if s), states)
             self.assertEqual(intent["sectors"]["zones"].get("kROOT", ROOTS), ROOTS)
             self.assertEqual(len(ROOTS), 12)
 

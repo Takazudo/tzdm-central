@@ -36,7 +36,7 @@ Width: Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 ## Same parts on both fronts
 
-Circuit digest `121ae38c46c364353fa29f534d20f3a5ae946b0f7601f619022d67737895a715`. Positions are x, y in mm from the upper left.
+Circuit digest `0856147f9c39549bc2e69312b9af8d7999ce089c05015138e3e945bf573dc530`. Positions are x, y in mm from the upper left.
 
 | ID | Printed | Compact | Play |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Circuit digest `121ae38c46c364353fa29f534d20f3a5ae946b0f7601f619022d67737895a715
 | oOUT | OUT | 5.6, 45.8 | 16.973, 107 |
 | oMOVE | MOVE | 5.6, 72.6 | 28.347, 107 |
 | oWARP | WARP | 5.6, 109 | 39.72, 107 |
-| tSLIDE | SLIDE / STEP / SLIDE | 30, 102 | 27.8, 66 |
+| tSLIDE | SLIDE / SLIDE / STEP | 30, 102 | 27.8, 66 |
 
 ## Tightest distances
 

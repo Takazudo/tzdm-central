@@ -23,7 +23,7 @@ where Play may be worth its width: P149 for thick fingers, and P147-B.
 * **SCALE A and SCALE B**: PH phrygian, MI minor, DO dorian, m5 minor pentatonic, M5 major pentatonic, MX mixolydian,
   MA major, LY lydian. From dark to bright.
 * **KEEP** on P147 counts notes, 1 to 12. On P150 it is an amount and has no numbers.
-* **MINOR** is up, MAJOR is down, on every front.
+* **MINOR** is up, MAJOR is down, on every front. In the same way SEVEN and SLIDE are up, FIVE and STEP are down.
 * On P148 the names are the degrees, 1ST to 7TH. Every dial has a click at zero.
 
 ## Parts and limits

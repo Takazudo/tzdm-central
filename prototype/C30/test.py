@@ -1,4 +1,5 @@
 """Offline checks of the note decisions, the sums and the generated files. No hardware."""
+import csv
 from copy import deepcopy
 from fractions import Fraction
 from itertools import permutations, product
@@ -348,6 +349,21 @@ class Vibrato(unittest.TestCase):
         self.assertEqual(pulses([m for _, _, m in keeper(lambda t: 2400 + 30 * sin(2 * pi * 6 * t), 2, slide=True)]), [])
         jump = keeper(lambda t: 2400 if t < .5 else 3600, 1, slide=True)
         self.assertEqual(len(pulses([m for _, _, m in jump])), 1)
+
+
+class Switches(unittest.TestCase):
+    def test_name_stands_at_its_own_state(self):
+        """The panel prints name, upper state, lever, lower state. Up is the open contact, read as high."""
+        found = set()
+        for c in decode((ROOT / "records.json").read_text(encoding="utf-8")):
+            with (ROOT / c["population"]["csv"]).open(encoding="utf-8", newline="") as f:
+                contacts = {row["terminals"] for row in csv.DictReader(f)}
+            for k in c["controls"]:
+                if k["states"]:
+                    found.add(k["id"])
+                    self.assertEqual(k["states"][0], k["label"], (c["key"], k["id"]))
+                    self.assertIn(f"2 {k['label']}c, 1 GND, 3 open", contacts)
+        self.assertEqual(found, {"tMINOR", "tSEVEN", "tSLIDE"})
 
 
 class Sums(unittest.TestCase):

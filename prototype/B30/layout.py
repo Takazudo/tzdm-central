@@ -424,7 +424,7 @@ def own_p150(v, pop):
     if v == "A":
         return [signed(T.Tile("own", "K-CV input", 22, 20, pop, LIFTED), pop, "KCV")]
     if v == "B":
-        tile = T.Tile("own", "SLIDE switch", 16, 8, pop, "One contact, two resistors. The switch changes how the slow part moves, STEP or SLIDE.")
+        tile = T.Tile("own", "SLIDE switch", 16, 8, pop, "One contact, two resistors. The switch changes how the slow part moves, SLIDE (up, open) or STEP.")
         lever(tile, pop, "SLIDE", plug_of(pop, "SLIDEq"))
         return [tile]
     tile = T.Tile("own", "SPLIT and KEEP faders", 20, 12, pop, "SPLIT sets how slow counts as pitch, KEEP how much of the rest comes back.")
