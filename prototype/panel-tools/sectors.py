@@ -226,7 +226,17 @@ def apply(panel, ink, metal, marks, spec=None):
         band = field.buffer(.35)
         rounded = contours.intersection(field.buffer(1)).buffer(-.08).buffer(.08)
         legends = [art.text(x, y, text, size) for _, x, y, text, size in art.labels(panel)]
-        result = unary_union([contours.difference(band), rounded.intersection(band), marks, *legends])
+        lines = [contours.difference(band), rounded.intersection(band)]
+        # One flat union keeps the bytes of the committed STEP drawings.
+        result = unary_union([*lines, marks, *legends])
+        lines = unary_union(lines)
+        for _ in range(4 if "zones" in spec else 0):
+            result = unary_union([lines, marks, *legends])
+            rest = art.thin(result)
+            if not rest:
+                break
+            # A field that just touches a contour leaves a sliver. Only contour ink is removed here.
+            lines = lines.difference(unary_union(rest).buffer(.03)).buffer(0)
     elif spec and ("bank" in spec or spec.get("control") == "kSPAN"):
         field = marks.buffer(.7 if spec.get("control") == "kSPAN" else .55)
         contours = ink.difference(field)
@@ -236,7 +246,8 @@ def apply(panel, ink, metal, marks, spec=None):
     else:
         result = limit_ink(panel, ink, marks)
     require(result.is_valid and not art.thin(result), "invalid sector ink or feature below 0.15 mm")
-    require(box(.6, .6, panel.w-.6, panel.h-.6).covers(result)
+    # 40.3 - 0.6 is 39.699999999999996 in floating point, the contours end at 39.7.
+    require(box(.6, .6, panel.w-.6, panel.h-.6).buffer(1e-6).covers(result)
             and metal.buffer(-.2).covers(result), "sector ink at edge or cut")
     printed = result.buffer(.001)
     require(printed.covers(marks), "missing sector numeral ink")
