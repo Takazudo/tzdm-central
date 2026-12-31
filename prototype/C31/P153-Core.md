@@ -31,7 +31,7 @@ List every three-note voicing of the chord between 0 and 7 V that spans a tenth 
 | iCHORD | input | patch | Set the chord root, rounded to the scale. The octave is ignored | 0…5 V, 1 V/oct | 0 V | 1 MΩ | — | frontiCHORD.panel |
 | iTRIG | input | patch | Move to the chord at each rising edge. Empty, a new chord moves by itself | 0…5 V, high above 1.83 V, low below 1.33 V | PLUGtn, a sense line that reads low while the jack is empty | 100 kΩ | — | frontiTRIG.panel |
 | kROOT | continuous | setup | Choose the note that the scale starts on | 12 zones C…B | Stays where it is left, clockwise increases | Buffered track | — | frontkROOT.panel |
-| tMINOR | two-state toggle | setup | Change the scale between major and natural minor | MAJ or MIN | Up is MAJ | 10 kΩ to 3V2 | MAJ / MIN | fronttMINOR.panel |
+| tMINOR | two-state toggle | setup | Change the scale between major and natural minor | MINOR or MAJOR | Up is MINOR | 10 kΩ to 3V2 | MINOR / MAJOR | fronttMINOR.panel |
 | sREACH | unipolar fader | live | Let voices jump further so that the lowest voice can take the root | 2…10 semitones | Stays where it is left, up increases | Buffered track | Integral red lamp, brighter as the fader goes up | frontsREACH.panel |
 | oV1 | output | patch | Lowest voice | 1.83…3.25 V, 1 V/oct | Always driven | 100 kΩ or more, up to 10 nF | — | frontoV1.panel |
 | oV2 | output | patch | Middle voice | 2.42…3.58 V, 1 V/oct | Always driven | 100 kΩ or more, up to 10 nF | — | frontoV2.panel |

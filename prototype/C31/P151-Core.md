@@ -30,7 +30,7 @@ Round IN to the scale. Take the second and fourth scale note above it. Each bord
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | sSPREAD | unipolar fader | live | Open the chord by one octave jump of one voice at a time | 5 zones, close to open | Stays where it is left, up increases | Buffered track | Integral red lamp, brighter as the fader goes up | frontsSPREAD.panel |
 | kROOT | continuous | setup | Choose the note that the scale starts on | 12 zones C…B | Stays where it is left, clockwise increases | Buffered track | — | frontkROOT.panel |
-| tMINOR | two-state toggle | setup | Change the scale between major and natural minor | MAJ or MIN | Up is MAJ | 10 kΩ to 3V2 | MAJ / MIN | fronttMINOR.panel |
+| tMINOR | two-state toggle | setup | Change the scale between major and natural minor | MINOR or MAJOR | Up is MINOR | 10 kΩ to 3V2 | MINOR / MAJOR | fronttMINOR.panel |
 | iIN | input | patch | Set the chord root, rounded to the scale | 0…5 V, 1 V/oct | 0 V | 1 MΩ | — | frontiIN.panel |
 | iTRIG | input | patch | Take a new chord at each rising edge. Empty, the chord follows IN | 0…5 V, high above 1.83 V, low below 1.33 V | PLUGtn, a sense line that reads low while the jack is empty | 100 kΩ | — | frontiTRIG.panel |
 | oONE | output | patch | Root of the chord. SPREAD never moves it | 0…5.08 V, 1 V/oct | Always driven | 100 kΩ or more, up to 10 nF | — | frontoONE.panel |

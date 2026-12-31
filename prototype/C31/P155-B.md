@@ -30,7 +30,7 @@ LEAD is rounded to the scale and goes first. TWO is the scale note nearest to MA
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | sSWEET | unipolar fader | live | Allow fewer intervals between the two voices | 5 zones, any note to fifths and octaves | Stays where it is left, up increases | Buffered track | Integral red lamp, brighter as the fader goes up | frontsSWEET.panel |
 | kROOT | continuous | setup | Choose the note that the scale starts on | 12 zones C…B | Stays where it is left, clockwise increases | Buffered track | — | frontkROOT.panel |
-| tMINOR | two-state toggle | setup | Change the scale between major and natural minor | MAJ or MIN | Up is MAJ | 10 kΩ to 3V2 | MAJ / MIN | fronttMINOR.panel |
+| tMINOR | two-state toggle | setup | Change the scale between major and natural minor | MINOR or MAJOR | Up is MINOR | 10 kΩ to 3V2 | MINOR / MAJOR | fronttMINOR.panel |
 | iLEAD | input | patch | First voice, rounded to the scale | 0…5 V, 1 V/oct | 0 V | 1 MΩ | — | frontiLEAD.panel |
 | iMATE | input | patch | Second voice before it is matched | 0…5 V, 1 V/oct | 0 V | 1 MΩ | — | frontiMATE.panel |
 | oONE | output | patch | First voice in the scale | 0…5.08 V, 1 V/oct | Always driven | 100 kΩ or more, up to 10 nF | — | frontoONE.panel |

@@ -1,9 +1,9 @@
 """Function, range and priority of every control. Labels are the source IDs without their first letter."""
 
-LEGENDS = {"MINOR": ["MAJ", "MIN"], "BELOW": ["ABOVE", "BELOW"]}
+LEGENDS = {"MINOR": ["MINOR", "MAJOR"], "BELOW": ["ABOVE", "BELOW"]}
 GATE = "0…5 V, high above 1.83 V, low below 1.33 V"
 ROOT = ("Choose the note that the scale starts on", "12 zones C…B", "setup")
-MINOR = ("Change the scale between major and natural minor", "MAJ or MIN", "setup")
+MINOR = ("Change the scale between major and natural minor", "MINOR or MAJOR", "setup")
 
 CONTROLS = {
     "P151": {

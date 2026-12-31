@@ -1,6 +1,6 @@
 # Five chord quantizers
 
-Five ways to make notes belong together. All of them take 1 V/oct and give 1 V/oct, and all have ROOT and a MAJ/MIN switch. They differ in what the hand does:
+Five ways to make notes belong together. All of them take 1 V/oct and give 1 V/oct, and all have ROOT and a MINOR/MAJOR switch. They differ in what the hand does:
 
 | Study | One sentence |
 | --- | --- |

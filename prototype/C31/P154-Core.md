@@ -32,7 +32,7 @@ Round IN to the scale and count scale steps from there. A third is therefore maj
 | sADD2 | unipolar fader | live | Set the scale steps from the root to V2 | 10 zones, 0…9 steps | Stays where it is left, up increases | Buffered track | Integral red lamp, brighter as the fader goes up | frontsADD2.panel |
 | sADD3 | unipolar fader | live | Set the scale steps from the root to V3 | 10 zones, 0…9 steps | Stays where it is left, up increases | Buffered track | Integral red lamp, brighter as the fader goes up | frontsADD3.panel |
 | kROOT | continuous | setup | Choose the note that the scale starts on | 12 zones C…B | Stays where it is left, clockwise increases | Buffered track | — | frontkROOT.panel |
-| tMINOR | two-state toggle | setup | Change the scale between major and natural minor | MAJ or MIN | Up is MAJ | 10 kΩ to 3V2 | MAJ / MIN | fronttMINOR.panel |
+| tMINOR | two-state toggle | setup | Change the scale between major and natural minor | MINOR or MAJOR | Up is MINOR | 10 kΩ to 3V2 | MINOR / MAJOR | fronttMINOR.panel |
 | iIN | input | patch | Set the root note, rounded to the scale | 0…5 V, 1 V/oct | 0 V | 1 MΩ | — | frontiIN.panel |
 | oROOTV | output | patch | The root note itself | 0…8 V, 1 V/oct | Always driven | 100 kΩ or more, up to 10 nF | — | frontoROOTV.panel |
 | oV1 | output | patch | Root plus ADD1 scale steps | 0…8 V, 1 V/oct | Always driven | 100 kΩ or more, up to 10 nF | — | frontoV1.panel |

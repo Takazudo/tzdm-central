@@ -30,7 +30,7 @@ Every scale note has a price in semitones that is added to its distance. Chord n
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | sSTRICT | unipolar fader | live | Pull the melody harder towards the chord | Scale, chord plus ninth, chord only | Stays where it is left, up increases | Buffered track | Integral red lamp, brighter as the fader goes up | frontsSTRICT.panel |
 | kROOT | continuous | setup | Choose the note that the scale starts on | 12 zones C…B | Stays where it is left, clockwise increases | Buffered track | — | frontkROOT.panel |
-| tMINOR | two-state toggle | setup | Change the scale between major and natural minor | MAJ or MIN | Up is MAJ | 10 kΩ to 3V2 | MAJ / MIN | fronttMINOR.panel |
+| tMINOR | two-state toggle | setup | Change the scale between major and natural minor | MINOR or MAJOR | Up is MINOR | 10 kΩ to 3V2 | MINOR / MAJOR | fronttMINOR.panel |
 | iNOTE | input | patch | Melody before it is pulled | 0…5 V, 1 V/oct | 0 V | 1 MΩ | — | frontiNOTE.panel |
 | iCHORD | input | patch | Set the chord root, rounded to the scale | 0…5 V, 1 V/oct | 0 V | 1 MΩ | — | frontiCHORD.panel |
 | oOUT | output | patch | Melody after the pull | 0…5.25 V, 1 V/oct | Always driven | 100 kΩ or more, up to 10 nF | — | frontoOUT.panel |
