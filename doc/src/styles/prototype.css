@@ -148,3 +148,23 @@
   overflow-wrap: anywhere;
   text-decoration: underline;
 }
+
+.proto-view .pt-pcb {
+  display: grid;
+  gap: .625rem;
+  margin-bottom: 1rem;
+  border-block: 1px solid var(--pt-line);
+  padding-block: .75rem;
+}
+.proto-view .pt-pcb .pt-hold { margin: 0; }
+.proto-view .pt-pcb :is(button, a) { min-height: 44px; display: inline-flex; align-items: center; }
+.proto-view .pt-pcb iframe {
+  display: block;
+  width: 100%;
+  height: clamp(40rem, 78dvh, 54rem);
+  border: 0;
+}
+/* Keep room for the drawing below wrapped 44px touch controls. */
+@media (pointer: coarse) {
+  .proto-view .pt-pcb iframe { min-height: 50rem; }
+}
