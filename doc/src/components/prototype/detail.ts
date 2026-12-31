@@ -81,6 +81,13 @@ export async function showDetail(target: HTMLElement, item: Choice, query: URLSe
     const gesture = repeatsPatch ? row.gesture.slice(row.patch.length).trim() : row.gesture;
     if (gesture) target.append(p(gesture));
     if (design.selection_reason !== row.recommendation) target.append(p(design.selection_reason));
+    // Keep the source procedure intact in JSON. Refer back to the visible
+    // patch when the proposed test repeats it before additional instructions.
+    const experiment = { ...circuit.experiment };
+    const procedure = experiment.procedure;
+    if (procedure === row.patch || procedure?.startsWith(row.patch + " ")) {
+      experiment.procedure = "Use the patch above." + procedure.slice(row.patch.length);
+    }
     const guide = notes.filter(note => !note.endsWith(row.recommendation) && !(repeatsPatch && note === row.gesture));
     target.append(el("p", "", el("strong", "", "When to choose it · "), row.recommendation),
       fold("Playing guide", ...guide.map(p), p("Try to disprove the choice · " + design.reject_test)),
@@ -91,7 +98,7 @@ export async function showDetail(target: HTMLElement, item: Choice, query: URLSe
       fold("Architecture and behavior", ...blocks.map(b => el("div", "pt-block",
         el("strong", "", b.id + " · " + b.board + " · " + b.purpose), p(b.behavior), p(b.topology))),
         el("h3", "", "Signal paths"), ...edges.map(e => p(e.output + " → " + e.input + " · " + e.signal)),
-        facts(circuit.behavior), el("h3", "", "Proposed test · NOT RUN"), facts(circuit.experiment)),
+        facts(circuit.behavior), el("h3", "", "Proposed test · NOT RUN"), facts(experiment)),
       p(row.fitted + " proposed fitted parts · " + row.open_lines + " lines with open questions"),
       parts(detail, query));
   } catch {
