@@ -5,7 +5,7 @@ STUDIES = {
              "Both levers stand together at the top, so one hand sets the height and the bend of a stair. The jacks cross over below: inputs left, outputs right.",
              "STEPS and ROUND stand at the two edges, one for each hand, with OFFSET between them for a third finger. All jacks lie in one row at the foot.",
              "The numbers beside STEPS count stairs. The lamps show the lever positions, not the stair in play. Watch EDGE for that."),
-    "P167": ("Fuzzy Borders",
+    "P167": ("Fuzzy Note",
              "One column of jacks, the answer below the question. FUZZ stands above ROOT because it moves all the time and the key does not.",
              "FUZZ stands right above OUT, with LOWER to its left and UPPER to its right. The three jacks show the decision. Key and scale keep to the other side.",
              "The lamp follows FUZZ. Which note won is seen at UPPER and LOWER only. The marks around ROOT stand in the middle of their zones."),

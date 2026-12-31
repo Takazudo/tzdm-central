@@ -7,9 +7,9 @@ Bold is the choice. Grip gives the closest two hands or plugs, actual / required
 | [P166-Core](P166-Core/README.md) | Rounded Stairs | 7 | **6** | 11 | sROUND / sSTEPS · 2.00 / 0.1 | iS-CV / oOUT · 4.83 / 0.1 |
 | [P166-A](P166-A/README.md) | Rounded Stairs | 8 | **6** | 11 | sROUND / sSTEPS · 2.00 / 0.1 | iCLK / iS-CV · 1.12 / 0.1 |
 | [P166-B](P166-B/README.md) | Rounded Stairs | 8 | **6** | 11 | sROUND / sSTEPS · 2.00 / 0.1 | iIN / iS-CV · 1.12 / 0.1 |
-| [P167-Core](P167-Core/README.md) | Fuzzy Borders | 8 | **6** | 11 | kROOT / oOUT · 2.22 / 0.1 | iIN / iTRIG · 1.12 / 0.1 |
-| [P167-A](P167-A/README.md) | Fuzzy Borders | 9 | **6** | 13 | kROOT / oOUT · 2.22 / 0.1 | iF-CV / iTRIG · 0.93 / 0.1 |
-| [P167-B](P167-B/README.md) | Fuzzy Borders | 9 | **6** | 11 | sFUZZ / tFAIR · 0.20 / 0.1 | iIN / iTRIG · 1.12 / 0.1 |
+| [P167-Core](P167-Core/README.md) | Fuzzy Note | 8 | **6** | 11 | kROOT / oOUT · 2.22 / 0.1 | iIN / iTRIG · 1.12 / 0.1 |
+| [P167-A](P167-A/README.md) | Fuzzy Note | 9 | **6** | 13 | kROOT / oOUT · 2.22 / 0.1 | iF-CV / iTRIG · 0.93 / 0.1 |
+| [P167-B](P167-B/README.md) | Fuzzy Note | 9 | **6** | 11 | sFUZZ / tFAIR · 0.20 / 0.1 | iIN / iTRIG · 1.12 / 0.1 |
 | [P168-Core](P168-Core/README.md) | Rung Gates | 10 | **7** | 12 | sBOTTOM / sTOP · 0.50 / 0.1 | sBOTTOM / sTOP · 3.00 / 0.1 |
 | [P168-A](P168-A/README.md) | Rung Gates | 11 | **7** | 12 | sBOTTOM / sTOP · 0.50 / 0.1 | kHYST / tDOT · 1.21 / 0.1 |
 | [P168-B](P168-B/README.md) | Rung Gates | 11 | **7** | 12 | sBOTTOM / sTOP · 0.50 / 0.1 | sBOTTOM / sTOP · 3.00 / 0.1 |

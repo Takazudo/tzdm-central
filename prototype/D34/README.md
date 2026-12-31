@@ -5,7 +5,7 @@ Two fronts for each of the fifteen versions in [C34](../C34/README.md). **Physic
 | Study | On the narrow front | On the wide front |
 | --- | --- | --- |
 | P166 Rounded Stairs, 6 and 11 HP | One hand holds height and bend of a stair | One lever for each hand, the knob between them |
-| P167 Fuzzy Borders, 6 and 11 or 13 HP | A column of questions and answers | The three outputs stand under FUZZ like a scale |
+| P167 Fuzzy Note, 6 and 11 or 13 HP | A column of questions and answers | The three outputs stand under FUZZ like a scale |
 | P168 Rung Gates, 7 and 12 HP | The ladder stands in one column | The gates climb like stairs, no lead hides another |
 | P169 Decibel Steps, 6 and 11 HP | A strip in the order of use | A free lever for wide throws |
 | P170 Scale Sweep, 7 and 12 HP | Two fingers side by side | One hand per lever, the key in the middle |

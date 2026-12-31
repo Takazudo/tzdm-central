@@ -9,6 +9,10 @@ from .build import CIRCUITS, HERE, front_parts
 from .fronts import ZONES, adapter, arrange, evidence
 
 
+REGISTER = HERE.parent / "shared/instruments.jsonl"
+NAMES = {r["id"]: r["name"] for r in map(json.loads, REGISTER.read_text().splitlines()) if "name" in r}
+
+
 def legends(path):
     view = ElementTree.parse(path)
     require(not view.find(".//*[@id='cable-warning']").text, f"{path}: a lead hides a name")
@@ -21,6 +25,7 @@ def check(c, row):
     evidence.verify(HERE, c, row)
     history = json.loads((HERE / row["width_history"]).read_text())
     notes = (HERE / row["comparison"]).read_text()
+    require(notes.startswith(f"# {key} {NAMES[key[:4]]}: "), key + " title")
     for layout in row["layouts"]:
         hp, points, intent = arrange(key, layout["id"] == "Play")
         require((layout["hp"], layout["parts"], history[layout["id"]]) == (hp, points, intent), key + " old drawing")

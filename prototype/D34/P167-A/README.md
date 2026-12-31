@@ -1,4 +1,4 @@
-# P167-A Fuzzy Borders: 6 or 13 HP
+# P167-A Fuzzy Note: 6 or 13 HP
 
 **Drawing only. Paper, fit, hand and hardware tests are NOT RUN.**
 

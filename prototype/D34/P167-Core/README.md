@@ -1,4 +1,4 @@
-# P167-Core Fuzzy Borders: 6 or 11 HP
+# P167-Core Fuzzy Note: 6 or 11 HP
 
 **Drawing only. Paper, fit, hand and hardware tests are NOT RUN.**
 
