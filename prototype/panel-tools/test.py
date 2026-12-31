@@ -407,6 +407,39 @@ def remainder():
     print("PASS Remainder 25 STEP marks, 13/14/24 HP, three views, unchanged cuts and invalid intents")
 
 
+def zones():
+    notes = ["C", "", "D", "", "E", "F", "", "G", "", "A", "", "B"]
+    spec = dict(zones=dict(kROOT=notes, sSPARSE=["12", "7", "5", "3", "2", "1"]), provisional=True)
+    c, _ = fixture(dict(catalog()[1]["P142-Core"], controls=["iNOTE", "kROOT", "sSPARSE", "oOUT"]))
+    c["supplemental"][0]["label"] = "LED"
+    dial, fader = c["controls"][1:3]
+    dial["range"], fader["range"] = "12 zones C…B", "6 zones, 12 to 1 notes"
+    for line in c["population"]["lines"]:
+        if "kROOT" in line["controls"]:
+            line["mpn"] = "PTV09A-4025F-B104"
+    positions = [("iNOTE", 8, 109), ("kROOT", 15, 60), ("sSPARSE", 36, 60), ("oOUT", 40, 109), ("extra-status", 25, 25)]
+    pts = [dict(control=k, x=x, y=y, rotation=0, group="test") for k, x, y in positions]
+    plain = dict(signal=[["iNOTE", "kROOT", "sSPARSE", "oOUT"]], pairs=[], offsets=[], faders=adapter.tracks(pts))
+    panel, _, rings = marked_views(c, 10, pts, plain, spec)
+    for label, angle in (("C", -140+140/12), ("B", 140-140/12)):
+        assert outlines(art._path(art.text(*art.polar(panel["kROOT"], 8.75, angle), label, 2.4))) <= rings
+    for label, y in (("12", 72.5), ("1", 47.5)):
+        assert outlines(art._path(art.text(39.9, y, label, 2.4, anchor="start"))) <= rings
+    intent = dict(plain, sectors=spec)
+    for change in (dict(provisional=False), dict(count=12), dict(zones={}), dict(zones=dict(kROOT=["C"])),
+                   dict(zones=dict(kROOT=[""]*12)), dict(zones=dict(kROOT=["C", "Long"]))):
+        reject("sectors", lambda: adapter.build(c, 10, pts, dict(plain, sectors=spec | change)))
+    reject("must say 11 zones", lambda: adapter.build(c, 10, pts, dict(plain, sectors=dict(spec, zones=dict(kROOT=notes[1:])))))
+    for ref in ("iNOTE", "kGONE"):
+        reject("plain dial or fader", lambda: adapter.build(c, 10, pts, dict(plain, sectors=dict(spec, zones={ref: notes}))))
+    reject("sector-label", lambda: rendering.render(c, 10, pts, dict(intent, offsets=[dict(control="kROOT", dx=0, dy=-8.75)])))
+    dial["range"] = "24 zones"
+    reject("sector-spacing", lambda: rendering.render(c, 10, pts, dict(plain, sectors=dict(spec, zones=dict(kROOT=notes*2)))))
+    dial["centre_zero"] = True
+    reject("plain dial or fader", lambda: adapter.build(c, 10, pts, intent))
+    print("PASS zone marks on a dial and a fader, three views, unchanged cuts and invalid intents")
+
+
 def pair(root):
     c, design, _, _, _ = example()
     design["circuit_sha256"] = digest(c)
@@ -474,5 +507,6 @@ if __name__ == "__main__":
     needlework()
     bookends()
     remainder()
+    zones()
     joined()
     import_module("prototype.panel-tools.width_test").run()

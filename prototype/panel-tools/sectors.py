@@ -1,7 +1,8 @@
-"""Opt-in Relay LIMIT, Needlework REP, Bookends SPAN and Remainder STEP proofs."""
+"""Opt-in Relay LIMIT, Needlework REP, Bookends SPAN and Remainder STEP proofs, and zone marks for any control."""
 from itertools import combinations
 from typing import Literal, TypedDict
 
+from shapely.affinity import rotate
 from shapely.geometry import Point, box
 from shapely.ops import unary_union
 
@@ -35,11 +36,26 @@ class Span(TypedDict):
     provisional: Literal[True]
 
 
+ARC, STROKE = 280, 30       # nominal dial angle and fader travel, shared equally by the zones
+
+
+def zone_labels(dials):
+    require(isinstance(dials, dict) and dials, "sectors: zones need a control")
+    for ref, labels in dials.items():
+        require(isinstance(ref, str) and isinstance(labels, list) and 2 <= len(labels) <= 24
+                and all(isinstance(t, str) and len(t) <= 3 and t == t.strip() for t in labels) and any(labels),
+                f"sectors: {ref} needs 2 to 24 labels of up to 3 characters, '' for a tick")
+
+
 def base_study(study):
     """Validate the opt-in separately so the existing closed Study stays closed."""
     if not isinstance(study, dict) or "sectors" not in study:
         return study
     spec = study["sectors"]
+    if isinstance(spec, dict) and "zones" in spec:
+        require(spec.keys() == {"zones", "provisional"} and spec["provisional"] is True, "sectors: zones and provisional")
+        zone_labels(spec["zones"])
+        return {k: v for k, v in study.items() if k != "sectors"}
     schema = Sectors
     if isinstance(spec, dict):
         if "bank" in spec:
@@ -51,6 +67,13 @@ def base_study(study):
 
 
 def check_target(circuit, controls, mpns, spec=None):
+    if spec and "zones" in spec:
+        for ref, labels in spec["zones"].items():
+            c = controls.get(ref)
+            require(c and c["role"] in ("continuous", "unipolar fader") and not c["centre_zero"] and not c["states"],
+                    f"zone marks need a plain dial or fader, not {ref}")
+            require(f"{len(labels)} zones" in c["range"], f"{ref}: the range must say {len(labels)} zones")
+        return
     if spec and spec.get("control") == "kSPAN":
         c = controls.get("kSPAN")
         require(circuit["key"] in ("P122-Core", "P122-A", "P122-B")
@@ -119,6 +142,25 @@ def divisor_marks(panel):
     return pieces
 
 
+def zone_marks(panel, zones):
+    pieces = {}
+    for ref, labels in zones.items():
+        p, count = panel[ref], len(labels)
+        for i, label in enumerate(labels):
+            if p.kind == "window":
+                # Left aligned, so that a two-digit label clears the slider cap.
+                x, y = p.x+3.9, p.y+STROKE*((count-1)/2-i)/count
+                pieces[f"{ref}.{i+1}"] = (art.text(x, y, label, 2.4, anchor="start") if label
+                                          else box(x, y-.175, x+1.4, y+.175))
+                continue
+            turn = ARC*((i+.5)/count-.5)
+            x, y = art.polar(p, PROFILES[p.kind].radius+2.75, turn)
+            mark = (art.text(x, y, label, 2.4) if label else
+                    rotate(box(x-.175, y-.7, x+.175, y+.7), turn, origin=(x, y)))
+            pieces[f"{ref}.{i+1}"] = mark
+    return pieces
+
+
 def limit_marks(panel):
     dial = panel["kLIMIT"]
     require(dial.kind == "knob" and not dial.bipolar and dial.dx == 0 and dial.dy in (None, 7.9),
@@ -128,7 +170,9 @@ def limit_marks(panel):
 
 
 def numerals(panel, report, spec=None):
-    if spec and spec.get("control") == "kSPAN":
+    if spec and "zones" in spec:
+        digits = zone_marks(panel, spec["zones"])
+    elif spec and spec.get("control") == "kSPAN":
         dial = panel["kSPAN"]
         digits = {str(n): art.text(*art.polar(dial, 8.3, (n-4)*280/3), str(n), 2.4) for n in (3, 4, 5)}
     elif spec and spec.get("bank") == "STEP":
@@ -174,7 +218,7 @@ def limit_ink(panel, ink, marks):
 
 def apply(panel, ink, metal, marks, spec=None):
     """Clear local fields and round clipped line ends as in the respective proofs."""
-    if spec and spec.get("bank") == "STEP":
+    if spec and ("zones" in spec or spec.get("bank") == "STEP"):
         # The staggered STEP bank needs the proof's smaller contour field.
         # Restore the original legends after rounding the clipped line ends.
         field = marks.buffer(.45)

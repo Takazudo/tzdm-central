@@ -64,6 +64,19 @@ Create the JSON file named by `design["width_history"]`. Its top-level fields ar
 * Run `ladder` on the selected arrangement. Store the first result in `lower_hp` and the second in `design["rejections"]`. Start with `trials: []` in the history. To test a different narrower arrangement pass the same list of overrides to `ladder` as its fourth argument. Each override contains `hp` and the complete `parts` list. A passing physical screen interrupts the rejection sequence. Investigate it before selecting a wider proposal.
 * See [pair and joined](test.py) for a full disposable pair, including the real plugin loader. The shared checker calls [validate_group](validate.py) after the structural joins. It reads only the supplied group, checks measurements and compares every reviewed SVG byte. Use `python3 prototype/shared/check.py --design D01` with the appropriate group ID once its matching data and circuit validator are present.
 
+### Zone marks for any dial or fader
+
+A control without clicks that has zones can print them. Put the same entry in both layout intents before `diagnose`, `render` and `ladder`, and save it in the width history.
+
+```python
+intent["sectors"] = {"zones": {
+    "kROOT": ["C", "", "D", "", "E", "F", "", "G", "", "A", "", "B"],
+    "sSPARSE": ["12", "7", "5", "3", "2", "1"],
+}, "provisional": True}
+```
+
+Labels run clockwise, or from the bottom of a fader to the top. An empty text prints a tick. Use 2 to 24 zones and labels of up to 3 characters, normally one or two. The control's `range` must say the count, for example `12 zones C…B`. All zones are equally wide: dials share a nominal 280° arc on a ring 2.75 mm outside the knob, and faders share the 30 mm travel. The usual checks apply to neighbouring legends, hardware, cables, screws and edges. If more than 12 zones do not fit, label some of them and print ticks for the rest. The marks show where a zone should be. Travel, pointer, calibration and hysteresis are not measured. The four sections below are older forms for single studies. New studies use this one.
+
 ### Provisional Relay B numbers
 
 For P101-B only, put the same optional entry in both Compact and Play intents before calling `diagnose`, `render` and `ladder`. Save it in the width history along with the usual fields.
