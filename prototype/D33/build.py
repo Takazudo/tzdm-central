@@ -21,7 +21,7 @@ evidence = import_module("prototype.panel-tools.evidence")
 render = import_module("prototype.panel-tools.render").render
 VIEWS = (("visual_evidence", "Bare"), ("plugged", "All leads in"), ("cut", "Cuts"), ("print", "Print sheet"))
 # Digest of C33/digests.json at the time of the image review. Changed circuits need a new look at the fronts.
-REVIEWED = "cdb2b0269284f6e4077dc231a07119c0392690318d30b3c763b9e97e360ef52f"
+REVIEWED = "e7d4794370613b9c0fb07350afd74de2a029186e11566b88b7b8bd8d757e7cc8"
 
 
 def circuits():

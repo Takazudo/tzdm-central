@@ -76,13 +76,18 @@ class Drawings(unittest.TestCase):
             opaque = sh.union_all([sh.box(p["x"] - 2, p["y"], p["x"] + 2, 128.5) for p in points if p["control"][0] in "io"]
                                   + [sh.Point(p["x"], p["y"]).buffer({"k": 6}.get(p["control"][0], 4)) for p in points if p["control"][0] != "s"])
             ink = area(drawing(lay["visual_evidence"], "print"))
-            printed = {}
+            printed, height = {}, {}
             for part, x, y, text, size in adapter.art.labels(panel):
                 printed.setdefault(part.ref, []).append(text)
+                height.setdefault(part.ref, []).append(y)
                 glyph = adapter.art.text(x, y, text, size)
                 self.assertTrue(glyph.disjoint(opaque), f"{c['key']} {lay['id']} {text}")
                 self.assertLess(glyph.difference(ink).area, .01 * glyph.area, f"{c['key']} {text} is not in the drawing")
             self.assertEqual(printed, {k["id"]: [k["label"], *k["states"]] for k in c["controls"]})
+            for k in (k for k in c["controls"] if k["id"][0] == "t"):
+                name, top, low = height[k["id"]]
+                lever = next(p["y"] for p in points if p["control"] == k["id"])
+                self.assertTrue(name < top < lever < low, f"{c['key']} {lay['id']} {k['id']}")
 
 
 class Meaning(unittest.TestCase):

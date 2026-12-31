@@ -2,7 +2,7 @@
 
 **On hold. Nothing was printed, cut, fitted or played.**
 
-Leave PULL at the top and flip DROP one bar before the fill. Saved gates leave line by line after the flip.
+Leave PULL at the top and flip DROP down to KEEP one bar before the fill. Saved gates leave line by line after the flip.
 
 Compact is the choice because it needs 6 HP instead of 8 HP. Take Play when two hands work at the same time.
 
@@ -49,7 +49,7 @@ Positions are x, y in mm from the top left corner. Toggle states read from top t
 | kDIV | DIV with 1/4, 1/2, 1, 2, 3, 4 around the dial | Choose how many lines fall in one clock | 19.4, 26.5 | 11.5, 26 |
 | oOUT | OUT | Play the moved gate at its original length | 5.4, 109 | 27.125, 95.0 |
 | oWAIT | WAIT | Show that a gate is waiting | 5.4, 92 | 13.175, 95.0 |
-| tDROP | DROP / KEEP / DROP | Queue a second gate for the following line, or ignore it | 20, 98 | 13, 58 |
+| tDROP | DROP / DROP / KEEP | Ignore a second gate, or queue it for the following line | 20, 98 | 13, 58 |
 
 ## Smallest distances
 
@@ -62,8 +62,8 @@ Found / needed in mm.
 | column | iCLK / iRESET 15.0 / 13.68 | iCLK / oOUT 15.0 / 13.68 |
 | drape | iGATE / kDIV 3.0 / 0.1 | oWAIT / tDROP 27.300453 / 0.1 |
 | feature | white / thin 0.15 / 0.15 | white / thin 0.15 / 0.15 |
-| label | tDROP KEEP / tDROP DROP 0.7285 / 0.05 | tDROP KEEP / tDROP DROP 0.7285 / 0.05 |
-| legend | tDROP KEEP / tDROP 0.1725 / 0.05 | tDROP KEEP / tDROP 0.1725 / 0.05 |
+| label | tDROP DROP / tDROP DROP 0.7021 / 0.05 | tDROP DROP / tDROP DROP 0.7021 / 0.05 |
+| legend | tDROP DROP / tDROP 0.1362 / 0.05 | tDROP DROP / tDROP 0.1362 / 0.05 |
 | motion | sPULL / tDROP 9.8 / 0.1 | kDIV / sPULL 9.464954 / 0.1 |
 | plug | iCLK / iRESET 5.0 / 0.1 | iCLK / iGATE 3.95 / 0.1 |
 | print | white / edge 0.6 / 0.6 | white / edge 0.6 / 0.6 |

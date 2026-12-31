@@ -2,7 +2,7 @@
 
 **On hold. Nothing was printed, cut, fitted or played.**
 
-Stay in EVEN for the verse and flip to TRIPLE for one bar. RATIO moves the oscillator with the beat.
+Stay down in EVEN for the verse and flip TRIP up to TRIPLE for one bar. RATIO moves the oscillator with the beat.
 
 Compact is the choice because it needs 6 HP instead of 9 HP. Take Play when two hands work at the same time.
 
@@ -49,7 +49,7 @@ Positions are x, y in mm from the top left corner. Toggle states read from top t
 | oBEAT | BEAT | Fire once per turn of the phase | 5.4, 110 | 33.633, 95.0 |
 | oRAMP | RAMP | Give the phase as a rising voltage | 5.4, 95 | 22.66, 95.0 |
 | oTRUE | TRUE | Stay high while locked and in phase | 5.4, 62 | 28.147, 110.0 |
-| tTRIP | TRIP / EVEN / TRIPLE | Offer even ratios or triplet ratios | 20, 105 | 10, 30 |
+| tTRIP | TRIP / TRIPLE / EVEN | Offer triplet ratios or even ratios | 20, 105 | 10, 30 |
 | oRATIO | RATIO | Give the running ratio as a pitch | 5.4, 47 | 39.12, 110.0 |
 
 ## Smallest distances
@@ -63,8 +63,8 @@ Found / needed in mm.
 | column | iCLK / iRESET 15.0 / 13.68 | iRESET / oRAMP 15.0 / 13.68 |
 | drape | iCLK / kCATCH 4.0 / 0.1 | kCATCH / oRAMP 28.105954 / 0.1 |
 | feature | white / thin 0.15 / 0.15 | white / thin 0.15 / 0.15 |
-| label | tTRIP EVEN / tTRIP TRIP 0.71475 / 0.05 | tTRIP EVEN / tTRIP TRIP 0.71475 / 0.05 |
-| legend | tTRIP EVEN / tTRIP 0.0999 / 0.05 | tTRIP EVEN / tTRIP 0.0999 / 0.05 |
+| label | tTRIP TRIPLE / tTRIP TRIP 0.7725 / 0.05 | tTRIP TRIPLE / tTRIP TRIP 0.7725 / 0.05 |
+| legend | tTRIP EVEN / tTRIP 0.16475 / 0.05 | tTRIP EVEN / tTRIP 0.16475 / 0.05 |
 | motion | kCATCH / sRATE 11.403855 / 0.1 | kCATCH / sRATE 16.429467 / 0.1 |
 | plug | iCLK / iRESET 5.0 / 0.1 | iCLK / iRESET 0.973 / 0.1 |
 | print | white / edge 0.6 / 0.6 | white / edge 0.6 / 0.6 |

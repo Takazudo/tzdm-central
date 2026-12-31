@@ -2,7 +2,7 @@
 
 **On hold. Nothing was printed, cut, fitted or played.**
 
-Flip OVER to ADD for one pass, tap two ghost notes and flip back before the first line.
+Flip OVER up to ADD for one pass, tap two ghost notes and flip down before the first line.
 
 Compact is the choice because it needs 6 HP instead of 9 HP. Take Play when two hands work at the same time.
 
@@ -50,7 +50,7 @@ Positions are x, y in mm from the top left corner. Toggle states read from top t
 | kBARS | BARS with 1, 2, 3, 4 around the dial | Choose the loop length for the next pass | 19.8, 93 | 32.32, 50 |
 | oPLAY | PLAY | Fire for live hits and for recorded hits | 5.4, 111.5 | 33.633, 95.0 |
 | oDOWN | DOWN | Fire on the first line of the loop | 5.4, 74 | 22.66, 95.0 |
-| tOVER | OVER / PLAY / ADD | Ignore hits after recording, or add them | 21, 22 | 32.32, 24 |
+| tOVER | OVER / ADD / PLAY | Add hits after recording, or ignore them | 21, 22 | 32.32, 24 |
 
 ## Smallest distances
 
@@ -63,8 +63,8 @@ Found / needed in mm.
 | column | iCLEAR / iCLK 14.0 / 13.68 | iCLEAR / oDOWN 15.0 / 13.68 |
 | drape | iCLEAR / kBARS 3.4 / 0.1 | oDOWN / sTIGHT 30.103432 / 0.1 |
 | feature | white / thin 0.15 / 0.15 | white / thin 0.15 / 0.15 |
-| label | tOVER PLAY / tOVER OVER 0.6119 / 0.05 | tOVER PLAY / tOVER OVER 0.6119 / 0.05 |
-| legend | tOVER ADD / tOVER 0.1499 / 0.05 | tOVER ADD / tOVER 0.1499 / 0.05 |
+| label | tOVER ADD / tOVER OVER 0.6119 / 0.05 | tOVER ADD / tOVER OVER 0.6119 / 0.05 |
+| legend | tOVER PLAY / tOVER 0.1499 / 0.05 | tOVER PLAY / tOVER 0.1499 / 0.05 |
 | motion | sTIGHT / tOVER 7.241768 / 0.1 | kBARS / sTIGHT 11.97 / 0.1 |
 | plug | iCLEAR / iCLK 4.0 / 0.1 | iCLEAR / iHIT 0.973 / 0.1 |
 | print | white / edge 0.6 / 0.6 | white / edge 0.6 / 0.6 |

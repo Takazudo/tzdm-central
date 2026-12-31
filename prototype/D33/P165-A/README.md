@@ -2,7 +2,7 @@
 
 **On hold. Nothing was printed, cut, fitted or played.**
 
-Flip to TIE for a legato phrase and back to CUT on the last note.
+Flip TIE up for a legato phrase and down to CUT on the last note.
 
 Compact is the choice because it needs 6 HP instead of 11 HP. Take Play when two hands work at the same time.
 
@@ -49,7 +49,7 @@ Positions are x, y in mm from the top left corner. Toggle states read from top t
 | kMAX | MAX with 1, 2, 3, 4, 8, OFF around the dial | End every note at this length | 19.1, 23.5 | 42.98, 27 |
 | oOUT | OUT | Play the note with its new length | 5.4, 93 | 49.28, 110.0 |
 | oEXTRA | EXTRA | Show the time that was added after the key | 5.4, 63 | 34.92, 110.0 |
-| tTIE | TIE / CUT / TIE | Break or join when a new gate meets added time | 20, 86 | 27.74, 76 |
+| tTIE | TIE / TIE / CUT | Join or break when a new gate meets added time | 20, 86 | 27.74, 76 |
 
 ## Smallest distances
 
@@ -62,8 +62,8 @@ Found / needed in mm.
 | column | iCLK / oEXTRA 22.0 / 13.68 | none |
 | drape | iCLK / kMIN 2.7 / 0.1 | iCLK / tTIE 25.125819 / 0.1 |
 | feature | white / thin 0.15 / 0.15 | white / thin 0.15 / 0.15 |
-| label | tTIE CUT / tTIE TIE 0.7461 / 0.05 | tTIE CUT / tTIE TIE 0.7461 / 0.05 |
-| legend | tTIE CUT / tTIE 0.12465 / 0.05 | tTIE CUT / tTIE 0.12465 / 0.05 |
+| label | tTIE TIE / tTIE TIE 0.7725 / 0.05 | tTIE TIE / tTIE TIE 0.7725 / 0.05 |
+| legend | tTIE TIE / tTIE 0.1725 / 0.05 | tTIE TIE / tTIE 0.1725 / 0.05 |
 | motion | kMAX / sROUND 6.924904 / 0.1 | kMAX / sROUND 5.908444 / 0.1 |
 | plug | iGATE / kMAX 4.163773 / 0.1 | iCLK / iGATE 4.36 / 0.1 |
 | print | white / edge 0.6 / 0.6 | white / edge 0.6 / 0.6 |

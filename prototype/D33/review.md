@@ -17,6 +17,7 @@ again. In Compact the leads hang over the lower plugs, so plug from the bottom u
 - In P162-B the number 1 of DIV touched the line of GRID. DIV moved up by 1.2 mm.
 - In P163-A the names PLAY and BARS stood side by side and read as one word. BARS moved up by 3 mm.
 - In P165-A the number 1 of MAX stood directly on the name CLK. CLK moved down by 3 mm.
+- The upper state of DROP, OVER, TRIP and TIE was not the one that the name says. The two states changed places, and these four fronts were looked at again.
 - The first Play fronts were up to 12 HP wide. The width trials passed at smaller sizes, so all of them were moved closer.
 - P165 Play looked like P162 Play, with a dial on each side of the fader. MIN is now low and MAX is high.
 
@@ -27,7 +28,7 @@ Play: DIV and PULL have the same height and the lines cross below them. The lowe
 
 ## P161-A
 
-Compact: DROP is below the name PULL, with the state DROP right beside OUT. The eye finds two words DROP, the name and the state.
+Compact: DROP is below the name PULL, with the state KEEP right beside OUT. The word DROP stands twice above the lever, large as the name and small as the upper state.
 Play: DROP is alone in the left half and the lines run around it. This is the clearer front for a switch that is flipped in time.
 
 ## P161-B
@@ -57,7 +58,7 @@ Play: TIGHT runs down the left edge and BARS stands alone. HIT and CLEAR are nei
 
 ## P163-A
 
-Compact: OVER is at the top beside the logo and its upper state is close to the fixing slot. The lever of TIGHT starts right below ADD.
+Compact: OVER is at the top beside the logo and its upper state is close to the fixing slot. The slot of TIGHT starts right below PLAY.
 Play: OVER and BARS form a column at the right, both about what the loop does next. TIGHT is far from them.
 
 ## P163-B
