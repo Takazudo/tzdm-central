@@ -74,7 +74,7 @@ Window 2048 and hop 2048 frames. At 46,875 frames/s the update rate is 22.888 Hz
 
 Can one transient interrupt a bright sustained gate without threshold chatter?
 
-Compute Hann magnitude centroid normalized to 10 kHz and positive bin differences summed over total magnitude. Clamp both to unity. For flux threshold EDGE and brightness 0.4 enter at threshold plus HYST, leave strictly below threshold minus HYST. HIT precedes AIR then BODY above RMS 0.01. CONF scales twice distance to nearest active boundary. STACK permits HIT with brightness or body and retains gates for HOLD. SOLO cancels losers immediately. SYNC samples instead of free updates until two seconds without edges.
+Compute Hann magnitude centroid normalized to 10 kHz and positive bin differences summed over total magnitude. Clamp both to unity. For flux threshold EDGE and brightness 0.4 enter at threshold plus HYST, leave strictly below threshold minus HYST. Update the two latches independently, even when HIT masks brightness. Reset or RMS below 0.01 clears both. HIT precedes AIR then BODY for active windows. CONF scales twice distance to nearest active boundary. STACK permits HIT with brightness or body and retains gates for HOLD. SOLO cancels losers immediately. SYNC samples instead of free updates until two seconds without edges.
 
 P044 applies envelope bands and P233 regenerates noise. This routes categorical events without an audio return.
 

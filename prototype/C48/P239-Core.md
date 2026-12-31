@@ -81,16 +81,16 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | kGAP | GAP | partkGAP | continuous | Minimum silence | 4…64 blocks | Clockwise increases | 100 kΩ buffered, no click | — |
 | sORDER | ORDER | partsORDER | unipolar fader | Use learned transition | 0…100% | Up increases | 10 kΩ buffered | Red follows travel, B+ E− L free |
 | kSEED | SEED | partkSEED | continuous | Initialize walk | 1…255 | Clockwise increases | 100 kΩ buffered, no click | — |
-| oOUT | OUT | partoOUT | output | Resynthesized voice | AC ±3 V peak | TN open, zero with no captured phrase or after ONCE terminates | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
+| oOUT | OUT | partoOUT | output | Resynthesized voice | AC ±3 V peak | TN open, zero with no captured phrase | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
 
 | State | Response |
 | --- | --- |
 | Timing | Window 64, hop 64 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero outputs. Hold codec reset for 50 ms with clocks. Wait 100 ms after release. Arm after qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. RST restores the sampled seed and counters without recapture. Close recording before CLK. |
+| Simultaneous | Reset first. Close the recording before CLK and sample SEED at the start of a new walk. |
 | Clipping | Limit AC words to ±1, DC commands to 0…5 V. Inhibit on nonfinite data or repeated full-scale blocks. |
-| Inactive | zero with no captured phrase or after ONCE terminates |
+| Inactive | zero with no captured phrase |
 | Failure | A continuous input never commits. |
 | Recovery | Mute on missed DMA or lock loss, discard queued work, reset and require fresh edges. |
 | Impedance | ≤100 Ω sources and ≥100 kΩ loads. Buffered controls. Calibrate at the intended load. |

@@ -40,7 +40,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C47 signal trace](../../C47/P234-A.md) · [All 195 fitted instances](../../C47/P234-A.csv) · [BOM](../../C47/P234-A-bom.md)
 
-Parsed circuit digest `f5609ba62a9fd26850daa4bf740314751969b5cccca3e1cd632f5d1ebd8fe70b`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `d532b80a4dcf22b2695013a70064e596f729c5b9fb958c27197bd1119cb8b0dd`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |

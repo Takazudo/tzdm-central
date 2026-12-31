@@ -40,7 +40,7 @@ architecture/dimensions.mdx · project panel table
 
 [C52 signal trace](../../C52/P256-B.md) · [All 186 fitted instances](../../C52/P256-B.csv) · [BOM](../../C52/P256-B-bom.md)
 
-Parsed circuit digest `4075ea9c6b9c645540a5a2a6b189863b538ec0a11b0987676f390dd913bbd5a9`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `5f8ed11552eb9c76ee8db50414cd9e7aaeff8f4a9d1aadbe143cafe97f048a26`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |

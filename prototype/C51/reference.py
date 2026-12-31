@@ -71,6 +71,11 @@ def phases(link,split=0.,seconds=2,kick=True):
 
 def curve(points,q):
     values = dict(points)
+    q = np.asarray(q,dtype=float)
+    if not values:
+        return np.zeros_like(q)
+    if len(values)==1:
+        return np.full_like(q,next(iter(values.values())))
     xs = sorted(values)
     y = np.array([values[x] for x in xs],float)
     s = np.diff(y)/np.diff(xs)
@@ -133,6 +138,11 @@ def run():
     wraps = phases(0,.5,4.001,False)[1]
     assert wraps[3]-wraps[0]==2
     q = np.linspace(0,3,769)
+    for points,level in [([],0.), ([(1,3.25)],3.25), ([(2,1),(2,4.75)],4.75)]:
+        for grid in (q,q[::-1],[-1,0,2,4],2.,np.array([[0.,1.],[2.,3.]])):
+            v=curve(points,grid)
+            assert v.shape==np.shape(grid) and np.isfinite(v).all() and np.all(v==level)
+        assert np.all(2.5+np.diff(curve(points,q))/2==2.5)
     y = curve([(0,0),(1,1),(1,3),(2,3),(3,1)],q)
     assert np.isfinite(y).all() and y.min()>=0 and y.max()<=3+1e-9
     assert np.max(np.abs(y[256:513]-3))<1e-9 and np.allclose(2.5+np.diff(y[256:513])/2,2.5)

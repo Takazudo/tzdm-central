@@ -20,6 +20,19 @@ def choose(cuts,target,shift=0,invert=False):
     return b,b==k
 
 
+def readers(mark,count,pull,repel=False):
+    """Return wrapped starts, including the one-head centre case."""
+    assert 1 <= count <= 6 and 0 <= mark < 32768
+    u = np.linspace(-1,1,count) if count>1 else np.zeros(1)
+    strength = np.clip(pull,0,1)
+    radius = 6825*(1+strength if repel else 1-strength)
+    return (mark+np.rint(radius*u).astype(int)) % 32768
+
+
+def displacement(mark,starts):
+    return (starts-mark+16384)%32768-16384
+
+
 def step(j,quota):
     return ((j+1)*quota)//13-(j*quota)//13
 
@@ -97,10 +110,24 @@ def run():
         index=0 if reset else 1
         assert index==0 and step(index,5)==0
     u=np.linspace(-1,1,6)
-    spread=lambda p:np.round(8192*u*(1-p))
+    spread=lambda p:displacement(32767,readers(32767,6,p))
     assert abs(np.std(spread(.75))-.25*np.std(spread(0)))<1
     assert len(spread(1))==6 and not spread(1).any()
-    assert np.ptp(spread(-1))==2*np.ptp(spread(0))
+    for mark in (0,1,16383,16384,32767):
+        assert readers(mark,1,1,True).tolist()==[mark]
+        for count in range(2,7):
+            for pull in np.linspace(0,1,33):
+                starts=readers(mark,count,pull,True)
+                assert np.all((0<=starts)&(starts<32768)) and len(set(starts))==count
+        base=displacement(mark,readers(mark,6,0,True))
+        starts=np.sort(readers(mark,6,1,True))
+        gaps=np.diff(np.r_[starts,starts[0]+32768])
+        assert sorted(gaps)==[5460]*5+[5468]
+        full=displacement(mark,starts)
+        assert np.ptp(full)==2*np.ptp(base)==27300
+        assert np.allclose(sorted(full),2*np.sort(base),atol=0,rtol=0)
+        assert np.all(readers(mark,6,1.5)==mark)
+    assert np.allclose((1+u)/2+(1-u)/2,1.)
     assert np.all((1+u*0)/2==(1-u*0)/2)
     assert min(5,5*40000/32768)==5 and min(1,.5+.5)==1
     assert cuts([1]*20,8)==[(0,19)]

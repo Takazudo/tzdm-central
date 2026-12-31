@@ -81,17 +81,17 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | kRANGE | RANGE | partkRANGE | continuous | Raise lower search bound | 55…220 Hz, upper 4× | Clockwise increases | 100 kΩ buffered, no click | — |
 | sVOTE | VOTE | partsVOTE | unipolar fader | Set support requirement | 2…4 peaks | Up increases | 10 kΩ buffered | Red follows travel, B+ E− L free |
 | kSLEW | SLEW | partkSLEW | continuous | Glide accepted pitch | 0…250 ms | Clockwise increases | 100 kΩ buffered, no click | — |
-| oTONE | TONE | partoTONE | output | Resynthesized voice | AC ±3 V peak | TN open, zero unless gated and valid, except explicit B audition | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
-| oCV | CV | partoCV | output | Calibrated root | 0…5 V DC at 1 V/oct from 55 Hz | TN open, zero unless gated and valid, except explicit B audition | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
+| oTONE | TONE | partoTONE | output | Resynthesized voice | AC ±3 V peak | TN open, zero unless gated and valid | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
+| oCV | CV | partoCV | output | Calibrated root | 0…5 V DC at 1 V/oct from 55 Hz | TN open, zero unless gated and valid | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
 
 | State | Response |
 | --- | --- |
 | Timing | Window 4096, hop 2048 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero outputs. Hold codec reset for 50 ms with clocks. Wait 100 ms after release. Arm after qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. GATE low mutes even a held root. HOLD captures only a valid estimate. |
+| Simultaneous | Reset first. GATE low mutes the voice and clears CV before any new vote. |
 | Clipping | Limit AC words to ±1, DC commands to 0…5 V. Inhibit on nonfinite data or repeated full-scale blocks. |
-| Inactive | zero unless gated and valid, except explicit B audition |
+| Inactive | zero unless gated and valid |
 | Failure | An even subset forces a confident octave. |
 | Recovery | Mute on missed DMA or lock loss, discard queued work, reset and require fresh edges. |
 | Impedance | ≤100 Ω sources and ≥100 kΩ loads. Buffered controls. Calibrate at the intended load. |

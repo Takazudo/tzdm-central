@@ -8,6 +8,7 @@ from prototype.C09.build import counts, table
 from prototype.C28.build import report
 from .hardware import assemble, budget, API, FS
 from .studies import STUDIES
+from .variant_checks import check_option
 
 ROOT = Path(__file__).resolve().parent
 
@@ -66,9 +67,9 @@ def record(i, studies=STUDIES):
         timing=f"Window {window}, hop {hop} frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz.",
         startup="Zero outputs. Hold codec reset for 50 ms with clocks. Wait 100 ms after release. Arm after qualified low.",
         reset="Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent.",
-        simultaneous="Reset first. "+spec.priority,
+        simultaneous="Reset first. "+spec.priority[b.v],
         clipping="Limit AC words to ±1, DC commands to 0…5 V. Inhibit on nonfinite data or repeated full-scale blocks.",
-        inactive=spec.idle, failure=risk, recovery="Mute on missed DMA or lock loss, discard queued work, reset and require fresh edges.",
+        inactive=spec.idle[b.v], failure=risk, recovery="Mute on missed DMA or lock loss, discard queued work, reset and require fresh edges.",
         impedance="≤100 Ω sources and ≥100 kΩ loads. Buffered controls. Calibrate at the intended load.",
         depth_with_cable="10 mm shoulder + 12 mm stack + 21.3 mm rear + 15 mm ribbon bend. Verify 58.3 mm and strain relief.",
         processing="RP2354B 120 MHz, 46,875 frames/s, stereo 24-bit I²S, 16-frame DMA, binary32 math and uint32 phases. SWD at target level. No firmware.")
@@ -102,6 +103,7 @@ def generate(check=False, root=ROOT, studies=STUDIES, expected=116):
         if i["circuit_group"]!=root.name:
             continue
         row,plans[k],flow_text = record(i,studies)
+        check_option(row,ids)
         rows.append(row)
         digests[k]=digest(row)
         parts={c:l for l in row["population"]["lines"] for c in l["controls"]}

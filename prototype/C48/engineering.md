@@ -60,7 +60,7 @@ Window 512 and hop 16 frames. At 46,875 frames/s the update rate is 2929.688 Hz.
 
 Can a cloud sharpen around one strike without getting louder?
 
-Snapshot a 32768-word ring on MARK while a second fills continuously. For each launch fix a signed quantile u across active heads. Start at mark + round(8192u(1−pull)) modulo 32768, or scale by 1+pull for repel. Stagger Hann windows uniformly. Pan with gains (1±u·WIDE)/2, default 50%. Divide by active count.
+Snapshot a 32768-word ring on MARK while a second fills continuously. For N heads use u=2j/(N−1)−1, j=0…N−1, or zero for one head. Clamp summed pull to [0,1]. Start at (mark + round(6825u(1−pull))) modulo 32768, replacing 1−pull by 1+pull for repel. At full repel six heads leave five gaps of 5460 and one of 5468 words around the ring. Measure spread by signed shortest displacements from the mark after wrapping. Stagger Hann windows uniformly. Pan with gains (1±u·WIDE)/2, default 50%. Divide by active count.
 
 P214 creates delay modulation. P236 bins cuts. The frozen centre moves independent grain addresses without changing density.
 
@@ -70,7 +70,7 @@ Window 32768 and hop 32 frames. At 46,875 frames/s the update rate is 1464.844 H
 | --- | --- | --- | --- |
 | Core | Raise PULL toward unity. | Prefer to reveal one attack because positions converge without new readers. | Six readers remain and deviation falls to a quarter within one sample. |
 | A | Apply 5 V to PULLCV and route AGE to a decay input. | Choose for decay patches because age survives contraction. | Age saturates at 5 V without a second mark. |
-| B | Choose OUT and raise WIDE from zero. | Reserve for dispersal because wide pan separates only the outer heads. | Offset range doubles, mono gains remain equal. |
+| B | Choose OUT and raise WIDE from zero. | Reserve for dispersal because wide pan separates only the outer heads. | Six unique starts, nearest cyclic gap ≥5460 words at full repel, signed span 13650 → 27300 words and equal mono gains. |
 
 ## P239
 

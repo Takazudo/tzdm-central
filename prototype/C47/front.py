@@ -47,7 +47,7 @@ def surface(b, spec):
                 ins.append(n+"buf")
         elif p == "o":
             block = "send"
-            normal = "TN open, " + spec.idle
+            normal = "TN open, " + spec.idle[b.v]
             load = "1.5 kΩ series to ≥100 kΩ, ≤1 nF"
             b.front(c,"C56407603",n+" tip, S ground, TN open",block)
             b.amp(n+"drive",n,block=block)

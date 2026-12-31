@@ -49,15 +49,70 @@ def compare(a,b,held=None):
     return float(2.5+2.5*np.clip(c/1500,-1,1)),True,bool(c>0)
 
 
-def texture(y,previous,was_hit=False,stack=False,reset=False):
-    mag = np.abs(np.fft.rfft(np.hanning(512)*y))
+def latch(value,was_on,threshold,hyst):
+    """Equality enters at the upper boundary and keeps the lower boundary on."""
+    return bool(value >= (threshold-hyst if was_on else threshold+hyst))
+
+
+def texture_step(y,previous,state=(False,False),*,edge=.45,hyst=.05,stack=False,reset=False):
+    """State is (bright, rising), independent of which gates win arbitration."""
+    assert .1<=edge<=.9 and 0<=hyst<=.09
     if reset or np.mean(y*y)<.0001:
-        return (False,False,False),0.
+        return (False,False,False),0.,(False,False)
+    mag = np.abs(np.fft.rfft(np.hanning(512)*y))
     level = max(1e-12,sum(mag))
-    centroid = np.dot(mag,np.fft.rfftfreq(512,1/FS))/level/10000
-    flux = sum(np.maximum(0,mag-previous))/level
-    hit = flux>=(.4 if was_hit else .5)
-    return (centroid>=.4 and (stack or not hit),centroid<.4 and (stack or not hit),hit),flux
+    centroid = min(1.,np.dot(mag,np.fft.rfftfreq(512,1/FS))/level/10000)
+    flux = min(1.,sum(np.maximum(0,mag-previous))/level)
+    bright = latch(centroid,state[0],.4,hyst)
+    hit = latch(flux,state[1],edge,hyst)
+    audible = stack or not hit
+    return (audible and bright,audible and not bright,hit),flux,(bright,hit)
+
+
+def texture(y,previous,was_hit=False,stack=False,reset=False,was_air=False,edge=.45,hyst=.05):
+    """Single decision. Use texture_step to retain even masked brightness."""
+    return texture_step(y,previous,(was_air,was_hit),edge=edge,hyst=hyst,
+                        stack=stack,reset=reset)[:2]
+
+
+def brightness_sweep():
+    t=np.arange(512)/FS
+    state=(False,False)
+    previous=None
+    crossings=[]
+    for f in [*range(3200,4801,25),*range(4775,3199,-25)]:
+        y=np.sin(2*np.pi*f*t)
+        mag=abs(np.fft.rfft(y*np.hanning(512)))
+        if previous is None:
+            previous=mag
+        gates,flux,next_state=texture_step(y,previous,state)
+        assert flux<.4 and not gates[2] and sum(gates)==1
+        hz=np.average(np.arange(len(mag))*FS/512,weights=mag)
+        assert gates[0]==(hz >= (3500 if state[0] else 4500))
+        if next_state[0]!=state[0]:
+            crossings.append(f)
+        if f==4000:
+            assert gates[0]==bool(crossings)
+        previous,state=mag,next_state
+    assert 4475<=crossings[0]<=4525 and 3475<=crossings[1]<=3525 and len(crossings)==2
+    for threshold in (.4,.45):
+        for h in (0.,.05,.09):
+            for on in (True,False):
+                boundary=threshold-h if on else threshold+h
+                assert latch(boundary,on,threshold,h)
+                assert not latch(np.nextafter(boundary,0.),on,threshold,h)
+    # A bright onset can be hidden by HIT. It still sets the raw latch.
+    y=np.sin(2*np.pi*4525*t)
+    gates,_,state=texture_step(y,0)
+    assert gates==(False,False,True) and state==(True,True)
+    z=np.sin(2*np.pi*4000*t)
+    spec=abs(np.fft.rfft(z*np.hanning(512)))
+    assert texture_step(z,spec,state)[0]==(True,False,False)
+    for _ in range(2):
+        gates,_,state=texture_step(z,spec,state,reset=True)
+        assert not any(gates) and not any(state)
+    assert texture_step(z,spec,state)[0]==(False,True,False)
+    return crossings
 
 
 def slot(p,fit=0,bias=0,clear=False):
@@ -136,7 +191,7 @@ def run():
         times=replay(7.9,fit)
         assert len(set(times))==3 and np.allclose(np.diff(times),8.)
     assert slot(7.9,bias=-.2)[0]<slot(7.9)[0]
-    return [p,float(conf),float(cents),a[0],b[0],slot(7.9)[0]]
+    return [p,float(conf),float(cents),a[0],b[0],slot(7.9)[0],*brightness_sweep()]
 
 
 def invalid():

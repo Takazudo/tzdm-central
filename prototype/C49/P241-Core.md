@@ -88,7 +88,7 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | Timing | Window 16, hop 16 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero outputs. Hold codec reset for 50 ms with clocks. Wait 100 ms after release. Arm after qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. HOME restores first triad and swallows STEP. A simultaneous root change applies before assignment. |
+| Simultaneous | Reset first. Apply ROOT and SPREAD before assigning STEP destinations. |
 | Clipping | Limit AC words to ±1, DC commands to 0…5 V. Inhibit on nonfinite data or repeated full-scale blocks. |
 | Inactive | first triad free-runs from reset |
 | Failure | A tied assignment exchanges phases. |

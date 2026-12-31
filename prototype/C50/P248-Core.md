@@ -81,17 +81,17 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | kSPAN | SPAN | partkSPAN | continuous | Select bipolar range | 100…2400 cents | Clockwise increases | 100 kΩ buffered, no click | — |
 | sSMOOTH | SMOOTH | partsSMOOTH | unipolar fader | Average signed cents | 0…500 ms | Up increases | 10 kΩ buffered | Red follows travel, B+ E− L free |
 | kTHR | THR | partkTHR | continuous | Require correlation | 0.5…0.98 | Clockwise increases | 100 kΩ buffered, no click | — |
-| oCENTS | CENTS | partoCENTS | output | Signed deviation | 0…5 V DC centred 2.5 V | TN open, centred after initialization, lock and sign low until both estimates qualify | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
-| oLOCK | LOCK | partoLOCK | output | Two reliable periods | 0 or 6.4 V gate | TN open, centred after initialization, lock and sign low until both estimates qualify | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
+| oCENTS | CENTS | partoCENTS | output | Signed deviation | 0…5 V DC centred 2.5 V | TN open, centred after initialization, LOCK low until both periods qualify | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
+| oLOCK | LOCK | partoLOCK | output | Two reliable periods | 0 or 6.4 V gate | TN open, centred after initialization, LOCK low until both periods qualify | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
 
 | State | Response |
 | --- | --- |
 | Timing | Window 2048, hop 2048 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero outputs. Hold codec reset for 50 ms with clocks. Wait 100 ms after release. Arm after qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. HOLD precedes new analysis. Release discards stale smoothing on loss. |
+| Simultaneous | Reset first. Validate both estimates before calculating CENTS. Loss returns to centre without smoothing. |
 | Clipping | Limit AC words to ±1, DC commands to 0…5 V. Inhibit on nonfinite data or repeated full-scale blocks. |
-| Inactive | centred after initialization, lock and sign low until both estimates qualify |
+| Inactive | centred after initialization, LOCK low until both periods qualify |
 | Failure | The detector selects a later peak. |
 | Recovery | Mute on missed DMA or lock loss, discard queued work, reset and require fresh edges. |
 | Impedance | ≤100 Ω sources and ≥100 kΩ loads. Buffered controls. Calibrate at the intended load. |

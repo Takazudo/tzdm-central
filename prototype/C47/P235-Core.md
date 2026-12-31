@@ -88,7 +88,7 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | Timing | Window 4096, hop 2048 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero outputs. Hold codec reset for 50 ms with clocks. Wait 100 ms after release. Arm after qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. CLEAR outranks CAST and zeros FULL. Empty CAST leaves the old chord alone. |
+| Simultaneous | Reset first. Update the census before CAST. Empty CAST keeps the previous chord. |
 | Clipping | Limit AC words to ±1, DC commands to 0…5 V. Inhibit on nonfinite data or repeated full-scale blocks. |
 | Inactive | no chord until a nonempty cast |
 | Failure | Octave changes reorder a tied census. |

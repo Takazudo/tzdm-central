@@ -86,7 +86,7 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | Timing | Window 16, hop 16 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero GPIO and duty. Wait 150 ms for power and completed scans. Arm on qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. RST homes without erasing marks. Else CLK advances before MARK. Length changes clear. |
+| Simultaneous | Reset first. CLK advances before MARK. A length change clears landmarks first. |
 | Clipping | Clamp commands to 0…5 V, inhibit on invalid scans, nonfinite state or queue overflow. |
 | Inactive | zero before first mark, constant for a single mark |
 | Failure | A duplicate time creates division by zero. |

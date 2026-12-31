@@ -84,18 +84,18 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | kRATE | RATE | partkRATE | continuous | Set free interval | 1…16 hops | Clockwise increases | 100 kΩ buffered, no click | — |
 | sEDGE | EDGE | partsEDGE | unipolar fader | Set flux threshold | 0.1…0.9 | Up increases | 10 kΩ buffered | Red follows travel, B+ E− L free |
 | kHYST | HYST | partkHYST | continuous | Set switching margin | 0…0.09 | Clockwise increases | 100 kΩ buffered, no click | — |
-| oAIR | AIR | partoAIR | output | Bright window | 0 or 6.4 V gate | TN open, all gates low on silence after any stretch | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
-| oBODY | BODY | partoBODY | output | Sustained window | 0 or 6.4 V gate | TN open, all gates low on silence after any stretch | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
-| oHIT | HIT | partoHIT | output | Rising window | 0 or 6.4 V gate | TN open, all gates low on silence after any stretch | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
+| oAIR | AIR | partoAIR | output | Bright window | 0 or 6.4 V gate | TN open, all gates low on silence | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
+| oBODY | BODY | partoBODY | output | Sustained window | 0 or 6.4 V gate | TN open, all gates low on silence | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
+| oHIT | HIT | partoHIT | output | Rising window | 0 or 6.4 V gate | TN open, all gates low on silence | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
 
 | State | Response |
 | --- | --- |
 | Timing | Window 512, hop 512 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero outputs. Hold codec reset for 50 ms with clocks. Wait 100 ms after release. Arm after qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. RST clears hysteresis before SYNC. An external edge cancels a free tick. |
+| Simultaneous | Reset first. SYNC takes precedence over a free decision. HIT wins simultaneous threshold crossings. |
 | Clipping | Limit AC words to ±1, DC commands to 0…5 V. Inhibit on nonfinite data or repeated full-scale blocks. |
-| Inactive | all gates low on silence after any stretch |
+| Inactive | all gates low on silence |
 | Failure | Jitter retriggers HIT. |
 | Recovery | Mute on missed DMA or lock loss, discard queued work, reset and require fresh edges. |
 | Impedance | ≤100 Ω sources and ≥100 kΩ loads. Buffered controls. Calibrate at the intended load. |

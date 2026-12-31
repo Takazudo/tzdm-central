@@ -5,6 +5,7 @@ import numpy as np
 from prototype.shared.contract import catalog, digest
 from prototype.shared.circuits import check_circuit
 from .build import ROOT, API
+from prototype.C47.variant_checks import exercise
 from .reference import run, pick, power
 
 
@@ -43,6 +44,7 @@ def main():
         damaged["diagram"]["edges"][0]["source"]="absent"
         refuse(lambda:API["reconcile"](damaged,plans[key]))
     ids=catalog()[1]
+    exercise(rows,ids,refuse)
     for row in rows:
         ident=ids[row["key"]]
         check_circuit(row,ident)

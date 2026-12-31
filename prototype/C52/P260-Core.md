@@ -91,7 +91,7 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | Timing | Window 512, hop 512 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero outputs. Hold codec reset for 50 ms with clocks. Wait 100 ms after release. Arm after qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. HOLD inhibits TAKE and pauses an unfinished average. Ignore overlapping takes. Clear READY on new acquisition. |
+| Simultaneous | Reset first. Ignore overlapping TAKE edges. Commit only a complete aligned average. |
 | Clipping | Limit AC words to ±1, DC commands to 0…5 V. Inhibit on nonfinite data or repeated full-scale blocks. |
 | Inactive | zero until learning completes and on calibrated silence |
 | Failure | Level or delay errors masquerade as timbre. |

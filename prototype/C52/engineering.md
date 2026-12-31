@@ -84,9 +84,9 @@ Window 1024 and hop 1024 frames. At 46,875 frames/s the update rate is 45.776 Hz
 
 | Choice | Patch change | Curation | Required result |
 | --- | --- | --- | --- |
-| Core | Recall a quieter copy of the first shape. | Prefer for timbre matching because amplitude cancels in the distance. | Same unit vector within 1e−10, lowest ID wins and silence rejects. |
+| Core | Recall a quieter copy of the first shape. | Prefer for timbre matching because amplitude cancels in the distance. | Same unit vector within 1e−10, lowest slot wins and silence rejects. |
 | A | Clear during NOTE and inspect ID. | Choose for tracking clusters because the occupied index is visible. | No output or ID until a new accepted note. |
-| B | Select STEP with one slot busy and raise LAG. | Reserve for ordered browsing because STEP ignores similarity. | Never replace the sounding ID, reject at capacity one. |
+| B | Select STEP with one slot busy and raise LAG. | Reserve for ordered browsing because STEP ignores similarity. | Never replace the sounding slot, reject at capacity one. |
 
 ## P260
 

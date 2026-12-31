@@ -78,16 +78,16 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | kORDER | ORDER | partkORDER | continuous | Choose predictor length | 2…8 | Clockwise increases | 100 kΩ buffered, no click | — |
 | sBREATH | BREATH | partsBREATH | unipolar fader | Replace pitch with noise | 0…100% | Up increases | 10 kΩ buffered | Red follows travel, B+ E− L free |
 | kROOT | ROOT | partkROOT | continuous | Set pulse frequency | 55…220 Hz | Clockwise increases | 100 kΩ buffered, no click | — |
-| oOUT | OUT | partoOUT | output | Resynthesized voice | AC ±3 V peak | TN open, silence until a valid envelope, fade out on invalid frames unless held | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
+| oOUT | OUT | partoOUT | output | Resynthesized voice | AC ±3 V peak | TN open, silence until a valid envelope, fade out on invalid frames | 1.5 kΩ series to ≥100 kΩ, ≤1 nF | — |
 
 | State | Response |
 | --- | --- |
 | Timing | Window 1024, hop 512 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero outputs. Hold codec reset for 50 ms with clocks. Wait 100 ms after release. Arm after qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. HOLD precedes coefficient commit. Changing order cancels a pending update. |
+| Simultaneous | Reset first. An order change cancels the pending fit before committing coefficients. |
 | Clipping | Limit AC words to ±1, DC commands to 0…5 V. Inhibit on nonfinite data or repeated full-scale blocks. |
-| Inactive | silence until a valid envelope, fade out on invalid frames unless held |
+| Inactive | silence until a valid envelope, fade out on invalid frames |
 | Failure | Residual energy reaches zero during recursion. |
 | Recovery | Mute on missed DMA or lock loss, discard queued work, reset and require fresh edges. |
 | Impedance | ≤100 Ω sources and ≥100 kΩ loads. Buffered controls. Calibrate at the intended load. |

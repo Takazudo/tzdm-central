@@ -90,7 +90,7 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | Timing | Window 256, hop 512 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero outputs. Hold codec reset for 50 ms with clocks. Wait 100 ms after release. Arm after qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. SYNC zeros phase before increment and cancels a coincident lap. |
+| Simultaneous | Reset first. SYNC zeros phase before increment and restarts both axes. |
 | Clipping | Limit AC words to ±1, DC commands to 0…5 V. Inhibit on nonfinite data or repeated full-scale blocks. |
 | Inactive | free orbit, initial X positive with zero spin |
 | Failure | Tight bends create unequal steps. |

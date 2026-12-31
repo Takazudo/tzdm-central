@@ -19,7 +19,7 @@ evidence = import_module("prototype.panel-tools.evidence")
 render = import_module("prototype.panel-tools.render").render
 geometry = import_module("prototype.panel-tools.geometry")
 # Lock the parsed digest map too. Regenerating C48 alone cannot silently renew a review.
-REVIEWED = "e091761fd03d357002cd7b689e640ad8a77ea74554805efd20c997d870f6fc82"
+REVIEWED = "fd234ca97e8326dcaaf0f3fd6c835541f2cd8b5a30475fe5d6f9391e6fd68c65"
 
 
 CHECK = False

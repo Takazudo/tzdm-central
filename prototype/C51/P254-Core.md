@@ -89,7 +89,7 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | Timing | Window 16, hop 16 frames. Event samples 8 kHz, two agreeing samples and ≥1 ms high and low. Panel 1 kHz. |
 | Startup | Zero GPIO and duty. Wait 150 ms for power and completed scans. Arm on qualified low. |
 | Reset | Clear all volatile data, counters and phases. Reset seeds to one. Repeat reset is idempotent. |
-| Simultaneous | Reset first. RST clears wrap latches, TAP and lock time. TAP otherwise precedes integration. |
+| Simultaneous | Reset first. RST clears wrap latches and suppresses TAP. Otherwise TAP precedes integration. |
 | Clipping | Clamp commands to 0…5 V, inhibit on invalid scans, nonfinite state or queue overflow. |
 | Inactive | start coherent and running from phase zero |
 | Failure | Phase updates use newly written neighbours. |

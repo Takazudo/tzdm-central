@@ -40,7 +40,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C51 signal trace](../../C51/P251-A.md) · [All 165 fitted instances](../../C51/P251-A.csv) · [BOM](../../C51/P251-A-bom.md)
 
-Parsed circuit digest `5a9b9053363707ba9dd8d3ff0cf5006da161dba563dc3cd9550aa8b325fa657b`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `694c3d39cec9ea14e99fd2d00e3d7f1f2b55c7b8c96453e119a8d836eaeedb4b`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |

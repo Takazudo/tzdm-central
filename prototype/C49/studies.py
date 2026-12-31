@@ -1,5 +1,5 @@
 """Patch, gesture, decision and technical limits for each alternative."""
-from prototype.C47.studies import study
+from prototype.C47.studies import options, study
 
 STUDIES = {
 241: study("|OUT BASS|STEP HOME|",
@@ -9,7 +9,10 @@ STUDIES = {
 "Cycle (0,4,7), (7,0,5), (9,5,0) semitones. For each of six permutations minimize sum of absolute semitone moves, ties by original destination indices. Apply SPREAD to the greatest target before matching. Interpolate from current pitches by BRAID and slew each phase increment. MAX chooses largest cost instead. FOLD scales distance to median by 1−FOLD. BASS takes the lowest glide target through a separate sine.",
 "P015 divides clocks and P235 remembers measured intervals. This preserves oscillator identity across permutations.",
 "first triad free-runs from reset",
-"HOME restores first triad and swallows STEP. A simultaneous root change applies before assignment.",
+options(
+    Core="Apply ROOT and SPREAD before assigning STEP destinations.",
+    A="HOME restores first triad and swallows STEP. A simultaneous root change applies before assignment.",
+    B="Latch CROSS before assignment on STEP and apply FOLD after matching."),
 [("Step once while opening BRAID.", "Prefer for common tones because two voices need no movement.", "A tied assignment exchanges phases.", "Compare fixed order and all six costs.", "Minimum one semitone instead of thirteen."),
  ("Clock HOME on the second chord and monitor BASS.", "Choose for bass anchoring because its output follows minimum pitch.", "The extra pulse advances past home.", "Send simultaneous HOME and STEP.", "Destination zero and bass at root."),
  ("Set MAX and sweep FOLD to full.", "Reserve for exaggerated movement because the minimum guarantee is intentionally removed.", "Contraction overshoots the median.", "Use every permutation at both endpoints.", "MAX cost at least fixed and full contraction gives unison.")],
@@ -22,7 +25,10 @@ STUDIES = {
 "Sample 256 points of (cos t + SHAPE cos 3t,(1−ECC)sin t). Clamp total ECC to 0.8. Shear then rotate and normalize by maximum radius. Close with point zero. Accumulate Euclidean chord lengths and use a monotone cursor to invert that table at 256 equal distances. Reverse phase direction only in REV. Crossfade an antialiased pair of tables after construction.",
 "P028 draws a one-dimensional ramp. P245 modulates a carrier. This exports both coordinates of a constant-distance trajectory.",
 "free orbit, initial X positive with zero spin",
-"SYNC zeros phase before increment and cancels a coincident lap.",
+options(
+    Core="SYNC zeros phase before increment and restarts both axes.",
+    A="SYNC zeros phase before increment and cancels a coincident lap.",
+    B="SYNC zeros phase before stepping in the new REV direction. Commit SKEW only with a complete table."),
 [("Raise ECC while sweeping SHAPE.", "Prefer for motion studies because the turn does not stall.", "Tight bends create unequal steps.", "Compare cumulative distances at 256 samples.", "Close within 1e−9 and equal target distances within 1e−9."),
  ("Add full ECCCV and observe LAP at 55 Hz.", "Choose for synchronized scans because the extra pulse distinguishes full circuits.", "A SYNC pulse counts twice.", "Reset on the final step.", "No false LAP and vertical radius remains at least 0.2 before normalization."),
  ("Set REV and SKEW 50%.", "Reserve for mirrored motion because handedness changes independently of the shear.", "A reversed table loses closure.", "Compare determinant and endpoint.", "Unit shear determinant, orientation reversed and same first point.")],
@@ -34,8 +40,14 @@ STUDIES = {
 "Set ROOT 110 Hz, RATE 4 Hz and BITS three. Pulse SEED and count the succeeding changes.",
 "Advance n modulo 2^BITS. Compute g=n xor (n shifted right by one), then m=g xor previous. For each set bit retrigger the corresponding harmonic at bit index plus one with a 32-frame attack and 50 ms release. BIN uses n directly. SLEW overrides release. Normalize by BITS. First external edge selects clocked mode until SEED, suppressing free ticks.",
 "P018 accumulates charge and P251 grows cells. Here transition bits select pitched partials and a Gray cycle changes one.",
-"silent until first tick, then free or externally clocked",
-"SEED or length change clears history first, inhibiting that tick and CARRY.",
+options(
+    Core="silent until first internal tick",
+    A="silent until first tick, then free or externally clocked",
+    B="silent until first internal tick"),
+options(
+    Core="SEED or a length change clears history and suppresses that internal tick.",
+    A="SEED or length change clears history first, inhibiting that tick and CARRY.",
+    B="Latch GRAY and rebaseline the word before the next tick. SEED or a length change inhibits that tick."),
 [("Sweep BITS then leave a whole cycle.", "Prefer for sparse articulation because adjacent masks are one-hot.", "Wrap restarts all harmonics.", "Enumerate 2 to 8 bits including the closing edge.", "Every Gray xor has population one."),
  ("Patch CLK and use CARRY as a downbeat.", "Choose for phrase endings because missing edges stop advancement.", "A missing pulse starts the free oscillator clock.", "Pause just before wrap.", "One CARRY on resumption and none during the pause."),
  ("Choose BIN and raise SLEW.", "Reserve for clusters because a carry enables multiple harmonics.", "An eight-bit carry overflows gain.", "Use word 255 then zero.", "Eight changed bits and normalized peak ≤1.")],
@@ -48,7 +60,10 @@ STUDIES = {
 "Timestamp positive crossings with ±0.05 hysteresis on decoded audio and accept 55…1760 Hz. Extrapolate phases for two periods. Form z=(1−w) exp(iA)+w exp(iB) at the selected ratio. If magnitude below 0.05 decay correction toward zero. Else wrap angle(z)−phase and clamp correction to ±10% of ROOT (PULL replaces limit). Low-pass with LAG. Use a sole surviving reference at full weight, free-run after both expire.",
 "P012 predicts clock events and P248 measures tuning. Here an oscillator steers by circular phase disagreement.",
 "free at ROOT without valid references",
-"RST clears both intervals and phase. HOLD freezes correction only after valid acquisition.",
+options(
+    Core="Expire stale intervals before combining simultaneous reference crossings.",
+    A="RST clears both intervals, phase and ERROR before either crossing.",
+    B="HOLD freezes only an acquired correction. A lower PULL cap still clips the retained value."),
 [("Sweep LOCK through halfway.", "Prefer for duelling clocks because contradictory targets have an explicit dead zone.", "Opposite phases cause a full-scale jump.", "Feed phases zero and π at equal weight.", "Correction tends to zero without a discontinuity."),
  ("Reset at the second edge and monitor ERROR.", "Choose for debugging phase because the magnitude tap exposes disagreement.", "The phase tap rails during reset.", "Remove one then both inputs.", "ERROR clears after two stale periods."),
  ("Set HOLD and PULL to zero.", "Reserve for manual capture because HOLD deliberately ignores new targets.", "Changing the cap leaves an unsafe retained correction.", "Tighten PULL during HOLD.", "Reclamp retained correction immediately to zero.")],
@@ -61,7 +76,10 @@ STUDIES = {
 "For inner phase u = ratio × carrier phase use m = sin(u + e sin u), e=0.3 by default. TWO averages m with its π-offset partner. Add Dm to unwrapped outer phase. Limit D to min(request,0.8/(ratio(1+e))) and slew depth by ≤0.05 carrier increments per sample. Decay D after GATE. MOD exports the bounded orbit before depth. Suppress modulator products above the guard band by reducing depth to zero above carrier × ratio = 4 kHz.",
 "P211 shifts incoming audio and P242 draws a planar path. Here a second phase bends a newly generated pitch.",
 "carrier free, depth zero before a gate",
-"Latch ratio and new depth before retrigger, preserve carrier phase.",
+options(
+    Core="Latch ratio and new depth before retrigger, preserve carrier phase.",
+    A="Sum DEP and DEPTH before limiting each GATE retrigger. Preserve carrier phase and MOD.",
+    B="Fade displacement down before changing PAIR or SKEW. Retain the latest GATE request."),
 [("Raise depth during regular gates.", "Prefer for pitch-centred attack because the periodic displacement averages to zero at constant depth.", "Carrier runs backward.", "Measure one full carrier period at the cap.", "Mean increment equals carrier within 1e−9 and minimum stays positive."),
  ("Apply DEP 5 V and monitor MOD separately.", "Choose for phase reference because MOD is present before gating.", "External depth bypasses the limiter.", "Apply both maximum demands.", "Peak phase step ≤1.85 carrier increments."),
  ("Set TWO and increase SKEW.", "Reserve for asymmetry because opposite orbits cancel at zero eccentricity.", "A skew update causes a phase jump.", "Compare zero and 0.8 eccentricity at fixed ratio.", "Opposite sum nulls below 1e−12 at zero and stays bounded at maximum.")],
