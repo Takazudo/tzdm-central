@@ -54,7 +54,8 @@ Rules that the tool enforces:
 * Every net has at least two terminals. Add a test point where a net leaves the tile.
 * An ID has at most 32 characters with the tile name in front. Pass `id=` for a long instance name. A net and a part need different names, in lower case too.
 * Foreign copper stays 0.2 mm apart, copper stays 0.3 mm from the edge. Tracks are 0.3 mm. These are choices for these drawings, not fabrication rules.
-* The tiles of a version fit together on one board of its narrower front. This needs the group's D records.
+* Each tile fits the board of the narrower front, and all tiles of a version together need less area than that board. The tool does not arrange them. This needs the group's D records.
+* A pin of a chip stands for the same net on every tile. For an amplifier the net must also match its slot in the CSV, for example `8/9/10` with `VCF from + GND and − scaleMinus`.
 
 ## Commands
 

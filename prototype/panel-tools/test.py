@@ -436,6 +436,7 @@ def zones():
     for change in (dict(provisional=False), dict(count=12), dict(zones={}), dict(zones=dict(kROOT=["C"])),
                    dict(zones=dict(kROOT=[""]*12)), dict(zones=dict(kROOT=["C", "Long"]))):
         reject("sectors", lambda: adapter.build(c, 10, pts, dict(plain, sectors=spec | change)))
+    reject("must say 2 zones", lambda: adapter.build(c, 10, pts, dict(plain, sectors=dict(spec, zones=dict(kROOT=["a", "b"])))))
     reject("must say 11 zones", lambda: adapter.build(c, 10, pts, dict(plain, sectors=dict(spec, zones=dict(kROOT=notes[1:])))))
     for ref in ("iNOTE", "kGONE"):
         reject("plain dial or fader", lambda: adapter.build(c, 10, pts, dict(plain, sectors=dict(spec, zones={ref: notes}))))

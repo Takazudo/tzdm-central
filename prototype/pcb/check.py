@@ -27,7 +27,7 @@ TILE_EVIDENCE = {"pcb": "synthetic-routed", "schematic": "tile-passives",
 MODES = tuple(EVIDENCE)
 GROUPS = ("B29", "B30", "B31", "B32", "B33", "B34")
 # The six reviewed tile receipts. They hold the digest of every source and view.
-TILE_LOCK = "12df3077df0d2904d5b6073f8364c5d9569bbc5b223e7c1d4681c6d78d5b0c40"
+TILE_LOCK = "f4167cbe2d3ae6fa23e7d393da47f324a0737a392337dba04a8b6c5dd92a25c7"
 # Independent anchors from the reviewed readView replay. A replacement snapshot
 # must be reviewed even if all of its generated receipts were updated together.
 REPLAY = {
@@ -408,7 +408,7 @@ def main():
     action.add_argument("--all", action="store_true")
     action.add_argument("--output", type=Path)
     args = parser.parse_args()
-    require(sha(RECEIPT.read_bytes()) == "782cce278059395095e9e2aeed69d5b84c980f9f39029ca5b8a17b584cd7589c"
+    require(sha(RECEIPT.read_bytes()) == "b21d7ac64d63195bb5c25e1fd00035b9244f3e4501a0c0ec6b1560a28e725f55"
             and sha(FRONTS.read_bytes()) == "0159b691a99abb5d740a290bdbf61893e68a2016358b20177e4c01d40e1a27e7",
             "review original download changes")
     rows, candidates, tiled = inventory()

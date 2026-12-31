@@ -102,6 +102,27 @@ def pin_known(point, row, names):
     return re.search(r"(?<![A-Za-z0-9])" + re.escape(point["pin"]) + r"(?![A-Za-z0-9])", text)
 
 
+def pin_function(point, row, names):
+    """An amplifier slot such as 8/9/10 lists output, minus and plus, and its function names all three."""
+    for used in (json.loads(row["channels"] or "null") or {"used": ()})["used"]:
+        slot, m = used["slot"].split("/"), re.fullmatch(r"(?:\w+: )?(\S+)(?: [a-z ]+)? from \+ (\S+) and − (\S+)(?: unity feedback)?", used["function"])
+        if m and len(slot) == 3 and point["pin"] in slot:
+            wanted = (m[1], m[3], m[2])[slot.index(point["pin"])]
+            return wanted in names
+    return True
+
+
+def one_net_per_pin(mapping):
+    """The same pin may stand on several tiles. Then the nets must share a name of the CSV."""
+    seen = {}
+    for entry in mapping["tiles"]:
+        nets = {n["name"]: set(n["ends"]) for n in entry["nets"]}
+        for p in entry["points"]:
+            pin = p["instance"], p["pin"]
+            seen[pin] = seen.get(pin, nets[p["net"]]) & nets[p["net"]]
+            require(seen[pin], f"{mapping['key']} {entry['id']}: {p['instance']} pin {p['pin']} is on another net elsewhere")
+
+
 def tile(entry, circuit, board, pop, area):
     parts, points = ({p["id"]: p for p in entry[k]} for k in ("parts", "points"))
     components = {c["id"]: c for c in circuit["components"]}
@@ -133,6 +154,7 @@ def tile(entry, circuit, board, pop, area):
         require(not row["draw"], f"{ident}: test point on a drawable part")
         require(at[ident, "tip"] == p["net"], f"{ident}: net")
         require(pin_known(p, row, names[p["net"]]["ends"]), f"{ident}: {p['instance']} names no pin {p['pin']}")
+        require(pin_function(p, row, set(names[p["net"]]["ends"])), f"{ident}: {p['instance']} pin {p['pin']} has another function")
     size = [float(n) for n in board["outline"]["end"]]
     require(board["outline"]["start"] == ["0", "0"] and size == [float(n) for n in entry["size"]], "outline")
     require(size[0] <= area[0] and size[1] <= area[1], f"{size} mm does not fit the narrower front's board {area}")
@@ -183,6 +205,10 @@ def version(folder, circuit, design, receipt, csv, core=None):
         same = lambda i: i in core and all(core[i][f] == pop[i][f] for f in ("value_spec", "terminals"))
         require(any(not same(p["instance"]) for t in own for p in t["parts"]),
                 f"{key}: its own tile shows only parts that Core has too")
+    one_net_per_pin(mapping)
+    width, height = population.board_area(design)
+    require(sum(a * b for a, b in (t["size"] for t in mapping["tiles"])) <= width * height,
+            f"{key}: the tiles need more area than the board of the narrower front")
     for entry in mapping["tiles"]:
         try:
             tile(entry, decode(files[f"circuits/{entry['id']}.json"].decode()),

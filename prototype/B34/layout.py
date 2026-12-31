@@ -50,7 +50,7 @@ def gate(pop, ident, name, words):
 
 def shift(t, name, y):
     """5 V logic down to the processor: 20 kΩ over 20 kΩ and 10 kΩ. Returns the grounded pad."""
-    t.net("LOGIC", name)
+    t.net("LOGIC", name, f"fronti{name}/collector", because=f"The comparator on the front board drives {name} on the engine board.")
     t.net("GP8", "GP8")
     t.net("LOW", name + "low")
     parts = [t.part(name + "drop", 6, y), t.part(name + "foot", 11, y), t.part(name + "foot2", 16, y)]
@@ -165,7 +165,8 @@ def average(pop):
     return t
 
 
-def pitch(pop, ident):
+def pitch(pop, ident, pins=(10, 9, 8)):
+    plus, minus, out = pins
     t = T.Tile(ident, "Pitch output stage", 27, 18, pop,
                "51 kΩ and 3.01 kΩ over 51 kΩ stretch 2.5 V to 5.2 V. Two 1 MΩ lift the lowest note away from DAC code zero. "
                "The 0.1% parts here carry most of the pitch drift.")
@@ -174,13 +175,13 @@ def pitch(pop, ident):
         t.net(name, end)
     rf, cap = t.part("pitchRF", 6, 3), t.part("pitchRFc", 10, 6, 90)
     t.track(t.point("DAC.A", 2, 3, "DA", DAC, 2), rf.a)
-    t.track(rf.b, t.point("PITCH.plus", 15, 3, "PLUS", "pathamp1", 10))
+    t.track(rf.b, t.point("PITCH.plus", 15, 3, "PLUS", "pathamp1", plus))
     t.track((10, 3), cap.a, net="PLUS")
     foot, add, top = t.part("pitchFoot", 7, 11, 180), t.part("pitchAdd", 14, 11, 180), t.part("pitchTop", 19, 11, 180)
-    t.track(foot.a, t.point("PITCH.minus", 10.5, 11, "MINUS", "pathamp1", 9))
+    t.track(foot.a, t.point("PITCH.minus", 10.5, 11, "MINUS", "pathamp1", minus))
     t.track((10.5, 11), add.b)
     t.track(add.a, top.b)
-    t.track(top.a, t.point("PITCH.out", 24, 11, "LEVEL", "pathamp1", 8))
+    t.track(top.a, t.point("PITCH.out", 24, 11, "LEVEL", "pathamp1", out))
     one, two = t.part("pedestal1", 6, 15), t.part("pedestal2", 10.5, 15)
     t.track(t.point("VREF", 2, 15, "REF", *REF), one.a)
     t.track(one.b, two.a)
@@ -504,6 +505,6 @@ def version(key, pop):
         if v == "B":
             rows = [("frontoPITCH", AMP2, 8, 9), ("frontoOUT", AMP2, 14, None)]
         tiles.append(outputs(pop, "PITCH and OUT outputs", "PITCH senses its tip, because an oscillator listens to every cent.", rows))
-        tiles += {"Core": lambda: [law(pop), loss(pop), pitch(pop, "own3")], "B": lambda: [landing(pop)],
+        tiles += {"Core": lambda: [law(pop), loss(pop), pitch(pop, "own3", (3, 2, 1))], "B": lambda: [landing(pop)],
                   "A": lambda: [gate(pop, "own1", "HIT", "A strike begins when HIT passes 1.83 V."), strike(pop)]}[v]()
     return tiles

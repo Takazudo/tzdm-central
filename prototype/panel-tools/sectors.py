@@ -1,4 +1,5 @@
 """Opt-in Relay LIMIT, Needlework REP, Bookends SPAN and Remainder STEP proofs, and zone marks for any control."""
+import re
 from itertools import combinations
 from math import hypot
 from typing import Literal, TypedDict
@@ -73,7 +74,7 @@ def check_target(circuit, controls, mpns, spec=None):
             c = controls.get(ref)
             require(c and c["role"] in ("continuous", "unipolar fader") and not c["centre_zero"] and not c["states"],
                     f"zone marks need a plain dial or fader, not {ref}")
-            require(f"{len(labels)} zones" in c["range"], f"{ref}: the range must say {len(labels)} zones")
+            require(re.search(rf"(?<!\d){len(labels)} zones\b", c["range"]), f"{ref}: the range must say {len(labels)} zones")
         return
     if spec and spec.get("control") == "kSPAN":
         c = controls.get("kSPAN")

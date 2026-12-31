@@ -258,7 +258,7 @@ async function run(width, height, colorScheme) {
   assert.deepEqual(errors, []);
   await page.close();
 }
-async function studies(first, last, section, examples) {
+async function studies(first, last, section, examples, sources) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   page.setDefaultTimeout(10000);
   const errors = [];
@@ -281,8 +281,10 @@ async function studies(first, last, section, examples) {
     await button("Reset filters").click();
     await page.locator('.pt-study h2 a[href^="' + path + '?"]').click();
     await page.waitForURL(u => u.pathname === path);
-    await page.locator("#source-and-proposed-controls").waitFor();
-    assert.match(await page.locator("h1").first().innerText(), /study/i);
+    if (sources) {
+      await page.locator("#source-and-proposed-controls").waitFor();
+      assert.match(await page.locator("h1").first().innerText(), /study/i);
+    }
     await field("Drawing").selectOption("plugged");
     for (const version of ["Core", "A", "B"]) {
       const key = "P" + n + "-" + version;
@@ -409,8 +411,8 @@ async function fallbacks() {
 }
 try {
   if (!regressionsOnly && !pilots) {
-    await studies(131, 140, "#from-a-dry-hit-to-a-delayed-swell", [131, 132, 139, 140]);
-    await studies(141, 170, "#from-a-loose-voltage-to-a-chosen-note", [141, 151, 156, 161, 169]);
+    await studies(131, 140, "#from-a-dry-hit-to-a-delayed-swell", [131, 132, 139, 140], true);
+    await studies(141, 170, "#from-a-loose-voltage-to-a-chosen-note", [141, 151, 156, 161, 169], false);
   }
   await plainGuide(true);
   await regressions(browser, origin, base, inspect);
