@@ -10,13 +10,10 @@ function assemble({ projectRoot, logger }, target) {
   const root = resolve(projectRoot, "..");
   const cwd = existsSync(join(root, "package.json")) ? root
     : resolve(realpathSync(join(root, "node_modules")), "..");
-  const output = execFileSync("python3", ["-B", "-m", "prototype.index.build", "--output", target], {
+  const output = execFileSync("python3", ["-B", "-m", "prototype.site.assemble", "--output", target], {
     cwd, encoding: "utf8",
   });
   logger.info(output.trim());
-  logger.info(execFileSync("python3", ["-B", "-m", "prototype.pcb.check", "--output", target], {
-    cwd, encoding: "utf8",
-  }).trim());
 }
 
 export default {

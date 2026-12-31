@@ -104,12 +104,17 @@ def compare(identity, circuit, design, known):
 
 
 def collect():
+    yield from _collect_groups(GROUPS)
+
+
+def _collect_groups(numbers):
+    """Workers validate the whole register, then join disjoint groups in the temporary tree."""
     names, identities = catalog()
     with (HERE / "choices.tsv").open(encoding="utf-8", newline="") as stream:
         choices = editorial(names, csv.DictReader(stream, delimiter="\t"))
     require(choices.keys() == identities.keys(), "version coverage")
     known = baseline()
-    for number in GROUPS:
+    for number in numbers:
         group = {k: i for k, i in identities.items() if i["design_group"] == "D" + number}
         circuits = records(ROOT, "C" + number, group)
         designs = records(ROOT, "D" + number, group)
