@@ -1,0 +1,1000 @@
+{
+ "key": "P161-B",
+ "circuit": "b2bd6c1163ed4a40b93350c4b0a86625e6ba7f491477079bbc9d5649690cb4da",
+ "csv": "9581b64b3f131119b611350775d978ed0ad9ce18b6b7ef915f2c15dc8bf15dea",
+ "fitted": 188,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "GATE and CLK inputs with one threshold",
+   "note": "Both rows have the same delay and the same limit, so the wait that the module measures is the wait of the player.",
+   "size": [
+    26.5,
+    25
+   ],
+   "parts": [
+    {
+     "id": "edgetop",
+     "instance": "edgeTop",
+     "line": "L0045",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "EDGE"
+     ]
+    },
+    {
+     "id": "edgefoot",
+     "instance": "edgeFoot",
+     "line": "L0046",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgehold",
+     "instance": "edgeHold",
+     "line": "L0047",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "gateload",
+     "instance": "GATEload",
+     "line": "L0049",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "GATE",
+      "GND"
+     ]
+    },
+    {
+     "id": "gatesense",
+     "instance": "GATEsense",
+     "line": "L0050",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "GATE",
+      "GATE_P"
+     ]
+    },
+    {
+     "id": "gatehyst",
+     "instance": "GATEhyst",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "GATE_Q",
+      "GATE_P"
+     ]
+    },
+    {
+     "id": "gatepull",
+     "instance": "GATEpull",
+     "line": "L0052",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "GATE_Q"
+     ]
+    },
+    {
+     "id": "clkload",
+     "instance": "CLKload",
+     "line": "L0055",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "GND"
+     ]
+    },
+    {
+     "id": "clksense",
+     "instance": "CLKsense",
+     "line": "L0056",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkhyst",
+     "instance": "CLKhyst",
+     "line": "L0057",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkpull",
+     "instance": "CLKpull",
+     "line": "L0058",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLK_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-edge-b",
+     "instance": "events1",
+     "pin": "6",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-edge-a",
+     "instance": "events1",
+     "pin": "2",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-gate-t",
+     "instance": "tipGATE",
+     "pin": "T",
+     "net": "GATE"
+    },
+    {
+     "id": "tp-gate-clamp3",
+     "instance": "GATEclamp",
+     "pin": "3",
+     "net": "GATE_P"
+    },
+    {
+     "id": "tp-gate-plus",
+     "instance": "events1",
+     "pin": "3",
+     "net": "GATE_P"
+    },
+    {
+     "id": "tp-gate-out",
+     "instance": "events1",
+     "pin": "1",
+     "net": "GATE_Q"
+    },
+    {
+     "id": "tp-gate-s",
+     "instance": "tipGATE",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-clk-t",
+     "instance": "tipCLK",
+     "pin": "T",
+     "net": "CLK"
+    },
+    {
+     "id": "tp-clk-clamp3",
+     "instance": "CLKclamp",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-plus",
+     "instance": "events1",
+     "pin": "5",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-out",
+     "instance": "events1",
+     "pin": "7",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-clk-s",
+     "instance": "tipCLK",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE",
+     "ends": [
+      "EDGE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE",
+     "ends": [
+      "GATE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE_P",
+     "ends": [
+      "GATEplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE_Q",
+     "ends": [
+      "GATEQ"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK",
+     "ends": [
+      "CLK"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "CLKplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "CLKQ"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "HELD pitch output",
+   "note": "The loop closes at the jack, so the 1.5 kΩ that protects the output does not change the note.",
+   "size": [
+    20,
+    11.5
+   ],
+   "parts": [
+    {
+     "id": "heldlimit",
+     "instance": "HELDlimit",
+     "line": "L0087",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "HELD_D",
+      "HELD_T"
+     ]
+    },
+    {
+     "id": "heldfast",
+     "instance": "HELDfast",
+     "line": "L0089",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "HELD_D",
+      "HELD_M"
+     ]
+    },
+    {
+     "id": "heldremote",
+     "instance": "HELDremote",
+     "line": "L0088",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "HELD_T",
+      "HELD_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-held-drv",
+     "instance": "frontQuad2",
+     "pin": "8",
+     "net": "HELD_D"
+    },
+    {
+     "id": "tp-held-t",
+     "instance": "partoHELD",
+     "pin": "T",
+     "net": "HELD_T"
+    },
+    {
+     "id": "tp-held-minus",
+     "instance": "frontQuad2",
+     "pin": "9",
+     "net": "HELD_M"
+    },
+    {
+     "id": "tp-held-plug",
+     "instance": "mate19.socket",
+     "pin": "HELD",
+     "net": "HELD"
+    },
+    {
+     "id": "tp-held-plus",
+     "instance": "frontQuad2",
+     "pin": "10",
+     "net": "HELD"
+    }
+   ],
+   "nets": [
+    {
+     "name": "HELD_D",
+     "ends": [
+      "HELDdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "HELD_M",
+     "ends": [
+      "HELDneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "HELD_T",
+     "ends": [
+      "HELDtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "HELD",
+     "ends": [
+      "HELD"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "One fourth of a pitch for the converter",
+   "note": "Four equal resistors make a quarter of the pitch plus a quarter of the reference. PITCH and HELD take the same way, so an error of these parts is in both readings and leaves the comparison.",
+   "size": [
+    28,
+    17
+   ],
+   "parts": [
+    {
+     "id": "pickidle",
+     "instance": "pickIdle",
+     "line": "L0095",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "PICK",
+      "GND"
+     ]
+    },
+    {
+     "id": "armin",
+     "instance": "armIn",
+     "line": "L0096",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "PICK_B",
+      "FOURTH"
+     ]
+    },
+    {
+     "id": "armref",
+     "instance": "armRef",
+     "line": "L0097",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "VREF",
+      "FOURTH"
+     ]
+    },
+    {
+     "id": "arma",
+     "instance": "armA",
+     "line": "L0098",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "FOURTH",
+      "GND"
+     ]
+    },
+    {
+     "id": "armb",
+     "instance": "armB",
+     "line": "L0099",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "FOURTH",
+      "GND"
+     ]
+    },
+    {
+     "id": "codedamp",
+     "instance": "codeDamp",
+     "line": "L0100",
+     "mpn": "RC0603FR-07499RL",
+     "value": "499",
+     "nets": [
+      "CODE_B",
+      "CODE"
+     ]
+    },
+    {
+     "id": "codehold",
+     "instance": "codeHold",
+     "line": "L0101",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "CODE",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-select-d1",
+     "instance": "select",
+     "pin": "2",
+     "net": "PICK"
+    },
+    {
+     "id": "tp-pick-plus",
+     "instance": "engineQuad1",
+     "pin": "3",
+     "net": "PICK"
+    },
+    {
+     "id": "tp-pick-out",
+     "instance": "engineQuad1",
+     "pin": "1",
+     "net": "PICK_B"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-code-plus",
+     "instance": "engineQuad1",
+     "pin": "5",
+     "net": "FOURTH"
+    },
+    {
+     "id": "tp-code-out",
+     "instance": "engineQuad1",
+     "pin": "7",
+     "net": "CODE_B"
+    },
+    {
+     "id": "tp-sar-ain",
+     "instance": "sar",
+     "pin": "3",
+     "net": "CODE"
+    },
+    {
+     "id": "tp-sar-ainm",
+     "instance": "sar",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "PICK",
+     "ends": [
+      "PICK"
+     ],
+     "because": null
+    },
+    {
+     "name": "PICK_B",
+     "ends": [
+      "pickBuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "FOURTH",
+     "ends": [
+      "fourth"
+     ],
+     "because": null
+    },
+    {
+     "name": "CODE_B",
+     "ends": [
+      "codeBuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "CODE",
+     "ends": [
+      "code"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "owna",
+   "title": "4 V for the converter",
+   "note": "Five equal resistors turn 5 V into 4 V. The 44 µF stand at the converter pin and the 33 Ω separate them from the amplifier.",
+   "size": [
+    29,
+    13
+   ],
+   "parts": [
+    {
+     "id": "reftop",
+     "instance": "refTop",
+     "line": "L0102",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "VREF",
+      "FOUR"
+     ]
+    },
+    {
+     "id": "refleg1",
+     "instance": "refLeg1",
+     "line": "L0103",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "FOUR",
+      "TAP_A"
+     ]
+    },
+    {
+     "id": "refleg2",
+     "instance": "refLeg2",
+     "line": "L0104",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "TAP_A",
+      "TAP_B"
+     ]
+    },
+    {
+     "id": "refleg3",
+     "instance": "refLeg3",
+     "line": "L0105",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "TAP_B",
+      "TAP_C"
+     ]
+    },
+    {
+     "id": "refleg4",
+     "instance": "refLeg4",
+     "line": "L0106",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "TAP_C",
+      "GND"
+     ]
+    },
+    {
+     "id": "refdamp",
+     "instance": "refDamp",
+     "line": "L0107",
+     "mpn": "RC0402FR-0733RL",
+     "value": "33",
+     "nets": [
+      "FOUR_B",
+      "REF4"
+     ]
+    },
+    {
+     "id": "reftank1",
+     "instance": "refTank1",
+     "line": "L0108",
+     "mpn": "CL21A226MAQNNNE",
+     "value": "22u",
+     "nets": [
+      "REF4",
+      "GND"
+     ]
+    },
+    {
+     "id": "reftank2",
+     "instance": "refTank2",
+     "line": "L0109",
+     "mpn": "CL21A226MAQNNNE",
+     "value": "22u",
+     "nets": [
+      "REF4",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-four-plus",
+     "instance": "engineQuad1",
+     "pin": "10",
+     "net": "FOUR"
+    },
+    {
+     "id": "tp-four-out",
+     "instance": "engineQuad1",
+     "pin": "8",
+     "net": "FOUR_B"
+    },
+    {
+     "id": "tp-sar-ref",
+     "instance": "sar",
+     "pin": "1",
+     "net": "REF4"
+    },
+    {
+     "id": "tp-sar-gnd",
+     "instance": "sar",
+     "pin": "5",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "FOUR",
+     "ends": [
+      "four"
+     ],
+     "because": null
+    },
+    {
+     "name": "FOUR_B",
+     "ends": [
+      "fourBuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF4",
+     "ends": [
+      "REF4"
+     ],
+     "because": null
+    },
+    {
+     "name": "TAP_A",
+     "ends": [
+      "fourA"
+     ],
+     "because": null
+    },
+    {
+     "name": "TAP_B",
+     "ends": [
+      "fourB"
+     ],
+     "because": null
+    },
+    {
+     "name": "TAP_C",
+     "ends": [
+      "fourC"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "ownb",
+   "title": "From the DAC to HELD",
+   "note": "Every resistor of the gain is one 51 kΩ part or two in a row. HELD moves 1 V for 1 V while all of them warm up together. The SUM track is long in this drawing. On a real board it has to be the shortest one.",
+   "size": [
+    29,
+    19
+   ],
+   "parts": [
+    {
+     "id": "rawr",
+     "instance": "rawR",
+     "line": "L0120",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "RAW",
+      "RAWDC"
+     ]
+    },
+    {
+     "id": "rawc",
+     "instance": "rawC",
+     "line": "L0121",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "RAWDC",
+      "GND"
+     ]
+    },
+    {
+     "id": "back",
+     "instance": "back",
+     "line": "L0122",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "HELD",
+      "SUM"
+     ]
+    },
+    {
+     "id": "backc",
+     "instance": "backC",
+     "line": "L0129",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "HELD",
+      "SUM"
+     ]
+    },
+    {
+     "id": "lega",
+     "instance": "legA",
+     "line": "L0123",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "SUM",
+      "GND"
+     ]
+    },
+    {
+     "id": "legb",
+     "instance": "legB",
+     "line": "L0124",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "SUM",
+      "GND"
+     ]
+    },
+    {
+     "id": "legc",
+     "instance": "legC",
+     "line": "L0125",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "SUM",
+      "LEG"
+     ]
+    },
+    {
+     "id": "legd",
+     "instance": "legD",
+     "line": "L0126",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "LEG",
+      "GND"
+     ]
+    },
+    {
+     "id": "downa",
+     "instance": "downA",
+     "line": "L0127",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "VREF",
+      "DOWN"
+     ]
+    },
+    {
+     "id": "downb",
+     "instance": "downB",
+     "line": "L0128",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "DOWN",
+      "SUM"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-pair-outa",
+     "instance": "pair",
+     "pin": "2",
+     "net": "RAW"
+    },
+    {
+     "id": "tp-held-plus",
+     "instance": "engineQuad1",
+     "pin": "12",
+     "net": "RAWDC"
+    },
+    {
+     "id": "tp-held-out",
+     "instance": "engineQuad1",
+     "pin": "14",
+     "net": "HELD"
+    },
+    {
+     "id": "tp-held-minus",
+     "instance": "engineQuad1",
+     "pin": "13",
+     "net": "SUM"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-pair-gnd",
+     "instance": "pair",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "RAW",
+     "ends": [
+      "raw"
+     ],
+     "because": null
+    },
+    {
+     "name": "RAWDC",
+     "ends": [
+      "rawdc"
+     ],
+     "because": null
+    },
+    {
+     "name": "SUM",
+     "ends": [
+      "sum"
+     ],
+     "because": null
+    },
+    {
+     "name": "HELD",
+     "ends": [
+      "HELD"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEG",
+     "ends": [
+      "legMid"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOWN",
+     "ends": [
+      "downMid"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

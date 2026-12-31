@@ -1,0 +1,292 @@
+{
+ "version": "1",
+ "project": "owna",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "ratiolimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "ratiofast",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "ratioremote",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "swtrip-pull",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "swtrip-series",
+   "ref": "R4",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-ratio-drv",
+   "ref": "TP1",
+   "value": "RATIO.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-t",
+   "ref": "TP2",
+   "value": "RATIO.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-minus",
+   "ref": "TP3",
+   "value": "RATIO.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-plug",
+   "ref": "TP4",
+   "value": "RATIO.plug",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-plus",
+   "ref": "TP5",
+   "value": "RATIO.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP6",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trip-pin2",
+   "ref": "TP7",
+   "value": "TRIP.pin2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trip-plug",
+   "ref": "TP8",
+   "value": "TRIP.plug",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "ratio-d",
+   "name": "RATIO_D",
+   "terminals": [
+    {
+     "component": "tp-ratio-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "ratiolimit",
+     "pin": "a"
+    },
+    {
+     "component": "ratiofast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "ratio-m",
+   "name": "RATIO_M",
+   "terminals": [
+    {
+     "component": "ratiofast",
+     "pin": "b"
+    },
+    {
+     "component": "ratioremote",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ratio-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ratio-t",
+   "name": "RATIO_T",
+   "terminals": [
+    {
+     "component": "ratiolimit",
+     "pin": "b"
+    },
+    {
+     "component": "ratioremote",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ratio-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ratio",
+   "name": "RATIO",
+   "terminals": [
+    {
+     "component": "tp-ratio-plug",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ratio-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "swtrip-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sense",
+   "name": "SENSE",
+   "terminals": [
+    {
+     "component": "swtrip-pull",
+     "pin": "b"
+    },
+    {
+     "component": "swtrip-series",
+     "pin": "a"
+    },
+    {
+     "component": "tp-trip-pin2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "name": "TRIP",
+   "terminals": [
+    {
+     "component": "swtrip-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-trip-plug",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

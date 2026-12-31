@@ -1,0 +1,806 @@
+{
+ "key": "P165-Core",
+ "circuit": "ee079967c53b4d1b7a9fc8b35412b486a2af047f145c67f1b24c804165e305e2",
+ "csv": "b12439380cd4a96d8a66b099859108da706800a2ad6d58e8733ec218cd1b4519",
+ "fitted": 130,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "GATE and CLK inputs with one threshold",
+   "note": "The length of a note is the time between two edges of GATE. Rise and fall pass the same parts.",
+   "size": [
+    26.5,
+    25
+   ],
+   "parts": [
+    {
+     "id": "edgetop",
+     "instance": "edgeTop",
+     "line": "L0045",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "EDGE"
+     ]
+    },
+    {
+     "id": "edgefoot",
+     "instance": "edgeFoot",
+     "line": "L0046",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgehold",
+     "instance": "edgeHold",
+     "line": "L0047",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "gateload",
+     "instance": "GATEload",
+     "line": "L0049",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "GATE",
+      "GND"
+     ]
+    },
+    {
+     "id": "gatesense",
+     "instance": "GATEsense",
+     "line": "L0050",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "GATE",
+      "GATE_P"
+     ]
+    },
+    {
+     "id": "gatehyst",
+     "instance": "GATEhyst",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "GATE_Q",
+      "GATE_P"
+     ]
+    },
+    {
+     "id": "gatepull",
+     "instance": "GATEpull",
+     "line": "L0052",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "GATE_Q"
+     ]
+    },
+    {
+     "id": "clkload",
+     "instance": "CLKload",
+     "line": "L0055",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "GND"
+     ]
+    },
+    {
+     "id": "clksense",
+     "instance": "CLKsense",
+     "line": "L0056",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkhyst",
+     "instance": "CLKhyst",
+     "line": "L0057",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkpull",
+     "instance": "CLKpull",
+     "line": "L0058",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLK_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-edge-b",
+     "instance": "events1",
+     "pin": "6",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-edge-a",
+     "instance": "events1",
+     "pin": "2",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-gate-t",
+     "instance": "tipGATE",
+     "pin": "T",
+     "net": "GATE"
+    },
+    {
+     "id": "tp-gate-clamp3",
+     "instance": "GATEclamp",
+     "pin": "3",
+     "net": "GATE_P"
+    },
+    {
+     "id": "tp-gate-plus",
+     "instance": "events1",
+     "pin": "3",
+     "net": "GATE_P"
+    },
+    {
+     "id": "tp-gate-out",
+     "instance": "events1",
+     "pin": "1",
+     "net": "GATE_Q"
+    },
+    {
+     "id": "tp-gate-s",
+     "instance": "tipGATE",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-clk-t",
+     "instance": "tipCLK",
+     "pin": "T",
+     "net": "CLK"
+    },
+    {
+     "id": "tp-clk-clamp3",
+     "instance": "CLKclamp",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-plus",
+     "instance": "events1",
+     "pin": "5",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-out",
+     "instance": "events1",
+     "pin": "7",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-clk-s",
+     "instance": "tipCLK",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE",
+     "ends": [
+      "EDGE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE",
+     "ends": [
+      "GATE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE_P",
+     "ends": [
+      "GATEplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE_Q",
+     "ends": [
+      "GATEQ"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK",
+     "ends": [
+      "CLK"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "CLKplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "CLKQ"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and EXTRA gate outputs",
+   "note": "OUT carries the new length and EXTRA the added part. The falling edge matters as much as the rising edge.",
+   "size": [
+    29.2,
+    22.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0070",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outgain",
+     "instance": "OUTgain",
+     "line": "L0067",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outlead",
+     "instance": "OUTlead",
+     "line": "L0069",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outfoot",
+     "instance": "OUTfoot",
+     "line": "L0068",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "OUT_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "outidle",
+     "instance": "OUTidle",
+     "line": "L0066",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "OUT_C",
+      "GND"
+     ]
+    },
+    {
+     "id": "extralimit",
+     "instance": "EXTRAlimit",
+     "line": "L0076",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "EXTRA_D",
+      "EXTRA_T"
+     ]
+    },
+    {
+     "id": "extragain",
+     "instance": "EXTRAgain",
+     "line": "L0073",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "EXTRA_D",
+      "EXTRA_M"
+     ]
+    },
+    {
+     "id": "extralead",
+     "instance": "EXTRAlead",
+     "line": "L0075",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "EXTRA_D",
+      "EXTRA_M"
+     ]
+    },
+    {
+     "id": "extrafoot",
+     "instance": "EXTRAfoot",
+     "line": "L0074",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "EXTRA_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "extraidle",
+     "instance": "EXTRAidle",
+     "line": "L0072",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "EXTRA_C",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "frontQuad2",
+     "pin": "1",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "partoOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "frontQuad2",
+     "pin": "2",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "partoOUT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-out-cmd",
+     "instance": "mate16.socket",
+     "pin": "OUTcmd",
+     "net": "OUT_C"
+    },
+    {
+     "id": "tp-out-plus",
+     "instance": "frontQuad2",
+     "pin": "3",
+     "net": "OUT_C"
+    },
+    {
+     "id": "tp-extra-drv",
+     "instance": "frontQuad2",
+     "pin": "7",
+     "net": "EXTRA_D"
+    },
+    {
+     "id": "tp-extra-t",
+     "instance": "partoEXTRA",
+     "pin": "T",
+     "net": "EXTRA_T"
+    },
+    {
+     "id": "tp-extra-minus",
+     "instance": "frontQuad2",
+     "pin": "6",
+     "net": "EXTRA_M"
+    },
+    {
+     "id": "tp-extra-s",
+     "instance": "partoEXTRA",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-extra-cmd",
+     "instance": "mate16.socket",
+     "pin": "EXTRAcmd",
+     "net": "EXTRA_C"
+    },
+    {
+     "id": "tp-extra-plus",
+     "instance": "frontQuad2",
+     "pin": "5",
+     "net": "EXTRA_C"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_D",
+     "ends": [
+      "OUTdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "OUTneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "OUTtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_C",
+     "ends": [
+      "OUTcmd"
+     ],
+     "because": null
+    },
+    {
+     "name": "EXTRA_D",
+     "ends": [
+      "EXTRAdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "EXTRA_M",
+     "ends": [
+      "EXTRAneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "EXTRA_T",
+     "ends": [
+      "EXTRAtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "EXTRA_C",
+     "ends": [
+      "EXTRAcmd"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Converter inputs (ROUND MIN MAX)",
+   "note": "ROUND, MIN and MAX decide together where a note ends, so their three rows are drawn as one group.",
+   "size": [
+    23.2,
+    28
+   ],
+   "parts": [
+    {
+     "id": "roundshine",
+     "instance": "ROUNDshine",
+     "line": "L0061",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "ROUND_L",
+      "GND"
+     ]
+    },
+    {
+     "id": "roundfeed",
+     "instance": "ROUNDfeed",
+     "line": "L0077",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "ROUND",
+      "ROUND_A"
+     ]
+    },
+    {
+     "id": "roundhalf",
+     "instance": "ROUNDhalf",
+     "line": "L0078",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "ROUND_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "roundhold",
+     "instance": "ROUNDhold",
+     "line": "L0079",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "ROUND_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "minfeed",
+     "instance": "MINfeed",
+     "line": "L0081",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MIN",
+      "MIN_A"
+     ]
+    },
+    {
+     "id": "minhalf",
+     "instance": "MINhalf",
+     "line": "L0082",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MIN_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "minhold",
+     "instance": "MINhold",
+     "line": "L0083",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "MIN_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "maxfeed",
+     "instance": "MAXfeed",
+     "line": "L0085",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MAX",
+      "MAX_A"
+     ]
+    },
+    {
+     "id": "maxhalf",
+     "instance": "MAXhalf",
+     "line": "L0086",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MAX_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "maxhold",
+     "instance": "MAXhold",
+     "line": "L0087",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "MAX_A",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-round-sense",
+     "instance": "frontQuad1",
+     "pin": "2",
+     "net": "ROUND_L"
+    },
+    {
+     "id": "tp-round-levere",
+     "instance": "partsROUND",
+     "pin": "E",
+     "net": "ROUND_L"
+    },
+    {
+     "id": "tp-round-amp",
+     "instance": "frontQuad1",
+     "pin": "7",
+     "net": "ROUND"
+    },
+    {
+     "id": "tp-round-catch3",
+     "instance": "ROUNDcatch",
+     "pin": "3",
+     "net": "ROUND_A"
+    },
+    {
+     "id": "tp-round-catch1",
+     "instance": "ROUNDcatch",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-min-amp",
+     "instance": "frontQuad1",
+     "pin": "8",
+     "net": "MIN"
+    },
+    {
+     "id": "tp-min-catch3",
+     "instance": "MINcatch",
+     "pin": "3",
+     "net": "MIN_A"
+    },
+    {
+     "id": "tp-min-catch1",
+     "instance": "MINcatch",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-max-amp",
+     "instance": "frontQuad1",
+     "pin": "14",
+     "net": "MAX"
+    },
+    {
+     "id": "tp-max-catch3",
+     "instance": "MAXcatch",
+     "pin": "3",
+     "net": "MAX_A"
+    },
+    {
+     "id": "tp-max-catch1",
+     "instance": "MAXcatch",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "ROUND_L",
+     "ends": [
+      "ROUNDlamp"
+     ],
+     "because": null
+    },
+    {
+     "name": "ROUND",
+     "ends": [
+      "ROUND"
+     ],
+     "because": null
+    },
+    {
+     "name": "ROUND_A",
+     "ends": [
+      "ROUNDadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "MIN",
+     "ends": [
+      "MIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "MIN_A",
+     "ends": [
+      "MINadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "MAX",
+     "ends": [
+      "MAX"
+     ],
+     "because": null
+    },
+    {
+     "name": "MAX_A",
+     "ends": [
+      "MAXadc"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

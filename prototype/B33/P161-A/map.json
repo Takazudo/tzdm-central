@@ -1,0 +1,636 @@
+{
+ "key": "P161-A",
+ "circuit": "cde69f0cd03867a1b5067713e97970b4bfbd463cccb3edfaa58729b4850a5fa5",
+ "csv": "b753782221ed371728399aeb0283f5d6516b798ef21802434e5d2b83f6eb6652",
+ "fitted": 138,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "GATE and CLK inputs with one threshold",
+   "note": "Both rows have the same delay and the same limit, so the wait that the module measures is the wait of the player.",
+   "size": [
+    26.5,
+    25
+   ],
+   "parts": [
+    {
+     "id": "edgetop",
+     "instance": "edgeTop",
+     "line": "L0048",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "EDGE"
+     ]
+    },
+    {
+     "id": "edgefoot",
+     "instance": "edgeFoot",
+     "line": "L0049",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgehold",
+     "instance": "edgeHold",
+     "line": "L0050",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "gateload",
+     "instance": "GATEload",
+     "line": "L0052",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "GATE",
+      "GND"
+     ]
+    },
+    {
+     "id": "gatesense",
+     "instance": "GATEsense",
+     "line": "L0053",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "GATE",
+      "GATE_P"
+     ]
+    },
+    {
+     "id": "gatehyst",
+     "instance": "GATEhyst",
+     "line": "L0054",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "GATE_Q",
+      "GATE_P"
+     ]
+    },
+    {
+     "id": "gatepull",
+     "instance": "GATEpull",
+     "line": "L0055",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "GATE_Q"
+     ]
+    },
+    {
+     "id": "clkload",
+     "instance": "CLKload",
+     "line": "L0058",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "GND"
+     ]
+    },
+    {
+     "id": "clksense",
+     "instance": "CLKsense",
+     "line": "L0059",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkhyst",
+     "instance": "CLKhyst",
+     "line": "L0060",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkpull",
+     "instance": "CLKpull",
+     "line": "L0061",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLK_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-edge-b",
+     "instance": "events1",
+     "pin": "6",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-edge-a",
+     "instance": "events1",
+     "pin": "2",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-gate-t",
+     "instance": "tipGATE",
+     "pin": "T",
+     "net": "GATE"
+    },
+    {
+     "id": "tp-gate-clamp3",
+     "instance": "GATEclamp",
+     "pin": "3",
+     "net": "GATE_P"
+    },
+    {
+     "id": "tp-gate-plus",
+     "instance": "events1",
+     "pin": "3",
+     "net": "GATE_P"
+    },
+    {
+     "id": "tp-gate-out",
+     "instance": "events1",
+     "pin": "1",
+     "net": "GATE_Q"
+    },
+    {
+     "id": "tp-gate-s",
+     "instance": "tipGATE",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-clk-t",
+     "instance": "tipCLK",
+     "pin": "T",
+     "net": "CLK"
+    },
+    {
+     "id": "tp-clk-clamp3",
+     "instance": "CLKclamp",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-plus",
+     "instance": "events1",
+     "pin": "5",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-out",
+     "instance": "events1",
+     "pin": "7",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-clk-s",
+     "instance": "tipCLK",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE",
+     "ends": [
+      "EDGE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE",
+     "ends": [
+      "GATE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE_P",
+     "ends": [
+      "GATEplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE_Q",
+     "ends": [
+      "GATEQ"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK",
+     "ends": [
+      "CLK"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "CLKplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "CLKQ"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and WAIT gate outputs",
+   "note": "OUT and WAIT are 5 V gates behind 1.5 kΩ. The 4.7 kΩ at the command keeps both low while the processor starts.",
+   "size": [
+    29.2,
+    22.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0078",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outgain",
+     "instance": "OUTgain",
+     "line": "L0075",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outlead",
+     "instance": "OUTlead",
+     "line": "L0077",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outfoot",
+     "instance": "OUTfoot",
+     "line": "L0076",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "OUT_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "outidle",
+     "instance": "OUTidle",
+     "line": "L0074",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "OUT_C",
+      "GND"
+     ]
+    },
+    {
+     "id": "waitlimit",
+     "instance": "WAITlimit",
+     "line": "L0084",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "WAIT_D",
+      "WAIT_T"
+     ]
+    },
+    {
+     "id": "waitgain",
+     "instance": "WAITgain",
+     "line": "L0081",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "WAIT_D",
+      "WAIT_M"
+     ]
+    },
+    {
+     "id": "waitlead",
+     "instance": "WAITlead",
+     "line": "L0083",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "WAIT_D",
+      "WAIT_M"
+     ]
+    },
+    {
+     "id": "waitfoot",
+     "instance": "WAITfoot",
+     "line": "L0082",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "WAIT_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "waitidle",
+     "instance": "WAITidle",
+     "line": "L0080",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "WAIT_C",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "frontQuad1",
+     "pin": "14",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "partoOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "frontQuad1",
+     "pin": "13",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "partoOUT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-out-cmd",
+     "instance": "mate17.socket",
+     "pin": "OUTcmd",
+     "net": "OUT_C"
+    },
+    {
+     "id": "tp-out-plus",
+     "instance": "frontQuad1",
+     "pin": "12",
+     "net": "OUT_C"
+    },
+    {
+     "id": "tp-wait-drv",
+     "instance": "frontQuad2",
+     "pin": "1",
+     "net": "WAIT_D"
+    },
+    {
+     "id": "tp-wait-t",
+     "instance": "partoWAIT",
+     "pin": "T",
+     "net": "WAIT_T"
+    },
+    {
+     "id": "tp-wait-minus",
+     "instance": "frontQuad2",
+     "pin": "2",
+     "net": "WAIT_M"
+    },
+    {
+     "id": "tp-wait-s",
+     "instance": "partoWAIT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-wait-cmd",
+     "instance": "mate17.socket",
+     "pin": "WAITcmd",
+     "net": "WAIT_C"
+    },
+    {
+     "id": "tp-wait-plus",
+     "instance": "frontQuad2",
+     "pin": "3",
+     "net": "WAIT_C"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_D",
+     "ends": [
+      "OUTdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "OUTneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "OUTtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_C",
+     "ends": [
+      "OUTcmd"
+     ],
+     "because": null
+    },
+    {
+     "name": "WAIT_D",
+     "ends": [
+      "WAITdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "WAIT_M",
+     "ends": [
+      "WAITneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "WAIT_T",
+     "ends": [
+      "WAITtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "WAIT_C",
+     "ends": [
+      "WAITcmd"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "DROP switch",
+   "note": "DROP changes the rule of the queue. It is one switch, one pull-up and 1 kΩ in front of the processor pin.",
+   "size": [
+    23,
+    4
+   ],
+   "parts": [
+    {
+     "id": "swdrop-pull",
+     "instance": "swDROP.pull",
+     "line": "L0038",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SENSE"
+     ]
+    },
+    {
+     "id": "swdrop-series",
+     "instance": "swDROP.series",
+     "line": "L0039",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "SENSE",
+      "DROP"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    },
+    {
+     "id": "tp-drop-pin2",
+     "instance": "swDROP.panel",
+     "pin": "2",
+     "net": "SENSE"
+    },
+    {
+     "id": "tp-drop-plug",
+     "instance": "mate14.plug",
+     "pin": "DROP",
+     "net": "DROP"
+    }
+   ],
+   "nets": [
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "SENSE",
+     "ends": [
+      "swDROP/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "DROP",
+     "ends": [
+      "swDROP/GPIO",
+      "DROP"
+     ],
+     "because": "The far end of the series resistor is the wire that the board plug calls DROP."
+    }
+   ]
+  }
+ ]
+}

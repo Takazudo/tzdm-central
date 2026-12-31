@@ -1,0 +1,636 @@
+{
+ "key": "P163-A",
+ "circuit": "c6baddbd3e4ca40de06007aafcd64c9c1e066f4a2dd2e7b395baa8e2ccd4b466",
+ "csv": "1535a9dd54a207ff594395ad3b0e38086ab9b3e7d4d7b20dac50ba8afbca5307",
+ "fitted": 144,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "HIT and CLEAR inputs with one threshold",
+   "note": "CLEAR deletes the loop, so its row has the same hysteresis as HIT. A slow edge gives one event and not two.",
+   "size": [
+    26.5,
+    25
+   ],
+   "parts": [
+    {
+     "id": "edgetop",
+     "instance": "edgeTop",
+     "line": "L0048",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "EDGE"
+     ]
+    },
+    {
+     "id": "edgefoot",
+     "instance": "edgeFoot",
+     "line": "L0049",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgehold",
+     "instance": "edgeHold",
+     "line": "L0050",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "hitload",
+     "instance": "HITload",
+     "line": "L0052",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT",
+      "GND"
+     ]
+    },
+    {
+     "id": "hitsense",
+     "instance": "HITsense",
+     "line": "L0053",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT",
+      "HIT_P"
+     ]
+    },
+    {
+     "id": "hithyst",
+     "instance": "HIThyst",
+     "line": "L0054",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "HIT_Q",
+      "HIT_P"
+     ]
+    },
+    {
+     "id": "hitpull",
+     "instance": "HITpull",
+     "line": "L0055",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "HIT_Q"
+     ]
+    },
+    {
+     "id": "clearload",
+     "instance": "CLEARload",
+     "line": "L0070",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLEAR",
+      "GND"
+     ]
+    },
+    {
+     "id": "clearsense",
+     "instance": "CLEARsense",
+     "line": "L0071",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLEAR",
+      "CLEAR_P"
+     ]
+    },
+    {
+     "id": "clearhyst",
+     "instance": "CLEARhyst",
+     "line": "L0072",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLEAR_Q",
+      "CLEAR_P"
+     ]
+    },
+    {
+     "id": "clearpull",
+     "instance": "CLEARpull",
+     "line": "L0073",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLEAR_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-edge-b",
+     "instance": "events1",
+     "pin": "6",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-edge-a",
+     "instance": "events1",
+     "pin": "2",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-hit-t",
+     "instance": "tipHIT",
+     "pin": "T",
+     "net": "HIT"
+    },
+    {
+     "id": "tp-hit-clamp3",
+     "instance": "HITclamp",
+     "pin": "3",
+     "net": "HIT_P"
+    },
+    {
+     "id": "tp-hit-plus",
+     "instance": "events1",
+     "pin": "3",
+     "net": "HIT_P"
+    },
+    {
+     "id": "tp-hit-out",
+     "instance": "events1",
+     "pin": "1",
+     "net": "HIT_Q"
+    },
+    {
+     "id": "tp-hit-s",
+     "instance": "tipHIT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-clear-t",
+     "instance": "tipCLEAR",
+     "pin": "T",
+     "net": "CLEAR"
+    },
+    {
+     "id": "tp-clear-clamp3",
+     "instance": "CLEARclamp",
+     "pin": "3",
+     "net": "CLEAR_P"
+    },
+    {
+     "id": "tp-clear-plus",
+     "instance": "events2",
+     "pin": "5",
+     "net": "CLEAR_P"
+    },
+    {
+     "id": "tp-clear-out",
+     "instance": "events2",
+     "pin": "7",
+     "net": "CLEAR_Q"
+    },
+    {
+     "id": "tp-clear-s",
+     "instance": "tipCLEAR",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE",
+     "ends": [
+      "EDGE"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT",
+     "ends": [
+      "HIT"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_P",
+     "ends": [
+      "HITplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_Q",
+     "ends": [
+      "HITQ"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLEAR",
+     "ends": [
+      "CLEAR"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLEAR_P",
+     "ends": [
+      "CLEARplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLEAR_Q",
+     "ends": [
+      "CLEARQ"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "PLAY and DOWN gate outputs",
+   "note": "PLAY can fire before a recorded hit was played, DOWN marks the first line. Both start low, so power-up is no hit.",
+   "size": [
+    29.2,
+    22.5
+   ],
+   "parts": [
+    {
+     "id": "playlimit",
+     "instance": "PLAYlimit",
+     "line": "L0084",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "PLAY_D",
+      "PLAY_T"
+     ]
+    },
+    {
+     "id": "playgain",
+     "instance": "PLAYgain",
+     "line": "L0081",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "PLAY_D",
+      "PLAY_M"
+     ]
+    },
+    {
+     "id": "playlead",
+     "instance": "PLAYlead",
+     "line": "L0083",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "PLAY_D",
+      "PLAY_M"
+     ]
+    },
+    {
+     "id": "playfoot",
+     "instance": "PLAYfoot",
+     "line": "L0082",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "PLAY_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "playidle",
+     "instance": "PLAYidle",
+     "line": "L0080",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "PLAY_C",
+      "GND"
+     ]
+    },
+    {
+     "id": "downlimit",
+     "instance": "DOWNlimit",
+     "line": "L0090",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "DOWN_D",
+      "DOWN_T"
+     ]
+    },
+    {
+     "id": "downgain",
+     "instance": "DOWNgain",
+     "line": "L0087",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "DOWN_D",
+      "DOWN_M"
+     ]
+    },
+    {
+     "id": "downlead",
+     "instance": "DOWNlead",
+     "line": "L0089",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "DOWN_D",
+      "DOWN_M"
+     ]
+    },
+    {
+     "id": "downfoot",
+     "instance": "DOWNfoot",
+     "line": "L0088",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "DOWN_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "downidle",
+     "instance": "DOWNidle",
+     "line": "L0086",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "DOWN_C",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-play-drv",
+     "instance": "frontQuad1",
+     "pin": "14",
+     "net": "PLAY_D"
+    },
+    {
+     "id": "tp-play-t",
+     "instance": "partoPLAY",
+     "pin": "T",
+     "net": "PLAY_T"
+    },
+    {
+     "id": "tp-play-minus",
+     "instance": "frontQuad1",
+     "pin": "13",
+     "net": "PLAY_M"
+    },
+    {
+     "id": "tp-play-s",
+     "instance": "partoPLAY",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-play-cmd",
+     "instance": "mate18.socket",
+     "pin": "PLAYcmd",
+     "net": "PLAY_C"
+    },
+    {
+     "id": "tp-play-plus",
+     "instance": "frontQuad1",
+     "pin": "12",
+     "net": "PLAY_C"
+    },
+    {
+     "id": "tp-down-drv",
+     "instance": "frontQuad2",
+     "pin": "1",
+     "net": "DOWN_D"
+    },
+    {
+     "id": "tp-down-t",
+     "instance": "partoDOWN",
+     "pin": "T",
+     "net": "DOWN_T"
+    },
+    {
+     "id": "tp-down-minus",
+     "instance": "frontQuad2",
+     "pin": "2",
+     "net": "DOWN_M"
+    },
+    {
+     "id": "tp-down-s",
+     "instance": "partoDOWN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-down-cmd",
+     "instance": "mate18.socket",
+     "pin": "DOWNcmd",
+     "net": "DOWN_C"
+    },
+    {
+     "id": "tp-down-plus",
+     "instance": "frontQuad2",
+     "pin": "3",
+     "net": "DOWN_C"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLAY_D",
+     "ends": [
+      "PLAYdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLAY_M",
+     "ends": [
+      "PLAYneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLAY_T",
+     "ends": [
+      "PLAYtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLAY_C",
+     "ends": [
+      "PLAYcmd"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOWN_D",
+     "ends": [
+      "DOWNdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOWN_M",
+     "ends": [
+      "DOWNneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOWN_T",
+     "ends": [
+      "DOWNtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOWN_C",
+     "ends": [
+      "DOWNcmd"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "OVER switch",
+   "note": "OVER decides whether HIT writes into the running loop. A broken wire reads PLAY, so it cannot damage the loop.",
+   "size": [
+    23,
+    4
+   ],
+   "parts": [
+    {
+     "id": "swover-pull",
+     "instance": "swOVER.pull",
+     "line": "L0038",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SENSE"
+     ]
+    },
+    {
+     "id": "swover-series",
+     "instance": "swOVER.series",
+     "line": "L0039",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "SENSE",
+      "OVER"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    },
+    {
+     "id": "tp-over-pin2",
+     "instance": "swOVER.panel",
+     "pin": "2",
+     "net": "SENSE"
+    },
+    {
+     "id": "tp-over-plug",
+     "instance": "mate14.plug",
+     "pin": "OVER",
+     "net": "OVER"
+    }
+   ],
+   "nets": [
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "SENSE",
+     "ends": [
+      "swOVER/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "OVER",
+     "ends": [
+      "swOVER/GPIO",
+      "OVER"
+     ],
+     "because": "The far end of the series resistor is the wire that the board plug calls OVER."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "dacdamp",
+   "ref": "R1",
+   "value": "33",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "pairvdd",
+   "ref": "C1",
+   "value": "100n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "pairvrefio",
+   "ref": "C2",
+   "value": "1u",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "rawr",
+   "ref": "R2",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rawc",
+   "ref": "C3",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "syncidle",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-ref",
+   "ref": "TP1",
+   "value": "REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pair-vdd",
+   "ref": "TP2",
+   "value": "pair.VDD",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pair-refio",
+   "ref": "TP3",
+   "value": "pair.REFIO",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pair-outa",
+   "ref": "TP4",
+   "value": "pair.OUTA",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-plug",
+   "ref": "TP5",
+   "value": "RATIO.plug",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pair-gnd",
+   "ref": "TP6",
+   "value": "pair.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pair-sync",
+   "ref": "TP7",
+   "value": "pair.SYNC",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP8",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "pairvdd",
+     "pin": "b"
+    },
+    {
+     "component": "pairvrefio",
+     "pin": "b"
+    },
+    {
+     "component": "rawc",
+     "pin": "b"
+    },
+    {
+     "component": "tp-pair-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vref",
+   "name": "VREF",
+   "terminals": [
+    {
+     "component": "dacdamp",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vdd",
+   "name": "VDD",
+   "terminals": [
+    {
+     "component": "dacdamp",
+     "pin": "b"
+    },
+    {
+     "component": "pairvdd",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pair-vdd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vrefio",
+   "name": "VREFIO",
+   "terminals": [
+    {
+     "component": "pairvrefio",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pair-refio",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "raw",
+   "name": "RAW",
+   "terminals": [
+    {
+     "component": "rawr",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pair-outa",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ratio",
+   "name": "RATIO",
+   "terminals": [
+    {
+     "component": "rawr",
+     "pin": "b"
+    },
+    {
+     "component": "rawc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ratio-plug",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "syncidle",
+     "pin": "b"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sync",
+   "name": "SYNC",
+   "terminals": [
+    {
+     "component": "syncidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pair-sync",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

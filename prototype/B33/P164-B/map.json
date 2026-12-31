@@ -1,0 +1,817 @@
+{
+ "key": "P164-B",
+ "circuit": "e5963fc1adf17059e43b13d23fd0adaebce5ccb2a276e334c20386ee9736ae81",
+ "csv": "27d9dff23c4d234e901e8b324d1a02d0258b670a6b5599eb76ffaca89b159115",
+ "fitted": 152,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "CLK inputs with one threshold",
+   "note": "Only the period of the clock counts here. The threshold is made from the reference and does not follow the supply.",
+   "size": [
+    26.5,
+    17
+   ],
+   "parts": [
+    {
+     "id": "edgetop",
+     "instance": "edgeTop",
+     "line": "L0048",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "EDGE"
+     ]
+    },
+    {
+     "id": "edgefoot",
+     "instance": "edgeFoot",
+     "line": "L0049",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgehold",
+     "instance": "edgeHold",
+     "line": "L0050",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "clkload",
+     "instance": "CLKload",
+     "line": "L0052",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "GND"
+     ]
+    },
+    {
+     "id": "clksense",
+     "instance": "CLKsense",
+     "line": "L0053",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkhyst",
+     "instance": "CLKhyst",
+     "line": "L0054",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkpull",
+     "instance": "CLKpull",
+     "line": "L0055",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLK_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-edge-b",
+     "instance": "events1",
+     "pin": "6",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-edge-a",
+     "instance": "events1",
+     "pin": "2",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-clk-t",
+     "instance": "tipCLK",
+     "pin": "T",
+     "net": "CLK"
+    },
+    {
+     "id": "tp-clk-clamp3",
+     "instance": "CLKclamp",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-plus",
+     "instance": "events1",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-out",
+     "instance": "events1",
+     "pin": "1",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-clk-s",
+     "instance": "tipCLK",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE",
+     "ends": [
+      "EDGE"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK",
+     "ends": [
+      "CLK"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "CLKplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "CLKQ"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "BEAT and TRUE gate outputs",
+   "note": "BEAT is a short pulse and TRUE a long level. The 22 pF are there to keep both stages calm with a long cable. This was not measured.",
+   "size": [
+    29.2,
+    22.5
+   ],
+   "parts": [
+    {
+     "id": "beatlimit",
+     "instance": "BEATlimit",
+     "line": "L0072",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "BEAT_D",
+      "BEAT_T"
+     ]
+    },
+    {
+     "id": "beatgain",
+     "instance": "BEATgain",
+     "line": "L0069",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "BEAT_D",
+      "BEAT_M"
+     ]
+    },
+    {
+     "id": "beatlead",
+     "instance": "BEATlead",
+     "line": "L0071",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "BEAT_D",
+      "BEAT_M"
+     ]
+    },
+    {
+     "id": "beatfoot",
+     "instance": "BEATfoot",
+     "line": "L0070",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "BEAT_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "beatidle",
+     "instance": "BEATidle",
+     "line": "L0068",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "BEAT_C",
+      "GND"
+     ]
+    },
+    {
+     "id": "truelimit",
+     "instance": "TRUElimit",
+     "line": "L0087",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "TRUE_D",
+      "TRUE_T"
+     ]
+    },
+    {
+     "id": "truegain",
+     "instance": "TRUEgain",
+     "line": "L0084",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "TRUE_D",
+      "TRUE_M"
+     ]
+    },
+    {
+     "id": "truelead",
+     "instance": "TRUElead",
+     "line": "L0086",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "TRUE_D",
+      "TRUE_M"
+     ]
+    },
+    {
+     "id": "truefoot",
+     "instance": "TRUEfoot",
+     "line": "L0085",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "TRUE_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "trueidle",
+     "instance": "TRUEidle",
+     "line": "L0083",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "TRUE_C",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-beat-drv",
+     "instance": "frontQuad1",
+     "pin": "14",
+     "net": "BEAT_D"
+    },
+    {
+     "id": "tp-beat-t",
+     "instance": "partoBEAT",
+     "pin": "T",
+     "net": "BEAT_T"
+    },
+    {
+     "id": "tp-beat-minus",
+     "instance": "frontQuad1",
+     "pin": "13",
+     "net": "BEAT_M"
+    },
+    {
+     "id": "tp-beat-s",
+     "instance": "partoBEAT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-beat-cmd",
+     "instance": "mate17.socket",
+     "pin": "BEATcmd",
+     "net": "BEAT_C"
+    },
+    {
+     "id": "tp-beat-plus",
+     "instance": "frontQuad1",
+     "pin": "12",
+     "net": "BEAT_C"
+    },
+    {
+     "id": "tp-true-drv",
+     "instance": "frontQuad2",
+     "pin": "7",
+     "net": "TRUE_D"
+    },
+    {
+     "id": "tp-true-t",
+     "instance": "partoTRUE",
+     "pin": "T",
+     "net": "TRUE_T"
+    },
+    {
+     "id": "tp-true-minus",
+     "instance": "frontQuad2",
+     "pin": "6",
+     "net": "TRUE_M"
+    },
+    {
+     "id": "tp-true-s",
+     "instance": "partoTRUE",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-true-cmd",
+     "instance": "mate17.socket",
+     "pin": "TRUEcmd",
+     "net": "TRUE_C"
+    },
+    {
+     "id": "tp-true-plus",
+     "instance": "frontQuad2",
+     "pin": "5",
+     "net": "TRUE_C"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_D",
+     "ends": [
+      "BEATdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_M",
+     "ends": [
+      "BEATneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_T",
+     "ends": [
+      "BEATtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_C",
+     "ends": [
+      "BEATcmd"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_D",
+     "ends": [
+      "TRUEdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_M",
+     "ends": [
+      "TRUEneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_T",
+     "ends": [
+      "TRUEtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_C",
+     "ends": [
+      "TRUEcmd"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "RATIO converter",
+   "note": "The converter is fed from the 5 V reference through 33 Ω, so the pitch of RATIO follows the reference and not the logic supply.",
+   "size": [
+    27,
+    13
+   ],
+   "parts": [
+    {
+     "id": "dacdamp",
+     "instance": "dacDamp",
+     "line": "L0092",
+     "mpn": "RC0402FR-0733RL",
+     "value": "33",
+     "nets": [
+      "VREF",
+      "VDD"
+     ]
+    },
+    {
+     "id": "pairvdd",
+     "instance": "pairVDD",
+     "line": "L0093",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "VDD",
+      "GND"
+     ]
+    },
+    {
+     "id": "pairvrefio",
+     "instance": "pairVREFIO",
+     "line": "L0094",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "VREFIO",
+      "GND"
+     ]
+    },
+    {
+     "id": "rawr",
+     "instance": "rawR",
+     "line": "L0097",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "RAW",
+      "RATIO"
+     ]
+    },
+    {
+     "id": "rawc",
+     "instance": "rawC",
+     "line": "L0098",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "RATIO",
+      "GND"
+     ]
+    },
+    {
+     "id": "syncidle",
+     "instance": "syncIdle",
+     "line": "L0096",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "SYNC",
+      "V3"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-pair-vdd",
+     "instance": "pair",
+     "pin": "1",
+     "net": "VDD"
+    },
+    {
+     "id": "tp-pair-refio",
+     "instance": "pair",
+     "pin": "10",
+     "net": "VREFIO"
+    },
+    {
+     "id": "tp-pair-outa",
+     "instance": "pair",
+     "pin": "2",
+     "net": "RAW"
+    },
+    {
+     "id": "tp-ratio-plug",
+     "instance": "mate22.plug",
+     "pin": "RATIO",
+     "net": "RATIO"
+    },
+    {
+     "id": "tp-pair-gnd",
+     "instance": "pair",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-pair-sync",
+     "instance": "pair",
+     "pin": "7",
+     "net": "SYNC"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.plug",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "VDD",
+     "ends": [
+      "VDD"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREFIO",
+     "ends": [
+      "VREFIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "RAW",
+     "ends": [
+      "raw"
+     ],
+     "because": null
+    },
+    {
+     "name": "RATIO",
+     "ends": [
+      "RATIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "SYNC",
+     "ends": [
+      "SYNC"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "owna",
+   "title": "RATIO output and TRIP switch",
+   "note": "The ratio leaves as a pitch with the loop closed at the jack. TRIP only pulls one logic wire to ground.",
+   "size": [
+    23,
+    16
+   ],
+   "parts": [
+    {
+     "id": "ratiolimit",
+     "instance": "RATIOlimit",
+     "line": "L0089",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "RATIO_D",
+      "RATIO_T"
+     ]
+    },
+    {
+     "id": "ratiofast",
+     "instance": "RATIOfast",
+     "line": "L0091",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "RATIO_D",
+      "RATIO_M"
+     ]
+    },
+    {
+     "id": "ratioremote",
+     "instance": "RATIOremote",
+     "line": "L0090",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "RATIO_T",
+      "RATIO_M"
+     ]
+    },
+    {
+     "id": "swtrip-pull",
+     "instance": "swTRIP.pull",
+     "line": "L0038",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SENSE"
+     ]
+    },
+    {
+     "id": "swtrip-series",
+     "instance": "swTRIP.series",
+     "line": "L0039",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "SENSE",
+      "TRIP"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ratio-drv",
+     "instance": "frontQuad2",
+     "pin": "8",
+     "net": "RATIO_D"
+    },
+    {
+     "id": "tp-ratio-t",
+     "instance": "partoRATIO",
+     "pin": "T",
+     "net": "RATIO_T"
+    },
+    {
+     "id": "tp-ratio-minus",
+     "instance": "frontQuad2",
+     "pin": "9",
+     "net": "RATIO_M"
+    },
+    {
+     "id": "tp-ratio-plug",
+     "instance": "mate22.socket",
+     "pin": "RATIO",
+     "net": "RATIO"
+    },
+    {
+     "id": "tp-ratio-plus",
+     "instance": "frontQuad2",
+     "pin": "10",
+     "net": "RATIO"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    },
+    {
+     "id": "tp-trip-pin2",
+     "instance": "swTRIP.panel",
+     "pin": "2",
+     "net": "SENSE"
+    },
+    {
+     "id": "tp-trip-plug",
+     "instance": "mate12.plug",
+     "pin": "TRIP",
+     "net": "TRIP"
+    }
+   ],
+   "nets": [
+    {
+     "name": "RATIO_D",
+     "ends": [
+      "RATIOdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "RATIO_M",
+     "ends": [
+      "RATIOneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "RATIO_T",
+     "ends": [
+      "RATIOtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "RATIO",
+     "ends": [
+      "RATIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "SENSE",
+     "ends": [
+      "swTRIP/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRIP",
+     "ends": [
+      "swTRIP/GPIO",
+      "TRIP"
+     ],
+     "because": "The far end of the series resistor is the wire that the board plug calls TRIP."
+    }
+   ]
+  }
+ ]
+}
