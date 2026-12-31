@@ -32,7 +32,9 @@ def layout(c, play, hp):
         else:
             put(ref,5.45,19+90*t,"Cable column")
             if i:
-                offsets.append(dict(control=ref,dx=3.4+len(ref[1:])*.8,dy=-6.55))
+                # TILT has narrow stems. The nominal 6.6 mm shift hit the SLOPE slot.
+                shift=5.7 if ref=="iTILT" else 3.4+len(ref[1:])*.8
+                offsets.append(dict(control=ref,dx=shift,dy=-6.55))
     if play:
         put(slide,w-6,53,"Moving hand")
         # Separate setup from the partner of the live fader.
